@@ -1,7 +1,51 @@
 {
-  "updatedAt": "2026-11-28T16:01:53.059855+00:00",
+  "updatedAt": "2026-11-28T22:41:50.487859+00:00",
   "storyCount": 35,
   "stories": [
+    {
+      "title": "Zelenskyy urges U.S. to pressure Putin, questions Trump calling Russian the president a 'friend'",
+      "url": "https://www.cnbc.com/2026/11/28/zelenskyy-trump-putin-war.html",
+      "sources": [
+        "CNBC World & Geopolitics"
+      ],
+      "publishedAt": "2026-11-28T22:40:57+00:00",
+      "daysAgo": 0,
+      "timeAgo": "1m ago",
+      "timeLabel": "1m ago",
+      "category": "GEOPOLITICS",
+      "horizon": "SHORT",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "\"He can't be a friend,\" Zelenskyy told the British broadcaster in Kyiv, likening Trump's statement to someone calling Adolf Hitler a friend during World War II."
+    },
+    {
+      "title": "Trump-backed World Liberty Financial blames Binance after crypto token falls more than 50%",
+      "url": "https://www.cnbc.com/2026/11/28/trump-world-liberty-wlfi-token-binance.html",
+      "sources": [
+        "CNBC World & Geopolitics"
+      ],
+      "publishedAt": "2026-11-28T21:25:53+00:00",
+      "daysAgo": 0,
+      "timeAgo": "1h ago",
+      "timeLabel": "1h ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "A cryptocurrency tied to the Trump family-backed World Liberty Financial has lost more than half of its value over the past day."
+    },
     {
       "title": "I’ve been married for 58 years. It’s ‘our’ money, not ‘his’ and ‘hers.’ Why do so many couples keep their finances separate?",
       "url": "https://www.marketwatch.com/story/ive-been-married-for-58-years-its-our-money-not-his-and-hers-why-dont-others-feel-the-same-c5745889?mod=mw_rss_topstories",
@@ -10,8 +54,8 @@
       ],
       "publishedAt": "2026-11-28T15:30:00+00:00",
       "daysAgo": 0,
-      "timeAgo": "31m ago",
-      "timeLabel": "31m ago",
+      "timeAgo": "7h ago",
+      "timeLabel": "7h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -25,15 +69,15 @@
       "summaryEn": "“My wife stopped working outside the home in 1970.”"
     },
     {
-      "title": "U.S. denies Iran claims over USS Abraham Lincoln strike and Hormuz tolls",
-      "url": "https://www.cnbc.com/2026/11/28/centcom-iran-abraham-lincoln-hormuz-tanker-claims.html",
+      "title": "The Iran war could shatter rising expectations of surplus oil supply in coming months",
+      "url": "https://www.cnbc.com/2026/11/28/oil-price-iran-war-strait-hormuz-surplus.html",
       "sources": [
         "CNBC World & Geopolitics"
       ],
-      "publishedAt": "2026-11-28T14:06:43+00:00",
+      "publishedAt": "2026-11-28T14:34:51+00:00",
       "daysAgo": 0,
-      "timeAgo": "1h ago",
-      "timeLabel": "1h ago",
+      "timeAgo": "8h ago",
+      "timeLabel": "8h ago",
       "category": "GEOPOLITICS",
       "horizon": "SHORT",
       "impact": 8,
@@ -42,9 +86,13 @@
         {
           "code": "USD",
           "dir": "BULLISH"
+        },
+        {
+          "code": "CAD",
+          "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Centcom denied a claim by the head of Iran's navy that his country's forces struck the USS Abraham Lincoln aircraft carrier on the first day of the war."
+      "summaryEn": "Oil prices have sold off in November as investors see a recovery in Middle East exports leading to surpluses for the first time since the war began."
     },
     {
       "title": "Billions on the line for Berkshire utility as Oregon's high court reviews wildfire claims",
@@ -54,8 +102,8 @@
       ],
       "publishedAt": "2026-11-28T13:46:46+00:00",
       "daysAgo": 0,
-      "timeAgo": "2h ago",
-      "timeLabel": "2h ago",
+      "timeAgo": "8h ago",
+      "timeLabel": "8h ago",
       "category": "GEOPOLITICS",
       "horizon": "SHORT",
       "impact": 8,
@@ -69,59 +117,15 @@
       "summaryEn": "Berkshire Hathaway's PacifiCorp and attorneys for thousands of plaintiffs are welcoming a decision by Oregon's Supreme Court to widen its review of a 2023 lower court trial in which a jury awarded more than one billion in damages over four wildfires in 2020."
     },
     {
-      "title": "These tech stocks may let you play defense without giving up on AI",
-      "url": "https://www.marketwatch.com/story/these-tech-stocks-may-let-you-play-defense-without-giving-up-on-ai-523ce26d?mod=mw_rss_topstories",
-      "sources": [
-        "MarketWatch Top Stories"
-      ],
-      "publishedAt": "2026-11-28T12:30:00+00:00",
-      "daysAgo": 0,
-      "timeAgo": "3h ago",
-      "timeLabel": "3h ago",
-      "category": "GEOPOLITICS",
-      "horizon": "SHORT",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Amphenol, CDW, Sensata Technologies and TE Connectivity stood out when an Evercore analyst did a stress test of the hardware-related stocks he covers."
-    },
-    {
-      "title": "OpenAI countersues Apple for stealing trade secrets",
-      "url": "https://www.cnbc.com/2026/11/27/openai-countersues-apple-for-stealing-trade-secrets-ft-reports.html",
-      "sources": [
-        "CNBC World & Geopolitics"
-      ],
-      "publishedAt": "2026-11-27T23:07:13+00:00",
-      "daysAgo": 0,
-      "timeAgo": "16h ago",
-      "timeLabel": "16h ago",
-      "category": "GEOPOLITICS",
-      "horizon": "SHORT",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Apple in July sued OpenAI and two former employees, alleging misappropriation of its trade secrets to benefit the ChatGPT owner's foray into consumer hardware."
-    },
-    {
       "title": "Even the price of toys is on the rise. How Americans are scaling back holiday plans",
       "url": "https://www.cnbc.com/2026/11/25/holiday-inflation-thanksgiving-travel-food-gifts.html",
       "sources": [
         "CNBC Economy & Central Banks"
       ],
       "publishedAt": "2026-11-27T21:45:41+00:00",
-      "daysAgo": 0,
-      "timeAgo": "18h ago",
-      "timeLabel": "18h ago",
+      "daysAgo": 1,
+      "timeAgo": "1d ago",
+      "timeLabel": "1d ago",
       "category": "GEOPOLITICS",
       "horizon": "SHORT",
       "impact": 8,
@@ -133,28 +137,6 @@
         }
       ],
       "summaryEn": "U.S. consumers face higher food, travel and gift costs in 2026 as inflation and Iran-war energy shocks pressure holiday budgets."
-    },
-    {
-      "title": "Budget airline Norse Atlantic files for bankruptcy in Europe after failing to secure funding",
-      "url": "https://www.cnbc.com/2026/11/27/norse-atlantic-bankruptcy-fuel-costs.html",
-      "sources": [
-        "CNBC World & Geopolitics"
-      ],
-      "publishedAt": "2026-11-27T18:20:32+00:00",
-      "daysAgo": 0,
-      "timeAgo": "21h ago",
-      "timeLabel": "21h ago",
-      "category": "MONETARY",
-      "horizon": "MEDIUM",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "EUR",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Budget carrier Norse Atlantic filed for bankruptcy Friday, saying it failed to secure funding after soaring fuel costs strained the company's operations."
     },
     {
       "title": "Decisions taken by the Governing Council of the ECB (in addition to decisions setting interest rates)",
@@ -317,9 +299,9 @@
         "CNBC Economy & Central Banks"
       ],
       "publishedAt": "2026-11-25T21:56:43+00:00",
-      "daysAgo": 2,
-      "timeAgo": "2d ago",
-      "timeLabel": "2d ago",
+      "daysAgo": 3,
+      "timeAgo": "3d ago",
+      "timeLabel": "3d ago",
       "category": "GEOPOLITICS",
       "horizon": "SHORT",
       "impact": 8,
@@ -339,9 +321,9 @@
         "Federal Reserve Press"
       ],
       "publishedAt": "2026-11-25T20:00:00+00:00",
-      "daysAgo": 2,
-      "timeAgo": "2d ago",
-      "timeLabel": "2d ago",
+      "daysAgo": 3,
+      "timeAgo": "3d ago",
+      "timeLabel": "3d ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -361,9 +343,9 @@
         "Federal Reserve Press"
       ],
       "publishedAt": "2026-11-25T20:00:00+00:00",
-      "daysAgo": 2,
-      "timeAgo": "2d ago",
-      "timeLabel": "2d ago",
+      "daysAgo": 3,
+      "timeAgo": "3d ago",
+      "timeLabel": "3d ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -383,9 +365,9 @@
         "ECB Press & Speeches"
       ],
       "publishedAt": "2026-11-25T17:30:00+00:00",
-      "daysAgo": 2,
-      "timeAgo": "2d ago",
-      "timeLabel": "2d ago",
+      "daysAgo": 3,
+      "timeAgo": "3d ago",
+      "timeLabel": "3d ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -449,9 +431,9 @@
         "Federal Reserve Press"
       ],
       "publishedAt": "2026-11-24T19:00:00+00:00",
-      "daysAgo": 3,
-      "timeAgo": "3d ago",
-      "timeLabel": "3d ago",
+      "daysAgo": 4,
+      "timeAgo": "4d ago",
+      "timeLabel": "4d ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -471,9 +453,9 @@
         "CNBC Economy & Central Banks"
       ],
       "publishedAt": "2026-11-24T18:34:43+00:00",
-      "daysAgo": 3,
-      "timeAgo": "3d ago",
-      "timeLabel": "3d ago",
+      "daysAgo": 4,
+      "timeAgo": "4d ago",
+      "timeLabel": "4d ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -541,9 +523,9 @@
         "CNBC Economy & Central Banks"
       ],
       "publishedAt": "2026-11-23T21:00:59+00:00",
-      "daysAgo": 4,
-      "timeAgo": "4d ago",
-      "timeLabel": "4d ago",
+      "daysAgo": 5,
+      "timeAgo": "5d ago",
+      "timeLabel": "5d ago",
       "category": "GEOPOLITICS",
       "horizon": "SHORT",
       "impact": 8,
@@ -589,9 +571,9 @@
         "Federal Reserve Press"
       ],
       "publishedAt": "2026-11-20T21:15:00+00:00",
-      "daysAgo": 7,
-      "timeAgo": "7d ago",
-      "timeLabel": "7d ago",
+      "daysAgo": 8,
+      "timeAgo": "8d ago",
+      "timeLabel": "8d ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -611,9 +593,9 @@
         "CNBC Economy & Central Banks"
       ],
       "publishedAt": "2026-11-20T21:07:08+00:00",
-      "daysAgo": 7,
-      "timeAgo": "7d ago",
-      "timeLabel": "7d ago",
+      "daysAgo": 8,
+      "timeAgo": "8d ago",
+      "timeLabel": "8d ago",
       "category": "GEOPOLITICS",
       "horizon": "SHORT",
       "impact": 8,
@@ -721,9 +703,9 @@
         "Federal Reserve Press"
       ],
       "publishedAt": "2026-11-18T19:00:00+00:00",
-      "daysAgo": 9,
-      "timeAgo": "9d ago",
-      "timeLabel": "9d ago",
+      "daysAgo": 10,
+      "timeAgo": "10d ago",
+      "timeLabel": "10d ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -765,9 +747,9 @@
         "ECB Press & Speeches"
       ],
       "publishedAt": "2026-11-17T18:30:00+00:00",
-      "daysAgo": 10,
-      "timeAgo": "10d ago",
-      "timeLabel": "10d ago",
+      "daysAgo": 11,
+      "timeAgo": "11d ago",
+      "timeLabel": "11d ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -779,6 +761,28 @@
         }
       ],
       "summaryEn": "Live wire (ECB Press & Speeches): Philip R. Lane: The practice and science of monetary policy communication: the ECB experience."
+    },
+    {
+      "title": "St. Louis Fed's Musalem says four more rate hikes may be needed in coming months",
+      "url": "https://www.cnbc.com/2026/11/17/alberto-musalem-fed-interest-rates.html",
+      "sources": [
+        "CNBC Economy & Central Banks"
+      ],
+      "publishedAt": "2026-11-17T13:40:54+00:00",
+      "daysAgo": 11,
+      "timeAgo": "11d ago",
+      "timeLabel": "11d ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "The forecast represents one of the most hawkish views among policymakers."
     }
   ]
 }
