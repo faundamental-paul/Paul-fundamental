@@ -1,17 +1,105 @@
 {
-  "updatedAt": "2026-11-29T21:37:13.975236+00:00",
+  "updatedAt": "2026-11-30T03:12:46.267149+00:00",
   "storyCount": 35,
   "stories": [
+    {
+      "title": "Bank of Japan flags monthly core inflation could exceed 3% in 2027",
+      "url": "https://www.cnbc.com/2026/11/30/japan-inflation-boj-kazuo-ueda.html",
+      "sources": [
+        "CNBC Economy & Central Banks"
+      ],
+      "publishedAt": "2026-11-30T03:10:17+00:00",
+      "daysAgo": 0,
+      "timeAgo": "2m ago",
+      "timeLabel": "2m ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "JPY",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Should the metric reach 3%, it will be the highest core inflation that Japan has seen since November 2025."
+    },
+    {
+      "title": "North Korea’s Kim Jong Un to visit China at Xi’s invitation, state media report",
+      "url": "https://www.cnbc.com/2026/11/30/north-korea-china-kim-jong-un-xi-jinping-visit.html",
+      "sources": [
+        "CNBC World & Geopolitics"
+      ],
+      "publishedAt": "2026-11-30T02:49:12+00:00",
+      "daysAgo": 0,
+      "timeAgo": "23m ago",
+      "timeLabel": "23m ago",
+      "category": "GEOPOLITICS",
+      "horizon": "SHORT",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "AUD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "North Korean leader Kim Jong Un will pay a state visit to China at the invitation of Chinese President Xi Jinping, according to state media reports."
+    },
+    {
+      "title": "China's factory activity contracts for a second month in November as economy falters",
+      "url": "https://www.cnbc.com/2026/11/30/china-economy-pmi-october-.html",
+      "sources": [
+        "CNBC World & Geopolitics"
+      ],
+      "publishedAt": "2026-11-30T02:47:28+00:00",
+      "daysAgo": 0,
+      "timeAgo": "25m ago",
+      "timeLabel": "25m ago",
+      "category": "GEOPOLITICS",
+      "horizon": "SHORT",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "AUD",
+          "dir": "BEARISH"
+        }
+      ],
+      "summaryEn": "China's factory activity contracted for a second straight month in November, as weak domestic demand and elevated production costs weighed on manufacturers."
+    },
+    {
+      "title": "Third tanker hits naval mine in Strait of Hormuz, IRGC claims",
+      "url": "https://www.cnbc.com/2026/11/30/us-iran-war-trump-hormuz-tanker-mine-irgc.html",
+      "sources": [
+        "CNBC World & Geopolitics"
+      ],
+      "publishedAt": "2026-11-30T02:34:00+00:00",
+      "daysAgo": 0,
+      "timeAgo": "38m ago",
+      "timeLabel": "38m ago",
+      "category": "GEOPOLITICS",
+      "horizon": "SHORT",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Iran's Revolutionary Guard said a third tanker struck a naval mine in the Strait of Hormuz, as shipping traffic remained below prewar levels."
+    },
     {
       "title": "Musk's SpaceX denies Post report Iran used Starlink against U.S. forces, demands retraction",
       "url": "https://www.cnbc.com/2026/11/29/elon-musk-spacex-starlink-iran-us-military.html",
       "sources": [
         "CNBC World & Geopolitics"
       ],
-      "publishedAt": "2026-11-29T20:10:34+00:00",
+      "publishedAt": "2026-11-29T23:43:42+00:00",
       "daysAgo": 0,
-      "timeAgo": "1h ago",
-      "timeLabel": "1h ago",
+      "timeAgo": "3h ago",
+      "timeLabel": "3h ago",
       "category": "GEOPOLITICS",
       "horizon": "SHORT",
       "impact": 8,
@@ -25,6 +113,32 @@
       "summaryEn": "Elon Musk's SpaceX is demanding a Washington Post retraction over Iran's alleged use of Starlink against U.S. forces as scrutiny of its contracts mounts."
     },
     {
+      "title": "China-U.S. AI gap could widen as Washington cracks down on chip access",
+      "url": "https://www.cnbc.com/2026/11/30/us-chip-curbs-china-ai-models.html",
+      "sources": [
+        "CNBC World & Geopolitics"
+      ],
+      "publishedAt": "2026-11-29T23:03:44+00:00",
+      "daysAgo": 0,
+      "timeAgo": "4h ago",
+      "timeLabel": "4h ago",
+      "category": "GEOPOLITICS",
+      "horizon": "SHORT",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        },
+        {
+          "code": "AUD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "The restrictions, alongside efforts to curb model distillation, could widen the gap between leading U.S. and Chinese AI models through 2027."
+    },
+    {
       "title": "OPEC+ fails to make progress on key 2027 decisions as rifts emerge",
       "url": "https://www.cnbc.com/2026/11/29/opec-oil-output-iran-war.html",
       "sources": [
@@ -32,8 +146,8 @@
       ],
       "publishedAt": "2026-11-29T20:09:11+00:00",
       "daysAgo": 0,
-      "timeAgo": "1h ago",
-      "timeLabel": "1h ago",
+      "timeAgo": "7h ago",
+      "timeLabel": "7h ago",
       "category": "GEOPOLITICS",
       "horizon": "SHORT",
       "impact": 8,
@@ -58,8 +172,8 @@
       ],
       "publishedAt": "2026-11-29T19:55:37+00:00",
       "daysAgo": 0,
-      "timeAgo": "1h ago",
-      "timeLabel": "1h ago",
+      "timeAgo": "7h ago",
+      "timeLabel": "7h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -80,8 +194,8 @@
       ],
       "publishedAt": "2026-11-29T19:15:00+00:00",
       "daysAgo": 0,
-      "timeAgo": "2h ago",
-      "timeLabel": "2h ago",
+      "timeAgo": "7h ago",
+      "timeLabel": "7h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -102,8 +216,8 @@
       ],
       "publishedAt": "2026-11-29T14:00:00+00:00",
       "daysAgo": 0,
-      "timeAgo": "7h ago",
-      "timeLabel": "7h ago",
+      "timeAgo": "13h ago",
+      "timeLabel": "13h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -124,8 +238,8 @@
       ],
       "publishedAt": "2026-11-29T13:34:00+00:00",
       "daysAgo": 0,
-      "timeAgo": "8h ago",
-      "timeLabel": "8h ago",
+      "timeAgo": "13h ago",
+      "timeLabel": "13h ago",
       "category": "GEOPOLITICS",
       "horizon": "SHORT",
       "impact": 8,
@@ -146,8 +260,8 @@
       ],
       "publishedAt": "2026-11-29T12:36:00+00:00",
       "daysAgo": 0,
-      "timeAgo": "9h ago",
-      "timeLabel": "9h ago",
+      "timeAgo": "14h ago",
+      "timeLabel": "14h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -168,8 +282,8 @@
       ],
       "publishedAt": "2026-11-29T12:26:00+00:00",
       "daysAgo": 0,
-      "timeAgo": "9h ago",
-      "timeLabel": "9h ago",
+      "timeAgo": "14h ago",
+      "timeLabel": "14h ago",
       "category": "GEOPOLITICS",
       "horizon": "SHORT",
       "impact": 8,
@@ -187,56 +301,12 @@
       "summaryEn": "A good quarter from Adobe and Salesforce could show investors that the tech sector is about more than just artificial intelligence, analyst says."
     },
     {
-      "title": "Zelenskyy urges U.S. to pressure Putin, questions Trump calling the Russian president a 'friend'",
-      "url": "https://www.cnbc.com/2026/11/28/zelenskyy-trump-putin-war.html",
+      "title": "United Fidelity Bank seized in biggest U.S. bank failure since 2024",
+      "url": "https://www.cnbc.com/2026/11/28/united-fidelity-bank-seized-in-biggest-us-bank-failure-since-2024.html",
       "sources": [
         "CNBC World & Geopolitics"
       ],
-      "publishedAt": "2026-11-29T11:33:53+00:00",
-      "daysAgo": 0,
-      "timeAgo": "10h ago",
-      "timeLabel": "10h ago",
-      "category": "GEOPOLITICS",
-      "horizon": "SHORT",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "\"He can't be a friend,\" Zelenskyy told the British broadcaster in Kyiv, likening Trump's statement to someone calling Adolf Hitler a friend during World War II."
-    },
-    {
-      "title": "AI is tackling one of healthcare’s least glamorous problems: The staff rota",
-      "url": "https://www.cnbc.com/2026/11/29/ai-hospital-staff-scheduling-paperwork.html",
-      "sources": [
-        "CNBC World & Geopolitics"
-      ],
-      "publishedAt": "2026-11-29T06:00:02+00:00",
-      "daysAgo": 0,
-      "timeAgo": "15h ago",
-      "timeLabel": "15h ago",
-      "category": "MONETARY",
-      "horizon": "MEDIUM",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Health-tech companies and hospitals are using AI to build staff schedules and cut the time clinicians spend on paperwork."
-    },
-    {
-      "title": "Trump-backed World Liberty Financial blames Binance after crypto token falls more than 50%",
-      "url": "https://www.cnbc.com/2026/11/28/trump-world-liberty-wlfi-token-binance.html",
-      "sources": [
-        "CNBC World & Geopolitics"
-      ],
-      "publishedAt": "2026-11-28T21:25:53+00:00",
+      "publishedAt": "2026-11-28T22:28:03+00:00",
       "daysAgo": 1,
       "timeAgo": "1d ago",
       "timeLabel": "1d ago",
@@ -250,37 +320,7 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "A cryptocurrency tied to the Trump family-backed World Liberty Financial has lost more than half of its value over the past day."
-    },
-    {
-      "title": "U.S. military repelled drones at UK airbase this month, FT reports",
-      "url": "https://www.cnbc.com/2026/11/28/us-military-repelled-drones-at-uk-airbase-this-month-ft-reports.html",
-      "sources": [
-        "CNBC World & Geopolitics"
-      ],
-      "publishedAt": "2026-11-28T07:40:14+00:00",
-      "daysAgo": 1,
-      "timeAgo": "1d ago",
-      "timeLabel": "1d ago",
-      "category": "MONETARY",
-      "horizon": "MEDIUM",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        },
-        {
-          "code": "GBP",
-          "dir": "BULLISH"
-        },
-        {
-          "code": "AUD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "The newspaper, citing people familiar with the matter, said the U.S. deployed counter-drone technology to repel the unmanned aerial systems."
+      "summaryEn": "The Federal Deposit Insurance Corp. said First Citizens Bank would take over all deposits and assets of Evansville, Indiana-based United Fidelity."
     },
     {
       "title": "Even the price of toys is on the rise. How Americans are scaling back holiday plans",
@@ -289,9 +329,9 @@
         "CNBC Economy & Central Banks"
       ],
       "publishedAt": "2026-11-27T21:45:41+00:00",
-      "daysAgo": 1,
-      "timeAgo": "1d ago",
-      "timeLabel": "1d ago",
+      "daysAgo": 2,
+      "timeAgo": "2d ago",
+      "timeLabel": "2d ago",
       "category": "GEOPOLITICS",
       "horizon": "SHORT",
       "impact": 8,
@@ -421,9 +461,9 @@
         "CNBC Economy & Central Banks"
       ],
       "publishedAt": "2026-11-25T21:56:43+00:00",
-      "daysAgo": 3,
-      "timeAgo": "3d ago",
-      "timeLabel": "3d ago",
+      "daysAgo": 4,
+      "timeAgo": "4d ago",
+      "timeLabel": "4d ago",
       "category": "GEOPOLITICS",
       "horizon": "SHORT",
       "impact": 8,
@@ -751,50 +791,6 @@
         }
       ],
       "summaryEn": "Federal Reserve Board releases results from survey of senior financial officers at banks about their strategies and practices for managing reserve balances"
-    },
-    {
-      "title": "Christine Lagarde: Acting in time",
-      "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261120~e52bcc4db2.en.html",
-      "sources": [
-        "ECB Press & Speeches"
-      ],
-      "publishedAt": "2026-11-20T08:30:00+00:00",
-      "daysAgo": 9,
-      "timeAgo": "9d ago",
-      "timeLabel": "9d ago",
-      "category": "MONETARY",
-      "horizon": "MEDIUM",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "EUR",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Live wire (ECB Press & Speeches): Christine Lagarde: Acting in time."
-    },
-    {
-      "title": "Japan core inflation soars to highest this year as energy subsidy expiry pushes up consumer prices",
-      "url": "https://www.cnbc.com/2026/11/20/japan-inflation-cpi-october.html",
-      "sources": [
-        "CNBC Economy & Central Banks"
-      ],
-      "publishedAt": "2026-11-20T01:49:03+00:00",
-      "daysAgo": 9,
-      "timeAgo": "9d ago",
-      "timeLabel": "9d ago",
-      "category": "MONETARY",
-      "horizon": "MEDIUM",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "JPY",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "The core inflation figure — which strips out prices of food — was lower than the 2.3% expected by Reuters-polled economists."
     }
   ]
 }
