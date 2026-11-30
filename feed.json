@@ -1,72 +1,160 @@
 {
-  "updatedAt": "2026-11-30T03:12:46.267149+00:00",
+  "updatedAt": "2026-11-30T15:00:05.861346+00:00",
   "storyCount": 35,
   "stories": [
     {
-      "title": "Bank of Japan flags monthly core inflation could exceed 3% in 2027",
-      "url": "https://www.cnbc.com/2026/11/30/japan-inflation-boj-kazuo-ueda.html",
+      "title": "Oil prices set for first monthly decline since June as rifts emerge at OPEC+ meeting",
+      "url": "https://www.cnbc.com/2026/11/30/oil-prices-brent-wti-opec-iran-war.html",
       "sources": [
-        "CNBC Economy & Central Banks"
+        "CNBC World & Geopolitics"
       ],
-      "publishedAt": "2026-11-30T03:10:17+00:00",
+      "publishedAt": "2026-11-30T14:40:45+00:00",
       "daysAgo": 0,
-      "timeAgo": "2m ago",
-      "timeLabel": "2m ago",
+      "timeAgo": "19m ago",
+      "timeLabel": "19m ago",
+      "category": "GEOPOLITICS",
+      "horizon": "SHORT",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "CAD",
+          "dir": "BEARISH"
+        }
+      ],
+      "summaryEn": "Brent and WTI edged higher Monday but were on track to fall about 20% in November, ending a four-month run of monthly gains."
+    },
+    {
+      "title": "Christine Lagarde: Hearing of the Committee on Economic and Monetary Affairs of the European Parliament",
+      "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261130~d2ee564cfe.en.html",
+      "sources": [
+        "ECB Press & Speeches"
+      ],
+      "publishedAt": "2026-11-30T14:30:00+00:00",
+      "daysAgo": 0,
+      "timeAgo": "30m ago",
+      "timeLabel": "30m ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
       "impactScore": 8,
       "currencyImpacts": [
         {
-          "code": "JPY",
+          "code": "EUR",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Should the metric reach 3%, it will be the highest core inflation that Japan has seen since November 2025."
+      "summaryEn": "Live wire (ECB Press & Speeches): Christine Lagarde: Hearing of the Committee on Economic and Monetary Affairs of the European Parliament."
     },
     {
-      "title": "North Korea’s Kim Jong Un to visit China at Xi’s invitation, state media report",
-      "url": "https://www.cnbc.com/2026/11/30/north-korea-china-kim-jong-un-xi-jinping-visit.html",
+      "title": "Treasury yields mixed on final November trading day as markets await jobs data",
+      "url": "https://www.cnbc.com/2026/11/30/us-treasurys-bonds-yields.html",
       "sources": [
         "CNBC World & Geopolitics"
       ],
-      "publishedAt": "2026-11-30T02:49:12+00:00",
+      "publishedAt": "2026-11-30T13:29:00+00:00",
       "daysAgo": 0,
-      "timeAgo": "23m ago",
-      "timeLabel": "23m ago",
+      "timeAgo": "1h ago",
+      "timeLabel": "1h ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Yields were mixed as investors geared up for a busy week of domestic economic data releases."
+    },
+    {
+      "title": "Stocks just had their best Thanksgiving week since 2008. Back then, the S&P 500 plunged on Cyber Monday.",
+      "url": "https://www.marketwatch.com/story/stocks-just-had-their-best-thanksgiving-week-since-2008-back-then-the-s-p-500-plunged-on-cyber-monday-ea623627?mod=mw_rss_topstories",
+      "sources": [
+        "MarketWatch Top Stories"
+      ],
+      "publishedAt": "2026-11-30T12:26:00+00:00",
+      "daysAgo": 0,
+      "timeAgo": "2h ago",
+      "timeLabel": "2h ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Jensen Huang heads to Capitol Hill, Salesforce reports earnings and Friday’s jobs report lands ahead of the Fed’s December decision. Plus, why holiday shoppers shouldn’t count on a 10% credit-card interest rate."
+    },
+    {
+      "title": "Sánchez's defeat puts Spain on course for a rightward shift — and a reset with Trump",
+      "url": "https://www.cnbc.com/2026/11/30/spain-election-feijoo-sanchez.html",
+      "sources": [
+        "CNBC World & Geopolitics"
+      ],
+      "publishedAt": "2026-11-30T12:22:25+00:00",
+      "daysAgo": 0,
+      "timeAgo": "2h ago",
+      "timeLabel": "2h ago",
       "category": "GEOPOLITICS",
       "horizon": "SHORT",
       "impact": 8,
       "impactScore": 8,
       "currencyImpacts": [
         {
-          "code": "AUD",
+          "code": "USD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "North Korean leader Kim Jong Un will pay a state visit to China at the invitation of Chinese President Xi Jinping, according to state media reports."
+      "summaryEn": "Spain’s election toppled Sánchez, a leading leftist and vocal Trump critic, drawing cheers from right-wing leaders including Trump."
     },
     {
-      "title": "China's factory activity contracts for a second month in November as economy falters",
-      "url": "https://www.cnbc.com/2026/11/30/china-economy-pmi-october-.html",
+      "title": "After nearly going bust in the summer, this AI hedge fund is backing Anthropic and betting on these stocks for a 2027 boom",
+      "url": "https://www.marketwatch.com/story/after-nearly-going-bust-in-the-summer-this-ai-hedge-fund-is-backing-anthropic-and-betting-on-these-stocks-for-a-2027-boom-d3829684?mod=mw_rss_topstories",
       "sources": [
-        "CNBC World & Geopolitics"
+        "MarketWatch Top Stories"
       ],
-      "publishedAt": "2026-11-30T02:47:28+00:00",
+      "publishedAt": "2026-11-30T12:09:00+00:00",
       "daysAgo": 0,
-      "timeAgo": "25m ago",
-      "timeLabel": "25m ago",
+      "timeAgo": "2h ago",
+      "timeLabel": "2h ago",
       "category": "GEOPOLITICS",
       "horizon": "SHORT",
       "impact": 8,
       "impactScore": 8,
       "currencyImpacts": [
         {
-          "code": "AUD",
-          "dir": "BEARISH"
+          "code": "USD",
+          "dir": "BULLISH"
         }
       ],
-      "summaryEn": "China's factory activity contracted for a second straight month in November, as weak domestic demand and elevated production costs weighed on manufacturers."
+      "summaryEn": "The founding partner and  chief executive of the Situational Awareness AI hedge fund predicts superhuman AI researchers by end 2027 and full-on superintelligence by 2028. Investors are in danger of underestimating the growth in AI, rather than its opposite."
+    },
+    {
+      "title": "India’s economy expands 7.9%, making room for a central bank rate hike",
+      "url": "https://www.cnbc.com/2026/11/30/india-gdp-q2-growth-economy.html",
+      "sources": [
+        "CNBC Economy & Central Banks"
+      ],
+      "publishedAt": "2026-11-30T11:06:32+00:00",
+      "daysAgo": 0,
+      "timeAgo": "3h ago",
+      "timeLabel": "3h ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "A strong economic growth print would give India's central bank more room to tighten the monetary policy to curb rising inflation."
     },
     {
       "title": "Third tanker hits naval mine in Strait of Hormuz, IRGC claims",
@@ -74,10 +162,10 @@
       "sources": [
         "CNBC World & Geopolitics"
       ],
-      "publishedAt": "2026-11-30T02:34:00+00:00",
+      "publishedAt": "2026-11-30T10:58:32+00:00",
       "daysAgo": 0,
-      "timeAgo": "38m ago",
-      "timeLabel": "38m ago",
+      "timeAgo": "4h ago",
+      "timeLabel": "4h ago",
       "category": "GEOPOLITICS",
       "horizon": "SHORT",
       "impact": 8,
@@ -91,37 +179,15 @@
       "summaryEn": "Iran's Revolutionary Guard said a third tanker struck a naval mine in the Strait of Hormuz, as shipping traffic remained below prewar levels."
     },
     {
-      "title": "Musk's SpaceX denies Post report Iran used Starlink against U.S. forces, demands retraction",
-      "url": "https://www.cnbc.com/2026/11/29/elon-musk-spacex-starlink-iran-us-military.html",
-      "sources": [
-        "CNBC World & Geopolitics"
-      ],
-      "publishedAt": "2026-11-29T23:43:42+00:00",
-      "daysAgo": 0,
-      "timeAgo": "3h ago",
-      "timeLabel": "3h ago",
-      "category": "GEOPOLITICS",
-      "horizon": "SHORT",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Elon Musk's SpaceX is demanding a Washington Post retraction over Iran's alleged use of Starlink against U.S. forces as scrutiny of its contracts mounts."
-    },
-    {
-      "title": "China-U.S. AI gap could widen as Washington cracks down on chip access",
+      "title": "The U.S. shut a chip loophole. Could China’s AI momentum stall?",
       "url": "https://www.cnbc.com/2026/11/30/us-chip-curbs-china-ai-models.html",
       "sources": [
         "CNBC World & Geopolitics"
       ],
-      "publishedAt": "2026-11-29T23:03:44+00:00",
+      "publishedAt": "2026-11-30T09:51:29+00:00",
       "daysAgo": 0,
-      "timeAgo": "4h ago",
-      "timeLabel": "4h ago",
+      "timeAgo": "5h ago",
+      "timeLabel": "5h ago",
       "category": "GEOPOLITICS",
       "horizon": "SHORT",
       "impact": 8,
@@ -139,15 +205,41 @@
       "summaryEn": "The restrictions, alongside efforts to curb model distillation, could widen the gap between leading U.S. and Chinese AI models through 2027."
     },
     {
-      "title": "OPEC+ fails to make progress on key 2027 decisions as rifts emerge",
-      "url": "https://www.cnbc.com/2026/11/29/opec-oil-output-iran-war.html",
+      "title": "Bank of Japan flags monthly core inflation could exceed 3% in 2027, raising rate hike expectations",
+      "url": "https://www.cnbc.com/2026/11/30/japan-inflation-boj-kazuo-ueda.html",
+      "sources": [
+        "CNBC Economy & Central Banks"
+      ],
+      "publishedAt": "2026-11-30T06:43:14+00:00",
+      "daysAgo": 0,
+      "timeAgo": "8h ago",
+      "timeLabel": "8h ago",
+      "category": "GEOPOLITICS",
+      "horizon": "SHORT",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "JPY",
+          "dir": "BULLISH"
+        },
+        {
+          "code": "CAD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Ueda pointed out that the producer price index in Japan has remained high at about 7%, due to AI-related demand, high oil prices, and yen depreciation."
+    },
+    {
+      "title": "'Big Modi fan': Trump praises Indian prime minister for economy after calling it ‘dead’ last year",
+      "url": "https://www.cnbc.com/2026/11/30/trump-modi-india-growth-trade-deal.html",
       "sources": [
         "CNBC World & Geopolitics"
       ],
-      "publishedAt": "2026-11-29T20:09:11+00:00",
+      "publishedAt": "2026-11-30T05:11:28+00:00",
       "daysAgo": 0,
-      "timeAgo": "7h ago",
-      "timeLabel": "7h ago",
+      "timeAgo": "9h ago",
+      "timeLabel": "9h ago",
       "category": "GEOPOLITICS",
       "horizon": "SHORT",
       "impact": 8,
@@ -156,13 +248,9 @@
         {
           "code": "USD",
           "dir": "BULLISH"
-        },
-        {
-          "code": "CAD",
-          "dir": "BULLISH"
         }
       ],
-      "summaryEn": "The Iran war and disagreements over production capacity threaten another difficult year for OPEC+, as the rival U.S. continues to gain market share."
+      "summaryEn": "In July last year, Trump had called the Indian economy 'dead' in a post on Truth Social and lifted tariffs on Indian goods to 50%."
     },
     {
       "title": "'Hunger Games' feasts at lackluster Thanksgiving box office",
@@ -172,8 +260,8 @@
       ],
       "publishedAt": "2026-11-29T19:55:37+00:00",
       "daysAgo": 0,
-      "timeAgo": "7h ago",
-      "timeLabel": "7h ago",
+      "timeAgo": "19h ago",
+      "timeLabel": "19h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -187,126 +275,12 @@
       "summaryEn": "The Thanksgiving holiday generated an estimated $217 million in ticket sales, one of the lowest hauls in modern cinematic history, according to Rentrak."
     },
     {
-      "title": "I’ve been married for 58 years. It’s ‘our’ money, not ‘his’ and ‘hers.’ Why do so many couples keep their finances separate?",
-      "url": "https://www.marketwatch.com/story/ive-been-married-for-58-years-its-our-money-not-his-and-hers-why-dont-others-feel-the-same-c5745889?mod=mw_rss_topstories",
-      "sources": [
-        "MarketWatch Top Stories"
-      ],
-      "publishedAt": "2026-11-29T19:15:00+00:00",
-      "daysAgo": 0,
-      "timeAgo": "7h ago",
-      "timeLabel": "7h ago",
-      "category": "MONETARY",
-      "horizon": "MEDIUM",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "“My wife stopped working outside the home in 1970.”"
-    },
-    {
-      "title": "A stock-market bottom could be forming — but the Fed remains a wild card",
-      "url": "https://www.marketwatch.com/story/a-stock-market-bottom-could-be-forming-but-the-fed-remains-a-wild-card-d777b6b8?mod=mw_rss_topstories",
-      "sources": [
-        "MarketWatch Top Stories"
-      ],
-      "publishedAt": "2026-11-29T14:00:00+00:00",
-      "daysAgo": 0,
-      "timeAgo": "13h ago",
-      "timeLabel": "13h ago",
-      "category": "MONETARY",
-      "horizon": "MEDIUM",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Stock-market rebounds tend to give way to lower lows if they happen while the Fed is raising interest rates."
-    },
-    {
-      "title": "My friends play ‘credit-card roulette’ to see who pays for dinner — but one ‘winner’ still Venmoed me afterward. Should I say something?",
-      "url": "https://www.marketwatch.com/story/my-friends-play-credit-card-roulette-to-see-who-pays-for-dinner-but-one-winner-still-venmoed-me-afterward-should-i-say-something-0a657eee?mod=mw_rss_topstories",
-      "sources": [
-        "MarketWatch Top Stories"
-      ],
-      "publishedAt": "2026-11-29T13:34:00+00:00",
-      "daysAgo": 0,
-      "timeAgo": "13h ago",
-      "timeLabel": "13h ago",
-      "category": "GEOPOLITICS",
-      "horizon": "SHORT",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "‘I was stunned! I’ve lost my fair share, and won my fair share, and truly believe it all evens out over time.’"
-    },
-    {
-      "title": "How to spot online shopping scams like ‘bogus boutiques’ and AI-generated product images",
-      "url": "https://www.marketwatch.com/story/how-to-spot-bogus-boutiques-and-other-black-friday-shopping-scams-86cc182d?mod=mw_rss_topstories",
-      "sources": [
-        "MarketWatch Top Stories"
-      ],
-      "publishedAt": "2026-11-29T12:36:00+00:00",
-      "daysAgo": 0,
-      "timeAgo": "14h ago",
-      "timeLabel": "14h ago",
-      "category": "MONETARY",
-      "horizon": "MEDIUM",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "AI tools have made it even easier for scammers to create fake storefronts and misleading product listings this holiday shopping season."
-    },
-    {
-      "title": "Salesforce earnings will give a status check on how software stocks are coping with AI turmoil",
-      "url": "https://www.marketwatch.com/story/salesforce-earnings-will-give-a-status-check-on-how-software-stocks-are-coping-with-ai-turmoil-fcd62871?mod=mw_rss_topstories",
-      "sources": [
-        "MarketWatch Top Stories"
-      ],
-      "publishedAt": "2026-11-29T12:26:00+00:00",
-      "daysAgo": 0,
-      "timeAgo": "14h ago",
-      "timeLabel": "14h ago",
-      "category": "GEOPOLITICS",
-      "horizon": "SHORT",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        },
-        {
-          "code": "CAD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "A good quarter from Adobe and Salesforce could show investors that the tech sector is about more than just artificial intelligence, analyst says."
-    },
-    {
-      "title": "United Fidelity Bank seized in biggest U.S. bank failure since 2024",
-      "url": "https://www.cnbc.com/2026/11/28/united-fidelity-bank-seized-in-biggest-us-bank-failure-since-2024.html",
+      "title": "AI is tackling one of healthcare’s least glamorous problems: The staff rota",
+      "url": "https://www.cnbc.com/2026/11/29/ai-hospital-staff-scheduling-paperwork.html",
       "sources": [
         "CNBC World & Geopolitics"
       ],
-      "publishedAt": "2026-11-28T22:28:03+00:00",
+      "publishedAt": "2026-11-29T06:00:02+00:00",
       "daysAgo": 1,
       "timeAgo": "1d ago",
       "timeLabel": "1d ago",
@@ -320,7 +294,7 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "The Federal Deposit Insurance Corp. said First Citizens Bank would take over all deposits and assets of Evansville, Indiana-based United Fidelity."
+      "summaryEn": "Health-tech companies and hospitals are using AI to build staff schedules and cut the time clinicians spend on paperwork."
     },
     {
       "title": "Even the price of toys is on the rise. How Americans are scaling back holiday plans",
@@ -351,9 +325,9 @@
         "ECB Press & Speeches"
       ],
       "publishedAt": "2026-11-27T14:00:00+00:00",
-      "daysAgo": 2,
-      "timeAgo": "2d ago",
-      "timeLabel": "2d ago",
+      "daysAgo": 3,
+      "timeAgo": "3d ago",
+      "timeLabel": "3d ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -373,9 +347,9 @@
         "ECB Press & Speeches"
       ],
       "publishedAt": "2026-11-27T09:00:00+00:00",
-      "daysAgo": 2,
-      "timeAgo": "2d ago",
-      "timeLabel": "2d ago",
+      "daysAgo": 3,
+      "timeAgo": "3d ago",
+      "timeLabel": "3d ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -395,9 +369,9 @@
         "CNBC Economy & Central Banks"
       ],
       "publishedAt": "2026-11-27T06:50:38+00:00",
-      "daysAgo": 2,
-      "timeAgo": "2d ago",
-      "timeLabel": "2d ago",
+      "daysAgo": 3,
+      "timeAgo": "3d ago",
+      "timeLabel": "3d ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -417,9 +391,9 @@
         "CNBC Economy & Central Banks"
       ],
       "publishedAt": "2026-11-27T06:09:51+00:00",
-      "daysAgo": 2,
-      "timeAgo": "2d ago",
-      "timeLabel": "2d ago",
+      "daysAgo": 3,
+      "timeAgo": "3d ago",
+      "timeLabel": "3d ago",
       "category": "GEOPOLITICS",
       "horizon": "SHORT",
       "impact": 8,
@@ -439,9 +413,9 @@
         "CNBC Economy & Central Banks"
       ],
       "publishedAt": "2026-11-26T12:46:55+00:00",
-      "daysAgo": 3,
-      "timeAgo": "3d ago",
-      "timeLabel": "3d ago",
+      "daysAgo": 4,
+      "timeAgo": "4d ago",
+      "timeLabel": "4d ago",
       "category": "GEOPOLITICS",
       "horizon": "SHORT",
       "impact": 8,
@@ -549,9 +523,9 @@
         "CNBC Economy & Central Banks"
       ],
       "publishedAt": "2026-11-25T14:18:45+00:00",
-      "daysAgo": 4,
-      "timeAgo": "4d ago",
-      "timeLabel": "4d ago",
+      "daysAgo": 5,
+      "timeAgo": "5d ago",
+      "timeLabel": "5d ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -571,9 +545,9 @@
         "ECB Press & Speeches"
       ],
       "publishedAt": "2026-11-25T10:00:00+00:00",
-      "daysAgo": 4,
-      "timeAgo": "4d ago",
-      "timeLabel": "4d ago",
+      "daysAgo": 5,
+      "timeAgo": "5d ago",
+      "timeLabel": "5d ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -637,9 +611,9 @@
         "CNBC Economy & Central Banks"
       ],
       "publishedAt": "2026-11-24T11:15:30+00:00",
-      "daysAgo": 5,
-      "timeAgo": "5d ago",
-      "timeLabel": "5d ago",
+      "daysAgo": 6,
+      "timeAgo": "6d ago",
+      "timeLabel": "6d ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -663,9 +637,9 @@
         "ECB Press & Speeches"
       ],
       "publishedAt": "2026-11-24T11:00:00+00:00",
-      "daysAgo": 5,
-      "timeAgo": "5d ago",
-      "timeLabel": "5d ago",
+      "daysAgo": 6,
+      "timeAgo": "6d ago",
+      "timeLabel": "6d ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -711,9 +685,9 @@
         "ECB Press & Speeches"
       ],
       "publishedAt": "2026-11-23T10:00:00+00:00",
-      "daysAgo": 6,
-      "timeAgo": "6d ago",
-      "timeLabel": "6d ago",
+      "daysAgo": 7,
+      "timeAgo": "7d ago",
+      "timeLabel": "7d ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -777,9 +751,9 @@
         "Federal Reserve Press"
       ],
       "publishedAt": "2026-11-20T15:00:00+00:00",
-      "daysAgo": 9,
-      "timeAgo": "9d ago",
-      "timeLabel": "9d ago",
+      "daysAgo": 10,
+      "timeAgo": "10d ago",
+      "timeLabel": "10d ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -791,6 +765,28 @@
         }
       ],
       "summaryEn": "Federal Reserve Board releases results from survey of senior financial officers at banks about their strategies and practices for managing reserve balances"
+    },
+    {
+      "title": "Christine Lagarde: Acting in time",
+      "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261120~e52bcc4db2.en.html",
+      "sources": [
+        "ECB Press & Speeches"
+      ],
+      "publishedAt": "2026-11-20T08:30:00+00:00",
+      "daysAgo": 10,
+      "timeAgo": "10d ago",
+      "timeLabel": "10d ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "EUR",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Live wire (ECB Press & Speeches): Christine Lagarde: Acting in time."
     }
   ]
 }
