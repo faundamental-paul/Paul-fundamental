@@ -1,17 +1,17 @@
 {
-  "updatedAt": "2026-12-04T13:40:12.887381+00:00",
+  "updatedAt": "2026-12-04T21:53:12.522763+00:00",
   "storyCount": 35,
   "stories": [
     {
-      "title": "U.S. payrolls unexpectedly fell by 6,000 in November; unemployment rate at 4%",
-      "url": "https://www.cnbc.com/2026/12/04/jobs-report-november-2026-.html",
+      "title": "Federal Reserve Board announces approval of application by First Bancorp",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/orders20261204a.htm",
       "sources": [
-        "CNBC World & Geopolitics"
+        "Federal Reserve Press"
       ],
-      "publishedAt": "2026-12-04T13:35:39+00:00",
+      "publishedAt": "2026-12-04T21:30:00+00:00",
       "daysAgo": 0,
-      "timeAgo": "4m ago",
-      "timeLabel": "4m ago",
+      "timeAgo": "23m ago",
+      "timeLabel": "23m ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -22,129 +22,81 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Nonfarm payrolls were expected to grow by 86,000 in November while the unemployment rate held at 4.1%, according to the Dow Jones consensus."
+      "summaryEn": "Federal Reserve Board announces approval of application by First Bancorp"
     },
     {
-      "title": "Bond yields are flashing the warning that preceded the 2008 crash and Japan’s real-estate bust, says Bank of America strategist",
-      "url": "https://www.marketwatch.com/story/what-the-swarm-of-interest-rate-hikes-gathering-on-the-horizon-means-for-the-stock-market-right-now-27d9ca68?mod=mw_rss_topstories",
-      "sources": [
-        "MarketWatch Top Stories"
-      ],
-      "publishedAt": "2026-12-04T13:31:00+00:00",
-      "daysAgo": 0,
-      "timeAgo": "9m ago",
-      "timeLabel": "9m ago",
-      "category": "GEOPOLITICS",
-      "horizon": "SHORT",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        },
-        {
-          "code": "JPY",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Michael Hartnett wants to see the Fed’s tightening cycle completed and positioning flushed out completely before pivoting to a bullish, pro-cyclical portfolio toward the end of the first half of the 2027."
-    },
-    {
-      "title": "Trump says he received phone call from Warsh ahead of Fed meeting",
-      "url": "https://www.cnbc.com/2026/12/03/trump-says-he-received-phone-call-from-warsh-ahead-of-fed-meeting.html",
-      "sources": [
-        "CNBC Economy & Central Banks"
-      ],
-      "publishedAt": "2026-12-04T13:25:44+00:00",
-      "daysAgo": 0,
-      "timeAgo": "14m ago",
-      "timeLabel": "14m ago",
-      "category": "GEOPOLITICS",
-      "horizon": "SHORT",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Trump said the pair discussed the economy and the labor market."
-    },
-    {
-      "title": "Why the Russian exclave of Kaliningrad is back in the spotlight as a NATO flashpoint",
-      "url": "https://www.cnbc.com/2026/12/04/kaliningrad-russia-nato-burnham-macron-call.html",
+      "title": "Business leaders warn AI boom could be leaving Black Americans behind",
+      "url": "https://www.cnbc.com/2026/12/04/ai-black-workers-jobs.html",
       "sources": [
         "CNBC World & Geopolitics"
       ],
-      "publishedAt": "2026-12-04T12:50:03+00:00",
+      "publishedAt": "2026-12-04T21:24:04+00:00",
       "daysAgo": 0,
-      "timeAgo": "50m ago",
-      "timeLabel": "50m ago",
+      "timeAgo": "29m ago",
+      "timeLabel": "29m ago",
+      "category": "GEOPOLITICS",
+      "horizon": "SHORT",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Business leaders expressed concern this week about the human impact of artificial intelligence, especially on minority communities."
+    },
+    {
+      "title": "TSMC adds $100 billion to Arizona chipmaking buildout ahead of Trump speech",
+      "url": "https://www.cnbc.com/2026/12/04/tsmc-arizona-groundbreaking-trump-su.html",
+      "sources": [
+        "CNBC World & Geopolitics"
+      ],
+      "publishedAt": "2026-12-04T21:08:17+00:00",
+      "daysAgo": 0,
+      "timeAgo": "44m ago",
+      "timeLabel": "44m ago",
+      "category": "GEOPOLITICS",
+      "horizon": "SHORT",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "President Donald Trump and U.S. Commerce Secretary Howard Lutnick spoke at TSMC groundbreaking after investment increased to $365 billion"
+    },
+    {
+      "title": "Treasury yields are falling Friday, but don’t blame the ugly jobs report",
+      "url": "https://www.marketwatch.com/story/treasury-yields-are-falling-friday-but-dont-blame-the-ugly-jobs-report-c0a06f11?mod=mw_rss_topstories",
+      "sources": [
+        "MarketWatch Top Stories"
+      ],
+      "publishedAt": "2026-12-04T21:07:00+00:00",
+      "daysAgo": 0,
+      "timeAgo": "46m ago",
+      "timeLabel": "46m ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
       "impactScore": 8,
       "currencyImpacts": [
         {
-          "code": "EUR",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Russia has accused European governments of discussing plans to blockade and potentially annex Kaliningrad."
-    },
-    {
-      "title": "Jensen Huang’s brutal congressional hearing was just the start for Nvidia. Here’s what comes next",
-      "url": "https://www.cnbc.com/2026/12/04/jensen-huang-hearing-nvidia-tech-download.html",
-      "sources": [
-        "CNBC World & Geopolitics"
-      ],
-      "publishedAt": "2026-12-04T12:26:31+00:00",
-      "daysAgo": 0,
-      "timeAgo": "1h ago",
-      "timeLabel": "1h ago",
-      "category": "GEOPOLITICS",
-      "horizon": "SHORT",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "EUR",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "The pressure is set to continue, with Commerce Secretary Howard Lutnick due to testify under oath before the Senate Banking Committee on Dec. 17."
-    },
-    {
-      "title": "Warren Buffett found 3 ‘magic beans’ to grow your wealth. I find them invaluable.",
-      "url": "https://www.marketwatch.com/story/i-found-three-magic-beans-to-grow-my-finances-warren-buffett-would-approve-1b53e22f?mod=mw_rss_topstories",
-      "sources": [
-        "MarketWatch Top Stories"
-      ],
-      "publishedAt": "2026-12-04T12:15:00+00:00",
-      "daysAgo": 0,
-      "timeAgo": "1h ago",
-      "timeLabel": "1h ago",
-      "category": "GEOPOLITICS",
-      "horizon": "SHORT",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
           "code": "USD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "The Oracle of Omaha famously liked fast food, but he took a slow approach to finance."
+      "summaryEn": "The recent selloff in the stock market “does some of the Fed’s tightening for it,” one portfolio manager said. “A soft payroll number does not.”"
     },
     {
-      "title": "Will home prices and mortgage rates fall next year? This is your 2027 real-estate playbook.",
-      "url": "https://www.marketwatch.com/story/will-home-prices-and-mortgage-rates-fall-in-2027-this-is-your-new-real-estate-playbook-046bb04a?mod=mw_rss_topstories",
+      "title": "Odds that Jensen Huang departs Nvidia again rise after congressional testimony",
+      "url": "https://www.cnbc.com/2026/12/04/odds-jensen-huang-departs-nvidia-again-rise-after-testimony.html",
       "sources": [
-        "MarketWatch Top Stories"
+        "CNBC World & Geopolitics"
       ],
-      "publishedAt": "2026-12-04T12:11:00+00:00",
+      "publishedAt": "2026-12-04T20:45:30+00:00",
       "daysAgo": 0,
       "timeAgo": "1h ago",
       "timeLabel": "1h ago",
@@ -158,20 +110,20 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Most experts expect housing-market conditions to improve in 2027, but buyers and sellers will continue to face some familiar pressures."
+      "summaryEn": "Huang faced tough questions from both sides of the aisle over his relationship with former Megaspeed executive Alice Huang."
     },
     {
-      "title": "Don’t know how to respond to recent stock market swings? Here’s what most investors do.",
-      "url": "https://www.marketwatch.com/story/this-is-the-most-common-move-investors-make-when-the-stock-markets-swing-86bcba00?mod=mw_rss_topstories",
+      "title": "Oracle shares sink toward their worst year since 2001 as debt fears mount",
+      "url": "https://www.marketwatch.com/story/oracle-shares-sink-toward-their-worst-year-since-2001-as-debt-fears-mount-caa58e20?mod=mw_rss_topstories",
       "sources": [
         "MarketWatch Top Stories"
       ],
-      "publishedAt": "2026-12-04T12:10:00+00:00",
+      "publishedAt": "2026-12-04T20:16:00+00:00",
       "daysAgo": 0,
       "timeAgo": "1h ago",
       "timeLabel": "1h ago",
-      "category": "MONETARY",
-      "horizon": "MEDIUM",
+      "category": "GEOPOLITICS",
+      "horizon": "SHORT",
       "impact": 8,
       "impactScore": 8,
       "currencyImpacts": [
@@ -180,15 +132,15 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Investors have kept a close eye on their portfolios this year, with 24% monitoring their investments daily — double last year’s rate, a Fidelity survey finds."
+      "summaryEn": "Fresh questions about OpenAI’s growth trajectory are hanging over Oracle’s stock and credit markets."
     },
     {
-      "title": "Five staff at Russian nuclear arms research facility killed in unspecified incident",
-      "url": "https://www.cnbc.com/2026/12/04/five-staff-at-russian-nuclear-arms-research-facility-killed-in-unspecified-incident.html",
+      "title": "‘We live on a pension and Social Security’: My wife and I are financially secure, but we’re afraid to touch our nest egg. What’s wrong with us?",
+      "url": "https://www.marketwatch.com/story/we-have-4-000-a-month-in-interest-we-dont-even-touch-im-66-and-financially-secure-why-is-it-so-hard-to-spend-money-af7e04f1?mod=mw_rss_topstories",
       "sources": [
-        "CNBC World & Geopolitics"
+        "MarketWatch Top Stories"
       ],
-      "publishedAt": "2026-12-04T10:46:12+00:00",
+      "publishedAt": "2026-12-04T19:15:00+00:00",
       "daysAgo": 0,
       "timeAgo": "2h ago",
       "timeLabel": "2h ago",
@@ -202,18 +154,40 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "The incident occurred on Thursday evening at the Russian Federal Nuclear Centre, which is located in Sarov."
+      "summaryEn": "“Combined, our accounts generate about $4,000 a month in bond and money-market interest.”"
     },
     {
-      "title": "Indonesia’s sovereign wealth fund courts global investors across strategic sectors",
-      "url": "https://www.cnbc.com/2026/12/04/indonesia-sovereign-wealth-fund-investment.html",
+      "title": "Why the Russian exclave of Kaliningrad is back in the spotlight as a NATO flashpoint",
+      "url": "https://www.cnbc.com/2026/12/04/kaliningrad-russia-nato-burnham-macron-call.html",
       "sources": [
         "CNBC World & Geopolitics"
       ],
-      "publishedAt": "2026-12-04T08:38:40+00:00",
+      "publishedAt": "2026-12-04T16:56:13+00:00",
       "daysAgo": 0,
-      "timeAgo": "5h ago",
-      "timeLabel": "5h ago",
+      "timeAgo": "4h ago",
+      "timeLabel": "4h ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "EUR",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Russia has accused European governments of discussing plans to blockade and potentially annex Kaliningrad."
+    },
+    {
+      "title": "Jobs market hits the brakes with 'shocking' 6,000 drop in November, clouding the picture for the Fed",
+      "url": "https://www.cnbc.com/2026/12/04/jobs-report-november-2026-.html",
+      "sources": [
+        "CNBC Economy & Central Banks"
+      ],
+      "publishedAt": "2026-12-04T15:52:20+00:00",
+      "daysAgo": 0,
+      "timeAgo": "6h ago",
+      "timeLabel": "6h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -224,7 +198,99 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Indonesia's sovereign wealth fund Danantara is in talks over $20 billion worth of digital infrastructure projects, an executive told CNBC."
+      "summaryEn": "The new payroll numbers counter earlier signs of labor market stability, though the unemployment rate edged lower."
+    },
+    {
+      "title": "World economy’s ‘buffers wearing thin’ as OECD warns AI sell-off could hamper global growth",
+      "url": "https://www.cnbc.com/2026/12/04/oecd-growth-forecast-ai-sell-off.html",
+      "sources": [
+        "CNBC Economy & Central Banks"
+      ],
+      "publishedAt": "2026-12-04T13:57:27+00:00",
+      "daysAgo": 0,
+      "timeAgo": "7h ago",
+      "timeLabel": "7h ago",
+      "category": "GEOPOLITICS",
+      "horizon": "SHORT",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "The OECD raised its global growth forecast Friday, but warned inflation, high debt and financial market risks could test an increasingly thin economic cushion."
+    },
+    {
+      "title": "Sen. Kevin Cramer says Nvidia CEO Jensen Huang is ‘too cozy’ with China",
+      "url": "https://www.cnbc.com/2026/12/04/kevin-cramer-jensen-huang-china-chip-risks.html",
+      "sources": [
+        "CNBC World & Geopolitics"
+      ],
+      "publishedAt": "2026-12-04T13:39:52+00:00",
+      "daysAgo": 0,
+      "timeAgo": "8h ago",
+      "timeLabel": "8h ago",
+      "category": "GEOPOLITICS",
+      "horizon": "SHORT",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        },
+        {
+          "code": "AUD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Sen. Kevin Cramer told CNBC that Nvidia CEO Jensen Huang downplayed the risks of doing business with China, as lawmakers scrutinize U.S. chip export controls."
+    },
+    {
+      "title": "Trump says he received phone call from Warsh ahead of Fed meeting",
+      "url": "https://www.cnbc.com/2026/12/03/trump-says-he-received-phone-call-from-warsh-ahead-of-fed-meeting.html",
+      "sources": [
+        "CNBC Economy & Central Banks"
+      ],
+      "publishedAt": "2026-12-04T13:25:44+00:00",
+      "daysAgo": 0,
+      "timeAgo": "8h ago",
+      "timeLabel": "8h ago",
+      "category": "GEOPOLITICS",
+      "horizon": "SHORT",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Trump said the pair discussed the economy and the labor market."
+    },
+    {
+      "title": "Jensen Huang’s brutal congressional hearing was just the start for Nvidia. Here’s what comes next",
+      "url": "https://www.cnbc.com/2026/12/04/jensen-huang-hearing-nvidia-tech-download.html",
+      "sources": [
+        "CNBC World & Geopolitics"
+      ],
+      "publishedAt": "2026-12-04T12:26:31+00:00",
+      "daysAgo": 0,
+      "timeAgo": "9h ago",
+      "timeLabel": "9h ago",
+      "category": "GEOPOLITICS",
+      "horizon": "SHORT",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "EUR",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "The pressure is set to continue, with Commerce Secretary Howard Lutnick due to testify under oath before the Senate Banking Committee on Dec. 17."
     },
     {
       "title": "Boris Vujčić: The AI opportunity for the euro area and the ECB",
@@ -234,8 +300,8 @@
       ],
       "publishedAt": "2026-12-04T08:15:00+00:00",
       "daysAgo": 0,
-      "timeAgo": "5h ago",
-      "timeLabel": "5h ago",
+      "timeAgo": "13h ago",
+      "timeLabel": "13h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -249,28 +315,6 @@
       "summaryEn": "Live wire (ECB Press & Speeches): Boris Vujčić: The AI opportunity for the euro area and the ECB."
     },
     {
-      "title": "U.S. soldiers' accounts reportedly dispute Army findings on deadly Iranian drone strike in Kuwait",
-      "url": "https://www.cnbc.com/2026/12/04/iran-war-trump-hormuz-oil-.html",
-      "sources": [
-        "CNBC World & Geopolitics"
-      ],
-      "publishedAt": "2026-12-04T06:57:20+00:00",
-      "daysAgo": 0,
-      "timeAgo": "6h ago",
-      "timeLabel": "6h ago",
-      "category": "GEOPOLITICS",
-      "horizon": "SHORT",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "U.S. soldiers who survived Iranian attacks described poor military defense and chaotic medical response, contrasting with the Army's claim it did all it could."
-    },
-    {
       "title": "India’s central bank hikes rates by a sharper-than-expected 50 basis points as inflation risks rise",
       "url": "https://www.cnbc.com/2026/12/04/rbi-india-rates-economy-inflation.html",
       "sources": [
@@ -278,8 +322,8 @@
       ],
       "publishedAt": "2026-12-04T06:03:37+00:00",
       "daysAgo": 0,
-      "timeAgo": "7h ago",
-      "timeLabel": "7h ago",
+      "timeAgo": "15h ago",
+      "timeLabel": "15h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -293,59 +337,15 @@
       "summaryEn": "India's retail inflation in October reached 6.09%, and several economists expect it to remain elevated at this level till mid-2027."
     },
     {
-      "title": "Traders are placing multimillion-dollar bets on a year-end stock market melt-up, Susquehanna says",
-      "url": "https://www.cnbc.com/2026/12/04/traders-bets-stock-market-gains-susquehanna.html",
-      "sources": [
-        "CNBC World & Geopolitics"
-      ],
-      "publishedAt": "2026-12-04T04:57:36+00:00",
-      "daysAgo": 0,
-      "timeAgo": "8h ago",
-      "timeLabel": "8h ago",
-      "category": "MONETARY",
-      "horizon": "MEDIUM",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Options traders are piling into bullish bets on U.S. equities, positioning for a year-end rally as underinvested hedge funds may scramble to catch up."
-    },
-    {
-      "title": "Anthropic to join Nasdaq-100 Index under fast-entry rules for newly listed companies",
-      "url": "https://www.cnbc.com/2026/12/03/anthropic-will-join-the-nasdaq-100-on-dec-21.html",
-      "sources": [
-        "CNBC World & Geopolitics"
-      ],
-      "publishedAt": "2026-12-04T01:49:17+00:00",
-      "daysAgo": 0,
-      "timeAgo": "11h ago",
-      "timeLabel": "11h ago",
-      "category": "MONETARY",
-      "horizon": "MEDIUM",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Anthropic will join the Nasdaq-100 Index in December under an accelerated inclusion process for newly listed companies, Nasdaq said."
-    },
-    {
       "title": "Nvidia’s chips helped train a Chinese satellite’s AI. Then Iran used it to attack the U.S.",
       "url": "https://www.cnbc.com/2026/12/03/nvidia-china-iran-satellite-attack.html",
       "sources": [
         "CNBC World & Geopolitics"
       ],
       "publishedAt": "2026-12-03T18:01:31+00:00",
-      "daysAgo": 0,
-      "timeAgo": "19h ago",
-      "timeLabel": "19h ago",
+      "daysAgo": 1,
+      "timeAgo": "1d ago",
+      "timeLabel": "1d ago",
       "category": "GEOPOLITICS",
       "horizon": "SHORT",
       "impact": 8,
@@ -365,9 +365,9 @@
         "ECB Press & Speeches"
       ],
       "publishedAt": "2026-12-02T15:00:00+00:00",
-      "daysAgo": 1,
-      "timeAgo": "1d ago",
-      "timeLabel": "1d ago",
+      "daysAgo": 2,
+      "timeAgo": "2d ago",
+      "timeLabel": "2d ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -479,9 +479,9 @@
         "Federal Reserve Press"
       ],
       "publishedAt": "2026-12-01T21:00:00+00:00",
-      "daysAgo": 2,
-      "timeAgo": "2d ago",
-      "timeLabel": "2d ago",
+      "daysAgo": 3,
+      "timeAgo": "3d ago",
+      "timeLabel": "3d ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -549,9 +549,9 @@
         "ECB Press & Speeches"
       ],
       "publishedAt": "2026-11-30T14:30:00+00:00",
-      "daysAgo": 3,
-      "timeAgo": "3d ago",
-      "timeLabel": "3d ago",
+      "daysAgo": 4,
+      "timeAgo": "4d ago",
+      "timeLabel": "4d ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -619,9 +619,9 @@
         "ECB Press & Speeches"
       ],
       "publishedAt": "2026-11-27T14:00:00+00:00",
-      "daysAgo": 6,
-      "timeAgo": "6d ago",
-      "timeLabel": "6d ago",
+      "daysAgo": 7,
+      "timeAgo": "7d ago",
+      "timeLabel": "7d ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -723,17 +723,17 @@
       "summaryEn": "The U.S. planned a fresh tariff salvo on 14 trading partners, while offering some countries lower rates if they secure trade deals with Washington."
     },
     {
-      "title": "Liesman: Why Greenspan could bet on productivity — and Warsh needs to hike",
-      "url": "https://www.cnbc.com/2026/11/25/kevin-warsh-greenspan-fed-rates-ai-inflation.html",
+      "title": "Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125b.htm",
       "sources": [
-        "CNBC Economy & Central Banks"
+        "Federal Reserve Press"
       ],
-      "publishedAt": "2026-11-25T21:56:43+00:00",
-      "daysAgo": 8,
-      "timeAgo": "8d ago",
-      "timeLabel": "8d ago",
-      "category": "GEOPOLITICS",
-      "horizon": "SHORT",
+      "publishedAt": "2026-11-25T20:00:00+00:00",
+      "daysAgo": 9,
+      "timeAgo": "9d ago",
+      "timeLabel": "9d ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
       "impact": 8,
       "impactScore": 8,
       "currencyImpacts": [
@@ -742,7 +742,7 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Alan Greenspan famously held the line on interest rates because he believed in the productivity promise of the internet boom. Why can't Kevin Warsh do the same?"
+      "summaryEn": "Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions"
     },
     {
       "title": "Agencies announce dollar thresholds for smaller loan exemption from appraisal requirements for higher-priced mortgage loans",
@@ -751,9 +751,9 @@
         "Federal Reserve Press"
       ],
       "publishedAt": "2026-11-25T20:00:00+00:00",
-      "daysAgo": 8,
-      "timeAgo": "8d ago",
-      "timeLabel": "8d ago",
+      "daysAgo": 9,
+      "timeAgo": "9d ago",
+      "timeLabel": "9d ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -767,26 +767,26 @@
       "summaryEn": "Agencies announce dollar thresholds for smaller loan exemption from appraisal requirements for higher-priced mortgage loans"
     },
     {
-      "title": "Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions",
-      "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125b.htm",
+      "title": "ECB and Sveriges Riksbank conclude agreement for Sweden to join T2",
+      "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261125_1~6333a90f3a.en.html",
       "sources": [
-        "Federal Reserve Press"
+        "ECB Press & Speeches"
       ],
-      "publishedAt": "2026-11-25T20:00:00+00:00",
-      "daysAgo": 8,
-      "timeAgo": "8d ago",
-      "timeLabel": "8d ago",
+      "publishedAt": "2026-11-25T17:30:00+00:00",
+      "daysAgo": 9,
+      "timeAgo": "9d ago",
+      "timeLabel": "9d ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
       "impactScore": 8,
       "currencyImpacts": [
         {
-          "code": "USD",
+          "code": "EUR",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions"
+      "summaryEn": "Live wire (ECB Press & Speeches): ECB and Sveriges Riksbank conclude agreement for Sweden to join T2."
     }
   ]
 }
