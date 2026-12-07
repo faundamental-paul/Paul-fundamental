@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T11:40:22.735619+00:00",
+  "updatedAt": "2026-12-07T11:46:08.138706+00:00",
   "aiPowered": false,
   "regime": "RISK-OFF",
   "currencyProfiles": {},
@@ -8,7 +8,7 @@
       "bankCode": "FED",
       "bankName": "Federal Reserve",
       "slug": "fed",
-      "nextMeetingDate": "Sync Error",
+      "nextMeetingDate": "Awaiting Live Sync",
       "currentRatePct": 0.0,
       "stepBps": 25.0,
       "nextMeetingAction": "HOLD",
@@ -23,7 +23,7 @@
       "bankCode": "ECB",
       "bankName": "European Central Bank",
       "slug": "ecb",
-      "nextMeetingDate": "Sync Error",
+      "nextMeetingDate": "Awaiting Live Sync",
       "currentRatePct": 0.0,
       "stepBps": 25.0,
       "nextMeetingAction": "HOLD",
@@ -38,7 +38,7 @@
       "bankCode": "BOE",
       "bankName": "Bank of England",
       "slug": "boe",
-      "nextMeetingDate": "Sync Error",
+      "nextMeetingDate": "Awaiting Live Sync",
       "currentRatePct": 0.0,
       "stepBps": 25.0,
       "nextMeetingAction": "HOLD",
@@ -53,7 +53,7 @@
       "bankCode": "BOJ",
       "bankName": "Bank of Japan",
       "slug": "boj",
-      "nextMeetingDate": "Sync Error",
+      "nextMeetingDate": "Awaiting Live Sync",
       "currentRatePct": 0.0,
       "stepBps": 25.0,
       "nextMeetingAction": "HOLD",
@@ -68,7 +68,7 @@
       "bankCode": "SNB",
       "bankName": "Swiss National Bank",
       "slug": "snb",
-      "nextMeetingDate": "Sync Error",
+      "nextMeetingDate": "Awaiting Live Sync",
       "currentRatePct": 0.0,
       "stepBps": 25.0,
       "nextMeetingAction": "HOLD",
@@ -83,7 +83,7 @@
       "bankCode": "RBA",
       "bankName": "Reserve Bank of Australia",
       "slug": "rba",
-      "nextMeetingDate": "Sync Error",
+      "nextMeetingDate": "Awaiting Live Sync",
       "currentRatePct": 0.0,
       "stepBps": 25.0,
       "nextMeetingAction": "HOLD",
@@ -98,7 +98,7 @@
       "bankCode": "RBNZ",
       "bankName": "Reserve Bank of New Zealand",
       "slug": "rbnz",
-      "nextMeetingDate": "Sync Error",
+      "nextMeetingDate": "Awaiting Live Sync",
       "currentRatePct": 0.0,
       "stepBps": 25.0,
       "nextMeetingAction": "HOLD",
@@ -113,7 +113,7 @@
       "bankCode": "BOC",
       "bankName": "Bank of Canada",
       "slug": "boc",
-      "nextMeetingDate": "Sync Error",
+      "nextMeetingDate": "Awaiting Live Sync",
       "currentRatePct": 0.0,
       "stepBps": 25.0,
       "nextMeetingAction": "HOLD",
@@ -912,7 +912,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-12-07T11:40:24.441072+00:00",
+      "publishedAt": "2026-12-07T11:46:09.992276+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -934,7 +934,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-12-07T11:40:24.441032+00:00",
+      "publishedAt": "2026-12-07T11:46:09.992236+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -960,7 +960,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-12-07T11:40:24.440994+00:00",
+      "publishedAt": "2026-12-07T11:46:09.992198+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -982,7 +982,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-12-07T11:40:24.440952+00:00",
+      "publishedAt": "2026-12-07T11:46:09.992153+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -1004,7 +1004,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-12-07T11:40:24.440909+00:00",
+      "publishedAt": "2026-12-07T11:46:09.992109+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -1026,7 +1026,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-12-07T11:40:24.440870+00:00",
+      "publishedAt": "2026-12-07T11:46:09.992068+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -1048,7 +1048,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-12-07T11:40:24.440819+00:00",
+      "publishedAt": "2026-12-07T11:46:09.992015+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -1074,7 +1074,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-12-07T11:40:24.440768+00:00",
+      "publishedAt": "2026-12-07T11:46:09.991959+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -1096,7 +1096,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-12-07T11:40:24.440715+00:00",
+      "publishedAt": "2026-12-07T11:46:09.991872+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -1118,7 +1118,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-12-07T11:40:24.440634+00:00",
+      "publishedAt": "2026-12-07T11:46:09.991788+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -1142,8 +1142,8 @@
       ],
       "publishedAt": "2026-12-07T11:38:17+00:00",
       "daysAgo": 0,
-      "timeAgo": "2m ago",
-      "timeLabel": "2m ago",
+      "timeAgo": "7m ago",
+      "timeLabel": "7m ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -1164,8 +1164,8 @@
       ],
       "publishedAt": "2026-12-07T11:33:33+00:00",
       "daysAgo": 0,
-      "timeAgo": "6m ago",
-      "timeLabel": "6m ago",
+      "timeAgo": "12m ago",
+      "timeLabel": "12m ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -1186,8 +1186,8 @@
       ],
       "publishedAt": "2026-12-07T11:26:43+00:00",
       "daysAgo": 0,
-      "timeAgo": "13m ago",
-      "timeLabel": "13m ago",
+      "timeAgo": "19m ago",
+      "timeLabel": "19m ago",
       "category": "GEOPOLITICS",
       "horizon": "SHORT",
       "impact": 8,
@@ -1208,8 +1208,8 @@
       ],
       "publishedAt": "2026-12-07T11:26:02+00:00",
       "daysAgo": 0,
-      "timeAgo": "14m ago",
-      "timeLabel": "14m ago",
+      "timeAgo": "20m ago",
+      "timeLabel": "20m ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -1223,6 +1223,28 @@
       "summaryEn": "The Economic Cost of Bringing Inflation Back to Target&nbsp;&nbsp;International Banker"
     },
     {
+      "title": "Pentagon to drop the term ‘friendly fire’ after ‘incorrect targeting’ of US fighter jet near strait of Hormuz – US politics live - The Guardian",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNSUdOR0lpQ3h0Q01fT0p0Y0M1Zi1QZHlVaktlZEZ1RkNVX1JxTExlOHp4ZDQ0T2RWUGFWWmRCQXh6R3cxblYxc1V6R09mbEgwM1czdE1sNVV3cXYtTkxoWGM2cGVIY2RrTjJNcm1NNnlNTnp2dmVWM0dZNElJQVZ6OHJDU0E0OF92Zm9QMGhNVDcwMW5rOWRaY2F3dzRwRzIycEc3VktMeElBMG40TWEzMUpvQQ?oc=5",
+      "sources": [
+        "Google News Geopolitics & Oil (Live)"
+      ],
+      "publishedAt": "2026-12-07T11:19:08+00:00",
+      "daysAgo": 0,
+      "timeAgo": "27m ago",
+      "timeLabel": "27m ago",
+      "category": "GEOPOLITICS",
+      "horizon": "SHORT",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Pentagon to drop the term ‘friendly fire’ after ‘incorrect targeting’ of US fighter jet near strait of Hormuz – US politics live&nbsp;&nbsp;The Guardian"
+    },
+    {
       "title": "Fed Decision and US Inflation Data Put Dollar in Focus: Sterling Update - FrenchEntrée",
       "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQRy1jNHNQbjJaQzBEaFNtTXF4bmExY1VJMkx1bU1lQVEyN2c2c3hfME5KWVg3X3RDWmJMd2pVWWZKbnczSXlyRGxnYzdUOFU0dzNUMnJUVUNwdUVaZ2NzZ0NWWk1FVVkxZFpjRjVLVjVtSEExUzVqakc4MnUtV1M5a05sQmxPYnRUSjJ2UGhNOEtYcU90R0JJYno2M2Z6TzY4ekdXUVZCenhUUVFlenJZamNKdThDTFpzWkNiZktFd3hMUzJk?oc=5",
       "sources": [
@@ -1230,8 +1252,8 @@
       ],
       "publishedAt": "2026-12-07T11:15:32+00:00",
       "daysAgo": 0,
-      "timeAgo": "24m ago",
-      "timeLabel": "24m ago",
+      "timeAgo": "30m ago",
+      "timeLabel": "30m ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -1249,15 +1271,15 @@
       "summaryEn": "Fed Decision and US Inflation Data Put Dollar in Focus: Sterling Update&nbsp;&nbsp;FrenchEntrée"
     },
     {
-      "title": "Chile Prices Rise More Than Forecast Before Key Interest Rate Decision - Bloomberg",
+      "title": "Chile Prices Rise More Than Forecast Before Key Rate Decision - Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNVnppa21FLU80NkZidXlfeWw0SE5abDdOTmJyNHdnd3FvbEZLTklfbTh2alQzMFExYTFDSDZpQlU1bjRnOV9wblpYaFU4UHhZaWRXbmFVTzhLdlNvVmExMHJtU2J4a1pkM2FSVUhBRnZzUjkyeUh3eFAwR09PaGtLR01zN2Z3eW5TMFZOWFRCT0YzY3gwTzNYUVRYYzZVQXlqUURUU21NcHJMa2l3YnlGRE1B?oc=5",
       "sources": [
         "Google News Geopolitics & Oil (Live)"
       ],
       "publishedAt": "2026-12-07T11:15:15+00:00",
       "daysAgo": 0,
-      "timeAgo": "25m ago",
-      "timeLabel": "25m ago",
+      "timeAgo": "30m ago",
+      "timeLabel": "30m ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -1268,7 +1290,7 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Chile Prices Rise More Than Forecast Before Key Interest Rate Decision&nbsp;&nbsp;Bloomberg"
+      "summaryEn": "Chile Prices Rise More Than Forecast Before Key Rate Decision&nbsp;&nbsp;Bloomberg"
     },
     {
       "title": "Wall Street is no longer going to sleep. What does that mean for global investors?",
@@ -1278,8 +1300,8 @@
       ],
       "publishedAt": "2026-12-07T11:12:41+00:00",
       "daysAgo": 0,
-      "timeAgo": "27m ago",
-      "timeLabel": "27m ago",
+      "timeAgo": "33m ago",
+      "timeLabel": "33m ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -1300,8 +1322,8 @@
       ],
       "publishedAt": "2026-12-07T11:08:31+00:00",
       "daysAgo": 0,
-      "timeAgo": "31m ago",
-      "timeLabel": "31m ago",
+      "timeAgo": "37m ago",
+      "timeLabel": "37m ago",
       "category": "GEOPOLITICS",
       "horizon": "SHORT",
       "impact": 8,
@@ -1326,8 +1348,8 @@
       ],
       "publishedAt": "2026-12-07T11:01:32+00:00",
       "daysAgo": 0,
-      "timeAgo": "38m ago",
-      "timeLabel": "38m ago",
+      "timeAgo": "44m ago",
+      "timeLabel": "44m ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -1348,8 +1370,8 @@
       ],
       "publishedAt": "2026-12-07T11:01:00+00:00",
       "daysAgo": 0,
-      "timeAgo": "39m ago",
-      "timeLabel": "39m ago",
+      "timeAgo": "45m ago",
+      "timeLabel": "45m ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -1370,8 +1392,8 @@
       ],
       "publishedAt": "2026-12-07T11:00:16+00:00",
       "daysAgo": 0,
-      "timeAgo": "40m ago",
-      "timeLabel": "40m ago",
+      "timeAgo": "45m ago",
+      "timeLabel": "45m ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -1385,28 +1407,6 @@
       "summaryEn": "Market Minute: Financial conditions tighten but not enough to tame inflation&nbsp;&nbsp;The Real Economy Blog"
     },
     {
-      "title": "Crude oil continues to consolidate amid lack of major Middle East developments. What's next? - investingLive",
-      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQMWFXTWQ2UzM3S1c3OFkxaXZhOEJYN3hyM2pSQVhRZnVxQ2ZLSWhXQmRhMGh2ZEtHbmpuX0R3MnRNVWFHLXlIQmpnZk1oQWtNZ19wUUpRWFJScFZ6VFZ2RW4wWmV5Q0V3MnhKMkE0VGw5R05Vd2ljS29wZ3phbUF3STZ0YUxVUkhUN2ZSZTE4Xzc3dlVYWWRhMGRJZFFJQXA3aHRnaERmNFA2aVlnRXpSSGp6Nm1EZFVRRkF4a0txaWR1UVlvNEtSQQ?oc=5",
-      "sources": [
-        "Google News Geopolitics & Oil (Live)"
-      ],
-      "publishedAt": "2026-12-07T10:46:40+00:00",
-      "daysAgo": 0,
-      "timeAgo": "53m ago",
-      "timeLabel": "53m ago",
-      "category": "GEOPOLITICS",
-      "horizon": "SHORT",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "CAD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Crude oil continues to consolidate amid lack of major Middle East developments. What's next?&nbsp;&nbsp;investingLive"
-    },
-    {
       "title": "Inside the Federal Reserve’s interest rate dilemma - The Times",
       "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQTGpxZnFUNzU1aEtyUXpyRXpKUkViMVR6QkVPNl9nd3AySHZreTBiczIycTdvOGVGNEpwdkt3Mm9GOGRqVFJoWGVJam5pVEp5TS02YXpBMWZGR0h5ekNUSnhmcGF5X1BjTXJoLTRNYTQydk1relZiV2RrZ3dHSi1CdlVPXzhmMjU1T09XOWhhem82M202d3VWODVmdy1VZFpCVXVNRmc5T3FGM2c?oc=5",
       "sources": [
@@ -1415,8 +1415,8 @@
       ],
       "publishedAt": "2026-12-07T10:42:30+00:00",
       "daysAgo": 0,
-      "timeAgo": "57m ago",
-      "timeLabel": "57m ago",
+      "timeAgo": "1h ago",
+      "timeLabel": "1h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -1437,8 +1437,8 @@
       ],
       "publishedAt": "2026-12-07T10:41:06+00:00",
       "daysAgo": 0,
-      "timeAgo": "59m ago",
-      "timeLabel": "59m ago",
+      "timeAgo": "1h ago",
+      "timeLabel": "1h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -1753,8 +1753,8 @@
       ],
       "publishedAt": "2026-12-07T09:41:26+00:00",
       "daysAgo": 0,
-      "timeAgo": "1h ago",
-      "timeLabel": "1h ago",
+      "timeAgo": "2h ago",
+      "timeLabel": "2h ago",
       "category": "GEOPOLITICS",
       "horizon": "SHORT",
       "impact": 8,
