@@ -155,11 +155,11 @@ def load_previous_state():
             return {
                 "regime": old_data.get("regime", "RISK-OFF"),
                 "profiles": old_data.get("currencyProfiles", {}) if isinstance(old_data.get("currencyProfiles"), dict) else {},
-                "rateProbability": old_data.get("rateProbability", {}) if isinstance(old_data.get("rateProbability"), dict) else {},
                 "rateHistory": old_data.get("rateHistory", {}) if isinstance(old_data.get("rateHistory"), dict) else {}
             }
     except Exception as exc:
         print(f"Previous state load note: {exc}")
+    return {"regime": "RISK-OFF", "profiles": {}, "rateHistory": {}}
     return {"regime": "RISK-OFF", "profiles": {}, "rateProbability": {}, "rateHistory": {}}
 
 
@@ -228,8 +228,9 @@ def generate_ai_currency_profiles(stories, prev_state=None):
 
 
 def scrape_rateprobability_html(slug):
-    # Fetch rendered market-implied rate table from rateprobability.com via Jina Reader + direct fallback
+    # Try direct API/data endpoints and rendered reader for rateprobability.com
     urls = [
+        f"https://r.jina.ai/http://rateprobability.com/{slug}",
         f"https://r.jina.ai/https://rateprobability.com/{slug}",
         f"https://rateprobability.com/{slug}"
     ]
@@ -239,22 +240,72 @@ def scrape_rateprobability_html(slug):
                 url,
                 headers={
                     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-                    "Accept": "text/plain, text/html, */*"
+                    "Accept": "text/plain, text/html, application/json, */*"
                 }
             )
             with urllib.request.urlopen(req, timeout=15) as resp:
                 raw_text = resp.read().decode("utf-8", errors="ignore")
             text = re.sub(r"<[^>]+>", " ", raw_text)
             text = re.sub(r"\s+", " ", text).strip()
-            if len(text) > 300 and any(k in text for k in ["Next Meeting", "Implied Rate", "12-Month", "Target", "HIKE", "CUT"]):
-                return text[:5000]
+            if len(text) > 250 and "Just a moment" not in text and any(k in text for k in ["Next Meeting", "Implied Rate", "12-Month", "Target", "HIKE", "CUT", "bps"]):
+                return text[:4500]
         except Exception as exc:
             print(f"rateprobability.com/{slug} fetch note ({url}): {exc}")
     return ""
 
 
+def fetch_single_bank_rate(api_key, code, meta, scraped_text):
+    prompt = (
+        f"Find the EXACT current market-implied central bank interest rate probabilities for {meta['bankName']} ({meta['bankCode']} - {code}) "
+        f"as shown on rateprobability.com/{meta['slug']} and OIS / STIR futures today.\n"
+        "Search specifically for the current policy rate, next meeting date, next meeting probability (%), next meeting expected bps move, "
+        "12-month outlook bps & number of hikes/cuts, and upcoming policy meetings.\n"
+        "Return ONLY raw JSON (no markdown fences) with this exact schema:\n"
+        '{"nextMeetingDate":"Dec 09, 2026","currentRatePct":3.88,"stepBps":25.0,"nextMeetingAction":"HIKE or CUT","nextMeetingProbPct":85.0,"nextMeetingBps":21.2,"outlook12mBps":50.0,"outlook12mMoves":2.0,"meetings":[{"date":"Dec 09, 2026","impliedRatePct":4.13,"probPct":85.0,"cumMoves":0.85,"deltaBps":21.2}]}\n\n'
+        f"Scraped text from rateprobability.com/{meta['slug']} (if available):\n{scraped_text or 'Not available — use live Google Search grounding for rateprobability.com/' + meta['slug'] + ' and OIS futures.'}"
+    )
+
+    body = json.dumps({
+        "contents": [{"parts": [{"text": prompt}]}],
+        "tools": [{"google_search": {}}],
+        "generationConfig": {"temperature": 0.0}
+    }).encode("utf-8")
+
+    for model in ["gemini-2.5-flash", "gemini-2.0-flash"]:
+        try:
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+            req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                raw = json.loads(resp.read().decode("utf-8"))
+
+            text_out = raw["candidates"][0]["content"]["parts"][0]["text"].strip()
+            match = re.search(r"\{.*\}", text_out, re.DOTALL)
+            if match:
+                text_out = match.group(0)
+            upd = json.loads(text_out)
+            if isinstance(upd, dict) and isinstance(upd.get("meetings"), list) and len(upd["meetings"]) > 0:
+                return {
+                    "bankCode": meta["bankCode"],
+                    "bankName": meta["bankName"],
+                    "slug": meta["slug"],
+                    "nextMeetingDate": str(upd.get("nextMeetingDate", "")),
+                    "currentRatePct": float(upd.get("currentRatePct", 0.0)),
+                    "stepBps": float(upd.get("stepBps", 25.0)),
+                    "nextMeetingAction": str(upd.get("nextMeetingAction", "HIKE")).upper(),
+                    "nextMeetingProbPct": float(upd.get("nextMeetingProbPct", 0.0)),
+                    "nextMeetingBps": float(upd.get("nextMeetingBps", 0.0)),
+                    "outlook12mBps": float(upd.get("outlook12mBps", 0.0)),
+                    "outlook12mMoves": float(upd.get("outlook12mMoves", 0.0)),
+                    "source": f"rateprobability.com/{meta['slug']} (Live Grounded)",
+                    "meetings": upd["meetings"]
+                }
+        except Exception as exc:
+            print(f"{code} ({meta['bankCode']}) grounding note ({model}): {exc}")
+            continue
+    return None
+
+
 def fetch_real_rate_probabilities(prev_state=None):
-    # Official market-implied rate probability schema for all 8 G8 central banks (never calculated from news)
     banks_schema = {
         "USD": {"bankCode": "FED", "bankName": "Federal Reserve", "slug": "fed"},
         "EUR": {"bankCode": "ECB", "bankName": "European Central Bank", "slug": "ecb"},
@@ -266,18 +317,21 @@ def fetch_real_rate_probabilities(prev_state=None):
         "CAD": {"bankCode": "BOC", "bankName": "Bank of Canada", "slug": "boc"}
     }
 
-    # Preserve last verified official quotes from feed.json as fallback only if network is temporarily unreachable
-    prev_saved = (prev_state or {}).get("rateProbability", {})
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     current_rates = {}
+
     for code, meta in banks_schema.items():
-        if isinstance(prev_saved.get(code), dict) and prev_saved[code].get("meetings"):
-            current_rates[code] = dict(prev_saved[code])
+        snippet = scrape_rateprobability_html(meta["slug"])
+        bank_data = fetch_single_bank_rate(api_key, code, meta, snippet) if api_key else None
+        if bank_data:
+            current_rates[code] = bank_data
+            print(f"Updated {code} ({meta['bankCode']}): {bank_data['nextMeetingProbPct']}% {bank_data['nextMeetingAction']} on {bank_data['nextMeetingDate']}")
         else:
             current_rates[code] = {
                 "bankCode": meta["bankCode"],
                 "bankName": meta["bankName"],
                 "slug": meta["slug"],
-                "nextMeetingDate": "Pending Sync",
+                "nextMeetingDate": "Sync Error",
                 "currentRatePct": 0.0,
                 "stepBps": 25.0,
                 "nextMeetingAction": "HOLD",
@@ -285,86 +339,9 @@ def fetch_real_rate_probabilities(prev_state=None):
                 "nextMeetingBps": 0.0,
                 "outlook12mBps": 0.0,
                 "outlook12mMoves": 0.0,
-                "source": "rateprobability.com / OIS Market Quotes",
+                "source": "Pending Grounding",
                 "meetings": []
             }
-
-    # 1. Scrape live rendered rateprobability.com pages for ALL 8 central banks
-    scraped_snippets = {}
-    for code, meta in banks_schema.items():
-        snippet = scrape_rateprobability_html(meta["slug"])
-        if snippet:
-            scraped_snippets[code] = snippet
-            print(f"Fetched live rateprobability.com/{meta['slug']} ({len(snippet)} chars)")
-
-    # 2. Extract exact official market quotes for ALL 8 central banks using scraped data + Google Search Grounding
-    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if api_key:
-        scraped_block = "\n".join([f"=== {c} ({banks_schema[c]['bankCode']} - rateprobability.com) ===\n{txt}" for c, txt in scraped_snippets.items()])
-        grounding_prompt = (
-            "Extract the EXACT official market-implied central bank interest rate probabilities from rateprobability.com, "
-            "CME FedWatch, and live OIS/STIR futures markets for ALL 8 G8 central banks today:\n"
-            "1. USD (FED - rateprobability.com/fed)\n"
-            "2. EUR (ECB - rateprobability.com/ecb)\n"
-            "3. GBP (BOE - rateprobability.com/boe)\n"
-            "4. JPY (BOJ - rateprobability.com/boj)\n"
-            "5. CHF (SNB - rateprobability.com/snb)\n"
-            "6. AUD (RBA - rateprobability.com/rba)\n"
-            "7. NZD (RBNZ - rateprobability.com/rbnz)\n"
-            "8. CAD (BOC - rateprobability.com/boc)\n\n"
-            "STRICT RULES:\n"
-            "- NEVER estimate or invent numbers from news headlines. Use ONLY real market pricing from the scraped rateprobability.com text below and live Google Search results for rateprobability.com / OIS futures.\n"
-            "- Update ALL 8 central banks with today's live market numbers (current policy rate, next meeting date, next meeting probability %, next meeting bps, 12-month outlook bps & # of hikes/cuts, and the full table of upcoming meetings).\n"
-            "- Return ONLY valid JSON (no markdown fences) mapping currency code (USD, EUR, GBP, JPY, CHF, AUD, NZD, CAD) to:\n"
-            '{"bankCode":"FED","bankName":"Federal Reserve","nextMeetingDate":"Dec 09, 2026","currentRatePct":3.88,"stepBps":25.0,"nextMeetingAction":"HIKE or CUT","nextMeetingProbPct":100.0,"nextMeetingBps":25.2,"outlook12mBps":79.1,"outlook12mMoves":3.16,"meetings":[{"date":"Dec 09, 2026","impliedRatePct":4.13,"probPct":100.0,"cumMoves":1.01,"deltaBps":25.2}]}\n\n'
-            f"LIVE SCRAPED RATEPROBABILITY.COM DATA:\n{scraped_block or 'Use Google Search grounding directly for rateprobability.com/fed, /ecb, /boe, /boj, /snb, /rba, /rbnz, /boc and current OIS futures pricing.'}"
-        )
-
-        body = json.dumps({
-            "contents": [{"parts": [{"text": grounding_prompt}]}],
-            "tools": [{"google_search": {}}],
-            "generationConfig": {"temperature": 0.0}
-        }).encode("utf-8")
-
-        for model in ["gemini-2.5-flash", "gemini-2.0-flash"]:
-            try:
-                url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
-                req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
-                with urllib.request.urlopen(req, timeout=50) as resp:
-                    raw = json.loads(resp.read().decode("utf-8"))
-
-                text_out = raw["candidates"][0]["content"]["parts"][0]["text"].strip()
-                match = re.search(r"\{.*\}", text_out, re.DOTALL)
-                if match:
-                    text_out = match.group(0)
-                parsed_rates = json.loads(text_out)
-                if isinstance(parsed_rates, dict):
-                    updated_count = 0
-                    for code, meta in banks_schema.items():
-                        upd = parsed_rates.get(code)
-                        if isinstance(upd, dict) and isinstance(upd.get("meetings"), list) and len(upd["meetings"]) > 0:
-                            current_rates[code] = {
-                                "bankCode": meta["bankCode"],
-                                "bankName": meta["bankName"],
-                                "slug": meta["slug"],
-                                "nextMeetingDate": str(upd.get("nextMeetingDate", "")),
-                                "currentRatePct": float(upd.get("currentRatePct", 0.0)),
-                                "stepBps": float(upd.get("stepBps", 25.0)),
-                                "nextMeetingAction": str(upd.get("nextMeetingAction", "HIKE")).upper(),
-                                "nextMeetingProbPct": float(upd.get("nextMeetingProbPct", 0.0)),
-                                "nextMeetingBps": float(upd.get("nextMeetingBps", 0.0)),
-                                "outlook12mBps": float(upd.get("outlook12mBps", 0.0)),
-                                "outlook12mMoves": float(upd.get("outlook12mMoves", 0.0)),
-                                "source": "rateprobability.com (Live Official Market Pricing)",
-                                "meetings": upd["meetings"]
-                            }
-                            updated_count += 1
-                    print(f"Official market rate probabilities updated for {updated_count}/8 banks via {model}.")
-                    if updated_count > 0:
-                        break
-            except Exception as exc:
-                print(f"Rate grounding warning ({model}): {exc}")
-                continue
 
     return current_rates
 
