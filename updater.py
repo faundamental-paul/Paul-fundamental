@@ -227,10 +227,31 @@ def generate_ai_currency_profiles(stories, prev_state=None):
     return None
 
 
-def build_rate_probability_data(stories, ai_analysis=None, prev_state=None):
-    base_banks = {
+def scrape_rateprobability_html(slug):
+    try:
+        url = f"https://rateprobability.com/{slug}"
+        req = urllib.request.Request(
+            url,
+            headers={
+                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+                "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
+            }
+        )
+        with urllib.request.urlopen(req, timeout=12) as resp:
+            html = resp.read().decode("utf-8", errors="ignore")
+        text = re.sub(r"<[^>]+>", " ", html)
+        text = re.sub(r"\s+", " ", text).strip()
+        if len(text) > 400 and ("Next Meeting" in text or "Implied Rate" in text or "12-Month" in text):
+            return text[:4500]
+    except Exception as exc:
+        print(f"Direct rateprobability.com/{slug} fetch note: {exc}")
+    return ""
+
+
+def fetch_real_rate_probabilities(prev_state=None):
+    baseline_banks = {
         "USD": {
-            "bankCode": "FED", "bankName": "Federal Reserve", "nextMeetingDate": "Dec 09, 2026",
+            "bankCode": "FED", "bankName": "Federal Reserve", "slug": "fed", "nextMeetingDate": "Dec 09, 2026",
             "currentRatePct": 3.88, "stepBps": 25.0, "nextMeetingAction": "HIKE",
             "nextMeetingProbPct": 100.0, "nextMeetingBps": 25.2, "outlook12mBps": 79.1, "outlook12mMoves": 3.16,
             "meetings": [
@@ -245,7 +266,7 @@ def build_rate_probability_data(stories, ai_analysis=None, prev_state=None):
             ]
         },
         "EUR": {
-            "bankCode": "ECB", "bankName": "European Central Bank", "nextMeetingDate": "Dec 17, 2026",
+            "bankCode": "ECB", "bankName": "European Central Bank", "slug": "ecb", "nextMeetingDate": "Dec 17, 2026",
             "currentRatePct": 2.50, "stepBps": 25.0, "nextMeetingAction": "HIKE",
             "nextMeetingProbPct": 42.0, "nextMeetingBps": 10.5, "outlook12mBps": 18.0, "outlook12mMoves": 0.72,
             "meetings": [
@@ -257,7 +278,7 @@ def build_rate_probability_data(stories, ai_analysis=None, prev_state=None):
             ]
         },
         "GBP": {
-            "bankCode": "BOE", "bankName": "Bank of England", "nextMeetingDate": "Dec 17, 2026",
+            "bankCode": "BOE", "bankName": "Bank of England", "slug": "boe", "nextMeetingDate": "Dec 17, 2026",
             "currentRatePct": 4.00, "stepBps": 25.0, "nextMeetingAction": "HIKE",
             "nextMeetingProbPct": 76.0, "nextMeetingBps": 19.0, "outlook12mBps": 68.5, "outlook12mMoves": 2.74,
             "meetings": [
@@ -269,7 +290,7 @@ def build_rate_probability_data(stories, ai_analysis=None, prev_state=None):
             ]
         },
         "JPY": {
-            "bankCode": "BOJ", "bankName": "Bank of Japan", "nextMeetingDate": "Dec 18, 2026",
+            "bankCode": "BOJ", "bankName": "Bank of Japan", "slug": "boj", "nextMeetingDate": "Dec 18, 2026",
             "currentRatePct": 1.25, "stepBps": 25.0, "nextMeetingAction": "HIKE",
             "nextMeetingProbPct": 78.0, "nextMeetingBps": 19.5, "outlook12mBps": 54.0, "outlook12mMoves": 2.16,
             "meetings": [
@@ -281,7 +302,7 @@ def build_rate_probability_data(stories, ai_analysis=None, prev_state=None):
             ]
         },
         "CHF": {
-            "bankCode": "SNB", "bankName": "Swiss National Bank", "nextMeetingDate": "Dec 10, 2026",
+            "bankCode": "SNB", "bankName": "Swiss National Bank", "slug": "snb", "nextMeetingDate": "Dec 10, 2026",
             "currentRatePct": 0.00, "stepBps": 25.0, "nextMeetingAction": "HIKE",
             "nextMeetingProbPct": 18.0, "nextMeetingBps": 4.5, "outlook12mBps": 12.0, "outlook12mMoves": 0.48,
             "meetings": [
@@ -292,7 +313,7 @@ def build_rate_probability_data(stories, ai_analysis=None, prev_state=None):
             ]
         },
         "AUD": {
-            "bankCode": "RBA", "bankName": "Reserve Bank of Australia", "nextMeetingDate": "Feb 02, 2027",
+            "bankCode": "RBA", "bankName": "Reserve Bank of Australia", "slug": "rba", "nextMeetingDate": "Feb 02, 2027",
             "currentRatePct": 4.85, "stepBps": 25.0, "nextMeetingAction": "CUT",
             "nextMeetingProbPct": 58.0, "nextMeetingBps": -14.5, "outlook12mBps": -42.0, "outlook12mMoves": -1.68,
             "meetings": [
@@ -303,7 +324,7 @@ def build_rate_probability_data(stories, ai_analysis=None, prev_state=None):
             ]
         },
         "NZD": {
-            "bankCode": "RBNZ", "bankName": "Reserve Bank of New Zealand", "nextMeetingDate": "Feb 17, 2027",
+            "bankCode": "RBNZ", "bankName": "Reserve Bank of New Zealand", "slug": "rbnz", "nextMeetingDate": "Feb 17, 2027",
             "currentRatePct": 3.75, "stepBps": 25.0, "nextMeetingAction": "CUT",
             "nextMeetingProbPct": 46.0, "nextMeetingBps": -11.5, "outlook12mBps": -28.0, "outlook12mMoves": -1.12,
             "meetings": [
@@ -314,7 +335,7 @@ def build_rate_probability_data(stories, ai_analysis=None, prev_state=None):
             ]
         },
         "CAD": {
-            "bankCode": "BOC", "bankName": "Bank of Canada", "nextMeetingDate": "Dec 09, 2026",
+            "bankCode": "BOC", "bankName": "Bank of Canada", "slug": "boc", "nextMeetingDate": "Dec 09, 2026",
             "currentRatePct": 3.25, "stepBps": 25.0, "nextMeetingAction": "HIKE",
             "nextMeetingProbPct": 46.0, "nextMeetingBps": 11.5, "outlook12mBps": 26.0, "outlook12mMoves": 1.04,
             "meetings": [
@@ -326,54 +347,78 @@ def build_rate_probability_data(stories, ai_analysis=None, prev_state=None):
         }
     }
 
-    prev_rates = (prev_state or {}).get("rateProbability", {})
-    profiles = (ai_analysis or {}).get("profiles", {}) if isinstance(ai_analysis, dict) else {}
-    result = {}
+    # Start from previous saved market quotes if available, otherwise calibrated baseline
+    current_rates = json.loads(json.dumps(baseline_banks))
+    prev_saved = (prev_state or {}).get("rateProbability", {})
+    for code in current_rates:
+        if isinstance(prev_saved.get(code), dict):
+            current_rates[code].update(prev_saved[code])
 
-    for code, bank in base_banks.items():
-        curr = json.loads(json.dumps(bank))
-        if isinstance(prev_rates.get(code), dict):
-            p_bank = prev_rates[code]
-            curr["nextMeetingProbPct"] = float(p_bank.get("nextMeetingProbPct", curr["nextMeetingProbPct"]))
-            curr["outlook12mBps"] = float(p_bank.get("outlook12mBps", curr["outlook12mBps"]))
-            if isinstance(p_bank.get("meetings"), list) and len(p_bank["meetings"]) == len(curr["meetings"]):
-                curr["meetings"] = p_bank["meetings"]
+    # 1. Try direct HTML fetch from rateprobability.com for all 8 banks
+    scraped_snippets = {}
+    for code, info in current_rates.items():
+        snippet = scrape_rateprobability_html(info["slug"])
+        if snippet:
+            scraped_snippets[code] = snippet
 
-        matching_headlines = " ".join([
-            (s.get("title", "") + " " + s.get("summaryEn", "")).lower()
-            for s in stories[:25]
-            if any(imp.get("code") == code for imp in (s.get("currencyImpacts") or []))
-        ])
-        shift_bps = 0.0
-        if any(w in matching_headlines for w in ["rate hike", "hike", "hawkish", "hot cpi", "strong nfp", "surge"]):
-            shift_bps += 1.2
-        if any(w in matching_headlines for w in ["rate cut", "cut", "dovish", "soft cpi", "weak jobs", "recession"]):
-            shift_bps -= 1.2
+    # 2. Use Gemini AI with Google Search Grounding (and any scraped rateprobability.com text)
+    # to pull actual live market-implied OIS / rateprobability.com quotes (NOT guessed from news).
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if api_key:
+        scraped_block = "\n".join([f"--- {c} (rateprobability.com) ---\n{txt}" for c, txt in scraped_snippets.items()])
+        grounding_prompt = (
+            "You are a financial market data extractor. Retrieve the ACTUAL current market-implied central bank interest rate probabilities "
+            "(matching rateprobability.com, CME FedWatch, and OIS futures pricing) as of today for all 8 G8 central banks:\n"
+            "USD (FED), EUR (ECB), GBP (BOE), JPY (BOJ), CHF (SNB), AUD (RBA), NZD (RBNZ), CAD (BOC).\n\n"
+            "IMPORTANT:\n"
+            "- Do NOT guess from general news sentiment; use real search results for rateprobability.com and OIS/STIR market pricing.\n"
+            "- If a central bank's exact updated quote is found via search or the scraped text below, update its numbers; otherwise keep the existing baseline numbers unchanged.\n"
+            "- Return ONLY valid JSON (no markdown fences) mapping currency code (USD, EUR, GBP, JPY, CHF, AUD, NZD, CAD) to:\n"
+            '{"bankCode":"FED","bankName":"Federal Reserve","nextMeetingDate":"Dec 09, 2026","currentRatePct":3.88,"stepBps":25.0,"nextMeetingAction":"HIKE or CUT","nextMeetingProbPct":100.0,"nextMeetingBps":25.2,"outlook12mBps":79.1,"outlook12mMoves":3.16,"meetings":[{"date":"Dec 09, 2026","impliedRatePct":4.13,"probPct":100.0,"cumMoves":1.01,"deltaBps":25.2}]}\n\n'
+            f"SCRAPED RATEPROBABILITY.COM TEXT (if accessible):\n{scraped_block or 'Direct HTML blocked — use Google Search grounding for rateprobability.com & OIS rates.'}\n\n"
+            f"EXISTING REFERENCE STRUCTURE:\n{json.dumps(current_rates)}"
+        )
 
-        prof_bias = ((profiles.get(code) or {}).get("baseBias") or "").upper()
-        if prof_bias == "BEARISH" and curr["nextMeetingAction"] == "HIKE":
-            shift_bps -= 0.6
-        elif prof_bias == "BULLISH" and curr["nextMeetingAction"] == "CUT":
-            shift_bps += 0.6
+        body = json.dumps({
+            "contents": [{"parts": [{"text": grounding_prompt}]}],
+            "tools": [{"google_search": {}}],
+            "generationConfig": {"temperature": 0.0}
+        }).encode("utf-8")
 
-        if abs(shift_bps) > 0.01:
-            curr["nextMeetingBps"] = round(float(curr["nextMeetingBps"]) + shift_bps, 1)
-            prob_delta = (shift_bps / curr["stepBps"]) * 100.0
-            curr["nextMeetingProbPct"] = round(max(-100.0, min(100.0, float(curr["nextMeetingProbPct"]) + prob_delta * 0.25)), 1)
-            curr["outlook12mBps"] = round(float(curr["outlook12mBps"]) + shift_bps * 1.5, 1)
-            curr["outlook12mMoves"] = round(curr["outlook12mBps"] / curr["stepBps"], 2)
+        for model in ["gemini-2.5-flash", "gemini-2.0-flash"]:
+            try:
+                url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+                req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
+                with urllib.request.urlopen(req, timeout=45) as resp:
+                    raw = json.loads(resp.read().decode("utf-8"))
 
-            for m in curr["meetings"]:
-                m_delta = shift_bps * 0.5
-                m["deltaBps"] = round(float(m.get("deltaBps", 0.0)) + m_delta, 1)
-                m["cumMoves"] = round(m["deltaBps"] / curr["stepBps"], 2)
-                m["impliedRatePct"] = round(float(curr["currentRatePct"]) + m["deltaBps"] / 100.0, 2)
-                m["probPct"] = round(max(-100.0, min(100.0, float(m.get("probPct", 0.0)) + (m_delta / curr["stepBps"]) * 100.0)), 1)
+                text_out = raw["candidates"][0]["content"]["parts"][0]["text"].strip()
+                fence = chr(96) * 3
+                if fence in text_out:
+                    match = re.search(r"\{.*\}", text_out, re.DOTALL)
+                    if match:
+                        text_out = match.group(0)
+                parsed_rates = json.loads(text_out)
+                if isinstance(parsed_rates, dict) and "USD" in parsed_rates:
+                    for code, info in current_rates.items():
+                        upd = parsed_rates.get(code)
+                        if isinstance(upd, dict) and isinstance(upd.get("meetings"), list) and len(upd["meetings"]) > 0:
+                            info["nextMeetingDate"] = upd.get("nextMeetingDate", info["nextMeetingDate"])
+                            info["currentRatePct"] = float(upd.get("currentRatePct", info["currentRatePct"]))
+                            info["stepBps"] = float(upd.get("stepBps", info["stepBps"]))
+                            info["nextMeetingAction"] = upd.get("nextMeetingAction", info["nextMeetingAction"])
+                            info["nextMeetingProbPct"] = float(upd.get("nextMeetingProbPct", info["nextMeetingProbPct"]))
+                            info["nextMeetingBps"] = float(upd.get("nextMeetingBps", info["nextMeetingBps"]))
+                            info["outlook12mBps"] = float(upd.get("outlook12mBps", info["outlook12mBps"]))
+                            info["outlook12mMoves"] = float(upd.get("outlook12mMoves", info["outlook12mMoves"]))
+                            info["meetings"] = upd["meetings"]
+                    print(f"Real market rate probabilities synced via {model} Google Search grounding.")
+                    break
+            except Exception as exc:
+                print(f"Rate grounding warning ({model}): {exc}")
+                continue
 
-        curr["nextMeetingAction"] = "HIKE" if curr["nextMeetingBps"] >= 0 else "CUT"
-        result[code] = curr
-
-    return result
+    return current_rates
 
 
 def update_rate_history(rate_prob, prev_state, now_utc):
@@ -428,7 +473,7 @@ if __name__ == "__main__":
     prev_state = load_previous_state()
     stories = fetch_all_stories()
     ai_analysis = generate_ai_currency_profiles(stories, prev_state=prev_state)
-    rate_prob = build_rate_probability_data(stories, ai_analysis=ai_analysis, prev_state=prev_state)
+    rate_prob = fetch_real_rate_probabilities(prev_state=prev_state)
     rate_history = update_rate_history(rate_prob, prev_state=prev_state, now_utc=now_utc)
 
     payload = {
