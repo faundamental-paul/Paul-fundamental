@@ -228,10 +228,9 @@ def generate_ai_currency_profiles(stories, prev_state=None):
 
 
 def scrape_rateprobability_html(slug):
-    # Try direct API/data endpoints and rendered reader for rateprobability.com
     urls = [
-        f"https://r.jina.ai/http://rateprobability.com/{slug}",
         f"https://r.jina.ai/https://rateprobability.com/{slug}",
+        f"https://r.jina.ai/http://rateprobability.com/{slug}",
         f"https://rateprobability.com/{slug}"
     ]
     for url in urls:
@@ -243,65 +242,78 @@ def scrape_rateprobability_html(slug):
                     "Accept": "text/plain, text/html, application/json, */*"
                 }
             )
-            with urllib.request.urlopen(req, timeout=15) as resp:
+            with urllib.request.urlopen(req, timeout=18) as resp:
                 raw_text = resp.read().decode("utf-8", errors="ignore")
-            text = re.sub(r"<[^>]+>", " ", raw_text)
-            text = re.sub(r"\s+", " ", text).strip()
-            if len(text) > 250 and "Just a moment" not in text and any(k in text for k in ["Next Meeting", "Implied Rate", "12-Month", "Target", "HIKE", "CUT", "bps"]):
-                return text[:4500]
+            if len(raw_text) > 300 and "Just a moment" not in raw_text:
+                return raw_text[:6000]
         except Exception as exc:
             print(f"rateprobability.com/{slug} fetch note ({url}): {exc}")
     return ""
 
 
-def fetch_single_bank_rate(api_key, code, meta, scraped_text):
-    prompt = (
-        f"Find the EXACT current market-implied central bank interest rate probabilities for {meta['bankName']} ({meta['bankCode']} - {code}) "
-        f"as shown on rateprobability.com/{meta['slug']} and OIS / STIR futures today.\n"
-        "Search specifically for the current policy rate, next meeting date, next meeting probability (%), next meeting expected bps move, "
-        "12-month outlook bps & number of hikes/cuts, and upcoming policy meetings.\n"
-        "Return ONLY raw JSON (no markdown fences) with this exact schema:\n"
-        '{"nextMeetingDate":"Dec 09, 2026","currentRatePct":3.88,"stepBps":25.0,"nextMeetingAction":"HIKE or CUT","nextMeetingProbPct":85.0,"nextMeetingBps":21.2,"outlook12mBps":50.0,"outlook12mMoves":2.0,"meetings":[{"date":"Dec 09, 2026","impliedRatePct":4.13,"probPct":85.0,"cumMoves":0.85,"deltaBps":21.2}]}\n\n'
-        f"Scraped text from rateprobability.com/{meta['slug']} (if available):\n{scraped_text or 'Not available — use live Google Search grounding for rateprobability.com/' + meta['slug'] + ' and OIS futures.'}"
+def parse_rateprobability_text(raw_text, meta):
+    if not raw_text:
+        return None
+    # Extract current rate (e.g., 3.88% or Target Band)
+    curr_m = re.search(r"CURRENT RATE\s*([0-9]+\.[0-9]+)%", raw_text, re.IGNORECASE)
+    if not curr_m:
+        curr_m = re.search(r"Midpoint:\s*([0-9]+\.[0-9]+)%", raw_text, re.IGNORECASE)
+    current_rate = float(curr_m.group(1)) if curr_m else None
+
+    # Extract next meeting pricing (e.g., 100% HIKE +25.2 bps or 85.0% HIKE)
+    next_m = re.search(r"NEXT MEETING PRICING\s*([0-9]+(?:\.[0-9]+)?)%\s*(HIKE|CUT|HOLD)\s*([+-]?[0-9]+(?:\.[0-9]+)?)\s*bps", raw_text, re.IGNORECASE)
+    next_prob = float(next_m.group(1)) if next_m else None
+    next_act = next_m.group(2).upper() if next_m else "HIKE"
+    next_bps = float(next_m.group(3)) if next_m else 0.0
+
+    # Extract 12-month outlook (e.g., +79.1 bps 3 hikes)
+    out_m = re.search(r"12-MONTH OUTLOOK\s*([+-]?[0-9]+(?:\.[0-9]+)?)\s*bps\s*([0-9]+(?:\.[0-9]+)?)\s*(hike|cut)", raw_text, re.IGNORECASE)
+    out_bps = float(out_m.group(1)) if out_m else 0.0
+    out_moves = float(out_m.group(2)) if out_m else 0.0
+    if out_m and "cut" in out_m.group(3).lower():
+        out_moves = -abs(out_moves)
+
+    # Extract meeting rows (e.g., Dec 09, 2026 | 4.13% | 100.0% | 1.01 | 25.2)
+    row_pattern = re.compile(
+        r"([A-Z][a-z]{2}\s+\d{1,2},\s+\d{4})\s+"
+        r"([0-9]+\.[0-9]+)%\s+"
+        r"\(?([0-9]+\.[0-9]+)%\)?\s+"
+        r"(-?[0-9]+\.[0-9]+)\s+"
+        r"([+-]?[0-9]+\.[0-9]+)"
     )
+    meetings = []
+    for m in row_pattern.finditer(raw_text):
+        m_date = m.group(1)
+        imp_rate = float(m.group(2))
+        prob_val = float(m.group(3))
+        if f"({m.group(3)}%)" in m.group(0):
+            prob_val = -prob_val
+        cum_moves = float(m.group(4))
+        delta_bps = float(m.group(5))
+        meetings.append({
+            "date": m_date,
+            "impliedRatePct": imp_rate,
+            "probPct": prob_val,
+            "cumMoves": cum_moves,
+            "deltaBps": delta_bps
+        })
 
-    body = json.dumps({
-        "contents": [{"parts": [{"text": prompt}]}],
-        "tools": [{"google_search": {}}],
-        "generationConfig": {"temperature": 0.0}
-    }).encode("utf-8")
-
-    for model in ["gemini-2.5-flash", "gemini-2.0-flash"]:
-        try:
-            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
-            req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
-            with urllib.request.urlopen(req, timeout=30) as resp:
-                raw = json.loads(resp.read().decode("utf-8"))
-
-            text_out = raw["candidates"][0]["content"]["parts"][0]["text"].strip()
-            match = re.search(r"\{.*\}", text_out, re.DOTALL)
-            if match:
-                text_out = match.group(0)
-            upd = json.loads(text_out)
-            if isinstance(upd, dict) and isinstance(upd.get("meetings"), list) and len(upd["meetings"]) > 0:
-                return {
-                    "bankCode": meta["bankCode"],
-                    "bankName": meta["bankName"],
-                    "slug": meta["slug"],
-                    "nextMeetingDate": str(upd.get("nextMeetingDate", "")),
-                    "currentRatePct": float(upd.get("currentRatePct", 0.0)),
-                    "stepBps": float(upd.get("stepBps", 25.0)),
-                    "nextMeetingAction": str(upd.get("nextMeetingAction", "HIKE")).upper(),
-                    "nextMeetingProbPct": float(upd.get("nextMeetingProbPct", 0.0)),
-                    "nextMeetingBps": float(upd.get("nextMeetingBps", 0.0)),
-                    "outlook12mBps": float(upd.get("outlook12mBps", 0.0)),
-                    "outlook12mMoves": float(upd.get("outlook12mMoves", 0.0)),
-                    "source": f"rateprobability.com/{meta['slug']} (Live Grounded)",
-                    "meetings": upd["meetings"]
-                }
-        except Exception as exc:
-            print(f"{code} ({meta['bankCode']}) grounding note ({model}): {exc}")
-            continue
+    if meetings and (current_rate is not None or next_prob is not None):
+        return {
+            "bankCode": meta["bankCode"],
+            "bankName": meta["bankName"],
+            "slug": meta["slug"],
+            "nextMeetingDate": meetings[0]["date"],
+            "currentRatePct": current_rate if current_rate is not None else round(meetings[0]["impliedRatePct"] - (meetings[0]["deltaBps"] / 100.0), 2),
+            "stepBps": 25.0,
+            "nextMeetingAction": next_act if next_m else ("HIKE" if meetings[0]["probPct"] >= 0 else "CUT"),
+            "nextMeetingProbPct": next_prob if next_prob is not None else abs(meetings[0]["probPct"]),
+            "nextMeetingBps": next_bps if next_m else meetings[0]["deltaBps"],
+            "outlook12mBps": out_bps if out_m else meetings[-1]["deltaBps"],
+            "outlook12mMoves": out_moves if out_m else meetings[-1]["cumMoves"],
+            "source": f"rateprobability.com/{meta['slug']} (Direct Live)",
+            "meetings": meetings
+        }
     return None
 
 
@@ -317,31 +329,100 @@ def fetch_real_rate_probabilities(prev_state=None):
         "CAD": {"bankCode": "BOC", "bankName": "Bank of Canada", "slug": "boc"}
     }
 
-    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     current_rates = {}
+    scraped_snippets = {}
 
+    # 1. Direct live scrape & parse from rateprobability.com (0 Gemini quota used!)
     for code, meta in banks_schema.items():
-        snippet = scrape_rateprobability_html(meta["slug"])
-        bank_data = fetch_single_bank_rate(api_key, code, meta, snippet) if api_key else None
-        if bank_data:
-            current_rates[code] = bank_data
-            print(f"Updated {code} ({meta['bankCode']}): {bank_data['nextMeetingProbPct']}% {bank_data['nextMeetingAction']} on {bank_data['nextMeetingDate']}")
-        else:
-            current_rates[code] = {
-                "bankCode": meta["bankCode"],
-                "bankName": meta["bankName"],
-                "slug": meta["slug"],
-                "nextMeetingDate": "Sync Error",
-                "currentRatePct": 0.0,
-                "stepBps": 25.0,
-                "nextMeetingAction": "HOLD",
-                "nextMeetingProbPct": 0.0,
-                "nextMeetingBps": 0.0,
-                "outlook12mBps": 0.0,
-                "outlook12mMoves": 0.0,
-                "source": "Pending Grounding",
-                "meetings": []
-            }
+        raw_txt = scrape_rateprobability_html(meta["slug"])
+        scraped_snippets[code] = raw_txt[:2200] if raw_txt else ""
+        parsed_direct = parse_rateprobability_text(raw_txt, meta)
+        if parsed_direct:
+            current_rates[code] = parsed_direct
+            print(f"Direct parsed {code} ({meta['bankCode']}): {parsed_direct['nextMeetingProbPct']}% {parsed_direct['nextMeetingAction']}")
+
+    # 2. Single batched Gemini Grounded query ONLY for any bank not parsed directly
+    missing_codes = [c for c in banks_schema if c not in current_rates]
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+
+    if missing_codes and api_key:
+        prompt = (
+            "Search rateprobability.com and current OIS / STIR futures for these central banks: "
+            + ", ".join([f"{c} ({banks_schema[c]['bankName']} - rateprobability.com/{banks_schema[c]['slug']})" for c in missing_codes])
+            + ".\nReturn ONLY valid raw JSON (no markdown, no citation brackets like [1]) mapping each currency code to its live market-implied rate table:\n"
+            '{"USD":{"nextMeetingDate":"Dec 09, 2026","currentRatePct":3.88,"stepBps":25.0,"nextMeetingAction":"HIKE","nextMeetingProbPct":100.0,"nextMeetingBps":25.2,"outlook12mBps":79.1,"outlook12mMoves":3.16,"meetings":[{"date":"Dec 09, 2026","impliedRatePct":4.13,"probPct":100.0,"cumMoves":1.01,"deltaBps":25.2}]}}\n'
+            "Use exact live market pricing (e.g. BoC/CAD ~85% hike, Fed/USD ~100% hike, etc.)."
+        )
+        body = json.dumps({
+            "contents": [{"parts": [{"text": prompt}]}],
+            "tools": [{"google_search": {}}],
+            "generationConfig": {"temperature": 0.0}
+        }).encode("utf-8")
+
+        for model in ["gemini-2.5-flash", "gemini-2.0-flash"]:
+            try:
+                url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+                req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
+                with urllib.request.urlopen(req, timeout=45) as resp:
+                    raw = json.loads(resp.read().decode("utf-8"))
+
+                text_out = raw["candidates"][0]["content"]["parts"][0]["text"].strip()
+                # Strip markdown fences and inline citations like [1]
+                text_out = re.sub(r"\[\d+\]", "", text_out)
+                match = re.search(r"\{.*\}", text_out, re.DOTALL)
+                if match:
+                    text_out = match.group(0)
+                parsed_ai = json.loads(text_out)
+
+                if isinstance(parsed_ai, dict):
+                    for code in missing_codes:
+                        upd = parsed_ai.get(code)
+                        meta = banks_schema[code]
+                        if isinstance(upd, dict) and isinstance(upd.get("meetings"), list) and len(upd["meetings"]) > 0:
+                            current_rates[code] = {
+                                "bankCode": meta["bankCode"],
+                                "bankName": meta["bankName"],
+                                "slug": meta["slug"],
+                                "nextMeetingDate": str(upd.get("nextMeetingDate", "")),
+                                "currentRatePct": float(upd.get("currentRatePct", 0.0)),
+                                "stepBps": float(upd.get("stepBps", 25.0)),
+                                "nextMeetingAction": str(upd.get("nextMeetingAction", "HIKE")).upper(),
+                                "nextMeetingProbPct": float(upd.get("nextMeetingProbPct", 0.0)),
+                                "nextMeetingBps": float(upd.get("nextMeetingBps", 0.0)),
+                                "outlook12mBps": float(upd.get("outlook12mBps", 0.0)),
+                                "outlook12mMoves": float(upd.get("outlook12mMoves", 0.0)),
+                                "source": f"rateprobability.com/{meta['slug']} (Live Grounded)",
+                                "meetings": upd["meetings"]
+                            }
+                            print(f"Grounded {code} ({meta['bankCode']}): {current_rates[code]['nextMeetingProbPct']}% {current_rates[code]['nextMeetingAction']}")
+                    break
+            except Exception as exc:
+                print(f"Batch rate grounding warning ({model}): {exc}")
+                continue
+
+    # 3. Never overwrite with 0.0% Sync Error if a previous valid snapshot existed
+    prev_rates = (prev_state or {}).get("rateProbability") or {}
+    for code, meta in banks_schema.items():
+        if code not in current_rates:
+            old_b = prev_rates.get(code)
+            if isinstance(old_b, dict) and old_b.get("meetings"):
+                current_rates[code] = old_b
+            else:
+                current_rates[code] = {
+                    "bankCode": meta["bankCode"],
+                    "bankName": meta["bankName"],
+                    "slug": meta["slug"],
+                    "nextMeetingDate": "Awaiting Live Sync",
+                    "currentRatePct": 0.0,
+                    "stepBps": 25.0,
+                    "nextMeetingAction": "HOLD",
+                    "nextMeetingProbPct": 0.0,
+                    "nextMeetingBps": 0.0,
+                    "outlook12mBps": 0.0,
+                    "outlook12mMoves": 0.0,
+                    "source": "Pending Grounding",
+                    "meetings": []
+                }
 
     return current_rates
 
