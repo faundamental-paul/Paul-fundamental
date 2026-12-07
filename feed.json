@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T11:13:43.356344+00:00",
+  "updatedAt": "2026-12-07T11:29:38.575132+00:00",
   "aiPowered": false,
   "regime": "RISK-OFF",
   "currencyProfiles": {},
@@ -7,6 +7,7 @@
     "USD": {
       "bankCode": "FED",
       "bankName": "Federal Reserve",
+      "slug": "fed",
       "nextMeetingDate": "Dec 09, 2026",
       "currentRatePct": 3.88,
       "stepBps": 25.0,
@@ -77,6 +78,7 @@
     "EUR": {
       "bankCode": "ECB",
       "bankName": "European Central Bank",
+      "slug": "ecb",
       "nextMeetingDate": "Dec 17, 2026",
       "currentRatePct": 2.5,
       "stepBps": 25.0,
@@ -126,6 +128,7 @@
     "GBP": {
       "bankCode": "BOE",
       "bankName": "Bank of England",
+      "slug": "boe",
       "nextMeetingDate": "Dec 17, 2026",
       "currentRatePct": 4.0,
       "stepBps": 25.0,
@@ -175,6 +178,7 @@
     "JPY": {
       "bankCode": "BOJ",
       "bankName": "Bank of Japan",
+      "slug": "boj",
       "nextMeetingDate": "Dec 18, 2026",
       "currentRatePct": 1.25,
       "stepBps": 25.0,
@@ -224,6 +228,7 @@
     "CHF": {
       "bankCode": "SNB",
       "bankName": "Swiss National Bank",
+      "slug": "snb",
       "nextMeetingDate": "Dec 10, 2026",
       "currentRatePct": 0.0,
       "stepBps": 25.0,
@@ -266,6 +271,7 @@
     "AUD": {
       "bankCode": "RBA",
       "bankName": "Reserve Bank of Australia",
+      "slug": "rba",
       "nextMeetingDate": "Feb 02, 2027",
       "currentRatePct": 4.85,
       "stepBps": 25.0,
@@ -308,6 +314,7 @@
     "NZD": {
       "bankCode": "RBNZ",
       "bankName": "Reserve Bank of New Zealand",
+      "slug": "rbnz",
       "nextMeetingDate": "Feb 17, 2027",
       "currentRatePct": 3.75,
       "stepBps": 25.0,
@@ -350,6 +357,7 @@
     "CAD": {
       "bankCode": "BOC",
       "bankName": "Bank of Canada",
+      "slug": "boc",
       "nextMeetingDate": "Dec 09, 2026",
       "currentRatePct": 3.25,
       "stepBps": 25.0,
@@ -1380,7 +1388,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-12-07T11:13:45.194842+00:00",
+      "publishedAt": "2026-12-07T11:29:40.180661+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -1402,7 +1410,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-12-07T11:13:45.194789+00:00",
+      "publishedAt": "2026-12-07T11:29:40.180623+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -1428,7 +1436,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-12-07T11:13:45.194721+00:00",
+      "publishedAt": "2026-12-07T11:29:40.180585+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -1450,7 +1458,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-12-07T11:13:45.194672+00:00",
+      "publishedAt": "2026-12-07T11:29:40.180546+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -1472,7 +1480,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-12-07T11:13:45.194630+00:00",
+      "publishedAt": "2026-12-07T11:29:40.180506+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -1494,7 +1502,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-12-07T11:13:45.194588+00:00",
+      "publishedAt": "2026-12-07T11:29:40.180469+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -1516,7 +1524,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-12-07T11:13:45.194509+00:00",
+      "publishedAt": "2026-12-07T11:29:40.180417+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -1542,7 +1550,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-12-07T11:13:45.194458+00:00",
+      "publishedAt": "2026-12-07T11:29:40.180338+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -1564,7 +1572,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-12-07T11:13:45.194405+00:00",
+      "publishedAt": "2026-12-07T11:29:40.180289+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -1586,7 +1594,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-12-07T11:13:45.194329+00:00",
+      "publishedAt": "2026-12-07T11:29:40.180215+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -1603,6 +1611,76 @@
       "summaryEn": "CENTRAL AND EASTERN EUROPE: Romania’s third-quarter GDP surprise has been confirmed, with investment, construction and agriculture driving growth. Consumption is showing tentative signs of recovery, although risks remain. We have raised our GDP forecasts to 0.0% for 2026, from -0.5%, and to 2.4% for 2027, from 2.2%"
     },
     {
+      "title": "Brent tops $92 after fresh incidents in the Strait of Hormuz - energynews.pro",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNNnpac01OWkRXVktNeEY2N2h2NE5ldlNDd1U3R2s4UlNIUUdURGxQRFRPSGZYWDFuNmdGMTQwOGltRDhEcmdEQnBjWFUzWjEtb3hpU0xhZWxIR2lNTHhvaG1hMXFHUG0zODY0dGZTUWM1VEExb0U3dEhHQl82bXdLOGdYTUduaFM4Zlo0eURR?oc=5",
+      "sources": [
+        "Google News Geopolitics & Oil (Live)"
+      ],
+      "publishedAt": "2026-12-07T11:26:43+00:00",
+      "daysAgo": 0,
+      "timeAgo": "2m ago",
+      "timeLabel": "2m ago",
+      "category": "GEOPOLITICS",
+      "horizon": "SHORT",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Brent tops $92 after fresh incidents in the Strait of Hormuz&nbsp;&nbsp;energynews.pro"
+    },
+    {
+      "title": "Fed Decision and US Inflation Data Put Dollar in Focus: Sterling Update - FrenchEntrée",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQRy1jNHNQbjJaQzBEaFNtTXF4bmExY1VJMkx1bU1lQVEyN2c2c3hfME5KWVg3X3RDWmJMd2pVWWZKbnczSXlyRGxnYzdUOFU0dzNUMnJUVUNwdUVaZ2NzZ0NWWk1FVVkxZFpjRjVLVjVtSEExUzVqakc4MnUtV1M5a05sQmxPYnRUSjJ2UGhNOEtYcU90R0JJYno2M2Z6TzY4ekdXUVZCenhUUVFlenJZamNKdThDTFpzWkNiZktFd3hMUzJk?oc=5",
+      "sources": [
+        "Google News Geopolitics & Oil (Live)"
+      ],
+      "publishedAt": "2026-12-07T11:15:32+00:00",
+      "daysAgo": 0,
+      "timeAgo": "14m ago",
+      "timeLabel": "14m ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        },
+        {
+          "code": "GBP",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Fed Decision and US Inflation Data Put Dollar in Focus: Sterling Update&nbsp;&nbsp;FrenchEntrée"
+    },
+    {
+      "title": "Chile Prices Rise More Than Forecast Before Key Interest Rate Decision - Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNVnppa21FLU80NkZidXlfeWw0SE5abDdOTmJyNHdnd3FvbEZLTklfbTh2alQzMFExYTFDSDZpQlU1bjRnOV9wblpYaFU4UHhZaWRXbmFVTzhLdlNvVmExMHJtU2J4a1pkM2FSVUhBRnZzUjkyeUh3eFAwR09PaGtLR01zN2Z3eW5TMFZOWFRCT0YzY3gwTzNYUVRYYzZVQXlqUURUU21NcHJMa2l3YnlGRE1B?oc=5",
+      "sources": [
+        "Google News Geopolitics & Oil (Live)"
+      ],
+      "publishedAt": "2026-12-07T11:15:15+00:00",
+      "daysAgo": 0,
+      "timeAgo": "14m ago",
+      "timeLabel": "14m ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Chile Prices Rise More Than Forecast Before Key Interest Rate Decision&nbsp;&nbsp;Bloomberg"
+    },
+    {
       "title": "Wall Street is no longer going to sleep. What does that mean for global investors?",
       "url": "https://www.cnbc.com/2026/12/07/nasdaq-nyse-arca-23-5-trading-impact.html",
       "sources": [
@@ -1610,8 +1688,8 @@
       ],
       "publishedAt": "2026-12-07T11:12:41+00:00",
       "daysAgo": 0,
-      "timeAgo": "1m ago",
-      "timeLabel": "1m ago",
+      "timeAgo": "16m ago",
+      "timeLabel": "16m ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -1625,6 +1703,32 @@
       "summaryEn": "The battle for global capital is not confined to traditional market hours anymore, as U.S. stock exchanges extend trading to reach investors across time zones."
     },
     {
+      "title": "China tested space weapon that can intercept missiles from orbit in 'first ever,' top U.S. official says",
+      "url": "https://www.cnbc.com/2026/12/07/space-weapons-china-test-orbit.html",
+      "sources": [
+        "CNBC World & Geopolitics"
+      ],
+      "publishedAt": "2026-12-07T11:08:31+00:00",
+      "daysAgo": 0,
+      "timeAgo": "21m ago",
+      "timeLabel": "21m ago",
+      "category": "GEOPOLITICS",
+      "horizon": "SHORT",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        },
+        {
+          "code": "AUD",
+          "dir": "BEARISH"
+        }
+      ],
+      "summaryEn": "The test raises the stakes for Washington in the emerging area of military competition in space, including intercepting missiles from orbit."
+    },
+    {
       "title": "EUR/USD, Gold Forecast: Two trades to Watch - FOREX.com",
       "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNZFNGQ2k5eFppYnp6SE1WLUlNLWlHNG1LRV9IOUJmTFB1MWlPRkpfNkZtRlFNX295aUgzVFhQZFotRTBRUUFtZ0paOEE2enFaOGpQbnFSUkZDRUVtNVZZRlB3bm1yYmI1NGpOcUFVaEpSTjhBV3ltOE5NdVZVYnljQ01tWG5lN0Z3bjlHazF4SG9pRXM?oc=5",
       "sources": [
@@ -1632,8 +1736,8 @@
       ],
       "publishedAt": "2026-12-07T11:01:32+00:00",
       "daysAgo": 0,
-      "timeAgo": "12m ago",
-      "timeLabel": "12m ago",
+      "timeAgo": "28m ago",
+      "timeLabel": "28m ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -1654,8 +1758,8 @@
       ],
       "publishedAt": "2026-12-07T11:01:00+00:00",
       "daysAgo": 0,
-      "timeAgo": "12m ago",
-      "timeLabel": "12m ago",
+      "timeAgo": "28m ago",
+      "timeLabel": "28m ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -1676,8 +1780,8 @@
       ],
       "publishedAt": "2026-12-07T11:00:16+00:00",
       "daysAgo": 0,
-      "timeAgo": "13m ago",
-      "timeLabel": "13m ago",
+      "timeAgo": "29m ago",
+      "timeLabel": "29m ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -1691,28 +1795,6 @@
       "summaryEn": "Market Minute: Financial conditions tighten but not enough to tame inflation&nbsp;&nbsp;The Real Economy Blog"
     },
     {
-      "title": "Strait of Hormuz: U.S. F-16 Downed By Another American Jet - La Voce di New York",
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQdml4dnVUaXJIbFVGeVk5bXVjc19YYi1rc3JhYmR3NkFQVkZZbHBrX2d0RmZER1I5dUc5SWFIUmh1T0ViS0g2S3ZFUUZvM093amhDNDVrUkNmU1Z6YWpOMEcteDRNTnJNSFo5SXJMczVZQktKZElocnEyRGZyR1E2NnNwVXU5bEZkRzVTMlkycERqTzBuNll6dnVmVnI5c0U0OEV1OGotRQ?oc=5",
-      "sources": [
-        "Google News Geopolitics & Oil (Live)"
-      ],
-      "publishedAt": "2026-12-07T10:58:05+00:00",
-      "daysAgo": 0,
-      "timeAgo": "15m ago",
-      "timeLabel": "15m ago",
-      "category": "GEOPOLITICS",
-      "horizon": "SHORT",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Strait of Hormuz: U.S. F-16 Downed By Another American Jet&nbsp;&nbsp;La Voce di New York"
-    },
-    {
       "title": "Inside the Federal Reserve’s interest rate dilemma - The Times",
       "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQTGpxZnFUNzU1aEtyUXpyRXpKUkViMVR6QkVPNl9nd3AySHZreTBiczIycTdvOGVGNEpwdkt3Mm9GOGRqVFJoWGVJam5pVEp5TS02YXpBMWZGR0h5ekNUSnhmcGF5X1BjTXJoLTRNYTQydk1relZiV2RrZ3dHSi1CdlVPXzhmMjU1T09XOWhhem82M202d3VWODVmdy1VZFpCVXVNRmc5T3FGM2c?oc=5",
       "sources": [
@@ -1721,8 +1803,8 @@
       ],
       "publishedAt": "2026-12-07T10:42:30+00:00",
       "daysAgo": 0,
-      "timeAgo": "31m ago",
-      "timeLabel": "31m ago",
+      "timeAgo": "47m ago",
+      "timeLabel": "47m ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -1736,6 +1818,28 @@
       "summaryEn": "Inside the Federal Reserve’s interest rate dilemma&nbsp;&nbsp;The Times"
     },
     {
+      "title": "Gold Falls 0.7% as Investors Assess Federal Reserve Rate Outlook Ahead of December Meeting - Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNYmN3dFJTV1M0R296b2tmZUh5R1kzUWFtQ2VZM2JRSEJqLXdCU0w0TEpPYjh1dFZIMzlXMnQwRURROFZpV1daOGRrTFhqbGNnMWdfbzRDcnpoRTNpVUM0bGZac1ZGS1hCdVc1QVRSN2l4QlJ4SFZJbHoxQTAwX0hSdjg2bG9TY0l1VHZoQUV3WElwc2taS01WWktR?oc=5",
+      "sources": [
+        "Google News Central Banks & FX (Live)"
+      ],
+      "publishedAt": "2026-12-07T10:41:06+00:00",
+      "daysAgo": 0,
+      "timeAgo": "48m ago",
+      "timeLabel": "48m ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Gold Falls 0.7% as Investors Assess Federal Reserve Rate Outlook Ahead of December Meeting&nbsp;&nbsp;Yahoo Finance"
+    },
+    {
       "title": "Nasdaq futures fall as traders eye tech trade and wait for Fed rate decision: Live updates",
       "url": "https://www.cnbc.com/2026/12/06/stock-market-today-live-updates.html",
       "sources": [
@@ -1743,8 +1847,8 @@
       ],
       "publishedAt": "2026-12-07T10:38:40+00:00",
       "daysAgo": 0,
-      "timeAgo": "35m ago",
-      "timeLabel": "35m ago",
+      "timeAgo": "51m ago",
+      "timeLabel": "51m ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -1765,8 +1869,8 @@
       ],
       "publishedAt": "2026-12-07T10:38:00+00:00",
       "daysAgo": 0,
-      "timeAgo": "35m ago",
-      "timeLabel": "35m ago",
+      "timeAgo": "51m ago",
+      "timeLabel": "51m ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -1787,8 +1891,8 @@
       ],
       "publishedAt": "2026-12-07T10:30:01+00:00",
       "daysAgo": 0,
-      "timeAgo": "43m ago",
-      "timeLabel": "43m ago",
+      "timeAgo": "59m ago",
+      "timeLabel": "59m ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -1809,8 +1913,8 @@
       ],
       "publishedAt": "2026-12-07T10:30:00+00:00",
       "daysAgo": 0,
-      "timeAgo": "43m ago",
-      "timeLabel": "43m ago",
+      "timeAgo": "59m ago",
+      "timeLabel": "59m ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -1831,8 +1935,8 @@
       ],
       "publishedAt": "2026-12-07T10:25:36+00:00",
       "daysAgo": 0,
-      "timeAgo": "48m ago",
-      "timeLabel": "48m ago",
+      "timeAgo": "1h ago",
+      "timeLabel": "1h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -1853,8 +1957,8 @@
       ],
       "publishedAt": "2026-12-07T10:15:00+00:00",
       "daysAgo": 0,
-      "timeAgo": "58m ago",
-      "timeLabel": "58m ago",
+      "timeAgo": "1h ago",
+      "timeLabel": "1h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -1957,6 +2061,28 @@
       "summaryEn": "Halle Berry is bidding farewell to the Hollywood Hills mansion she owned for 21 years after selling it for $10.5 million—just seven weeks after putting it on the market."
     },
     {
+      "title": "Strait of Hormuz shipping issues delay Qatar gas expansion work - Baird Maritime",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQYVloOU1Wc3ZiMHVRMkZJeWhqczkzOFF6WVFYX0J6LUtNU0VJSEF5MGZxS0ZDZDcwWnY4cFprZ3NJdzdIQ1hQSTl3T3RZa2x1Z2lpSHp5MWx6V0xMLXFjTjd4b2tpYUZSU280YUttOVVpaExhUWdQT1dUUGdOOEpZTnFTLWp5Wlh2dEFTbGZxSTNrMWxNOGpQYnpVWmlORXE1UU12T3dBb3RramhHVFd5UURjR0_SAcIBQVVfeXFMTkYySDJmZzdOX255RUN1NFBmSnY5czZ0OURwU2JfNHdQS2JrV3VTSnVkSktxbXQwRk9mdkFYS0xoMWhSQm83Mmc3em1tQkx6MGV0UkxBeVRCNDJkVGdlSG5DcGpxWk5IanlLMVJmaEhZNkJyZUdjdUVOcExMZWFYTGE5aHllclgzb3VYcFltQ1cyOXFuVWhVdDM1ak0zNklsNW5vRHdocUpxam9zZzVnTWpUYk1uUG12QXJodG9MR1JVakE?oc=5",
+      "sources": [
+        "Google News Geopolitics & Oil (Live)"
+      ],
+      "publishedAt": "2026-12-07T09:59:40+00:00",
+      "daysAgo": 0,
+      "timeAgo": "1h ago",
+      "timeLabel": "1h ago",
+      "category": "GEOPOLITICS",
+      "horizon": "SHORT",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Strait of Hormuz shipping issues delay Qatar gas expansion work&nbsp;&nbsp;Baird Maritime"
+    },
+    {
       "title": "Bank of France chief sees possibility of another ECB rate hike this month - سانا",
       "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFBGVDlldjdsTUlNQS1iR3oteE9hcHpuanFsdmJDVW1taEd3dzg1UkJQZjlseG5kcm5FSm9TSlluTWprR09yM25nTDRaMWI?oc=5",
       "sources": [
@@ -2003,28 +2129,6 @@
         }
       ],
       "summaryEn": "Kanye West is attempting to sell with yet another piece of his sprawling real estate portfolio, while facing a foreclosure lawsuit over allegedly unpaid homeowners association fees."
-    },
-    {
-      "title": "Treasury yields hold steady ahead of Fed decision and $119 billion in auctions",
-      "url": "https://www.cnbc.com/2026/12/07/treasury-yields-bonds-fed.html",
-      "sources": [
-        "CNBC World & Geopolitics"
-      ],
-      "publishedAt": "2026-12-07T09:54:29+00:00",
-      "daysAgo": 0,
-      "timeAgo": "1h ago",
-      "timeLabel": "1h ago",
-      "category": "MONETARY",
-      "horizon": "MEDIUM",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Treasury yields were little changed early Monday as investors looked ahead to the Federal Reserve's final rate decision of the year on Wednesday."
     },
     {
       "title": "CIA chief says Putin unlikely to end Ukraine war this winter as Zelenskyy urges U.S. rethink",
@@ -2123,28 +2227,6 @@
       "summaryEn": "Iranian army says it downed US drone near Strait of Hormuz&nbsp;&nbsp;A News"
     },
     {
-      "title": "Iran says oil tanker exploded after hitting naval mine east of Strait of Hormuz - A News",
-      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNSjZUcXpMTWttRUlWcU5HTi1Oakc2bVE3THZmem5uYjNPVm53VzlQNkd4LWw0RDVXZ1hJbUIzdU9IaWlBYlMtemJ4dUU3a3J1RXcweXBQUTh1U2JtakgzUmU2Q3piQkZMc2J0bVh3S0NQQzVkaXJkeTRHVlh3OUx0eUVzblMtRGd5RW8tbTZnc1FBb0hKV3FEY0pETXNTTWphcWxDTEtEY3FidE41d2I0eFlUQjhVUWdjbExCcGJXUmNSNHRERWc?oc=5",
-      "sources": [
-        "Google News Geopolitics & Oil (Live)"
-      ],
-      "publishedAt": "2026-12-07T09:41:26+00:00",
-      "daysAgo": 0,
-      "timeAgo": "1h ago",
-      "timeLabel": "1h ago",
-      "category": "GEOPOLITICS",
-      "horizon": "SHORT",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "CAD",
-          "dir": "BEARISH"
-        }
-      ],
-      "summaryEn": "Iran says oil tanker exploded after hitting naval mine east of Strait of Hormuz&nbsp;&nbsp;A News"
-    },
-    {
       "title": "Hormuz disruption has cost Qatar 'billions and billions of dollars,' energy minister tells CNBC",
       "url": "https://www.cnbc.com/2026/12/05/hormuz-disruption-cost-qatar-billions-of-dollars-energy-minister.html",
       "sources": [
@@ -2200,8 +2282,8 @@
       ],
       "publishedAt": "2026-12-07T08:29:27+00:00",
       "daysAgo": 0,
-      "timeAgo": "2h ago",
-      "timeLabel": "2h ago",
+      "timeAgo": "3h ago",
+      "timeLabel": "3h ago",
       "category": "GEOPOLITICS",
       "horizon": "SHORT",
       "impact": 8,
@@ -2215,6 +2297,28 @@
       "summaryEn": "Trump set to impose sweeping tariffs on 60 trade partners&nbsp;&nbsp;ABC News - Breaking News, Latest News and Videos"
     },
     {
+      "title": "China's November forex reserves fall more than expected - TradingView",
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOTjJ1SnJtUFlZb0Jsd2tXS1lsZUNRMTdQU0Y1Wm10ODRITUJpYUc3cHBzaUJ5UGtEWGV1ODcxN3RjVjJNaVN4TlV0UjFBWXVfWG5LQVBRV3psaTFMMFQ3ZWxaY2VGaEdwLVA3TE9ISnJBUjdINWlIVUR6bUwwXzBBZ3BYdjBydVUxNmNjMlFnbUFIVGN1RTl2UHhqbk1adzNRLWdaek9oSVNVYnZRdUhaUlU2c25XY1JPSUptZ0JsNkw5ODQ?oc=5",
+      "sources": [
+        "Google News Central Banks & FX (Live)"
+      ],
+      "publishedAt": "2026-12-07T08:27:45+00:00",
+      "daysAgo": 0,
+      "timeAgo": "3h ago",
+      "timeLabel": "3h ago",
+      "category": "GEOPOLITICS",
+      "horizon": "SHORT",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "AUD",
+          "dir": "BEARISH"
+        }
+      ],
+      "summaryEn": "China's November forex reserves fall more than expected&nbsp;&nbsp;TradingView"
+    },
+    {
       "title": "Australian Dollar: RBA seen on extended hold with mild support – BBH - FXStreet",
       "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOVGlmVVEtbTJYejNhNlktaV95MzR0VlFfbHIwMC1IaTNJeUJ5UGljV2dMbkxPMnRvS2pFZkY0OVB2NW9ucmZsY0pOME9wcGo1MzNCQm5DZmhuenBycFFXS0dud3NDM1dpV19fam9HYlhOaUhqazJxbk05WWpsUzkwbEY1MHVkVTd3azZrc2JsMnZKbi1DTV9fVDhjRTJLTk9obl9hbjBBR25NYm5N?oc=5",
       "sources": [
@@ -2222,8 +2326,8 @@
       ],
       "publishedAt": "2026-12-07T08:26:58+00:00",
       "daysAgo": 0,
-      "timeAgo": "2h ago",
-      "timeLabel": "2h ago",
+      "timeAgo": "3h ago",
+      "timeLabel": "3h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -2248,8 +2352,8 @@
       ],
       "publishedAt": "2026-12-07T08:23:00+00:00",
       "daysAgo": 0,
-      "timeAgo": "2h ago",
-      "timeLabel": "2h ago",
+      "timeAgo": "3h ago",
+      "timeLabel": "3h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -2274,8 +2378,8 @@
       ],
       "publishedAt": "2026-12-07T08:18:05+00:00",
       "daysAgo": 0,
-      "timeAgo": "2h ago",
-      "timeLabel": "2h ago",
+      "timeAgo": "3h ago",
+      "timeLabel": "3h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -2296,8 +2400,8 @@
       ],
       "publishedAt": "2026-12-07T08:15:46+00:00",
       "daysAgo": 0,
-      "timeAgo": "2h ago",
-      "timeLabel": "2h ago",
+      "timeAgo": "3h ago",
+      "timeLabel": "3h ago",
       "category": "GEOPOLITICS",
       "horizon": "SHORT",
       "impact": 8,
@@ -2309,106 +2413,6 @@
         }
       ],
       "summaryEn": "US tariffs outlast Presidents&nbsp;&nbsp;Seatrade Maritime News"
-    },
-    {
-      "title": "Trump’s European wine tariffs threaten the sparkle of Italy’s prosecco - The Times",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNRjVMN0J6WGFRelZGRTkzZHN0LTZES3NqV2JILV9ldXZhcGFsTlR2QnhoLWJDX2RsSXBucVpDYnlTRHdMTWdsZ2hGSUFadUE0NUx6S3NMX2taNnVRbDU2R0NqMjVCUlNhZGJ6RTZjQk81c0l1dElqUndvdkFncFV5RUluUzc3ZHVORzNtS1VzVlBockZ2bnBUVVV5a3lGVHEzd3ZjX2xmZTZRc05MWWc?oc=5",
-      "sources": [
-        "Google News Geopolitics & Oil (Live)"
-      ],
-      "publishedAt": "2026-12-07T08:05:00+00:00",
-      "daysAgo": 0,
-      "timeAgo": "3h ago",
-      "timeLabel": "3h ago",
-      "category": "GEOPOLITICS",
-      "horizon": "SHORT",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "EUR",
-          "dir": "BEARISH"
-        },
-        {
-          "code": "CAD",
-          "dir": "BEARISH"
-        }
-      ],
-      "summaryEn": "Trump’s European wine tariffs threaten the sparkle of Italy’s prosecco&nbsp;&nbsp;The Times"
-    },
-    {
-      "title": "BOJ set to raise rates in December, cautious of back-to-back hike, sources say - Reuters",
-      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPQXZPYXJMamltcnl6bFN4TkRWaExFdG1Vd3RVY3VzN0ZDZmt6RHBNajdBb3RIenVZRHlFd3Q5cmRESG1jSVdac1pWQ2RmV3hTVGl6MzFWN1ZNUS1QM3VrMktVZ1ZkRzZBcmVYTzNOOTlfMEtoaDZrakU1YjRRNmppZUV4bk43RVVXdndhcjlLTDh1WFlOalNxaW9zcEgwbElfdmV6Y2ZUS3Rxeno4UnJjc0hR?oc=5",
-      "sources": [
-        "Google News Central Banks & FX (Live)"
-      ],
-      "publishedAt": "2026-12-07T08:03:23+00:00",
-      "daysAgo": 0,
-      "timeAgo": "3h ago",
-      "timeLabel": "3h ago",
-      "category": "MONETARY",
-      "horizon": "MEDIUM",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        },
-        {
-          "code": "JPY",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "BOJ set to raise rates in December, cautious of back-to-back hike, sources say&nbsp;&nbsp;Reuters"
-    },
-    {
-      "title": "AUD Near Yearly Lows as RBA Pause and Fed Hike Loom - TradingPedia",
-      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQYmZ0LVB4NXFZYzVDaWF4R3RFbUZudG5MTUwxQ0pxNUJrczFtQXlhV0hlOXR2M0xJMkhkcXRNMktzR0ctN25QZzVvZy1rRkItbDktVGJWUVI2aTAxVzFYZXlqb3RuUlNiSEVDMF9jMFVLWUo4aVpYc1hra2RRZ0k4bVNfZzlLSmtuZjFIWHdTWHpObFIzUkZj?oc=5",
-      "sources": [
-        "Google News Central Banks & FX (Live)"
-      ],
-      "publishedAt": "2026-12-07T07:53:54+00:00",
-      "daysAgo": 0,
-      "timeAgo": "3h ago",
-      "timeLabel": "3h ago",
-      "category": "MONETARY",
-      "horizon": "MEDIUM",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        },
-        {
-          "code": "AUD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "AUD Near Yearly Lows as RBA Pause and Fed Hike Loom&nbsp;&nbsp;TradingPedia"
-    },
-    {
-      "title": "FX Daily: Short payroll hangover - ING Think",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFAzRTMtT1hkR001aXpMSmg4R3AzR2gtMEVOWkt6aFZxbXRYaEpZZUNGWDdQTExacVJtMXI5MmZSdDZ6dWl5QUVlNEdoNUZqdHBsNGxQalFNVGYxNElxd0FFdm9Ub2dxSk9pWTJEdFY1VFM?oc=5",
-      "sources": [
-        "Google News Central Banks & FX (Live)"
-      ],
-      "publishedAt": "2026-12-07T07:49:15+00:00",
-      "daysAgo": 0,
-      "timeAgo": "3h ago",
-      "timeLabel": "3h ago",
-      "category": "MONETARY",
-      "horizon": "MEDIUM",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "FX Daily: Short payroll hangover&nbsp;&nbsp;ING Think"
     }
   ]
 }
