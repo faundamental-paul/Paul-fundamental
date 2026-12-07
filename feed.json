@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T12:13:51.097966+00:00",
+  "updatedAt": "2026-12-07T12:17:49.410425+00:00",
   "aiPowered": false,
   "regime": "RISK-OFF",
   "currencyProfiles": {},
@@ -8,121 +8,381 @@
       "bankCode": "FED",
       "bankName": "Federal Reserve",
       "slug": "fed",
-      "nextMeetingDate": "Awaiting Live Sync",
-      "currentRatePct": 0.0,
+      "nextMeetingDate": "Dec 09, 2026",
+      "currentRatePct": 3.88,
       "stepBps": 25.0,
-      "nextMeetingAction": "HOLD",
-      "nextMeetingProbPct": 0.0,
-      "nextMeetingBps": 0.0,
-      "outlook12mBps": 0.0,
-      "outlook12mMoves": 0.0,
-      "source": "Pending Grounding",
-      "meetings": []
+      "nextMeetingAction": "HIKE",
+      "nextMeetingProbPct": 100.0,
+      "nextMeetingBps": 25.2,
+      "outlook12mBps": 79.1,
+      "outlook12mMoves": 3.16,
+      "source": "OIS / FedWatch Market Baseline",
+      "meetings": [
+        {
+          "date": "Dec 09, 2026",
+          "impliedRatePct": 4.13,
+          "probPct": 100.0,
+          "cumMoves": 1.01,
+          "deltaBps": 25.2
+        },
+        {
+          "date": "Jan 27, 2027",
+          "impliedRatePct": 4.24,
+          "probPct": 44.0,
+          "cumMoves": 1.45,
+          "deltaBps": 36.2
+        },
+        {
+          "date": "Mar 17, 2027",
+          "impliedRatePct": 4.38,
+          "probPct": 56.0,
+          "cumMoves": 2.01,
+          "deltaBps": 50.2
+        },
+        {
+          "date": "Apr 28, 2027",
+          "impliedRatePct": 4.49,
+          "probPct": 44.0,
+          "cumMoves": 2.45,
+          "deltaBps": 61.2
+        },
+        {
+          "date": "Jun 16, 2027",
+          "impliedRatePct": 4.61,
+          "probPct": 48.0,
+          "cumMoves": 2.93,
+          "deltaBps": 73.2
+        },
+        {
+          "date": "Jul 28, 2027",
+          "impliedRatePct": 4.67,
+          "probPct": 24.0,
+          "cumMoves": 3.16,
+          "deltaBps": 79.1
+        }
+      ]
     },
     "EUR": {
       "bankCode": "ECB",
       "bankName": "European Central Bank",
       "slug": "ecb",
-      "nextMeetingDate": "Awaiting Live Sync",
-      "currentRatePct": 0.0,
+      "nextMeetingDate": "Dec 17, 2026",
+      "currentRatePct": 2.5,
       "stepBps": 25.0,
-      "nextMeetingAction": "HOLD",
-      "nextMeetingProbPct": 0.0,
-      "nextMeetingBps": 0.0,
-      "outlook12mBps": 0.0,
-      "outlook12mMoves": 0.0,
-      "source": "Pending Grounding",
-      "meetings": []
+      "nextMeetingAction": "HIKE",
+      "nextMeetingProbPct": 58.0,
+      "nextMeetingBps": 14.5,
+      "outlook12mBps": 32.5,
+      "outlook12mMoves": 1.3,
+      "source": "ESTR OIS Market Baseline",
+      "meetings": [
+        {
+          "date": "Dec 17, 2026",
+          "impliedRatePct": 2.65,
+          "probPct": 58.0,
+          "cumMoves": 0.58,
+          "deltaBps": 14.5
+        },
+        {
+          "date": "Feb 04, 2027",
+          "impliedRatePct": 2.74,
+          "probPct": 36.0,
+          "cumMoves": 0.94,
+          "deltaBps": 23.5
+        },
+        {
+          "date": "Mar 11, 2027",
+          "impliedRatePct": 2.8,
+          "probPct": 24.0,
+          "cumMoves": 1.18,
+          "deltaBps": 29.5
+        },
+        {
+          "date": "Apr 22, 2027",
+          "impliedRatePct": 2.83,
+          "probPct": 12.0,
+          "cumMoves": 1.3,
+          "deltaBps": 32.5
+        }
+      ]
     },
     "GBP": {
       "bankCode": "BOE",
       "bankName": "Bank of England",
       "slug": "boe",
-      "nextMeetingDate": "Awaiting Live Sync",
-      "currentRatePct": 0.0,
+      "nextMeetingDate": "Dec 17, 2026",
+      "currentRatePct": 4.0,
       "stepBps": 25.0,
-      "nextMeetingAction": "HOLD",
-      "nextMeetingProbPct": 0.0,
-      "nextMeetingBps": 0.0,
-      "outlook12mBps": 0.0,
-      "outlook12mMoves": 0.0,
-      "source": "Pending Grounding",
-      "meetings": []
+      "nextMeetingAction": "HIKE",
+      "nextMeetingProbPct": 76.0,
+      "nextMeetingBps": 19.0,
+      "outlook12mBps": 67.5,
+      "outlook12mMoves": 2.7,
+      "source": "SONIA OIS Market Baseline",
+      "meetings": [
+        {
+          "date": "Dec 17, 2026",
+          "impliedRatePct": 4.19,
+          "probPct": 76.0,
+          "cumMoves": 0.76,
+          "deltaBps": 19.0
+        },
+        {
+          "date": "Feb 04, 2027",
+          "impliedRatePct": 4.35,
+          "probPct": 64.0,
+          "cumMoves": 1.4,
+          "deltaBps": 35.0
+        },
+        {
+          "date": "Mar 18, 2027",
+          "impliedRatePct": 4.49,
+          "probPct": 56.0,
+          "cumMoves": 1.96,
+          "deltaBps": 49.0
+        },
+        {
+          "date": "May 06, 2027",
+          "impliedRatePct": 4.6,
+          "probPct": 44.0,
+          "cumMoves": 2.4,
+          "deltaBps": 60.0
+        },
+        {
+          "date": "Jun 17, 2027",
+          "impliedRatePct": 4.68,
+          "probPct": 30.0,
+          "cumMoves": 2.7,
+          "deltaBps": 67.5
+        }
+      ]
     },
     "JPY": {
       "bankCode": "BOJ",
       "bankName": "Bank of Japan",
       "slug": "boj",
-      "nextMeetingDate": "Awaiting Live Sync",
-      "currentRatePct": 0.0,
+      "nextMeetingDate": "Dec 18, 2026",
+      "currentRatePct": 1.25,
       "stepBps": 25.0,
-      "nextMeetingAction": "HOLD",
-      "nextMeetingProbPct": 0.0,
-      "nextMeetingBps": 0.0,
-      "outlook12mBps": 0.0,
-      "outlook12mMoves": 0.0,
-      "source": "Pending Grounding",
-      "meetings": []
+      "nextMeetingAction": "HIKE",
+      "nextMeetingProbPct": 78.0,
+      "nextMeetingBps": 19.5,
+      "outlook12mBps": 55.0,
+      "outlook12mMoves": 2.2,
+      "source": "TONA OIS Market Baseline",
+      "meetings": [
+        {
+          "date": "Dec 18, 2026",
+          "impliedRatePct": 1.45,
+          "probPct": 78.0,
+          "cumMoves": 0.78,
+          "deltaBps": 19.5
+        },
+        {
+          "date": "Jan 22, 2027",
+          "impliedRatePct": 1.54,
+          "probPct": 36.0,
+          "cumMoves": 1.14,
+          "deltaBps": 28.5
+        },
+        {
+          "date": "Mar 19, 2027",
+          "impliedRatePct": 1.66,
+          "probPct": 48.0,
+          "cumMoves": 1.62,
+          "deltaBps": 40.5
+        },
+        {
+          "date": "Apr 28, 2027",
+          "impliedRatePct": 1.74,
+          "probPct": 32.0,
+          "cumMoves": 1.94,
+          "deltaBps": 48.5
+        },
+        {
+          "date": "Jun 18, 2027",
+          "impliedRatePct": 1.8,
+          "probPct": 26.0,
+          "cumMoves": 2.2,
+          "deltaBps": 55.0
+        }
+      ]
     },
     "CHF": {
       "bankCode": "SNB",
       "bankName": "Swiss National Bank",
       "slug": "snb",
-      "nextMeetingDate": "Awaiting Live Sync",
+      "nextMeetingDate": "Dec 10, 2026",
       "currentRatePct": 0.0,
       "stepBps": 25.0,
-      "nextMeetingAction": "HOLD",
-      "nextMeetingProbPct": 0.0,
-      "nextMeetingBps": 0.0,
-      "outlook12mBps": 0.0,
-      "outlook12mMoves": 0.0,
-      "source": "Pending Grounding",
-      "meetings": []
+      "nextMeetingAction": "HIKE",
+      "nextMeetingProbPct": 18.0,
+      "nextMeetingBps": 4.5,
+      "outlook12mBps": 15.0,
+      "outlook12mMoves": 0.6,
+      "source": "SARON OIS Market Baseline",
+      "meetings": [
+        {
+          "date": "Dec 10, 2026",
+          "impliedRatePct": 0.05,
+          "probPct": 18.0,
+          "cumMoves": 0.18,
+          "deltaBps": 4.5
+        },
+        {
+          "date": "Mar 18, 2027",
+          "impliedRatePct": 0.1,
+          "probPct": 20.0,
+          "cumMoves": 0.38,
+          "deltaBps": 9.5
+        },
+        {
+          "date": "Jun 17, 2027",
+          "impliedRatePct": 0.15,
+          "probPct": 22.0,
+          "cumMoves": 0.6,
+          "deltaBps": 15.0
+        }
+      ]
     },
     "AUD": {
       "bankCode": "RBA",
       "bankName": "Reserve Bank of Australia",
       "slug": "rba",
-      "nextMeetingDate": "Awaiting Live Sync",
-      "currentRatePct": 0.0,
+      "nextMeetingDate": "Dec 08, 2026",
+      "currentRatePct": 4.85,
       "stepBps": 25.0,
-      "nextMeetingAction": "HOLD",
-      "nextMeetingProbPct": 0.0,
-      "nextMeetingBps": 0.0,
-      "outlook12mBps": 0.0,
-      "outlook12mMoves": 0.0,
-      "source": "Pending Grounding",
-      "meetings": []
+      "nextMeetingAction": "CUT",
+      "nextMeetingProbPct": 42.0,
+      "nextMeetingBps": -10.5,
+      "outlook12mBps": -37.5,
+      "outlook12mMoves": -1.5,
+      "source": "ASX RBA OIS Baseline",
+      "meetings": [
+        {
+          "date": "Dec 08, 2026",
+          "impliedRatePct": 4.75,
+          "probPct": -42.0,
+          "cumMoves": -0.42,
+          "deltaBps": -10.5
+        },
+        {
+          "date": "Feb 16, 2027",
+          "impliedRatePct": 4.62,
+          "probPct": -52.0,
+          "cumMoves": -0.94,
+          "deltaBps": -23.5
+        },
+        {
+          "date": "Apr 06, 2027",
+          "impliedRatePct": 4.53,
+          "probPct": -36.0,
+          "cumMoves": -1.3,
+          "deltaBps": -32.5
+        },
+        {
+          "date": "May 18, 2027",
+          "impliedRatePct": 4.48,
+          "probPct": -20.0,
+          "cumMoves": -1.5,
+          "deltaBps": -37.5
+        }
+      ]
     },
     "NZD": {
       "bankCode": "RBNZ",
       "bankName": "Reserve Bank of New Zealand",
       "slug": "rbnz",
-      "nextMeetingDate": "Awaiting Live Sync",
-      "currentRatePct": 0.0,
+      "nextMeetingDate": "Feb 17, 2027",
+      "currentRatePct": 3.75,
       "stepBps": 25.0,
-      "nextMeetingAction": "HOLD",
-      "nextMeetingProbPct": 0.0,
-      "nextMeetingBps": 0.0,
-      "outlook12mBps": 0.0,
-      "outlook12mMoves": 0.0,
-      "source": "Pending Grounding",
-      "meetings": []
+      "nextMeetingAction": "CUT",
+      "nextMeetingProbPct": 48.0,
+      "nextMeetingBps": -12.0,
+      "outlook12mBps": -32.5,
+      "outlook12mMoves": -1.3,
+      "source": "NZD OIS Market Baseline",
+      "meetings": [
+        {
+          "date": "Feb 17, 2027",
+          "impliedRatePct": 3.63,
+          "probPct": -48.0,
+          "cumMoves": -0.48,
+          "deltaBps": -12.0
+        },
+        {
+          "date": "Apr 07, 2027",
+          "impliedRatePct": 3.53,
+          "probPct": -40.0,
+          "cumMoves": -0.88,
+          "deltaBps": -22.0
+        },
+        {
+          "date": "May 26, 2027",
+          "impliedRatePct": 3.45,
+          "probPct": -32.0,
+          "cumMoves": -1.2,
+          "deltaBps": -30.0
+        },
+        {
+          "date": "Jul 14, 2027",
+          "impliedRatePct": 3.43,
+          "probPct": -10.0,
+          "cumMoves": -1.3,
+          "deltaBps": -32.5
+        }
+      ]
     },
     "CAD": {
       "bankCode": "BOC",
       "bankName": "Bank of Canada",
       "slug": "boc",
-      "nextMeetingDate": "Awaiting Live Sync",
-      "currentRatePct": 0.0,
+      "nextMeetingDate": "Dec 09, 2026",
+      "currentRatePct": 3.25,
       "stepBps": 25.0,
-      "nextMeetingAction": "HOLD",
-      "nextMeetingProbPct": 0.0,
-      "nextMeetingBps": 0.0,
-      "outlook12mBps": 0.0,
-      "outlook12mMoves": 0.0,
-      "source": "Pending Grounding",
-      "meetings": []
+      "nextMeetingAction": "HIKE",
+      "nextMeetingProbPct": 85.0,
+      "nextMeetingBps": 21.3,
+      "outlook12mBps": 52.5,
+      "outlook12mMoves": 2.1,
+      "source": "CORRA OIS Market Baseline",
+      "meetings": [
+        {
+          "date": "Dec 09, 2026",
+          "impliedRatePct": 3.46,
+          "probPct": 85.0,
+          "cumMoves": 0.85,
+          "deltaBps": 21.3
+        },
+        {
+          "date": "Jan 27, 2027",
+          "impliedRatePct": 3.59,
+          "probPct": 52.0,
+          "cumMoves": 1.37,
+          "deltaBps": 34.3
+        },
+        {
+          "date": "Mar 10, 2027",
+          "impliedRatePct": 3.69,
+          "probPct": 40.0,
+          "cumMoves": 1.77,
+          "deltaBps": 44.3
+        },
+        {
+          "date": "Apr 21, 2027",
+          "impliedRatePct": 3.75,
+          "probPct": 24.0,
+          "cumMoves": 2.01,
+          "deltaBps": 50.3
+        },
+        {
+          "date": "Jun 02, 2027",
+          "impliedRatePct": 3.78,
+          "probPct": 12.0,
+          "cumMoves": 2.1,
+          "deltaBps": 52.5
+        }
+      ]
     }
   },
   "rateHistory": {
@@ -863,44 +1123,232 @@
     },
     "2026-12-07": {
       "USD": {
-        "nextMeetingProbPct": 0.0,
-        "outlook12mBps": 0.0,
-        "meetings": []
+        "nextMeetingProbPct": 100.0,
+        "outlook12mBps": 79.1,
+        "meetings": [
+          {
+            "date": "Dec 09, 2026",
+            "probPct": 100.0,
+            "deltaBps": 25.2
+          },
+          {
+            "date": "Jan 27, 2027",
+            "probPct": 44.0,
+            "deltaBps": 36.2
+          },
+          {
+            "date": "Mar 17, 2027",
+            "probPct": 56.0,
+            "deltaBps": 50.2
+          },
+          {
+            "date": "Apr 28, 2027",
+            "probPct": 44.0,
+            "deltaBps": 61.2
+          },
+          {
+            "date": "Jun 16, 2027",
+            "probPct": 48.0,
+            "deltaBps": 73.2
+          },
+          {
+            "date": "Jul 28, 2027",
+            "probPct": 24.0,
+            "deltaBps": 79.1
+          }
+        ]
       },
       "EUR": {
-        "nextMeetingProbPct": 0.0,
-        "outlook12mBps": 0.0,
-        "meetings": []
+        "nextMeetingProbPct": 58.0,
+        "outlook12mBps": 32.5,
+        "meetings": [
+          {
+            "date": "Dec 17, 2026",
+            "probPct": 58.0,
+            "deltaBps": 14.5
+          },
+          {
+            "date": "Feb 04, 2027",
+            "probPct": 36.0,
+            "deltaBps": 23.5
+          },
+          {
+            "date": "Mar 11, 2027",
+            "probPct": 24.0,
+            "deltaBps": 29.5
+          },
+          {
+            "date": "Apr 22, 2027",
+            "probPct": 12.0,
+            "deltaBps": 32.5
+          }
+        ]
       },
       "GBP": {
-        "nextMeetingProbPct": 0.0,
-        "outlook12mBps": 0.0,
-        "meetings": []
+        "nextMeetingProbPct": 76.0,
+        "outlook12mBps": 67.5,
+        "meetings": [
+          {
+            "date": "Dec 17, 2026",
+            "probPct": 76.0,
+            "deltaBps": 19.0
+          },
+          {
+            "date": "Feb 04, 2027",
+            "probPct": 64.0,
+            "deltaBps": 35.0
+          },
+          {
+            "date": "Mar 18, 2027",
+            "probPct": 56.0,
+            "deltaBps": 49.0
+          },
+          {
+            "date": "May 06, 2027",
+            "probPct": 44.0,
+            "deltaBps": 60.0
+          },
+          {
+            "date": "Jun 17, 2027",
+            "probPct": 30.0,
+            "deltaBps": 67.5
+          }
+        ]
       },
       "JPY": {
-        "nextMeetingProbPct": 0.0,
-        "outlook12mBps": 0.0,
-        "meetings": []
+        "nextMeetingProbPct": 78.0,
+        "outlook12mBps": 55.0,
+        "meetings": [
+          {
+            "date": "Dec 18, 2026",
+            "probPct": 78.0,
+            "deltaBps": 19.5
+          },
+          {
+            "date": "Jan 22, 2027",
+            "probPct": 36.0,
+            "deltaBps": 28.5
+          },
+          {
+            "date": "Mar 19, 2027",
+            "probPct": 48.0,
+            "deltaBps": 40.5
+          },
+          {
+            "date": "Apr 28, 2027",
+            "probPct": 32.0,
+            "deltaBps": 48.5
+          },
+          {
+            "date": "Jun 18, 2027",
+            "probPct": 26.0,
+            "deltaBps": 55.0
+          }
+        ]
       },
       "CHF": {
-        "nextMeetingProbPct": 0.0,
-        "outlook12mBps": 0.0,
-        "meetings": []
+        "nextMeetingProbPct": 18.0,
+        "outlook12mBps": 15.0,
+        "meetings": [
+          {
+            "date": "Dec 10, 2026",
+            "probPct": 18.0,
+            "deltaBps": 4.5
+          },
+          {
+            "date": "Mar 18, 2027",
+            "probPct": 20.0,
+            "deltaBps": 9.5
+          },
+          {
+            "date": "Jun 17, 2027",
+            "probPct": 22.0,
+            "deltaBps": 15.0
+          }
+        ]
       },
       "AUD": {
-        "nextMeetingProbPct": 0.0,
-        "outlook12mBps": 0.0,
-        "meetings": []
+        "nextMeetingProbPct": 42.0,
+        "outlook12mBps": -37.5,
+        "meetings": [
+          {
+            "date": "Dec 08, 2026",
+            "probPct": -42.0,
+            "deltaBps": -10.5
+          },
+          {
+            "date": "Feb 16, 2027",
+            "probPct": -52.0,
+            "deltaBps": -23.5
+          },
+          {
+            "date": "Apr 06, 2027",
+            "probPct": -36.0,
+            "deltaBps": -32.5
+          },
+          {
+            "date": "May 18, 2027",
+            "probPct": -20.0,
+            "deltaBps": -37.5
+          }
+        ]
       },
       "NZD": {
-        "nextMeetingProbPct": 0.0,
-        "outlook12mBps": 0.0,
-        "meetings": []
+        "nextMeetingProbPct": 48.0,
+        "outlook12mBps": -32.5,
+        "meetings": [
+          {
+            "date": "Feb 17, 2027",
+            "probPct": -48.0,
+            "deltaBps": -12.0
+          },
+          {
+            "date": "Apr 07, 2027",
+            "probPct": -40.0,
+            "deltaBps": -22.0
+          },
+          {
+            "date": "May 26, 2027",
+            "probPct": -32.0,
+            "deltaBps": -30.0
+          },
+          {
+            "date": "Jul 14, 2027",
+            "probPct": -10.0,
+            "deltaBps": -32.5
+          }
+        ]
       },
       "CAD": {
-        "nextMeetingProbPct": 0.0,
-        "outlook12mBps": 0.0,
-        "meetings": []
+        "nextMeetingProbPct": 85.0,
+        "outlook12mBps": 52.5,
+        "meetings": [
+          {
+            "date": "Dec 09, 2026",
+            "probPct": 85.0,
+            "deltaBps": 21.3
+          },
+          {
+            "date": "Jan 27, 2027",
+            "probPct": 52.0,
+            "deltaBps": 34.3
+          },
+          {
+            "date": "Mar 10, 2027",
+            "probPct": 40.0,
+            "deltaBps": 44.3
+          },
+          {
+            "date": "Apr 21, 2027",
+            "probPct": 24.0,
+            "deltaBps": 50.3
+          },
+          {
+            "date": "Jun 02, 2027",
+            "probPct": 12.0,
+            "deltaBps": 52.5
+          }
+        ]
       }
     }
   },
@@ -912,7 +1360,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-12-07T12:13:52.775912+00:00",
+      "publishedAt": "2026-12-07T12:17:51.188395+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -938,7 +1386,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-12-07T12:13:52.775873+00:00",
+      "publishedAt": "2026-12-07T12:17:51.188362+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -960,7 +1408,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-12-07T12:13:52.775833+00:00",
+      "publishedAt": "2026-12-07T12:17:51.188327+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -982,7 +1430,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-12-07T12:13:52.775791+00:00",
+      "publishedAt": "2026-12-07T12:17:51.188291+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -1004,7 +1452,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-12-07T12:13:52.775754+00:00",
+      "publishedAt": "2026-12-07T12:17:51.188262+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -1026,7 +1474,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-12-07T12:13:52.775703+00:00",
+      "publishedAt": "2026-12-07T12:17:51.188219+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -1052,7 +1500,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-12-07T12:13:52.775657+00:00",
+      "publishedAt": "2026-12-07T12:17:51.188181+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -1074,7 +1522,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-12-07T12:13:52.775591+00:00",
+      "publishedAt": "2026-12-07T12:17:51.188126+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -1096,7 +1544,7 @@
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-12-07T12:13:52.775507+00:00",
+      "publishedAt": "2026-12-07T12:17:51.188046+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -1117,6 +1565,54 @@
       "summaryEn": "Rising power demand is putting the energy transition to the test. Join ING's Gerben Hieminga, Suvi Platerink-Kosonen and Coco Zhang to explore the prospects for cleaner energy across Europe and the US in 2027, and the challenges utilities face in expanding power supply while continuing to decarbonise. Sign up here"
     },
     {
+      "title": "Iran workers face inflation ‘tsunami’ as US blockade bites - www.thenationalnews.com",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNQ1RjMG9sQzBoODV0cnVjZUtUcWdWeVh6eENoTE9wRks3cDVaSW1qUm95b2JfNjVSV0xOUWlzcVRCN0tmeklJYmt4ZlJrbGFqUVBuUDh2NVZnMlBuczVZQmhIUzFfY1lLSENuLVZFYnk1ekwtVXJwbl9ySlhxTUhVRno5YjAxQ2FvT1pwaWxuZ2RESnZKR2FwcjF5alVJdGFUNG9IYU5fV0g1amxyb2xB?oc=5",
+      "sources": [
+        "Google News Geopolitics & Oil (Live)"
+      ],
+      "publishedAt": "2026-12-07T12:11:40+00:00",
+      "daysAgo": 0,
+      "timeAgo": "6m ago",
+      "timeLabel": "6m ago",
+      "category": "GEOPOLITICS",
+      "horizon": "SHORT",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Iran workers face inflation ‘tsunami’ as US blockade bites&nbsp;&nbsp;www.thenationalnews.com"
+    },
+    {
+      "title": "Americans have rebuked Donald Trump’s tariffs, Australian trade minister says - Politico",
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxON3pOLWJRRDZaeDlJQmt4QkdUZEdzQzNnTjBYWV9zeHJsWmkybU80VlBuSWFmSGE1Q2ItRldzakE5MlY0TzlzeVdwY05oZHAyQnM2OUVqel9SeFRuNXpoWGZEaG9BNXFhbmVScXc4bmE5WTJUWkg0OXZpU2NwQXhtY0pxZjNXU0s3TXpGNGdxbnVuT0NKS0tMWVpvV21PY09ZLXpfNVRPSks0c0JBUF81QlM4eG1YTkttY2E0dGd6U21DM2M?oc=5",
+      "sources": [
+        "Google News Geopolitics & Oil (Live)"
+      ],
+      "publishedAt": "2026-12-07T12:11:00+00:00",
+      "daysAgo": 0,
+      "timeAgo": "6m ago",
+      "timeLabel": "6m ago",
+      "category": "GEOPOLITICS",
+      "horizon": "SHORT",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        },
+        {
+          "code": "AUD",
+          "dir": "BEARISH"
+        }
+      ],
+      "summaryEn": "Americans have rebuked Donald Trump’s tariffs, Australian trade minister says&nbsp;&nbsp;Politico"
+    },
+    {
       "title": "Tesla’s stock slides as SpaceX merger talks are called off",
       "url": "https://www.marketwatch.com/story/teslas-stock-slides-as-spacex-merger-talks-are-called-off-f67d7d6a?mod=mw_rss_topstories",
       "sources": [
@@ -1124,8 +1620,8 @@
       ],
       "publishedAt": "2026-12-07T12:11:00+00:00",
       "daysAgo": 0,
-      "timeAgo": "2m ago",
-      "timeLabel": "2m ago",
+      "timeAgo": "6m ago",
+      "timeLabel": "6m ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -1139,6 +1635,50 @@
       "summaryEn": "Elon Musk had been seeking to join his two major companies."
     },
     {
+      "title": "Pro-Iran Video Threatens U.S. Over Strait Of Hormuz Using The Style Of Popular Videogame Series 'Grand Theft Auto' - Homeland Security Today",
+      "url": "https://news.google.com/rss/articles/CBMigwJBVV95cUxNUExuMnpyeVI3N0VfRUFTWG9ObkkzMnRicDhscmo1ZW8yNFNoVU5hcExJbi1oMTVwX0ZPUnY1cVV4X3ZQYXMtMVVwOG1ldGc1RTBTWnpreGtWUGd5QzY4ei1oUGRoNWJfOGRaa2h0eTFGOV9wSVF5eVV6V2ZLUUx5Ui1tNkRIQ0xKaUdnNGtDLVNPNU5lZEc3QWtmNVBzTnlFb1pVeHhoRkF6N0Y1eWZza1VvR19KdnJnNi1QTGRqWkZseEd0eDA5N3hGaDhaLU5tQ0tyTGdBT1h6REJxaGl2bzdvc2Fvem10d01kRER5UGtieVBDUFY4N3hpRXZiWU5TQzJn?oc=5",
+      "sources": [
+        "Google News Geopolitics & Oil (Live)"
+      ],
+      "publishedAt": "2026-12-07T12:09:41+00:00",
+      "daysAgo": 0,
+      "timeAgo": "8m ago",
+      "timeLabel": "8m ago",
+      "category": "GEOPOLITICS",
+      "horizon": "SHORT",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Pro-Iran Video Threatens U.S. Over Strait Of Hormuz Using The Style Of Popular Videogame Series 'Grand Theft Auto'&nbsp;&nbsp;Homeland Security Today"
+    },
+    {
+      "title": "JCS announces teachers, employee of the year awards - ECB Publishing, Inc.",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQZXdTUWExRi1COG0xNE5ydlVmanloVF8yWUhhbnQyUld2enE0NDN2RWdWRXpvU2xob1lHM2FBRHpIaDlIcGxuSy1hOWI0R1F3TXhGdG1kMzZFbTdmWC1IT0JweEczZVZ5eUprSnRpbjllVE5lNVlwYjRLNXVCMV9Ja09Zaw?oc=5",
+      "sources": [
+        "Google News Central Banks & FX (Live)"
+      ],
+      "publishedAt": "2026-12-07T12:08:17+00:00",
+      "daysAgo": 0,
+      "timeAgo": "9m ago",
+      "timeLabel": "9m ago",
+      "category": "GEOPOLITICS",
+      "horizon": "SHORT",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "EUR",
+          "dir": "BEARISH"
+        }
+      ],
+      "summaryEn": "JCS announces teachers, employee of the year awards&nbsp;&nbsp;ECB Publishing, Inc."
+    },
+    {
       "title": "The dollar is breaking out ahead of the Fed and key inflation data. Should the stock market worry?",
       "url": "https://www.marketwatch.com/story/u-s-dollar-rally-faces-a-major-test-as-the-fed-and-a-key-inflation-report-loom-ee34db5d?mod=mw_rss_topstories",
       "sources": [
@@ -1146,8 +1686,8 @@
       ],
       "publishedAt": "2026-12-07T12:06:00+00:00",
       "daysAgo": 0,
-      "timeAgo": "7m ago",
-      "timeLabel": "7m ago",
+      "timeAgo": "11m ago",
+      "timeLabel": "11m ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -1168,8 +1708,8 @@
       ],
       "publishedAt": "2026-12-07T12:00:00+00:00",
       "daysAgo": 0,
-      "timeAgo": "13m ago",
-      "timeLabel": "13m ago",
+      "timeAgo": "17m ago",
+      "timeLabel": "17m ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -1183,28 +1723,6 @@
       "summaryEn": "“It’s very difficult for plus-size retailers to capture that demand when people are changing sizes so rapidly,” one analyst says."
     },
     {
-      "title": "US Dollar: Pre-Fed positioning may lift Greenback – ING - FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxObmJWTGtCWjJtNm5aZ1c4aEswcXctQnBCUHR0YVRnX1ZlQWRUOG0tWnBDU2stUjlJalk0eHZnREl1OEhzTG01em0tQWNQMHhWYmYwOW5lWXBZQlVYRVd1Zk1xZWRRT2V1cXhiOGlCOTFHazJuUFRnckgwMGtqQnI1ZXNxa2xnZExaMXV0LWU3YjVHZmtDajg5d2RpMA?oc=5",
-      "sources": [
-        "Google News Trading Economics & Macro"
-      ],
-      "publishedAt": "2026-12-07T11:41:32+00:00",
-      "daysAgo": 0,
-      "timeAgo": "32m ago",
-      "timeLabel": "32m ago",
-      "category": "BANKS",
-      "horizon": "LONG",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "US Dollar: Pre-Fed positioning may lift Greenback – ING&nbsp;&nbsp;FXStreet"
-    },
-    {
       "title": "23-hour trading goes live overnight as chip and memory names get dumped, FED and CPI on deck - FXStreet",
       "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQUGRmS0o3c3hJR0F1b3M5dkVTZVVIZG9UT1NTYVNTa1Z4aUVNc1NzN3dEZTBoRXJhVGFXYWw4MDc3YjBGcDZqYzF2Tk1WeFBmQXdtZlRLSngyRGtka2F3anAwcXlJSk1zTU02N1cyOVpibEhVQUEwVEh5QjR6alp6eDdJc0o4ejFObExJa1ladzZHVU5LX1ppbnZ4X0lndzBRN1ZtbG5EUFNpelE4TEE0a2xmZjd3VnlsN3N6TWNDNUk1R3Q3MXRaWTFMdHRfOG9mSnVfYg?oc=5",
       "sources": [
@@ -1212,8 +1730,8 @@
       ],
       "publishedAt": "2026-12-07T11:40:07+00:00",
       "daysAgo": 0,
-      "timeAgo": "33m ago",
-      "timeLabel": "33m ago",
+      "timeAgo": "37m ago",
+      "timeLabel": "37m ago",
       "category": "BANKS",
       "horizon": "LONG",
       "impact": 8,
@@ -1234,8 +1752,8 @@
       ],
       "publishedAt": "2026-12-07T11:38:17+00:00",
       "daysAgo": 0,
-      "timeAgo": "35m ago",
-      "timeLabel": "35m ago",
+      "timeAgo": "39m ago",
+      "timeLabel": "39m ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -1256,8 +1774,8 @@
       ],
       "publishedAt": "2026-12-07T11:33:33+00:00",
       "daysAgo": 0,
-      "timeAgo": "40m ago",
-      "timeLabel": "40m ago",
+      "timeAgo": "44m ago",
+      "timeLabel": "44m ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -1278,8 +1796,8 @@
       ],
       "publishedAt": "2026-12-07T11:26:43+00:00",
       "daysAgo": 0,
-      "timeAgo": "47m ago",
-      "timeLabel": "47m ago",
+      "timeAgo": "51m ago",
+      "timeLabel": "51m ago",
       "category": "GEOPOLITICS",
       "horizon": "SHORT",
       "impact": 8,
@@ -1300,8 +1818,8 @@
       ],
       "publishedAt": "2026-12-07T11:26:02+00:00",
       "daysAgo": 0,
-      "timeAgo": "47m ago",
-      "timeLabel": "47m ago",
+      "timeAgo": "51m ago",
+      "timeLabel": "51m ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -1322,8 +1840,8 @@
       ],
       "publishedAt": "2026-12-07T11:19:08+00:00",
       "daysAgo": 0,
-      "timeAgo": "54m ago",
-      "timeLabel": "54m ago",
+      "timeAgo": "58m ago",
+      "timeLabel": "58m ago",
       "category": "GEOPOLITICS",
       "horizon": "SHORT",
       "impact": 8,
@@ -1344,8 +1862,8 @@
       ],
       "publishedAt": "2026-12-07T11:15:15+00:00",
       "daysAgo": 0,
-      "timeAgo": "58m ago",
-      "timeLabel": "58m ago",
+      "timeAgo": "1h ago",
+      "timeLabel": "1h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -1606,6 +2124,28 @@
       "summaryEn": "Binance co-CEO Richard Teng told CNBC Monday that fears around quantum risks were based on \"unfounded rumors,\" and that Bitcoin is nearing its bottom."
     },
     {
+      "title": "Eurozone Q3 GDP holds up but the ECB has little to cheer about going into 2027 - investingLive",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPTmdFeXVFYlh3WkVCcHFTSkhfdUhxSUdiLUViVXpsZTFBbm9uSG5ESDJYMURlMmo1NkZ5RzBFUHFOY1RoUko1RmE4Q044SF9uQnV0X2hjUk9zMVY5NjNxbGRCajBGUFB0MEFNMWplQmhkQjdWMGttTWo5UEZ1eGdNUlBIN3ZvSEx0MDhUUGhsM3pNSmltbTdSNUJuaU5TcVVRSXdNbmFDSEhNRkdOQ0Fz?oc=5",
+      "sources": [
+        "Google News Central Banks & FX (Live)"
+      ],
+      "publishedAt": "2026-12-07T10:16:50+00:00",
+      "daysAgo": 0,
+      "timeAgo": "2h ago",
+      "timeLabel": "2h ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "EUR",
+          "dir": "BEARISH"
+        }
+      ],
+      "summaryEn": "Eurozone Q3 GDP holds up but the ECB has little to cheer about going into 2027&nbsp;&nbsp;investingLive"
+    },
+    {
       "title": "My husband’s family cut us out of his grandmother’s will and ghosted us. Were we cheated?",
       "url": "https://www.marketwatch.com/story/my-husbands-family-cut-us-out-of-his-grandmothers-will-and-ghosted-us-were-we-cheated-38aebdf7?mod=mw_rss_topstories",
       "sources": [
@@ -1613,8 +2153,8 @@
       ],
       "publishedAt": "2026-12-07T10:15:00+00:00",
       "daysAgo": 0,
-      "timeAgo": "1h ago",
-      "timeLabel": "1h ago",
+      "timeAgo": "2h ago",
+      "timeLabel": "2h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -1692,28 +2232,6 @@
         }
       ],
       "summaryEn": "Halle Berry is bidding farewell to the Hollywood Hills mansion she owned for 21 years after selling it for $10.5 million—just seven weeks after putting it on the market."
-    },
-    {
-      "title": "Strait of Hormuz shipping issues delay Qatar gas expansion work - Baird Maritime",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQYVloOU1Wc3ZiMHVRMkZJeWhqczkzOFF6WVFYX0J6LUtNU0VJSEF5MGZxS0ZDZDcwWnY4cFprZ3NJdzdIQ1hQSTl3T3RZa2x1Z2lpSHp5MWx6V0xMLXFjTjd4b2tpYUZSU280YUttOVVpaExhUWdQT1dUUGdOOEpZTnFTLWp5Wlh2dEFTbGZxSTNrMWxNOGpQYnpVWmlORXE1UU12T3dBb3RramhHVFd5UURjR0_SAcIBQVVfeXFMTkYySDJmZzdOX255RUN1NFBmSnY5czZ0OURwU2JfNHdQS2JrV3VTSnVkSktxbXQwRk9mdkFYS0xoMWhSQm83Mmc3em1tQkx6MGV0UkxBeVRCNDJkVGdlSG5DcGpxWk5IanlLMVJmaEhZNkJyZUdjdUVOcExMZWFYTGE5aHllclgzb3VYcFltQ1cyOXFuVWhVdDM1ak0zNklsNW5vRHdocUpxam9zZzVnTWpUYk1uUG12QXJodG9MR1JVakE?oc=5",
-      "sources": [
-        "Google News Geopolitics & Oil (Live)"
-      ],
-      "publishedAt": "2026-12-07T09:59:40+00:00",
-      "daysAgo": 0,
-      "timeAgo": "2h ago",
-      "timeLabel": "2h ago",
-      "category": "GEOPOLITICS",
-      "horizon": "SHORT",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Strait of Hormuz shipping issues delay Qatar gas expansion work&nbsp;&nbsp;Baird Maritime"
     },
     {
       "title": "Bank of France chief sees possibility of another ECB rate hike this month - سانا",
@@ -1812,6 +2330,29 @@
       "summaryEn": "Treasury Yields Broadly Stable Ahead of Fed Meeting; Eurozone Yields Mixed&nbsp;&nbsp;WSJ"
     },
     {
+      "title": "Fed to return to hiking and signal more for 2027 - ING Think",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOTTF2d013d0lLM3U3ZGlEbGlpNE5wcHNqcmNLWUZPMHNiRHlfNHNDT0dmZlQzQ3pJZml6VDF4VWI0YUkwSnpBQ1I2OEgtMDJTUTg5MG02NTQtZ3lzNUluRHNxZ3h3bnB5U0dSeE12dlY3Mm85MG9QbHZxRXFZUWlJdVM0aGlNZVBWYlQ0?oc=5",
+      "sources": [
+        "Google News Central Banks & FX (Live)",
+        "ING Think FX & Macro"
+      ],
+      "publishedAt": "2026-12-07T09:51:36+00:00",
+      "daysAgo": 0,
+      "timeAgo": "2h ago",
+      "timeLabel": "2h ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Fed to return to hiking and signal more for 2027&nbsp;&nbsp;ING Think"
+    },
+    {
       "title": "Iranian army says it downed US drone near Strait of Hormuz - A News",
       "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQT0JjNS1oYzJrMVkzaFNsdHZhdThzMWFINUlUMHFBWk9GN0JvWmxqN1k1blIzeUQxY2xLNldpcExmMjZROUxlbFptSEhDMFFyWVdlbi14NVRMVnNKWndQc0drUllxUTZVRTZNaXNNUzE0bjIxOXI5ZnVvemd4TTRGc2wyUmt4cmFPaUYtSkN1VkI3MENnNmdTV2VjcjBpRFQxVXctMDdrRFhHQQ?oc=5",
       "sources": [
@@ -1832,98 +2373,6 @@
         }
       ],
       "summaryEn": "Iranian army says it downed US drone near Strait of Hormuz&nbsp;&nbsp;A News"
-    },
-    {
-      "title": "Hormuz disruption has cost Qatar 'billions and billions of dollars,' energy minister tells CNBC",
-      "url": "https://www.cnbc.com/2026/12/05/hormuz-disruption-cost-qatar-billions-of-dollars-energy-minister.html",
-      "sources": [
-        "CNBC World & Geopolitics"
-      ],
-      "publishedAt": "2026-12-07T09:36:11+00:00",
-      "daysAgo": 0,
-      "timeAgo": "2h ago",
-      "timeLabel": "2h ago",
-      "category": "GEOPOLITICS",
-      "horizon": "SHORT",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "The Energy Minister, who is also CEO of QatarEnergy, said key expansions are being delayed because equipment cannot be shipped through the Strait of Hormuz."
-    },
-    {
-      "title": "RANKED: The Top Crude Oil Producers in 2025 – Visual Capitalist – See How Countries Rank - EnergyNow.com",
-      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQc043cHk1ZjIxLWc2RVJUX2p1NnRHMmpRamNpNkVJNTBkNjliR1Z4amtCdkdVUzkzUnBRQ2ZpWFhHdGRUUWtybzFieTY2ek9qazdPaG5Ec0d3akx6a24wMlYzaDdnbjZrbmNVdTdZdXZSYlhGTVFUOHJoTGZhQ1RJR2tyaDNGckF0OWM0QW1ta2lVbnFoOFE?oc=5",
-      "sources": [
-        "Google News Geopolitics & Oil (Live)"
-      ],
-      "publishedAt": "2026-12-07T09:31:53+00:00",
-      "daysAgo": 0,
-      "timeAgo": "2h ago",
-      "timeLabel": "2h ago",
-      "category": "GEOPOLITICS",
-      "horizon": "SHORT",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "CAD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "RANKED: The Top Crude Oil Producers in 2025 – Visual Capitalist – See How Countries Rank&nbsp;&nbsp;EnergyNow.com"
-    },
-    {
-      "title": "Buckle Up! Here's How Many Federal Reserve Rate Hikes Are Forecast for 2027. - The Motley Fool",
-      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNa2VyYW56VVZCVmQzNFlsaVF1eW5DX1FWeDRLcWRXRGFuaFp1aXlzc3gzZVdZc1huOGhkMWFrSkgxX2E2ZHNmbWVSM0YweDVzUk40b1NSSXJ2aE14NmM5V1MwcFpraWdQRTVnYXN3UWlVSHl6WnFHZ0VMQWpCUEhtMjhjaGRrdnlHd1Etd29LS0lQOXdKUmdqenV5enZDN0tfcEYxUld3MGV1WWJQVm1rbnZjMGlVMTQ?oc=5",
-      "sources": [
-        "Google News Central Banks & FX (Live)"
-      ],
-      "publishedAt": "2026-12-07T09:06:02+00:00",
-      "daysAgo": 0,
-      "timeAgo": "3h ago",
-      "timeLabel": "3h ago",
-      "category": "MONETARY",
-      "horizon": "MEDIUM",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        },
-        {
-          "code": "NZD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Buckle Up! Here's How Many Federal Reserve Rate Hikes Are Forecast for 2027.&nbsp;&nbsp;The Motley Fool"
-    },
-    {
-      "title": "Trump set to impose sweeping tariffs on 60 trade partners - ABC News - Breaking News, Latest News and Videos",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNa1BDcjdFRHFWaGlkYlMzZi1ZY2hCaVR5dGRpalctVTI1Q2poOGxFcXZqdmZfX2lqaVZxRmo3MWZIZ2ZUU0xCMm44OFdibDRCNF9BOVNmT1VHNURxR0tabkNtaVdoNTRaTW81cVIyVUdvanhBUS1rX3pEZFdyQmNSbDVDa0VMM2tPVGhYbDkwR1VhcUJJTDJXVmhNZVVVNi1L?oc=5",
-      "sources": [
-        "Google News Geopolitics & Oil (Live)"
-      ],
-      "publishedAt": "2026-12-07T08:29:27+00:00",
-      "daysAgo": 0,
-      "timeAgo": "3h ago",
-      "timeLabel": "3h ago",
-      "category": "GEOPOLITICS",
-      "horizon": "SHORT",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Trump set to impose sweeping tariffs on 60 trade partners&nbsp;&nbsp;ABC News - Breaking News, Latest News and Videos"
     }
   ]
 }
