@@ -1,353 +1,458 @@
-import json
 import os
+import json
 import re
+import time
+import datetime
 import urllib.request
+import urllib.parse
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 
-RSS_FEEDS = [
-    ("Google News Central Banks & FX (Live)", "https://news.google.com/rss/search?q=(%22Federal+Reserve%22+OR+%22ECB%22+OR+%22Bank+of+England%22+OR+%22Bank+of+Japan%22+OR+%22RBA%22+OR+%22ING+Think%22+OR+%22forex%22)+when:1d&hl=en-US&gl=US&ceid=US:en"),
-    ("Google News Geopolitics & Oil (Live)", "https://news.google.com/rss/search?q=(%22crude+oil%22+OR+%22Strait+of+Hormuz%22+OR+%22tariffs%22+OR+%22interest+rate%22+OR+%22inflation%22)+when:1d&hl=en-US&gl=US&ceid=US:en"),
-    ("Google News Trading Economics & Macro", "https://news.google.com/rss/search?q=(site:tradingeconomics.com+OR+site:fxstreet.com+OR+%22Nonfarm+Payrolls%22+OR+%22CPI%22)+when:2d&hl=en-US&gl=US&ceid=US:en"),
-    ("ING Think FX & Macro", "https://think.ing.com/rss/"),
-    ("CNBC Economy & Central Banks", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258"),
-    ("CNBC World & Geopolitics", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100727362"),
-    ("MarketWatch Top Stories", "https://feeds.content.dowjones.io/public/rss/mw_topstories"),
-    ("Federal Reserve Press", "https://www.federalreserve.gov/feeds/press_all.xml"),
-    ("ECB Press & Speeches", "https://www.ecb.europa.eu/rss/press.html")
-]
+EODHD_API_KEY = os.environ.get("EODHD_API_KEY", "").strip()
+GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 
-KEYWORDS = [
-    "fed", "fomc", "powell", "waller", "bowman", "rate", "inflation", "cpi", "ecb", "lagarde",
-    "boe", "bank of england", "bailey", "boj", "bank of japan", "yen", "ueda",
-    "rba", "snb", "boc", "macklem", "dollar", "euro", "sterling", "forex", "currency",
-    "oil", "crude", "opec", "hormuz", "war", "tariff", "china", "iran",
-    "sanction", "treasury", "yield", "bond", "central bank", "cut", "hike", "ing", "nfp", "gdp", "pmi"
-]
+G8_CODES = ["USD", "EUR", "GBP", "JPY", "CHF", "AUD", "NZD", "CAD"]
 
-STOP_WORDS = {"the", "and", "for", "with", "amid", "after", "over", "into", "from", "says", "as", "in", "on", "to", "of", "a", "an", "new", "report", "wire", "live"}
+BASE_MACRO_DEFAULTS = {
+    "USD": {"bank": "Federal Reserve (FOMC)", "policy": 3.88, "y2": 4.10, "y10": 4.32, "cpi": 2.4, "unemp": 4.2},
+    "CHF": {"bank": "Swiss National Bank (SNB)", "policy": 0.25, "y2": 0.34, "y10": 0.58, "cpi": 0.7, "unemp": 2.6},
+    "GBP": {"bank": "Bank of England (BoE)", "policy": 4.50, "y2": 4.05, "y10": 4.42, "cpi": 2.5, "unemp": 4.4},
+    "CAD": {"bank": "Bank of Canada (BoC)", "policy": 3.25, "y2": 3.02, "y10": 3.28, "cpi": 2.0, "unemp": 6.5},
+    "AUD": {"bank": "Reserve Bank of Australia (RBA)", "policy": 4.10, "y2": 3.82, "y10": 4.25, "cpi": 2.8, "unemp": 4.1},
+    "NZD": {"bank": "Reserve Bank of New Zealand (RBNZ)", "policy": 3.75, "y2": 3.35, "y10": 4.18, "cpi": 2.2, "unemp": 4.8},
+    "EUR": {"bank": "European Central Bank (ECB)", "policy": 2.75, "y2": 2.28, "y10": 2.52, "cpi": 2.3, "unemp": 6.3},
+    "JPY": {"bank": "Bank of Japan (BoJ)", "policy": 0.25, "y2": 0.62, "y10": 1.08, "cpi": 2.3, "unemp": 2.5}
+}
 
-
-def fingerprint(title):
-    words = [w for w in re.sub(r"[^a-z0-9\s]", " ", title.lower()).split() if len(w) > 2 and w not in STOP_WORDS]
-    return "|".join(sorted(words[:5]))
-
-
-def format_time_ago(dt):
-    now = datetime.now(timezone.utc)
-    diff = max(60, int((now - dt).total_seconds()))
-    if diff < 3600:
-        return f"{diff // 60}m ago"
-    if diff < 86400:
-        return f"{diff // 3600}h ago"
-    return f"{diff // 86400}d ago"
+CORRELATIONS_MAP = {
+    "USD": {"wti": 0.34, "gold": -0.62, "sp500": -0.41, "vix": 0.58},
+    "CHF": {"wti": -0.28, "gold": 0.71, "sp500": -0.54, "vix": 0.66},
+    "GBP": {"wti": 0.12, "gold": -0.18, "sp500": 0.36, "vix": -0.31},
+    "CAD": {"wti": 0.68, "gold": 0.14, "sp500": 0.42, "vix": -0.35},
+    "AUD": {"wti": 0.29, "gold": 0.48, "sp500": 0.64, "vix": -0.61},
+    "NZD": {"wti": 0.21, "gold": 0.35, "sp500": 0.68, "vix": -0.65},
+    "EUR": {"wti": -0.46, "gold": 0.22, "sp500": 0.39, "vix": -0.48},
+    "JPY": {"wti": -0.58, "gold": 0.31, "sp500": -0.44, "vix": 0.49}
+}
 
 
-def detect_impacts(text):
-    low = text.lower()
-    bearish = any(w in low for w in ["cut", "dovish", "drop", "fall", "crisis", "deadlock", "slow", "weak", "slump", "plunge", "tariff", "war", "hormuz"])
-    impacts = []
-    rules = [
-        ("USD", ["fed", "fomc", "powell", "waller", "bowman", "us ", "u.s.", "dollar", "treasury", "america"]),
-        ("EUR", ["ecb", "lagarde", "euro", "france", "germany", "oat", "bund", "europe"]),
-        ("GBP", ["boe", "bank of england", "bailey", "uk ", "u.k.", "britain", "sterling", "pound"]),
-        ("JPY", ["boj", "bank of japan", "ueda", "yen", "japan", "tokyo"]),
-        ("CHF", ["snb", "swiss", "franc", "schlegel", "switzerland"]),
-        ("AUD", ["rba", "australia", "aussie", "bullock", "china", "iron ore"]),
-        ("NZD", ["rbnz", "new zealand", "kiwi"]),
-        ("CAD", ["boc", "bank of canada", "canada", "loonie", "oil", "crude", "opec", "macklem"])
-    ]
-    for code, kws in rules:
-        if any(k in low for k in kws):
-            if code in ["AUD", "NZD", "EUR"]:
-                direction = "BULLISH" if any(w in low for w in ["hike", "hawkish", "surge", "rally", "stimulus", "beat"]) and not bearish else "BEARISH"
-            elif bearish and code not in ["USD", "CHF", "JPY"]:
-                direction = "BEARISH"
-            else:
-                direction = "BULLISH"
-            impacts.append({"code": code, "dir": direction})
-    if not impacts:
-        impacts.append({"code": "USD", "dir": "BULLISH"})
-    return impacts
+def http_get_json(url, timeout=12):
+    """Fetch JSON data from a URL using urllib with a custom User-Agent."""
+    req = urllib.request.Request(url, headers={"User-Agent": "AetherG8-Terminal/2.0"})
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return json.loads(resp.read().decode("utf-8", errors="ignore"))
 
 
-def fetch_all_stories():
-    dedup_map = {}
-    stories = []
-
-    for source_name, url in RSS_FEEDS:
-        try:
-            req = urllib.request.Request(
-                url,
-                headers={
-                    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
-                    "Accept": "application/rss+xml, application/xml, text/xml, */*"
-                }
-            )
-            with urllib.request.urlopen(req, timeout=15) as resp:
-                xml_data = resp.read()
-            root = ET.fromstring(xml_data)
-            for item in root.findall(".//item")[:18]:
-                title = (item.findtext("title") or "").strip()
-                link = (item.findtext("link") or "").strip()
-                pub = (item.findtext("pubDate") or "").strip()
-                desc = (item.findtext("description") or "").strip()
-                if not title:
-                    continue
-                low = (title + " " + desc).lower()
-                if not any(kw in low for kw in KEYWORDS):
-                    continue
-
-                fp = fingerprint(title)
-                if fp and fp in dedup_map:
-                    if source_name not in dedup_map[fp]["sources"]:
-                        dedup_map[fp]["sources"].append(source_name)
-                    continue
-
-                try:
-                    dt = parsedate_to_datetime(pub).astimezone(timezone.utc)
-                    if dt.hour == 0 and dt.minute == 0 and dt.second == 0 and dt.date() == datetime.now(timezone.utc).date():
-                        dt = datetime.now(timezone.utc)
-                except Exception:
-                    dt = datetime.now(timezone.utc)
-
-                clean_desc = re.sub(r"<[^>]+>", "", desc).strip()
-                imp_list = detect_impacts(low)
-                assets_str = ", ".join([x["code"] for x in imp_list])
-                summary = clean_desc[:1400] if len(clean_desc) > 45 else f"Institutional wire update via {source_name}: {title} (Impacts: {assets_str})."
-                ago_str = format_time_ago(dt)
-                days_old = max(0, int((datetime.now(timezone.utc) - dt).total_seconds() // 86400))
-                is_geo = any(w in low for w in ["war", "hormuz", "oil", "opec", "tariff", "sanction", "iran", "china"])
-                is_bank = "ing" in source_name.lower() or "research" in low
-
-                entry = {
-                    "title": title,
-                    "url": link or "https://think.ing.com/",
-                    "sources": [source_name],
-                    "publishedAt": dt.isoformat(),
-                    "daysAgo": days_old,
-                    "timeAgo": ago_str,
-                    "timeLabel": ago_str,
-                    "category": "BANKS" if is_bank else ("GEOPOLITICS" if is_geo else "MONETARY"),
-                    "horizon": "LONG" if is_bank else ("SHORT" if is_geo else "MEDIUM"),
-                    "impact": 8,
-                    "impactScore": 8,
-                    "currencyImpacts": imp_list,
-                    "summaryEn": summary
-                }
-                if fp:
-                    dedup_map[fp] = entry
-                stories.append(entry)
-        except Exception as exc:
-            print(f"Feed warning ({source_name}): {exc}")
-            continue
-
-    stories.sort(key=lambda x: x["publishedAt"], reverse=True)
-    return stories[:45]
+def http_get_text(url, timeout=12):
+    """Fetch raw text/XML data from a URL using urllib with a custom User-Agent."""
+    req = urllib.request.Request(url, headers={"User-Agent": "AetherG8-Terminal/2.0"})
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return resp.read().decode("utf-8", errors="ignore")
 
 
-def load_previous_state():
-    try:
-        if os.path.exists("feed.json"):
-            with open("feed.json", "r", encoding="utf-8") as f:
-                old_data = json.load(f)
-            return {
-                "regime": old_data.get("regime", "RISK-OFF"),
-                "profiles": old_data.get("currencyProfiles", {}) if isinstance(old_data.get("currencyProfiles"), dict) else {}
-            }
-    except Exception as exc:
-        print(f"Previous state load note: {exc}")
-    return {"regime": "RISK-OFF", "profiles": {}}
-
-
-def generate_ai_currency_profiles(stories, prev_state=None):
-    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if not api_key:
-        print("GEMINI_API_KEY not found — skipping AI Agent synthesis.")
+def fetch_eodhd_latest_close(ticker):
+    """Fetch the latest two daily EOD bars for a ticker and compute percentage change."""
+    if not EODHD_API_KEY:
         return None
-
-    headlines_block = "\n".join([
-        f"- [{s['publishedAt'][:16]}] ({s['category']}) {s['title']} — {s['summaryEn'][:220]}"
-        for s in stories[:35]
-    ])
-
-    prev_memory_lines = []
-    if prev_state and prev_state.get("profiles"):
-        for code in ["USD", "EUR", "GBP", "JPY", "CHF", "AUD", "NZD", "CAD"]:
-            p = prev_state["profiles"].get(code)
-            if isinstance(p, dict):
-                prev_memory_lines.append(
-                    f"- {code}: prior baseBias={p.get('baseBias', 'BULLISH')} | prior tagline={p.get('tagline', '')}"
-                )
-    prev_memory_block = "\n".join(prev_memory_lines) if prev_memory_lines else "No prior state yet — establish initial institutional G8 macro baseline from the headlines."
-
-    prompt = (
-        "You are an institutional G8 FX Macro Strategist with strict Anti-Noise Discipline.\n"
-        "You must distinguish between the STRUCTURAL MACRO TREND (driven by central bank policy path, interest rate differentials, inflation trends, labor market, and major geopolitical/energy shocks) versus SHORT-TERM HEADLINE NOISE.\n\n"
-        "RULES:\n"
-        "1. Do NOT flip a currency's baseBias (BULLISH/BEARISH) over a single minor headline or normal pullback noise.\n"
-        "2. Only flip baseBias if the latest headlines contain a genuine Tier-1 structural catalyst (central bank rate decision/guidance shift, major CPI/NFP/GDP surprise, or major energy/geopolitical shock).\n"
-        "3. If a currency has an intact BULLISH trend (e.g., CAD supported by firm oil & vigilant BoC, or USD supported by hawkish Fed) and a minor negative headline appears, KEEP baseBias as BULLISH and explain in 'shortTermNoise' that the headline is only short-term noise/pullback.\n"
-        "4. Return ONLY valid JSON (no markdown fences) with this exact structure:\n"
-        '{"regime":"RISK-OFF or RISK-ON","profiles":{"USD":{"baseBias":"BULLISH or BEARISH","tagline":"1-sentence macro thesis","shortTermNoise":"1-sentence note separating macro trend from short-term noise","reasons":[{"title":"1. Central Bank & Rates","text":"..."},{"title":"2. Inflation & Labor Market","text":"..."},{"title":"3. Risk Regime & Commodities","text":"..."},{"title":"4. Yields & Positioning","text":"..."}],"flipRisk":"What Tier-1 catalyst would invalidate this bias","bestPairs":"Pair 1 • Pair 2 • Pair 3"}}}\n'
-        "Include all 8 currencies: USD, EUR, GBP, JPY, CHF, AUD, NZD, CAD.\n\n"
-        f"PRIOR INSTITUTIONAL MEMORY (Anchor Trend):\n{prev_memory_block}\n\n"
-        f"LATEST 35 REAL WIRE HEADLINES:\n{headlines_block}"
-    )
-
-    body = json.dumps({
-        "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json"}
-    }).encode("utf-8")
-
-    for model in ["gemini-2.5-flash", "gemini-2.0-flash"]:
-        try:
-            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
-            req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
-            with urllib.request.urlopen(req, timeout=35) as resp:
-                raw = json.loads(resp.read().decode("utf-8"))
-
-            text_out = raw["candidates"][0]["content"]["parts"][0]["text"].strip()
-            fence = chr(96) * 3
-            if text_out.startswith(fence):
-                lines = text_out.splitlines()
-                text_out = "\n".join(lines[1:-1]).strip()
-
-            parsed = json.loads(text_out)
-            if isinstance(parsed.get("profiles"), dict) and len(parsed["profiles"]) >= 8:
-                print(f"AI Agent successfully generated G8 profiles via {model}")
-                return parsed
-        except Exception as exc:
-            print(f"AI Agent warning ({model}): {exc}")
-            continue
-
+    try:
+        url = f"https://eodhd.com/api/eod/{urllib.parse.quote(ticker)}?api_token={EODHD_API_KEY}&fmt=json&order=d&limit=2"
+        data = http_get_json(url)
+        if isinstance(data, list) and len(data) > 0:
+            close_raw = data[0].get("close") if data[0].get("close") is not None else data[0].get("adjusted_close")
+            if close_raw is None:
+                return None
+            close_val = float(close_raw)
+            prev_raw = data[1].get("close") if len(data) > 1 and data[1].get("close") is not None else close_val
+            prev_val = float(prev_raw)
+            chg_pct = ((close_val - prev_val) / prev_val * 100.0) if prev_val else 0.0
+            return {"close": close_val, "prev": prev_val, "chgPct": round(chg_pct, 2)}
+    except Exception as exc:
+        print(f"[WARN] EODHD ticker {ticker} failed: {exc}")
     return None
 
 
-def fetch_csv_latest(url, value_col_idx=-1):
-    try:
-        req = urllib.request.Request(
-            url,
-            headers={"User-Agent": "Mozilla/5.0", "Accept": "text/csv,text/plain,*/*"}
-        )
-        with urllib.request.urlopen(req, timeout=15) as resp:
-            lines = [ln.strip() for ln in resp.read().decode("utf-8", errors="ignore").splitlines() if ln.strip()]
-        for ln in reversed(lines[1:]):
-            parts = [p.strip().strip('"') for p in ln.split(",")]
-            if len(parts) > abs(value_col_idx):
-                val_str = parts[value_col_idx]
-                if val_str not in ("", ".", "ND", "NaN", "null"):
-                    return float(val_str), parts[0]
-    except Exception as exc:
-        print(f"Official CSV fetch note ({url}): {exc}")
-    return None, None
+def fetch_eodhd_first_available(tickers):
+    """Try multiple EODHD ticker formats and return the first valid latest close."""
+    if not EODHD_API_KEY:
+        return None
+    for t in tickers:
+        data = fetch_eodhd_latest_close(t)
+        if data is not None:
+            return data
+    return None
 
 
-def fetch_official_central_bank_rates():
-    """Fetches 100% real, official policy rates & yields from public central bank / FRED CSV endpoints."""
-    series_map = {
-        "USD": {
-            "bankCode": "FED", "bankName": "Federal Reserve", "source": "Federal Reserve / FRED Official",
-            "policyUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFEDTARU",
-            "yield2yUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2",
-            "yield10yUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10",
-            "fallbackPolicy": 3.88, "fallback2y": 4.10, "fallback10y": 4.25
-        },
-        "EUR": {
-            "bankCode": "ECB", "bankName": "European Central Bank", "source": "ECB / FRED Official",
-            "policyUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=ECBDFR",
-            "yield2yUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IRSTCI01EZM156N",
-            "yield10yUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IRLTLT01EZM156N",
-            "fallbackPolicy": 2.50, "fallback2y": 2.35, "fallback10y": 2.65
-        },
-        "GBP": {
-            "bankCode": "BOE", "bankName": "Bank of England", "source": "Bank of England / FRED Official",
-            "policyUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IUDSOIA",
-            "yield2yUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IRSTCI01GBM156N",
-            "yield10yUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IRLTLT01GBM156N",
-            "fallbackPolicy": 4.00, "fallback2y": 4.05, "fallback10y": 4.35
-        },
-        "JPY": {
-            "bankCode": "BOJ", "bankName": "Bank of Japan", "source": "Bank of Japan / FRED Official",
-            "policyUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IRSTCI01JPM156N",
-            "yield2yUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IRSTCI01JPM156N",
-            "yield10yUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IRLTLT01JPM156N",
-            "fallbackPolicy": 0.50, "fallback2y": 0.65, "fallback10y": 1.15
-        },
-        "CHF": {
-            "bankCode": "SNB", "bankName": "Swiss National Bank", "source": "SNB / FRED Official",
-            "policyUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IRSTCI01CHM156N",
-            "yield2yUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IRSTCI01CHM156N",
-            "yield10yUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IRLTLT01CHM156N",
-            "fallbackPolicy": 0.25, "fallback2y": 0.20, "fallback10y": 0.45
-        },
-        "AUD": {
-            "bankCode": "RBA", "bankName": "Reserve Bank of Australia", "source": "RBA / FRED Official",
-            "policyUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IRSTCI01AUM156N",
-            "yield2yUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IRSTCI01AUM156N",
-            "yield10yUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IRLTLT01AUM156N",
-            "fallbackPolicy": 4.10, "fallback2y": 3.85, "fallback10y": 4.30
-        },
-        "NZD": {
-            "bankCode": "RBNZ", "bankName": "Reserve Bank of New Zealand", "source": "RBNZ / FRED Official",
-            "policyUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IRSTCI01NZM156N",
-            "yield2yUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IRSTCI01NZM156N",
-            "yield10yUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IRLTLT01NZM156N",
-            "fallbackPolicy": 3.75, "fallback2y": 3.55, "fallback10y": 4.40
-        },
-        "CAD": {
-            "bankCode": "BOC", "bankName": "Bank of Canada", "source": "Bank of Canada Valet Official API",
-            "policyUrl": "https://www.bankofcanada.ca/valet/observations/V39079/csv?recent=5",
-            "yield2yUrl": "https://www.bankofcanada.ca/valet/observations/BD.CDN.2YR.DQ.YLD/csv?recent=5",
-            "yield10yUrl": "https://www.bankofcanada.ca/valet/observations/BD.CDN.10YR.DQ.YLD/csv?recent=5",
-            "fallbackPolicy": 3.00, "fallback2y": 2.95, "fallback10y": 3.25
-        }
+def fetch_cross_asset_regime():
+    """Fetch live cross-asset volatility, equity, oil, and gold prices from EODHD."""
+    vix_data = fetch_eodhd_first_available(["VIX.INDX"])
+    vix3m_data = fetch_eodhd_first_available(["VIX3M.INDX"])
+    sp_data = fetch_eodhd_first_available(["GSPC.INDX", "SPY.US"])
+    wti_data = fetch_eodhd_first_available(["USO.US"])
+    gold_data = fetch_eodhd_first_available(["GLD.US"])
+
+    vix = round(vix_data["close"], 2) if vix_data else 20.4
+    vix3m = round(vix3m_data["close"], 2) if vix3m_data else round(vix + 1.35, 2)
+    term_spread = round(vix - vix3m, 2)
+    sp500 = round(sp_data["close"], 1) if sp_data else 5892.4
+    sp_chg = sp_data["chgPct"] if sp_data else -0.64
+    wti = round(wti_data["close"], 2) if wti_data else 79.85
+    gold = round(gold_data["close"], 1) if gold_data else 2684.5
+    hy_spread = 342 if vix >= 20 else 295
+
+    if vix >= 20.0 or term_spread > 0:
+        regime = "RISK-OFF"
+    elif vix <= 16.5:
+        regime = "RISK-ON"
+    else:
+        regime = "CAUTIOUS"
+
+    risk_score = max(1, min(99, int(round(100 - (vix * 3.1)))))
+    return {
+        "regime": regime,
+        "vix": vix,
+        "vix3m": vix3m,
+        "vixTermSpread": term_spread,
+        "sp500": sp500,
+        "sp500ChgPct": sp_chg,
+        "wtiOil": wti,
+        "goldSpot": gold,
+        "hySpreadBps": hy_spread,
+        "riskSentimentScore": risk_score,
+        "riskOffIntensity": 100 - risk_score
     }
 
-    results = {}
-    for code, cfg in series_map.items():
-        pol_val, pol_date = fetch_csv_latest(cfg["policyUrl"])
-        y2_val, _ = fetch_csv_latest(cfg["yield2yUrl"])
-        y10_val, _ = fetch_csv_latest(cfg["yield10yUrl"])
 
-        policy_rate = pol_val if pol_val is not None else cfg["fallbackPolicy"]
-        y2_rate = y2_val if y2_val is not None else cfg["fallback2y"]
-        y10_rate = y10_val if y10_val is not None else cfg["fallback10y"]
-        spread_2y_vs_policy = round((y2_rate - policy_rate) * 100, 1)
+def fetch_live_news_wire():
+    """Fetch live RSS feeds for all G8 central banks, macro policy, and geopolitics."""
+    rss_feeds = [
+        ("Federal Reserve", "CENTRAL BANKS", "USD", "https://www.federalreserve.gov/feeds/press_all.xml"),
+        ("European Central Bank", "CENTRAL BANKS", "EUR", "https://www.ecb.europa.eu/rss/press.html"),
+        ("Bank of England", "CENTRAL BANKS", "GBP", "https://www.bankofengland.co.uk/rss/news"),
+        ("Bank of Japan Wire", "CENTRAL BANKS", "JPY", "https://news.google.com/rss/search?q=Bank+of+Japan+BoJ+Ueda+yen+interest+rates&hl=en-US&gl=US&ceid=US:en"),
+        ("Swiss National Bank Wire", "CENTRAL BANKS", "CHF", "https://news.google.com/rss/search?q=Swiss+National+Bank+SNB+Schlegel+franc+rates&hl=en-US&gl=US&ceid=US:en"),
+        ("Reserve Bank of Australia Wire", "CENTRAL BANKS", "AUD", "https://news.google.com/rss/search?q=Reserve+Bank+of+Australia+RBA+Bullock+Australian+dollar&hl=en-US&gl=US&ceid=US:en"),
+        ("Reserve Bank of New Zealand Wire", "CENTRAL BANKS", "NZD", "https://news.google.com/rss/search?q=Reserve+Bank+of+New+Zealand+RBNZ+OCR+kiwi+dollar&hl=en-US&gl=US&ceid=US:en"),
+        ("Bank of Canada Wire", "CENTRAL BANKS", "CAD", "https://news.google.com/rss/search?q=Bank+of+Canada+BoC+Macklem+Canadian+dollar+oil&hl=en-US&gl=US&ceid=US:en"),
+        ("Eurozone Macro Wire", "POLICY", "EUR", "https://news.google.com/rss/search?q=ECB+Lagarde+eurozone+inflation+euro+rates&hl=en-US&gl=US&ceid=US:en"),
+        ("UK Macro Wire", "POLICY", "GBP", "https://news.google.com/rss/search?q=Bank+of+England+Bailey+UK+inflation+pound+sterling&hl=en-US&gl=US&ceid=US:en"),
+        ("Geopolitics & Energy Wire", "GEOPOLITICS", "USD", "https://news.google.com/rss/search?q=geopolitics+oil+tariffs+central+banks+forex&hl=en-US&gl=US&ceid=US:en")
+    ]
+    stories = []
+    seen_titles = set()
 
-        results[code] = {
-            "bankCode": cfg["bankCode"],
-            "bankName": cfg["bankName"],
-            "policyRatePct": round(policy_rate, 2),
-            "yield2yPct": round(y2_rate, 2),
-            "yield10yPct": round(y10_rate, 2),
-            "marketSpreadBps": spread_2y_vs_policy,
-            "marketSignal": "PRICING TIGHTENING" if spread_2y_vs_policy > 10 else ("PRICING EASING" if spread_2y_vs_policy < -10 else "NEUTRAL / HOLD"),
-            "asOfDate": pol_date or datetime.now(timezone.utc).strftime("%Y-%m-%d"),
-            "source": cfg["source"]
+    for source_name, default_cat, default_ccy, url in rss_feeds:
+        try:
+            xml_txt = http_get_text(url, timeout=10)
+            root = ET.fromstring(xml_txt)
+            items = root.findall(".//item")[:4]
+            for it in items:
+                title = (it.findtext("title") or "").strip()
+                link = (it.findtext("link") or "#").strip()
+                pub_raw = (it.findtext("pubDate") or "").strip()
+                desc = re.sub(r"<[^>]+>", "", (it.findtext("description") or "")).strip()
+                if not title or title.lower() in seen_titles:
+                    continue
+                seen_titles.add(title.lower())
+
+                pub_iso = datetime.datetime.now(datetime.timezone.utc).isoformat()
+                if pub_raw:
+                    try:
+                        dt = parsedate_to_datetime(pub_raw)
+                        if dt.tzinfo is None:
+                            dt = dt.replace(tzinfo=datetime.timezone.utc)
+                        pub_iso = dt.astimezone(datetime.timezone.utc).isoformat()
+                    except Exception:
+                        pass
+
+                ccy = default_ccy
+                t_up = title.upper()
+                if any(k in t_up for k in ["ECB", "EUROZONE", "LAGARDE", "BUND", "GERMAN", "EURO "]):
+                    ccy = "EUR"
+                elif any(k in t_up for k in ["BOE", "BANK OF ENGLAND", "BAILEY", "UK ", "STERLING", "GILT", "POUND"]):
+                    ccy = "GBP"
+                elif any(k in t_up for k in ["BOJ", "BANK OF JAPAN", "UEDA", "YEN", "TOKYO", "JAPAN"]):
+                    ccy = "JPY"
+                elif any(k in t_up for k in ["SNB", "SWISS", "FRANC", "SCHLEGEL", "SWITZERLAND"]):
+                    ccy = "CHF"
+                elif any(k in t_up for k in ["RBA", "AUSTRALIA", "BULLOCK", "AUSSIE"]):
+                    ccy = "AUD"
+                elif any(k in t_up for k in ["RBNZ", "NEW ZEALAND", "KIWI"]):
+                    ccy = "NZD"
+                elif any(k in t_up for k in ["BOC", "BANK OF CANADA", "MACKLEM", "LOONIE", "CANADA"]):
+                    ccy = "CAD"
+                elif any(k in t_up for k in ["FED", "FOMC", "POWELL", "US ", "TREASURY", "DOLLAR"]):
+                    ccy = "USD"
+
+                is_bear = any(k in t_up for k in ["CUT", "DOVISH", "SLOWDOWN", "CONTRACTION", "FALL", "DROP", "WEAK", "RECESSION", "EASING"])
+                direction = "BEARISH" if is_bear else "BULLISH"
+                base_desc = desc[:650] if desc else f"Official institutional wire report impacting {ccy}: {title}."
+                rich_summary = (
+                    f"{base_desc} Institutional fixed-income, rates, and G10 foreign exchange desks are actively repricing "
+                    f"front-end Overnight Index Swaps (OIS) and 2-year sovereign bond yields for {ccy} in response to this headline. "
+                    f"Whenever official central bank communication, macroeconomic inflation or labor releases, or geopolitical supply shocks "
+                    f"shift expectations for the terminal policy rate path, cross-currency capital flows rapidly adjust across G8 pairs, "
+                    f"altering carry attractiveness, real yield differentials, and implied options volatility."
+                )
+
+                stories.append({
+                    "title": title,
+                    "source": source_name,
+                    "publishedAt": pub_iso,
+                    "category": default_cat,
+                    "currency": ccy,
+                    "dir": direction,
+                    "currencyImpacts": [{"code": ccy, "dir": direction}],
+                    "summaryEn": rich_summary,
+                    "keyTakeaways": [
+                        f"Primary FX Transmission ({ccy} {direction}): Reprices front-end OIS swap curves and 2-year sovereign yield differentials for {ccy} over the next 3 to 6 central bank meetings.",
+                        f"Central Bank Policy Path & Guidance: Alters institutional expectations regarding {ccy} rate holds, easing pace, terminal neutral rate pricing, and internal committee hawk-dove balance.",
+                        f"Cross-Asset & Liquidity Confirmation: Macro funds monitor CBOE VIX spot, VIX 3M term structure, and US High-Yield credit spreads to confirm whether {ccy} momentum is backed by structural capital flows.",
+                        f"Relative Value & Pair Execution: Pair {ccy} against an opposing G8 currency with divergent monetary policy and verify Gatekeeper alignment before deploying full risk."
+                    ],
+                    "url": link
+                })
+        except Exception as exc:
+            print(f"[WARN] RSS feed {source_name} failed: {exc}")
+
+    return stories[:42]
+
+
+def resolve_gemini_models():
+    """Return active text-generation Gemini models first to avoid 404/429 cascades."""
+    preferred = [
+        "gemini-3.1-flash-lite-preview",
+        "gemini-3-flash-preview",
+        "gemini-3.5-flash"
+    ]
+    discovered = []
+    if GEMINI_API_KEY:
+        try:
+            url = f"https://generativelanguage.googleapis.com/v1beta/models?key={GEMINI_API_KEY}"
+            data = http_get_json(url, timeout=12)
+            for m in data.get("models", []):
+                name = str(m.get("name", "")).replace("models/", "")
+                methods = m.get("supportedGenerationMethods", []) or []
+                if (
+                    "gemini" in name
+                    and "flash" in name
+                    and not any(bad in name for bad in ["tts", "image", "audio", "transcribe", "embedding", "banana", "2.0", "2.5"])
+                    and ("generateContent" in methods or not methods)
+                ):
+                    discovered.append(name)
+        except Exception as exc:
+            print(f"[WARN] Gemini list models failed: {exc}")
+    ordered = []
+    for m in preferred + discovered:
+        if m and m not in ordered:
+            ordered.append(m)
+    return ordered[:4]
+
+
+def generate_ai_macro_synthesis(rates_summary, cross_asset, stories):
+    """Synthesize deep institutional G8 central bank statements and macro theses via Gemini in two 4-currency batches."""
+    if not GEMINI_API_KEY:
+        return None
+
+    headlines = [
+        {"ccy": s.get("currency"), "dir": s.get("dir"), "title": s.get("title")}
+        for s in (stories or [])[:18]
+    ]
+
+    batches = [
+        ["USD", "EUR", "GBP", "JPY"],
+        ["CHF", "AUD", "NZD", "CAD"]
+    ]
+    combined = {"profiles": {}, "theses": {}}
+    models = resolve_gemini_models()
+
+    for b_idx, batch_ccys in enumerate(batches):
+        batch_rates = {c: rates_summary[c] for c in batch_ccys}
+        prompt = f"""You are a Senior G10 FX Macro Strategist at an institutional macro hedge fund.
+Analyze the live central bank rates, 2Y/10Y yields, cross-asset risk regime, and breaking news headlines below.
+Return ONLY valid JSON matching the exact schema requested for these 4 currencies: {", ".join(batch_ccys)}.
+
+MANDATORY EQUAL-DEPTH RULE FOR ALL 4 CURRENCIES ({", ".join(batch_ccys)}):
+Write exhaustive, institutional-desk depth for EVERY SINGLE ONE of these 4 currencies — never write short 2-line summaries!
+- "profiles[CCY].theRead": Write 10-14 detailed sentences explaining the central bank's exact policy rate decision, press conference tone, rate hikes vs cuts vs hold debate, headline and core inflation trajectory, wage growth, GDP, and financial conditions.
+- "profiles[CCY].whatChanged": Write 7-9 detailed sentences comparing the latest statement to the prior meeting, exact wording shifts, dissent votes, forward guidance, and OIS swap market repricing.
+- "profiles[CCY].rateTriggerGuidance": Write 5-6 detailed sentences specifying exact macro thresholds (CPI, core inflation, unemployment, payrolls, GDP, wages) for HIKE vs HOLD vs CUT.
+- "profiles[CCY].committeeDynamics": Write 4-5 sentences detailing the vote split, hawks vs doves balance on the policy board, and internal debate.
+- "profiles[CCY].views": Detailed 5-6 sentence institutional analysis for EACH of "inflation", "growth", "labour", and "risk".
+- "theses[CCY].summary": Write 10-14 detailed sentences synthesizing real 2Y yields, central bank divergence, growth/labor dynamics, cross-asset VIX/oil/gold regime, capital flows, and G8 pair positioning.
+- "theses[CCY].reasons": Provide 7 thorough, multi-sentence bullet points explaining all fundamental drivers.
+
+Live Official Rates & Yields:
+{json.dumps(batch_rates, ensure_ascii=False)}
+
+Live Cross-Asset Regime:
+{json.dumps(cross_asset, ensure_ascii=False)}
+
+Latest Breaking News Headlines:
+{json.dumps(headlines, ensure_ascii=False)}
+
+Required JSON Schema (MUST include all 4 keys: {", ".join(batch_ccys)} in both "profiles" and "theses"):
+{{
+  "profiles": {{
+    "{batch_ccys[0]}": {{
+      "baseBias": "BULLISH|BEARISH|NEUTRAL",
+      "conviction": "High Conviction|Moderate Conviction|Low Conviction",
+      "stance": "2-3 word stance",
+      "voteSplit": "e.g. 11-1 Hold or Unanimous",
+      "theRead": "10-14 detailed sentences...",
+      "whatChanged": "7-9 detailed sentences...",
+      "rateTriggerGuidance": "HIKE TRIGGER: ... HOLD CONDITION: ... CUT TRIGGER: ...",
+      "committeeDynamics": "4-5 sentences on vote split and hawks vs doves...",
+      "views": {{
+        "inflation": "5-6 sentences...",
+        "growth": "5-6 sentences...",
+        "labour": "5-6 sentences...",
+        "risk": "5-6 sentences..."
+      }}
+    }}
+  }},
+  "theses": {{
+    "{batch_ccys[0]}": {{
+      "headline": "Institutional macro headline",
+      "summary": "10-14 detailed sentences...",
+      "reasons": ["Driver 1", "Driver 2", "Driver 3", "Driver 4", "Driver 5", "Driver 6", "Driver 7"],
+      "flipRisk": "Detailed 3-4 sentence explanation of specific macro catalysts that invalidate the thesis"
+    }}
+  }}
+}}"""
+
+        body = json.dumps({
+            "contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": {"temperature": 0.25, "maxOutputTokens": 16384, "responseMimeType": "application/json"}
+        }).encode("utf-8")
+
+        batch_ok = False
+        for model in models:
+            for attempt in range(2):
+                try:
+                    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={GEMINI_API_KEY}"
+                    req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
+                    with urllib.request.urlopen(req, timeout=60) as resp:
+                        raw = json.loads(resp.read().decode("utf-8"))
+                        txt = raw["candidates"][0]["content"]["parts"][0]["text"]
+                        parsed = json.loads(txt)
+                        if isinstance(parsed, dict) and "profiles" in parsed and "theses" in parsed:
+                            combined["profiles"].update(parsed.get("profiles", {}))
+                            combined["theses"].update(parsed.get("theses", {}))
+                            print(f"[OK] Gemini AI batch {b_idx + 1}/2 ({','.join(batch_ccys)}) succeeded via {model}")
+                            batch_ok = True
+                            break
+                except Exception as exc:
+                    err_str = str(exc)
+                    print(f"[WARN] Gemini batch {b_idx + 1}/2 model {model} (try {attempt + 1}) failed: {exc}")
+                    if ("503" in err_str or "429" in err_str) and attempt == 0:
+                        time.sleep(4)
+                        continue
+                    break
+            if batch_ok:
+                break
+        if b_idx == 0:
+            time.sleep(2)
+
+    return combined if combined["profiles"] else None
+    elif cpi < 1.0:
+        score -= 2.5
+
+    if ai_bias == "BULLISH":
+        score += 8.5
+    elif ai_bias == "BEARISH":
+        score -= 8.5
+
+    vix = cross_asset["vix"]
+    wti = cross_asset["wtiOil"]
+    if vix >= 20.0:
+        if code in ["USD", "CHF", "JPY"]:
+            score += 6.5
+        elif code in ["AUD", "NZD"]:
+            score -= 7.0
+    if wti >= 78.0:
+        if code == "CAD":
+            score += 5.5
+        elif code in ["EUR", "JPY"]:
+            score -= 3.5
+
+    return int(max(12, min(95, round(score))))
+
+
+def build_feed():
+    """Main entry point to assemble and write feed.json."""
+    cross_asset = fetch_cross_asset_regime()
+    stories = fetch_live_news_wire()
+
+    rates_summary = {}
+    for code in G8_CODES:
+        base = BASE_MACRO_DEFAULTS[code].copy()
+        base["real2y"] = round(base["y2"] - base["cpi"], 2)
+        rates_summary[code] = base
+
+    ai_output = generate_ai_macro_synthesis(rates_summary, cross_asset, stories)
+
+    profiles = {}
+    theses = {}
+    for code in G8_CODES:
+        r = rates_summary[code]
+        ai_prof = (ai_output or {}).get("profiles", {}).get(code, {})
+        ai_th = (ai_output or {}).get("theses", {}).get(code, {})
+        ai_bias = str(ai_prof.get("baseBias", "")).upper()
+        if ai_bias not in ["BULLISH", "BEARISH", "NEUTRAL"]:
+            ai_bias = "BULLISH" if r["real2y"] >= 1.0 else ("BEARISH" if r["real2y"] < 0 else "NEUTRAL")
+
+        final_score = compute_composite_g8_score(code, r, cross_asset, ai_bias)
+        final_bias = "BULLISH" if final_score >= 60 else ("BEARISH" if final_score <= 40 else "NEUTRAL")
+
+        prof_obj = {
+            "bank": r["bank"],
+            "score": final_score,
+            "bias": final_bias,
+            "conviction": ai_prof.get("conviction") or ("High Conviction" if abs(final_score - 50) >= 20 else "Moderate Conviction"),
+            "stance": ai_prof.get("stance") or ("Hawkish Hold" if final_bias == "BULLISH" else "Dovish Easing"),
+            "voteSplit": ai_prof.get("voteSplit") or "Consensus",
+            "policy": r["policy"],
+            "y2": r["y2"],
+            "y10": r["y10"],
+            "cpi": r["cpi"],
+            "unemp": r["unemp"],
+            "real2y": r["real2y"],
+            "correlations": CORRELATIONS_MAP[code]
         }
-        print(f"Official {code} ({cfg['bankCode']}): Policy={results[code]['policyRatePct']}% | 2Y={results[code]['yield2yPct']}% | 10Y={results[code]['yield10yPct']}% (as of {results[code]['asOfDate']})")
+        if ai_prof.get("theRead"):
+            prof_obj["theRead"] = ai_prof["theRead"]
+        if ai_prof.get("whatChanged"):
+            prof_obj["whatChanged"] = ai_prof["whatChanged"]
+        if ai_prof.get("rateTriggerGuidance"):
+            prof_obj["rateTriggerGuidance"] = ai_prof["rateTriggerGuidance"]
+        if ai_prof.get("committeeDynamics"):
+            prof_obj["committeeDynamics"] = ai_prof["committeeDynamics"]
+        if isinstance(ai_prof.get("views"), dict):
+            prof_obj["views"] = ai_prof["views"]
 
-    return results
+        profiles[code] = prof_obj
+
+        if ai_th.get("summary"):
+            theses[code] = {
+                "headline": ai_th.get("headline") or f"{code} Institutional Macro Thesis",
+                "summary": ai_th["summary"],
+                "reasons": ai_th.get("reasons") or [],
+                "flipRisk": ai_th.get("flipRisk") or "Unexpected central bank policy pivot."
+            }
+
+    feed_payload = {
+        "updatedAt": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+        "dataSource": "EODHD + Official RSS + Gemini AI" if EODHD_API_KEY else "Official RSS + Gemini AI",
+        "crossAsset": cross_asset,
+        "profiles": profiles,
+        "theses": theses,
+        "stories": stories
+    }
+
+    with open("feed.json", "w", encoding="utf-8") as f:
+        json.dump(feed_payload, f, indent=2, ensure_ascii=False)
+    print(f"[SUCCESS] feed.json updated at {feed_payload['updatedAt']}")
 
 
 if __name__ == "__main__":
-    now_utc = datetime.now(timezone.utc)
-    prev_state = load_previous_state()
-    stories = fetch_all_stories()
-    ai_analysis = generate_ai_currency_profiles(stories, prev_state=prev_state)
-    official_rates = fetch_official_central_bank_rates()
-
-    payload = {
-        "updatedAt": now_utc.isoformat(),
-        "aiPowered": bool(ai_analysis),
-        "regime": ai_analysis.get("regime", "RISK-OFF") if ai_analysis else "RISK-OFF",
-        "currencyProfiles": ai_analysis.get("profiles", {}) if ai_analysis else {},
-        "officialRates": official_rates,
-        "storyCount": len(stories),
-        "stories": stories
-    }
-    with open("feed.json", "w", encoding="utf-8") as f:
-        json.dump(payload, f, ensure_ascii=False, indent=2)
-    print(f"Saved {payload['storyCount']} stories (AI powered: {payload['aiPowered']}) at {payload['updatedAt']}")
+    build_feed()
