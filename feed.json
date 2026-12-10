@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T03:30:29.279211+00:00",
+  "updatedAt": "2026-12-10T19:20:08.389494+00:00",
   "aiPowered": false,
   "regime": "RISK-OFF",
   "currencyProfiles": {},
@@ -85,23 +85,23 @@
       "bankCode": "BOC",
       "bankName": "Bank of Canada",
       "policyRatePct": 2.5,
-      "yield2yPct": 3.35,
-      "yield10yPct": 3.71,
-      "marketSpreadBps": 85.0,
+      "yield2yPct": 3.23,
+      "yield10yPct": 3.62,
+      "marketSpreadBps": 73.0,
       "marketSignal": "PRICING TIGHTENING",
-      "asOfDate": "2026-12-08",
+      "asOfDate": "2026-12-09",
       "source": "Bank of Canada Valet Official API"
     }
   },
   "storyCount": 45,
   "stories": [
     {
-      "title": "Grain markets set to tighten further into 2027",
-      "url": "https://think.ing.com/articles/hold-for-commodities-outlook-grain-markets-set-to-tighten-further-heading-into-2027/",
+      "title": "US tech boom comes with costs",
+      "url": "https://think.ing.com/articles/hold-for-monthly-us-tech-boom-comes-with-costs/",
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-12-10T03:30:31.382237+00:00",
+      "publishedAt": "2026-12-10T19:20:13.947561+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -115,37 +115,15 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "We believe there is moderate upside to grain prices next year. However, if Black Sea disruptions persist and El Niño has a bigger-than-expected impact, upside in prices could be more meaningful"
+      "summaryEn": "US growth remains robust but continues to be led by high-income household spending and tech investment. This is sucking in imports, which is a drag on overall activity, while contributing to elevated inflation, which has put upward pressure on borrowing costs. Interest-rate-sensitive sectors, such as residential construction, are bearing the cost"
     },
     {
-      "title": "Gold recovery to build through 2027",
-      "url": "https://think.ing.com/articles/hold-commodities-outlook-gold-recovery-to-build-through-2027/",
+      "title": "Our latest views on the major central banks",
+      "url": "https://think.ing.com/articles/our-latest-views-on-central-banks-december-2026/",
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-12-10T03:30:31.382212+00:00",
-      "daysAgo": 0,
-      "timeAgo": "1m ago",
-      "timeLabel": "1m ago",
-      "category": "BANKS",
-      "horizon": "LONG",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Gold should consolidate early in 2027 as a likely Fed rate hike in January and elevated real yields cap the upside. The recovery should gather pace from the second quarter as markets anticipate a fourth-quarter cut. Central bank and Chinese buying should provide a floor, but investor positioning and renewed ETF outflows remain important downside risks"
-    },
-    {
-      "title": "Iron ore surplus set to widen in 2027",
-      "url": "https://think.ing.com/articles/hold-commodities-outlook-2027-iron-ore-surplus-set-to-widen-in-2027/",
-      "sources": [
-        "ING Think FX & Macro"
-      ],
-      "publishedAt": "2026-12-10T03:30:31.382193+00:00",
+      "publishedAt": "2026-12-10T19:20:13.947535+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -159,107 +137,19 @@
           "dir": "BULLISH"
         },
         {
-          "code": "AUD",
-          "dir": "BEARISH"
-        }
-      ],
-      "summaryEn": "Weaker Chinese steel production, fewer outlets for excess steel and rising seaborne supply should push the iron ore market into a larger surplus in 2027, weighing on prices"
-    },
-    {
-      "title": "Indonesia’s ore curbs offer nickel limited support",
-      "url": "https://think.ing.com/articles/hold-commodities-outlook-2027-indonesias-ore-curbs-offer-nickel-limited-support/",
-      "sources": [
-        "ING Think FX & Macro"
-      ],
-      "publishedAt": "2026-12-10T03:30:31.382159+00:00",
-      "daysAgo": 0,
-      "timeAgo": "1m ago",
-      "timeLabel": "1m ago",
-      "category": "BANKS",
-      "horizon": "LONG",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
+          "code": "EUR",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Indonesia is tightening its control over ore supply, but additional HPAL output and elevated inventories should keep the global nickel market well supplied in 2027"
+      "summaryEn": "UNITED KINGDOM: We now expect one additional Fed rate hike in 2027, but we continue to think the European Central Bank will remain on hold after a December rate rise"
     },
     {
-      "title": "Aluminium supply pressures to ease in 2027",
-      "url": "https://think.ing.com/articles/hold-commodities-outlook-2027-aluminium-supply-pressures-to-ease-in-2027/",
+      "title": "Oil falls as market focuses on surplus expectations",
+      "url": "https://think.ing.com/articles/hold-for-monthly-oil-falls-as-market-focuses-on-surplus-expectations/",
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-12-10T03:30:31.382116+00:00",
-      "daysAgo": 0,
-      "timeAgo": "1m ago",
-      "timeLabel": "1m ago",
-      "category": "BANKS",
-      "horizon": "LONG",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "The aluminium market enters 2027 tight following this year’s supply disruptions. However, recovering Middle East production and rising Indonesian output should gradually rebuild the supply buffer, pushing the global market back into surplus"
-    },
-    {
-      "title": "US stock overhang tests copper’s tight market",
-      "url": "https://think.ing.com/articles/hold-commodities-outlook-2027-us-stock-overhang-tests-coppers-tight-market/",
-      "sources": [
-        "ING Think FX & Macro"
-      ],
-      "publishedAt": "2026-12-10T03:30:31.382067+00:00",
-      "daysAgo": 0,
-      "timeAgo": "1m ago",
-      "timeLabel": "1m ago",
-      "category": "BANKS",
-      "horizon": "LONG",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Copper enters 2027 with tight mine and concentrate supply, but a large US inventory overhang. High US interest rates, a firm dollar and softer Chinese demand should limit the upside in early 2027. A weaker dollar and persistent raw material constraints should support a gradual recovery later in the year"
-    },
-    {
-      "title": "EU carbon prices expected to trend higher",
-      "url": "https://think.ing.com/articles/hold-for-commodities-outlook-eu-carbon-prices-expected-to-trend-higher/",
-      "sources": [
-        "ING Think FX & Macro"
-      ],
-      "publishedAt": "2026-12-10T03:30:31.382040+00:00",
-      "daysAgo": 0,
-      "timeAgo": "1m ago",
-      "timeLabel": "1m ago",
-      "category": "BANKS",
-      "horizon": "LONG",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "We expect the EUA market to tighten next year, which should support prices, but there is plenty of policy uncertainty hanging over the market with ongoing discussions around reforms to the EU ETS"
-    },
-    {
-      "title": "Oil to trade lower on supply surplus",
-      "url": "https://think.ing.com/articles/hold-for-commodities-outlook-oil-to-trade-lower-on-supply-surplus/",
-      "sources": [
-        "ING Think FX & Macro"
-      ],
-      "publishedAt": "2026-12-10T03:30:31.382010+00:00",
+      "publishedAt": "2026-12-10T19:20:13.947515+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -274,18 +164,18 @@
         },
         {
           "code": "CAD",
-          "dir": "BULLISH"
+          "dir": "BEARISH"
         }
       ],
-      "summaryEn": "Following historic supply disruptions in the oil market this year, we expect the oil market to return to a large surplus next year as Persian Gulf oil flows recover. However, there is still plenty of uncertainty over how the situation in the Middle East will evolve"
+      "summaryEn": "We expect energy prices to fall in 2027 on the back of recovering supply, but there is still a significant amount of uncertainty over how the situation in the Persian Gulf evolves"
     },
     {
-      "title": "Fed leans hawkishly as it delivers higher rates",
-      "url": "https://think.ing.com/articles/fed-leans-hawkishly-as-it-delivers-higher-rates/",
+      "title": "Dear Santa, seven wishes for the global economy in 2027",
+      "url": "https://think.ing.com/articles/dear-santa-seven-wishes-for-the-global-economy-in-2027/",
       "sources": [
         "ING Think FX & Macro"
       ],
-      "publishedAt": "2026-12-10T03:30:31.381931+00:00",
+      "publishedAt": "2026-12-10T19:20:13.947487+00:00",
       "daysAgo": 0,
       "timeAgo": "1m ago",
       "timeLabel": "1m ago",
@@ -299,18 +189,216 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "NORTH AMERICA: The fact that inflation has missed the 2% target for so long has prompted the Fed to step up its hawkishness. A 25bp hike today will be followed by a further two or three hikes next year based on its latest projections. We continue to think the Fed will be pleasantly surprised on inflation, and won’t have to be as aggressive"
+      "summaryEn": "After a turbulent 2026, ING's Carsten Brzeski has seven wishes for the global economy in 2027, from lower energy prices and greater political stability to meaningful economic reforms"
     },
     {
-      "title": "Nasdaq futures tumble over 1% as traders assess Fed's hawkish rate outlook: Live updates",
+      "title": "Turkish central bank holds rates, with timing key to future cuts",
+      "url": "https://think.ing.com/snaps/turkish-central-bank-on-pause-timing-key-for-resuming-cuts/",
+      "sources": [
+        "ING Think FX & Macro"
+      ],
+      "publishedAt": "2026-12-10T19:20:13.947451+00:00",
+      "daysAgo": 0,
+      "timeAgo": "1m ago",
+      "timeLabel": "1m ago",
+      "category": "BANKS",
+      "horizon": "LONG",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "TURKEY: The CBT kept the policy rate flat at 36%, as expected. A subtle wording change in forward guidance suggests timing now outweighs the size of future cuts. Reserve losses and FX pressures warrant caution, while improvement in financial stability concerns should support expectations for rate cuts to resume"
+    },
+    {
+      "title": "Norges Bank preview: Core inflation bump to delay dovish turn",
+      "url": "https://think.ing.com/articles/norway-core-inflation-bump-to-delay-norges-bank-dovish-turn/",
+      "sources": [
+        "ING Think FX & Macro"
+      ],
+      "publishedAt": "2026-12-10T19:20:13.947418+00:00",
+      "daysAgo": 0,
+      "timeAgo": "1m ago",
+      "timeLabel": "1m ago",
+      "category": "BANKS",
+      "horizon": "LONG",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "EUR",
+          "dir": "BEARISH"
+        }
+      ],
+      "summaryEn": "EUROPE: Core inflation rebounded to 3.0% in Norway, which should prompt Norges Bank to keep the threat of another hike alive for a bit longer. Still, we expect rates to remain on hold at 4.5% on 17 December, with the next move a cut in 3Q27, given the subdued growth outlook and recent decline in energy prices. We retain a neutral view on EUR/NOK for the coming months"
+    },
+    {
+      "title": "National Bank of Hungary preview: A Christmas miracle needed for a December cut",
+      "url": "https://think.ing.com/articles/national-bank-of-hungary-preview-a-christmas-miracle-needed-for-a-december-cut/",
+      "sources": [
+        "ING Think FX & Macro"
+      ],
+      "publishedAt": "2026-12-10T19:20:13.947367+00:00",
+      "daysAgo": 0,
+      "timeAgo": "1m ago",
+      "timeLabel": "1m ago",
+      "category": "BANKS",
+      "horizon": "LONG",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "EUR",
+          "dir": "BEARISH"
+        }
+      ],
+      "summaryEn": "CENTRAL AND EASTERN EUROPE: A December rate cut by the National Bank of Hungary on 15 December would probably require a Christmas miracle. Domestic inflation is subdued and the economy is far from overheating. But external risks, a narrowing interest rate differential and the need to protect forint stability still favour caution"
+    },
+    {
+      "title": "Energy price plunge offsets sticky core US inflation",
+      "url": "https://think.ing.com/articles/energy-price-plunge-offsets-sticky-core-us-inflation/",
+      "sources": [
+        "ING Think FX & Macro"
+      ],
+      "publishedAt": "2026-12-10T19:20:13.947330+00:00",
+      "daysAgo": 0,
+      "timeAgo": "1m ago",
+      "timeLabel": "1m ago",
+      "category": "BANKS",
+      "horizon": "LONG",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "NORTH AMERICA: Headline CPI fell, but the +0.2% MoM core print was only achieved by the slimmest of margins and won’t trigger an imminent dovish swing in Fed commentary. Nonetheless, we expect another drop in headline prices for December and, with other commodity prices falling and wage growth soft, we still think the Fed will be pleasantly surprised by inflation in 2027"
+    },
+    {
+      "title": "Romania’s industrial decline: what’s changed and what could turn it around",
+      "url": "https://think.ing.com/articles/romanias-industrial-decline-what-changed-and-what-could-turn-it-around/",
+      "sources": [
+        "ING Think FX & Macro"
+      ],
+      "publishedAt": "2026-12-10T19:20:13.947294+00:00",
+      "daysAgo": 0,
+      "timeAgo": "1m ago",
+      "timeLabel": "1m ago",
+      "category": "BANKS",
+      "horizon": "LONG",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "ROMANIA: Romania's industry is heading for a fourth year of decline but we think it may be approaching a turning point. New energy supplies, better infrastructure and defence investment offer hope for 2027 and beyond. A lasting comeback will, however, require higher productivity, innovation and policy stability"
+    },
+    {
+      "title": "CNB preview: Conditions are strict enough",
+      "url": "https://think.ing.com/articles/cnb-preview-conditions-are-strict-enough/",
+      "sources": [
+        "ING Think FX & Macro"
+      ],
+      "publishedAt": "2026-12-10T19:20:13.947208+00:00",
+      "daysAgo": 0,
+      "timeAgo": "1m ago",
+      "timeLabel": "1m ago",
+      "category": "BANKS",
+      "horizon": "LONG",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "CZECH REPUBLIC: The CNB will likely keep the base rate unchanged at 4% at next Thursday’s meeting, as monetary conditions are considered strict enough at this point. January’s inflation print could make February's rate decision more interesting. We see unchanged rates as the right choice, though surging import prices pose a risk to core inflation"
+    },
+    {
+      "title": "Fed rate hikes are flattening the yield curve again. Could a recession warning be next?",
+      "url": "https://www.marketwatch.com/story/fed-rate-hikes-are-flattening-the-yield-curve-again-could-a-recession-warning-be-next-e8532034?mod=mw_rss_topstories",
+      "sources": [
+        "MarketWatch Top Stories"
+      ],
+      "publishedAt": "2026-12-10T19:03:00+00:00",
+      "daysAgo": 0,
+      "timeAgo": "17m ago",
+      "timeLabel": "17m ago",
+      "category": "GEOPOLITICS",
+      "horizon": "SHORT",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Weakening bank stocks may flashing a red light ahead of a potential yield-curve inversion"
+    },
+    {
+      "title": "Nvidia stock sinks below where it stood before Huang’s surprise comeback",
+      "url": "https://www.cnbc.com/2026/12/10/nvidia-stock-sinks-below-where-it-stood-before-huangs-surprise-comeback.html",
+      "sources": [
+        "CNBC World & Geopolitics"
+      ],
+      "publishedAt": "2026-12-10T19:00:41+00:00",
+      "daysAgo": 0,
+      "timeAgo": "19m ago",
+      "timeLabel": "19m ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Jensen Huang's sudden rehiring at Nvidia last month sent the stock soaring. Less than three weeks later, that rally has been erased."
+    },
+    {
+      "title": "U.S. budget deficit jumped in November, now up 28% from a year ago on debt financing burden",
+      "url": "https://www.cnbc.com/2026/12/10/us-budget-deficit-jumped-in-november-now-up-28percent-from-a-year-ago-on-debt-financing-burden.html",
+      "sources": [
+        "CNBC Economy & Central Banks"
+      ],
+      "publishedAt": "2026-12-10T19:00:10+00:00",
+      "daysAgo": 0,
+      "timeAgo": "20m ago",
+      "timeLabel": "20m ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "The U.S. budget hole grew deeper in November, putting the deficit at more than half a trillion dollars just two months into the fiscal year."
+    },
+    {
+      "title": "Dow tumbles 1,400 points as AI sell-off picks up again with Nvidia nearing new 2026 low: Live updates",
       "url": "https://www.cnbc.com/2026/12/09/stock-market-today-live-updates.html",
       "sources": [
         "CNBC World & Geopolitics"
       ],
-      "publishedAt": "2026-12-10T03:29:47+00:00",
+      "publishedAt": "2026-12-10T18:57:19+00:00",
       "daysAgo": 0,
-      "timeAgo": "1m ago",
-      "timeLabel": "1m ago",
+      "timeAgo": "22m ago",
+      "timeLabel": "22m ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -321,62 +409,18 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "The Fed hiked its overnight benchmark rate by a quarter-percentage point, as was expected."
+      "summaryEn": "Stocks tumbled on Thursday, as a combination of fears around the artificial intelligence buildout and sticky inflation rattled Wall Street."
     },
     {
-      "title": "U.S. cannot bring troops back home as Iran must not have a nuclear weapon, Trump says",
-      "url": "https://www.cnbc.com/2026/12/10/us-iran-war-trump-hormuz.html",
+      "title": "Over 65? You have 2 years left to convert to a Roth with this tax break.",
+      "url": "https://www.marketwatch.com/story/over-65-you-have-2-years-left-to-convert-to-a-roth-with-this-tax-break-a7a2bf3a?mod=mw_rss_topstories",
       "sources": [
-        "CNBC World & Geopolitics"
+        "MarketWatch Top Stories"
       ],
-      "publishedAt": "2026-12-10T03:25:23+00:00",
+      "publishedAt": "2026-12-10T18:47:00+00:00",
       "daysAgo": 0,
-      "timeAgo": "5m ago",
-      "timeLabel": "5m ago",
-      "category": "GEOPOLITICS",
-      "horizon": "SHORT",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Trump said \"the Democrats are demanding that we bring home the troops, and quit. But we can't do that because Iran can never have a Nuclear Weapon, and they won't!\""
-    },
-    {
-      "title": "Nvidia’s Jensen Huang forfeited up to $189 million when he resigned, will take $1 salary",
-      "url": "https://www.cnbc.com/2026/12/10/nvidia-huang-pay-cut.html",
-      "sources": [
-        "CNBC World & Geopolitics"
-      ],
-      "publishedAt": "2026-12-10T03:13:46+00:00",
-      "daysAgo": 0,
-      "timeAgo": "16m ago",
-      "timeLabel": "16m ago",
-      "category": "GEOPOLITICS",
-      "horizon": "SHORT",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Nvidia CEO Jensen Huang forfeited up to $189 million in unvested stock awards when he resigned. He agreed to a $1 annual salary after returning."
-    },
-    {
-      "title": "Gold Prices Fall Amid Inflation Concerns - WSJ",
-      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQNWFwZVI0dUhaUUU2QS1yZDlhY3J2SllMUkZ5Y3o5T3JqdDVnSS1JcXZHT2MwOC1IaXp3aG5pbmg4RkZybFlJVlpwMTBScnNSaGZNNThMdW1WR2pDUzl6RWZlVEs1czR5NUZMbnRmRTc3TVhGUVAzS1plREU5MHQ2X0FWSHBiNG1rYndsMlhFdkdEZVZMbHFMZC1fbnkyQQ?oc=5",
-      "sources": [
-        "Google News Geopolitics & Oil (Live)"
-      ],
-      "publishedAt": "2026-12-10T02:51:00+00:00",
-      "daysAgo": 0,
-      "timeAgo": "39m ago",
-      "timeLabel": "39m ago",
+      "timeAgo": "33m ago",
+      "timeLabel": "33m ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -387,37 +431,15 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Gold Prices Fall Amid Inflation Concerns&nbsp;&nbsp;WSJ"
+      "summaryEn": "The case against converting disregards an expiring tax break and what tax rates may be in the future"
     },
     {
-      "title": "This hair loss stock is up 600% since its IPO. Here's why Cramer sees more upside",
-      "url": "https://www.cnbc.com/2026/12/09/this-stock-is-up-600percent-since-its-ipo-why-cramer-sees-more-upside.html",
+      "title": "Affirm wins FDIC approval to establish its own bank as Fed raises interest rates",
+      "url": "https://www.cnbc.com/2026/12/10/affirm-fdic-bank-approval.html",
       "sources": [
         "CNBC World & Geopolitics"
       ],
-      "publishedAt": "2026-12-10T02:49:19+00:00",
-      "daysAgo": 0,
-      "timeAgo": "41m ago",
-      "timeLabel": "41m ago",
-      "category": "MONETARY",
-      "horizon": "MEDIUM",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "CNBC's Jim Cramer cited promising clinical trial results for the company's hair-loss treatment, but cautioned that the stock is a speculative investment."
-    },
-    {
-      "title": "Hong Kong Follows Federal Reserve and Raises Interest Rate - Bloomberg.com",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQczJRTndFWXlBN1pZZ01aSE95M0tieXVRUzd6M2s4QjRQMGJXNzl4Y0ZMYml5b3NYNFp0MENIVHM2cVZMZDFMNC1MV2RZQzRjVTBnbVhNRm5rZXgtTkhPNGdWLTJGUjh4MWtybFVZZkxhcUtoeVhYQXJlaFZFbEx4UndQelQtY2EzN2c0OWdXeGNQNllfRlh6RVh0RlFuRWlqOWdyQXdzTWFnVGwta1E?oc=5",
-      "sources": [
-        "Google News Central Banks & FX (Live)"
-      ],
-      "publishedAt": "2026-12-10T02:33:00+00:00",
+      "publishedAt": "2026-12-10T18:22:39+00:00",
       "daysAgo": 0,
       "timeAgo": "57m ago",
       "timeLabel": "57m ago",
@@ -431,15 +453,15 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Hong Kong Follows Federal Reserve and Raises Interest Rate&nbsp;&nbsp;Bloomberg.com"
+      "summaryEn": "Affirm receives FDIC approval to establish its own bank, giving the BNPL lender a potentially cheaper source of funding as interest rates rise."
     },
     {
-      "title": "Fed raises rates, sees more hikes coming; Warsh says inflation is too high - Reuters",
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNa0RHcS00ZkNJeWRWMlpTN1kzUnpYT1U1WHJtLWtmdDVKcEpyVXl0dk1xUllKajVtMjNhbmI1ZGlWX1RIVEpYQmppWGpVaThGaXQ1aEtKVTdnWG1ONDR0UGJfYmhick56NmZXdHd0OTBCbDFLZnU0aS1ZUDZ4OG1PMnFKUjZqMTFzR3oxdU1saU5mOFJZS1cwWnhFd2liVUhtQXBZT3EzQQ?oc=5",
+      "title": "Private equity in your 401(k)? Trump says yes. Warren Buffett said no.",
+      "url": "https://www.marketwatch.com/story/private-equity-in-your-401-k-trump-says-yes-warren-buffett-said-no-e6565327?mod=mw_rss_topstories",
       "sources": [
-        "Google News Geopolitics & Oil (Live)"
+        "MarketWatch Top Stories"
       ],
-      "publishedAt": "2026-12-10T02:27:33+00:00",
+      "publishedAt": "2026-12-10T18:20:00+00:00",
       "daysAgo": 0,
       "timeAgo": "1h ago",
       "timeLabel": "1h ago",
@@ -453,41 +475,15 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Fed raises rates, sees more hikes coming; Warsh says inflation is too high&nbsp;&nbsp;Reuters"
+      "summaryEn": "Many 401(k) already offer hedge funds, gold and crypto. Few take the option to buy them — usually for good reason."
     },
     {
-      "title": "Australian Dollar weakens below 0.6600 after Fed rate hike, traders await US CPI inflation data - FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOWXZ1VWVYdkVOeUFySmF0cDlncXJYVnYtcDRJZFdpdEFqa2Y0cUNoanp4Zi1YaW5Vc0IxdHYybHZlZmp5SHZyY25GamFiaFBEMDJLMUxsOHZyQi1Yc3ZTS2RRTnYyYjJwR3ZQSUJORm9CRlhrM0xmLWlsNzRfUW9CRWxSbWt1M1BUVElGVzRGUTFzYW1BeEdGVUY2S1RUdWJaZF92V3lvbG5neDVKZHB6QU9aY2dvVjZTaUdPWXd2TkdWNFlsbVdNRkFQREFlT0Jobmc?oc=5",
+      "title": "US inflation remains high, but lower gasoline prices offer some relief - Reuters",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQM1NuTVZLaTlIcTVKTHl1NFB2TFBiU0k0M3psUmxhbi05OWIyR1Bmb0hVclZIMVB6NUFVdkdSa2FaTVItUFh4eUtFdWhjSlhwZjhBNl9HRFNjNGIwZ0thTThuZk1kSm5vazMyZDNiaFlNSmdrYmwzWEdUQ0J5cURKXzlOMWU4VTlYUS16eG5VZGRFU0pJSTlQU2ZVNmhPa0tuR0F6OS1ReFl1VzhyellfTldLSG1jejg?oc=5",
       "sources": [
-        "Google News Trading Economics & Macro"
+        "Google News Geopolitics & Oil (Live)"
       ],
-      "publishedAt": "2026-12-10T02:22:40+00:00",
-      "daysAgo": 0,
-      "timeAgo": "1h ago",
-      "timeLabel": "1h ago",
-      "category": "BANKS",
-      "horizon": "LONG",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        },
-        {
-          "code": "AUD",
-          "dir": "BEARISH"
-        }
-      ],
-      "summaryEn": "Australian Dollar weakens below 0.6600 after Fed rate hike, traders await US CPI inflation data&nbsp;&nbsp;FXStreet"
-    },
-    {
-      "title": "Federal Reserve rate hike: Impact on mortgages, loans and credit cards - ABC11 News",
-      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPcEV3dUhPUGN1eHc3TjZIejhZcF9QTnJraHlQMFUyV1dMZzlRcGNKc1ZIcVBubTA2SmFDTXRpOEpoUE9lZWxfOFExclhPOV9kTm8xTW5vUWEwMFVVeDY4a2RCZTBTNDRYWTAtZkpTTVlMS19jZzZ5WnVtTG8yTmIxWUpiUXBBQ0hZaDcwTlhPaGVmNnl3amlLWFZR0gGfAUFVX3lxTE4tdkZOVjRsZ2ZhMjZIUnNZV1E1d3dnQUFYQUpJNnhuUzdkeUdJeTVINDNCMEVnRF8xNS1LTnRjcDFGejgwa1VNZ2Nyd2lnX25OcURid1NoQldtZG4zc0c2X2M2aVZNNnJGM2l4d0M3TjJXREFIbldJUlhoVmk0UXhKV2EyWk9KS1BpVW0zemUyclptWW5Bb3ZYQ1c1VnRTVQ?oc=5",
-      "sources": [
-        "Google News Central Banks & FX (Live)"
-      ],
-      "publishedAt": "2026-12-10T02:15:29+00:00",
+      "publishedAt": "2026-12-10T17:50:37+00:00",
       "daysAgo": 0,
       "timeAgo": "1h ago",
       "timeLabel": "1h ago",
@@ -501,37 +497,15 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Federal Reserve rate hike: Impact on mortgages, loans and credit cards&nbsp;&nbsp;ABC11 News"
+      "summaryEn": "US inflation remains high, but lower gasoline prices offer some relief&nbsp;&nbsp;Reuters"
     },
     {
-      "title": "United States Dollar Index holds ground ahead of CPI inflation data - FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPZG1XdTVpVXRnYXhhSEJya2dkZURVWl9QTHhkcUZhVV8wREpvNm9wc01DMXFORzlqcEpzWWlsVWlmaWxINXFOOGluY1hEUEZaanBIUlNxcFd2NzEteVdPRWFCTDdWUXVTU2JwN1pXVi1Ecm9ocVlUZmVpU0tTWEhCMW52UTRQeWNnRHA2MnlJZ0dMRGFza1ViQl9sbUFCajYwNXp2Z1J6OFVzZlhrc0JR?oc=5",
-      "sources": [
-        "Google News Trading Economics & Macro"
-      ],
-      "publishedAt": "2026-12-10T02:08:31+00:00",
-      "daysAgo": 0,
-      "timeAgo": "1h ago",
-      "timeLabel": "1h ago",
-      "category": "BANKS",
-      "horizon": "LONG",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "United States Dollar Index holds ground ahead of CPI inflation data&nbsp;&nbsp;FXStreet"
-    },
-    {
-      "title": "I’m 68, retired and live on $98,000 a year. Would a $400,000 lump-sum settlement kill me in taxes?",
-      "url": "https://www.marketwatch.com/story/im-68-retired-and-live-on-98-000-a-year-would-a-400-000-lump-sum-settlement-kill-me-in-taxes-8bda4876?mod=mw_rss_topstories",
+      "title": "Why the bull market is likely to survive the Fed’s latest interest-rate hike",
+      "url": "https://www.marketwatch.com/story/why-the-bull-market-is-likely-to-survive-the-feds-latest-interest-rate-hike-38b44967?mod=mw_rss_topstories",
       "sources": [
         "MarketWatch Top Stories"
       ],
-      "publishedAt": "2026-12-10T01:45:00+00:00",
+      "publishedAt": "2026-12-10T17:46:00+00:00",
       "daysAgo": 0,
       "timeAgo": "1h ago",
       "timeLabel": "1h ago",
@@ -545,94 +519,68 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "“I haven’t converted my traditional IRA to a Roth IRA, even though I had savings that could have helped pay the tax.”"
+      "summaryEn": "You may be surprised by the stock market’s average return in the wake of past rate hikes"
     },
     {
-      "title": "New Zealand Dollar holds losses below 0.5450 as Fed delivers hawkish rate hike, US CPI data eyed - FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPWWRlWmJRMkU3ZHIwajAtdXFJTVBFV0VOelBJZ1dFTl93WTMtZEw3TkNPYXdYTjFwLUlfV3pfdEZmcnFlZFh5T2pDRzNIbHdfWnNJRFB3eGZRemdCbXlOaHJTajh6THEzSENsN2Y5bDBEOHFjbTNUbkk3bWFwZHd0OU8ybjh3NTkwakJsN2NpdG1oMm1raEZhRXcwUFc4VDJ3RlN5Sm1NUVdXb3Iya2Vyb19PbmNXYkowa2hmNTEwQ3M4SlJMNW5fNDB0am5Rd3ZPbHBz?oc=5",
-      "sources": [
-        "Google News Trading Economics & Macro"
-      ],
-      "publishedAt": "2026-12-10T01:30:17+00:00",
-      "daysAgo": 0,
-      "timeAgo": "2h ago",
-      "timeLabel": "2h ago",
-      "category": "BANKS",
-      "horizon": "LONG",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        },
-        {
-          "code": "NZD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "New Zealand Dollar holds losses below 0.5450 as Fed delivers hawkish rate hike, US CPI data eyed&nbsp;&nbsp;FXStreet"
-    },
-    {
-      "title": "Trump administration revokes American Bar Association's role accrediting law schools in escalating feud",
-      "url": "https://www.cnbc.com/2026/12/10/trump-american-bar-association-accrediting-law-schools.html",
+      "title": "Sullivan: Four power-related stocks to play the next stage of the AI buildout",
+      "url": "https://www.cnbc.com/2026/12/10/sullivan-power-insider-four-power-ai-stocks.html",
       "sources": [
         "CNBC World & Geopolitics"
       ],
-      "publishedAt": "2026-12-10T01:26:18+00:00",
+      "publishedAt": "2026-12-10T17:43:33+00:00",
       "daysAgo": 0,
-      "timeAgo": "2h ago",
-      "timeLabel": "2h ago",
-      "category": "MONETARY",
-      "horizon": "MEDIUM",
+      "timeAgo": "1h ago",
+      "timeLabel": "1h ago",
+      "category": "GEOPOLITICS",
+      "horizon": "SHORT",
       "impact": 8,
       "impactScore": 8,
       "currencyImpacts": [
         {
-          "code": "USD",
+          "code": "CAD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "The Trump administration on Wednesday stripped the leading US attorneys' organization of its 74-year-old role accrediting law schools."
+      "summaryEn": "Many - including some on Wall Street - disagree with my $60 oil theory."
     },
     {
-      "title": "Euro fails near 1.0900 as USD stalls post-FOMC slide ahead of US CPI report - FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQOXlDdXB4X3hfMHlOcnd0c3JpYU1TQkthUTlHZ1FTRFZsWmZ4dW5VMlQ0c0ZuNm95QnBmS0RWSWVKaGg4eUMzeXJBVnZOTWVISDhUaVoyMlBpMFBXYV9QT1J1cnlVb2dDbXM5TWUwOHpEY3VtazVIdnRZbVNBcnJXUGpqd3VkMXB5dWVuUExEeUlKSks1N1NOZUg1dE5ySnlWUGxzdXlMTkxNaGI0dk1mT1JLTndhTGhk?oc=5",
+      "title": "Nvidia’s China problem: A map through the indictments",
+      "url": "https://www.cnbc.com/2026/12/10/nvidias-china-problem.html",
       "sources": [
-        "Google News Trading Economics & Macro"
+        "CNBC World & Geopolitics"
       ],
-      "publishedAt": "2026-12-10T01:19:37+00:00",
+      "publishedAt": "2026-12-10T17:31:32+00:00",
       "daysAgo": 0,
-      "timeAgo": "2h ago",
-      "timeLabel": "2h ago",
-      "category": "BANKS",
-      "horizon": "LONG",
+      "timeAgo": "1h ago",
+      "timeLabel": "1h ago",
+      "category": "GEOPOLITICS",
+      "horizon": "SHORT",
       "impact": 8,
       "impactScore": 8,
       "currencyImpacts": [
         {
-          "code": "USD",
-          "dir": "BULLISH"
+          "code": "AUD",
+          "dir": "BEARISH"
         },
         {
-          "code": "EUR",
-          "dir": "BEARISH"
+          "code": "CAD",
+          "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Euro fails near 1.0900 as USD stalls post-FOMC slide ahead of US CPI report&nbsp;&nbsp;FXStreet"
+      "summaryEn": "It began as a question about where Nvidia's AI chips were going. The answers led to a Singapore chip buyer, a reported affair with an alleged Chinese spy and political turmoil in Washington and Beijing that sent shockwaves across markets and the tech industry."
     },
     {
-      "title": "Nvidia warns of stock volatility and investor lawsuits as it finally files its 10-Q",
-      "url": "https://www.marketwatch.com/story/nvidia-warns-of-stock-volatility-and-investor-lawsuits-as-it-finally-files-its-10-q-470f8667?mod=mw_rss_topstories",
+      "title": "‘I’m tired of being gouged’: Buying an SUV could break my ‘rate lock’ and double my $1,700 car insurance. What can I do?",
+      "url": "https://www.marketwatch.com/story/im-tired-of-being-gouged-buying-an-suv-could-break-my-rate-lock-and-double-my-1-700-car-insurance-what-can-i-do-1638e5f8?mod=mw_rss_topstories",
       "sources": [
         "MarketWatch Top Stories"
       ],
-      "publishedAt": "2026-12-10T01:05:00+00:00",
+      "publishedAt": "2026-12-10T17:30:00+00:00",
       "daysAgo": 0,
-      "timeAgo": "2h ago",
-      "timeLabel": "2h ago",
-      "category": "GEOPOLITICS",
-      "horizon": "SHORT",
+      "timeAgo": "1h ago",
+      "timeLabel": "1h ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
       "impact": 8,
       "impactScore": 8,
       "currencyImpacts": [
@@ -641,60 +589,37 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Nvidia was able to get the much-anticipated filing out by its extended deadline."
+      "summaryEn": "“We have been under a rate lock with a major car-insurance company for a couple of years.”"
     },
     {
-      "title": "Japan's wholesale inflation accelerates, cements case for BOJ rate hike - Reuters",
-      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNbDBWdGp0bzZlWWNZaUlLckdvMkl5MENCR1RaT2ZJZlZZam9pV25LZzJwaFZtS1h3bDBhWm5Nb3g3R2x1U3diN2d3OWF0aHhNOU5ueTFmd3JhZmk2Ykx1VXVGQk9jSE9ia2hwaHFyeG5QVElHTnZ3X3RuNUFWdkVCdHB5YnB4eVNHUUNCVU9GYllaVXFtWVhhUXlqNjJEOU9UamZ5NFkzeFhrMHhhVzI4?oc=5",
+      "title": "CPI Report Live Updates: Inflation Edges Down - The New York Times",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNLU5ubDR3ZUpVYWduQTlwMHJ0UHhMWXBxcUhVUVpKM1lLSkt6Ykxpa2hWN3dzMDVRMldVcVQzZHduMGhXdF9nWk5FSjRXN0txVmhBYTFoOGlDVlVRTDV2LW03T0V6SEUxUFp1ZkF3YkhzMWItRHVZWExMZUZGY190NHBiNVI?oc=5",
       "sources": [
         "Google News Geopolitics & Oil (Live)"
       ],
-      "publishedAt": "2026-12-10T01:03:49+00:00",
+      "publishedAt": "2026-12-10T17:27:47+00:00",
       "daysAgo": 0,
-      "timeAgo": "2h ago",
-      "timeLabel": "2h ago",
+      "timeAgo": "1h ago",
+      "timeLabel": "1h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
       "impactScore": 8,
       "currencyImpacts": [
         {
-          "code": "JPY",
+          "code": "USD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Japan's wholesale inflation accelerates, cements case for BOJ rate hike&nbsp;&nbsp;Reuters"
+      "summaryEn": "CPI Report Live Updates: Inflation Edges Down&nbsp;&nbsp;The New York Times"
     },
     {
-      "title": "Adobe’s stock falls as weak outlook adds to the software sector’s gloom",
-      "url": "https://www.marketwatch.com/story/adobes-stock-falls-as-weak-outlook-adds-to-the-software-sectors-gloom-601a0774?mod=mw_rss_topstories",
+      "title": "This ‘mega backdoor’ Roth strategy lets high earners stash $75,000 in their 401(k) in 2027",
+      "url": "https://www.marketwatch.com/story/this-mega-backdoor-roth-strategy-lets-high-earners-stash-75-000-in-their-401-k-in-2027-42f9c8df?mod=mw_rss_topstories",
       "sources": [
         "MarketWatch Top Stories"
       ],
-      "publishedAt": "2026-12-10T01:03:00+00:00",
-      "daysAgo": 0,
-      "timeAgo": "2h ago",
-      "timeLabel": "2h ago",
-      "category": "GEOPOLITICS",
-      "horizon": "SHORT",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Software maker’s revenue projections, growth rate are red flags for investors."
-    },
-    {
-      "title": "US Federal Reserve raises interest rates in final meeting of the year - Al Jazeera",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNNFpzM1FSZW9pRkdTZFYyVHVOMklHdGM1bkJIZ1pSWlRULWtSdTJhWmtUWmgyMDZ0MmRIcXd5V20wRzVfWWdRbjFoYkZVZnN6bW1JcFZxUlc4dFVKVjAwV1M0eHNTQmpMMmNKTHhjZ0ZiVC03ODFsZEZIRDV0aXlJNkppM2QxTFJwSFoyWTJhbHh0Z2cwS1ZpUEtlZ1p1c01FM2dGb1NZY0VQU0NxS192WVVpd9IBuAFBVV95cUxPSmF5TWpfTEczR3hBaFAyZmdDc0hkQjB0bHJsa19jYkJmbGc2ajNRS1BKbmJLV2R6OUtjampCZlIzTjJzckRjQzBYSzBmbjR3N1dNU3BZc2t0eWtCelBrZ2RjN1lrZ3NXT3lreHRaVF9nNEczcEpYWm1HSnZxLUhoMmtrTHp2aUlfWWJ0MUowSXFTYS1pbGVUVGlqYzd0a3Eya29zYTJFc2ZLSVlXWXUwdmkya0N4R3d5?oc=5",
-      "sources": [
-        "Google News Central Banks & FX (Live)",
-        "Google News Geopolitics & Oil (Live)"
-      ],
-      "publishedAt": "2026-12-10T00:53:05+00:00",
+      "publishedAt": "2026-12-10T17:20:00+00:00",
       "daysAgo": 0,
       "timeAgo": "2h ago",
       "timeLabel": "2h ago",
@@ -708,15 +633,15 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "US Federal Reserve raises interest rates in final meeting of the year&nbsp;&nbsp;Al Jazeera"
+      "summaryEn": "Tax-savvy savers can funnel even more into their Roth retirement accounts next year."
     },
     {
-      "title": "Trump says the Fed is hurting the US economy after it raises rates and signals more hikes - DW.com",
-      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQRjZ2VXJEX0k5VVBHTnF5ZWV0Wk9CS3RqNTk3aktqb29oeUZrMl9NRjdPTVNpcUhOVldCNzkwd05oa05ZMGpHOUdUdGdzQ0JXd0RLcUwyT0d4UTZXZzlESTFSZTdTZ2tOaVpkbk5iXzVyMkRKOXQ4RWpuT1M3eTIzTG12VVR3M3h1SUItMtIBjAFBVV95cUxNcGdIYU5tMV9HSzEzQTQtVjUyU0V1MUtzUTh0WkZyN1NqaDF2WUJ1QUNmWXI4alNMeGx1LS1DWUljaXBTX0d1X29NWlJab2hNUlZaa1RjTmxIem80NmVvU09JcTZmSDhjdWRTSndxdTZMRU1KYWxDWjJFZ1ZIenNqNHAtUkxJdVhFS0V1TQ?oc=5",
+      "title": "Americans get inflation relief — with a catch - Axios",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQT1hSUEt1Q3hiaS1BQl93czJzSFFweWVZWkNTLVVSbndYQzFnbkhKdDhpbjYxWUtncmgwSEFuVG1YX2tLbmxSVTdScXY0UDc1YV9zRURnd1BVdDJFSkQ1Y3EtZW8tMlhGUUZzYkYtVjZ4eDlrUURjSEZEaE12UTRrSFVoNA?oc=5",
       "sources": [
         "Google News Geopolitics & Oil (Live)"
       ],
-      "publishedAt": "2026-12-10T00:40:56+00:00",
+      "publishedAt": "2026-12-10T17:15:20+00:00",
       "daysAgo": 0,
       "timeAgo": "2h ago",
       "timeLabel": "2h ago",
@@ -730,15 +655,15 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Trump says the Fed is hurting the US economy after it raises rates and signals more hikes&nbsp;&nbsp;DW.com"
+      "summaryEn": "Americans get inflation relief — with a catch&nbsp;&nbsp;Axios"
     },
     {
-      "title": "British Pound softens below 1.3050 as Fed raises rates, US CPI inflation data looms - FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPY2g3ZmE1WnpPRXY0a1Atc256TEdjNmFlaHpfQmV2dW9pSXppSWIxV3ZVQ1BBc2RLd04ydG5Mdkd0ODM1MzVHanRpOVk0Mkxrdnl5NmM0T21pbE1oYlVHNTExZXo0ZHphTTdaUURxYU01WElyQmpqTFA1QmZOLUNZMXczNnVibXd0bE45OW9iU195a19XSUM0cUV4M0ZWeV9mTkFYSW02anc5bWNhY01FRDlxaDFlRGU1bE1xYVVVRlhhdw?oc=5",
+      "title": "Dollar strength following US CPI data pressures Pound Sterling below 1.3000 - FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOTmp4TlpfOFFxOWJtSnpReVAwWF9YZXFOVGxaSUtfa0w2cEM1YXBiYVhfd1R1ZU85emwzVjZud1pSakw1WXJlTjZ0M3NGMEJYRTRSUHpNcmRNUTFVYXdFZndIWHNQRjdFMHozdDlZZTI0VGxCSDNFeGR5Ynp1b2Vnc0dadHE2ODZTT2E5Nmp5aHZ0UGJrcktZcHV5d1M2aWhnTkxLQUJuQXJ2UFlsdEhvU3Z2eU83bFEzU0ZBUnVB?oc=5",
       "sources": [
         "Google News Trading Economics & Macro"
       ],
-      "publishedAt": "2026-12-10T00:38:06+00:00",
+      "publishedAt": "2026-12-10T17:13:02+00:00",
       "daysAgo": 0,
       "timeAgo": "2h ago",
       "timeLabel": "2h ago",
@@ -756,154 +681,62 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "British Pound softens below 1.3050 as Fed raises rates, US CPI inflation data looms&nbsp;&nbsp;FXStreet"
+      "summaryEn": "Dollar strength following US CPI data pressures Pound Sterling below 1.3000&nbsp;&nbsp;FXStreet"
     },
     {
-      "title": "Inside India newsletter: Modi is turning Trump’s trade war into trade deals for India",
-      "url": "https://www.cnbc.com/2026/12/10/us-trade-trump-modi-india.html",
-      "sources": [
-        "CNBC World & Geopolitics"
-      ],
-      "publishedAt": "2026-12-10T00:25:35+00:00",
-      "daysAgo": 0,
-      "timeAgo": "3h ago",
-      "timeLabel": "3h ago",
-      "category": "GEOPOLITICS",
-      "horizon": "SHORT",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "India is working on trade deals that will open around \"three-fourths of the global GDP\" for Indian businesses."
-    },
-    {
-      "title": "Thursday's big stock stories: What’s likely to move the market in the next trading session",
-      "url": "https://www.cnbc.com/2026/12/09/thursdays-big-stock-stories-whats-likely-to-move-the-market.html",
-      "sources": [
-        "CNBC World & Geopolitics"
-      ],
-      "publishedAt": "2026-12-10T00:23:10+00:00",
-      "daysAgo": 0,
-      "timeAgo": "3h ago",
-      "timeLabel": "3h ago",
-      "category": "MONETARY",
-      "horizon": "MEDIUM",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "The Dow Industrials closed marginally below the flatline Wednesday in volatile trading after the Federal Reserve forecast two more rate hikes in the new year."
-    },
-    {
-      "title": "Senate stumbles on funding proposal, as shutdown looms",
-      "url": "https://www.cnbc.com/2026/12/09/house-senate-government-shutdown.html",
-      "sources": [
-        "CNBC World & Geopolitics"
-      ],
-      "publishedAt": "2026-12-10T00:08:43+00:00",
-      "daysAgo": 0,
-      "timeAgo": "3h ago",
-      "timeLabel": "3h ago",
-      "category": "MONETARY",
-      "horizon": "MEDIUM",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Government funding is due to lapse at the end of the day Friday, as Congress races to pass an extension to avert a shutdown."
-    },
-    {
-      "title": "Nvidia says in delayed 10-Q that SEC, DOJ and Commerce are investigating matters related to Megaspeed and others",
-      "url": "https://www.cnbc.com/2026/12/09/nvidia-files-delayed-10-q-after-jensen-huang-return.html",
-      "sources": [
-        "CNBC World & Geopolitics"
-      ],
-      "publishedAt": "2026-12-09T23:53:13+00:00",
-      "daysAgo": 0,
-      "timeAgo": "3h ago",
-      "timeLabel": "3h ago",
-      "category": "MONETARY",
-      "horizon": "MEDIUM",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "The Nvidia finance team was working overnight to meet the filing deadline, according to a person familiar with the matter."
-    },
-    {
-      "title": "IBM to show off its quantum progress as cyberattacks rekindle interest in Big Blue",
-      "url": "https://www.cnbc.com/2026/12/09/ibm-quantum-day-post-quantum-security.html",
-      "sources": [
-        "CNBC World & Geopolitics"
-      ],
-      "publishedAt": "2026-12-09T23:42:28+00:00",
-      "daysAgo": 0,
-      "timeAgo": "3h ago",
-      "timeLabel": "3h ago",
-      "category": "MONETARY",
-      "horizon": "MEDIUM",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "The view of IBM as an early winner in quantum is gaining traction."
-    },
-    {
-      "title": "COMMENTARY: China's crude oil imports roar in November, but may whimper by January - Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOaGdkRmVmMUlmdnNCUkNqVUdiQzVsTGRDVjNHak1PNzVIUW9sUFhIUTZGWmszTlVuYnpnWkZNblNZVmxoamdpY1hEZFY1eEJsUVE2TXZQb0FjdUgxc3drbXRmdFFsMGJaUFUxNFlIc3B3S3dtMzhndTl6X2pqXy1FZURwbHpZWXVKS0I5bVlYcFY5V3hjbnBhcGVDb1YtZmNzcFlLaWs4ZXZfbUJIYVlBd0NSOEttbGRaTFRlX0x1UkZCSzFBMmU5S2FB?oc=5",
+      "title": "Inflation Was 3.7% in November, Helped by Falling Gas Prices - WSJ",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5ycFRUVk1PY3p2MmVldUxFWXo4dllDOUhCVW9meXFYSm0waFpuNlVUb3M4RzFjanJVZ0pieUdkYjc4RnUyWHdpSmVQVklUc3NtaktRem43aWIxQlh6UVBXVEZHN1p3VFFsdVh4TEo0Vy1pejN1djZOZFExTQ?oc=5",
       "sources": [
         "Google News Geopolitics & Oil (Live)"
       ],
-      "publishedAt": "2026-12-09T23:27:36+00:00",
+      "publishedAt": "2026-12-10T17:13:00+00:00",
       "daysAgo": 0,
-      "timeAgo": "4h ago",
-      "timeLabel": "4h ago",
-      "category": "GEOPOLITICS",
-      "horizon": "SHORT",
+      "timeAgo": "2h ago",
+      "timeLabel": "2h ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
       "impact": 8,
       "impactScore": 8,
       "currencyImpacts": [
         {
-          "code": "AUD",
-          "dir": "BEARISH"
-        },
-        {
-          "code": "CAD",
+          "code": "USD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "COMMENTARY: China's crude oil imports roar in November, but may whimper by January&nbsp;&nbsp;Reuters"
+      "summaryEn": "Inflation Was 3.7% in November, Helped by Falling Gas Prices&nbsp;&nbsp;WSJ"
     },
     {
-      "title": "House passes bill to ban Chinese vehicles in the U.S. through at least 2042",
-      "url": "https://www.cnbc.com/2026/12/09/connected-vehicle-security-act-china-cars.html",
+      "title": "Is tax-loss harvesting worth it as markets dip? Here’s when this tax play makes sense.",
+      "url": "https://www.marketwatch.com/story/is-tax-loss-harvesting-worth-it-as-markets-dip-heres-when-this-tax-play-makes-sense-17fa8fcf?mod=mw_rss_topstories",
+      "sources": [
+        "MarketWatch Top Stories"
+      ],
+      "publishedAt": "2026-12-10T17:09:00+00:00",
+      "daysAgo": 0,
+      "timeAgo": "2h ago",
+      "timeLabel": "2h ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "As the year ends, stock investors are taking a tougher look at the artificial-intelligence buildout, bracing for higher interest rates — and hoping income-tax rules can soften 2026’s rocky finish."
+    },
+    {
+      "title": "Trump says Fed Chairman Warsh ‘doesn’t want to take on the board’",
+      "url": "https://www.cnbc.com/2026/12/10/trump-warsh-fed-board-interest-rates.html",
       "sources": [
         "CNBC World & Geopolitics"
       ],
-      "publishedAt": "2026-12-09T23:24:09+00:00",
+      "publishedAt": "2026-12-10T17:06:47+00:00",
       "daysAgo": 0,
-      "timeAgo": "4h ago",
-      "timeLabel": "4h ago",
+      "timeAgo": "2h ago",
+      "timeLabel": "2h ago",
       "category": "GEOPOLITICS",
       "horizon": "SHORT",
       "impact": 8,
@@ -912,24 +745,20 @@
         {
           "code": "USD",
           "dir": "BULLISH"
-        },
-        {
-          "code": "AUD",
-          "dir": "BEARISH"
         }
       ],
-      "summaryEn": "Legislators and auto executives have said the ban is needed for national security and to protect the U.S. market from unfair business practices by China."
+      "summaryEn": "Trump's latest comments on the Fed's interest rate decision show him standing by Chairman Kevin Warsh, even as he hints at new shades of discontent."
     },
     {
-      "title": "Gold rebounds above $3,800 despite Fed rate hike, US CPI inflation data in focus - FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNS1NGc2tfeF9aeFdkNDRUUXkxUk1rc3Rwc29PeURoU2hobGdldnFVMHEyX3hlOXVSd0Q1UUJVa0ZzVmZIWGpRa3hDR1ZlY3VqYVlxMXk5M2JXU1U2ZWExMVNKMzQ5T2FnRmZOYTN5LXdYdTA5My1wU0dqTTlVYXZLMmM1Mlp4X0RBand4WVhVNDZiMklFSVhUbldkZTR3S3pVMVMtdk0wenppdU1LSUpLcDEzVzFtaTk3WkVWZXpR?oc=5",
+      "title": "US CPI today sticky inflation and a hawkish Fed hit Stocks, Gold and Bitcoin - FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOa2lqb0FycDcxYWJLR1RiU09WQjlybTNMMlIwMUxyeFptUjZtX0tpTDVKbWJ4Rm1wcUljQndLVTgyeVRCWkRtOXo0NEFFSnhBYmVZbGlNRl9yOS1rdVhKTmVJTjhhWmEtTFdTcTZyR19YbFJuZzFkTEF5NWVJLV9LdG42d3NNOFh0TXVXQ1NsZENYaWh5U1IyM1cwbXpYWjdPRGNaYlYzS0xZdUVSbnZQd2R3ekNqZ21McGVXMnBFcw?oc=5",
       "sources": [
         "Google News Trading Economics & Macro"
       ],
-      "publishedAt": "2026-12-09T23:22:56+00:00",
+      "publishedAt": "2026-12-10T17:06:39+00:00",
       "daysAgo": 0,
-      "timeAgo": "4h ago",
-      "timeLabel": "4h ago",
+      "timeAgo": "2h ago",
+      "timeLabel": "2h ago",
       "category": "BANKS",
       "horizon": "LONG",
       "impact": 8,
@@ -938,30 +767,22 @@
         {
           "code": "USD",
           "dir": "BULLISH"
-        },
-        {
-          "code": "EUR",
-          "dir": "BULLISH"
-        },
-        {
-          "code": "AUD",
-          "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Gold rebounds above $3,800 despite Fed rate hike, US CPI inflation data in focus&nbsp;&nbsp;FXStreet"
+      "summaryEn": "US CPI today sticky inflation and a hawkish Fed hit Stocks, Gold and Bitcoin&nbsp;&nbsp;FXStreet"
     },
     {
-      "title": "The Fed gears up for a longer fight against inflation - NBC News",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPUFRZcWh4WGIxajBzS0dIVkZIR2kxbnZpNjlseDRCSkphUl9ZU0F3NGxzTW5HRXBzaERKcFF2dG4zREx6MUgxVHVPTmRsQ1hBSGJaNHlzOGN2S2FKZExqNjN1MHcwNVNaUHlPX2V4NTlFTzgzY3RxRTJGLWhjMzhYaWFwMkkxLUI2RlpUUFZZdGYyUjA?oc=5",
+      "title": "US Dollar Index tests 21-month high as CPI bolsters Fed outlook - FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOMzZJY0VqNk1mY296UjBYUGVSbXlQVWpyRDJuXzh6RjZ6V0xBcmZVdVQ5bEdWSk83QWNRZ0xxOVBLcmM4RGk0elJCa25pUmgwekFRZ2xUazcydnRXY3NULURfUW00TmJWNFE4MEU5NkRSZ0hBZl8xSTlYeDBLTTVxcFZVOHptN3hQd1Y2c0hjWTRkTjdKdmRieEZhRjRCbDVGR3J0cVZXc0Mxdw?oc=5",
       "sources": [
-        "Google News Geopolitics & Oil (Live)"
+        "Google News Trading Economics & Macro"
       ],
-      "publishedAt": "2026-12-09T23:00:00+00:00",
+      "publishedAt": "2026-12-10T17:03:27+00:00",
       "daysAgo": 0,
-      "timeAgo": "4h ago",
-      "timeLabel": "4h ago",
-      "category": "MONETARY",
-      "horizon": "MEDIUM",
+      "timeAgo": "2h ago",
+      "timeLabel": "2h ago",
+      "category": "BANKS",
+      "horizon": "LONG",
       "impact": 8,
       "impactScore": 8,
       "currencyImpacts": [
@@ -970,40 +791,18 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "The Fed gears up for a longer fight against inflation&nbsp;&nbsp;NBC News"
+      "summaryEn": "US Dollar Index tests 21-month high as CPI bolsters Fed outlook&nbsp;&nbsp;FXStreet"
     },
     {
-      "title": "Peterson: Kevin Warsh isn't riding to Wall Street's rescue — or doing Trump any favors",
-      "url": "https://www.cnbc.com/2026/12/09/kevin-warsh-isnt-riding-to-wall-streets-rescue-or-doing-trump-any-favors.html",
-      "sources": [
-        "CNBC Economy & Central Banks"
-      ],
-      "publishedAt": "2026-12-09T22:59:12+00:00",
-      "daysAgo": 0,
-      "timeAgo": "4h ago",
-      "timeLabel": "4h ago",
-      "category": "GEOPOLITICS",
-      "horizon": "SHORT",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "The Federal Reserve chairman defended another interest rate increase despite stock market wobbles and President Donald Trump's demands for lower rates."
-    },
-    {
-      "title": "Fed raises rates, signals two more hikes coming in 2027 despite Trump’s protests",
-      "url": "https://www.cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html",
+      "title": "IBM sees $30 billion in annual quantum revenue potential within a decade",
+      "url": "https://www.cnbc.com/2026/12/10/ibm-quantum-revenue-projection.html",
       "sources": [
         "CNBC World & Geopolitics"
       ],
-      "publishedAt": "2026-12-09T22:53:22+00:00",
+      "publishedAt": "2026-12-10T17:01:28+00:00",
       "daysAgo": 0,
-      "timeAgo": "4h ago",
-      "timeLabel": "4h ago",
+      "timeAgo": "2h ago",
+      "timeLabel": "2h ago",
       "category": "MONETARY",
       "horizon": "MEDIUM",
       "impact": 8,
@@ -1014,63 +813,107 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Inside the Federal Reserve's December interest rate decision, economic projections and impact on markets and consumers as the central bank faces presidential pressure."
+      "summaryEn": "IBM is holding its \"Quantum Day\" investor event and providing updates to investors on its quantum strategy."
     },
     {
-      "title": "Federal Reserve lifts key interest rate, signals more hikes to come, despite Trump’s pressure - AP News",
-      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPMHJGODlsSE4xOHZmVGRKVzEyODYxNTY1VmhhV2Z0ZDFOcGFDeGpxcnU1V0hEUmFESHViX0FFcjRjUDNKSlBPSlR1ZFctekFUcU5RS3IwZmZGdFlOeWNidC1BVFJTTVd4eEtPRm03WExzWWFMZkt6ZFRSWDhfUE1mMGtBTHRGNnlTaXhGZXVITEVVcnZfT2NVTzZNX0F2UQ?oc=5",
+      "title": "Stellantis' Maserati turnaround plan includes Chinese tie-ups, new products and an island in Dubai",
+      "url": "https://www.cnbc.com/2026/12/10/new-maserati-plan-includes-chinese-tie-ups-and-an-island-in-dubai.html",
       "sources": [
-        "Google News Central Banks & FX (Live)",
+        "CNBC World & Geopolitics"
+      ],
+      "publishedAt": "2026-12-10T16:52:13+00:00",
+      "daysAgo": 0,
+      "timeAgo": "2h ago",
+      "timeLabel": "2h ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Maserati is planning a new Levante SUV for 2028 and a Quattroporte-inspired crossover for 2030."
+    },
+    {
+      "title": "Lost entry-level jobs from AI could cost U.S. economy $11 billion per year, report says",
+      "url": "https://www.cnbc.com/2026/12/10/ai-entry-level-jobs-us-economy.html",
+      "sources": [
+        "CNBC Economy & Central Banks"
+      ],
+      "publishedAt": "2026-12-10T16:51:27+00:00",
+      "daysAgo": 0,
+      "timeAgo": "2h ago",
+      "timeLabel": "2h ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Implan estimates fewer entry-level hires in AI-exposed fields could reduce U.S. GDP by about $11 billion a year."
+    },
+    {
+      "title": "Here's the inflation breakdown for November 2026 — in one chart - CNBC",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOZllmNTFTbE0xYmFNRFNEUWVfZ2ZMU2UyVnBNYTAzTk5FSFk1RGtFc0JFaGQ4VFpVaEh4YnFpRExoU0hLSEdXUUFuVWd0UG9WZjBoSUFWUjVlbFR3NzlDcmxEMnI4cUlSdEFheHlsM1Mtc2dHMUpabVdpUnJYRzNUTWdQQdIBiAFBVV95cUxQYUpBdUxlZlNmQnk0UUZRNFNRZksyNktXSWpVaGlMZjFWUWxYSncxUVhxdFdSUk8tYTgyTDBjZ0J2QVRVSmI1d0l6bGg1Y2pnV1o4RVVadVZzUXZDeThnbUY2ZHU0NTRmSkdjYWFfZFVZdjVLaWVwR2p0VndfbDJBT1RnYUtKLTZR?oc=5",
+      "sources": [
+        "Google News Geopolitics & Oil (Live)",
+        "CNBC World & Geopolitics"
+      ],
+      "publishedAt": "2026-12-10T16:46:10+00:00",
+      "daysAgo": 0,
+      "timeAgo": "2h ago",
+      "timeLabel": "2h ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Here's the inflation breakdown for November 2026 — in one chart&nbsp;&nbsp;CNBC"
+    },
+    {
+      "title": "Agencies issue final rules to modernize the regulatory capital framework and maintain the strength of the banking system",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261210a.htm",
+      "sources": [
+        "Federal Reserve Press"
+      ],
+      "publishedAt": "2026-12-10T16:45:00+00:00",
+      "daysAgo": 0,
+      "timeAgo": "2h ago",
+      "timeLabel": "2h ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Agencies issue final rules to modernize the regulatory capital framework and maintain the strength of the banking system"
+    },
+    {
+      "title": "Fed raises rates, sees more hikes coming; Warsh says inflation is too high - Reuters",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNa0RHcS00ZkNJeWRWMlpTN1kzUnpYT1U1WHJtLWtmdDVKcEpyVXl0dk1xUllKajVtMjNhbmI1ZGlWX1RIVEpYQmppWGpVaThGaXQ1aEtKVTdnWG1ONDR0UGJfYmhick56NmZXdHd0OTBCbDFLZnU0aS1ZUDZ4OG1PMnFKUjZqMTFzR3oxdU1saU5mOFJZS1cwWnhFd2liVUhtQXBZT3EzQQ?oc=5",
+      "sources": [
         "Google News Geopolitics & Oil (Live)"
       ],
-      "publishedAt": "2026-12-09T22:52:00+00:00",
+      "publishedAt": "2026-12-10T16:40:42+00:00",
       "daysAgo": 0,
-      "timeAgo": "4h ago",
-      "timeLabel": "4h ago",
-      "category": "MONETARY",
-      "horizon": "MEDIUM",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Federal Reserve lifts key interest rate, signals more hikes to come, despite Trump’s pressure&nbsp;&nbsp;AP News"
-    },
-    {
-      "title": "Jensen Huang’s Nvidia pay is now just $1 — while his fellow executives get big bonuses if they stay on",
-      "url": "https://www.marketwatch.com/story/jensen-huangs-nvidia-pay-is-now-just-1-while-his-fellow-executives-get-big-bonuses-if-they-stay-on-67d227d6?mod=mw_rss_topstories",
-      "sources": [
-        "MarketWatch Top Stories"
-      ],
-      "publishedAt": "2026-12-09T22:52:00+00:00",
-      "daysAgo": 0,
-      "timeAgo": "4h ago",
-      "timeLabel": "4h ago",
-      "category": "MONETARY",
-      "horizon": "MEDIUM",
-      "impact": 8,
-      "impactScore": 8,
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "The Nvidia chief took a massive pay cut when he returned to the company after last month’s upheaval."
-    },
-    {
-      "title": "Federal Reserve Chair Warsh Holds News Conference - C-SPAN",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNdU5fbmtNLUVLOWdoTHk0NVBoUVd6NXRtaU4zVGIyckZvdlB6U242bVdQZEw5RHc4R3FWd2stY1FFZlRIeWNfT2l2YTFNYzRBNk83VXN6UlRpT0p6VmZteDlSM3pORjdNUkZlaGhZQWthT2ttVnlsYkJVbWtVeDJsNUFUczhhSUVDdmMtREJKMFVtd1E0aVZfbzBud3p1S29jUUJJ?oc=5",
-      "sources": [
-        "Google News Central Banks & FX (Live)"
-      ],
-      "publishedAt": "2026-12-09T22:48:15+00:00",
-      "daysAgo": 0,
-      "timeAgo": "4h ago",
-      "timeLabel": "4h ago",
+      "timeAgo": "2h ago",
+      "timeLabel": "2h ago",
       "category": "GEOPOLITICS",
       "horizon": "SHORT",
       "impact": 8,
@@ -1081,15 +924,81 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Federal Reserve Chair Warsh Holds News Conference&nbsp;&nbsp;C-SPAN"
+      "summaryEn": "Fed raises rates, sees more hikes coming; Warsh says inflation is too high&nbsp;&nbsp;Reuters"
     },
     {
-      "title": "Fed Signals a Longer Inflation Fight With Another Rate Hike - WSJ",
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOeTFZRHNSWEVhZlh1MUxkN3g0bGFBVG5EZHB3eHNYSFRUd1R5N1k1SnpfdDZIaDV0RlAzMno4Wi1qNTh5ZTRiemp2RW80M1dlRUZoNldTNS1VVTNuZHRvb2g1eTA5aWo2Vmk4bmt6RkJqN09DNjBkdW5CZDB4NnQ3c0tYakpOV2RMYk15d2dsX2IxYkhrMGoyTFpLZi14VVZlbEhhU1NjOA?oc=5",
+      "title": "Trump wants the world’s lowest interest rates. Here’s how Switzerland is staying at zero",
+      "url": "https://www.cnbc.com/2026/12/10/switzerland-snb-interest-rates-zero-fed-trump.html",
+      "sources": [
+        "CNBC World & Geopolitics"
+      ],
+      "publishedAt": "2026-12-10T16:11:12+00:00",
+      "daysAgo": 0,
+      "timeAgo": "3h ago",
+      "timeLabel": "3h ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "CHF",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "The Swiss National Bank held its key interest rate at 0% in its final monetary policy decision of 2026."
+    },
+    {
+      "title": "US inflation eases to 3.7 percent in November, but stays stubbornly high - Al Jazeera",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQNV9peTFfT25vR3QyV2xPSEdOVENKbkVpT3FTUEFvd1QwLTZsRlRqREtWM250MFV4RkYza0J2TEFJN2NfWWh4SUZJVUpOT3U2RndEQ1JSRm5RWjQtZDFDYjdRcm1IbmowQ2N6b0ZnN2JuZnYtbExlZEJhMlVjeGpnQTctY0ZZZWxaZm1SNmUxQm1VbUMxYzRfa1dEN2t5X2VjZDZjdzd2X0llQXVteEhVTF94UkFHaTjSAbwBQVVfeXFMUDJIVlB3dG5oQ0pFajhySnVhNjAtNnRYZE00bVBQcmtuNGdjS1dzTThiUjVlcldGUnNsd3BqWjdrYUxBdkUtUU5BVU1HR3E5NXY5WHhpem1rLTFMQi0yNGhiRmhVNF9HUVVfMWktb0Fiblpock9DWDBGZTgzX25rcnNLcm9UWFU1SGVJZWRySFgzY2NsQ2JnZE9tSmhZdGlTRXFwS05hamhOWTZGUTVDNXdjQUZwM0J1TUctNXg?oc=5",
       "sources": [
         "Google News Geopolitics & Oil (Live)"
       ],
-      "publishedAt": "2026-12-09T22:45:00+00:00",
+      "publishedAt": "2026-12-10T15:42:40+00:00",
+      "daysAgo": 0,
+      "timeAgo": "3h ago",
+      "timeLabel": "3h ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "US inflation eases to 3.7 percent in November, but stays stubbornly high&nbsp;&nbsp;Al Jazeera"
+    },
+    {
+      "title": "Inflation stayed high last month even as gas prices eased, keeping the Federal Reserve on alert - PBS",
+      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOdW1jWEtwRldyQ01rM1B4bmROa216SFkyZHdGMHUtbkhGZmRfQVhyWm05SWNGUU1ad2lHYWFmUlVwbFZXTXFUd3dSNnd2dGhOSnI4UmZmWnhzQ25jRkFGQlVvYkhZUV9Db0gzVEJXWm5WYVZDdnJpdTlUR1lMY3c3YTF4MXJQbmNJS0ROczZRMTJmZmZJeWdjUjdKNkhFSm1vQmF4alR3Unc1REMtWVQ0bXJ4QTRzbjE0U1Q2NFpXajdxLXNFajltbE5BTQ?oc=5",
+      "sources": [
+        "Google News Geopolitics & Oil (Live)"
+      ],
+      "publishedAt": "2026-12-10T15:30:33+00:00",
+      "daysAgo": 0,
+      "timeAgo": "3h ago",
+      "timeLabel": "3h ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Inflation stayed high last month even as gas prices eased, keeping the Federal Reserve on alert&nbsp;&nbsp;PBS"
+    },
+    {
+      "title": "Inflation eased in November, but not everywhere - The Real Economy Blog",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNcDBXM1phYmNsZ3hqZzVJTUVZQk1td0QwVzlPVjBXTmUxWG9MOW9wNm1wT0x1TGcyYVExejBfci1uT1lQMGNhN3VHb1ZncmRJa1RWejhtZTlqYjVjMENoODMwd0FKS3pnT1hhX2NQZkFqZ3ZvNUIzRzRsYkQyc01VSGgtOA?oc=5",
+      "sources": [
+        "Google News Geopolitics & Oil (Live)"
+      ],
+      "publishedAt": "2026-12-10T15:14:30+00:00",
       "daysAgo": 0,
       "timeAgo": "4h ago",
       "timeLabel": "4h ago",
@@ -1103,20 +1012,20 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Fed Signals a Longer Inflation Fight With Another Rate Hike&nbsp;&nbsp;WSJ"
+      "summaryEn": "Inflation eased in November, but not everywhere&nbsp;&nbsp;The Real Economy Blog"
     },
     {
-      "title": "Kash Patel bought risky chip stock fund the day Trump paused tariffs - CBS News",
-      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1PUnBTcmVKYVh2QXZVUk1oOEtTRTRoUHctTVNsc2FzblRMcXo3MnNZYWE0cDFaN3h4VlNUd3FtS2k3bldCTmhnakMxODZBdFh2OTFhbkloMV9ERUtRQlh4ZXpMX0txMHBiSEpBdzRITHdzSlpCb0N1bjRn?oc=5",
+      "title": "US inflation steady at 3.7% - here's what is happening with prices - BBC",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE94cm1GbWVRWGF6Si04Sjk1aS0wRjBZYWZLbHZKbFNQTjBGRXN0S2pmZExNN2wzdEhQdmRUWlZTT19JQkdLbER4aFA2TEhBTFJqRGNLWkdYbEdIdTg?oc=5",
       "sources": [
         "Google News Geopolitics & Oil (Live)"
       ],
-      "publishedAt": "2026-12-09T22:38:00+00:00",
+      "publishedAt": "2026-12-10T14:37:50+00:00",
       "daysAgo": 0,
       "timeAgo": "4h ago",
       "timeLabel": "4h ago",
-      "category": "GEOPOLITICS",
-      "horizon": "SHORT",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
       "impact": 8,
       "impactScore": 8,
       "currencyImpacts": [
@@ -1125,7 +1034,73 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Kash Patel bought risky chip stock fund the day Trump paused tariffs&nbsp;&nbsp;CBS News"
+      "summaryEn": "US inflation steady at 3.7% - here's what is happening with prices&nbsp;&nbsp;BBC"
+    },
+    {
+      "title": "Inflation stays elevated in November as holiday shopping ramps up - ABC News - Breaking News, Latest News and Videos",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxObE9jaGNma2pBQWoya2pzODhXdWVsN1RZTUpmQmw2SnJPSDItb21BTFVoSVpJeVhuek4yMWt6UGl2WHBzRnVZb0pIcHRtODc0VFlVVDhuTjZNMV9nVTNETXhBOVJNLUdwODVVa0hOV2hHckZnTkJ3T3BabUtGR2dkbW44MWhTR2dqYlZBdGJWVXdKa1Roc0IwR096Z9IBoAFBVV95cUxNS0R3QVR1Zk9VY0xEUjVsLXZUVDcyTGprNDM1dk5icERMb1plWHVXcHVPVHNvTV9XRDRMbjBQSUgtR0xFdnJWejNhM0xueGNTcmFOTzktTDRNeUxEMUktYUxZX1NiRmpXMDYxRjJCNmQtbU5LamduU2tneXNrTlc4NUlrWWJZSUwtc24xOU4zR2huQjJwaXVRTldGQU41Ny02?oc=5",
+      "sources": [
+        "Google News Geopolitics & Oil (Live)"
+      ],
+      "publishedAt": "2026-12-10T14:22:58+00:00",
+      "daysAgo": 0,
+      "timeAgo": "4h ago",
+      "timeLabel": "4h ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Inflation stays elevated in November as holiday shopping ramps up&nbsp;&nbsp;ABC News - Breaking News, Latest News and Videos"
+    },
+    {
+      "title": "Gold remains under pressure as US CPI data backs Fed’s hawkish stance - FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOYWh4eTJKb3l0c0Jzem1VT2N0SDN6NDRybUNCQkZ2NzBJTk1TUGZGNDl0M0ZxcmZWOGQ1aGlyekJVMjNYQnd1em9jVG5DZWpOZ1dmN0sxLVd1WjNuYVVabzJpU1dyTGtjQ0RoUi00b0ViUHNuN3NSeE9PMFhKS2lleFI3ck05UWRfcTBzUXRFVlF3ZW9oRENPaktJeHJ5VlFENU1NWXpVM0pUZw?oc=5",
+      "sources": [
+        "Google News Trading Economics & Macro"
+      ],
+      "publishedAt": "2026-12-10T14:14:53+00:00",
+      "daysAgo": 0,
+      "timeAgo": "5h ago",
+      "timeLabel": "5h ago",
+      "category": "BANKS",
+      "horizon": "LONG",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Gold remains under pressure as US CPI data backs Fed’s hawkish stance&nbsp;&nbsp;FXStreet"
+    },
+    {
+      "title": "U.S. CPI fell in November, but core inflation pressures remained well above Fed's 2% target - CoinDesk",
+      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNVVpMamlhVE5XZ0MtU0pxZTJySmI0T3VPSGUzaFcyYkgwdXVueVlONDNTVjRQRWxmMkU3d1J4U2lvc2R1U0ZoUEpLQk8xd05lYlJOVnBJNjhEMzhMb0dMNVIwd2dOTzRjbnJva1lBTDRMS3hRUmZwaUVoUmRLREFsWmdKZGRlcFMtbFgyeF9GMFBUcVRVOWxFa2g0NEd0MmU1MTIweURXUEdOUDBhRW1KVU9PcUJnaGR2VFFNZkxwb2Q5VzUteXNwRDNhV2o?oc=5",
+      "sources": [
+        "Google News Geopolitics & Oil (Live)"
+      ],
+      "publishedAt": "2026-12-10T14:11:42+00:00",
+      "daysAgo": 0,
+      "timeAgo": "5h ago",
+      "timeLabel": "5h ago",
+      "category": "MONETARY",
+      "horizon": "MEDIUM",
+      "impact": 8,
+      "impactScore": 8,
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "U.S. CPI fell in November, but core inflation pressures remained well above Fed's 2% target&nbsp;&nbsp;CoinDesk"
     }
   ]
 }
