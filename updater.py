@@ -1,3 +1,4 @@
+
 import os
 import json
 import re
@@ -327,6 +328,7 @@ CRITICAL DEPTH REQUIREMENT FOR {ccy}:
 - "whatChanged": Write 8 to 10 detailed sentences comparing the latest policy statement and guidance against the prior meeting, exact wording shifts, dissent votes, and front-end OIS swap repricing.
 - "rateTriggerGuidance": Write 6 to 8 detailed sentences giving exact numerical macro triggers (CPI, core inflation, unemployment rate {rate_obj['unemp']}%, wage growth, GDP) for HIKE vs HOLD vs CUT.
 - "committeeDynamics": Write 5 to 6 detailed sentences detailing the vote split, hawk vs dove balance on the policy committee, and internal policy debate.
+- "readabilityBrief": Provide an object with 3 plain-English, crystal-clear institutional takeaways ("whatCentralBankIsDoing", "whyItMovesCurrency", "howDesksTradeIt"), each 2-3 sharp sentences stripping away jargon so a trader immediately understands the edge.
 - "views": Write 6 to 7 detailed sentences for EACH of the 4 pillars ("inflation", "growth", "labour", "risk") specific to {ccy}.
 - "summary": Write 12 to 15 detailed sentences synthesizing {ccy}'s real 2Y yield ({rate_obj['real2y']}%), nominal 2Y/10Y curve ({rate_obj['y2']}% / {rate_obj['y10']}%), CFTC COT institutional positioning ({json.dumps(rate_obj.get('cot', {}), ensure_ascii=False)}), central bank policy divergence against G8 peers, and cross-asset VIX ({cross_asset['vix']}) / WTI Oil (${cross_asset['wtiOil']}) / Gold (${cross_asset['goldSpot']}) regime.
 - "reasons": Provide 7 thorough, multi-sentence bullet points explaining every fundamental & positioning driver behind {ccy}.
@@ -351,6 +353,11 @@ Required JSON Schema:
     "whatChanged": "8-10 detailed sentences...",
     "rateTriggerGuidance": "HIKE TRIGGER: ... HOLD CONDITION: ... CUT TRIGGER: ...",
     "committeeDynamics": "5-6 detailed sentences...",
+    "readabilityBrief": {{
+      "whatCentralBankIsDoing": "2-3 plain-English sentences...",
+      "whyItMovesCurrency": "2-3 plain-English sentences...",
+      "howDesksTradeIt": "2-3 plain-English sentences..."
+    }},
     "views": {{
       "inflation": "6-7 sentences...",
       "growth": "6-7 sentences...",
@@ -647,6 +654,8 @@ def build_feed():
             prof_obj["rateTriggerGuidance"] = ai_prof["rateTriggerGuidance"]
         if ai_prof.get("committeeDynamics"):
             prof_obj["committeeDynamics"] = ai_prof["committeeDynamics"]
+        if isinstance(ai_prof.get("readabilityBrief"), dict):
+            prof_obj["readabilityBrief"] = ai_prof["readabilityBrief"]
         if isinstance(ai_prof.get("views"), dict):
             prof_obj["views"] = ai_prof["views"]
 
