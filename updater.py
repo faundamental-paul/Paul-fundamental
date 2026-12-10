@@ -290,8 +290,7 @@ Return ONLY valid JSON (no markdown fences) matching this exact structure:
 
     body = json.dumps({
         "contents": [{"parts": [{"text": prompt}]}],
-        "tools": [{"google_search": {}}],
-        "generationConfig": {"temperature": 0.15, "maxOutputTokens": 8192}
+        "generationConfig": {"temperature": 0.15, "maxOutputTokens": 8192, "responseMimeType": "application/json"}
     }).encode("utf-8")
 
     for model in models:
@@ -302,10 +301,9 @@ Return ONLY valid JSON (no markdown fences) matching this exact structure:
                 with urllib.request.urlopen(req, timeout=60) as resp:
                     raw = json.loads(resp.read().decode("utf-8"))
                     txt = raw["candidates"][0]["content"]["parts"][0]["text"].strip()
-                    txt = re.sub(r"^```(?:json)?\s*|\s*```$", "", txt, flags=re.IGNORECASE | re.MULTILINE).strip()
                     parsed = json.loads(txt)
                     if isinstance(parsed, dict) and any(k in parsed for k in G8_CODES):
-                        print(f"[OK] Google Search G8 Macro + CFTC COT snapshot succeeded via {model}")
+                        print(f"[OK] G8 Macro + CFTC COT snapshot succeeded via {model}")
                         return parsed
             except Exception as exc:
                 err_str = str(exc)
