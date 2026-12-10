@@ -248,25 +248,92 @@ def resolve_gemini_models():
     return ordered[:4]
 
 
-def generate_single_currency_ai(ccy, rate_obj, cross_asset, ccy_headlines, models):
-    """Generate exhaustive institutional macro profile, live Google-grounded macro metrics & thesis for a single G8 currency."""
-    prompt = f"""You are a Senior G10 FX Macro Strategist at an institutional macro hedge fund.
-Use Google Search to verify the LATEST REAL-TIME central bank policy rate, 2-year government bond yield, 10-year government bond yield, latest CPI YoY inflation rate, and latest unemployment rate for {ccy} ({rate_obj['bank']}).
-Write an EXHAUSTIVE, LONG-FORM institutional macro briefing dedicated EXCLUSIVELY to {ccy} ({rate_obj['bank']}).
-Return ONLY valid JSON matching the exact schema below (no markdown fences).
+def fetch_google_grounded_g8_snapshot(rates_summary, models):
+    """Single dedicated Gemini + Google Search call to retrieve live macro rates and CFTC COT positioning for all G8 currencies."""
+    if not GEMINI_API_KEY:
+        return None
 
-CRITICAL DYNAMIC MACRO REQUIREMENT FOR {ccy}:
-- Populate "macroMetrics" ("policy", "y2", "y10", "cpi", "unemp") with the EXACT latest verified figures from Google Search and official central bank releases.
+    prompt = f"""You are a Senior Institutional FX Macro & CFTC Positioning Data Analyst.
+Use Google Search right now to find the LATEST REAL-TIME verified values for ALL 8 G8 currencies (USD, EUR, GBP, JPY, CHF, AUD, NZD, CAD):
+1. Central bank official policy rate ("policy"), 2-year government bond yield ("y2"), 10-year government bond yield ("y10"), latest CPI YoY inflation ("cpi"), and latest unemployment rate ("unemp").
+2. Latest weekly CFTC Commitments of Traders (COT) Non-Commercial / Leveraged Funds positioning for each currency ("cot"):
+   - "netContracts": integer net contracts (Long minus Short, e.g., 42500 or -68400)
+   - "longContracts": integer gross long contracts
+   - "shortContracts": integer gross short contracts
+   - "weeklyChange": integer week-over-week change in net contracts (e.g., +6200 or -4800)
+   - "percentile52w": integer 0 to 100 showing where current net positioning sits relative to its 52-week range
+   - "signal": "NET LONG" | "NET SHORT" | "CROWDED LONG" | "CROWDED SHORT" | "NEUTRAL"
+   - "summary": 3-4 detailed institutional sentences explaining the latest CFTC COT positioning shift, speculative crowding risk, and capital flow implications for that currency.
+
+Prior Reference Snapshot:
+{json.dumps(rates_summary, ensure_ascii=False)}
+
+Return ONLY valid JSON (no markdown fences) matching this exact structure:
+{{
+  "USD": {{
+    "policy": 3.88,
+    "y2": 4.10,
+    "y10": 4.32,
+    "cpi": 2.4,
+    "unemp": 4.2,
+    "cot": {{
+      "netContracts": 18400,
+      "longContracts": 64200,
+      "shortContracts": 45800,
+      "weeklyChange": 4150,
+      "percentile52w": 74,
+      "signal": "NET LONG",
+      "summary": "3-4 detailed institutional sentences..."
+    }}
+  }}
+}}"""
+
+    body = json.dumps({
+        "contents": [{"parts": [{"text": prompt}]}],
+        "tools": [{"google_search": {}}],
+        "generationConfig": {"temperature": 0.15, "maxOutputTokens": 8192}
+    }).encode("utf-8")
+
+    for model in models:
+        for attempt in range(2):
+            try:
+                url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={GEMINI_API_KEY}"
+                req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
+                with urllib.request.urlopen(req, timeout=60) as resp:
+                    raw = json.loads(resp.read().decode("utf-8"))
+                    txt = raw["candidates"][0]["content"]["parts"][0]["text"].strip()
+                    txt = re.sub(r"^```(?:json)?\s*|\s*```$", "", txt, flags=re.IGNORECASE | re.MULTILINE).strip()
+                    parsed = json.loads(txt)
+                    if isinstance(parsed, dict) and any(k in parsed for k in G8_CODES):
+                        print(f"[OK] Google Search G8 Macro + CFTC COT snapshot succeeded via {model}")
+                        return parsed
+            except Exception as exc:
+                err_str = str(exc)
+                print(f"[WARN] Google Search COT/Macro snapshot model {model} (try {attempt + 1}) failed: {exc}")
+                if ("503" in err_str or "429" in err_str) and attempt == 0:
+                    time.sleep(3)
+                    continue
+                break
+    return None
+
+
+def generate_single_currency_ai(ccy, rate_obj, cross_asset, ccy_headlines, models):
+    """Generate exhaustive institutional macro profile & thesis for a single G8 currency using verified rates and COT data."""
+    prompt = f"""You are a Senior G10 FX Macro Strategist at an institutional macro hedge fund.
+Write an EXHAUSTIVE, LONG-FORM institutional macro briefing dedicated EXCLUSIVELY to {ccy} ({rate_obj['bank']}).
+Return ONLY valid JSON matching the exact schema below.
+
+CRITICAL DEPTH REQUIREMENT FOR {ccy}:
 - Do NOT write short summaries. Every single narrative field below must be packed with rich, institutional-desk detail:
-- "theRead": Write 12 to 15 detailed sentences analyzing {rate_obj['bank']}'s exact policy rate decision, press conference rhetoric, rate hike vs hold vs cut debate, headline CPI vs core services/wage inflation, GDP momentum, and financial conditions.
+- "theRead": Write 12 to 15 detailed sentences analyzing {rate_obj['bank']}'s exact policy rate decision ({rate_obj['policy']}%), press conference rhetoric, rate hike vs hold vs cut debate, headline CPI ({rate_obj['cpi']}%) vs core services/wage inflation, GDP momentum, and financial conditions.
 - "whatChanged": Write 8 to 10 detailed sentences comparing the latest policy statement and guidance against the prior meeting, exact wording shifts, dissent votes, and front-end OIS swap repricing.
-- "rateTriggerGuidance": Write 6 to 8 detailed sentences giving exact numerical macro triggers (CPI, core inflation, unemployment rate, wage growth, GDP) for HIKE vs HOLD vs CUT.
+- "rateTriggerGuidance": Write 6 to 8 detailed sentences giving exact numerical macro triggers (CPI, core inflation, unemployment rate {rate_obj['unemp']}%, wage growth, GDP) for HIKE vs HOLD vs CUT.
 - "committeeDynamics": Write 5 to 6 detailed sentences detailing the vote split, hawk vs dove balance on the policy committee, and internal policy debate.
 - "views": Write 6 to 7 detailed sentences for EACH of the 4 pillars ("inflation", "growth", "labour", "risk") specific to {ccy}.
-- "summary": Write 12 to 15 detailed sentences synthesizing {ccy}'s real 2Y yield, nominal 2Y/10Y curve, central bank policy divergence against G8 peers, cross-asset VIX ({cross_asset['vix']}) / WTI Oil (${cross_asset['wtiOil']}) / Gold (${cross_asset['goldSpot']}) regime, and cross-currency capital flows.
-- "reasons": Provide 7 thorough, multi-sentence bullet points explaining every fundamental driver behind {ccy}.
+- "summary": Write 12 to 15 detailed sentences synthesizing {ccy}'s real 2Y yield ({rate_obj['real2y']}%), nominal 2Y/10Y curve ({rate_obj['y2']}% / {rate_obj['y10']}%), CFTC COT institutional positioning ({json.dumps(rate_obj.get('cot', {}), ensure_ascii=False)}), central bank policy divergence against G8 peers, and cross-asset VIX ({cross_asset['vix']}) / WTI Oil (${cross_asset['wtiOil']}) / Gold (${cross_asset['goldSpot']}) regime.
+- "reasons": Provide 7 thorough, multi-sentence bullet points explaining every fundamental & positioning driver behind {ccy}.
 
-Prior {ccy} Reference Snapshot:
+Verified {ccy} Macro & CFTC COT Snapshot:
 {json.dumps(rate_obj, ensure_ascii=False)}
 
 Live Cross-Asset Regime:
@@ -277,13 +344,6 @@ Latest {ccy} & Global Headlines:
 
 Required JSON Schema:
 {{
-  "macroMetrics": {{
-    "policy": 3.88,
-    "y2": 4.10,
-    "y10": 4.32,
-    "cpi": 2.4,
-    "unemp": 4.2
-  }},
   "profile": {{
     "baseBias": "BULLISH|BEARISH|NEUTRAL",
     "conviction": "High Conviction|Moderate Conviction|Low Conviction",
@@ -310,8 +370,7 @@ Required JSON Schema:
 
     body = json.dumps({
         "contents": [{"parts": [{"text": prompt}]}],
-        "tools": [{"google_search": {}}],
-        "generationConfig": {"temperature": 0.2, "maxOutputTokens": 8192}
+        "generationConfig": {"temperature": 0.25, "maxOutputTokens": 8192, "responseMimeType": "application/json"}
     }).encode("utf-8")
 
     for model in models:
@@ -319,13 +378,12 @@ Required JSON Schema:
             try:
                 url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={GEMINI_API_KEY}"
                 req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
-                with urllib.request.urlopen(req, timeout=55) as resp:
+                with urllib.request.urlopen(req, timeout=45) as resp:
                     raw = json.loads(resp.read().decode("utf-8"))
                     txt = raw["candidates"][0]["content"]["parts"][0]["text"].strip()
-                    txt = re.sub(r"^```(?:json)?\s*|\s*```$", "", txt, flags=re.IGNORECASE | re.MULTILINE).strip()
                     parsed = json.loads(txt)
                     if isinstance(parsed, dict) and "profile" in parsed and "thesis" in parsed:
-                        print(f"[OK] Gemini AI + Google Search dossier for {ccy} succeeded via {model}")
+                        print(f"[OK] Gemini AI deep dossier for {ccy} succeeded via {model}")
                         return parsed
             except Exception as exc:
                 err_str = str(exc)
@@ -337,13 +395,12 @@ Required JSON Schema:
     return None
 
 
-def generate_ai_macro_synthesis(rates_summary, cross_asset, stories):
+def generate_ai_macro_synthesis(rates_summary, cross_asset, stories, models):
     """Run dedicated deep-dive Gemini AI synthesis for each of the 8 G8 currencies individually."""
     if not GEMINI_API_KEY:
         return None
 
     combined = {"profiles": {}, "theses": {}}
-    models = resolve_gemini_models()
 
     for idx, ccy in enumerate(G8_CODES):
         ccy_specific = [
@@ -361,10 +418,8 @@ def generate_ai_macro_synthesis(rates_summary, cross_asset, stories):
         if res:
             combined["profiles"][ccy] = res.get("profile", {})
             combined["theses"][ccy] = res.get("thesis", {})
-            if isinstance(res.get("macroMetrics"), dict):
-                combined.setdefault("macroMetrics", {})[ccy] = res["macroMetrics"]
         if idx < len(G8_CODES) - 1:
-            time.sleep(1.2)
+            time.sleep(1.0)
 
     return combined if combined["profiles"] else None
 
@@ -486,7 +541,7 @@ def compute_composite_g8_score(code, rate_obj, cross_asset, ai_bias):
 
 
 def load_previous_feed_rates():
-    """Load the latest macro metrics from existing feed.json or initialize neutral baseline."""
+    """Load the latest macro metrics & CFTC COT positioning from existing feed.json or initialize baseline."""
     rates = {}
     prev_profiles = {}
     if os.path.exists("feed.json"):
@@ -504,6 +559,7 @@ def load_previous_feed_rates():
         y10 = float(p.get("y10", round(y2 + 0.35, 2)))
         cpi = float(p.get("cpi", 2.2))
         unemp = float(p.get("unemp", 4.2))
+        prev_cot = p.get("cot", {}) if isinstance(p.get("cot"), dict) else {}
         rates[code] = {
             "bank": G8_BANKS[code],
             "policy": round(policy, 2),
@@ -511,35 +567,55 @@ def load_previous_feed_rates():
             "y10": round(y10, 2),
             "cpi": round(cpi, 2),
             "unemp": round(unemp, 2),
-            "real2y": round(y2 - cpi, 2)
+            "real2y": round(y2 - cpi, 2),
+            "cot": {
+                "netContracts": int(prev_cot.get("netContracts", 0)),
+                "longContracts": int(prev_cot.get("longContracts", 45000)),
+                "shortContracts": int(prev_cot.get("shortContracts", 45000)),
+                "weeklyChange": int(prev_cot.get("weeklyChange", 0)),
+                "percentile52w": int(prev_cot.get("percentile52w", 50)),
+                "signal": str(prev_cot.get("signal", "NEUTRAL")),
+                "summary": str(prev_cot.get("summary", f"Institutional CFTC Commitments of Traders positioning for {code} awaiting weekly Friday release."))
+            }
         }
     return rates
 
 
 def build_feed():
-    """Main entry point to assemble and write feed.json with 100% dynamic AI-updated rates and narratives."""
+    """Main entry point to assemble and write feed.json with Google-grounded macro + CFTC COT and deep AI narratives."""
     cross_asset = fetch_cross_asset_regime()
     stories = fetch_live_news_wire()
+    models = resolve_gemini_models()
 
     rates_summary = load_previous_feed_rates()
+    grounded_snapshot = fetch_google_grounded_g8_snapshot(rates_summary, models)
+
     for code in G8_CODES:
+        if isinstance(grounded_snapshot, dict) and isinstance(grounded_snapshot.get(code), dict):
+            g_item = grounded_snapshot[code]
+            for field in ["policy", "y2", "y10", "cpi", "unemp"]:
+                if isinstance(g_item.get(field), (int, float)):
+                    rates_summary[code][field] = round(float(g_item[field]), 2)
+            if isinstance(g_item.get("cot"), dict):
+                g_cot = g_item["cot"]
+                for c_field in ["netContracts", "longContracts", "shortContracts", "weeklyChange", "percentile52w"]:
+                    if isinstance(g_cot.get(c_field), (int, float)):
+                        rates_summary[code]["cot"][c_field] = int(round(float(g_cot[c_field])))
+                if g_cot.get("signal"):
+                    rates_summary[code]["cot"]["signal"] = str(g_cot["signal"]).upper()
+                if g_cot.get("summary"):
+                    rates_summary[code]["cot"]["summary"] = str(g_cot["summary"])
         rates_summary[code]["real2y"] = round(rates_summary[code]["y2"] - rates_summary[code]["cpi"], 2)
 
-    ai_output = generate_ai_macro_synthesis(rates_summary, cross_asset, stories)
-    ai_risk_analysis = generate_ai_risk_regime_narrative(cross_asset, stories, resolve_gemini_models())
+    ai_output = generate_ai_macro_synthesis(rates_summary, cross_asset, stories, models)
+    ai_risk_analysis = generate_ai_risk_regime_narrative(cross_asset, stories, models)
     if ai_risk_analysis:
         cross_asset["aiAnalysis"] = ai_risk_analysis
 
     profiles = {}
     theses = {}
     for code in G8_CODES:
-        r = rates_summary[code].copy()
-        ai_metrics = (ai_output or {}).get("macroMetrics", {}).get(code, {})
-        for field in ["policy", "y2", "y10", "cpi", "unemp"]:
-            if isinstance(ai_metrics.get(field), (int, float)):
-                r[field] = round(float(ai_metrics[field]), 2)
-        r["real2y"] = round(r["y2"] - r["cpi"], 2)
-
+        r = rates_summary[code]
         ai_prof = (ai_output or {}).get("profiles", {}).get(code, {})
         ai_th = (ai_output or {}).get("theses", {}).get(code, {})
         ai_bias = str(ai_prof.get("baseBias", "")).upper()
@@ -562,6 +638,7 @@ def build_feed():
             "cpi": r["cpi"],
             "unemp": r["unemp"],
             "real2y": r["real2y"],
+            "cot": r["cot"],
             "correlations": CORRELATIONS_MAP[code]
         }
         if ai_prof.get("theRead"):
