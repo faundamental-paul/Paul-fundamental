@@ -354,6 +354,20 @@ Required JSON Schema (MUST include all 4 keys: {", ".join(batch_ccys)} in both "
             time.sleep(2)
 
     return combined if combined["profiles"] else None
+
+
+def compute_composite_g8_score(code, rate_obj, cross_asset, ai_bias):
+    """Compute a 1-100 fundamental strength score combining real yield, policy, inflation, AI, and cross-asset regime."""
+    score = 50.0
+    score += rate_obj["real2y"] * 7.5
+    score += (rate_obj["policy"] - 2.75) * 3.0
+    score += (rate_obj["y2"] - rate_obj["y10"]) * 2.5
+
+    cpi = rate_obj["cpi"]
+    if 1.8 <= cpi <= 2.6:
+        score += 3.0
+    elif cpi > 3.2:
+        score -= 4.0
     elif cpi < 1.0:
         score -= 2.5
 
