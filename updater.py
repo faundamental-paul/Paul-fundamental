@@ -13,15 +13,15 @@ GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 
 G8_CODES = ["USD", "EUR", "GBP", "JPY", "CHF", "AUD", "NZD", "CAD"]
 
-BASE_MACRO_DEFAULTS = {
-    "USD": {"bank": "Federal Reserve (FOMC)", "policy": 3.88, "y2": 4.10, "y10": 4.32, "cpi": 2.4, "unemp": 4.2},
-    "CHF": {"bank": "Swiss National Bank (SNB)", "policy": 0.25, "y2": 0.34, "y10": 0.58, "cpi": 0.7, "unemp": 2.6},
-    "GBP": {"bank": "Bank of England (BoE)", "policy": 4.50, "y2": 4.05, "y10": 4.42, "cpi": 2.5, "unemp": 4.4},
-    "CAD": {"bank": "Bank of Canada (BoC)", "policy": 3.25, "y2": 3.02, "y10": 3.28, "cpi": 2.0, "unemp": 6.5},
-    "AUD": {"bank": "Reserve Bank of Australia (RBA)", "policy": 4.10, "y2": 3.82, "y10": 4.25, "cpi": 2.8, "unemp": 4.1},
-    "NZD": {"bank": "Reserve Bank of New Zealand (RBNZ)", "policy": 3.75, "y2": 3.35, "y10": 4.18, "cpi": 2.2, "unemp": 4.8},
-    "EUR": {"bank": "European Central Bank (ECB)", "policy": 2.75, "y2": 2.28, "y10": 2.52, "cpi": 2.3, "unemp": 6.3},
-    "JPY": {"bank": "Bank of Japan (BoJ)", "policy": 0.25, "y2": 0.62, "y10": 1.08, "cpi": 2.3, "unemp": 2.5}
+G8_BANKS = {
+    "USD": "Federal Reserve (FOMC)",
+    "CHF": "Swiss National Bank (SNB)",
+    "GBP": "Bank of England (BoE)",
+    "CAD": "Bank of Canada (BoC)",
+    "AUD": "Reserve Bank of Australia (RBA)",
+    "NZD": "Reserve Bank of New Zealand (RBNZ)",
+    "EUR": "European Central Bank (ECB)",
+    "JPY": "Bank of Japan (BoJ)"
 }
 
 CORRELATIONS_MAP = {
@@ -249,22 +249,24 @@ def resolve_gemini_models():
 
 
 def generate_single_currency_ai(ccy, rate_obj, cross_asset, ccy_headlines, models):
-    """Generate exhaustive institutional macro profile & thesis for a single G8 currency."""
+    """Generate exhaustive institutional macro profile, live Google-grounded macro metrics & thesis for a single G8 currency."""
     prompt = f"""You are a Senior G10 FX Macro Strategist at an institutional macro hedge fund.
+Use Google Search to verify the LATEST REAL-TIME central bank policy rate, 2-year government bond yield, 10-year government bond yield, latest CPI YoY inflation rate, and latest unemployment rate for {ccy} ({rate_obj['bank']}).
 Write an EXHAUSTIVE, LONG-FORM institutional macro briefing dedicated EXCLUSIVELY to {ccy} ({rate_obj['bank']}).
-Return ONLY valid JSON matching the exact schema below.
+Return ONLY valid JSON matching the exact schema below (no markdown fences).
 
-CRITICAL LENGTH & DEPTH REQUIREMENT FOR {ccy}:
-Do NOT write short summaries. Every single field below must be packed with rich, institutional-desk detail:
-- "theRead": Write 12 to 15 detailed sentences analyzing {rate_obj['bank']}'s exact policy rate decision ({rate_obj['policy']}%), press conference rhetoric, rate hike vs hold vs cut debate, headline CPI ({rate_obj['cpi']}%) vs core services/wage inflation, GDP momentum, and financial conditions.
+CRITICAL DYNAMIC MACRO REQUIREMENT FOR {ccy}:
+- Populate "macroMetrics" ("policy", "y2", "y10", "cpi", "unemp") with the EXACT latest verified figures from Google Search and official central bank releases.
+- Do NOT write short summaries. Every single narrative field below must be packed with rich, institutional-desk detail:
+- "theRead": Write 12 to 15 detailed sentences analyzing {rate_obj['bank']}'s exact policy rate decision, press conference rhetoric, rate hike vs hold vs cut debate, headline CPI vs core services/wage inflation, GDP momentum, and financial conditions.
 - "whatChanged": Write 8 to 10 detailed sentences comparing the latest policy statement and guidance against the prior meeting, exact wording shifts, dissent votes, and front-end OIS swap repricing.
-- "rateTriggerGuidance": Write 6 to 8 detailed sentences giving exact numerical macro triggers (CPI, core inflation, unemployment rate {rate_obj['unemp']}%, wage growth, GDP) for HIKE vs HOLD vs CUT.
+- "rateTriggerGuidance": Write 6 to 8 detailed sentences giving exact numerical macro triggers (CPI, core inflation, unemployment rate, wage growth, GDP) for HIKE vs HOLD vs CUT.
 - "committeeDynamics": Write 5 to 6 detailed sentences detailing the vote split, hawk vs dove balance on the policy committee, and internal policy debate.
 - "views": Write 6 to 7 detailed sentences for EACH of the 4 pillars ("inflation", "growth", "labour", "risk") specific to {ccy}.
-- "summary": Write 12 to 15 detailed sentences synthesizing {ccy}'s real 2Y yield ({rate_obj['real2y']}%), nominal 2Y/10Y curve ({rate_obj['y2']}% / {rate_obj['y10']}%), central bank policy divergence against G8 peers, cross-asset VIX ({cross_asset['vix']}) / WTI Oil (${cross_asset['wtiOil']}) / Gold (${cross_asset['goldSpot']}) regime, and cross-currency capital flows.
+- "summary": Write 12 to 15 detailed sentences synthesizing {ccy}'s real 2Y yield, nominal 2Y/10Y curve, central bank policy divergence against G8 peers, cross-asset VIX ({cross_asset['vix']}) / WTI Oil (${cross_asset['wtiOil']}) / Gold (${cross_asset['goldSpot']}) regime, and cross-currency capital flows.
 - "reasons": Provide 7 thorough, multi-sentence bullet points explaining every fundamental driver behind {ccy}.
 
-Live {ccy} Official Rates & Macro Data:
+Prior {ccy} Reference Snapshot:
 {json.dumps(rate_obj, ensure_ascii=False)}
 
 Live Cross-Asset Regime:
@@ -275,6 +277,13 @@ Latest {ccy} & Global Headlines:
 
 Required JSON Schema:
 {{
+  "macroMetrics": {{
+    "policy": 3.88,
+    "y2": 4.10,
+    "y10": 4.32,
+    "cpi": 2.4,
+    "unemp": 4.2
+  }},
   "profile": {{
     "baseBias": "BULLISH|BEARISH|NEUTRAL",
     "conviction": "High Conviction|Moderate Conviction|Low Conviction",
@@ -301,7 +310,8 @@ Required JSON Schema:
 
     body = json.dumps({
         "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {"temperature": 0.25, "maxOutputTokens": 8192, "responseMimeType": "application/json"}
+        "tools": [{"google_search": {}}],
+        "generationConfig": {"temperature": 0.2, "maxOutputTokens": 8192}
     }).encode("utf-8")
 
     for model in models:
@@ -309,12 +319,13 @@ Required JSON Schema:
             try:
                 url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={GEMINI_API_KEY}"
                 req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
-                with urllib.request.urlopen(req, timeout=45) as resp:
+                with urllib.request.urlopen(req, timeout=55) as resp:
                     raw = json.loads(resp.read().decode("utf-8"))
-                    txt = raw["candidates"][0]["content"]["parts"][0]["text"]
+                    txt = raw["candidates"][0]["content"]["parts"][0]["text"].strip()
+                    txt = re.sub(r"^```(?:json)?\s*|\s*```$", "", txt, flags=re.IGNORECASE | re.MULTILINE).strip()
                     parsed = json.loads(txt)
                     if isinstance(parsed, dict) and "profile" in parsed and "thesis" in parsed:
-                        print(f"[OK] Gemini AI deep dossier for {ccy} succeeded via {model}")
+                        print(f"[OK] Gemini AI + Google Search dossier for {ccy} succeeded via {model}")
                         return parsed
             except Exception as exc:
                 err_str = str(exc)
@@ -350,10 +361,93 @@ def generate_ai_macro_synthesis(rates_summary, cross_asset, stories):
         if res:
             combined["profiles"][ccy] = res.get("profile", {})
             combined["theses"][ccy] = res.get("thesis", {})
+            if isinstance(res.get("macroMetrics"), dict):
+                combined.setdefault("macroMetrics", {})[ccy] = res["macroMetrics"]
         if idx < len(G8_CODES) - 1:
             time.sleep(1.2)
 
     return combined if combined["profiles"] else None
+
+
+def generate_ai_risk_regime_narrative(cross_asset, stories, models):
+    """Ask Gemini AI to generate an exhaustive multi-paragraph Risk Sentiment & Regime dossier with all possible drivers."""
+    if not GEMINI_API_KEY:
+        return None
+
+    top_headlines = [
+        {"ccy": s.get("currency"), "dir": s.get("dir"), "cat": s.get("category"), "title": s.get("title")}
+        for s in (stories or [])[:12]
+    ]
+    risk_off_pct = 100 - int(cross_asset.get("riskSentimentScore", 34))
+    risk_on_pct = int(cross_asset.get("riskSentimentScore", 34))
+
+    prompt = f"""You are a Chief Cross-Asset & G10 FX Risk Strategist at an institutional macro hedge fund.
+Write an EXHAUSTIVE, ULTRA-DETAILED institutional analysis explaining WHY global financial markets are currently in the {cross_asset['regime']} regime ({risk_off_pct}% RISK-OFF / {risk_on_pct}% RISK-ON).
+Return ONLY valid JSON matching the exact schema below.
+
+CRITICAL DEPTH REQUIREMENT:
+- Write as thoroughly and extensively as possible. Do NOT summarize briefly.
+- "whyHeadline": A sharp institutional title summarizing the exact Risk-Off vs Risk-On balance and primary macro driver.
+- "executiveWhy": Write 10 to 12 detailed sentences explaining EVERY macro, volatility, credit, commodity, central bank, and geopolitical reason why global risk sentiment is currently {risk_off_pct}% RISK-OFF / {risk_on_pct}% RISK-ON.
+- "volatilityChannel": Write 6 to 8 detailed sentences analyzing CBOE VIX ({cross_asset['vix']}), VIX 3M ({cross_asset['vix3m']}), the VIX term spread ({cross_asset['vixTermSpread']}), dealer gamma/delta hedging, and options implied volatility dynamics.
+- "creditAndLiquidityChannel": Write 6 to 8 detailed sentences analyzing US High-Yield credit spreads ({cross_asset['hySpreadBps']} bps), S&P 500 momentum ({cross_asset['sp500']}, {cross_asset['sp500ChgPct']}%), corporate funding liquidity, and cross-asset risk appetite.
+- "commoditiesAndGeopolitics": Write 6 to 8 detailed sentences analyzing WTI Crude Oil (${cross_asset['wtiOil']}), Gold Spot (${cross_asset['goldSpot']}), energy supply/inflation risks, and geopolitical drivers from the headlines.
+- "fxRotationPlaybook": Write 7 to 9 detailed sentences explaining exact institutional FX flows across Safe-Havens (USD, CHF, JPY) vs High-Beta cyclical currencies (AUD, NZD, CAD) and European crosses (EUR, GBP), including carry trade unwinds or expansion.
+- "allDrivers": Provide 8 exhaustive, multi-sentence bullet points listing ALL distinct reasons driving the current {cross_asset['regime']} sentiment.
+- "regimeFlipTriggers": Write 5 to 6 detailed sentences specifying the exact VIX, S&P 500, credit spread, and central bank thresholds required to flip the regime.
+
+Live Cross-Asset Telemetry:
+{json.dumps(cross_asset, ensure_ascii=False)}
+
+Live Global Macro & Geopolitical Headlines:
+{json.dumps(top_headlines, ensure_ascii=False)}
+
+Required JSON Schema:
+{{
+  "whyHeadline": "Institutional headline...",
+  "executiveWhy": "10-12 detailed sentences...",
+  "volatilityChannel": "6-8 detailed sentences...",
+  "creditAndLiquidityChannel": "6-8 detailed sentences...",
+  "commoditiesAndGeopolitics": "6-8 detailed sentences...",
+  "fxRotationPlaybook": "7-9 detailed sentences...",
+  "allDrivers": [
+    "Driver 1...",
+    "Driver 2...",
+    "Driver 3...",
+    "Driver 4...",
+    "Driver 5...",
+    "Driver 6...",
+    "Driver 7...",
+    "Driver 8..."
+  ],
+  "regimeFlipTriggers": "5-6 detailed sentences..."
+}}"""
+
+    body = json.dumps({
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {"temperature": 0.25, "maxOutputTokens": 8192, "responseMimeType": "application/json"}
+    }).encode("utf-8")
+
+    for model in models:
+        for attempt in range(2):
+            try:
+                url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={GEMINI_API_KEY}"
+                req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
+                with urllib.request.urlopen(req, timeout=45) as resp:
+                    raw = json.loads(resp.read().decode("utf-8"))
+                    txt = raw["candidates"][0]["content"]["parts"][0]["text"]
+                    parsed = json.loads(txt)
+                    if isinstance(parsed, dict) and parsed.get("executiveWhy"):
+                        print(f"[OK] Gemini AI deep Risk Regime dossier succeeded via {model}")
+                        return parsed
+            except Exception as exc:
+                err_str = str(exc)
+                print(f"[WARN] Gemini Risk Regime model {model} (try {attempt + 1}) failed: {exc}")
+                if ("503" in err_str or "429" in err_str) and attempt == 0:
+                    time.sleep(3)
+                    continue
+                break
+    return None
 
 
 def compute_composite_g8_score(code, rate_obj, cross_asset, ai_bias):
@@ -364,51 +458,55 @@ def compute_composite_g8_score(code, rate_obj, cross_asset, ai_bias):
     score += (rate_obj["y2"] - rate_obj["y10"]) * 2.5
 
     cpi = rate_obj["cpi"]
-    if 1.8 <= cpi <= 2.6:
-        score += 3.0
+    if cpi < 1.0:
+        score += 4.0
     elif cpi > 3.2:
-        score -= 4.0
-    elif cpi < 1.0:
-        score -= 2.5
+        score -= (cpi - 3.0) * 3.5
 
     if ai_bias == "BULLISH":
-        score += 8.5
+        score += 11.0
     elif ai_bias == "BEARISH":
-        score -= 8.5
+        score -= 11.0
 
-    vix = cross_asset["vix"]
-    wti = cross_asset["wtiOil"]
-    if vix >= 20.0:
-        if code in ["USD", "CHF", "JPY"]:
-            score += 6.5
-        elif code in ["AUD", "NZD"]:
+    regime = cross_asset.get("regime", "CAUTIOUS")
+    safe_havens = ["USD", "CHF", "JPY"]
+    high_beta = ["AUD", "NZD", "CAD"]
+    if regime == "RISK-OFF":
+        if code in safe_havens:
+            score += 7.0
+        elif code in high_beta:
             score -= 7.0
-    if wti >= 78.0:
-        if code == "CAD":
-            score += 5.5
-        elif code in ["EUR", "JPY"]:
-            score -= 3.5
+    elif regime == "RISK-ON":
+        if code in high_beta:
+            score += 7.0
+        elif code in safe_havens:
+            score -= 4.0
 
-    return int(max(12, min(95, round(score))))
-
-
+    return max(5, min(98, int(round(score))))
 def build_feed():
-    """Main entry point to assemble and write feed.json."""
+    """Main entry point to assemble and write feed.json with 100% dynamic AI-updated rates and narratives."""
     cross_asset = fetch_cross_asset_regime()
     stories = fetch_live_news_wire()
 
-    rates_summary = {}
+    rates_summary = load_previous_feed_rates()
     for code in G8_CODES:
-        base = BASE_MACRO_DEFAULTS[code].copy()
-        base["real2y"] = round(base["y2"] - base["cpi"], 2)
-        rates_summary[code] = base
+        rates_summary[code]["real2y"] = round(rates_summary[code]["y2"] - rates_summary[code]["cpi"], 2)
 
     ai_output = generate_ai_macro_synthesis(rates_summary, cross_asset, stories)
+    ai_risk_analysis = generate_ai_risk_regime_narrative(cross_asset, stories, resolve_gemini_models())
+    if ai_risk_analysis:
+        cross_asset["aiAnalysis"] = ai_risk_analysis
 
     profiles = {}
     theses = {}
     for code in G8_CODES:
-        r = rates_summary[code]
+        r = rates_summary[code].copy()
+        ai_metrics = (ai_output or {}).get("macroMetrics", {}).get(code, {})
+        for field in ["policy", "y2", "y10", "cpi", "unemp"]:
+            if isinstance(ai_metrics.get(field), (int, float)):
+                r[field] = round(float(ai_metrics[field]), 2)
+        r["real2y"] = round(r["y2"] - r["cpi"], 2)
+
         ai_prof = (ai_output or {}).get("profiles", {}).get(code, {})
         ai_th = (ai_output or {}).get("theses", {}).get(code, {})
         ai_bias = str(ai_prof.get("baseBias", "")).upper()
