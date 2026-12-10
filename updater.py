@@ -483,6 +483,39 @@ def compute_composite_g8_score(code, rate_obj, cross_asset, ai_bias):
             score -= 4.0
 
     return max(5, min(98, int(round(score))))
+
+
+def load_previous_feed_rates():
+    """Load the latest macro metrics from existing feed.json or initialize neutral baseline."""
+    rates = {}
+    prev_profiles = {}
+    if os.path.exists("feed.json"):
+        try:
+            with open("feed.json", "r", encoding="utf-8") as f:
+                old_data = json.load(f)
+                prev_profiles = old_data.get("profiles", {}) if isinstance(old_data, dict) else {}
+        except Exception as exc:
+            print(f"[WARN] Could not read previous feed.json: {exc}")
+
+    for code in G8_CODES:
+        p = prev_profiles.get(code, {}) if isinstance(prev_profiles, dict) else {}
+        policy = float(p.get("policy", 2.50))
+        y2 = float(p.get("y2", policy))
+        y10 = float(p.get("y10", round(y2 + 0.35, 2)))
+        cpi = float(p.get("cpi", 2.2))
+        unemp = float(p.get("unemp", 4.2))
+        rates[code] = {
+            "bank": G8_BANKS[code],
+            "policy": round(policy, 2),
+            "y2": round(y2, 2),
+            "y10": round(y10, 2),
+            "cpi": round(cpi, 2),
+            "unemp": round(unemp, 2),
+            "real2y": round(y2 - cpi, 2)
+        }
+    return rates
+
+
 def build_feed():
     """Main entry point to assemble and write feed.json with 100% dynamic AI-updated rates and narratives."""
     cross_asset = fetch_cross_asset_regime()
@@ -568,6 +601,3 @@ def build_feed():
 
 if __name__ == "__main__":
     build_feed()
-```
-
-Apasă butonul de copiere din dreapta sus al casetei **`updater.py`**, înlocuiește conținutul din `updater.py` pe GitHub și rulează o dată **Run workflow** — acum fiecare dintre cele 8 valute (`USD`, `EUR`, `GBP`, `JPY`, `CHF`, `AUD`, `NZD`, `CAD`) va primi un apel AI propriu cu text complet pe 12–15 fraze.
