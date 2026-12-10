@@ -248,110 +248,110 @@ def resolve_gemini_models():
     return ordered[:4]
 
 
-def generate_ai_macro_synthesis(rates_summary, cross_asset, stories):
-    """Synthesize deep institutional G8 central bank statements and macro theses via Gemini in two 4-currency batches."""
-    if not GEMINI_API_KEY:
-        return None
+def generate_single_currency_ai(ccy, rate_obj, cross_asset, ccy_headlines, models):
+    """Generate exhaustive institutional macro profile & thesis for a single G8 currency."""
+    prompt = f"""You are a Senior G10 FX Macro Strategist at an institutional macro hedge fund.
+Write an EXHAUSTIVE, LONG-FORM institutional macro briefing dedicated EXCLUSIVELY to {ccy} ({rate_obj['bank']}).
+Return ONLY valid JSON matching the exact schema below.
 
-    headlines = [
-        {"ccy": s.get("currency"), "dir": s.get("dir"), "title": s.get("title")}
-        for s in (stories or [])[:18]
-    ]
+CRITICAL LENGTH & DEPTH REQUIREMENT FOR {ccy}:
+Do NOT write short summaries. Every single field below must be packed with rich, institutional-desk detail:
+- "theRead": Write 12 to 15 detailed sentences analyzing {rate_obj['bank']}'s exact policy rate decision ({rate_obj['policy']}%), press conference rhetoric, rate hike vs hold vs cut debate, headline CPI ({rate_obj['cpi']}%) vs core services/wage inflation, GDP momentum, and financial conditions.
+- "whatChanged": Write 8 to 10 detailed sentences comparing the latest policy statement and guidance against the prior meeting, exact wording shifts, dissent votes, and front-end OIS swap repricing.
+- "rateTriggerGuidance": Write 6 to 8 detailed sentences giving exact numerical macro triggers (CPI, core inflation, unemployment rate {rate_obj['unemp']}%, wage growth, GDP) for HIKE vs HOLD vs CUT.
+- "committeeDynamics": Write 5 to 6 detailed sentences detailing the vote split, hawk vs dove balance on the policy committee, and internal policy debate.
+- "views": Write 6 to 7 detailed sentences for EACH of the 4 pillars ("inflation", "growth", "labour", "risk") specific to {ccy}.
+- "summary": Write 12 to 15 detailed sentences synthesizing {ccy}'s real 2Y yield ({rate_obj['real2y']}%), nominal 2Y/10Y curve ({rate_obj['y2']}% / {rate_obj['y10']}%), central bank policy divergence against G8 peers, cross-asset VIX ({cross_asset['vix']}) / WTI Oil (${cross_asset['wtiOil']}) / Gold (${cross_asset['goldSpot']}) regime, and cross-currency capital flows.
+- "reasons": Provide 7 thorough, multi-sentence bullet points explaining every fundamental driver behind {ccy}.
 
-    batches = [
-        ["USD", "EUR", "GBP", "JPY"],
-        ["CHF", "AUD", "NZD", "CAD"]
-    ]
-    combined = {"profiles": {}, "theses": {}}
-    models = resolve_gemini_models()
-
-    for b_idx, batch_ccys in enumerate(batches):
-        batch_rates = {c: rates_summary[c] for c in batch_ccys}
-        prompt = f"""You are a Senior G10 FX Macro Strategist at an institutional macro hedge fund.
-Analyze the live central bank rates, 2Y/10Y yields, cross-asset risk regime, and breaking news headlines below.
-Return ONLY valid JSON matching the exact schema requested for these 4 currencies: {", ".join(batch_ccys)}.
-
-MANDATORY EQUAL-DEPTH RULE FOR ALL 4 CURRENCIES ({", ".join(batch_ccys)}):
-Write exhaustive, institutional-desk depth for EVERY SINGLE ONE of these 4 currencies — never write short 2-line summaries!
-- "profiles[CCY].theRead": Write 10-14 detailed sentences explaining the central bank's exact policy rate decision, press conference tone, rate hikes vs cuts vs hold debate, headline and core inflation trajectory, wage growth, GDP, and financial conditions.
-- "profiles[CCY].whatChanged": Write 7-9 detailed sentences comparing the latest statement to the prior meeting, exact wording shifts, dissent votes, forward guidance, and OIS swap market repricing.
-- "profiles[CCY].rateTriggerGuidance": Write 5-6 detailed sentences specifying exact macro thresholds (CPI, core inflation, unemployment, payrolls, GDP, wages) for HIKE vs HOLD vs CUT.
-- "profiles[CCY].committeeDynamics": Write 4-5 sentences detailing the vote split, hawks vs doves balance on the policy board, and internal debate.
-- "profiles[CCY].views": Detailed 5-6 sentence institutional analysis for EACH of "inflation", "growth", "labour", and "risk".
-- "theses[CCY].summary": Write 10-14 detailed sentences synthesizing real 2Y yields, central bank divergence, growth/labor dynamics, cross-asset VIX/oil/gold regime, capital flows, and G8 pair positioning.
-- "theses[CCY].reasons": Provide 7 thorough, multi-sentence bullet points explaining all fundamental drivers.
-
-Live Official Rates & Yields:
-{json.dumps(batch_rates, ensure_ascii=False)}
+Live {ccy} Official Rates & Macro Data:
+{json.dumps(rate_obj, ensure_ascii=False)}
 
 Live Cross-Asset Regime:
 {json.dumps(cross_asset, ensure_ascii=False)}
 
-Latest Breaking News Headlines:
-{json.dumps(headlines, ensure_ascii=False)}
+Latest {ccy} & Global Headlines:
+{json.dumps(ccy_headlines, ensure_ascii=False)}
 
-Required JSON Schema (MUST include all 4 keys: {", ".join(batch_ccys)} in both "profiles" and "theses"):
+Required JSON Schema:
 {{
-  "profiles": {{
-    "{batch_ccys[0]}": {{
-      "baseBias": "BULLISH|BEARISH|NEUTRAL",
-      "conviction": "High Conviction|Moderate Conviction|Low Conviction",
-      "stance": "2-3 word stance",
-      "voteSplit": "e.g. 11-1 Hold or Unanimous",
-      "theRead": "10-14 detailed sentences...",
-      "whatChanged": "7-9 detailed sentences...",
-      "rateTriggerGuidance": "HIKE TRIGGER: ... HOLD CONDITION: ... CUT TRIGGER: ...",
-      "committeeDynamics": "4-5 sentences on vote split and hawks vs doves...",
-      "views": {{
-        "inflation": "5-6 sentences...",
-        "growth": "5-6 sentences...",
-        "labour": "5-6 sentences...",
-        "risk": "5-6 sentences..."
-      }}
+  "profile": {{
+    "baseBias": "BULLISH|BEARISH|NEUTRAL",
+    "conviction": "High Conviction|Moderate Conviction|Low Conviction",
+    "stance": "2-3 word stance",
+    "voteSplit": "e.g. 11-1 Hold or Unanimous",
+    "theRead": "12-15 detailed sentences...",
+    "whatChanged": "8-10 detailed sentences...",
+    "rateTriggerGuidance": "HIKE TRIGGER: ... HOLD CONDITION: ... CUT TRIGGER: ...",
+    "committeeDynamics": "5-6 detailed sentences...",
+    "views": {{
+      "inflation": "6-7 sentences...",
+      "growth": "6-7 sentences...",
+      "labour": "6-7 sentences...",
+      "risk": "6-7 sentences..."
     }}
   }},
-  "theses": {{
-    "{batch_ccys[0]}": {{
-      "headline": "Institutional macro headline",
-      "summary": "10-14 detailed sentences...",
-      "reasons": ["Driver 1", "Driver 2", "Driver 3", "Driver 4", "Driver 5", "Driver 6", "Driver 7"],
-      "flipRisk": "Detailed 3-4 sentence explanation of specific macro catalysts that invalidate the thesis"
-    }}
+  "thesis": {{
+    "headline": "Institutional macro headline for {ccy}",
+    "summary": "12-15 detailed sentences...",
+    "reasons": ["Driver 1", "Driver 2", "Driver 3", "Driver 4", "Driver 5", "Driver 6", "Driver 7"],
+    "flipRisk": "Detailed 4-5 sentence explanation of specific macro catalysts that invalidate the thesis"
   }}
 }}"""
 
-        body = json.dumps({
-            "contents": [{"parts": [{"text": prompt}]}],
-            "generationConfig": {"temperature": 0.25, "maxOutputTokens": 16384, "responseMimeType": "application/json"}
-        }).encode("utf-8")
+    body = json.dumps({
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {"temperature": 0.25, "maxOutputTokens": 8192, "responseMimeType": "application/json"}
+    }).encode("utf-8")
 
-        batch_ok = False
-        for model in models:
-            for attempt in range(2):
-                try:
-                    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={GEMINI_API_KEY}"
-                    req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
-                    with urllib.request.urlopen(req, timeout=60) as resp:
-                        raw = json.loads(resp.read().decode("utf-8"))
-                        txt = raw["candidates"][0]["content"]["parts"][0]["text"]
-                        parsed = json.loads(txt)
-                        if isinstance(parsed, dict) and "profiles" in parsed and "theses" in parsed:
-                            combined["profiles"].update(parsed.get("profiles", {}))
-                            combined["theses"].update(parsed.get("theses", {}))
-                            print(f"[OK] Gemini AI batch {b_idx + 1}/2 ({','.join(batch_ccys)}) succeeded via {model}")
-                            batch_ok = True
-                            break
-                except Exception as exc:
-                    err_str = str(exc)
-                    print(f"[WARN] Gemini batch {b_idx + 1}/2 model {model} (try {attempt + 1}) failed: {exc}")
-                    if ("503" in err_str or "429" in err_str) and attempt == 0:
-                        time.sleep(4)
-                        continue
-                    break
-            if batch_ok:
+    for model in models:
+        for attempt in range(2):
+            try:
+                url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={GEMINI_API_KEY}"
+                req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
+                with urllib.request.urlopen(req, timeout=45) as resp:
+                    raw = json.loads(resp.read().decode("utf-8"))
+                    txt = raw["candidates"][0]["content"]["parts"][0]["text"]
+                    parsed = json.loads(txt)
+                    if isinstance(parsed, dict) and "profile" in parsed and "thesis" in parsed:
+                        print(f"[OK] Gemini AI deep dossier for {ccy} succeeded via {model}")
+                        return parsed
+            except Exception as exc:
+                err_str = str(exc)
+                print(f"[WARN] Gemini {ccy} model {model} (try {attempt + 1}) failed: {exc}")
+                if ("503" in err_str or "429" in err_str) and attempt == 0:
+                    time.sleep(3)
+                    continue
                 break
-        if b_idx == 0:
-            time.sleep(2)
+    return None
+
+
+def generate_ai_macro_synthesis(rates_summary, cross_asset, stories):
+    """Run dedicated deep-dive Gemini AI synthesis for each of the 8 G8 currencies individually."""
+    if not GEMINI_API_KEY:
+        return None
+
+    combined = {"profiles": {}, "theses": {}}
+    models = resolve_gemini_models()
+
+    for idx, ccy in enumerate(G8_CODES):
+        ccy_specific = [
+            {"ccy": s.get("currency"), "dir": s.get("dir"), "title": s.get("title")}
+            for s in (stories or [])
+            if s.get("currency") == ccy
+        ][:6]
+        global_ctx = [
+            {"ccy": s.get("currency"), "dir": s.get("dir"), "title": s.get("title")}
+            for s in (stories or [])
+            if s.get("currency") != ccy
+        ][:6]
+
+        res = generate_single_currency_ai(ccy, rates_summary[ccy], cross_asset, ccy_specific + global_ctx, models)
+        if res:
+            combined["profiles"][ccy] = res.get("profile", {})
+            combined["theses"][ccy] = res.get("thesis", {})
+        if idx < len(G8_CODES) - 1:
+            time.sleep(1.2)
 
     return combined if combined["profiles"] else None
 
@@ -470,3 +470,6 @@ def build_feed():
 
 if __name__ == "__main__":
     build_feed()
+```
+
+Apasă butonul de copiere din dreapta sus al casetei **`updater.py`**, înlocuiește conținutul din `updater.py` pe GitHub și rulează o dată **Run workflow** — acum fiecare dintre cele 8 valute (`USD`, `EUR`, `GBP`, `JPY`, `CHF`, `AUD`, `NZD`, `CAD`) va primi un apel AI propriu cu text complet pe 12–15 fraze.
