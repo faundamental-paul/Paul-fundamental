@@ -891,6 +891,11 @@
     function renderDeskView() {
       const code = state.selected[0] || 'USD';
       const p = getProfile(code);
+      const rb = p.readabilityBrief || {
+        whatCentralBankIsDoing: `${p.bank} is maintaining a ${p.stance} stance with policy rates at ${p.policy.toFixed(2)}% (${p.voteSplit}), balancing inflation control against domestic growth momentum.`,
+        whyItMovesCurrency: `With 2Y yields at ${p.y2.toFixed(2)}% and inflation-adjusted real 2Y yields at ${p.real2y >= 0 ? '+' : ''}${p.real2y.toFixed(2)}%, cross-border capital flows reprice ${code} relative to G8 peers whenever rate expectations shift.`,
+        howDesksTradeIt: `Institutional desks treat ${code} as ${p.bias} (${p.score}/100) and pair it against opposing G8 currencies on the ladder while monitoring ${p.flipRisk}`
+      };
       const cot = p.cot || { netContracts: 0, longContracts: 45000, shortContracts: 45000, weeklyChange: 0, percentile52w: 50, signal: 'NEUTRAL', summary: '' };
       const totalGross = Math.max(1, Number(cot.longContracts || 0) + Number(cot.shortContracts || 0));
       const longPct = Math.round((Number(cot.longContracts || 0) / totalGross) * 100);
@@ -994,138 +999,103 @@
             </div>
           </div>
         </div>
+
+        <!-- AI PLAIN-ENGLISH READABILITY BRIEF -->
+        <div class="bg-[#0e1420] border border-emerald-500/35 rounded-lg p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
+            <div>
+              <span class="text-xs font-bold text-emerald-400 mono">AI READABILITY BRIEF • PLAIN-ENGLISH DESK TRANSLATION (${code})</span>
+              <span class="block text-[10px] text-slate-400 mono">Zero-Jargon Executive Breakdown: Policy Action, FX Transmission & Execution Playbook</span>
+            </div>
+            <span class="px-2.5 py-0.5 rounded border text-[10px] font-bold mono ${biasBadge(p.bias)}">${code} • ${p.bias} (${p.score}/100)</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+            <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3 space-y-1.5">
+              <div class="text-[10px] font-bold text-blue-400 mono">1. WHAT THE CENTRAL BANK IS DOING</div>
+              <p class="text-slate-200 leading-relaxed">${rb.whatCentralBankIsDoing}</p>
+            </div>
+            <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3 space-y-1.5">
+              <div class="text-[10px] font-bold text-amber-300 mono">2. WHY IT MOVES ${code}</div>
+              <p class="text-slate-200 leading-relaxed">${rb.whyItMovesCurrency}</p>
+            </div>
+            <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3 space-y-1.5">
+              <div class="text-[10px] font-bold text-emerald-400 mono">3. HOW INSTITUTIONAL DESKS TRADE IT</div>
+              <p class="text-slate-200 leading-relaxed">${rb.howDesksTradeIt}</p>
+            </div>
+          </div>
+        </div>
       `;
     }
 
     function renderPairView() {
-      const norm = normalizeFxPair(state.selected[0], state.selected[1]);
-      const base = norm.base;
-      const quote = norm.quote;
+      const { base, quote } = normalizeFxPair(state.selected[0], state.selected[1]);
       const b = getProfile(base);
       const q = getProfile(quote);
       const diff = b.score - q.score;
       const isBuy = diff >= 0;
-      const directionLabel = isBuy ? `BUY ${base}/${quote}` : `SELL ${base}/${quote}`;
       const strongCode = isBuy ? base : quote;
       const weakCode = isBuy ? quote : base;
-      const strongProf = isBuy ? b : q;
-      const weakProf = isBuy ? q : b;
-      const policySpreadBps = Math.round((b.policy - q.policy) * 100);
-      const y2SpreadBps = Math.round((b.y2 - q.y2) * 100);
-      const real2ySpreadBps = Math.round((b.real2y - q.real2y) * 100);
+      const strong = isBuy ? b : q;
+      const weak = isBuy ? q : b;
       const gate = evaluateInstitutionalGatekeeper(base, quote);
-      const ca = getCrossAsset();
+      const y2Spread = Math.round((b.y2 - q.y2) * 100);
+      const realSpread = Math.round((b.real2y - q.real2y) * 100);
+      const bCot = b.cot || { netContracts: 0, percentile52w: 50, signal: 'NEUTRAL', summary: '' };
+      const qCot = q.cot || { netContracts: 0, percentile52w: 50, signal: 'NEUTRAL', summary: '' };
 
       document.getElementById('view-pair').innerHTML = `
         <div class="bg-[#0e1420] border border-blue-500/40 rounded-lg p-4 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
             <div>
-              <div class="text-[11px] text-blue-400 font-bold mono">INSTITUTIONAL HEAD-TO-HEAD FX PAIR COMPARISON</div>
-              <h2 class="text-lg sm:text-xl font-bold text-white mono">${base}/${quote} • ${directionLabel}</h2>
+              <span class="text-[10px] font-bold text-blue-400 mono">INSTITUTIONAL G8 PAIR DIVERGENCE & GATEKEEPER ENGINE</span>
+              <h2 class="text-lg font-bold text-white mono">${base}/${quote} • ${isBuy ? `BUY ${base}/${quote}` : `SELL ${base}/${quote}`} (${strongCode} +${Math.abs(diff)} PTS OVER ${weakCode})</h2>
             </div>
             <div class="flex items-center gap-2 mono text-xs">
-              <span class="px-2.5 py-1 rounded border font-bold ${isBuy ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/40' : 'bg-rose-500/15 text-rose-400 border-rose-500/40'}">
-                Spread: ${diff >= 0 ? '+' : ''}${diff} pts
-              </span>
               <span class="px-2.5 py-1 rounded border font-bold ${gate.verdictBadge}">${gate.verdict} (${gate.passed}/${gate.total})</span>
-              <button id="btn-clear-pair" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700">Single CCY ✕</button>
+              <button id="btn-clear-pair" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700">Exit Pair Mode</button>
             </div>
           </div>
 
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mono text-xs">
-            <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3">
-              <div class="text-[10px] text-slate-400">POLICY RATE SPREAD</div>
-              <div class="text-sm font-bold ${policySpreadBps >= 0 ? 'text-emerald-400' : 'text-rose-400'} mt-0.5">${policySpreadBps >= 0 ? '+' : ''}${policySpreadBps} bps</div>
-              <div class="text-[10px] text-slate-500">${base} ${b.policy.toFixed(2)}% vs ${quote} ${q.policy.toFixed(2)}%</div>
+            <div class="bg-[#0a0f19] border border-slate-800 rounded p-3">
+              <div class="text-[10px] text-slate-400">STRENGTH SPREAD</div>
+              <div class="text-sm font-bold ${diff >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${diff >= 0 ? '+' : ''}${diff} pts</div>
             </div>
-            <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3">
-              <div class="text-[10px] text-slate-400">2Y SOVEREIGN SPREAD</div>
-              <div class="text-sm font-bold ${y2SpreadBps >= 0 ? 'text-emerald-400' : 'text-rose-400'} mt-0.5">${y2SpreadBps >= 0 ? '+' : ''}${y2SpreadBps} bps</div>
-              <div class="text-[10px] text-slate-500">${base} ${b.y2.toFixed(2)}% vs ${quote} ${q.y2.toFixed(2)}%</div>
+            <div class="bg-[#0a0f19] border border-slate-800 rounded p-3">
+              <div class="text-[10px] text-slate-400">2Y NOMINAL SPREAD</div>
+              <div class="text-sm font-bold ${y2Spread >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${y2Spread >= 0 ? '+' : ''}${y2Spread} bps</div>
             </div>
-            <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3">
-              <div class="text-[10px] text-slate-400">REAL 2Y CARRY SPREAD</div>
-              <div class="text-sm font-bold ${real2ySpreadBps >= 0 ? 'text-emerald-400' : 'text-rose-400'} mt-0.5">${real2ySpreadBps >= 0 ? '+' : ''}${real2ySpreadBps} bps</div>
-              <div class="text-[10px] text-slate-500">${base} ${b.real2y >= 0 ? '+' : ''}${b.real2y.toFixed(2)}% vs ${quote} ${q.real2y >= 0 ? '+' : ''}${q.real2y.toFixed(2)}%</div>
+            <div class="bg-[#0a0f19] border border-slate-800 rounded p-3">
+              <div class="text-[10px] text-slate-400">2Y REAL CARRY SPREAD</div>
+              <div class="text-sm font-bold ${realSpread >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${realSpread >= 0 ? '+' : ''}${realSpread} bps</div>
             </div>
-            <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3">
-              <div class="text-[10px] text-slate-400">CPI & UNEMPLOYMENT</div>
-              <div class="text-xs font-bold text-slate-200 mt-0.5">CPI: ${b.cpi.toFixed(1)}% vs ${q.cpi.toFixed(1)}%</div>
-              <div class="text-[10px] text-slate-400">Unemp: ${b.unemp.toFixed(1)}% vs ${q.unemp.toFixed(1)}%</div>
+            <div class="bg-[#0a0f19] border border-slate-800 rounded p-3">
+              <div class="text-[10px] text-slate-400">CFTC COT POSITIONING</div>
+              <div class="text-xs font-bold text-slate-200">${base}: ${bCot.signal} vs ${quote}: ${qCot.signal}</div>
             </div>
           </div>
 
-          <!-- COMPLETE REASONS WHY THE PAIR IS BULLISH OR BEARISH -->
-          <div class="bg-[#0a0f19] border border-blue-500/35 rounded-xl p-4 space-y-3 text-xs sm:text-sm">
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
-              <span class="text-[11px] font-bold text-blue-400 mono">WHY ${base}/${quote} IS ${isBuy ? 'BULLISH (BUY)' : 'BEARISH (SELL)'} — ALL INSTITUTIONAL REASONS</span>
-              <span class="text-[10px] text-slate-400 mono">Long ${strongCode} (${strongProf.score}/100) vs Short ${weakCode} (${weakProf.score}/100)</span>
-            </div>
-            <p class="text-slate-200 leading-relaxed">
-              The desk bias on <strong class="text-white">${base}/${quote}</strong> is <strong class="${isBuy ? 'text-emerald-400' : 'text-rose-400'}">${directionLabel}</strong> because <strong class="text-white">${strongCode}</strong> (${strongProf.bank}, composite score <strong class="text-emerald-400">${strongProf.score}/100</strong>, ${strongProf.stance}) holds a <strong class="text-white">+${Math.abs(diff)} point</strong> fundamental edge over <strong class="text-white">${weakCode}</strong> (${weakProf.bank}, composite score <strong class="text-rose-400">${weakProf.score}/100</strong>, ${weakProf.stance}). Across sovereign bond markets, ${strongCode} offers a <strong class="text-white">${strongProf.policy.toFixed(2)}%</strong> policy rate and <strong class="text-white">${strongProf.real2y >= 0 ? '+' : ''}${strongProf.real2y.toFixed(2)}%</strong> real 2Y yield versus ${weakCode} at <strong class="text-white">${weakProf.policy.toFixed(2)}%</strong> policy and <strong class="text-white">${weakProf.real2y >= 0 ? '+' : ''}${weakProf.real2y.toFixed(2)}%</strong> real 2Y yield, while the global <strong class="text-white">${ca.regime}</strong> regime (VIX ${ca.vix.toFixed(2)}) further shapes institutional capital rotation.
-            </p>
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 pt-1">
-              <div class="bg-[#0e1420] border border-emerald-500/30 rounded-lg p-3 space-y-1.5">
-                <div class="text-[10px] font-bold text-emerald-400 mono">ALL REASONS WHY ${strongCode} IS STRONGER (${strongProf.bias})</div>
-                <ul class="space-y-1.5 text-xs text-slate-300">
-                  ${(strongProf.reasons || []).map(r => `<li class="flex items-start gap-1.5"><span class="text-emerald-400">▸</span><span>${r}</span></li>`).join('')}
-                </ul>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
+            <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3.5 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-white mono">${base} — ${b.bank}</span>
+                <span class="px-2 py-0.5 rounded border font-bold mono ${biasBadge(b.bias)}">${b.bias} (${b.score}/100)</span>
               </div>
-              <div class="bg-[#0e1420] border border-rose-500/30 rounded-lg p-3 space-y-1.5">
-                <div class="text-[10px] font-bold text-rose-400 mono">ALL REASONS WHY ${weakCode} IS WEAKER (${weakProf.bias})</div>
-                <ul class="space-y-1.5 text-xs text-slate-300">
-                  ${(weakProf.reasons || []).map(r => `<li class="flex items-start gap-1.5"><span class="text-rose-400">▸</span><span>${r}</span></li>`).join('')}
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs sm:text-sm">
-            <div class="bg-[#0a0f19] border border-slate-800 rounded-xl p-4 space-y-2.5">
-              <div class="flex items-center justify-between border-b border-slate-800 pb-2 mono">
-                <span class="font-bold text-white">${base} • ${b.bank}</span>
-                <span class="px-2 py-0.5 rounded border text-[10px] font-bold ${biasBadge(b.bias)}">${b.bias} (${b.score}/100)</span>
-              </div>
-              <div class="flex flex-wrap items-center justify-between gap-2 px-2.5 py-1.5 rounded bg-[#0e1420] border border-slate-800 mono text-[11px]">
-                <span class="text-slate-400">CFTC COT: <strong class="${(b.cot?.netContracts || 0) >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${(b.cot?.netContracts || 0) >= 0 ? '+' : ''}${Number(b.cot?.netContracts || 0).toLocaleString()}</strong></span>
-                <span class="text-slate-400">Wkly: <strong class="${(b.cot?.weeklyChange || 0) >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${(b.cot?.weeklyChange || 0) >= 0 ? '+' : ''}${Number(b.cot?.weeklyChange || 0).toLocaleString()}</strong></span>
-                <span class="text-amber-300 font-bold">${b.cot?.signal || 'NEUTRAL'} (${b.cot?.percentile52w ?? 50}th pct)</span>
-              </div>
-              <div class="font-semibold text-blue-300">${b.thesisHeadline}</div>
               <p class="text-slate-300 leading-relaxed">${b.thesisSummary}</p>
-              <p class="text-slate-400 text-xs leading-relaxed"><strong class="text-slate-200">Policy Stance (${b.stance}):</strong> ${b.theRead}</p>
-              <p class="text-slate-400 text-xs leading-relaxed"><strong class="text-blue-300">CFTC Positioning:</strong> ${b.cot?.summary || ''}</p>
-              <p class="text-slate-400 text-xs leading-relaxed"><strong class="text-amber-300">What Changed:</strong> ${b.whatChanged}</p>
+              <div class="text-[11px] text-slate-400 mono">COT Net: ${Number(bCot.netContracts) >= 0 ? '+' : ''}${Number(bCot.netContracts).toLocaleString()} (${bCot.percentile52w}th pct)</div>
             </div>
-
-            <div class="bg-[#0a0f19] border border-slate-800 rounded-xl p-4 space-y-2.5">
-              <div class="flex items-center justify-between border-b border-slate-800 pb-2 mono">
-                <span class="font-bold text-white">${quote} • ${q.bank}</span>
-                <span class="px-2 py-0.5 rounded border text-[10px] font-bold ${biasBadge(q.bias)}">${q.bias} (${q.score}/100)</span>
+            <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3.5 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-white mono">${quote} — ${q.bank}</span>
+                <span class="px-2 py-0.5 rounded border font-bold mono ${biasBadge(q.bias)}">${q.bias} (${q.score}/100)</span>
               </div>
-              <div class="flex flex-wrap items-center justify-between gap-2 px-2.5 py-1.5 rounded bg-[#0e1420] border border-slate-800 mono text-[11px]">
-                <span class="text-slate-400">CFTC COT: <strong class="${(q.cot?.netContracts || 0) >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${(q.cot?.netContracts || 0) >= 0 ? '+' : ''}${Number(q.cot?.netContracts || 0).toLocaleString()}</strong></span>
-                <span class="text-slate-400">Wkly: <strong class="${(q.cot?.weeklyChange || 0) >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${(q.cot?.weeklyChange || 0) >= 0 ? '+' : ''}${Number(q.cot?.weeklyChange || 0).toLocaleString()}</strong></span>
-                <span class="text-amber-300 font-bold">${q.cot?.signal || 'NEUTRAL'} (${q.cot?.percentile52w ?? 50}th pct)</span>
-              </div>
-              <div class="font-semibold text-blue-300">${q.thesisHeadline}</div>
               <p class="text-slate-300 leading-relaxed">${q.thesisSummary}</p>
-              <p class="text-slate-400 text-xs leading-relaxed"><strong class="text-slate-200">Policy Stance (${q.stance}):</strong> ${q.theRead}</p>
-              <p class="text-slate-400 text-xs leading-relaxed"><strong class="text-blue-300">CFTC Positioning:</strong> ${q.cot?.summary || ''}</p>
-              <p class="text-slate-400 text-xs leading-relaxed"><strong class="text-amber-300">What Changed:</strong> ${q.whatChanged}</p>
+              <div class="text-[11px] text-slate-400 mono">COT Net: ${Number(qCot.netContracts) >= 0 ? '+' : ''}${Number(qCot.netContracts).toLocaleString()} (${qCot.percentile52w}th pct)</div>
             </div>
           </div>
 
-          <div class="bg-[#0a0f19] border border-slate-800 rounded-xl p-3.5 space-y-2">
-            <div class="text-[10px] font-bold text-emerald-400 mono">INSTITUTIONAL GATEKEEPER VALIDATION (${base}/${quote})</div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-[11px]">
-              ${gate.pillars.map(pl => `
-                <div class="flex items-center justify-between px-2.5 py-1.5 rounded bg-[#0e1420] border ${pl.ok ? 'border-emerald-500/30' : 'border-slate-800'}">
-                  <span class="text-slate-300 truncate pr-2">${pl.name}</span>
-                  <span class="font-bold mono ${pl.ok ? 'text-emerald-400' : 'text-rose-400'}">${pl.ok ? 'PASS ✓' : 'FAIL ✕'}</span>
-                </div>
-              `).join('')}
-            </div>
+          <div class="flex justify-end">
+            <button data-case-b="${base}" data-case-q="${quote}" class="open-pair-case-btn px-3.5 py-1.5 rounded bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold mono">Open Full ${base}/${quote} Institutional Case ↗</button>
           </div>
         </div>
       `;
@@ -1134,194 +1104,143 @@
         state.selected = [base];
         render();
       });
+      document.querySelectorAll('.open-pair-case-btn').forEach(el => {
+        el.addEventListener('click', () => openPairCaseModal(el.dataset.caseB, el.dataset.caseQ));
+      });
     }
 
     function renderStatementView() {
       const code = state.selected[0] || 'USD';
       const p = getProfile(code);
+      const rb = p.readabilityBrief || {
+        whatCentralBankIsDoing: `${p.bank} is maintaining a ${p.stance} stance with policy rates at ${p.policy.toFixed(2)}% (${p.voteSplit}).`,
+        whyItMovesCurrency: `With 2Y yields at ${p.y2.toFixed(2)}% and real 2Y yields at ${p.real2y >= 0 ? '+' : ''}${p.real2y.toFixed(2)}%, cross-border capital flows reprice ${code} against G8 peers.`,
+        howDesksTradeIt: `Desks classify ${code} as ${p.bias} (${p.score}/100) and pair it against opposing G8 currencies while monitoring ${p.flipRisk}`
+      };
 
       document.getElementById('view-statement').innerHTML = `
         <div class="bg-[#0e1420] border border-slate-800/90 rounded-lg p-4 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
             <div>
-              <div class="text-[11px] text-blue-400 font-bold mono">CENTRAL BANK MONETARY POLICY STATEMENT & AI SYNTHESIS</div>
-              <h2 class="text-lg sm:text-xl font-bold text-white mono">${p.bank} (${code}) • Policy Rate: ${p.policy.toFixed(2)}%</h2>
+              <div class="text-[11px] text-blue-400 font-bold mono">CENTRAL BANK MONETARY POLICY STATEMENT & FORWARD GUIDANCE</div>
+              <h2 class="text-lg font-bold text-white mono">${p.bank.toUpperCase()} (${code}) • ${p.stance.toUpperCase()}</h2>
             </div>
-            <div class="flex flex-wrap items-center gap-1.5 mono text-xs">
-              ${G8.map(c => `<button data-stmt-ccy="${c}" class="stmt-ccy-btn px-2.5 py-1 rounded font-bold border transition ${code === c ? 'bg-blue-600 text-white border-blue-400' : 'bg-[#0a0f19] text-slate-400 border-slate-800 hover:text-white'}">${c}</button>`).join('')}
-            </div>
-          </div>
-
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mono text-xs">
-            <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3">
-              <div class="text-[10px] text-slate-400">POLICY STANCE</div>
-              <div class="text-sm font-bold text-white mt-0.5">${p.stance}</div>
-            </div>
-            <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3">
-              <div class="text-[10px] text-slate-400">DESK BIAS</div>
-              <div class="mt-0.5"><span class="px-2 py-0.5 rounded border text-[11px] font-bold ${biasBadge(p.bias)}">${p.bias} (${p.score}/100)</span></div>
-            </div>
-            <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3">
-              <div class="text-[10px] text-slate-400">COMMITTEE VOTE</div>
-              <div class="text-sm font-bold text-blue-300 mt-0.5">${p.voteSplit}</div>
-            </div>
-            <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3">
-              <div class="text-[10px] text-slate-400">2Y / REAL 2Y YIELD</div>
-              <div class="text-sm font-bold text-emerald-400 mt-0.5">${p.y2.toFixed(2)}% / ${p.real2y >= 0 ? '+' : ''}${p.real2y.toFixed(2)}%</div>
+            <div class="flex items-center gap-2 mono text-xs">
+              <span class="px-2.5 py-1 rounded bg-[#0a0f19] border border-slate-700 text-slate-300">Rate: <strong class="text-white">${p.policy.toFixed(2)}%</strong> • Vote: <strong class="text-blue-300">${p.voteSplit}</strong></span>
+              <span class="px-2.5 py-1 rounded border font-bold ${biasBadge(p.bias)}">${p.bias}</span>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 text-xs sm:text-sm leading-relaxed">
-            <div class="lg:col-span-7 bg-[#0a0f19] border border-slate-800 rounded-xl p-4 space-y-3">
-              <div class="text-[10px] font-bold text-blue-400 mono">THE INSTITUTIONAL READ • POLICY STATEMENT & PRESS CONFERENCE</div>
-              <p class="text-slate-200">${p.theRead}</p>
-              <p class="text-slate-300">${p.thesisSummary}</p>
-              <div class="pt-2 border-t border-slate-800 space-y-1.5">
-                <div class="text-[10px] font-bold text-amber-300 mono">WHAT CHANGED vs PRIOR MEETING</div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs bg-[#0a0f19] border border-emerald-500/30 rounded-lg p-3.5">
+            <div class="space-y-1">
+              <div class="text-[10px] font-bold text-blue-400 mono">PLAIN-ENGLISH: POLICY ACTION</div>
+              <p class="text-slate-200 leading-relaxed">${rb.whatCentralBankIsDoing}</p>
+            </div>
+            <div class="space-y-1">
+              <div class="text-[10px] font-bold text-amber-300 mono">PLAIN-ENGLISH: FX IMPACT</div>
+              <p class="text-slate-200 leading-relaxed">${rb.whyItMovesCurrency}</p>
+            </div>
+            <div class="space-y-1">
+              <div class="text-[10px] font-bold text-emerald-400 mono">PLAIN-ENGLISH: DESK EXECUTION</div>
+              <p class="text-slate-200 leading-relaxed">${rb.howDesksTradeIt}</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 text-xs sm:text-sm text-slate-200 leading-relaxed">
+            <div class="lg:col-span-7 bg-[#0a0f19] border border-slate-800 rounded-lg p-4 space-y-3">
+              <div class="text-[10px] font-bold text-blue-400 mono">OFFICIAL STATEMENT & PRESS CONFERENCE DECONSTRUCTION</div>
+              <p>${p.theRead}</p>
+              <div class="pt-2 border-t border-slate-800">
+                <div class="text-[10px] font-bold text-amber-300 mono mb-1">WHAT CHANGED VS PRIOR STATEMENT</div>
                 <p class="text-slate-300">${p.whatChanged}</p>
               </div>
             </div>
 
-            <div class="lg:col-span-5 bg-[#0a0f19] border border-slate-800 rounded-xl p-4 space-y-3">
-              <div class="text-[10px] font-bold text-emerald-400 mono">RATE HIKE vs RATE CUT TRIGGER THRESHOLDS</div>
-              <p class="text-slate-200 text-xs">${p.rateTriggerGuidance}</p>
-              <div class="pt-2 border-t border-slate-800 space-y-1.5">
-                <div class="text-[10px] font-bold text-blue-300 mono">COMMITTEE DYNAMICS & HAWK/DOVE BALANCE</div>
-                <p class="text-slate-300 text-xs">${p.committeeDynamics}</p>
+            <div class="lg:col-span-5 bg-[#0a0f19] border border-slate-800 rounded-lg p-4 space-y-3">
+              <div>
+                <div class="text-[10px] font-bold text-emerald-400 mono mb-1">EXACT RATE HIKE / HOLD / CUT TRIGGERS</div>
+                <p class="text-xs text-slate-300 leading-relaxed">${p.rateTriggerGuidance}</p>
               </div>
-              <div class="pt-2 border-t border-slate-800 space-y-1.5">
-                <div class="text-[10px] font-bold text-emerald-300 mono">KEY FUNDAMENTAL CATALYSTS</div>
-                <ul class="space-y-1 text-xs text-slate-300">
-                  ${(p.reasons || []).map(r => `<li class="flex items-start gap-1.5"><span class="text-emerald-400">▸</span><span>${r}</span></li>`).join('')}
-                </ul>
-              </div>
-              <div class="pt-2 border-t border-slate-800 space-y-1.5">
-                <div class="text-[10px] font-bold text-rose-400 mono">THESIS INVALIDATION / FLIP RISK</div>
-                <p class="text-slate-300 text-xs">${p.flipRisk}</p>
+              <div class="pt-2 border-t border-slate-800">
+                <div class="text-[10px] font-bold text-blue-400 mono mb-1">COMMITTEE DYNAMICS & HAWK-DOVE BALANCE</div>
+                <p class="text-xs text-slate-300 leading-relaxed">${p.committeeDynamics}</p>
               </div>
             </div>
           </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-            ${Object.entries(p.views || {}).map(([k, txt]) => `
-              <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3 space-y-1">
-                <div class="text-[10px] font-bold uppercase text-blue-400 mono">${k} OUTLOOK</div>
-                <p class="text-slate-300 leading-relaxed">${txt}</p>
-              </div>
-            `).join('')}
-          </div>
         </div>
       `;
-
-      document.querySelectorAll('.stmt-ccy-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.selected = [btn.dataset.stmtCcy];
-          render();
-        });
-      });
     }
 
     function renderAllG8View() {
       const stories = getStories();
-      const filtered = stories.filter(st => {
-        const cOk = state.allG8SelectedCcys.length === 0
-          || state.allG8SelectedCcys.includes((st.currency || '').toUpperCase());
-        const catOk = state.allG8Cat === 'ALL' || (st.category || '').toUpperCase() === state.allG8Cat;
-        const impOk = state.allG8Impact === 'ALL' || (st.impact || '').toUpperCase() === state.allG8Impact;
-        return cOk && catOk && impOk;
+      const filtered = stories.filter(s => {
+        const ccyOk = state.allG8SelectedCcys.length === 0 || state.allG8SelectedCcys.includes(s.currency);
+        const catOk = state.allG8Cat === 'ALL' || (s.category || '').toUpperCase() === state.allG8Cat;
+        const impOk = state.allG8Impact === 'ALL' || (s.impact || '').toUpperCase() === state.allG8Impact;
+        return ccyOk && catOk && impOk;
       });
 
       document.getElementById('view-allg8').innerHTML = `
         <div class="bg-[#0e1420] border border-slate-800/90 rounded-lg p-4 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
             <div>
-              <div class="text-[11px] text-blue-400 font-bold mono">GLOBAL G8 MACROECONOMIC, CENTRAL BANK & GEOPOLITICAL WIRE</div>
-              <h2 class="text-lg font-bold text-white mono">ALL G8 LIVE NEWS FEED (${filtered.length} HEADLINES)</h2>
+              <div class="text-[11px] text-blue-400 font-bold mono">REAL-TIME CENTRAL BANK & GEOPOLITICAL NEWS WIRE</div>
+              <h2 class="text-lg font-bold text-white mono">ALL G8 LIVE INSTITUTIONAL FEED (${filtered.length} STORIES)</h2>
             </div>
-            <div class="flex flex-wrap items-center gap-1.5 text-xs mono">
+            <div class="flex flex-wrap items-center gap-1.5 text-[11px] mono">
               ${['ALL', 'CENTRAL BANKS', 'POLICY', 'GEOPOLITICS'].map(cat => `
-                <button data-g8-cat="${cat}" class="g8-cat-btn px-2.5 py-1 rounded font-bold border ${state.allG8Cat === cat ? 'bg-blue-600 text-white border-blue-400' : 'bg-[#0a0f19] text-slate-400 border-slate-800 hover:text-white'}">${cat}</button>
+                <button data-cat="${cat}" class="cat-filter-btn px-2.5 py-1 rounded border ${state.allG8Cat === cat ? 'bg-blue-600 text-white border-blue-400' : 'bg-[#0a0f19] text-slate-300 border-slate-800'}">${cat}</button>
               `).join('')}
             </div>
           </div>
 
-          <div class="flex flex-wrap items-center justify-between gap-2 text-xs mono">
-            <div class="flex flex-wrap items-center gap-1">
-              <button id="g8-ccy-all" class="px-2.5 py-1 rounded font-bold border ${state.allG8SelectedCcys.length === 0 ? 'bg-emerald-600 text-white border-emerald-400' : 'bg-[#0a0f19] text-slate-400 border-slate-800'}">ALL G8</button>
-              ${G8.map(c => {
-                const act = state.allG8SelectedCcys.includes(c);
-                return `<button data-g8-filter-ccy="${c}" class="g8-filter-ccy-btn px-2.5 py-1 rounded font-bold border ${act ? 'bg-blue-600 text-white border-blue-400' : 'bg-[#0a0f19] text-slate-400 border-slate-800 hover:text-white'}">${c}</button>`;
-              }).join('')}
-            </div>
-            <div class="flex items-center gap-1">
-              ${['ALL', 'HIGH', 'MEDIUM'].map(imp => `
-                <button data-g8-imp="${imp}" class="g8-imp-btn px-2.5 py-1 rounded font-bold border ${state.allG8Impact === imp ? 'bg-amber-600 text-white border-amber-400' : 'bg-[#0a0f19] text-slate-400 border-slate-800'}">${imp} IMPACT</button>
-              `).join('')}
-            </div>
+          <div class="flex flex-wrap items-center gap-1.5 text-[11px] mono">
+            <span class="text-slate-400 mr-1">Filter Currency:</span>
+            ${G8.map(c => {
+              const act = state.allG8SelectedCcys.includes(c);
+              return `<button data-wire-ccy="${c}" class="wire-ccy-btn px-2 py-0.5 rounded border ${act ? 'bg-blue-600 text-white border-blue-400' : 'bg-[#0a0f19] text-slate-400 border-slate-800'}">${c}</button>`;
+            }).join('')}
+            ${state.allG8SelectedCcys.length ? `<button id="clear-wire-ccy" class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">Clear</button>` : ''}
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            ${filtered.length ? filtered.map((st, idx) => `
-              <article data-story-idx="${idx}" class="g8-story-card cursor-pointer bg-[#0a0f19] hover:bg-slate-800/60 border border-slate-800 hover:border-blue-500/50 rounded-xl p-4 flex flex-col justify-between space-y-3 transition">
-                <div class="space-y-2.5">
-                  <div class="flex items-center justify-between gap-2 text-[10px] mono">
-                    <span class="px-2 py-0.5 rounded bg-slate-800 text-blue-300 font-bold">${st.category || 'MACRO WIRE'}</span>
-                    <span class="px-2 py-0.5 rounded border font-bold ${biasBadge(st.dir)}">${st.currency} ${st.dir}</span>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            ${filtered.map((s, i) => `
+              <div data-story-idx="${i}" class="story-card-btn cursor-pointer bg-[#0a0f19] border border-slate-800 hover:border-blue-500/50 rounded-lg p-3.5 space-y-2 transition">
+                <div class="flex items-center justify-between gap-2 text-[10px] mono">
+                  <div class="flex items-center gap-1.5">
+                    <span class="px-2 py-0.5 rounded border font-bold ${biasBadge(s.dir)}">${s.currency} ${s.dir}</span>
+                    <span class="text-slate-400">${s.category || 'MACRO'}</span>
                   </div>
-                  <h3 class="text-sm font-bold text-white leading-snug">${st.title}</h3>
-                  <div class="space-y-1">
-                    <div class="text-[10px] font-bold text-blue-400 mono">WHAT HAPPENED IN THIS RELEASE</div>
-                    <p class="text-xs text-slate-300 leading-relaxed">${st.summaryEn || ''}</p>
-                  </div>
-                  <div class="space-y-1 pt-1 border-t border-slate-800/80">
-                    <div class="text-[10px] font-bold text-emerald-400 mono">KEY TAKEAWAYS</div>
-                    <ul class="space-y-1 text-[11px] text-slate-300">
-                      ${(st.keyTakeaways || []).map(kt => `<li class="flex items-start gap-1.5"><span class="text-emerald-400">▸</span><span>${kt}</span></li>`).join('')}
-                    </ul>
-                  </div>
+                  <span class="text-slate-400">${s.source} • ${s.timeAgo}</span>
                 </div>
-                <div class="flex items-center justify-between pt-2 border-t border-slate-800/80 text-[10px] text-slate-400 mono">
-                  <span>${st.source} • ${st.timeAgo}</span>
-                  <span class="text-blue-400 font-bold">Full Brief ↗</span>
-                </div>
-              </article>
-            `).join('') : `
-              <div class="col-span-full bg-[#0a0f19] border border-slate-800 rounded-xl p-6 text-center text-xs text-slate-400 mono">
-                No headlines currently cached for ${state.allG8SelectedCcys.join(', ')}. Run workflow or click "ALL G8" to view all live wire stories.
+                <h3 class="text-xs sm:text-sm font-bold text-white leading-snug">${s.title}</h3>
+                <p class="text-xs text-slate-400 line-clamp-2">${s.summaryEn}</p>
               </div>
-            `}
+            `).join('')}
           </div>
         </div>
       `;
 
-      document.getElementById('g8-ccy-all')?.addEventListener('click', () => {
+      document.querySelectorAll('.cat-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.allG8Cat = btn.dataset.cat;
+          renderAllG8View();
+        });
+      });
+      document.querySelectorAll('.wire-ccy-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const c = btn.dataset.wireCcy;
+          state.allG8SelectedCcys = state.allG8SelectedCcys.includes(c)
+            ? state.allG8SelectedCcys.filter(x => x !== c)
+            : [...state.allG8SelectedCcys, c];
+          renderAllG8View();
+        });
+      });
+      document.getElementById('clear-wire-ccy')?.addEventListener('click', () => {
         state.allG8SelectedCcys = [];
         renderAllG8View();
       });
-      document.querySelectorAll('.g8-filter-ccy-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const c = btn.dataset.g8FilterCcy;
-          if (state.allG8SelectedCcys.includes(c)) {
-            state.allG8SelectedCcys = state.allG8SelectedCcys.filter(x => x !== c);
-          } else {
-            state.allG8SelectedCcys = [...state.allG8SelectedCcys, c];
-          }
-          renderAllG8View();
-        });
-      });
-      document.querySelectorAll('.g8-cat-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.allG8Cat = btn.dataset.g8Cat;
-          renderAllG8View();
-        });
-      });
-      document.querySelectorAll('.g8-imp-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.allG8Impact = btn.dataset.g8Imp;
-          renderAllG8View();
-        });
-      });
-      document.querySelectorAll('.g8-story-card').forEach(card => {
+      document.querySelectorAll('.story-card-btn').forEach(card => {
         card.addEventListener('click', () => {
           openStoryModal(filtered[Number(card.dataset.storyIdx)]);
         });
@@ -1330,146 +1249,81 @@
 
     function renderRiskView() {
       const ca = getCrossAsset();
-      const aiRisk = ca.aiAnalysis || {};
-      const isRiskOff = ca.regime === 'RISK-OFF';
-      const isRiskOn = ca.regime === 'RISK-ON';
-      const riskOnPct = Math.max(1, Math.min(99, Number(ca.riskSentimentScore || 34)));
+      const riskOnPct = Number(ca.riskSentimentScore || 34);
       const riskOffPct = 100 - riskOnPct;
-
-      const defaultExecutiveWhy = isRiskOff
-        ? `The global macro regime is currently ${riskOffPct}% RISK-OFF / ${riskOnPct}% RISK-ON because CBOE VIX spot is elevated at ${ca.vix.toFixed(2)} (above the 20.0 institutional volatility threshold) while the S&P 500 trades at ${ca.sp500.toFixed(1)} (${ca.sp500ChgPct >= 0 ? '+' : ''}${ca.sp500ChgPct.toFixed(2)}%) and US High-Yield credit spreads sit near ${ca.hySpreadBps} bps. When implied equity volatility rises and risk assets de-leverage, systematic macro funds, CTA trend models, and institutional multi-asset desks automatically cut exposure to high-beta cyclical currencies (AUD, NZD, CAD) and rotate capital into core G8 safe-haven liquidity currencies: USD, CHF, and JPY. Elevated front-end rate uncertainty across major central banks, sticky core services inflation, and geopolitical energy supply premiums further reinforce defensive cross-asset positioning.`
-        : isRiskOn
-          ? `The global macro regime is currently ${riskOnPct}% RISK-ON / ${riskOffPct}% RISK-OFF because CBOE VIX spot is compressed at ${ca.vix.toFixed(2)} (below the 16.5 low-volatility threshold) alongside a healthy VIX 3M term structure (${ca.vix3m.toFixed(2)}), constructive S&P 500 equity momentum (${ca.sp500.toFixed(1)}, ${ca.sp500ChgPct >= 0 ? '+' : ''}${ca.sp500ChgPct.toFixed(2)}%), and tight US High-Yield credit spreads (${ca.hySpreadBps} bps). Compressed volatility lowers hedging costs and encourages institutional carry trades, rotating capital out of low-yielding safe havens (JPY, CHF, USD) and into higher-yielding cyclical currencies (AUD, NZD, CAD, GBP).`
-          : `The global macro regime sits in a transitional balance at ${riskOffPct}% RISK-OFF / ${riskOnPct}% RISK-ON because CBOE VIX spot is trading at ${ca.vix.toFixed(2)} (between 16.5 and 20.0) alongside S&P 500 at ${ca.sp500.toFixed(1)} and US HY credit spreads at ${ca.hySpreadBps} bps. Without an acute volatility shock or broad equity melt-up, institutional FX flows are governed by central bank interest rate divergence, real 2Y sovereign yield differentials, and selective safe-haven positioning (USD, CHF, JPY vs AUD, NZD).`;
-
-      const defaultVolChannel = `CBOE VIX spot sits at ${ca.vix.toFixed(2)} against VIX 3M at ${ca.vix3m.toFixed(2)} (term spread ${ca.vixTermSpread >= 0 ? '+' : ''}${ca.vixTermSpread.toFixed(2)}). When spot implied volatility trades elevated relative to medium-term expectations, institutional options dealers dynamically adjust downside delta hedges, tightening global liquidity conditions and amplifying intraday swings across G8 currency crosses.`;
-      const defaultCreditChannel = `The S&P 500 stands at ${ca.sp500.toFixed(1)} (${ca.sp500ChgPct >= 0 ? '+' : ''}${ca.sp500ChgPct.toFixed(2)}%) while US High-Yield credit option-adjusted spreads trade near ${ca.hySpreadBps} bps. Wider corporate credit spreads reflect heightened investor demand for risk compensation and tighter financial conditions, historically correlating with institutional accumulation of USD and CHF over high-beta AUD and NZD.`;
-      const defaultCommodityChannel = `WTI Crude Oil trades near $${ca.wtiOil.toFixed(2)} while Gold Spot holds around $${ca.goldSpot.toFixed(1)}. Firm crude oil prices bolster Canadian terms of trade (CAD) while pressuring net energy importers (EUR, JPY), whereas strong gold demand reflects central bank reserve diversification and geopolitical hedging that directly supports CHF and JPY.`;
-      const defaultFxRotation = isRiskOff
-        ? `In a ${riskOffPct}% RISK-OFF environment, institutional FX desks overweight core safe-haven liquidity currencies — USD, CHF, and JPY — while underweighting high-beta cyclical currencies (AUD, NZD) and structurally weak European growth currencies (EUR). Leveraged carry trades funded in low-rate JPY or CHF face periodic unwinds whenever VIX spikes above 20.0.`
-        : `In a ${riskOnPct}% RISK-ON environment, institutional desks deploy capital into higher-yielding cyclical and commodity currencies (AUD, NZD, CAD, GBP) funded via low-yielding safe havens (JPY, CHF), capturing both positive carry and pro-cyclical capital appreciation.`;
-      const defaultDrivers = [
-        `CBOE VIX Implied Volatility (${ca.vix.toFixed(2)}): Elevated spot volatility above 20.0 triggers systematic risk-parity and CTA de-leveraging across global equities and high-beta FX.`,
-        `VIX Term Structure (${ca.vix.toFixed(2)} vs VIX 3M ${ca.vix3m.toFixed(2)}): Flattening or inverted volatility curves signal immediate institutional demand for near-term portfolio downside protection.`,
-        `Equity Index Momentum (S&P 500 at ${ca.sp500.toFixed(1)}, ${ca.sp500ChgPct >= 0 ? '+' : ''}${ca.sp500ChgPct.toFixed(2)}%): Equity drawdowns directly correlate with AUD/USD and NZD/USD downside via negative equity beta.`,
-        `US High-Yield Credit Spreads (${ca.hySpreadBps} bps): Corporate credit spread widening reflects tighter financial conditions and favors top-tier sovereign liquidity (USD, CHF).`,
-        `Crude Oil & Energy Shock Transmission ($${ca.wtiOil.toFixed(2)}): Elevated energy costs act as a tax on net importers (EUR, JPY) while supporting oil exporters (CAD, USD).`,
-        `Gold Safe-Haven Accumulation ($${ca.goldSpot.toFixed(1)}): Persistent institutional and central bank gold buying reinforces defensive CHF and JPY hedging flows.`,
-        `Central Bank Policy Divergence: Real 2Y yield leadership in USD (+1.70%) and GBP (+1.55%) versus negative real yields in JPY (-1.68%) and EUR (-0.02%) drives selective capital rotation.`,
-        `Geopolitical & Trade Tariff Uncertainty: Ongoing trade policy friction and shipping corridor risks keep institutional desks defensive heading into major data releases.`
-      ];
-      const defaultFlipTriggers = `A sustained shift toward RISK-ON requires CBOE VIX closing decisively below 16.5 alongside VIX 3M contango widening, S&P 500 reclaiming upward momentum, US High-Yield spreads compressing below 300 bps, and cooling core inflation allowing central banks to ease smoothly without growth deterioration.`;
-
-      const whyHeadline = aiRisk.whyHeadline || `GLOBAL RISK BAROMETER: ${ca.regime} (${riskOffPct}% RISK-OFF / ${riskOnPct}% RISK-ON)`;
-      const executiveWhy = aiRisk.executiveWhy || defaultExecutiveWhy;
-      const volChannel = aiRisk.volatilityChannel || defaultVolChannel;
-      const creditChannel = aiRisk.creditAndLiquidityChannel || defaultCreditChannel;
-      const commodityChannel = aiRisk.commoditiesAndGeopolitics || defaultCommodityChannel;
-      const fxRotation = aiRisk.fxRotationPlaybook || defaultFxRotation;
-      const allDrivers = Array.isArray(aiRisk.allDrivers) && aiRisk.allDrivers.length ? aiRisk.allDrivers : defaultDrivers;
-      const flipTriggers = aiRisk.regimeFlipTriggers || defaultFlipTriggers;
+      const ai = ca.aiAnalysis || {
+        whyHeadline: `${ca.regime} Regime Dominates Global Cross-Asset Flows (${riskOffPct}% Risk-Off / ${riskOnPct}% Risk-On)`,
+        executiveWhy: `Global macro markets are operating under a ${ca.regime} posture as CBOE VIX holds at ${ca.vix.toFixed(2)} against VIX 3M at ${ca.vix3m.toFixed(2)}, while US High-Yield credit spreads sit at ${ca.hySpreadBps} bps and crude oil trades near $${ca.wtiOil.toFixed(2)}. Institutional portfolios are prioritizing sovereign liquidity and positive real-yield carry in USD and CHF over high-beta cyclical currencies.`,
+        volatilityChannel: `CBOE VIX at ${ca.vix.toFixed(2)} and VIX 3M at ${ca.vix3m.toFixed(2)} (term spread ${ca.vixTermSpread.toFixed(2)}) keep systematic volatility-targeting funds defensive and support safe-haven FX demand.`,
+        creditAndLiquidityChannel: `S&P 500 at ${ca.sp500.toFixed(1)} (${ca.sp500ChgPct >= 0 ? '+' : ''}${ca.sp500ChgPct}%) and High-Yield spreads at ${ca.hySpreadBps} bps signal selective institutional risk appetite rather than broad credit stress.`,
+        commoditiesAndGeopolitics: `WTI Crude Oil at $${ca.wtiOil.toFixed(2)} and Gold Spot at $${ca.goldSpot.toFixed(1)} reflect ongoing geopolitical hedging and energy supply sensitivity.`,
+        fxRotationPlaybook: `In a ${ca.regime} regime, institutional capital rotates into USD, CHF, and selective JPY hedges while trimming cyclical exposure in AUD, NZD, and EUR.`,
+        allDrivers: [
+          `CBOE VIX spot at ${ca.vix.toFixed(2)} remains elevated above the 18.0 institutional complacency threshold.`,
+          `US High-Yield credit spreads at ${ca.hySpreadBps} bps restrain aggressive leverage expansion.`,
+          `Gold Spot holding firm at $${ca.goldSpot.toFixed(1)} confirms ongoing sovereign and geopolitical hedging.`,
+          `WTI Crude Oil at $${ca.wtiOil.toFixed(2)} pressures net energy importers EUR and JPY.`
+        ],
+        regimeFlipTriggers: `A sustained drop in CBOE VIX below 16.5 alongside S&P 500 breakout above recent highs and High-Yield spreads compressing below 300 bps would shift the desk to RISK-ON.`
+      };
 
       document.getElementById('view-risk').innerHTML = `
         <div class="bg-[#0e1420] border border-slate-800/90 rounded-lg p-4 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
             <div>
-              <div class="text-[11px] text-blue-400 font-bold mono">AI CROSS-ASSET VOLATILITY, EQUITIES & MACRO RISK BAROMETER</div>
-              <h2 class="text-lg sm:text-xl font-bold text-white mono">${whyHeadline}</h2>
+              <div class="text-[11px] text-rose-400 font-bold mono">CROSS-ASSET VOLATILITY, CREDIT & COMMODITY REGIME ENGINE</div>
+              <h2 class="text-lg font-bold text-white mono">${ai.whyHeadline}</h2>
             </div>
-            <span class="px-3 py-1 rounded border text-xs font-bold mono ${isRiskOff ? 'bg-rose-500/15 text-rose-300 border-rose-500/40' : isRiskOn ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40' : 'bg-amber-500/15 text-amber-300 border-amber-500/40'}">
+            <span class="px-3 py-1 rounded border text-xs font-bold mono ${ca.regime === 'RISK-OFF' ? 'bg-rose-500/20 text-rose-300 border-rose-500/40' : 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'}">
               ${riskOffPct}% RISK-OFF / ${riskOnPct}% RISK-ON
             </span>
           </div>
 
-          <!-- VISUAL RISK-OFF / RISK-ON BAR -->
-          <div class="bg-[#0a0f19] border border-slate-800 rounded-xl p-4 space-y-2.5 mono">
-            <div class="flex items-center justify-between text-xs sm:text-sm font-bold">
-              <span class="text-rose-400">RISK-OFF: ${riskOffPct}%</span>
-              <span class="text-slate-300">CBOE VIX: ${ca.vix.toFixed(2)} • VIX 3M: ${ca.vix3m.toFixed(2)}</span>
-              <span class="text-emerald-400">RISK-ON: ${riskOnPct}%</span>
-            </div>
-            <div class="w-full h-5 rounded-full bg-slate-900 border border-slate-700 overflow-hidden flex">
-              <div style="width: ${riskOffPct}%" class="bg-gradient-to-r from-rose-600 to-rose-400 h-full flex items-center justify-center text-[10px] font-bold text-white transition-all duration-500">${riskOffPct >= 15 ? `${riskOffPct}%` : ''}</div>
-              <div style="width: ${riskOnPct}%" class="bg-gradient-to-r from-emerald-500 to-emerald-400 h-full flex items-center justify-center text-[10px] font-bold text-slate-950 transition-all duration-500">${riskOnPct >= 15 ? `${riskOnPct}%` : ''}</div>
-            </div>
-            <div class="flex justify-between text-[10px] text-slate-400">
-              <span>Safe-Haven Bid (USD, CHF, JPY)</span>
-              <span>Neutral / Transitional (VIX 16.5–20.0)</span>
-              <span>High-Beta Carry Bid (AUD, NZD, CAD)</span>
-            </div>
-          </div>
-
-          <!-- LIVE CROSS-ASSET METRICS -->
           <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 mono">
-            <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3">
-              <div class="text-[10px] text-slate-400">CBOE VIX SPOT</div>
-              <div class="text-base font-bold ${ca.vix >= 20 ? 'text-rose-400' : 'text-emerald-400'} mt-0.5">${ca.vix.toFixed(2)}</div>
-              <div class="text-[10px] text-slate-500">Stress > 20.0</div>
+            <div class="bg-[#0a0f19] border border-slate-800 rounded p-3"><div class="text-[10px] text-slate-400">CBOE VIX</div><div class="text-sm font-bold text-rose-400">${ca.vix.toFixed(2)}</div></div>
+            <div class="bg-[#0a0f19] border border-slate-800 rounded p-3"><div class="text-[10px] text-slate-400">VIX 3M</div><div class="text-sm font-bold text-slate-200">${ca.vix3m.toFixed(2)}</div></div>
+            <div class="bg-[#0a0f19] border border-slate-800 rounded p-3"><div class="text-[10px] text-slate-400">S&P 500</div><div class="text-sm font-bold text-white">${ca.sp500.toFixed(1)} (${ca.sp500ChgPct >= 0 ? '+' : ''}${ca.sp500ChgPct}%)</div></div>
+            <div class="bg-[#0a0f19] border border-slate-800 rounded p-3"><div class="text-[10px] text-slate-400">US HY SPREAD</div><div class="text-sm font-bold text-amber-300">${ca.hySpreadBps} bps</div></div>
+            <div class="bg-[#0a0f19] border border-slate-800 rounded p-3"><div class="text-[10px] text-slate-400">WTI CRUDE</div><div class="text-sm font-bold text-blue-300">$${ca.wtiOil.toFixed(2)}</div></div>
+            <div class="bg-[#0a0f19] border border-slate-800 rounded p-3"><div class="text-[10px] text-slate-400">GOLD SPOT</div><div class="text-sm font-bold text-amber-400">$${ca.goldSpot.toFixed(1)}</div></div>
+          </div>
+
+          <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-4 space-y-2 text-xs sm:text-sm text-slate-200 leading-relaxed">
+            <div class="text-[10px] font-bold text-blue-400 mono">EXECUTIVE RISK SENTIMENT SYNTHESIS</div>
+            <p>${ai.executiveWhy}</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+            <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3.5 space-y-1.5">
+              <div class="text-[10px] font-bold text-rose-400 mono">VOLATILITY & VIX TERM STRUCTURE</div>
+              <p class="text-slate-300 leading-relaxed">${ai.volatilityChannel}</p>
             </div>
-            <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3">
-              <div class="text-[10px] text-slate-400">VIX 3M & SPREAD</div>
-              <div class="text-base font-bold text-white mt-0.5">${ca.vix3m.toFixed(2)}</div>
-              <div class="text-[10px] ${ca.vixTermSpread > 0 ? 'text-rose-400' : 'text-emerald-400'}">Term: ${ca.vixTermSpread >= 0 ? '+' : ''}${ca.vixTermSpread.toFixed(2)}</div>
+            <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3.5 space-y-1.5">
+              <div class="text-[10px] font-bold text-amber-300 mono">CREDIT SPREADS & EQUITY LIQUIDITY</div>
+              <p class="text-slate-300 leading-relaxed">${ai.creditAndLiquidityChannel}</p>
             </div>
-            <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3">
-              <div class="text-[10px] text-slate-400">S&P 500 INDEX</div>
-              <div class="text-base font-bold text-white mt-0.5">${ca.sp500.toFixed(1)}</div>
-              <div class="text-[10px] ${ca.sp500ChgPct >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${ca.sp500ChgPct >= 0 ? '+' : ''}${ca.sp500ChgPct.toFixed(2)}%</div>
-            </div>
-            <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3">
-              <div class="text-[10px] text-slate-400">CRUDE OIL (WTI / USO)</div>
-              <div class="text-base font-bold text-amber-300 mt-0.5">$${ca.wtiOil.toFixed(2)}</div>
-              <div class="text-[10px] text-slate-500">CAD Terms-of-Trade</div>
-            </div>
-            <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3">
-              <div class="text-[10px] text-slate-400">GOLD (XAU / GLD)</div>
-              <div class="text-base font-bold text-amber-300 mt-0.5">$${ca.goldSpot.toFixed(1)}</div>
-              <div class="text-[10px] text-slate-500">CHF & JPY Safe-Haven</div>
-            </div>
-            <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3">
-              <div class="text-[10px] text-slate-400">US HY CREDIT OAS</div>
-              <div class="text-base font-bold text-slate-200 mt-0.5">${ca.hySpreadBps} bps</div>
-              <div class="text-[10px] text-slate-500">Liquidity Gauge</div>
+            <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3.5 space-y-1.5">
+              <div class="text-[10px] font-bold text-blue-400 mono">COMMODITIES & GEOPOLITICS</div>
+              <p class="text-slate-300 leading-relaxed">${ai.commoditiesAndGeopolitics}</p>
             </div>
           </div>
 
-          <!-- EXHAUSTIVE AI RISK SENTIMENT DOSSIER -->
-          <div class="bg-[#0a0f19] border border-blue-500/35 rounded-xl p-4 space-y-3 text-xs sm:text-sm">
-            <div class="text-[10px] font-bold text-blue-400 mono">EXECUTIVE AI ANALYSIS • WHY GLOBAL MARKETS ARE ${riskOffPct}% RISK-OFF / ${riskOnPct}% RISK-ON</div>
-            <p class="text-slate-200 leading-relaxed">${executiveWhy}</p>
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-3 pt-2 border-t border-slate-800">
-              <div class="bg-[#0e1420] border border-slate-800 rounded-lg p-3 space-y-1.5">
-                <div class="text-[10px] font-bold text-rose-300 mono">1. VOLATILITY & OPTIONS HEDGING</div>
-                <p class="text-xs text-slate-300 leading-relaxed">${volChannel}</p>
-              </div>
-              <div class="bg-[#0e1420] border border-slate-800 rounded-lg p-3 space-y-1.5">
-                <div class="text-[10px] font-bold text-amber-300 mono">2. CREDIT SPREADS & EQUITY LIQUIDITY</div>
-                <p class="text-xs text-slate-300 leading-relaxed">${creditChannel}</p>
-              </div>
-              <div class="bg-[#0e1420] border border-slate-800 rounded-lg p-3 space-y-1.5">
-                <div class="text-[10px] font-bold text-emerald-300 mono">3. COMMODITIES & GEOPOLITICS</div>
-                <p class="text-xs text-slate-300 leading-relaxed">${commodityChannel}</p>
-              </div>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 text-xs">
+            <div class="lg:col-span-7 bg-[#0a0f19] border border-slate-800 rounded-lg p-4 space-y-2">
+              <div class="text-[10px] font-bold text-emerald-400 mono">ALL MACRO & CROSS-ASSET DRIVERS BEHIND CURRENT SENTIMENT</div>
+              <ul class="space-y-1.5 text-slate-300">
+                ${(ai.allDrivers || []).map(d => `<li class="flex items-start gap-2"><span class="text-emerald-400">▸</span><span>${d}</span></li>`).join('')}
+              </ul>
             </div>
-          </div>
-
-          <!-- ALL POSSIBLE REASONS & DRIVERS LIST -->
-          <div class="bg-[#0a0f19] border border-slate-800 rounded-xl p-4 space-y-2.5">
-            <div class="text-[10px] font-bold text-emerald-400 mono">ALL MACRO, VOLATILITY & GEOPOLITICAL DRIVERS BEHIND CURRENT RISK SENTIMENT</div>
-            <ul class="grid grid-cols-1 lg:grid-cols-2 gap-2.5 text-xs text-slate-300">
-              ${allDrivers.map(d => `<li class="flex items-start gap-2 bg-[#0e1420] border border-slate-800/80 rounded-lg p-2.5"><span class="text-emerald-400 font-bold">▸</span><span>${d}</span></li>`).join('')}
-            </ul>
-          </div>
-
-          <!-- FX ROTATION & REGIME FLIP TRIGGERS -->
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 text-xs sm:text-sm">
-            <div class="lg:col-span-7 bg-[#0a0f19] border border-emerald-500/30 rounded-xl p-4 space-y-2">
-              <div class="text-[10px] font-bold text-emerald-400 mono">G8 CURRENCY ROTATION PLAYBOOK (SAFE-HAVENS USD, CHF, JPY vs HIGH-BETA AUD, NZD, CAD)</div>
-              <p class="text-slate-200 leading-relaxed">${fxRotation}</p>
-            </div>
-            <div class="lg:col-span-5 bg-[#0a0f19] border border-rose-500/30 rounded-xl p-4 space-y-2">
-              <div class="text-[10px] font-bold text-rose-400 mono">WHAT WOULD FLIP THE RISK REGIME (INVALIDATION THRESHOLDS)</div>
-              <p class="text-slate-200 leading-relaxed">${flipTriggers}</p>
+            <div class="lg:col-span-5 bg-[#0a0f19] border border-slate-800 rounded-lg p-4 space-y-3">
+              <div>
+                <div class="text-[10px] font-bold text-blue-400 mono mb-1">G8 CURRENCY ROTATION PLAYBOOK</div>
+                <p class="text-slate-300 leading-relaxed">${ai.fxRotationPlaybook}</p>
+              </div>
+              <div class="pt-2 border-t border-slate-800">
+                <div class="text-[10px] font-bold text-rose-400 mono mb-1">REGIME FLIP TRIGGERS</div>
+                <p class="text-slate-300 leading-relaxed">${ai.regimeFlipTriggers}</p>
+              </div>
             </div>
           </div>
         </div>
