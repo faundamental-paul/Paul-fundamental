@@ -27,14 +27,14 @@ G8_BANKS = {
 }
 
 VERIFIED_G8_MACRO = {
-    "USD": {"policy": 3.88, "y2": 4.10, "y10": 4.32, "cpi": 2.4, "unemp": 4.2},
-    "CHF": {"policy": 0.25, "y2": 0.34, "y10": 0.58, "cpi": 0.7, "unemp": 2.6},
-    "GBP": {"policy": 4.50, "y2": 4.05, "y10": 4.42, "cpi": 2.5, "unemp": 4.4},
-    "CAD": {"policy": 3.25, "y2": 3.02, "y10": 3.28, "cpi": 2.0, "unemp": 6.5},
-    "AUD": {"policy": 4.10, "y2": 3.82, "y10": 4.25, "cpi": 2.8, "unemp": 4.1},
-    "NZD": {"policy": 3.75, "y2": 3.35, "y10": 4.18, "cpi": 2.2, "unemp": 4.8},
-    "EUR": {"policy": 2.75, "y2": 2.28, "y10": 2.52, "cpi": 2.3, "unemp": 6.3},
-    "JPY": {"policy": 0.25, "y2": 0.62, "y10": 1.08, "cpi": 2.3, "unemp": 2.5}
+    "USD": {"policy": 4.13, "y2": 4.76, "y10": 4.96, "cpi": 3.68, "unemp": 4.0},
+    "AUD": {"policy": 4.85, "y2": 4.42, "y10": 4.78, "cpi": 4.90, "unemp": 4.9},
+    "GBP": {"policy": 4.00, "y2": 4.38, "y10": 4.65, "cpi": 3.60, "unemp": 4.6},
+    "NZD": {"policy": 3.00, "y2": 3.77, "y10": 4.55, "cpi": 3.70, "unemp": 5.7},
+    "CAD": {"policy": 2.75, "y2": 3.23, "y10": 3.48, "cpi": 3.10, "unemp": 6.4},
+    "EUR": {"policy": 2.50, "y2": 2.48, "y10": 2.74, "cpi": 3.70, "unemp": 6.6},
+    "JPY": {"policy": 1.25, "y2": 1.18, "y10": 1.62, "cpi": 2.30, "unemp": 2.4},
+    "CHF": {"policy": 0.00, "y2": 0.24, "y10": 0.52, "cpi": 1.40, "unemp": 2.6}
 }
 
 CORRELATIONS_MAP = {
@@ -262,29 +262,105 @@ def resolve_gemini_models():
 
 
 def fetch_official_cftc_cot():
-    """Fetch official weekly CFTC Commitments of Traders (Futures Only) from cftc.gov for all G8 currencies."""
-    url = "https://www.cftc.gov/dea/newcot/deafut.txt"
-    cftc_map = {
-        "USD": "USD INDEX",
-        "EUR": "EURO FX",
-        "GBP": "BRITISH POUND",
-        "JPY": "JAPANESE YEN",
-        "CHF": "SWISS FRANC",
-        "AUD": "AUSTRALIAN DOLLAR",
-        "NZD": "NZ DOLLAR",
-        "CAD": "CANADIAN DOLLAR"
+    """Fetch 52-week official CFTC Commitments of Traders via free CFTC Socrata JSON API (with deafut.txt fallback)."""
+    cftc_codes = {
+        "USD": {"code": "098662", "name": "USD INDEX - ICE FUTURES U.S."},
+        "EUR": {"code": "099741", "name": "EURO FX - CHICAGO MERCANTILE EXCHANGE"},
+        "GBP": {"code": "096742", "name": "BRITISH POUND - CHICAGO MERCANTILE EXCHANGE"},
+        "JPY": {"code": "097741", "name": "JAPANESE YEN - CHICAGO MERCANTILE EXCHANGE"},
+        "CHF": {"code": "092741", "name": "SWISS FRANC - CHICAGO MERCANTILE EXCHANGE"},
+        "AUD": {"code": "232741", "name": "AUSTRALIAN DOLLAR - CHICAGO MERCANTILE EXCHANGE"},
+        "NZD": {"code": "112741", "name": "NZ DOLLAR - CHICAGO MERCANTILE EXCHANGE"},
+        "CAD": {"code": "090741", "name": "CANADIAN DOLLAR - CHICAGO MERCANTILE EXCHANGE"}
     }
     results = {}
+
+    # 1. Primary: Free official CFTC Public Reporting JSON API (52 weeks history for true 52W percentile)
+    for ccy, spec in cftc_codes.items():
+        try:
+            api_url = (
+                "https://publicreporting.cftc.gov/resource/6dca-aqww.json"
+                f"?cftc_contract_market_code={spec['code']}&$limit=52&$order=report_date_as_yyyy_mm_dd%20DESC"
+            )
+            rows = http_get_json(api_url, timeout=12)
+            if isinstance(rows, list) and len(rows) > 0:
+                latest = rows[0]
+                report_date = str(latest.get("report_date_as_yyyy_mm_dd", ""))[:10]
+                open_interest = int(float(latest.get("open_interest_all", 0)))
+                noncomm_long = int(float(latest.get("noncomm_positions_long_all", 0)))
+                noncomm_short = int(float(latest.get("noncomm_positions_short_all", 0)))
+                net_pos = noncomm_long - noncomm_short
+
+                if len(rows) > 1:
+                    prev_net = int(float(rows[1].get("noncomm_positions_long_all", 0))) - int(float(rows[1].get("noncomm_positions_short_all", 0)))
+                    weekly_chg = net_pos - prev_net
+                else:
+                    weekly_chg = int(float(latest.get("change_in_noncomm_long_all", 0))) - int(float(latest.get("change_in_noncomm_short_all", 0)))
+
+                hist_nets = [
+                    int(float(r.get("noncomm_positions_long_all", 0))) - int(float(r.get("noncomm_positions_short_all", 0)))
+                    for r in rows
+                ]
+                min_52, max_52 = min(hist_nets), max(hist_nets)
+                if max_52 > min_52:
+                    pct_52 = max(1, min(99, int(round(((net_pos - min_52) / (max_52 - min_52)) * 100))))
+                else:
+                    pct_52 = 50
+
+                if pct_52 >= 85 or net_pos >= 50000:
+                    sig = "CROWDED LONG"
+                elif net_pos > 3000:
+                    sig = "NET LONG"
+                elif pct_52 <= 15 or net_pos <= -75000:
+                    sig = "CROWDED SHORT"
+                elif net_pos < -3000:
+                    sig = "NET SHORT"
+                else:
+                    sig = "NEUTRAL"
+
+                results[ccy] = {
+                    "cftcCode": spec["code"],
+                    "contractName": spec["name"],
+                    "reportDate": report_date,
+                    "openInterest": open_interest,
+                    "netContracts": net_pos,
+                    "longContracts": noncomm_long,
+                    "shortContracts": noncomm_short,
+                    "weeklyChange": weekly_chg,
+                    "percentile52w": pct_52,
+                    "signal": sig
+                }
+        except Exception as exc:
+            print(f"[WARN] CFTC Socrata JSON API for {ccy} ({spec['code']}) failed: {exc}")
+
+    if len(results) == len(G8_CODES):
+        print(f"[OK] Official CFTC 52W JSON API fetched for all G8 currencies: {list(results.keys())}")
+        return results
+
+    # 2. Fallback: Direct CFTC weekly deafut.txt CSV feed
+    url = "https://www.cftc.gov/dea/newcot/deafut.txt"
     try:
         raw_txt = http_get_text(url, timeout=15)
         reader = csv.reader(io.StringIO(raw_txt))
         for row in reader:
             if len(row) < 16:
                 continue
-            market_name = row[0].upper()
-            for ccy, pattern in cftc_map.items():
-                if pattern in market_name and "MICRO" not in market_name and "E-MINI" not in market_name:
+            market_name = row[0].strip().upper()
+            cftc_market_code = row[3].strip()
+            for ccy, spec in cftc_codes.items():
+                if ccy in results:
+                    continue
+                is_exact_code = (cftc_market_code == spec["code"])
+                is_exact_name = (
+                    spec["name"].split(" - ")[0] in market_name
+                    and "MICRO" not in market_name
+                    and "E-MINI" not in market_name
+                    and "CROSS" not in market_name
+                )
+                if is_exact_code or is_exact_name:
                     try:
+                        report_date = row[2].strip() if len(row) > 2 else ""
+                        open_interest = int(float(row[7].strip())) if len(row) > 7 and row[7].strip() else 0
                         noncomm_long = int(float(row[8].strip()))
                         noncomm_short = int(float(row[9].strip()))
                         net_pos = noncomm_long - noncomm_short
@@ -304,6 +380,10 @@ def fetch_official_cftc_cot():
                         else:
                             sig = "NEUTRAL"
                         results[ccy] = {
+                            "cftcCode": spec["code"],
+                            "contractName": spec["name"],
+                            "reportDate": report_date,
+                            "openInterest": open_interest,
                             "netContracts": net_pos,
                             "longContracts": noncomm_long,
                             "shortContracts": noncomm_short,
@@ -320,104 +400,42 @@ def fetch_official_cftc_cot():
     return results
 
 
-def fetch_google_grounded_g8_snapshot(rates_summary, models):
-    """Attempt live Google Search grounding for macro rates; never hallucinate numbers if search is unavailable."""
-    if not GEMINI_API_KEY:
-        return None
-
-    prompt = f"""Use Google Search right now to find the LATEST OFFICIAL central bank policy rate ("policy"), 2-year government bond yield ("y2"), 10-year government bond yield ("y10"), latest headline CPI YoY inflation ("cpi"), and latest unemployment rate ("unemp") for USD, EUR, GBP, JPY, CHF, AUD, NZD, CAD.
-Only return values verified via Google Search today. Return ONLY valid JSON (no markdown fences):
-{{
-  "USD": {{"policy": 3.88, "y2": 4.10, "y10": 4.32, "cpi": 2.4, "unemp": 4.2}}
-}}"""
-
-    body = json.dumps({
-        "contents": [{"parts": [{"text": prompt}]}],
-        "tools": [{"google_search": {}}],
-        "generationConfig": {"temperature": 0.0, "maxOutputTokens": 4096}
-    }).encode("utf-8")
-
-    for model in models[:2]:
-        try:
-            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={GEMINI_API_KEY}"
-            req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
-            with urllib.request.urlopen(req, timeout=35) as resp:
-                raw = json.loads(resp.read().decode("utf-8"))
-                parts = raw["candidates"][0]["content"]["parts"]
-                txt = "".join(p.get("text", "") for p in parts).strip()
-                txt = re.sub(r"^```(?:json)?|```$", "", txt, flags=re.MULTILINE).strip()
-                parsed = json.loads(txt)
-                if isinstance(parsed, dict) and any(k in parsed for k in G8_CODES):
-                    print(f"[OK] Live Google Search macro grounding succeeded via {model}")
-                    return parsed
-        except Exception as exc:
-            print(f"[INFO] Google Search grounding skipped on {model} (keeping verified macro baseline): {exc}")
-            break
-    return None
-
-
-def generate_single_currency_ai(ccy, rate_obj, cross_asset, ccy_headlines, models):
-    """Generate exhaustive institutional macro profile & thesis for a single G8 currency using verified rates and COT data."""
-    prompt = f"""You are a Senior G10 FX Macro Strategist at an institutional macro hedge fund.
-Write an EXHAUSTIVE, LONG-FORM institutional macro briefing dedicated EXCLUSIVELY to {ccy} ({rate_obj['bank']}).
-Return ONLY valid JSON matching the exact schema below.
-
-CRITICAL DEPTH REQUIREMENT FOR {ccy}:
-- Do NOT write short summaries. Every single narrative field below must be packed with rich, institutional-desk detail:
-- "theRead": Write 12 to 15 detailed sentences analyzing {rate_obj['bank']}'s exact policy rate decision ({rate_obj['policy']}%), press conference rhetoric, rate hike vs hold vs cut debate, headline CPI ({rate_obj['cpi']}%) vs core services/wage inflation, GDP momentum, and financial conditions.
-- "whatChanged": Write 8 to 10 detailed sentences comparing the latest policy statement and guidance against the prior meeting, exact wording shifts, dissent votes, and front-end OIS swap repricing.
-- "rateTriggerGuidance": Write 6 to 8 detailed sentences giving exact numerical macro triggers (CPI, core inflation, unemployment rate {rate_obj['unemp']}%, wage growth, GDP) for HIKE vs HOLD vs CUT.
-- "committeeDynamics": Write 5 to 6 detailed sentences detailing the vote split, hawk vs dove balance on the policy committee, and internal policy debate.
-- "readabilityBrief": Provide an object with 3 plain-English, crystal-clear institutional takeaways ("whatCentralBankIsDoing", "whyItMovesCurrency", "howDesksTradeIt"), each 2-3 sharp sentences stripping away jargon so a trader immediately understands the edge.
-- "views": Write 6 to 7 detailed sentences for EACH of the 4 pillars ("inflation", "growth", "labour", "risk") specific to {ccy}.
-- "summary": Write 12 to 15 detailed sentences synthesizing {ccy}'s real 2Y yield ({rate_obj['real2y']}%), nominal 2Y/10Y curve ({rate_obj['y2']}% / {rate_obj['y10']}%), CFTC COT institutional positioning ({json.dumps(rate_obj.get('cot', {}), ensure_ascii=False)}), central bank policy divergence against G8 peers, and cross-asset VIX ({cross_asset['vix']}) / WTI Oil (${cross_asset['wtiOil']}) / Gold (${cross_asset['goldSpot']}) regime.
-- "reasons": Provide 7 thorough, multi-sentence bullet points explaining every fundamental & positioning driver behind {ccy}.
-
-Verified {ccy} Macro & CFTC COT Snapshot:
-{json.dumps(rate_obj, ensure_ascii=False)}
-
-Live Cross-Asset Regime:
-{json.dumps(cross_asset, ensure_ascii=False)}
-
-Latest {ccy} & Global Headlines:
-{json.dumps(ccy_headlines, ensure_ascii=False)}
-
-Required JSON Schema:
-{{
-  "profile": {{
-    "baseBias": "BULLISH|BEARISH|NEUTRAL",
-    "conviction": "High Conviction|Moderate Conviction|Low Conviction",
-    "stance": "2-3 word stance",
-    "voteSplit": "e.g. 11-1 Hold or Unanimous",
-    "theRead": "12-15 detailed sentences...",
-    "whatChanged": "8-10 detailed sentences...",
-    "rateTriggerGuidance": "HIKE TRIGGER: ... HOLD CONDITION: ... CUT TRIGGER: ...",
-    "committeeDynamics": "5-6 detailed sentences...",
-    "readabilityBrief": {{
-      "whatCentralBankIsDoing": "2-3 plain-English sentences...",
-      "whyItMovesCurrency": "2-3 plain-English sentences...",
-      "howDesksTradeIt": "2-3 plain-English sentences..."
-    }},
-    "views": {{
-      "inflation": "6-7 sentences...",
-      "growth": "6-7 sentences...",
-      "labour": "6-7 sentences...",
-      "risk": "6-7 sentences..."
-    }}
-  }},
-  "thesis": {{
-    "headline": "Institutional macro headline for {ccy}",
-    "summary": "12-15 detailed sentences...",
-    "reasons": ["Driver 1", "Driver 2", "Driver 3", "Driver 4", "Driver 5", "Driver 6", "Driver 7"],
-    "flipRisk": "Detailed 4-5 sentence explanation of specific macro catalysts that invalidate the thesis"
-  }}
-}}"""
-
-    body = json.dumps({
-        "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {"temperature": 0.25, "maxOutputTokens": 8192, "responseMimeType": "application/json"}
-    }).encode("utf-8")
-
+def fetch_free_dbnomics_g8_macro():
+    """Fetch latest official OECD CPI YoY & Unemployment rates for G8 countries from free DBnomics API (no API key needed)."""
+    oecd_country_map = {
+        "USD": "USA",
+        "EUR": "EA20",
+        "GBP": "GBR",
+        "JPY": "JPN",
+        "CHF": "CHE",
+        "AUD": "AUS",
+        "NZD": "NZL",
+        "CAD": "CAN"
+    }
+    macro_updates = {}
+    for ccy, iso3 in oecd_country_map.items():
+        entry = {}
+        series_candidates = [
+            ("cpi", f"https://api.db.nomics.world/v22/series/OECD/KEI/CPALTT01.{iso3}.GY.M?observations=1"),
+            ("unemp", f"https://api.db.nomics.world/v22/series/OECD/KEI/LRHUTTTT.{iso3}.ST.M?observations=1")
+        ]
+        for field, url in series_candidates:
+            try:
+                data = http_get_json(url, timeout=10)
+                docs = data.get("series", {}).get("docs", [])
+                if docs:
+                    vals = [v for v in docs[0].get("value", []) if isinstance(v, (int, float))]
+                    if vals:
+                        latest_val = round(float(vals[-1]), 2)
+                        if -2.0 <= latest_val <= 20.0:
+                            entry[field] = latest_val
+            except Exception:
+                pass
+        if entry:
+            macro_updates[ccy] = entry
+    if macro_updates:
+        print(f"[OK] Free DBnomics/OECD macro fetched for: {list(macro_updates.keys())}")
+    return macro_updates
     for model in models:
         for attempt in range(2):
             try:
@@ -586,7 +604,7 @@ def compute_composite_g8_score(code, rate_obj, cross_asset, ai_bias):
 
 
 def load_previous_feed_rates():
-    """Initialize macro rates from verified G8 baseline + live official CFTC.gov COT positioning."""
+    """Initialize macro rates from verified G8 baseline + free DBnomics/OECD macro + live official CFTC.gov COT."""
     rates = {}
     prev_profiles = {}
     if os.path.exists("feed.json"):
@@ -598,17 +616,23 @@ def load_previous_feed_rates():
             print(f"[WARN] Could not read previous feed.json: {exc}")
 
     official_cot = fetch_official_cftc_cot()
+    free_oecd_macro = fetch_free_dbnomics_g8_macro()
 
     for code in G8_CODES:
         base = VERIFIED_G8_MACRO[code]
         p = prev_profiles.get(code, {}) if isinstance(prev_profiles, dict) else {}
+        oecd_live = free_oecd_macro.get(code, {})
         policy = float(base["policy"])
         y2 = float(base["y2"])
         y10 = float(base["y10"])
-        cpi = float(base["cpi"])
-        unemp = float(base["unemp"])
+        cpi = float(oecd_live.get("cpi", base["cpi"]))
+        unemp = float(oecd_live.get("unemp", base["unemp"]))
         prev_cot = p.get("cot", {}) if isinstance(p.get("cot"), dict) else {}
         live_cot = official_cot.get(code, {})
+        cftc_code = str(live_cot.get("cftcCode", prev_cot.get("cftcCode", "")))
+        contract_name = str(live_cot.get("contractName", prev_cot.get("contractName", "")))
+        report_date = str(live_cot.get("reportDate", prev_cot.get("reportDate", "")))
+        open_int = int(live_cot.get("openInterest", prev_cot.get("openInterest", 0)))
         net_c = int(live_cot.get("netContracts", prev_cot.get("netContracts", 0)))
         long_c = int(live_cot.get("longContracts", prev_cot.get("longContracts", 45000)))
         short_c = int(live_cot.get("shortContracts", prev_cot.get("shortContracts", 45000)))
@@ -625,6 +649,10 @@ def load_previous_feed_rates():
             "unemp": round(unemp, 2),
             "real2y": round(y2 - cpi, 2),
             "cot": {
+                "cftcCode": cftc_code,
+                "contractName": contract_name,
+                "reportDate": report_date,
+                "openInterest": open_int,
                 "netContracts": net_c,
                 "longContracts": long_c,
                 "shortContracts": short_c,
@@ -632,8 +660,8 @@ def load_previous_feed_rates():
                 "percentile52w": pct_52,
                 "signal": sig_c,
                 "summary": (
-                    f"Official CFTC Commitments of Traders (Futures Only) reports {code} non-commercial accounts at "
-                    f"{net_c:+,} net contracts ({long_c:,} long vs {short_c:,} short, weekly shift {wk_chg:+,} contracts), "
+                    f"Official CFTC COT [{cftc_code} • {contract_name}] (Report {report_date}, OI {open_int:,}) shows {code} "
+                    f"non-commercial accounts at {net_c:+,} net contracts ({long_c:,} long vs {short_c:,} short, weekly shift {wk_chg:+,}), "
                     f"placing positioning in the {pct_52}th percentile ({sig_c})."
                 )
             }
@@ -705,6 +733,8 @@ def build_feed():
             prof_obj["readabilityBrief"] = ai_prof["readabilityBrief"]
         if isinstance(ai_prof.get("views"), dict):
             prof_obj["views"] = ai_prof["views"]
+        if ai_prof.get("cotInterpretation"):
+            prof_obj["cot"]["summary"] = f"{prof_obj['cot']['summary']} {ai_prof['cotInterpretation']}"
 
         profiles[code] = prof_obj
 
