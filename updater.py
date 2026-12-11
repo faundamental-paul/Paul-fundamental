@@ -275,7 +275,6 @@ def fetch_official_cftc_cot():
     }
     results = {}
 
-    # 1. Primary: Free official CFTC Public Reporting JSON API (52 weeks history for true 52W percentile)
     for ccy, spec in cftc_codes.items():
         try:
             api_url = (
@@ -337,7 +336,6 @@ def fetch_official_cftc_cot():
         print(f"[OK] Official CFTC 52W JSON API fetched for all G8 currencies: {list(results.keys())}")
         return results
 
-    # 2. Fallback: Direct CFTC weekly deafut.txt CSV feed
     url = "https://www.cftc.gov/dea/newcot/deafut.txt"
     try:
         raw_txt = http_get_text(url, timeout=15)
@@ -436,6 +434,78 @@ def fetch_free_dbnomics_g8_macro():
     if macro_updates:
         print(f"[OK] Free DBnomics/OECD macro fetched for: {list(macro_updates.keys())}")
     return macro_updates
+
+
+def generate_single_currency_ai(ccy, rate_obj, cross_asset, headlines, models):
+    """Generate an exhaustive, multi-paragraph institutional dossier for a single G8 currency."""
+    prompt = f"""You are a Managing Director of G10 FX & Rates Strategy at an institutional macro hedge fund.
+Write an EXHAUSTIVE, ULTRA-DETAILED institutional dossier for {ccy} ({rate_obj['bank']}).
+Return ONLY valid JSON matching the exact schema below.
+
+CRITICAL LENGTH & DEPTH REQUIREMENT (EQUAL LENGTH FOR ALL G8 CURRENCIES):
+- Write just as extensively for {ccy} as for USD or EUR. Do NOT truncate or give short answers.
+- "theRead": Write 12 to 15 detailed institutional sentences deconstructing {rate_obj['bank']}'s policy stance, policy rate ({rate_obj['policy']}%), 2Y/10Y curve ({rate_obj['y2']}% / {rate_obj['y10']}%), real 2Y carry ({rate_obj['real2y']}%), CPI ({rate_obj['cpi']}%), unemployment ({rate_obj['unemp']}%), and forward guidance.
+- "whatChanged": Write 5 to 6 detailed sentences explaining recent shifts in rhetoric, OIS rate pricing, and macro data surprises.
+- "rateTriggerGuidance": Write 5 to 6 detailed sentences giving exact quantitative CPI, labor, and growth triggers for HIKE, HOLD, and CUT scenarios.
+- "committeeDynamics": Write 4 to 5 detailed sentences analyzing hawk-dove voting splits, key policymakers, and consensus vs dissent.
+- "cotInterpretation": Write 4 to 5 detailed sentences interpreting the official CFTC COT data ({json.dumps(rate_obj.get('cot', {}), ensure_ascii=False)}).
+- "readabilityBrief": Plain-English translation in 3 clear fields ("whatCentralBankIsDoing", "whyItMovesCurrency", "howDesksTradeIt"), 3 to 4 crisp sentences each.
+- "views": 4 detailed pillars ("inflation", "growth", "labour", "risk"), 4 to 5 sentences each.
+- "thesis": Exhaustive institutional trade thesis with "headline", "summary" (10 to 12 sentences), "reasons" (6 multi-sentence bullet points), and "flipRisk" (3 to 4 sentences).
+
+Verified Macro & Official CFTC COT Data for {ccy}:
+{json.dumps(rate_obj, ensure_ascii=False)}
+
+Live Cross-Asset Regime:
+{json.dumps(cross_asset, ensure_ascii=False)}
+
+Recent Relevant Headlines:
+{json.dumps(headlines, ensure_ascii=False)}
+
+Required JSON Schema:
+{{
+  "profile": {{
+    "baseBias": "BULLISH | BEARISH | NEUTRAL",
+    "conviction": "High Conviction | Moderate Conviction",
+    "stance": "2-3 word stance",
+    "voteSplit": "Vote split",
+    "theRead": "12-15 detailed sentences...",
+    "whatChanged": "5-6 detailed sentences...",
+    "rateTriggerGuidance": "5-6 detailed sentences...",
+    "committeeDynamics": "4-5 detailed sentences...",
+    "cotInterpretation": "4-5 detailed sentences...",
+    "readabilityBrief": {{
+      "whatCentralBankIsDoing": "3-4 crisp sentences...",
+      "whyItMovesCurrency": "3-4 crisp sentences...",
+      "howDesksTradeIt": "3-4 crisp sentences..."
+    }},
+    "views": {{
+      "inflation": "4-5 sentences...",
+      "growth": "4-5 sentences...",
+      "labour": "4-5 sentences...",
+      "risk": "4-5 sentences..."
+    }}
+  }},
+  "thesis": {{
+    "headline": "Sharp institutional headline...",
+    "summary": "10-12 detailed sentences...",
+    "reasons": [
+      "Reason 1...",
+      "Reason 2...",
+      "Reason 3...",
+      "Reason 4...",
+      "Reason 5...",
+      "Reason 6..."
+    ],
+    "flipRisk": "3-4 detailed sentences..."
+  }}
+}}"""
+
+    body = json.dumps({
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {"temperature": 0.25, "maxOutputTokens": 8192, "responseMimeType": "application/json"}
+    }).encode("utf-8")
+
     for model in models:
         for attempt in range(2):
             try:
@@ -676,17 +746,6 @@ def build_feed():
     models = resolve_gemini_models()
 
     rates_summary = load_previous_feed_rates()
-    grounded_snapshot = fetch_google_grounded_g8_snapshot(rates_summary, models)
-
-    for code in G8_CODES:
-        if isinstance(grounded_snapshot, dict) and isinstance(grounded_snapshot.get(code), dict):
-            g_item = grounded_snapshot[code]
-            for field in ["policy", "y2", "y10", "cpi", "unemp"]:
-                val = g_item.get(field)
-                if isinstance(val, (int, float)) and -1.0 <= float(val) <= 15.0:
-                    rates_summary[code][field] = round(float(val), 2)
-        rates_summary[code]["real2y"] = round(rates_summary[code]["y2"] - rates_summary[code]["cpi"], 2)
-
     ai_output = generate_ai_macro_synthesis(rates_summary, cross_asset, stories, models)
     ai_risk_analysis = generate_ai_risk_regime_narrative(cross_asset, stories, models)
     if ai_risk_analysis:
@@ -748,7 +807,7 @@ def build_feed():
 
     feed_payload = {
         "updatedAt": datetime.datetime.now(datetime.timezone.utc).isoformat(),
-        "dataSource": "EODHD + Official RSS + Gemini AI" if EODHD_API_KEY else "Official RSS + Gemini AI",
+        "dataSource": "EODHD + Official CFTC 52W API + DBnomics OECD + Gemini AI" if EODHD_API_KEY else "Official CFTC 52W API + DBnomics OECD + Gemini AI",
         "crossAsset": cross_asset,
         "profiles": profiles,
         "theses": theses,
