@@ -149,6 +149,45 @@ def fetch_free_frankfurter_fx_rates():
     """Fetch official ECB/Frankfurter spot rates and 1D/1W/1M percentage changes for all 28 G8 pairs (free, no key)."""
     pairs_out = {}
     try:
+        today = datetime.date.today()
+        start_40d = (today - datetime.timedelta(days=40)).isoformat()
+        url = f"https://api.frankfurter.app/{start_40d}..?from=USD&to=EUR,GBP,JPY,CHF,AUD,NZD,CAD"
+        data = http_get_json(url, timeout=12)
+        rates_by_date = data.get("rates", {})
+        sorted_dates = sorted(rates_by_date.keys())
+        if not sorted_dates:
+            return pairs_out
+
+        def get_usd_map(dt_str):
+            m = dict(rates_by_date.get(dt_str, {}))
+            m["USD"] = 1.0
+            return m
+
+        latest_m = get_usd_map(sorted_dates[-1])
+        prev1d_m = get_usd_map(sorted_dates[-2] if len(sorted_dates) >= 2 else sorted_dates[-1])
+        prev1w_m = get_usd_map(sorted_dates[-6] if len(sorted_dates) >= 6 else sorted_dates[0])
+        prev1m_m = get_usd_map(sorted_dates[0])
+
+        for base, quote in STANDARD_G8_PAIRS:
+            if base in latest_m and quote in latest_m and latest_m[base] and latest_m[quote]:
+                spot = latest_m[quote] / latest_m[base]
+                s1d = (prev1d_m[quote] / prev1d_m[base]) if (base in prev1d_m and quote in prev1d_m and prev1d_m[base]) else spot
+                s1w = (prev1w_m[quote] / prev1w_m[base]) if (base in prev1w_m and quote in prev1w_m and prev1w_m[base]) else spot
+                s1m = (prev1m_m[quote] / prev1m_m[base]) if (base in prev1m_m and quote in prev1m_m and prev1m_m[base]) else spot
+                decimals = 2 if quote == "JPY" else 4
+                pairs_out[f"{base}/{quote}"] = {
+                    "spot": round(spot, decimals),
+                    "chg1dPct": round(((spot - s1d) / s1d) * 100.0, 2) if s1d else 0.0,
+                    "chg1wPct": round(((spot - s1w) / s1w) * 100.0, 2) if s1w else 0.0,
+                    "chg1mPct": round(((spot - s1m) / s1m) * 100.0, 2) if s1m else 0.0
+                }
+        if pairs_out:
+            print(f"[OK] Free Frankfurter/ECB FX rates fetched for {len(pairs_out)} G8 pairs")
+    except Exception as exc:
+        print(f"[WARN] Frankfurter FX API failed: {exc}")
+    return pairs_out
+
+
 def fetch_free_economic_calendar(previous_calendar=None):
     """Merge persistent historical calendar from feed.json with fresh ForexFactory lastweek, thisweek & nextweek feeds."""
     merged_map = {}
