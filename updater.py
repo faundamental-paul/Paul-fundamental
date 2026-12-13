@@ -15,6 +15,16 @@ GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 
 G8_CODES = ["USD", "EUR", "GBP", "JPY", "CHF", "AUD", "NZD", "CAD"]
 
+STANDARD_G8_PAIRS = [
+    ("EUR", "USD"), ("GBP", "USD"), ("AUD", "USD"), ("NZD", "USD"),
+    ("USD", "JPY"), ("USD", "CHF"), ("USD", "CAD"),
+    ("EUR", "GBP"), ("EUR", "JPY"), ("EUR", "CHF"), ("EUR", "AUD"), ("EUR", "NZD"), ("EUR", "CAD"),
+    ("GBP", "JPY"), ("GBP", "CHF"), ("GBP", "AUD"), ("GBP", "NZD"), ("GBP", "CAD"),
+    ("AUD", "JPY"), ("AUD", "CHF"), ("AUD", "NZD"), ("AUD", "CAD"),
+    ("NZD", "JPY"), ("NZD", "CHF"), ("NZD", "CAD"),
+    ("CAD", "JPY"), ("CAD", "CHF"), ("CHF", "JPY")
+]
+
 G8_BANKS = {
     "USD": "Federal Reserve (FOMC)",
     "CHF": "Swiss National Bank (SNB)",
@@ -133,6 +143,140 @@ def fetch_cross_asset_regime():
         "riskSentimentScore": risk_score,
         "riskOffIntensity": 100 - risk_score
     }
+
+
+def fetch_free_frankfurter_fx_rates():
+    """Fetch official ECB/Frankfurter spot rates and 1D/1W/1M percentage changes for all 28 G8 pairs (free, no key)."""
+    pairs_out = {}
+    try:
+        today = datetime.date.today()
+        d_1m = (today - datetime.timedelta(days=30)).isoformat()
+        symbols = ",".join([c for c in G8_CODES if c != "EUR"])
+
+        latest_data = http_get_json(f"https://api.frankfurter.app/latest?from=EUR&to={symbols}", timeout=10)
+        hist_data = http_get_json(f"https://api.frankfurter.app/{d_1m}..{today.isoformat()}?from=EUR&to={symbols}", timeout=12)
+
+        rates_now = {"EUR": 1.0}
+        rates_now.update({k: float(v) for k, v in (latest_data.get("rates") or {}).items()})
+
+        series_by_date = hist_data.get("rates") or {}
+        sorted_dates = sorted(series_by_date.keys())
+        if sorted_dates:
+            rates_1m = {"EUR": 1.0}
+            rates_1m.update({k: float(v) for k, v in series_by_date[sorted_dates[0]].items()})
+
+            idx_1w = max(0, len(sorted_dates) - 6)
+            rates_1w = {"EUR": 1.0}
+            rates_1w.update({k: float(v) for k, v in series_by_date[sorted_dates[idx_1w]].items()})
+
+            idx_1d = max(0, len(sorted_dates) - 2)
+            rates_1d = {"EUR": 1.0}
+            rates_1d.update({k: float(v) for k, v in series_by_date[sorted_dates[idx_1d]].items()})
+
+            for b, q in STANDARD_G8_PAIRS:
+                if b in rates_now and q in rates_now and rates_now[b] > 0:
+                    spot = rates_now[q] / rates_now[b]
+                    p1d = rates_1d.get(q, rates_now[q]) / rates_1d.get(b, rates_now[b])
+                    p1w = rates_1w.get(q, rates_now[q]) / rates_1w.get(b, rates_now[b])
+                    p1m = rates_1m.get(q, rates_now[q]) / rates_1m.get(b, rates_now[b])
+                    decimals = 2 if q == "JPY" else 4
+                    pairs_out[f"{b}/{q}"] = {
+                        "spot": round(spot, decimals),
+                        "chg1dPct": round(((spot - p1d) / p1d) * 100.0, 2) if p1d else 0.0,
+                        "chg1wPct": round(((spot - p1w) / p1w) * 100.0, 2) if p1w else 0.0,
+                        "chg1mPct": round(((spot - p1m) / p1m) * 100.0, 2) if p1m else 0.0,
+                        "asOf": latest_data.get("date", today.isoformat())
+                    }
+        if pairs_out:
+            print(f"[OK] Free Frankfurter/ECB FX rates fetched for {len(pairs_out)} G8 pairs")
+    except Exception as exc:
+        print(f"[WARN] Frankfurter FX rates failed: {exc}")
+    return pairs_out
+
+
+def fetch_free_economic_calendar():
+    """Fetch upcoming weekly G8 economic calendar events from free ForexFactory XML wire (no API key needed)."""
+    events = []
+    urls = [
+        "https://nfs.faireconomy.media/ff_calendar_thisweek.xml",
+        "https://nfs.faireconomy.media/ff_calendar_nextweek.xml"
+    ]
+    for url in urls:
+        try:
+            xml_txt = http_get_text(url, timeout=10)
+            root = ET.fromstring(xml_txt)
+            for ev in root.findall(".//event"):
+                ccy = (ev.findtext("country") or "").strip().upper()
+                if ccy not in G8_CODES:
+                    continue
+                title = (ev.findtext("title") or "").strip()
+                date_str = (ev.findtext("date") or "").strip()
+                time_str = (ev.findtext("time") or "").strip()
+                impact = (ev.findtext("impact") or "Medium").strip().upper()
+                forecast = (ev.findtext("forecast") or "—").strip() or "—"
+                previous = (ev.findtext("previous") or "—").strip() or "—"
+                actual = (ev.findtext("actual") or "Pending").strip() or "Pending"
+                if impact not in ["HIGH", "MEDIUM", "LOW"]:
+                    impact = "MEDIUM"
+                events.append({
+                    "currency": ccy,
+                    "title": title,
+                    "date": date_str,
+                    "time": time_str,
+                    "impact": impact,
+                    "forecast": forecast,
+                    "previous": previous,
+                    "actual": actual
+                })
+        except Exception as exc:
+            print(f"[WARN] Economic calendar feed {url} failed: {exc}")
+
+    if events:
+        print(f"[OK] Free ForexFactory G8 Economic Calendar fetched: {len(events)} events")
+    return events[:80]
+
+
+def compute_hawk_dove_scores(stories, rates_summary):
+    """Compute a -10 (Ultra-Dovish) to +10 (Ultra-Hawkish) Speech & Policy Meter per G8 currency."""
+    hawk_words = ["HIKE", "TIGHTEN", "HAWKISH", "INFLATION", "STICKY", "ELEVATED", "RESTRICTIVE", "ABOVE TARGET", "PRESSURE", "STRONG"]
+    dove_words = ["CUT", "DOVISH", "EASING", "SLOWDOWN", "CONTRACTION", "RECESSION", "UNEMPLOYMENT", "WEAK", "PAUSE", "COOLING"]
+    scores = {}
+    for ccy in G8_CODES:
+        r = rates_summary[ccy]
+        base_score = 0.0
+        if r["policy"] >= 4.0:
+            base_score += 3.0
+        elif r["policy"] <= 1.5:
+            base_score -= 3.0
+        if r["real2y"] > 0.5:
+            base_score += 2.0
+        elif r["real2y"] < -0.8:
+            base_score -= 2.0
+
+        ccy_stories = [s for s in (stories or []) if s.get("currency") == ccy]
+        for s in ccy_stories[:8]:
+            t_up = (s.get("title", "") + " " + s.get("summaryEn", "")).upper()
+            h_hits = sum(1 for w in hawk_words if w in t_up)
+            d_hits = sum(1 for w in dove_words if w in t_up)
+            base_score += (h_hits - d_hits) * 0.65
+
+        final_hd = max(-10.0, min(10.0, round(base_score, 1)))
+        if final_hd >= 5.0:
+            label = "STRONG HAWKISH"
+        elif final_hd >= 1.5:
+            label = "LEANING HAWKISH"
+        elif final_hd <= -5.0:
+            label = "STRONG DOVISH"
+        elif final_hd <= -1.5:
+            label = "LEANING DOVISH"
+        else:
+            label = "BALANCED / NEUTRAL"
+        scores[ccy] = {
+            "score": final_hd,
+            "label": label,
+            "headlinesScanned": len(ccy_stories)
+        }
+    return scores
 
 
 def fetch_live_news_wire():
@@ -557,8 +701,8 @@ def generate_ai_macro_synthesis(rates_summary, cross_asset, stories, models):
     return combined if combined["profiles"] else None
 
 
-def generate_ai_risk_regime_narrative(cross_asset, stories, models):
-    """Ask Gemini AI to generate an exhaustive multi-paragraph Risk Sentiment & Regime dossier with all possible drivers."""
+def generate_ai_risk_regime_narrative(cross_asset, stories, models, calendar_events=None):
+    """Ask Gemini AI to generate an exhaustive Risk Sentiment & Weekly Institutional Playbook dossier."""
     if not GEMINI_API_KEY:
         return None
 
@@ -566,11 +710,16 @@ def generate_ai_risk_regime_narrative(cross_asset, stories, models):
         {"ccy": s.get("currency"), "dir": s.get("dir"), "cat": s.get("category"), "title": s.get("title")}
         for s in (stories or [])[:12]
     ]
+    high_cal = [
+        {"ccy": e.get("currency"), "date": e.get("date"), "title": e.get("title")}
+        for e in (calendar_events or [])
+        if e.get("impact") == "HIGH"
+    ][:10]
     risk_off_pct = 100 - int(cross_asset.get("riskSentimentScore", 34))
     risk_on_pct = int(cross_asset.get("riskSentimentScore", 34))
 
     prompt = f"""You are a Chief Cross-Asset & G10 FX Risk Strategist at an institutional macro hedge fund.
-Write an EXHAUSTIVE, ULTRA-DETAILED institutional analysis explaining WHY global financial markets are currently in the {cross_asset['regime']} regime ({risk_off_pct}% RISK-OFF / {risk_on_pct}% RISK-ON).
+Write an EXHAUSTIVE, ULTRA-DETAILED institutional analysis explaining WHY global financial markets are currently in the {cross_asset['regime']} regime ({risk_off_pct}% RISK-OFF / {risk_on_pct}% RISK-ON), PLUS a Weekly Institutional Playbook.
 Return ONLY valid JSON matching the exact schema below.
 
 CRITICAL DEPTH REQUIREMENT:
@@ -583,9 +732,13 @@ CRITICAL DEPTH REQUIREMENT:
 - "fxRotationPlaybook": Write 7 to 9 detailed sentences explaining exact institutional FX flows across Safe-Havens (USD, CHF, JPY) vs High-Beta cyclical currencies (AUD, NZD, CAD) and European crosses (EUR, GBP), including carry trade unwinds or expansion.
 - "allDrivers": Provide 8 exhaustive, multi-sentence bullet points listing ALL distinct reasons driving the current {cross_asset['regime']} sentiment.
 - "regimeFlipTriggers": Write 5 to 6 detailed sentences specifying the exact VIX, S&P 500, credit spread, and central bank thresholds required to flip the regime.
+- "weeklyPlaybook": Provide a Weekly Institutional Playbook with "theme" (4 sentences), "topSetups" (3 objects with "pair", "direction", "rationale"), and "eventRisks" (4 bullet points on upcoming high-impact calendar risks).
 
 Live Cross-Asset Telemetry:
 {json.dumps(cross_asset, ensure_ascii=False)}
+
+Upcoming High-Impact Calendar Events:
+{json.dumps(high_cal, ensure_ascii=False)}
 
 Live Global Macro & Geopolitical Headlines:
 {json.dumps(top_headlines, ensure_ascii=False)}
@@ -608,7 +761,21 @@ Required JSON Schema:
     "Driver 7...",
     "Driver 8..."
   ],
-  "regimeFlipTriggers": "5-6 detailed sentences..."
+  "regimeFlipTriggers": "5-6 detailed sentences...",
+  "weeklyPlaybook": {{
+    "theme": "4 detailed sentences on the weekly institutional macro theme...",
+    "topSetups": [
+      {{"pair": "EUR/USD", "direction": "SELL", "rationale": "3 detailed sentences..."}},
+      {{"pair": "USD/JPY", "direction": "BUY", "rationale": "3 detailed sentences..."}},
+      {{"pair": "EUR/CHF", "direction": "SELL", "rationale": "3 detailed sentences..."}}
+    ],
+    "eventRisks": [
+      "Event risk 1...",
+      "Event risk 2...",
+      "Event risk 3...",
+      "Event risk 4..."
+    ]
+  }}
 }}"""
 
     body = json.dumps({
@@ -626,7 +793,7 @@ Required JSON Schema:
                     txt = raw["candidates"][0]["content"]["parts"][0]["text"]
                     parsed = json.loads(txt)
                     if isinstance(parsed, dict) and parsed.get("executiveWhy"):
-                        print(f"[OK] Gemini AI deep Risk Regime dossier succeeded via {model}")
+                        print(f"[OK] Gemini AI deep Risk Regime & Weekly Playbook dossier succeeded via {model}")
                         return parsed
             except Exception as exc:
                 err_str = str(exc)
@@ -740,14 +907,17 @@ def load_previous_feed_rates():
 
 
 def build_feed():
-    """Main entry point to assemble and write feed.json with verified macro, official CFTC COT, and deep AI narratives."""
+    """Main entry point to assemble and write feed.json with verified macro, Frankfurter FX, Calendar, COT & Gemini AI."""
     cross_asset = fetch_cross_asset_regime()
     stories = fetch_live_news_wire()
+    fx_rates = fetch_free_frankfurter_fx_rates()
+    calendar_events = fetch_free_economic_calendar()
     models = resolve_gemini_models()
 
     rates_summary = load_previous_feed_rates()
+    hawk_dove_map = compute_hawk_dove_scores(stories, rates_summary)
     ai_output = generate_ai_macro_synthesis(rates_summary, cross_asset, stories, models)
-    ai_risk_analysis = generate_ai_risk_regime_narrative(cross_asset, stories, models)
+    ai_risk_analysis = generate_ai_risk_regime_narrative(cross_asset, stories, models, calendar_events)
     if ai_risk_analysis:
         cross_asset["aiAnalysis"] = ai_risk_analysis
 
@@ -771,6 +941,7 @@ def build_feed():
             "conviction": ai_prof.get("conviction") or ("High Conviction" if abs(final_score - 50) >= 20 else "Moderate Conviction"),
             "stance": ai_prof.get("stance") or ("Hawkish Hold" if final_bias == "BULLISH" else "Dovish Easing"),
             "voteSplit": ai_prof.get("voteSplit") or "Consensus",
+            "hawkDove": hawk_dove_map.get(code, {"score": 0.0, "label": "BALANCED / NEUTRAL", "headlinesScanned": 0}),
             "policy": r["policy"],
             "y2": r["y2"],
             "y10": r["y10"],
@@ -807,8 +978,10 @@ def build_feed():
 
     feed_payload = {
         "updatedAt": datetime.datetime.now(datetime.timezone.utc).isoformat(),
-        "dataSource": "EODHD + Official CFTC 52W API + DBnomics OECD + Gemini AI" if EODHD_API_KEY else "Official CFTC 52W API + DBnomics OECD + Gemini AI",
+        "dataSource": "EODHD + Official CFTC 52W + Frankfurter FX + ForexFactory Calendar + DBnomics + Gemini AI" if EODHD_API_KEY else "Official CFTC 52W + Frankfurter FX + ForexFactory Calendar + DBnomics + Gemini AI",
         "crossAsset": cross_asset,
+        "fxRates": fx_rates,
+        "calendar": calendar_events,
         "profiles": profiles,
         "theses": theses,
         "stories": stories
