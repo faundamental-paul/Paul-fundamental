@@ -77,6 +77,7 @@
         <button data-tab="desk" class="tab-btn px-3 py-1.5 rounded font-semibold bg-blue-600 text-white">DESK</button>
         <button data-tab="statement" class="tab-btn px-3 py-1.5 rounded font-semibold text-slate-400 hover:text-white hover:bg-slate-800/70">POLICY STATEMENT</button>
         <button data-tab="allg8" class="tab-btn px-3 py-1.5 rounded font-semibold text-slate-400 hover:text-white hover:bg-slate-800/70">ALL G8</button>
+        <button data-tab="calendar" class="tab-btn px-3 py-1.5 rounded font-semibold text-slate-400 hover:text-white hover:bg-slate-800/70">CALENDAR</button>
         <button data-tab="risk" class="tab-btn px-3 py-1.5 rounded font-semibold text-slate-400 hover:text-white hover:bg-slate-800/70">RISK REGIME</button>
         <button data-tab="trade" class="tab-btn px-3 py-1.5 rounded font-semibold text-slate-400 hover:text-white hover:bg-slate-800/70">WHAT WE TRADE</button>
       </nav>
@@ -105,6 +106,7 @@
     <section id="view-pair" class="hidden space-y-4"></section>
     <section id="view-statement" class="hidden space-y-4"></section>
     <section id="view-allg8" class="hidden space-y-4"></section>
+    <section id="view-calendar" class="hidden space-y-4"></section>
     <section id="view-risk" class="hidden space-y-4"></section>
     <section id="view-trade" class="hidden space-y-4"></section>
 
@@ -162,6 +164,7 @@
         conviction: 'High Conviction',
         stance: 'Hawkish Hold',
         voteSplit: '11-1 Hold',
+        hawkDove: { score: 6.4, label: 'STRONG HAWKISH', headlinesScanned: 6 },
         nextMeeting: 'Jan 29',
         policy: 3.88,
         y2: 4.10,
@@ -170,6 +173,8 @@
         unemp: 4.2,
         real2y: 1.70,
         cot: {
+          cftcCode: '098662',
+          contractName: 'USD INDEX - ICE FUTURES U.S.',
           netContracts: 19450,
           longContracts: 64800,
           shortContracts: 45350,
@@ -207,6 +212,7 @@
         conviction: 'High Conviction',
         stance: 'Defensive Floor',
         voteSplit: 'Unanimous Hold',
+        hawkDove: { score: -1.4, label: 'BALANCED / NEUTRAL', headlinesScanned: 4 },
         nextMeeting: 'Mar 20',
         policy: 0.25,
         y2: 0.34,
@@ -215,6 +221,8 @@
         unemp: 2.6,
         real2y: -0.36,
         cot: {
+          cftcCode: '092741',
+          contractName: 'SWISS FRANC - CHICAGO MERCANTILE EXCHANGE',
           netContracts: -14200,
           longContracts: 21400,
           shortContracts: 35600,
@@ -252,6 +260,7 @@
         conviction: 'Moderate Conviction',
         stance: 'Gradual Cut',
         voteSplit: '7-2 Hold',
+        hawkDove: { score: 4.8, label: 'LEANING HAWKISH', headlinesScanned: 6 },
         nextMeeting: 'Feb 06',
         policy: 4.50,
         y2: 4.05,
@@ -260,6 +269,8 @@
         unemp: 4.4,
         real2y: 1.55,
         cot: {
+          cftcCode: '096742',
+          contractName: 'BRITISH POUND - CHICAGO MERCANTILE EXCHANGE',
           netContracts: 31200,
           longContracts: 78500,
           shortContracts: 47300,
@@ -297,6 +308,7 @@
         conviction: 'Moderate Conviction',
         stance: 'Neutral Hold',
         voteSplit: 'Unanimous Hold',
+        hawkDove: { score: 1.8, label: 'LEANING HAWKISH', headlinesScanned: 4 },
         nextMeeting: 'Jan 29',
         policy: 3.25,
         y2: 3.02,
@@ -305,6 +317,8 @@
         unemp: 6.5,
         real2y: 1.02,
         cot: {
+          cftcCode: '090741',
+          contractName: 'CANADIAN DOLLAR - CHICAGO MERCANTILE EXCHANGE',
           netContracts: -98400,
           longContracts: 34200,
           shortContracts: 132600,
@@ -342,6 +356,7 @@
         conviction: 'Low Conviction',
         stance: 'Cautious Hold',
         voteSplit: 'Unanimous Hold',
+        hawkDove: { score: 3.6, label: 'LEANING HAWKISH', headlinesScanned: 4 },
         nextMeeting: 'Feb 18',
         policy: 4.10,
         y2: 3.82,
@@ -350,6 +365,8 @@
         unemp: 4.1,
         real2y: 1.02,
         cot: {
+          cftcCode: '232741',
+          contractName: 'AUSTRALIAN DOLLAR - CHICAGO MERCANTILE EXCHANGE',
           netContracts: -36800,
           longContracts: 48900,
           shortContracts: 85700,
@@ -387,6 +404,7 @@
         conviction: 'High Conviction',
         stance: 'Dovish Easing',
         voteSplit: 'Unanimous Cut',
+        hawkDove: { score: -4.1, label: 'LEANING DOVISH', headlinesScanned: 4 },
         nextMeeting: 'Feb 19',
         policy: 3.75,
         y2: 3.35,
@@ -395,6 +413,8 @@
         unemp: 4.8,
         real2y: 1.15,
         cot: {
+          cftcCode: '112741',
+          contractName: 'NZ DOLLAR - CHICAGO MERCANTILE EXCHANGE',
           netContracts: -44200,
           longContracts: 19800,
           shortContracts: 64000,
@@ -432,6 +452,7 @@
         conviction: 'High Conviction',
         stance: 'Dovish Easing',
         voteSplit: 'Unanimous Cut',
+        hawkDove: { score: -5.6, label: 'STRONG DOVISH', headlinesScanned: 6 },
         nextMeeting: 'Jan 30',
         policy: 2.75,
         y2: 2.28,
@@ -440,6 +461,8 @@
         unemp: 6.3,
         real2y: -0.02,
         cot: {
+          cftcCode: '099741',
+          contractName: 'EURO FX - CHICAGO MERCANTILE EXCHANGE',
           netContracts: -68500,
           longContracts: 152400,
           shortContracts: 220900,
@@ -477,6 +500,7 @@
         conviction: 'High Conviction',
         stance: 'Ultra-Gradual',
         voteSplit: '8-1 Hold',
+        hawkDove: { score: -3.2, label: 'LEANING DOVISH', headlinesScanned: 5 },
         nextMeeting: 'Jan 24',
         policy: 0.25,
         y2: 0.62,
@@ -485,6 +509,8 @@
         unemp: 2.5,
         real2y: -1.68,
         cot: {
+          cftcCode: '097741',
+          contractName: 'JAPANESE YEN - CHICAGO MERCANTILE EXCHANGE',
           netContracts: -49600,
           longContracts: 61200,
           shortContracts: 110800,
@@ -582,6 +608,8 @@
       allG8SelectedCcys: [],
       allG8Cat: 'ALL',
       allG8Impact: 'ALL',
+      calCcy: 'ALL',
+      calImpact: 'ALL',
       liveData: null
     };
 
@@ -752,8 +780,9 @@
       const y2DiffBps = Math.round((strongProf.y2 - weakProf.y2) * 100);
       const real2yDiffBps = Math.round((strongProf.real2y - weakProf.real2y) * 100);
       const gate = evaluateInstitutionalGatekeeper(base, quote);
+      const fxInfo = state.liveData?.fxRates?.[`${base}/${quote}`];
 
-      document.getElementById('pair-modal-title').textContent = `${base}/${quote} • ${isBuy ? `BUY ${base}/${quote}` : `SELL ${base}/${quote}`} (${strongCode} STRONGER THAN ${weakCode} BY +${absDiff} PTS)`;
+      document.getElementById('pair-modal-title').textContent = `${base}/${quote}${fxInfo ? ` (${fxInfo.spot})` : ''} • ${isBuy ? `BUY ${base}/${quote}` : `SELL ${base}/${quote}`} (${strongCode} STRONGER THAN ${weakCode} BY +${absDiff} PTS)`;
       document.getElementById('pair-modal-body').innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-2 bg-[#0a0f19] border border-slate-800 rounded-lg p-3 mono text-xs">
           <span>Winner: <strong class="text-emerald-400">${strongCode} (${strongProf.score}/100)</strong> vs <strong class="text-rose-400">${weakCode} (${weakProf.score}/100)</strong></span>
@@ -777,9 +806,9 @@
             <div class="text-[9px] text-slate-500">${strongCode} ${strongProf.real2y >= 0 ? '+' : ''}${strongProf.real2y.toFixed(2)}% vs ${weakCode} ${weakProf.real2y >= 0 ? '+' : ''}${weakProf.real2y.toFixed(2)}%</div>
           </div>
           <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-2.5">
-            <div class="text-[9px] text-slate-400">MACRO & REGIME</div>
-            <div class="font-bold text-white">${ca.regime}</div>
-            <div class="text-[9px] text-slate-500">VIX ${ca.vix.toFixed(1)} • Unemp ${strongProf.unemp.toFixed(1)}% vs ${weakProf.unemp.toFixed(1)}%</div>
+            <div class="text-[9px] text-slate-400">${fxInfo ? 'ECB SPOT & 1W %' : 'MACRO & REGIME'}</div>
+            <div class="font-bold text-white">${fxInfo ? `${fxInfo.spot} (${fxInfo.chg1wPct >= 0 ? '+' : ''}${fxInfo.chg1wPct}%)` : ca.regime}</div>
+            <div class="text-[9px] text-slate-500">${fxInfo ? `1D: ${fxInfo.chg1dPct >= 0 ? '+' : ''}${fxInfo.chg1dPct}% • 1M: ${fxInfo.chg1mPct >= 0 ? '+' : ''}${fxInfo.chg1mPct}%` : `VIX ${ca.vix.toFixed(1)} • Unemp ${strongProf.unemp.toFixed(1)}% vs ${weakProf.unemp.toFixed(1)}%`}</div>
           </div>
         </div>
 
@@ -891,6 +920,8 @@
     function renderDeskView() {
       const code = state.selected[0] || 'USD';
       const p = getProfile(code);
+      const hd = p.hawkDove || { score: 0.0, label: 'BALANCED / NEUTRAL', headlinesScanned: 0 };
+      const hdPct = Math.max(2, Math.min(98, Math.round(((Number(hd.score) + 10) / 20) * 100)));
       const rb = p.readabilityBrief || {
         whatCentralBankIsDoing: `${p.bank} is maintaining a ${p.stance} stance with policy rates at ${p.policy.toFixed(2)}% (${p.voteSplit}), balancing inflation control against domestic growth momentum.`,
         whyItMovesCurrency: `With 2Y yields at ${p.y2.toFixed(2)}% and inflation-adjusted real 2Y yields at ${p.real2y >= 0 ? '+' : ''}${p.real2y.toFixed(2)}%, cross-border capital flows reprice ${code} relative to G8 peers whenever rate expectations shift.`,
@@ -925,13 +956,26 @@
 
           <div class="lg:col-span-6 bg-[#0e1420] border border-slate-800/90 rounded-lg p-4 space-y-3">
             <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-              <span class="text-xs font-bold text-blue-400 mono">CROSS-ASSET SENSITIVITY & POLICY VOTE (${code})</span>
+              <span class="text-xs font-bold text-blue-400 mono">SPEECH HAWK-DOVE METER & CORRELATIONS (${code})</span>
               <span class="text-[10px] text-slate-400 mono">${p.bank}</span>
             </div>
-            <div class="grid grid-cols-2 gap-2.5 mono text-xs">
-              <div class="bg-[#0a0f19] border border-slate-800 rounded p-3"><div class="text-[10px] text-slate-400">VOTE SPLIT</div><div class="font-bold text-white mt-0.5">${p.voteSplit}</div></div>
-              <div class="bg-[#0a0f19] border border-slate-800 rounded p-3"><div class="text-[10px] text-slate-400">CONVICTION</div><div class="font-bold text-blue-300 mt-0.5">${p.conviction}</div></div>
+
+            <!-- CENTRAL BANK SPEECH HAWK-DOVE METER -->
+            <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3 space-y-1.5 mono">
+              <div class="flex items-center justify-between text-[10px] font-bold">
+                <span class="text-rose-400">-10 DOVISH</span>
+                <span class="text-white">SPEECH METER: ${Number(hd.score) >= 0 ? '+' : ''}${Number(hd.score).toFixed(1)} (${hd.label})</span>
+                <span class="text-emerald-400">+10 HAWKISH</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-gradient-to-r from-rose-500/40 via-amber-400/40 to-emerald-500/40 relative border border-slate-700">
+                <div style="left: calc(${hdPct}% - 5px)" class="w-2.5 h-2.5 rounded-full bg-white shadow absolute top-0"></div>
+              </div>
+              <div class="flex justify-between text-[9px] text-slate-500">
+                <span>Vote: ${p.voteSplit}</span>
+                <span>Conviction: ${p.conviction}</span>
+              </div>
             </div>
+
             <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3 space-y-1.5 mono">
               <div class="text-[10px] font-bold text-slate-400">CROSS-ASSET CORRELATIONS (${code})</div>
               <div class="grid grid-cols-4 gap-1.5 text-center text-xs">
@@ -949,9 +993,12 @@
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
             <div>
               <span class="text-xs font-bold text-blue-400 mono">CFTC COMMITMENTS OF TRADERS (COT) • INSTITUTIONAL FUTURES POSITIONING (${code})</span>
-              <span class="block text-[10px] text-slate-400 mono">Non-Commercial & Leveraged Funds Net Exposure, Weekly Flow & 52-Week Crowding Index</span>
+              <span class="block text-[10px] text-slate-400 mono">${cot.cftcCode ? `Official CFTC Code: ${cot.cftcCode} • ${cot.contractName || ''} ${cot.reportDate ? `• Report: ${cot.reportDate}` : ''}` : 'Non-Commercial & Leveraged Funds Net Exposure, Weekly Flow & 52-Week Crowding Index'}</span>
             </div>
-            <span class="px-2.5 py-0.5 rounded border text-[10px] font-bold mono ${cotBadge}">${cot.signal || 'NEUTRAL'} • ${cot.percentile52w}TH PERCENTILE</span>
+            <div class="flex items-center gap-2">
+              <a href="https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-blue-300 border border-slate-700 text-[10px] font-bold mono">Verify CFTC.gov ↗</a>
+              <span class="px-2.5 py-0.5 rounded border text-[10px] font-bold mono ${cotBadge}">${cot.signal || 'NEUTRAL'} • ${cot.percentile52w}TH PERCENTILE</span>
+            </div>
           </div>
 
           <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mono">
@@ -1035,20 +1082,19 @@
       const isBuy = diff >= 0;
       const strongCode = isBuy ? base : quote;
       const weakCode = isBuy ? quote : base;
-      const strong = isBuy ? b : q;
-      const weak = isBuy ? q : b;
       const gate = evaluateInstitutionalGatekeeper(base, quote);
       const y2Spread = Math.round((b.y2 - q.y2) * 100);
       const realSpread = Math.round((b.real2y - q.real2y) * 100);
       const bCot = b.cot || { netContracts: 0, percentile52w: 50, signal: 'NEUTRAL', summary: '' };
       const qCot = q.cot || { netContracts: 0, percentile52w: 50, signal: 'NEUTRAL', summary: '' };
+      const fxInfo = state.liveData?.fxRates?.[`${base}/${quote}`];
 
       document.getElementById('view-pair').innerHTML = `
         <div class="bg-[#0e1420] border border-blue-500/40 rounded-lg p-4 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
             <div>
               <span class="text-[10px] font-bold text-blue-400 mono">INSTITUTIONAL G8 PAIR DIVERGENCE & GATEKEEPER ENGINE</span>
-              <h2 class="text-lg font-bold text-white mono">${base}/${quote} • ${isBuy ? `BUY ${base}/${quote}` : `SELL ${base}/${quote}`} (${strongCode} +${Math.abs(diff)} PTS OVER ${weakCode})</h2>
+              <h2 class="text-lg font-bold text-white mono">${base}/${quote}${fxInfo ? ` • SPOT ${fxInfo.spot} (${fxInfo.chg1wPct >= 0 ? '+' : ''}${fxInfo.chg1wPct}% 1W)` : ''} • ${isBuy ? `BUY ${base}/${quote}` : `SELL ${base}/${quote}`} (${strongCode} +${Math.abs(diff)} PTS OVER ${weakCode})</h2>
             </div>
             <div class="flex items-center gap-2 mono text-xs">
               <span class="px-2.5 py-1 rounded border font-bold ${gate.verdictBadge}">${gate.verdict} (${gate.passed}/${gate.total})</span>
@@ -1112,6 +1158,7 @@
     function renderStatementView() {
       const code = state.selected[0] || 'USD';
       const p = getProfile(code);
+      const hd = p.hawkDove || { score: 0.0, label: 'BALANCED / NEUTRAL' };
       const rb = p.readabilityBrief || {
         whatCentralBankIsDoing: `${p.bank} is maintaining a ${p.stance} stance with policy rates at ${p.policy.toFixed(2)}% (${p.voteSplit}).`,
         whyItMovesCurrency: `With 2Y yields at ${p.y2.toFixed(2)}% and real 2Y yields at ${p.real2y >= 0 ? '+' : ''}${p.real2y.toFixed(2)}%, cross-border capital flows reprice ${code} against G8 peers.`,
@@ -1125,7 +1172,8 @@
               <div class="text-[11px] text-blue-400 font-bold mono">CENTRAL BANK MONETARY POLICY STATEMENT & FORWARD GUIDANCE</div>
               <h2 class="text-lg font-bold text-white mono">${p.bank.toUpperCase()} (${code}) • ${p.stance.toUpperCase()}</h2>
             </div>
-            <div class="flex items-center gap-2 mono text-xs">
+            <div class="flex flex-wrap items-center gap-2 mono text-xs">
+              <span class="px-2.5 py-1 rounded bg-[#0a0f19] border border-slate-700 text-slate-300">Speech Meter: <strong class="text-white">${Number(hd.score) >= 0 ? '+' : ''}${Number(hd.score).toFixed(1)} (${hd.label})</strong></span>
               <span class="px-2.5 py-1 rounded bg-[#0a0f19] border border-slate-700 text-slate-300">Rate: <strong class="text-white">${p.policy.toFixed(2)}%</strong> • Vote: <strong class="text-blue-300">${p.voteSplit}</strong></span>
               <span class="px-2.5 py-1 rounded border font-bold ${biasBadge(p.bias)}">${p.bias}</span>
             </div>
@@ -1247,6 +1295,101 @@
       });
     }
 
+    function renderCalendarView() {
+      const rawCal = Array.isArray(state.liveData?.calendar) && state.liveData.calendar.length
+        ? state.liveData.calendar
+        : [
+            { currency: 'EUR', title: 'ECB Main Refinancing Rate & Monetary Policy Statement', date: 'Dec 17', time: '13:15 UTC', impact: 'HIGH', forecast: '2.50%', previous: '2.50%', actual: 'Pending' },
+            { currency: 'GBP', title: 'BoE Official Bank Rate & MPC Vote Split', date: 'Dec 17', time: '12:00 UTC', impact: 'HIGH', forecast: '4.25%', previous: '4.00%', actual: 'Pending' },
+            { currency: 'JPY', title: 'BoJ Policy Rate & Outlook Report', date: 'Dec 18', time: '03:00 UTC', impact: 'HIGH', forecast: '1.50%', previous: '1.25%', actual: 'Pending' },
+            { currency: 'USD', title: 'US Core PCE Price Index YoY', date: 'Dec 18', time: '13:30 UTC', impact: 'HIGH', forecast: '3.3%', previous: '3.3%', actual: 'Pending' }
+          ];
+
+      const filtered = rawCal.filter(ev => {
+        const cOk = state.calCcy === 'ALL' || ev.currency === state.calCcy;
+        const iOk = state.calImpact === 'ALL' || ev.impact === state.calImpact;
+        return cOk && iOk;
+      });
+
+      document.getElementById('view-calendar').innerHTML = `
+        <div class="bg-[#0e1420] border border-slate-800/90 rounded-lg p-4 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+            <div>
+              <div class="text-[11px] text-blue-400 font-bold mono">FOREX FACTORY LIVE G8 ECONOMIC CALENDAR • THIS WEEK & NEXT WEEK</div>
+              <h2 class="text-lg font-bold text-white mono">UPCOMING G8 MACRO RELEASES (${filtered.length} EVENTS)</h2>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 text-[11px] mono">
+              ${['ALL', 'HIGH', 'MEDIUM', 'LOW'].map(imp => `
+                <button data-cal-imp="${imp}" class="cal-imp-btn px-2.5 py-1 rounded border ${state.calImpact === imp ? 'bg-blue-600 text-white border-blue-400' : 'bg-[#0a0f19] text-slate-300 border-slate-800'}">${imp}</button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] mono">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-slate-400 mr-1">Filter Currency:</span>
+              ${['ALL', ...G8].map(c => `
+                <button data-cal-ccy="${c}" class="cal-ccy-btn px-2 py-0.5 rounded border ${state.calCcy === c ? 'bg-blue-600 text-white border-blue-400' : 'bg-[#0a0f19] text-slate-400 border-slate-800'}">${c}</button>
+              `).join('')}
+            </div>
+            <a href="https://www.forexfactory.com/calendar" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-blue-300 border border-slate-700">Open ForexFactory.com ↗</a>
+          </div>
+
+          <div class="overflow-x-auto bg-[#0a0f19] border border-slate-800 rounded-lg">
+            <table class="w-full text-left text-xs mono">
+              <thead class="text-slate-400 border-b border-slate-800 bg-[#0b101b]">
+                <tr>
+                  <th class="py-2.5 px-3">DATE</th>
+                  <th class="py-2.5 px-3">TIME</th>
+                  <th class="py-2.5 px-3">CCY</th>
+                  <th class="py-2.5 px-3">IMPACT</th>
+                  <th class="py-2.5 px-3">EVENT</th>
+                  <th class="py-2.5 px-3">ACTUAL</th>
+                  <th class="py-2.5 px-3">FORECAST</th>
+                  <th class="py-2.5 px-3">PREVIOUS</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800/70">
+                ${filtered.map(ev => {
+                  const impFolder = ev.impact === 'HIGH'
+                    ? 'bg-rose-500/20 text-rose-400 border-rose-500/40'
+                    : ev.impact === 'MEDIUM'
+                      ? 'bg-orange-500/20 text-orange-300 border-orange-500/40'
+                      : 'bg-yellow-500/15 text-yellow-300 border-yellow-500/30';
+                  const hasActual = ev.actual && ev.actual !== 'Pending' && ev.actual !== '—';
+                  return `
+                    <tr class="hover:bg-slate-800/50 transition">
+                      <td class="py-2.5 px-3 text-slate-300 font-semibold">${ev.date}</td>
+                      <td class="py-2.5 px-3 text-slate-400">${ev.time}</td>
+                      <td class="py-2.5 px-3 font-bold text-white">${ev.currency}</td>
+                      <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded border text-[10px] font-bold ${impFolder}">${ev.impact}</span></td>
+                      <td class="py-2.5 px-3 text-slate-100 font-sans font-medium">${ev.title}</td>
+                      <td class="py-2.5 px-3 font-bold ${hasActual ? 'text-emerald-400' : 'text-slate-500'}">${ev.actual}</td>
+                      <td class="py-2.5 px-3 text-blue-300">${ev.forecast}</td>
+                      <td class="py-2.5 px-3 text-slate-400">${ev.previous}</td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      document.querySelectorAll('.cal-imp-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.calImpact = btn.dataset.calImp;
+          renderCalendarView();
+        });
+      });
+      document.querySelectorAll('.cal-ccy-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.calCcy = btn.dataset.calCcy;
+          renderCalendarView();
+        });
+      });
+    }
+
     function renderRiskView() {
       const ca = getCrossAsset();
       const riskOnPct = Number(ca.riskSentimentScore || 34);
@@ -1331,6 +1474,22 @@
     }
 
     function renderTradeView() {
+      const ca = getCrossAsset();
+      const playbook = ca.aiAnalysis?.weeklyPlaybook || {
+        theme: 'Central bank divergence remains the primary G8 FX catalyst as the Federal Reserve and Bank of England maintain restrictive rate posture while the ECB and RBNZ ease aggressively.',
+        topSetups: [
+          { pair: 'USD/JPY', direction: 'BUY', rationale: 'Wide +348 bps 2Y Treasury spread over JGBs and deeply negative Japanese real yields (-1.68%) sustain institutional carry inflows.' },
+          { pair: 'EUR/USD', direction: 'SELL', rationale: 'German industrial contraction, -182 bps 2Y spread disadvantage, and consecutive ECB rate cuts anchor EUR downside.' },
+          { pair: 'EUR/CHF', direction: 'SELL', rationale: 'SNB zero-bound policy floor and Switzerland current account surplus contrast with consecutive ECB easing.' }
+        ],
+        eventRisks: [
+          'Federal Reserve FOMC Rate Guidance & Core PCE Inflation Prints',
+          'ECB Monetary Policy Decision & Eurozone Flash PMI Releases',
+          'Bank of England Services CPI & MPC Vote Split',
+          'Bank of Japan Policy Rate Decision & Shunto Wage Signals'
+        ]
+      };
+
       const pairsPool = STANDARD_G8_PAIRS.map(([baseCode, quoteCode]) => {
         const b = getProfile(baseCode);
         const q = getProfile(quoteCode);
@@ -1353,6 +1512,7 @@
       const topCalls = pairsPool.slice(0, 3);
       const feat = topCalls[0];
       const featGate = evaluateInstitutionalGatekeeper(feat.base, feat.quote);
+      const fxRatesMap = state.liveData?.fxRates || {};
 
       const all28Screener = STANDARD_G8_PAIRS.map(([bCode, qCode]) => {
         const bp = getProfile(bCode);
@@ -1361,6 +1521,7 @@
         const y2Bps = Math.round((bp.y2 - qp.y2) * 100);
         const realBps = Math.round(((bp.y2 - bp.cpi) - (qp.y2 - qp.cpi)) * 100);
         const gCheck = evaluateInstitutionalGatekeeper(bCode, qCode);
+        const fx = fxRatesMap[`${bCode}/${qCode}`];
         let sig = 'CLEAN TREND';
         if (bp.bias === qp.bias && (bp.bias === 'BULLISH' || bp.bias === 'BEARISH')) sig = 'CHOP / AVOID';
         else if (gCheck.passed >= 6 && Math.abs(scDiff) >= 34) sig = 'A+ PRIME';
@@ -1369,6 +1530,7 @@
           pair: `${bCode}/${qCode}`,
           base: bCode,
           quote: qCode,
+          spotText: fx ? `${fx.spot} (${fx.chg1wPct >= 0 ? '+' : ''}${fx.chg1wPct}% 1W)` : '—',
           dir: scDiff >= 0 ? `BUY ${bCode}/${qCode}` : `SELL ${bCode}/${qCode}`,
           absDiff: Math.abs(scDiff),
           scDiff,
@@ -1384,10 +1546,36 @@
         <div class="bg-[#0e1420] border border-slate-800/90 rounded-lg p-4 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
             <div>
-              <div class="text-[11px] text-emerald-400 font-bold mono">INSTITUTIONAL G8 CONVICTION PLAYBOOK</div>
-              <h2 class="text-lg font-bold text-white mono">WHAT WE TRADE TODAY • TOP DIVERGENCE CALLS</h2>
+              <div class="text-[11px] text-emerald-400 font-bold mono">INSTITUTIONAL G8 CONVICTION PLAYBOOK & LIVE SPOT MATRIX</div>
+              <h2 class="text-lg font-bold text-white mono">WHAT WE TRADE TODAY • TOP DIVERGENCE CALLS & WEEKLY PLAYBOOK</h2>
             </div>
             <span class="px-2.5 py-1 rounded bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 text-xs font-bold mono">${featGate.verdict}</span>
+          </div>
+
+          <!-- WEEKLY INSTITUTIONAL PLAYBOOK -->
+          <div class="bg-[#0a0f19] border border-emerald-500/35 rounded-xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-emerald-400 mono">WEEKLY INSTITUTIONAL PLAYBOOK & TOP 3 SETUPS</span>
+              <span class="text-[10px] text-slate-400 mono">AI Strategy Desk Synthesis</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${playbook.theme}</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+              ${(playbook.topSetups || []).map((st, idx) => `
+                <div class="bg-[#0e1420] border border-slate-800 rounded-lg p-3 space-y-1.5">
+                  <div class="flex items-center justify-between font-bold mono">
+                    <span class="text-white">#${idx + 1} ${st.pair}</span>
+                    <span class="px-2 py-0.5 rounded text-[10px] ${st.direction === 'BUY' ? 'bg-emerald-500/20 text-emerald-400' : 'bg-rose-500/20 text-rose-400'}">${st.direction}</span>
+                  </div>
+                  <p class="text-slate-300 leading-relaxed">${st.rationale}</p>
+                </div>
+              `).join('')}
+            </div>
+            <div class="pt-2 border-t border-slate-800">
+              <div class="text-[10px] font-bold text-amber-300 mono mb-1">KEY WEEKLY EVENT RISKS TO MONITOR</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-slate-300">
+                ${(playbook.eventRisks || []).map(er => `<div class="flex items-start gap-1.5"><span class="text-amber-300">▸</span><span>${er}</span></div>`).join('')}
+              </div>
+            </div>
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 bg-[#0a0f19] border border-blue-500/40 rounded-xl p-4">
@@ -1423,7 +1611,7 @@
           <div class="bg-[#0a0f19] border border-slate-800 rounded-xl p-4 space-y-3 overflow-x-auto">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <div class="text-xs font-bold text-blue-400 mono">ALL 28 G8 PAIRS SCREENER MATRIX</div>
+                <div class="text-xs font-bold text-blue-400 mono">ALL 28 G8 PAIRS SCREENER MATRIX (WITH OFFICIAL ECB SPOT & 1W %)</div>
                 <div class="text-[11px] text-slate-400">Click any pair row to inspect its validation checklist and macro case</div>
               </div>
               <span class="text-[10px] text-slate-400 mono">Sorted by Score Divergence</span>
@@ -1432,6 +1620,7 @@
               <thead class="text-slate-400 border-b border-slate-800">
                 <tr>
                   <th class="py-2 px-2.5">PAIR</th>
+                  <th class="py-2 px-2.5">ECB SPOT (1W %)</th>
                   <th class="py-2 px-2.5">DIRECTION</th>
                   <th class="py-2 px-2.5">SCORE SPREAD</th>
                   <th class="py-2 px-2.5">2Y NOMINAL SPREAD</th>
@@ -1450,6 +1639,7 @@
                   return `
                     <tr data-case-b="${row.base}" data-case-q="${row.quote}" class="open-pair-case-btn cursor-pointer hover:bg-slate-800/60 transition">
                       <td class="py-2 px-2.5 font-bold text-white">${row.pair}</td>
+                      <td class="py-2 px-2.5 text-slate-300">${row.spotText}</td>
                       <td class="py-2 px-2.5 font-bold ${row.scDiff >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${row.dir}</td>
                       <td class="py-2 px-2.5 text-slate-200">${row.scDiff >= 0 ? '+' : ''}${row.scDiff} pts</td>
                       <td class="py-2 px-2.5 ${row.y2Bps >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${row.y2Bps >= 0 ? '+' : ''}${row.y2Bps} bps</td>
@@ -1535,7 +1725,7 @@
           : 'tab-btn px-3 py-1.5 rounded font-semibold text-slate-400 hover:text-white hover:bg-slate-800/70';
       });
 
-      const views = ['desk', 'pair', 'statement', 'allg8', 'risk', 'trade'];
+      const views = ['desk', 'pair', 'statement', 'allg8', 'calendar', 'risk', 'trade'];
       views.forEach(v => document.getElementById(`view-${v}`)?.classList.add('hidden'));
 
       if (state.activeTab === 'desk') {
@@ -1550,6 +1740,7 @@
         document.getElementById(`view-${state.activeTab}`)?.classList.remove('hidden');
         if (state.activeTab === 'statement') renderStatementView();
         if (state.activeTab === 'allg8') renderAllG8View();
+        if (state.activeTab === 'calendar') renderCalendarView();
         if (state.activeTab === 'risk') renderRiskView();
         if (state.activeTab === 'trade') renderTradeView();
       }
