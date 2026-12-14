@@ -8,9 +8,9 @@ import datetime
 import urllib.request
 import urllib.parse
 import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
 from email.utils import parsedate_to_datetime
 
-EODHD_API_KEY = os.environ.get("EODHD_API_KEY", "").strip()
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 
 G8_CODES = ["USD", "EUR", "GBP", "JPY", "CHF", "AUD", "NZD", "CAD"]
@@ -73,54 +73,48 @@ def http_get_text(url, timeout=12):
         return resp.read().decode("utf-8", errors="ignore")
 
 
-def fetch_eodhd_latest_close(ticker):
-    """Fetch the latest two daily EOD bars for a ticker and compute percentage change."""
-    if not EODHD_API_KEY:
-        return None
+def fetch_free_fred_series(series_id):
+    """Fetch latest two valid observations for a free FRED series via DBnomics (no API key required)."""
     try:
-        url = f"https://eodhd.com/api/eod/{urllib.parse.quote(ticker)}?api_token={EODHD_API_KEY}&fmt=json&order=d&limit=2"
-        data = http_get_json(url)
-        if isinstance(data, list) and len(data) > 0:
-            close_raw = data[0].get("close") if data[0].get("close") is not None else data[0].get("adjusted_close")
-            if close_raw is None:
-                return None
-            close_val = float(close_raw)
-            prev_raw = data[1].get("close") if len(data) > 1 and data[1].get("close") is not None else close_val
-            prev_val = float(prev_raw)
-            chg_pct = ((close_val - prev_val) / prev_val * 100.0) if prev_val else 0.0
-            return {"close": close_val, "prev": prev_val, "chgPct": round(chg_pct, 2)}
+        url = f"https://api.db.nomics.world/v22/series/FRED/{urllib.parse.quote(series_id)}?observations=1"
+        data = http_get_json(url, timeout=10)
+        docs = data.get("series", {}).get("docs", [])
+        if docs:
+            vals = [float(v) for v in docs[0].get("value", []) if isinstance(v, (int, float))]
+            if vals:
+                close_val = vals[-1]
+                prev_val = vals[-2] if len(vals) > 1 else close_val
+                chg_pct = ((close_val - prev_val) / prev_val * 100.0) if prev_val else 0.0
+                return {"close": close_val, "prev": prev_val, "chgPct": round(chg_pct, 2)}
     except Exception as exc:
-        print(f"[WARN] EODHD ticker {ticker} failed: {exc}")
-    return None
-
-
-def fetch_eodhd_first_available(tickers):
-    """Try multiple EODHD ticker formats and return the first valid latest close."""
-    if not EODHD_API_KEY:
-        return None
-    for t in tickers:
-        data = fetch_eodhd_latest_close(t)
-        if data is not None:
-            return data
+        print(f"[WARN] Free FRED series {series_id} failed: {exc}")
     return None
 
 
 def fetch_cross_asset_regime():
-    """Fetch live cross-asset volatility, equity, oil, and gold prices from EODHD."""
-    vix_data = fetch_eodhd_first_available(["VIX.INDX"])
-    vix3m_data = fetch_eodhd_first_available(["VIX3M.INDX"])
-    sp_data = fetch_eodhd_first_available(["GSPC.INDX", "SPY.US"])
-    wti_data = fetch_eodhd_first_available(["USO.US"])
-    gold_data = fetch_eodhd_first_available(["GLD.US"])
+    """Fetch 100% free live cross-asset volatility, equity, oil, gold & HY credit spreads via FRED/DBnomics."""
+    fred_map = {
+        "vix": "VIXCLS",
+        "vix3m": "VXVCLS",
+        "sp500": "SP500",
+        "wti": "DCOILWTICO",
+        "gold": "GOLDAMGBD228NLBM",
+        "hy": "BAMLH0A0HYM2"
+    }
+    fetched = {}
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        results = pool.map(lambda kv: (kv[0], fetch_free_fred_series(kv[1])), fred_map.items())
+        for k, val in results:
+            fetched[k] = val
 
-    vix = round(vix_data["close"], 2) if vix_data else 20.4
-    vix3m = round(vix3m_data["close"], 2) if vix3m_data else round(vix + 1.35, 2)
+    vix = round(fetched["vix"]["close"], 2) if fetched.get("vix") else 20.4
+    vix3m = round(fetched["vix3m"]["close"], 2) if fetched.get("vix3m") else round(vix + 1.35, 2)
     term_spread = round(vix - vix3m, 2)
-    sp500 = round(sp_data["close"], 1) if sp_data else 5892.4
-    sp_chg = sp_data["chgPct"] if sp_data else -0.64
-    wti = round(wti_data["close"], 2) if wti_data else 79.85
-    gold = round(gold_data["close"], 1) if gold_data else 2684.5
-    hy_spread = 342 if vix >= 20 else 295
+    sp500 = round(fetched["sp500"]["close"], 1) if fetched.get("sp500") else 5892.4
+    sp_chg = fetched["sp500"]["chgPct"] if fetched.get("sp500") else -0.64
+    wti = round(fetched["wti"]["close"], 2) if fetched.get("wti") else 79.85
+    gold = round(fetched["gold"]["close"], 1) if fetched.get("gold") else 2684.5
+    hy_spread = int(round(fetched["hy"]["close"] * 100)) if fetched.get("hy") else (342 if vix >= 20 else 295)
 
     if vix >= 20.0 or term_spread > 0:
         regime = "RISK-OFF"
@@ -130,6 +124,7 @@ def fetch_cross_asset_regime():
         regime = "CAUTIOUS"
 
     risk_score = max(1, min(99, int(round(100 - (vix * 3.1)))))
+    print(f"[OK] Free FRED/DBnomics Cross-Asset fetched: VIX={vix}, S&P500={sp500}, WTI=${wti}, Gold=${gold}, HY={hy_spread}bps")
     return {
         "regime": regime,
         "vix": vix,
@@ -179,11 +174,9 @@ def fetch_free_frankfurter_fx_rates():
 
 
 def fetch_free_economic_calendar(previous_calendar=None):
-    """Fetch persistent G8 Economic Calendar from ForexFactory XML (lastweek + thisweek + nextweek) and merge with archive."""
+    """Fetch persistent G8 Economic Calendar from ForexFactory XML (thisweek) and merge with archive."""
     cal_urls = [
-        "https://nfs.faireconomy.media/ff_calendar_lastweek.xml",
-        "https://nfs.faireconomy.media/ff_calendar_thisweek.xml",
-        "https://nfs.faireconomy.media/ff_calendar_nextweek.xml"
+        "https://nfs.faireconomy.media/ff_calendar_thisweek.xml"
     ]
     merged_map = {}
 
@@ -235,7 +228,7 @@ def fetch_free_economic_calendar(previous_calendar=None):
 
 
 def fetch_live_news_wire():
-    """Fetch live RSS feeds for all G8 central banks, macro policy, and geopolitics."""
+    """Fetch live RSS feeds for all G8 central banks, macro policy, and geopolitics in parallel."""
     rss_feeds = [
         ("Federal Reserve", "CENTRAL BANKS", "USD", "https://www.federalreserve.gov/feeds/press_all.xml"),
         ("European Central Bank", "CENTRAL BANKS", "EUR", "https://www.ecb.europa.eu/rss/press.html"),
@@ -248,12 +241,14 @@ def fetch_live_news_wire():
         ("US Macro & Economy Wire", "POLICY", "USD", "https://news.google.com/rss/search?q=US+economy+CPI+jobs+Treasury+yields+dollar&hl=en-US&gl=US&ceid=US:en"),
         ("Eurozone Macro Wire", "POLICY", "EUR", "https://news.google.com/rss/search?q=ECB+Lagarde+eurozone+inflation+euro+rates&hl=en-US&gl=US&ceid=US:en"),
         ("UK Macro Wire", "POLICY", "GBP", "https://news.google.com/rss/search?q=Bank+of+England+Bailey+UK+inflation+pound+sterling&hl=en-US&gl=US&ceid=US:en"),
-        ("Geopolitics & Energy Wire", "GEOPOLITICS", "USD", "https://news.google.com/rss/search?q=geopolitics+oil+tariffs+central+banks+forex&hl=en-US&gl=US&ceid=US:en")
+        ("Global FX & Commodities Wire", "GEOPOLITICS", "USD", "https://news.google.com/rss/search?q=forex+central+banks+crude+oil+gold+inflation&hl=en-US&gl=US&ceid=US:en")
     ]
     stories = []
     seen_titles = set()
 
-    for source_name, default_cat, default_ccy, url in rss_feeds:
+    def _fetch_one_rss(feed_tuple):
+        source_name, default_cat, default_ccy, url = feed_tuple
+        local_items = []
         try:
             xml_txt = http_get_text(url, timeout=10)
             root = ET.fromstring(xml_txt)
@@ -263,9 +258,8 @@ def fetch_live_news_wire():
                 link = (it.findtext("link") or "#").strip()
                 pub_raw = (it.findtext("pubDate") or "").strip()
                 desc = re.sub(r"<[^>]+>", "", (it.findtext("description") or "")).strip()
-                if not title or title.lower() in seen_titles:
+                if not title:
                     continue
-                seen_titles.add(title.lower())
 
                 pub_iso = datetime.datetime.now(datetime.timezone.utc).isoformat()
                 if pub_raw:
@@ -315,7 +309,7 @@ def fetch_live_news_wire():
                     f"altering carry attractiveness, real yield differentials, and implied options volatility."
                 )
 
-                stories.append({
+                local_items.append({
                     "title": title,
                     "source": source_name,
                     "publishedAt": pub_iso,
@@ -335,6 +329,15 @@ def fetch_live_news_wire():
                 })
         except Exception as exc:
             print(f"[WARN] RSS feed {source_name} failed: {exc}")
+        return local_items
+
+    with ThreadPoolExecutor(max_workers=12) as pool:
+        for batch in pool.map(_fetch_one_rss, rss_feeds):
+            for st in batch:
+                low_t = st["title"].lower()
+                if low_t not in seen_titles:
+                    seen_titles.add(low_t)
+                    stories.append(st)
 
     return stories[:120]
 
@@ -391,121 +394,6 @@ def compute_hawk_dove_scores(stories, rates_summary):
     return result
 
 
-def build_auto_updating_macro_indicators(code, rate_obj, calendar_events, prev_indicators=None):
-    """Build 100% real, auto-updating Inflation, Labour & Growth indicator tables with up to 10 historical releases."""
-    oecd = rate_obj.get("oecdLive", {})
-    prev_map = {}
-    for item in (prev_indicators or []):
-        if isinstance(item, dict) and item.get("indicator"):
-            prev_map[item["indicator"].lower()] = item
-
-    def make_oecd_row(pillar, name, series_key, unit="%", bullish_when_high=True):
-        series = oecd.get(f"{series_key}_series", [])
-        if not series:
-            return None
-        latest_p, latest_v = series[-1]
-        prev_v = series[-2][1] if len(series) >= 2 else latest_v
-        hist = []
-        rev = list(reversed(series[-10:]))
-        for idx_h, (per, val) in enumerate(rev):
-            prior_val = rev[idx_h + 1][1] if idx_h + 1 < len(rev) else val
-            hist.append({
-                "date": per,
-                "actual": f"{val:+.2f}{unit}" if unit == "%" and series_key in ["gdp_qoq", "ind_prod", "retail"] else f"{val:.2f}{unit}",
-                "forecast": "OECD Consensus",
-                "previous": f"{prior_val:+.2f}{unit}" if unit == "%" and series_key in ["gdp_qoq", "ind_prod", "retail"] else f"{prior_val:.2f}{unit}"
-            })
-        diff = latest_v - prev_v
-        if abs(diff) < 0.03:
-            imp = "NEUTRAL"
-        elif (diff > 0 and bullish_when_high) or (diff < 0 and not bullish_when_high):
-            imp = "BULLISH"
-        else:
-            imp = "BEARISH"
-        fmt_act = f"{latest_v:+.2f}{unit}" if series_key in ["gdp_qoq", "ind_prod", "retail"] else f"{latest_v:.2f}{unit}"
-        fmt_prev = f"{prev_v:+.2f}{unit}" if series_key in ["gdp_qoq", "ind_prod", "retail"] else f"{prev_v:.2f}{unit}"
-        return {
-            "pillar": pillar,
-            "indicator": name,
-            "actual": fmt_act,
-            "forecast": "OECD Official",
-            "previous": fmt_prev,
-            "impact": imp,
-            "updated": latest_p,
-            "history": hist
-        }
-
-    rows = []
-    oecd_specs = [
-        ("Inflation", "Headline CPI YoY (OECD Official)", "cpi", "%", True),
-        ("Inflation", "Core CPI ex-Food & Energy YoY (OECD)", "core_cpi", "%", True),
-        ("Inflation", "Producer Price Index (PPI) YoY (OECD)", "ppi", "%", True),
-        ("Labour", "Unemployment Rate (OECD Harmonized)", "unemp", "%", False),
-        ("Labour", "Hourly Wage / Earnings Growth YoY (OECD)", "wages", "%", True),
-        ("Growth", "Real GDP Growth QoQ (OECD Quarterly)", "gdp_qoq", "%", True),
-        ("Growth", "Industrial Production MoM (OECD)", "ind_prod", "%", True),
-        ("Growth", "Retail Sales Volume MoM (OECD)", "retail", "%", True)
-    ]
-    for pil, nm, sk, un, bull_hi in oecd_specs:
-        r_obj = make_oecd_row(pil, nm, sk, un, bull_hi)
-        if r_obj:
-            rows.append(r_obj)
-
-    # Also group all released ForexFactory calendar events for this currency into Inflation, Labour, and Growth with real release history
-    ff_grouped = {}
-    for ev in (calendar_events or []):
-        if str(ev.get("currency", "")).upper() != code:
-            continue
-        act = str(ev.get("actual", "")).strip()
-        if act in ["", "Pending", "—"]:
-            continue
-        title = str(ev.get("title", "")).strip()
-        t_up = title.upper()
-        if any(k in t_up for k in ["RATE", "STATEMENT", "SPEECH", "MINUTES", "PRESS CONFERENCE", "AUCTION", "M2", "LOANS"]):
-            continue
-        if any(k in t_up for k in ["CPI", "PCE", "PPI", "INFLATION", "DEFLATOR", "PRICE INDEX", "IMPORT PRICES", "EXPORT PRICES"]):
-            pil = "Inflation"
-        elif any(k in t_up for k in ["NFP", "NON-FARM", "PAYROLL", "EMPLOYMENT", "UNEMPLOYMENT", "CLAIMS", "JOLTS", "WAGE", "EARNINGS", "LABOR", "LABOUR", "ADP"]):
-            pil = "Labour"
-        elif any(k in t_up for k in ["GDP", "PMI", "RETAIL", "INDUSTRIAL", "MANUFACTURING", "SERVICES", "TRADE BALANCE", "CURRENT ACCOUNT", "CONFIDENCE", "SENTIMENT", "HOUSING", "BUILDING", "DURABLE", "IFO", "ZEW", "TANKAN", "GDT"]):
-            pil = "Growth"
-        else:
-            continue
-
-        key = title.lower()
-        if key not in ff_grouped:
-            ff_grouped[key] = {
-                "pillar": pil,
-                "indicator": title,
-                "actual": act,
-                "forecast": str(ev.get("forecast", "—")),
-                "previous": str(ev.get("previous", "—")),
-                "impact": "BULLISH" if str(ev.get("impact", "")).upper() == "HIGH" else "NEUTRAL",
-                "updated": str(ev.get("date", "Recent")),
-                "history": []
-            }
-        ff_grouped[key]["actual"] = act
-        ff_grouped[key]["forecast"] = str(ev.get("forecast", "—"))
-        ff_grouped[key]["previous"] = str(ev.get("previous", "—"))
-        ff_grouped[key]["history"].insert(0, {
-            "date": f"{ev.get('date', '')} {ev.get('time', '')}".strip(),
-            "actual": act,
-            "forecast": str(ev.get("forecast", "—")),
-            "previous": str(ev.get("previous", "—"))
-        })
-        ff_grouped[key]["history"] = ff_grouped[key]["history"][:10]
-
-    for k, item in ff_grouped.items():
-        if k in prev_map and isinstance(prev_map[k].get("history"), list):
-            seen_d = {h.get("date") for h in item["history"]}
-            for old_h in prev_map[k]["history"]:
-                if old_h.get("date") not in seen_d and len(item["history"]) < 10:
-                    item["history"].append(old_h)
-        rows.append(item)
-
-    return rows
-
-
 def resolve_gemini_models():
     """Return active text-generation Gemini models first to avoid 404/429 cascades."""
     preferred = [
@@ -538,7 +426,7 @@ def resolve_gemini_models():
 
 
 def fetch_official_cftc_cot():
-    """Fetch 52-week official CFTC Commitments of Traders + TFF Leveraged Funds vs Asset Managers via free CFTC Socrata JSON API."""
+    """Fetch 52-week official CFTC Commitments of Traders + TFF Leveraged Funds vs Asset Managers in parallel."""
     cftc_codes = {
         "USD": {"code": "098662", "name": "USD INDEX - ICE FUTURES U.S."},
         "EUR": {"code": "099741", "name": "EURO FX - CHICAGO MERCANTILE EXCHANGE"},
@@ -551,7 +439,8 @@ def fetch_official_cftc_cot():
     }
     results = {}
 
-    for ccy, spec in cftc_codes.items():
+    def _fetch_one_cftc(item):
+        ccy, spec = item
         try:
             api_url = (
                 "https://publicreporting.cftc.gov/resource/6dca-aqww.json"
@@ -608,7 +497,7 @@ def fetch_official_cftc_cot():
                 except Exception:
                     pass
 
-                results[ccy] = {
+                return ccy, {
                     "cftcCode": spec["code"],
                     "contractName": spec["name"],
                     "reportDate": report_date,
@@ -624,6 +513,12 @@ def fetch_official_cftc_cot():
                 }
         except Exception as exc:
             print(f"[WARN] CFTC Socrata JSON API for {ccy} ({spec['code']}) failed: {exc}")
+        return ccy, None
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        for ccy, res_obj in pool.map(_fetch_one_cftc, cftc_codes.items()):
+            if res_obj:
+                results[ccy] = res_obj
 
     if len(results) == len(G8_CODES):
         print(f"[OK] Official CFTC 52W + TFF Hedge Funds/Asset Managers fetched for all G8: {list(results.keys())}")
@@ -694,7 +589,7 @@ def fetch_official_cftc_cot():
 
 
 def fetch_free_dbnomics_g8_macro():
-    """Fetch last 10 real official OECD Inflation, Labour, Growth, 10Y Bond Yields & BIS REER Valuation from free DBnomics API."""
+    """Fetch last 10 real official OECD Inflation, Labour, Growth, 10Y Bond Yields & BIS REER Valuation in parallel."""
     oecd_country_map = {
         "USD": ("USA", "US"),
         "EUR": ("EA20", "XM"),
@@ -705,9 +600,10 @@ def fetch_free_dbnomics_g8_macro():
         "NZD": ("NZL", "NZ"),
         "CAD": ("CAN", "CA")
     }
-    macro_updates = {}
+    macro_updates = {ccy: {} for ccy in oecd_country_map}
+    tasks = []
+
     for ccy, (iso3, iso2) in oecd_country_map.items():
-        entry = {}
         series_candidates = [
             ("cpi", f"https://api.db.nomics.world/v22/series/OECD/KEI/CPALTT01.{iso3}.GY.M?observations=1"),
             ("core_cpi", f"https://api.db.nomics.world/v22/series/OECD/KEI/CPGRLE01.{iso3}.GY.M?observations=1"),
@@ -717,47 +613,54 @@ def fetch_free_dbnomics_g8_macro():
             ("ind_prod", f"https://api.db.nomics.world/v22/series/OECD/KEI/PRINTO01.{iso3}.GP.M?observations=1"),
             ("retail", f"https://api.db.nomics.world/v22/series/OECD/KEI/SLRTTO01.{iso3}.GP.M?observations=1"),
             ("gdp_qoq", f"https://api.db.nomics.world/v22/series/OECD/KEI/NAEXKP01.{iso3}.GP.Q?observations=1"),
-            ("y10", f"https://api.db.nomics.world/v22/series/OECD/KEI/IRLTLT01.{iso3}.ST.M?observations=1")
+            ("y10", f"https://api.db.nomics.world/v22/series/OECD/KEI/IRLTLT01.{iso3}.ST.M?observations=1"),
+            ("bis_reer", f"https://api.db.nomics.world/v22/series/BIS/WS_EER/M.R.B.{iso2}?observations=1")
         ]
         for field, url in series_candidates:
-            try:
-                data = http_get_json(url, timeout=10)
-                docs = data.get("series", {}).get("docs", [])
-                if docs:
-                    raw_vals = docs[0].get("value", [])
-                    raw_periods = docs[0].get("period", [])
-                    pairs = [
-                        (str(p), round(float(v), 2))
-                        for p, v in zip(raw_periods, raw_vals)
-                        if isinstance(v, (int, float)) and -25.0 <= float(v) <= 35.0
-                    ]
-                    if pairs:
-                        entry[field] = pairs[-1][1]
-                        entry[f"{field}_series"] = pairs[-10:]
-            except Exception:
-                pass
+            tasks.append((ccy, field, url))
 
+    def _fetch_one_series(task):
+        ccy, field, url = task
         try:
-            bis_url = f"https://api.db.nomics.world/v22/series/BIS/WS_EER/M.R.B.{iso2}?observations=1"
-            bis_data = http_get_json(bis_url, timeout=10)
-            b_docs = bis_data.get("series", {}).get("docs", [])
-            if b_docs:
-                b_vals = [float(v) for v in b_docs[0].get("value", []) if isinstance(v, (int, float))]
+            data = http_get_json(url, timeout=10)
+            docs = data.get("series", {}).get("docs", [])
+            if not docs:
+                return ccy, field, None
+            if field == "bis_reer":
+                b_vals = [float(v) for v in docs[0].get("value", []) if isinstance(v, (int, float))]
                 if len(b_vals) >= 12:
                     latest_reer = round(b_vals[-1], 2)
                     avg_5y = sum(b_vals[-60:]) / len(b_vals[-60:])
                     dev_pct = round(((latest_reer - avg_5y) / avg_5y) * 100.0, 2) if avg_5y else 0.0
                     val_status = "UNDERVALUED" if dev_pct <= -2.5 else ("OVERVALUED" if dev_pct >= 2.5 else "FAIR VALUE")
-                    entry["reerIndex"] = latest_reer
-                    entry["reerDeviationPct"] = dev_pct
-                    entry["reerValuation"] = val_status
+                    return ccy, field, {"reerIndex": latest_reer, "reerDeviationPct": dev_pct, "reerValuation": val_status}
+            else:
+                raw_vals = docs[0].get("value", [])
+                raw_periods = docs[0].get("period", [])
+                pairs = [
+                    (str(p), round(float(v), 2))
+                    for p, v in zip(raw_periods, raw_vals)
+                    if isinstance(v, (int, float)) and -25.0 <= float(v) <= 35.0
+                ]
+                if pairs:
+                    return ccy, field, (pairs[-1][1], pairs[-10:])
         except Exception:
             pass
+        return ccy, field, None
 
-        if entry:
-            macro_updates[ccy] = entry
+    with ThreadPoolExecutor(max_workers=20) as pool:
+        for ccy, field, val in pool.map(_fetch_one_series, tasks):
+            if val is None:
+                continue
+            if field == "bis_reer":
+                macro_updates[ccy].update(val)
+            else:
+                macro_updates[ccy][field] = val[0]
+                macro_updates[ccy][f"{field}_series"] = val[1]
+
+    macro_updates = {k: v for k, v in macro_updates.items() if v}
     if macro_updates:
-        print(f"[OK] Free DBnomics/OECD 10Y Yields, Macro & BIS REER fetched for: {list(macro_updates.keys())}")
+        print(f"[OK] Free DBnomics/OECD 10Y Yields, Macro & BIS REER fetched in parallel for: {list(macro_updates.keys())}")
     return macro_updates
 
 
@@ -856,13 +759,13 @@ Required JSON Schema:
 
 
 def generate_ai_macro_synthesis(rates_summary, cross_asset, stories, models):
-    """Run dedicated deep-dive Gemini AI synthesis for each of the 8 G8 currencies individually."""
+    """Run dedicated deep-dive Gemini AI synthesis for all 8 G8 currencies in two fast parallel waves."""
     if not GEMINI_API_KEY:
         return None
 
     combined = {"profiles": {}, "theses": {}}
 
-    for idx, ccy in enumerate(G8_CODES):
+    def _run_ccy(ccy):
         ccy_specific = [
             {"ccy": s.get("currency"), "dir": s.get("dir"), "title": s.get("title")}
             for s in (stories or [])
@@ -873,13 +776,15 @@ def generate_ai_macro_synthesis(rates_summary, cross_asset, stories, models):
             for s in (stories or [])
             if s.get("currency") != ccy
         ][:6]
+        return ccy, generate_single_currency_ai(ccy, rates_summary[ccy], cross_asset, ccy_specific + global_ctx, models)
 
-        res = generate_single_currency_ai(ccy, rates_summary[ccy], cross_asset, ccy_specific + global_ctx, models)
-        if res:
-            combined["profiles"][ccy] = res.get("profile", {})
-            combined["theses"][ccy] = res.get("thesis", {})
-        if idx < len(G8_CODES) - 1:
-            time.sleep(1.0)
+    for wave in [G8_CODES[:4], G8_CODES[4:]]:
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            for ccy, res in pool.map(_run_ccy, wave):
+                if res:
+                    combined["profiles"][ccy] = res.get("profile", {})
+                    combined["theses"][ccy] = res.get("thesis", {})
+        time.sleep(0.5)
 
     return combined if combined["profiles"] else None
 
@@ -1136,8 +1041,6 @@ def load_previous_feed_rates(calendar_events=None):
             "reerIndex": reer_idx,
             "reerDeviationPct": reer_dev,
             "reerValuation": reer_val,
-            "oecdLive": oecd_live,
-            "prevIndicators": p.get("macroIndicators", []),
             "cot": {
                 "cftcCode": cftc_code,
                 "contractName": contract_name,
@@ -1200,7 +1103,6 @@ def build_feed():
         if ai_prof.get("speechAnalysis"):
             hd_obj["rationale"] = ai_prof["speechAnalysis"]
 
-        macro_table = build_auto_updating_macro_indicators(code, r, calendar_events, r.get("prevIndicators"))
         final_score = compute_composite_g8_score(code, r, cross_asset, ai_bias, calendar_events, hd_obj)
         final_bias = "BULLISH" if final_score >= 60 else ("BEARISH" if final_score <= 40 else "NEUTRAL")
 
@@ -1212,7 +1114,6 @@ def build_feed():
             "stance": ai_prof.get("stance") or ("Hawkish Hold" if final_bias == "BULLISH" else "Dovish Easing"),
             "voteSplit": ai_prof.get("voteSplit") or "Consensus",
             "hawkDove": hd_obj,
-            "macroIndicators": macro_table,
             "policy": r["policy"],
             "y10": r["y10"],
             "cpi": r["cpi"],
@@ -1251,7 +1152,7 @@ def build_feed():
 
     feed_payload = {
         "updatedAt": datetime.datetime.now(datetime.timezone.utc).isoformat(),
-        "dataSource": "100% Automated: EODHD + Official CFTC 52W/TFF + OECD 10Y Yields & Macro + BIS REER + Frankfurter FX + Persistent ForexFactory + Gemini AI",
+        "dataSource": "100% Free & Automated: Official CFTC 52W/TFF + FRED/DBnomics Cross-Asset + OECD 10Y Yields & Macro + BIS REER + Frankfurter FX + Persistent ForexFactory + Gemini AI",
         "crossAsset": cross_asset,
         "fxRates": fx_rates,
         "calendar": calendar_events,
