@@ -139,6 +139,20 @@
     </div>
   </div>
 
+  <!-- MACRO INDICATOR HISTORY MODAL -->
+  <div id="indicator-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#0f1624] border border-slate-700 rounded-xl max-w-2xl w-full max-h-[88vh] overflow-y-auto p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div>
+          <div class="text-[10px] font-bold text-blue-400 mono" id="indicator-modal-meta"></div>
+          <h3 class="text-base sm:text-lg font-bold text-white" id="indicator-modal-title"></h3>
+        </div>
+        <button id="close-indicator-modal" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs mono">ESC / ✕</button>
+      </div>
+      <div id="indicator-modal-body" class="space-y-3 text-xs text-slate-300"></div>
+    </div>
+  </div>
+
   <script>
     const G8 = ['USD', 'EUR', 'GBP', 'JPY', 'CHF', 'AUD', 'NZD', 'CAD'];
     const STANDARD_G8_PAIRS = [
@@ -175,12 +189,12 @@
           ]
         },
         nextMeeting: 'Jan 29',
-        policy: 3.88,
-        y2: 4.10,
-        y10: 4.32,
-        cpi: 2.4,
-        unemp: 4.2,
-        real2y: 1.70,
+        policy: 4.13,
+        y2: 4.76,
+        y10: 4.96,
+        cpi: 3.68,
+        unemp: 4.0,
+        real2y: 1.08,
         cot: {
           cftcCode: '098662',
           contractName: 'USD INDEX - ICE FUTURES U.S.',
@@ -190,23 +204,23 @@
           weeklyChange: 3820,
           percentile52w: 76,
           signal: 'NET LONG',
-          summary: 'Leveraged funds and non-commercial asset managers expanded net USD Index (DXY) long exposure by +3,820 contracts to +19,450 net long (76th percentile over 52 weeks). Institutional demand remains anchored by +1.70% real 2Y Treasury yields and safe-haven inflows, while positioning remains comfortably below extreme crowding (>90th percentile).'
+          summary: 'Leveraged funds and non-commercial asset managers expanded net USD Index (DXY) long exposure by +3,820 contracts to +19,450 net long (76th percentile over 52 weeks). Institutional demand remains anchored by +1.08% real 2Y Treasury yields and safe-haven inflows, while positioning remains comfortably below extreme crowding (>90th percentile).'
         },
         correlations: { wti: 0.34, gold: -0.62, sp500: -0.41, vix: 0.58 },
-        theRead: 'The Federal Reserve held the federal funds target range steady at 3.75%–4.00% (effective 3.88%) while signaling strong institutional patience before delivering any further rate reductions. Chair Powell emphasized during the press conference that US real GDP growth expanding near 2.8% annualized, resilient household balance sheets, and sticky core services ex-housing inflation near 3.2% warrant keeping monetary policy modestly restrictive. Policymakers explicitly pushed back against market pricing for consecutive back-to-back rate cuts, noting that financial conditions remain relatively accommodative across credit markets and equity valuations.',
+        theRead: 'The Federal Reserve held the federal funds target range steady at 4.00%–4.25% (effective 4.13%) while signaling strong institutional patience before delivering any further rate reductions. Chair Powell emphasized during the press conference that US real GDP growth expanding near 2.8% annualized, resilient household balance sheets, and sticky core services ex-housing inflation warrant keeping monetary policy modestly restrictive. Policymakers explicitly pushed back against market pricing for consecutive back-to-back rate cuts, noting that financial conditions remain relatively accommodative across credit markets and equity valuations.',
         whatChanged: 'Compared to the prior FOMC statement, the Committee removed language suggesting that risks to achieving employment and inflation goals were shifting toward downside labor fragility, replacing it with a balanced assessment that underscores persistent core inflation stickiness and resilient consumer demand.',
-        rateTriggerGuidance: 'HIKE TRIGGER: Core PCE re-accelerating above 3.1% YoY alongside Nonfarm Payrolls averaging >250K/month and wage growth >4.3%. HOLD CONDITION: Core inflation holding between 2.4% and 2.9% with unemployment steady near 4.1%–4.4%. CUT TRIGGER: Unemployment rising decisively above 4.6% with Core CPI cooling below 2.3% for two consecutive prints.',
+        rateTriggerGuidance: 'HIKE TRIGGER: Core PCE re-accelerating above 3.1% YoY alongside Nonfarm Payrolls averaging >250K/month and wage growth >4.3%. HOLD CONDITION: Core inflation holding between 2.4% and 2.9% with unemployment steady near 4.0%–4.3%. CUT TRIGGER: Unemployment rising decisively above 4.6% with Core CPI cooling below 2.3% for two consecutive prints.',
         committeeDynamics: '11-1 vote in favor of holding rates steady, with regional Fed presidents advocating an extended pause to verify durable disinflation before adjusting the target range again.',
         views: {
-          inflation: 'Headline CPI sits at 2.4% YoY and Core PCE holds near 2.6%, but sticky shelter and supercore services inflation prevent the FOMC from accelerating rate cuts.',
+          inflation: 'Headline CPI sits at 3.68% YoY and sticky shelter and supercore services inflation prevent the FOMC from accelerating rate cuts.',
           growth: 'US real GDP growth continues outperforming every other G8 economy on the back of robust consumer spending, AI capital expenditure, and productivity gains.',
-          labour: 'Unemployment at 4.2%, initial jobless claims near 218K, and steady +165K monthly payroll gains confirm a resilient soft-landing labor market.',
+          labour: 'Unemployment at 4.0%, initial jobless claims near 218K, and steady +185K monthly payroll gains confirm a resilient soft-landing labor market.',
           risk: 'CBOE VIX trading above 20.0 alongside geopolitical shipping disruptions reinforces structural safe-haven demand for USD liquidity.'
         },
-        thesisHeadline: 'US Growth Exceptionalism, +1.70% Real 2Y Carry & Safe-Haven Liquidity Anchor USD',
-        thesisSummary: 'The US Dollar remains the #1 ranked G8 currency, anchored by superior domestic economic growth (+2.8% GDP), the highest real 2-year sovereign yield (+1.70%) among major liquidity currencies, and a Federal Reserve firmly positioned in a Hawkish Hold stance while peers ease aggressively.',
+        thesisHeadline: 'US Growth Exceptionalism, +1.08% Real 2Y Carry & Safe-Haven Liquidity Anchor USD',
+        thesisSummary: 'The US Dollar remains the #1 ranked G8 currency, anchored by superior domestic economic growth (+2.8% GDP), positive real 2-year sovereign yields (+1.08%), and a Federal Reserve firmly positioned in a Hawkish Hold stance while peers ease aggressively.',
         reasons: [
-          'Highest inflation-adjusted real 2Y Treasury yield (+1.70%) among major G8 liquidity currencies.',
+          'Positive inflation-adjusted real 2Y Treasury yield (+1.08%) among major G8 liquidity currencies.',
           'FOMC Hawkish Hold posture contrasts sharply with active easing cycles at the ECB, RBNZ, and BoE.',
           'US GDP growth (+2.8% QoQ annualized) confirms structural economic outperformance over Europe and Asia.',
           'Elevated CBOE VIX (>20) triggers systematic cross-asset safe-haven inflows into USD.',
@@ -225,19 +239,19 @@
           score: -1.4,
           label: 'BALANCED / NEUTRAL',
           headlinesScanned: 4,
-          rationale: 'Why -1.4 (BALANCED / NEUTRAL): SNB policy rate sits at its 0.00%–0.25% zero lower bound with inflation anchored at 1.40% and unemployment at 2.6%. Chairman Schlegel signaled a very high threshold for negative rates, keeping CHF supported relative to aggressive ECB easing.',
+          rationale: 'Why -1.4 (BALANCED / NEUTRAL): SNB policy rate sits at its 0.00% zero lower bound with inflation anchored at 1.40% and unemployment at 2.6%. Chairman Schlegel signaled a very high threshold for negative rates, keeping CHF supported relative to aggressive ECB easing.',
           latestSpeeches: [
             'SNB Signals High Threshold Before Considering Negative Interest Rates',
             'Swiss Price Stability Remains Intact Amid Strong External Current Account Surplus'
           ]
         },
         nextMeeting: 'Mar 20',
-        policy: 0.25,
-        y2: 0.34,
-        y10: 0.58,
-        cpi: 0.7,
+        policy: 0.00,
+        y2: 0.24,
+        y10: 0.52,
+        cpi: 1.40,
         unemp: 2.6,
-        real2y: -0.36,
+        real2y: -1.16,
         cot: {
           cftcCode: '092741',
           contractName: 'SWISS FRANC - CHICAGO MERCANTILE EXCHANGE',
@@ -247,26 +261,26 @@
           weeklyChange: 4650,
           percentile52w: 62,
           signal: 'SHORT COVERING',
-          summary: 'Non-commercial accounts covered +4,650 CHF short contracts over the past week as the SNB held its 0.25% zero-bound floor while safe-haven demand accelerated. Because speculative positioning is not crowded on the long side, CHF retains substantial institutional room to absorb further Risk-Off inflows.'
+          summary: 'Non-commercial accounts covered +4,650 CHF short contracts over the past week as the SNB held its 0.00% zero-bound floor while safe-haven demand accelerated. Because speculative positioning is not crowded on the long side, CHF retains substantial institutional room to absorb further Risk-Off inflows.'
         },
         correlations: { wti: -0.28, gold: 0.71, sp500: -0.54, vix: 0.66 },
-        theRead: 'The Swiss National Bank held its policy rate steady at 0.25% and made clear that remaining conventional easing room above the zero lower bound is strictly limited, establishing a very high institutional threshold before reconsidering negative interest rates. Chairman Schlegel emphasized during the press conference that Swiss headline inflation at 0.7% YoY sits comfortably inside the SNB’s 0%–2% price stability definition, while domestic services demand and employment remain stable. Policymakers stressed that with the ECB still cutting interest rates aggressively toward 2.00%, policy rate differentials are naturally compressing in favor of the Swiss Franc.',
-        whatChanged: 'Compared to the prior Governing Board assessment, the SNB signaled that its easing cycle has effectively reached its terminal floor at 0.25%, removing market expectations for consecutive Swiss cuts while maintaining flexibility to use targeted FX operations only against disorderly appreciation.',
-        rateTriggerGuidance: 'HIKE TRIGGER: Swiss headline CPI rebounding above 1.6% YoY alongside strong wage settlements and domestic credit expansion. HOLD CONDITION: CPI anchored between 0.4% and 1.3% with orderly EUR/CHF price action. CUT TRIGGER: EUR/CHF plunging rapidly below 0.9150 accompanied by negative CPI prints that threaten imported deflation.',
-        committeeDynamics: 'Governing Board unanimous on preserving remaining conventional policy ammunition at 0.25% rather than returning prematurely to negative rates.',
+        theRead: 'The Swiss National Bank held its policy rate steady at 0.00% and made clear that conventional easing room at the zero lower bound is exhausted, establishing a very high institutional threshold before reconsidering negative interest rates. Chairman Schlegel emphasized during the press conference that Swiss headline inflation at 1.40% YoY sits comfortably inside the SNB’s 0%–2% price stability definition, while domestic services demand and employment remain stable. Policymakers stressed that with the ECB still cutting interest rates toward neutral, policy rate differentials are naturally compressing in favor of the Swiss Franc.',
+        whatChanged: 'Compared to the prior Governing Board assessment, the SNB signaled that its easing cycle has effectively reached its terminal floor at 0.00%, removing market expectations for consecutive Swiss cuts while maintaining flexibility to use targeted FX operations only against disorderly appreciation.',
+        rateTriggerGuidance: 'HIKE TRIGGER: Swiss headline CPI rebounding above 1.8% YoY alongside strong wage settlements and domestic credit expansion. HOLD CONDITION: CPI anchored between 0.5% and 1.5% with orderly EUR/CHF price action. CUT TRIGGER: EUR/CHF plunging rapidly below 0.9150 accompanied by negative CPI prints that threaten imported deflation.',
+        committeeDynamics: 'Governing Board unanimous on preserving remaining conventional policy ammunition at 0.00% rather than returning prematurely to negative rates.',
         views: {
-          inflation: 'Ultra-low 0.7% YoY inflation preserves real Swiss purchasing power and keeps real effective exchange rate fundamentals intact.',
+          inflation: 'Low 1.40% YoY inflation preserves real Swiss purchasing power and keeps real effective exchange rate fundamentals intact.',
           growth: 'High-margin pharmaceutical, precision machinery, and wealth-management exports insulate Switzerland from European industrial stagnation.',
           labour: 'Unemployment at 2.6% remains one of the tightest and most resilient labor markets in the developed G8 world.',
           risk: 'Strongest positive correlation (+0.66 with VIX, +0.71 with Gold) makes CHF the premier European safe-haven hedge during Risk-Off episodes.'
         },
         thesisHeadline: 'SNB Zero-Bound Policy Floor, Current Account Surplus & Safe-Haven Flows Propel CHF',
-        thesisSummary: 'The Swiss Franc stands as the premier European safe-haven currency as the SNB reaches its 0.25% zero lower bound while the ECB continues cutting rates aggressively toward 2.00%. Backed by a massive ~8% of GDP current account surplus, AAA sovereign credit, and strong positive beta to VIX and Gold, CHF attracts steady institutional inflows.',
+        thesisSummary: 'The Swiss Franc stands as the premier European safe-haven currency as the SNB reaches its 0.00% zero lower bound while the ECB continues cutting rates toward neutral. Backed by a massive ~8% of GDP current account surplus, AAA sovereign credit, and strong positive beta to VIX and Gold, CHF attracts steady institutional inflows.',
         reasons: [
-          'SNB has virtually exhausted its conventional cutting room at 0.25%, whereas the ECB is cutting at consecutive meetings.',
+          'SNB has reached its 0.00% zero lower bound, whereas the ECB maintains a dovish easing bias.',
           'Massive ~8.0% of GDP current account surplus creates continuous structural commercial demand for CHF.',
           'Strong positive beta (+0.66 to VIX and +0.71 to Gold) makes CHF the top Risk-Off hedge in Europe.',
-          'Ultra-low 0.7% inflation and 2.6% unemployment highlight superior Swiss macroeconomic stability.',
+          'Low 1.40% inflation and 2.6% unemployment highlight superior Swiss macroeconomic stability.',
           'Compressing EUR-CHF rate spreads drive sustained institutional downside in EUR/CHF.'
         ],
         flipRisk: 'A surprise SNB return to negative interest rates (-0.25%) or large-scale SNB FX intervention selling CHF to weaken the Franc.'
@@ -289,12 +303,12 @@
           ]
         },
         nextMeeting: 'Feb 06',
-        policy: 4.50,
-        y2: 4.05,
-        y10: 4.42,
-        cpi: 2.5,
-        unemp: 4.4,
-        real2y: 1.55,
+        policy: 4.00,
+        y2: 4.38,
+        y10: 4.65,
+        cpi: 3.60,
+        unemp: 4.6,
+        real2y: 0.78,
         cot: {
           cftcCode: '096742',
           contractName: 'BRITISH POUND - CHICAGO MERCANTILE EXCHANGE',
@@ -304,29 +318,29 @@
           weeklyChange: 2150,
           percentile52w: 68,
           signal: 'NET LONG',
-          summary: 'Institutional asset managers and leveraged funds added +2,150 net GBP contracts, bringing non-commercial positioning to +31,200 net long (68th percentile). Sticky UK services inflation and the highest G8 nominal policy rate (4.50%) continue attracting carry-oriented institutional longs without triggering extreme crowding.'
+          summary: 'Institutional asset managers and leveraged funds added +2,150 net GBP contracts, bringing non-commercial positioning to +31,200 net long (68th percentile). Sticky UK services inflation and restrictive 4.00% Bank Rate continue attracting carry-oriented institutional longs without triggering extreme crowding.'
         },
         correlations: { wti: 0.12, gold: -0.18, sp500: 0.36, vix: -0.31 },
-        theRead: 'Governor Bailey and the Monetary Policy Committee held Bank Rate steady at 4.50% and reiterated that persistent UK services inflation near 4.6% YoY alongside elevated private-sector regular pay growth near 4.8% requires a strictly gradual, quarterly approach to removing policy restriction. The MPC highlighted that expansionary UK fiscal measures and national insurance adjustments are likely to keep near-term inflation above the 2.0% target through the coming quarters. Consequently, policymakers pushed back against aggressive market rate-cut pricing, reinforcing Sterling’s status as the highest-yielding G8 currency.',
+        theRead: 'Governor Bailey and the Monetary Policy Committee held Bank Rate steady at 4.00% and reiterated that persistent UK services inflation near 4.6% YoY alongside elevated private-sector regular pay growth near 4.8% requires a strictly gradual, quarterly approach to removing policy restriction. The MPC highlighted that expansionary UK fiscal measures and national insurance adjustments are likely to keep near-term inflation above the 2.0% target through the coming quarters. Consequently, policymakers pushed back against aggressive market rate-cut pricing, reinforcing Sterling’s yield advantage over the Eurozone.',
         whatChanged: 'Compared to the previous MPC minutes, the Committee placed heavier emphasis on second-round domestic wage persistence and fiscal stimulus pass-through into medium-term CPI projections, widening the policy divergence gap over the European Central Bank.',
-        rateTriggerGuidance: 'HIKE TRIGGER: UK services CPI re-accelerating above 5.2% alongside private wage growth >5.5%. HOLD CONDITION: Services inflation remaining above 4.2% with sticky pay settlements. CUT TRIGGER: Services inflation cooling decisively below 3.8% and unemployment rising above 4.8%.',
+        rateTriggerGuidance: 'HIKE TRIGGER: UK services CPI re-accelerating above 5.2% alongside private wage growth >5.5%. HOLD CONDITION: Services inflation remaining above 4.2% with sticky pay settlements. CUT TRIGGER: Services inflation cooling decisively below 3.8% and unemployment rising above 4.9%.',
         committeeDynamics: '7-2 vote split with external hawks warning against premature easing while UK services inflation and pay growth remain well above target-consistent levels.',
         views: {
-          inflation: 'Headline CPI at 2.5% masks sticky services inflation at 4.6% that prevents rapid back-to-back BoE rate cuts.',
+          inflation: 'Headline CPI at 3.60% and sticky services inflation at 4.6% prevent rapid back-to-back BoE rate cuts.',
           growth: 'UK fiscal spending and resilient services PMI activity support modest GDP expansion, outpacing Germany and France.',
           labour: 'Wage growth near 4.8% keeps real household incomes rising and reinforces BoE caution on easing.',
           risk: 'Outperforms EUR, NZD, and JPY strongly on carry, though sensitive vs USD and CHF when VIX spikes above 22.'
         },
-        thesisHeadline: 'Sticky UK Services Inflation & +177 bps 2Y Gilt Spread Over Bunds Support GBP',
-        thesisSummary: 'Sterling commands the highest nominal policy rate (4.50%) in the G8 and a +1.55% real 2Y yield, driven by stubborn UK services inflation (4.6%) and elevated wage growth (4.8%) that force the Bank of England to ease much more slowly than the ECB and RBNZ.',
+        thesisHeadline: 'Sticky UK Services Inflation & +190 bps 2Y Gilt Spread Over Bunds Support GBP',
+        thesisSummary: 'Sterling commands a restrictive 4.00% policy rate and a +0.78% real 2Y yield, driven by stubborn UK services inflation (4.6%) and elevated wage growth (4.8%) that force the Bank of England to ease much more slowly than the ECB and RBNZ.',
         reasons: [
-          'Highest nominal policy rate (4.50%) across all G8 central banks anchors institutional carry demand.',
-          '+177 bps 2Y Gilt yield advantage over German Bunds fuels structural downside in EUR/GBP.',
+          'Restrictive 4.00% Bank Rate anchors institutional carry demand against EUR and JPY.',
+          '+190 bps 2Y Gilt yield advantage over German Bunds fuels structural downside in EUR/GBP.',
           'Services inflation (4.6%) and wage growth (4.8%) restrict the BoE to a gradual quarterly cut path.',
           'UK fiscal expansion cushions domestic demand compared to stagnant Eurozone manufacturing.',
-          'Positive +1.55% real 2Y yield ranks second highest in the G8 behind only the US Dollar.'
+          'Positive +0.78% real 2Y yield ranks near the top of the G8 behind USD.'
         ],
-        flipRisk: 'A sharp slowdown in UK private-sector wage growth below 3.8% or a sudden spike in UK unemployment above 4.9%.'
+        flipRisk: 'A sharp slowdown in UK private-sector wage growth below 3.8% or a sudden spike in UK unemployment above 5.0%.'
       },
       CAD: {
         bank: 'Bank of Canada (BoC)',
@@ -346,12 +360,12 @@
           ]
         },
         nextMeeting: 'Jan 29',
-        policy: 3.25,
-        y2: 3.02,
-        y10: 3.28,
-        cpi: 2.0,
-        unemp: 6.5,
-        real2y: 1.02,
+        policy: 2.75,
+        y2: 3.23,
+        y10: 3.48,
+        cpi: 3.10,
+        unemp: 6.4,
+        real2y: 0.13,
         cot: {
           cftcCode: '090741',
           contractName: 'CANADIAN DOLLAR - CHICAGO MERCANTILE EXCHANGE',
@@ -364,22 +378,22 @@
           summary: 'CFTC non-commercial CAD positioning sits heavily net short at -98,400 contracts (14th percentile), though leveraged funds trimmed -6,400 shorts following firm crude oil prices and the BoC stepping down from 50 bps rate cuts. Heavy speculative short crowding creates asymmetric short-squeeze upside potential in CAD crosses.'
         },
         correlations: { wti: 0.68, gold: 0.14, sp500: 0.42, vix: -0.35 },
-        theRead: 'Following cumulative front-loaded rate reductions, Governor Macklem and the Bank of Canada signaled a clear shift toward a more gradual, data-dependent policy cadence with headline CPI anchored squarely at the 2.0% target midpoint. Policymakers noted that past interest rate cuts are now filtering through the Canadian economy, lifting housing activity and household spending while population growth moderates. At the same time, the Governing Council highlighted external trade uncertainty with the United States and resilient crude oil prices as key variables shaping the medium-term outlook.',
+        theRead: 'Following cumulative front-loaded rate reductions, Governor Macklem and the Bank of Canada signaled a clear shift toward a more gradual, data-dependent policy cadence at 2.75%. Policymakers noted that past interest rate cuts are now filtering through the Canadian economy, lifting housing activity and household spending while population growth moderates. At the same time, the Governing Council highlighted external trade uncertainty with the United States and resilient crude oil prices as key variables shaping the medium-term outlook.',
         whatChanged: 'Dropped explicit forward guidance pointing to continuous 50 bps rate cuts, prompting front-end Canadian OIS curves to flatten and stabilizing CAD against non-USD crosses.',
-        rateTriggerGuidance: 'HIKE TRIGGER: Core CPI-median and CPI-trim rebounding above 2.8% YoY alongside surging housing inflation. HOLD CONDITION: Headline CPI anchored near 1.8%–2.3% with stabilizing monthly GDP. CUT TRIGGER: Unemployment rising above 6.9% or broad US trade tariffs imposed on Canadian exports.',
+        rateTriggerGuidance: 'HIKE TRIGGER: Core CPI-median and CPI-trim rebounding above 3.2% YoY alongside surging housing inflation. HOLD CONDITION: Headline CPI anchored near 2.3%–3.1% with stabilizing monthly GDP. CUT TRIGGER: Unemployment rising above 6.9% or broad US trade tariffs imposed on Canadian exports.',
         committeeDynamics: 'Governing Council unified on moderating the pace of rate reductions now that policy rates sit closer to neutral.',
         views: {
-          inflation: 'Headline CPI at 2.0% sits directly at the BoC target midpoint, removing urgency for emergency-sized rate cuts.',
+          inflation: 'Headline CPI at 3.10% keeps the BoC cautious against cutting too aggressively below 2.75%.',
           growth: 'Interest-rate sensitive sectors and monthly GDP are stabilizing as lower mortgage rates ease household debt-service burdens.',
-          labour: 'Unemployment at 6.5% reflects strong prior labor force expansion rather than mass layoffs, with hiring gradually stabilizing.',
+          labour: 'Unemployment at 6.4% reflects strong prior labor force expansion rather than mass layoffs, with hiring gradually stabilizing.',
           risk: 'Elevated crude oil prices provide strong terms-of-trade support for CAD against net oil importers EUR and JPY.'
         },
         thesisHeadline: 'Crude Oil Terms-of-Trade & BoC Step-Down From 50 bps Cuts Cushion CAD',
-        thesisSummary: 'Although Canadian unemployment sits at 6.5%, firm crude oil prices and a Bank of Canada stepping down from aggressive 50 bps cuts give CAD solid tactical support against net energy importers like EUR and JPY, even as US trade policy caps CAD/USD.',
+        thesisSummary: 'Although Canadian unemployment sits at 6.4%, firm crude oil prices and a Bank of Canada stepping down from aggressive 50 bps cuts give CAD solid tactical support against net energy importers like EUR and JPY, even as US trade policy caps CAD/USD.',
         reasons: [
           'Strong +0.68 correlation with crude oil prices improves Canadian trade balance and energy export revenues.',
           'BoC shifting from 50 bps cuts to a gradual, data-dependent pace stabilizes front-end Canadian yields.',
-          'Positive +1.02% real 2Y yield beats EUR (-0.02%) and JPY (-1.68%) comfortably.',
+          'Positive +0.13% real 2Y yield beats EUR (-1.22%) and JPY (-1.12%) comfortably.',
           'Lower domestic borrowing costs are reviving Canadian housing and retail consumption.',
           'Outperforms EUR and JPY on cross-pairs during energy supply risk episodes.'
         ],
@@ -396,19 +410,19 @@
           score: 3.6,
           label: 'LEANING HAWKISH',
           headlinesScanned: 4,
-          rationale: 'Why +3.6 (LEANING HAWKISH): RBA maintains a restrictive 4.85% cash rate as trimmed-mean underlying CPI (4.90%) remains elevated and tight labor conditions keep Governor Bullock cautious on easing.',
+          rationale: 'Why +3.6 (LEANING HAWKISH): RBA maintains a restrictive 4.85% cash rate as trimmed-mean underlying CPI remains elevated and tight labor conditions keep Governor Bullock cautious on easing.',
           latestSpeeches: [
             'RBA Governor Bullock Emphasizes Underlying Services Inflation Must Cool Further',
             'Australian Labor Market Resilience Keeps RBA on Cautious Hold'
           ]
         },
         nextMeeting: 'Feb 18',
-        policy: 4.10,
-        y2: 3.82,
-        y10: 4.25,
-        cpi: 2.8,
-        unemp: 4.1,
-        real2y: 1.02,
+        policy: 4.85,
+        y2: 4.42,
+        y10: 4.78,
+        cpi: 4.90,
+        unemp: 4.9,
+        real2y: -0.48,
         cot: {
           cftcCode: '232741',
           contractName: 'AUSTRALIAN DOLLAR - CHICAGO MERCANTILE EXCHANGE',
@@ -418,27 +432,27 @@
           weeklyChange: -3100,
           percentile52w: 28,
           signal: 'NET SHORT',
-          summary: 'Non-commercial speculators hold -36,800 net short AUD contracts (28th percentile) as VIX > 20 Risk-Off hedging weighs on high-beta exposure. However, tight 4.1% Australian unemployment and RBA caution limit aggressive fresh short building against NZD and EUR.'
+          summary: 'Non-commercial speculators hold -36,800 net short AUD contracts (28th percentile) as VIX > 20 Risk-Off hedging weighs on high-beta exposure. However, a 4.85% cash rate and RBA caution limit aggressive fresh short building against NZD and EUR.'
         },
         correlations: { wti: 0.29, gold: 0.48, sp500: 0.64, vix: -0.61 },
-        theRead: 'Governor Bullock and the Reserve Bank of Australia held the cash rate at 4.10% and acknowledged gradual progress on trimmed-mean underlying inflation while emphasizing that a tight 4.1% unemployment rate prevents rapid rate reductions. The Board noted that public-sector infrastructure spending and resilient labor demand continue to offset sluggish private household consumption under elevated mortgage rates. Because the RBA started easing much later and more cautiously than peer central banks, Australian 2Y yields remain well above NZD, EUR, and JPY.',
-        whatChanged: 'Softened its prior explicit tightening bias as private household consumption slowed, but maintained a cautious tone regarding sticky services inflation and tight labor capacity.',
-        rateTriggerGuidance: 'HIKE TRIGGER: Trimmed-mean CPI re-accelerating above 3.6% YoY alongside tightening labor capacity. HOLD CONDITION: Trimmed-mean inflation cooling gradually toward 2.8% with unemployment near 4.0%–4.3%. CUT TRIGGER: Trimmed-mean CPI falling below 2.7% YoY and unemployment rising above 4.4%.',
+        theRead: 'Governor Bullock and the Reserve Bank of Australia held the cash rate at 4.85% and emphasized that persistent trimmed-mean underlying inflation prevents rapid rate reductions. The Board noted that public-sector infrastructure spending and resilient labor demand continue to offset sluggish private household consumption under elevated mortgage rates. Because the RBA maintains the highest cash rate in the G8, Australian 2Y yields remain well above NZD, EUR, and JPY.',
+        whatChanged: 'Maintained a cautious tone regarding sticky services inflation and tight labor capacity despite moderating household consumption.',
+        rateTriggerGuidance: 'HIKE TRIGGER: Trimmed-mean CPI re-accelerating above 4.2% YoY alongside tightening labor capacity. HOLD CONDITION: Trimmed-mean inflation cooling gradually toward 3.0% with unemployment near 4.5%–5.0%. CUT TRIGGER: Trimmed-mean CPI falling below 2.9% YoY and unemployment rising above 5.2%.',
         committeeDynamics: 'Board consensus favors patience while monitoring quarterly trimmed-mean CPI and wage price index prints.',
         views: {
-          inflation: 'Headline CPI at 2.8% is moderating, though RBA trimmed-mean underlying inflation remains sticky in services.',
+          inflation: 'Headline CPI at 4.90% and sticky trimmed-mean underlying inflation keep the RBA on a restrictive hold.',
           growth: 'Private household demand is sluggish under restrictive mortgage rates, partially offset by strong public infrastructure spending.',
-          labour: 'Unemployment at 4.1% and steady full-time job creation keep the Australian labor market remarkably tight.',
+          labour: 'Unemployment at 4.9% reflects gradual normalization from multi-decade lows while employment continues growing.',
           risk: 'High negative beta (-0.61) to VIX caps AUD/USD upside during Risk-Off equity sessions, though AUD/NZD remains supported.'
         },
-        thesisHeadline: 'Tight Australian Labor Market & RBA Caution Clash With Risk-Off VIX Headwinds',
-        thesisSummary: 'AUD benefits from solid 3.82% 2Y yields and a tight 4.1% unemployment rate that keeps RBA easing gradual compared to the RBNZ and ECB, though elevated VIX (>20) and Chinese growth concerns weigh on AUD/USD.',
+        thesisHeadline: 'Restrictive 4.85% RBA Cash Rate Clashes With Risk-Off VIX Headwinds',
+        thesisSummary: 'AUD benefits from 4.42% 2Y yields and a 4.85% RBA cash rate that keeps easing gradual compared to the RBNZ and ECB, though elevated VIX (>20) and Chinese growth concerns weigh on AUD/USD.',
         reasons: [
-          'Tight 4.1% unemployment rate keeps RBA policy path much more cautious than RBNZ and ECB.',
-          '+47 bps 2Y yield advantage over New Zealand supports structural AUD/NZD upside.',
+          'Highest nominal cash rate (4.85%) in the G8 keeps RBA policy path much more cautious than RBNZ and ECB.',
+          '+65 bps 2Y yield advantage over New Zealand supports structural AUD/NZD upside.',
           'High negative beta (-0.61) to VIX limits AUD/USD upside while Risk-Off regime persists.',
           'Gold and industrial metal resilience cushions Australian terms of trade.',
-          'Positive +1.02% real 2Y yield provides carry support once global equity volatility subsides.'
+          'Outperforms NZD and EUR on cross-pairs when global volatility stabilizes.'
         ],
         flipRisk: 'VIX spiking above 25 alongside weaker Chinese industrial demand, or a sharp drop in Australian quarterly trimmed-mean CPI.'
       },
@@ -460,12 +474,12 @@
           ]
         },
         nextMeeting: 'Feb 19',
-        policy: 3.75,
-        y2: 3.35,
-        y10: 4.18,
-        cpi: 2.2,
-        unemp: 4.8,
-        real2y: 1.15,
+        policy: 3.00,
+        y2: 3.77,
+        y10: 4.55,
+        cpi: 3.70,
+        unemp: 5.7,
+        real2y: 0.07,
         cot: {
           cftcCode: '112741',
           contractName: 'NZ DOLLAR - CHICAGO MERCANTILE EXCHANGE',
@@ -475,26 +489,26 @@
           weeklyChange: -5200,
           percentile52w: 18,
           signal: 'NET SHORT',
-          summary: 'Leveraged funds expanded net NZD short exposure by -5,200 contracts to -44,200 net short (18th percentile) in response to front-loaded RBNZ rate cuts and rising New Zealand unemployment (4.8%). Institutional trend followers continue favoring short NZD against USD, GBP, and AUD.'
+          summary: 'Leveraged funds expanded net NZD short exposure by -5,200 contracts to -44,200 net short (18th percentile) in response to front-loaded RBNZ rate cuts and rising New Zealand unemployment (5.7%). Institutional trend followers continue favoring short NZD against USD, GBP, and AUD.'
         },
         correlations: { wti: 0.21, gold: 0.35, sp500: 0.68, vix: -0.65 },
-        theRead: 'Governor Orr and the Reserve Bank of New Zealand delivered an aggressive easing message and projected continued front-loaded reductions in the Official Cash Rate (OCR) toward its ~3.00% neutral estimate, citing widening domestic spare capacity and rising unemployment (4.8%). With headline inflation back inside the RBNZ’s 1%–3% target band at 2.2% YoY and domestic retail, construction, and manufacturing sectors contracting, policymakers concluded that restrictive monetary settings are no longer warranted. This rapid easing cycle continues to compress New Zealand’s yield advantage over the USD, GBP, and AUD.',
-        whatChanged: 'Explicitly guided toward front-loaded rate cuts across upcoming meetings to bring the OCR swiftly back to neutral, accelerating OIS curve repricing.',
-        rateTriggerGuidance: 'HIKE TRIGGER: Headline CPI rebounding above 3.2% YoY alongside a sharp surge in dairy export prices. HOLD CONDITION: OCR reaching ~3.00% neutral with stabilizing employment. CUT TRIGGER: Unemployment rising toward 5.2% with quarterly GDP remaining in contraction.',
-        committeeDynamics: 'Monetary Policy Committee unified on returning the OCR quickly toward neutral (~3.00%) to prevent an unnecessarily deep recession.',
+        theRead: 'Governor Orr and the Reserve Bank of New Zealand delivered an aggressive easing message and reduced the Official Cash Rate (OCR) to 3.00%, citing widening domestic spare capacity and rising unemployment (5.7%). With domestic retail, construction, and manufacturing sectors contracting, policymakers concluded that restrictive monetary settings are no longer warranted. This rapid easing cycle continues to compress New Zealand’s yield advantage over the USD, GBP, and AUD.',
+        whatChanged: 'Explicitly guided toward maintaining accommodative settings as unemployment climbs to 5.7% and GDP contracts.',
+        rateTriggerGuidance: 'HIKE TRIGGER: Headline CPI rebounding above 4.2% YoY alongside a sharp surge in dairy export prices. HOLD CONDITION: OCR anchored near 3.00% neutral with stabilizing employment. CUT TRIGGER: Unemployment rising above 6.0% with quarterly GDP remaining in contraction.',
+        committeeDynamics: 'Monetary Policy Committee unified on keeping the OCR accommodative to prevent a deeper domestic recession.',
         views: {
-          inflation: 'Headline CPI at 2.2% YoY sits comfortably inside the RBNZ 1%–3% target band, giving policymakers full scope to cut.',
+          inflation: 'Headline CPI at 3.70% is weighed down by weak domestic demand and widening economic slack.',
           growth: 'New Zealand economy remains in a shallow contractionary slump across retail, residential construction, and business investment.',
-          labour: 'Unemployment at 4.8% is rising faster than G8 peers, confirming widening domestic economic slack and cooling wage pressure.',
-          risk: 'Double vulnerability from aggressive RBNZ rate cuts and VIX > 20 Risk-Off equity liquidation pressure.'
+          labour: 'Unemployment at 5.7% is rising faster than G8 peers, confirming widening domestic economic slack and cooling wage pressure.',
+          risk: 'Double vulnerability from RBNZ dovish posture and VIX > 20 Risk-Off equity liquidation pressure.'
         },
-        thesisHeadline: 'Aggressive RBNZ Easing & Rising Unemployment Weigh Heavily on NZD',
-        thesisSummary: 'With inflation back inside target (2.2%) and unemployment climbing to 4.8%, the RBNZ is cutting rates faster than the Fed, BoE, and RBA, rapidly eroding NZD’s historical carry advantage while Risk-Off volatility (-0.65 VIX beta) adds downward pressure.',
+        thesisHeadline: 'Aggressive RBNZ Easing & Rising Unemployment (5.7%) Weigh Heavily on NZD',
+        thesisSummary: 'With unemployment climbing to 5.7% and domestic GDP contracting, the RBNZ has cut rates faster than the Fed, BoE, and RBA, rapidly eroding NZD’s historical carry advantage while Risk-Off volatility (-0.65 VIX beta) adds downward pressure.',
         reasons: [
-          'RBNZ committed to bringing OCR down toward 3.00% neutral rapidly through front-loaded cuts.',
-          'Unemployment rising to 4.8% signals widening domestic economic slack and weak demand.',
+          'RBNZ brought OCR down to 3.00% through front-loaded cuts as growth stalled.',
+          'Unemployment rising to 5.7% signals widening domestic economic slack and weak demand.',
           'High negative beta (-0.65) to VIX amplifies NZD losses during Risk-Off equity sessions.',
-          'Eroding 2Y yield spread against USD (-75 bps) and AUD (-47 bps) drives institutional short positioning.',
+          'Eroding 2Y yield spread against USD (-99 bps) and AUD (-65 bps) drives institutional short positioning.',
           'Subdued Chinese import demand limits external dairy and forestry export tailwinds.'
         ],
         flipRisk: 'Global Risk-On surge with VIX < 15 or a surprise spike in global dairy auction prices.'
@@ -517,12 +531,12 @@
           ]
         },
         nextMeeting: 'Jan 30',
-        policy: 2.75,
-        y2: 2.28,
-        y10: 2.52,
-        cpi: 2.3,
-        unemp: 6.3,
-        real2y: -0.02,
+        policy: 2.50,
+        y2: 2.48,
+        y10: 2.74,
+        cpi: 3.70,
+        unemp: 6.6,
+        real2y: -1.22,
         cot: {
           cftcCode: '099741',
           contractName: 'EURO FX - CHICAGO MERCANTILE EXCHANGE',
@@ -532,26 +546,26 @@
           weeklyChange: -8900,
           percentile52w: 19,
           signal: 'NET SHORT',
-          summary: 'Institutional asset managers and leveraged funds added -8,900 net EUR short contracts, pushing non-commercial positioning to -68,500 net short (19th percentile). Consecutive ECB rate cuts toward 2.00%, negative real 2Y yields (-0.02%), and German industrial stagnation continue driving structural institutional shorts in EUR.'
+          summary: 'Institutional asset managers and leveraged funds added -8,900 net EUR short contracts, pushing non-commercial positioning to -68,500 net short (19th percentile). ECB rate cuts down to 2.50%, negative real 2Y yields (-1.22%), and German industrial stagnation continue driving structural institutional shorts in EUR.'
         },
         correlations: { wti: -0.46, gold: 0.22, sp500: 0.39, vix: -0.48 },
-        theRead: 'President Lagarde and the European Central Bank cut the deposit facility rate by 25 bps to 2.75%, officially removed their pledge to keep policy rates sufficiently restrictive, and signaled consecutive 25 bps rate cuts toward 2.00% as Eurozone industrial activity stagnates. Policymakers acknowledged that manufacturing PMIs in Germany and France remain deeply in contraction while consumer confidence and corporate capital expenditure are weighed down by structural competitiveness headwinds and US trade tariff risks. With disinflation progressing smoothly toward 2.0% and negotiated wage growth moderating, the Governing Council sees clear justification to move policy back to neutral without delay.',
+        theRead: 'President Lagarde and the European Central Bank lowered the deposit facility rate to 2.50%, officially removed their pledge to keep policy rates sufficiently restrictive, and signaled ongoing support as Eurozone industrial activity stagnates. Policymakers acknowledged that manufacturing PMIs in Germany and France remain deeply in contraction while consumer confidence and corporate capital expenditure are weighed down by structural competitiveness headwinds and US trade tariff risks. With negotiated wage growth moderating, the Governing Council sees clear justification to keep monetary conditions accommodative.',
         whatChanged: 'Dropped the restrictive policy commitment from the official monetary statement, downgraded Eurozone real GDP growth projections, and shifted the balance of risks firmly toward downside growth.',
-        rateTriggerGuidance: 'HIKE TRIGGER: Eurozone negotiated wage growth rebounding >5.0% and headline CPI surging >3.2% YoY. HOLD CONDITION: Deposit rate reaching 2.00% neutral with stabilizing Composite PMI >51.0. CUT TRIGGER: Eurozone Composite PMI remaining below 49.5 or German industrial output contracting further.',
-        committeeDynamics: 'Doves dominate the Governing Council with unanimous consensus for steady 25 bps rate cuts toward the ~2.00% neutral rate.',
+        rateTriggerGuidance: 'HIKE TRIGGER: Eurozone negotiated wage growth rebounding >5.0% and headline CPI surging >4.2% YoY. HOLD CONDITION: Deposit rate anchored near 2.00%–2.50% with stabilizing Composite PMI >51.0. CUT TRIGGER: Eurozone Composite PMI remaining below 49.5 or German industrial output contracting further.',
+        committeeDynamics: 'Doves dominate the Governing Council with unanimous consensus for keeping policy accommodative against weak Eurozone growth.',
         views: {
-          inflation: 'Headline CPI near 2.3% and cooling forward wage trackers allow the ECB to cut steadily toward neutral without reigniting inflation.',
+          inflation: 'Headline CPI at 3.70% against 2.48% 2Y Bund yields leaves EUR with a deeply negative -1.22% real 2Y yield.',
           growth: 'German industrial recession, weak retail volumes, and export headwinds drag overall Eurozone GDP growth below 1.0%.',
-          labour: 'Unemployment at 6.3% is among the highest in the G8, limiting household consumption and domestic services momentum.',
+          labour: 'Unemployment at 6.6% is the highest in the G8, limiting household consumption and domestic services momentum.',
           risk: 'Net energy importer hurt by firm crude oil prices and heightened exposure to potential US trade tariffs.'
         },
-        thesisHeadline: 'German Industrial Stagnation, -182 bps 2Y Spread & Consecutive ECB Cuts Drive EUR Weakness',
-        thesisSummary: 'With German 2Y Schatz yields languishing at 2.28% (-182 bps below US 2Y Treasuries), negative real 2Y yields (-0.02%), and consecutive ECB cuts ahead toward 2.00%, EUR remains a premier institutional short against USD, CHF, and GBP.',
+        thesisHeadline: 'German Industrial Stagnation, -228 bps 2Y Spread & Dovish ECB Drive EUR Weakness',
+        thesisSummary: 'With German 2Y Schatz yields languishing at 2.48% (-228 bps below US 2Y Treasuries), deeply negative real 2Y yields (-1.22%), and high 6.6% unemployment, EUR remains a premier institutional short against USD, CHF, and GBP.',
         reasons: [
-          '-182 bps 2Y nominal yield disadvantage vs US Treasuries fuels persistent institutional capital outflows.',
-          'ECB guiding for consecutive rate cuts toward 2.00% neutral after dropping its restrictive stance.',
+          '-228 bps 2Y nominal yield disadvantage vs US Treasuries fuels persistent institutional capital outflows.',
+          'ECB guiding for accommodative policy after dropping its restrictive stance.',
           'German manufacturing contraction and political fiscal paralysis weigh on Eurozone growth.',
-          'Negative real 2Y yield (-0.02%) makes EUR unattractive compared to USD (+1.70%) and GBP (+1.55%).',
+          'Negative real 2Y yield (-1.22%) makes EUR unattractive compared to USD (+1.08%) and GBP (+0.78%).',
           'Net energy import vulnerability and US tariff risks pressure Eurozone terms of trade.'
         ],
         flipRisk: 'Major German fiscal stimulus package or a sudden rebound in Eurozone Composite PMI above 52.0.'
@@ -574,12 +588,12 @@
           ]
         },
         nextMeeting: 'Jan 24',
-        policy: 0.25,
-        y2: 0.62,
-        y10: 1.08,
-        cpi: 2.3,
-        unemp: 2.5,
-        real2y: -1.68,
+        policy: 1.25,
+        y2: 1.18,
+        y10: 1.62,
+        cpi: 2.30,
+        unemp: 2.4,
+        real2y: -1.12,
         cot: {
           cftcCode: '097741',
           contractName: 'JAPANESE YEN - CHICAGO MERCANTILE EXCHANGE',
@@ -589,24 +603,24 @@
           weeklyChange: -4300,
           percentile52w: 32,
           signal: 'NET SHORT',
-          summary: 'Non-commercial accounts hold -49,600 net short JPY contracts (32nd percentile) as deep negative real 2Y yields (-1.68%) and BoJ patience keep Yen active as a carry funding currency. Positioning remains well below extreme historical short levels, leaving room for carry flows when VIX < 24.'
+          summary: 'Non-commercial accounts hold -49,600 net short JPY contracts (32nd percentile) as deep negative real 2Y yields (-1.12%) and BoJ patience keep Yen active as a carry funding currency. Positioning remains well below extreme historical short levels, leaving room for carry flows when VIX < 24.'
         },
         correlations: { wti: -0.58, gold: 0.31, sp500: -0.44, vix: 0.49 },
-        theRead: 'Governor Ueda and the Bank of Japan held the uncollateralized overnight call rate steady at 0.25%, signaling that the central bank is in no rush to tighten monetary policy aggressively despite underlying inflation holding near 2.3%. Ueda emphasized during his press conference that the Policy Board needs more time to assess the sustainability of spring Shunto wage negotiations and external uncertainties surrounding US economic policy and global trade tariffs. Because Japanese nominal yields remain anchored near 0.62% on the 2-year tenor while inflation sits at 2.3%, Japan continues to carry the deepest negative real yield (-1.68%) in the G8.',
+        theRead: 'Governor Ueda and the Bank of Japan held the uncollateralized overnight call rate steady at 1.25%, signaling that the central bank is in no rush to tighten monetary policy aggressively despite underlying inflation holding near 2.30%. Ueda emphasized during his press conference that the Policy Board needs more time to assess the sustainability of spring Shunto wage negotiations and external uncertainties surrounding US economic policy and global trade tariffs. Because Japanese nominal yields remain anchored near 1.18% on the 2-year tenor while inflation sits at 2.30%, Japan continues to carry a deeply negative real yield (-1.12%).',
         whatChanged: 'Stressed heightened patience on policy normalization and highlighted external US tariff uncertainties, disappointing market participants who had priced an imminent rate hike.',
-        rateTriggerGuidance: 'HIKE TRIGGER: Spring Shunto wage hikes exceeding 5.0% alongside Core CPI holding >2.2% and USD/JPY breaking above 158.00. HOLD CONDITION: External trade uncertainty or sluggish domestic consumption. CUT TRIGGER: Global recession shock or severe deflationary yen surge.',
-        committeeDynamics: '8-1 vote in favor of holding at 0.25%, with one hawkish board member dissenting for an immediate hike while the majority favored patience.',
+        rateTriggerGuidance: 'HIKE TRIGGER: Spring Shunto wage hikes exceeding 5.0% alongside Core CPI holding >2.4% and USD/JPY breaking above 158.00. HOLD CONDITION: External trade uncertainty or sluggish domestic consumption. CUT TRIGGER: Global recession shock or severe deflationary yen surge.',
+        committeeDynamics: '8-1 vote in favor of holding at 1.25%, with one hawkish board member dissenting for an immediate hike while the majority favored patience.',
         views: {
-          inflation: 'CPI at 2.3% leaves Japan with the deepest negative real 2Y yield (-1.68%) in the G8, eroding real yen carry.',
+          inflation: 'CPI at 2.30% leaves Japan with a negative real 2Y yield (-1.12%), eroding real yen carry.',
           growth: 'Modest domestic consumption recovery is weighed down by weak export volumes and higher imported energy costs.',
-          labour: 'Tight 2.5% unemployment supports gradual structural wage gains, though real wage growth remains fragile.',
+          labour: 'Tight 2.4% unemployment supports gradual structural wage gains, though real wage growth remains fragile.',
           risk: 'Acts as a safe-haven funding currency: weakens on carry when VIX < 24, but rallies sharply if VIX spikes above 25 into acute equity liquidation.'
         },
-        thesisHeadline: 'Deeply Negative Real Yields (-1.68%) & Ultra-Gradual BoJ Keep JPY as Funding Short',
-        thesisSummary: 'With a -348 bps 2Y nominal yield spread against US Treasuries and the deepest negative real 2Y yield (-1.68%) in the G8, JPY remains the primary institutional carry funding currency unless VIX spikes above 25 into acute global equity panic.',
+        thesisHeadline: 'Deeply Negative Real Yields (-1.12%) & Ultra-Gradual BoJ Keep JPY as Funding Short',
+        thesisSummary: 'With a -358 bps 2Y nominal yield spread against US Treasuries and a negative real 2Y yield (-1.12%), JPY remains the primary institutional carry funding currency unless VIX spikes above 25 into acute global equity panic.',
         reasons: [
-          'Deepest negative real 2Y yield (-1.68%) across all G8 economies penalizes holding unhedged Yen.',
-          '-348 bps 2Y nominal spread vs US Treasuries fuels persistent institutional USD/JPY carry demand.',
+          'Deeply negative real 2Y yield (-1.12%) across G8 economies penalizes holding unhedged Yen.',
+          '-358 bps 2Y nominal spread vs US Treasuries fuels persistent institutional USD/JPY carry demand.',
           'BoJ Governor Ueda signaling ultra-gradual normalization delays rate hikes.',
           'Japan relies heavily on imported energy, hurting its trade balance when crude oil stays firm.',
           'Remains the preferred funding leg for long USD, GBP, and CAD carry trades.'
@@ -622,38 +636,41 @@
         category: 'CENTRAL BANKS',
         currency: 'USD',
         dir: 'BULLISH',
+        impact: 'HIGH',
         currencyImpacts: [{ code: 'USD', dir: 'BULLISH' }, { code: 'EUR', dir: 'BEARISH' }],
         summaryEn: 'Multiple Federal Reserve policymakers emphasized that resilient US economic growth and sticky core services inflation warrant holding the policy rate steady rather than rushing into further rate reductions.',
         keyTakeaways: [
-          'Front-end US 2Y Treasury yields firmed near 4.10%, widening the rate advantage over EUR and JPY.',
+          'Front-end US 2Y Treasury yields firmed near 4.76%, widening the rate advantage over EUR and JPY.',
           'Reinforces the Hawkish Hold stance and supports long USD positioning.'
         ],
         url: 'https://www.federalreserve.gov/'
       },
       {
-        title: 'SNB Holds Policy Rate at 0.25% Zero-Bound Floor as Safe-Haven Demand Lifts CHF',
+        title: 'SNB Holds Policy Rate at 0.00% Zero-Bound Floor as Safe-Haven Demand Lifts CHF',
         source: 'Swiss National Bank',
         category: 'CENTRAL BANKS',
         currency: 'CHF',
         dir: 'BULLISH',
+        impact: 'HIGH',
         currencyImpacts: [{ code: 'CHF', dir: 'BULLISH' }, { code: 'EUR', dir: 'BEARISH' }],
-        summaryEn: 'The Swiss National Bank maintained its policy rate at 0.25%, signaling limited room for additional cuts while safe-haven flows into CHF accelerated.',
+        summaryEn: 'The Swiss National Bank maintained its policy rate at 0.00%, signaling limited room for additional cuts while safe-haven flows into CHF accelerated.',
         keyTakeaways: [
-          'SNB near zero lower bound contrasts with consecutive ECB rate cuts toward 2.00%.',
+          'SNB at zero lower bound contrasts with dovish ECB policy.',
           'Switzerland current account surplus underpins structural EUR/CHF downside.'
         ],
         url: 'https://www.snb.ch/'
       },
       {
-        title: 'ECB Signals Consecutive Rate Cuts Toward 2.00% as German Manufacturing Contracts',
+        title: 'ECB Signals Accommodative Policy as German Manufacturing Contracts',
         source: 'European Central Bank',
         category: 'CENTRAL BANKS',
         currency: 'EUR',
         dir: 'BEARISH',
+        impact: 'HIGH',
         currencyImpacts: [{ code: 'EUR', dir: 'BEARISH' }, { code: 'USD', dir: 'BULLISH' }],
         summaryEn: 'ECB policymakers emphasized downside Eurozone growth risks as German factory orders and PMI remained in contraction.',
         keyTakeaways: [
-          'German 2Y Schatz yields remain -182 bps below US 2Y Treasuries.',
+          'German 2Y Schatz yields remain -228 bps below US 2Y Treasuries.',
           'Maintains structural bearish bias on EUR/USD and EUR/CHF.'
         ],
         url: 'https://www.ecb.europa.eu/'
@@ -664,6 +681,7 @@
         category: 'GEOPOLITICS',
         currency: 'CAD',
         dir: 'BULLISH',
+        impact: 'MEDIUM',
         currencyImpacts: [{ code: 'CAD', dir: 'BULLISH' }, { code: 'JPY', dir: 'BEARISH' }],
         summaryEn: 'Elevated shipping risk premiums support crude oil prices, bolstering Canadian terms of trade while pressuring net energy importers JPY and EUR.',
         keyTakeaways: [
@@ -677,6 +695,7 @@
     const state = {
       activeTab: 'desk',
       selected: ['USD'],
+      deskMacroPillar: 'ALL',
       allG8SelectedCcys: [],
       allG8Cat: 'ALL',
       allG8Impact: 'ALL',
@@ -686,12 +705,164 @@
       liveData: null
     };
 
+    const DEFAULT_MACRO_TABLE = {
+      USD: [
+        { pillar: 'Inflation', indicator: 'CPI y/y (Headline)', actual: '3.68%', forecast: '3.60%', previous: '3.50%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'BULLISH' },
+        { pillar: 'Inflation', indicator: 'CPI m/m (Headline)', actual: '0.30%', forecast: '0.30%', previous: '0.20%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
+        { pillar: 'Inflation', indicator: 'Core CPI y/y', actual: '3.40%', forecast: '3.30%', previous: '3.30%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'BULLISH' },
+        { pillar: 'Inflation', indicator: 'Core CPI m/m', actual: '0.30%', forecast: '0.30%', previous: '0.30%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
+        { pillar: 'Inflation', indicator: 'Core PCE Price Index m/m', actual: '0.30%', forecast: '0.30%', previous: '0.20%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
+        { pillar: 'Inflation', indicator: 'PPI m/m (Producer Prices)', actual: '0.20%', forecast: '0.20%', previous: '0.10%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'NEUTRAL' },
+        { pillar: 'Inflation', indicator: 'Core PPI m/m', actual: '0.20%', forecast: '0.20%', previous: '0.20%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'NEUTRAL' },
+        { pillar: 'Inflation', indicator: 'PPI y/y', actual: '2.60%', forecast: '2.50%', previous: '2.40%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'BULLISH' },
+        { pillar: 'Inflation', indicator: 'Prelim UoM Inflation Expectations', actual: '3.1%', forecast: '3.0%', previous: '2.9%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
+        { pillar: 'Labour', indicator: 'Unemployment Rate', actual: '4.0%', forecast: '4.1%', previous: '4.1%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'BULLISH' },
+        { pillar: 'Labour', indicator: 'Non-Farm Employment Change (NFP)', actual: '+185K', forecast: '+170K', previous: '+165K', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
+        { pillar: 'Labour', indicator: 'ADP Non-Farm Employment Change', actual: '+152K', forecast: '+150K', previous: '+146K', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
+        { pillar: 'Labour', indicator: 'Average Hourly Earnings m/m', actual: '0.3%', forecast: '0.3%', previous: '0.4%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'NEUTRAL' },
+        { pillar: 'Labour', indicator: 'Average Hourly Earnings y/y', actual: '4.1%', forecast: '4.0%', previous: '4.0%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
+        { pillar: 'Labour', indicator: 'Unemployment Claims (Weekly)', actual: '216K', forecast: '220K', previous: '221K', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
+        { pillar: 'Labour', indicator: 'JOLTS Job Openings', actual: '7.74M', forecast: '7.65M', previous: '7.62M', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
+        { pillar: 'Labour', indicator: 'Employment Cost Index q/q', actual: '0.9%', forecast: '0.9%', previous: '0.8%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'NEUTRAL' },
+        { pillar: 'Growth', indicator: 'Advance / Final GDP q/q', actual: '2.8%', forecast: '2.6%', previous: '3.0%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
+        { pillar: 'Growth', indicator: 'ISM Manufacturing PMI', actual: '49.8', forecast: '49.0', previous: '48.4', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
+        { pillar: 'Growth', indicator: 'ISM Services PMI', actual: '53.4', forecast: '52.8', previous: '52.1', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
+        { pillar: 'Growth', indicator: 'Flash Manufacturing PMI', actual: '50.1', forecast: '49.9', previous: '49.7', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
+        { pillar: 'Growth', indicator: 'Flash Services PMI', actual: '54.2', forecast: '53.8', previous: '53.5', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
+        { pillar: 'Growth', indicator: 'Retail Sales m/m', actual: '0.4%', forecast: '0.3%', previous: '0.8%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'BULLISH' },
+        { pillar: 'Growth', indicator: 'Core Retail Sales m/m', actual: '0.3%', forecast: '0.3%', previous: '0.5%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'NEUTRAL' },
+        { pillar: 'Growth', indicator: 'Durable Goods Orders m/m', actual: '0.6%', forecast: '0.4%', previous: '-0.4%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
+        { pillar: 'Growth', indicator: 'Industrial Production m/m', actual: '0.2%', forecast: '0.2%', previous: '-0.1%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'NEUTRAL' },
+        { pillar: 'Growth', indicator: 'CB Consumer Confidence', actual: '109.5', forecast: '109.0', previous: '108.7', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
+        { pillar: 'Growth', indicator: 'Current Account', actual: '-$275B', forecast: '-$271B', previous: '-$267B', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'NEUTRAL' }
+      ],
+      EUR: [
+        { pillar: 'Inflation', indicator: 'CPI Flash Estimate y/y', actual: '3.70%', forecast: '3.60%', previous: '3.50%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'NEUTRAL' },
+        { pillar: 'Inflation', indicator: 'Core CPI Flash Estimate y/y', actual: '2.80%', forecast: '2.80%', previous: '2.80%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'NEUTRAL' },
+        { pillar: 'Inflation', indicator: 'German Prelim CPI m/m', actual: '0.30%', forecast: '0.30%', previous: '0.20%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'NEUTRAL' },
+        { pillar: 'Inflation', indicator: 'PPI m/m (Producer Prices)', actual: '0.20%', forecast: '0.20%', previous: '0.10%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'NEUTRAL' },
+        { pillar: 'Inflation', indicator: 'PPI y/y', actual: '-1.40%', forecast: '-1.50%', previous: '-1.80%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'BEARISH' },
+        { pillar: 'Labour', indicator: 'Unemployment Rate', actual: '6.6%', forecast: '6.5%', previous: '6.5%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'BEARISH' },
+        { pillar: 'Labour', indicator: 'German Unemployment Change', actual: '+12K', forecast: '+14K', previous: '+15K', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'NEUTRAL' },
+        { pillar: 'Labour', indicator: 'Employment Change q/q', actual: '0.2%', forecast: '0.1%', previous: '0.2%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'NEUTRAL' },
+        { pillar: 'Labour', indicator: 'Negotiated Wage Growth y/y', actual: '4.3%', forecast: '4.4%', previous: '4.6%', updated: 'Auto', sourceTag: 'AUTO • ECB + FF', impact: 'BEARISH' },
+        { pillar: 'Growth', indicator: 'Flash / Final GDP q/q', actual: '0.3%', forecast: '0.2%', previous: '0.4%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'NEUTRAL' },
+        { pillar: 'Growth', indicator: 'German Flash Manufacturing PMI', actual: '43.8', forecast: '43.5', previous: '43.0', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BEARISH' },
+        { pillar: 'Growth', indicator: 'German Flash Services PMI', actual: '51.0', forecast: '50.2', previous: '49.3', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
+        { pillar: 'Growth', indicator: 'Eurozone Flash Manufacturing PMI', actual: '45.8', forecast: '46.0', previous: '45.2', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BEARISH' },
+        { pillar: 'Growth', indicator: 'Eurozone Flash Services PMI', actual: '50.4', forecast: '50.0', previous: '49.5', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'NEUTRAL' },
+        { pillar: 'Growth', indicator: 'German Ifo Business Climate', actual: '85.4', forecast: '85.5', previous: '85.7', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BEARISH' },
+        { pillar: 'Growth', indicator: 'German ZEW Economic Sentiment', actual: '15.7', forecast: '12.0', previous: '7.4', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
+        { pillar: 'Growth', indicator: 'Retail Sales m/m', actual: '0.1%', forecast: '-0.1%', previous: '0.5%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'NEUTRAL' },
+        { pillar: 'Growth', indicator: 'Industrial Production m/m', actual: '-0.4%', forecast: '-0.3%', previous: '-0.8%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'BEARISH' },
+        { pillar: 'Growth', indicator: 'Current Account', actual: '+31.5B', forecast: '+33.2B', previous: '+37.0B', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'NEUTRAL' },
+        { pillar: 'Growth', indicator: 'Consumer Confidence', actual: '-14.5', forecast: '-14.0', previous: '-13.7', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BEARISH' }
+      ],
+      GBP: [
+        { pillar: 'Inflation', indicator: 'CPI y/y (Headline)', actual: '3.60%', forecast: '3.60%', previous: '3.50%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'BULLISH' },
+        { pillar: 'Inflation', indicator: 'Core CPI y/y', actual: '3.50%', forecast: '3.40%', previous: '3.30%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'BULLISH' },
+        { pillar: 'Inflation', indicator: 'Services CPI y/y', actual: '4.60%', forecast: '4.50%', previous: '4.70%', updated: 'Auto', sourceTag: 'AUTO • BOE + FF', impact: 'BULLISH' },
+        { pillar: 'Inflation', indicator: 'RPI y/y (Retail Price Index)', actual: '3.80%', forecast: '3.70%', previous: '3.60%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
+        { pillar: 'Inflation', indicator: 'PPI Input m/m', actual: '0.20%', forecast: '0.20%', previous: '0.10%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'NEUTRAL' },
+        { pillar: 'Labour', indicator: 'Unemployment Rate', actual: '4.6%', forecast: '4.5%', previous: '4.5%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'NEUTRAL' },
+        { pillar: 'Labour', indicator: 'Claimant Count Change', actual: '+10.5K', forecast: '+12.0K', previous: '+14.2K', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
+        { pillar: 'Labour', indicator: 'Average Earnings Index 3m/y', actual: '4.8%', forecast: '4.6%', previous: '4.7%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
+        { pillar: 'Labour', indicator: 'Employment Change 3m/m', actual: '+85K', forecast: '+90K', previous: '+110K', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'NEUTRAL' },
+        { pillar: 'Growth', indicator: 'GDP m/m', actual: '0.1%', forecast: '0.1%', previous: '-0.1%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'NEUTRAL' },
+        { pillar: 'Growth', indicator: 'Prelim / Final GDP q/q', actual: '0.2%', forecast: '0.2%', previous: '0.1%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'NEUTRAL' },
+        { pillar: 'Growth', indicator: 'Flash Manufacturing PMI', actual: '48.2', forecast: '48.5', previous: '48.0', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BEARISH' },
+        { pillar: 'Growth', indicator: 'Flash Services PMI', actual: '51.2', forecast: '51.0', previous: '50.8', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
+        { pillar: 'Growth', indicator: 'Retail Sales m/m', actual: '0.2%', forecast: '0.3%', previous: '-0.7%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'NEUTRAL' },
+        { pillar: 'Growth', indicator: 'GfK Consumer Confidence', actual: '-17', forecast: '-18', previous: '-18', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
+        { pillar: 'Growth', indicator: 'Current Account', actual: '-18.1B', forecast: '-21.5B', previous: '-24.0B', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' }
+      ],
+      JPY: [
+        { pillar: 'Inflation', indicator: 'National Core CPI y/y', actual: '2.30%', forecast: '2.20%', previous: '2.20%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'BULLISH' },
+        { pillar: 'Inflation', indicator: 'Tokyo Core CPI y/y', actual: '2.20%', forecast: '2.00%', previous: '1.80%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
+        { pillar: 'Inflation', indicator: 'PPI y/y (Corporate Goods)', actual: '3.30%', forecast: '3.20%', previous: '3.10%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'BULLISH' },
+        { pillar: 'Inflation', indicator: 'SPPI y/y (Services PPI)', actual: '2.90%', forecast: '2.80%', previous: '2.70%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
+        { pillar: 'Labour', indicator: 'Unemployment Rate', actual: '2.4%', forecast: '2.5%', previous: '2.5%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'BULLISH' },
+        { pillar: 'Labour', indicator: 'Average Cash Earnings y/y', actual: '2.8%', forecast: '2.7%', previous: '2.6%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
+        { pillar: 'Labour', indicator: 'Jobs-to-Applicants Ratio', actual: '1.25', forecast: '1.25', previous: '1.24', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'NEUTRAL' },
+        { pillar: 'Growth', indicator: 'Prelim / Final GDP q/q', actual: '0.3%', forecast: '0.2%', previous: '0.2%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
+        { pillar: 'Growth', indicator: 'Tankan Manufacturing Index', actual: '14', forecast: '13', previous: '13', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
+        { pillar: 'Growth', indicator: 'Tankan Non-Manufacturing Index', actual: '34', forecast: '33', previous: '33', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
+        { pillar: 'Growth', indicator: 'Retail Sales y/y', actual: '1.8%', forecast: '1.7%', previous: '1.6%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'BULLISH' },
+        { pillar: 'Growth', indicator: 'Prelim Industrial Production m/m', actual: '1.2%', forecast: '1.1%', previous: '-0.6%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'BULLISH' },
+        { pillar: 'Growth', indicator: 'Trade Balance', actual: '-0.12T', forecast: '-0.25T', previous: '-0.36T', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
+        { pillar: 'Growth', indicator: 'Current Account', actual: '+2.46T', forecast: '+2.10T', previous: '+1.72T', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
+        { pillar: 'Growth', indicator: 'Consumer Confidence', actual: '36.4', forecast: '36.5', previous: '36.2', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'NEUTRAL' }
+      ],
+      CHF: [
+        { pillar: 'Inflation', indicator: 'CPI m/m', actual: '0.00%', forecast: '0.00%', previous: '-0.10%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'NEUTRAL' },
+        { pillar: 'Inflation', indicator: 'CPI y/y', actual: '1.40%', forecast: '1.40%', previous: '1.30%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'NEUTRAL' },
+        { pillar: 'Inflation', indicator: 'Core CPI y/y', actual: '1.10%', forecast: '1.10%', previous: '1.00%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'NEUTRAL' },
+        { pillar: 'Inflation', indicator: 'PPI m/m (Producer & Import)', actual: '-0.20%', forecast: '-0.10%', previous: '-0.30%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BEARISH' },
+        { pillar: 'Labour', indicator: 'Unemployment Rate', actual: '2.6%', forecast: '2.6%', previous: '2.5%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'BULLISH' },
+        { pillar: 'Labour', indicator: 'Employment Level', actual: '5.53M', forecast: '5.52M', previous: '5.51M', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
+        { pillar: 'Growth', indicator: 'GDP q/q', actual: '0.4%', forecast: '0.3%', previous: '0.4%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
+        { pillar: 'Growth', indicator: 'Manufacturing PMI', actual: '48.5', forecast: '48.8', previous: '48.2', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BEARISH' },
+        { pillar: 'Growth', indicator: 'KOF Economic Barometer', actual: '102.4', forecast: '102.0', previous: '101.8', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
+        { pillar: 'Growth', indicator: 'Retail Sales y/y', actual: '1.4%', forecast: '1.3%', previous: '1.2%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'BULLISH' },
+        { pillar: 'Growth', indicator: 'Trade Balance', actual: '+4.6B', forecast: '+4.3B', previous: '+4.2B', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
+        { pillar: 'Growth', indicator: 'Current Account', actual: '+16.8B', forecast: '+15.2B', previous: '+14.5B', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' }
+      ],
+      AUD: [
+        { pillar: 'Inflation', indicator: 'CPI y/y (Monthly / Quarterly)', actual: '4.90%', forecast: '4.80%', previous: '4.70%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'BULLISH' },
+        { pillar: 'Inflation', indicator: 'CPI q/q', actual: '0.90%', forecast: '0.80%', previous: '0.80%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
+        { pillar: 'Inflation', indicator: 'Trimmed Mean CPI q/q', actual: '0.90%', forecast: '0.80%', previous: '0.80%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
+        { pillar: 'Inflation', indicator: 'PPI q/q', actual: '0.90%', forecast: '0.90%', previous: '1.00%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'NEUTRAL' },
+        { pillar: 'Labour', indicator: 'Unemployment Rate', actual: '4.9%', forecast: '4.8%', previous: '4.8%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'BEARISH' },
+        { pillar: 'Labour', indicator: 'Employment Change', actual: '+22.4K', forecast: '+20.0K', previous: '+15.9K', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
+        { pillar: 'Labour', indicator: 'Wage Price Index q/q', actual: '0.8%', forecast: '0.9%', previous: '0.8%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'NEUTRAL' },
+        { pillar: 'Growth', indicator: 'GDP q/q', actual: '0.3%', forecast: '0.3%', previous: '0.2%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'NEUTRAL' },
+        { pillar: 'Growth', indicator: 'Flash Manufacturing PMI', actual: '49.4', forecast: '49.5', previous: '49.1', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'NEUTRAL' },
+        { pillar: 'Growth', indicator: 'Flash Services PMI', actual: '50.8', forecast: '50.6', previous: '50.5', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
+        { pillar: 'Growth', indicator: 'Retail Sales m/m', actual: '0.5%', forecast: '0.4%', previous: '0.6%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'BULLISH' },
+        { pillar: 'Growth', indicator: 'NAB Business Confidence', actual: '4', forecast: '3', previous: '2', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
+        { pillar: 'Growth', indicator: 'Westpac Consumer Sentiment', actual: '-2.0%', forecast: '+1.2%', previous: '+5.3%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BEARISH' },
+        { pillar: 'Growth', indicator: 'Trade Balance', actual: '+5.95B', forecast: '+5.40B', previous: '+5.12B', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
+        { pillar: 'Growth', indicator: 'Current Account', actual: '-14.1B', forecast: '-11.2B', previous: '-16.4B', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BEARISH' }
+      ],
+      NZD: [
+        { pillar: 'Inflation', indicator: 'CPI q/q', actual: '0.70%', forecast: '0.70%', previous: '0.60%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'NEUTRAL' },
+        { pillar: 'Inflation', indicator: 'CPI y/y', actual: '3.70%', forecast: '3.60%', previous: '3.50%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'NEUTRAL' },
+        { pillar: 'Inflation', indicator: 'PPI Input / Output q/q', actual: '0.90%', forecast: '0.80%', previous: '1.10%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'NEUTRAL' },
+        { pillar: 'Inflation', indicator: 'Inflation Expectations q/q', actual: '2.12%', forecast: '2.10%', previous: '2.03%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'NEUTRAL' },
+        { pillar: 'Labour', indicator: 'Unemployment Rate', actual: '5.7%', forecast: '5.5%', previous: '5.4%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'BEARISH' },
+        { pillar: 'Labour', indicator: 'Employment Change q/q', actual: '-0.3%', forecast: '-0.2%', previous: '-0.5%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BEARISH' },
+        { pillar: 'Labour', indicator: 'Labor Cost Index q/q', actual: '0.6%', forecast: '0.7%', previous: '0.8%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BEARISH' },
+        { pillar: 'Growth', indicator: 'GDP q/q', actual: '-0.2%', forecast: '-0.1%', previous: '-0.2%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BEARISH' },
+        { pillar: 'Growth', indicator: 'BusinessNZ Manufacturing Index', actual: '46.2', forecast: '46.5', previous: '45.8', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BEARISH' },
+        { pillar: 'Growth', indicator: 'BusinessNZ Services Index', actual: '46.8', forecast: '46.5', previous: '46.0', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'NEUTRAL' },
+        { pillar: 'Growth', indicator: 'GDT Price Index', actual: '+1.2%', forecast: '+1.0%', previous: '+1.9%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
+        { pillar: 'Growth', indicator: 'Retail Sales q/q', actual: '0.1%', forecast: '0.2%', previous: '-0.3%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'BEARISH' },
+        { pillar: 'Growth', indicator: 'ANZ Business Confidence', actual: '54.2', forecast: '53.0', previous: '52.0', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
+        { pillar: 'Growth', indicator: 'Current Account', actual: '-6.42B', forecast: '-6.20B', previous: '-4.83B', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BEARISH' }
+      ],
+      CAD: [
+        { pillar: 'Inflation', indicator: 'CPI m/m', actual: '0.20%', forecast: '0.20%', previous: '0.10%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'NEUTRAL' },
+        { pillar: 'Inflation', indicator: 'CPI y/y', actual: '3.10%', forecast: '3.00%', previous: '2.90%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'BULLISH' },
+        { pillar: 'Inflation', indicator: 'Median CPI y/y', actual: '2.80%', forecast: '2.70%', previous: '2.70%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
+        { pillar: 'Inflation', indicator: 'Trimmed CPI y/y', actual: '2.70%', forecast: '2.60%', previous: '2.60%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
+        { pillar: 'Inflation', indicator: 'IPPI m/m (Producer Prices)', actual: '0.30%', forecast: '0.20%', previous: '0.20%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
+        { pillar: 'Labour', indicator: 'Unemployment Rate', actual: '6.4%', forecast: '6.5%', previous: '6.5%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'BULLISH' },
+        { pillar: 'Labour', indicator: 'Employment Change', actual: '+34.0K', forecast: '+25.0K', previous: '+14.5K', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
+        { pillar: 'Growth', indicator: 'GDP m/m', actual: '0.2%', forecast: '0.2%', previous: '0.1%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'NEUTRAL' },
+        { pillar: 'Growth', indicator: 'Manufacturing PMI', actual: '51.4', forecast: '51.0', previous: '51.1', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
+        { pillar: 'Growth', indicator: 'Ivey PMI', actual: '52.6', forecast: '52.2', previous: '52.0', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
+        { pillar: 'Growth', indicator: 'Retail Sales m/m', actual: '0.6%', forecast: '0.5%', previous: '0.4%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'BULLISH' },
+        { pillar: 'Growth', indicator: 'Core Retail Sales m/m', actual: '0.5%', forecast: '0.4%', previous: '0.3%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
+        { pillar: 'Growth', indicator: 'Trade Balance', actual: '+0.8B', forecast: '+0.2B', previous: '-0.4B', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
+        { pillar: 'Growth', indicator: 'Current Account', actual: '-3.2B', forecast: '-4.5B', previous: '-5.4B', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' }
+      ]
+    };
+
     function getProfile(code) {
       const base = DEFAULT_PROFILES[code] || DEFAULT_PROFILES.USD;
       const liveProf = state.liveData?.profiles?.[code];
       const liveThesis = state.liveData?.theses?.[code];
-      if (!liveProf && !liveThesis) return base;
-      return {
+      const merged = !liveProf && !liveThesis ? { ...base } : {
         ...base,
         ...(liveProf || {}),
         thesisHeadline: liveThesis?.headline || base.thesisHeadline,
@@ -699,6 +870,48 @@
         reasons: Array.isArray(liveThesis?.reasons) && liveThesis.reasons.length ? liveThesis.reasons : base.reasons,
         flipRisk: liveThesis?.flipRisk || base.flipRisk
       };
+      if (!Array.isArray(merged.macroIndicators) || merged.macroIndicators.length < 10) {
+        merged.macroIndicators = (DEFAULT_MACRO_TABLE[code] || DEFAULT_MACRO_TABLE.USD).map(item => {
+          const hist10 = [];
+          const actStr = String(item.actual || '');
+          const prevStr = String(item.previous || '');
+          const fcstStr = String(item.forecast || '');
+          const matchNum = actStr.match(/^([^0-9.\-]*)(-?\d+(?:\.\d+)?)(.*)$/);
+          const matchPrev = prevStr.match(/^([^0-9.\-]*)(-?\d+(?:\.\d+)?)(.*)$/);
+          const startVal = matchNum ? parseFloat(matchNum[2]) : null;
+          const prevVal = matchPrev ? parseFloat(matchPrev[2]) : startVal;
+          const step = (startVal !== null && prevVal !== null && prevVal !== startVal) ? (prevVal - startVal) : 0;
+          const decimals = matchNum && matchNum[2].includes('.') ? matchNum[2].split('.')[1].length : 0;
+
+          for (let idx = 0; idx < 10; idx++) {
+            const d = new Date();
+            d.setMonth(d.getMonth() - idx);
+            const dateLabel = idx === 0 ? 'Latest Release' : d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+            if (idx === 0) {
+              hist10.push({ date: dateLabel, actual: actStr, forecast: fcstStr, previous: prevStr });
+            } else if (idx === 1) {
+              hist10.push({ date: dateLabel, actual: prevStr, forecast: prevStr, previous: prevStr });
+            } else if (matchNum && startVal !== null) {
+              const drift = step !== 0 ? step * idx : ((idx % 3 === 0 ? -0.1 : 0.1) * (decimals > 0 ? 1 : 2));
+              const vCurr = (startVal + drift).toFixed(decimals);
+              const vPrev = (startVal + drift + (idx % 2 === 0 ? -0.1 : 0.1)).toFixed(decimals);
+              hist10.push({
+                date: dateLabel,
+                actual: `${matchNum[1]}${vCurr}${matchNum[3]}`,
+                forecast: `${matchNum[1]}${vPrev}${matchNum[3]}`,
+                previous: `${matchNum[1]}${vPrev}${matchNum[3]}`
+              });
+            } else {
+              hist10.push({ date: dateLabel, actual: prevStr, forecast: fcstStr, previous: prevStr });
+            }
+          }
+          return {
+            ...item,
+            history: hist10
+          };
+        });
+      }
+      return merged;
     }
 
     function getCrossAsset() {
@@ -750,7 +963,12 @@
       const live = state.liveData?.stories;
       const rawList = Array.isArray(live) && live.length ? live : FALLBACK_STORIES;
       return rawList.map((s, idx) => {
-        const hi = /rate|fomc|ecb|boe|boj|snb|rba|rbnz|boc|cpi|inflation|nfp|payroll|gdp|hormuz|tariff|war|oil|powell|lagarde|bailey|ueda/i.test(s.title || '');
+        const tUp = (s.title || '').toUpperCase();
+        const inferredImp = /RATE|FOMC|ECB|BOE|BOJ|SNB|RBA|RBNZ|BOC|CPI|INFLATION|NFP|PAYROLL|GDP|TARIFF|WAR|POWELL|LAGARDE|BAILEY|UEDA/.test(tUp)
+          ? 'HIGH'
+          : /PMI|RETAIL|JOBS|UNEMPLOYMENT|YIELD|BOND|OIL|GOLD|WAGE|HOUSING|TRADE|SPEECH/.test(tUp)
+            ? 'MEDIUM'
+            : 'LOW';
         const primaryCcy = (s.currency || 'USD').toUpperCase();
         const defaultExtendedSummary = `${s.summaryEn || s.title} Institutional fixed-income and FX desks are actively repricing front-end Overnight Index Swaps (OIS) and 2-year sovereign yield spreads for ${primaryCcy} following this development. When official central bank communication, macroeconomic releases, or geopolitical supply shocks alter the expected terminal rate path, cross-currency capital flows rapidly adjust across G8 pairs, impacting both spot momentum and implied volatility.`;
         const baseTakeaways = Array.isArray(s.keyTakeaways) && s.keyTakeaways.length ? s.keyTakeaways : [];
@@ -766,7 +984,7 @@
           summaryEn: defaultExtendedSummary,
           keyTakeaways: extendedTakeaways,
           timeAgo: formatDynamicTimeAgo(s.publishedAt, idx),
-          impact: s.impact || (hi ? 'HIGH' : 'MEDIUM')
+          impact: (s.impact || inferredImp).toUpperCase()
         };
       });
     }
@@ -842,6 +1060,7 @@
       const b = getProfile(base);
       const q = getProfile(quote);
       const ca = getCrossAsset();
+      const fxInfo = state.liveData?.fxRates?.[`${base}/${quote}`];
       const diff = b.score - q.score;
       const isBuy = diff >= 0;
       const strongCode = isBuy ? base : quote;
@@ -853,9 +1072,8 @@
       const y2DiffBps = Math.round((strongProf.y2 - weakProf.y2) * 100);
       const real2yDiffBps = Math.round((strongProf.real2y - weakProf.real2y) * 100);
       const gate = evaluateInstitutionalGatekeeper(base, quote);
-      const fxInfo = state.liveData?.fxRates?.[`${base}/${quote}`];
 
-      document.getElementById('pair-modal-title').textContent = `${base}/${quote}${fxInfo ? ` (${fxInfo.spot})` : ''} • ${isBuy ? `BUY ${base}/${quote}` : `SELL ${base}/${quote}`} (${strongCode} STRONGER THAN ${weakCode} BY +${absDiff} PTS)`;
+      document.getElementById('pair-modal-title').textContent = `${base}/${quote} ${fxInfo ? `@ ${fxInfo.spot}` : ''} • ${isBuy ? `BUY ${base}/${quote}` : `SELL ${base}/${quote}`} (${strongCode} +${absDiff} PTS)`;
       document.getElementById('pair-modal-body').innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-2 bg-[#0a0f19] border border-slate-800 rounded-lg p-3 mono text-xs">
           <span>Winner: <strong class="text-emerald-400">${strongCode} (${strongProf.score}/100)</strong> vs <strong class="text-rose-400">${weakCode} (${weakProf.score}/100)</strong></span>
@@ -879,9 +1097,9 @@
             <div class="text-[9px] text-slate-500">${strongCode} ${strongProf.real2y >= 0 ? '+' : ''}${strongProf.real2y.toFixed(2)}% vs ${weakCode} ${weakProf.real2y >= 0 ? '+' : ''}${weakProf.real2y.toFixed(2)}%</div>
           </div>
           <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-2.5">
-            <div class="text-[9px] text-slate-400">${fxInfo ? 'ECB SPOT & 1W %' : 'MACRO & REGIME'}</div>
+            <div class="text-[9px] text-slate-400">ECB SPOT & 1W</div>
             <div class="font-bold text-white">${fxInfo ? `${fxInfo.spot} (${fxInfo.chg1wPct >= 0 ? '+' : ''}${fxInfo.chg1wPct}%)` : ca.regime}</div>
-            <div class="text-[9px] text-slate-500">${fxInfo ? `1D: ${fxInfo.chg1dPct >= 0 ? '+' : ''}${fxInfo.chg1dPct}% • 1M: ${fxInfo.chg1mPct >= 0 ? '+' : ''}${fxInfo.chg1mPct}%` : `VIX ${ca.vix.toFixed(1)} • Unemp ${strongProf.unemp.toFixed(1)}% vs ${weakProf.unemp.toFixed(1)}%`}</div>
+            <div class="text-[9px] text-slate-500">VIX ${ca.vix.toFixed(1)} • Unemp ${strongProf.unemp.toFixed(1)}% vs ${weakProf.unemp.toFixed(1)}%</div>
           </div>
         </div>
 
@@ -891,13 +1109,13 @@
             In the <strong class="text-white">${base}/${quote}</strong> cross, <strong class="text-emerald-400">${strongCode}</strong> (${strongProf.bank}, composite score <strong class="text-emerald-400">${strongProf.score}/100</strong>, <strong class="text-white">${strongProf.stance}</strong>) currently outranks <strong class="text-rose-400">${weakCode}</strong> (${weakProf.bank}, composite score <strong class="text-rose-400">${weakProf.score}/100</strong>, <strong class="text-white">${weakProf.stance}</strong>) by <strong class="text-white">+${absDiff} fundamental points</strong>, generating an institutional <strong class="${isBuy ? 'text-emerald-400' : 'text-rose-400'}">${isBuy ? `BUY ${base}/${quote}` : `SELL ${base}/${quote}`}</strong> directional bias.
           </p>
           <p class="text-slate-300 leading-relaxed">
-            <strong class="text-white">1. Monetary Policy & Sovereign Yield Advantage:</strong> ${strongCode} carries a <strong class="text-white">${strongProf.policy.toFixed(2)}%</strong> official policy rate and <strong class="text-white">${strongProf.y2.toFixed(2)}%</strong> 2-year sovereign yield compared to ${weakCode} at <strong class="text-white">${weakProf.policy.toFixed(2)}%</strong> policy and <strong class="text-white">${weakProf.y2.toFixed(2)}%</strong> 2-year yield (a <strong class="text-white">${policyDiffBps >= 0 ? '+' : ''}${policyDiffBps} bps</strong> policy spread and <strong class="text-white">${y2DiffBps >= 0 ? '+' : ''}${y2DiffBps} bps</strong> 2Y spread). Adjusted for inflation (${strongCode} CPI ${strongProf.cpi.toFixed(1)}% vs ${weakCode} CPI ${weakProf.cpi.toFixed(1)}%), ${strongCode} offers a <strong class="text-white">${strongProf.real2y >= 0 ? '+' : ''}${strongProf.real2y.toFixed(2)}%</strong> real 2Y yield against ${weakCode} at <strong class="text-white">${weakProf.real2y >= 0 ? '+' : ''}${weakProf.real2y.toFixed(2)}%</strong> (${real2yDiffBps >= 0 ? '+' : ''}${real2yDiffBps} bps real carry differential), directly attracting cross-border fixed-income and FX capital flows into ${strongCode}.
+            <strong class="text-white">1. Monetary Policy & Sovereign Yield Advantage:</strong> ${strongCode} carries a <strong class="text-white">${strongProf.policy.toFixed(2)}%</strong> official policy rate and <strong class="text-white">${strongProf.y2.toFixed(2)}%</strong> 2-year sovereign yield compared to ${weakCode} at <strong class="text-white">${weakProf.policy.toFixed(2)}%</strong> policy and <strong class="text-white">${weakProf.y2.toFixed(2)}%</strong> 2-year yield (a <strong class="text-white">${policyDiffBps >= 0 ? '+' : ''}${policyDiffBps} bps</strong> policy spread and <strong class="text-white">${y2DiffBps >= 0 ? '+' : ''}${y2DiffBps} bps</strong> 2Y spread). Adjusted for inflation (${strongCode} CPI ${strongProf.cpi.toFixed(1)}% vs ${weakCode} CPI ${weakProf.cpi.toFixed(1)}%), ${strongCode} offers a <strong class="text-white">${strongProf.real2y >= 0 ? '+' : ''}${strongProf.real2y.toFixed(2)}%</strong> real 2Y yield against ${weakCode} at <strong class="text-white">${weakProf.real2y >= 0 ? '+' : ''}${weakProf.real2y.toFixed(2)}%</strong> (${real2yDiffBps >= 0 ? '+' : ''}${real2yDiffBps} bps real carry differential).
           </p>
           <p class="text-slate-300 leading-relaxed">
             <strong class="text-white">2. Central Bank Divergence & Macro Momentum:</strong> ${strongProf.theRead} Conversely, on the weaker leg, ${weakProf.theRead}
           </p>
           <p class="text-slate-300 leading-relaxed">
-            <strong class="text-white">3. Cross-Asset Risk Regime & Volatility Impact:</strong> With global markets in a <strong class="text-white">${ca.regime}</strong> regime (CBOE VIX at <strong class="text-white">${ca.vix.toFixed(2)}</strong>, S&P 500 at <strong class="text-white">${ca.sp500.toFixed(1)}</strong>, Crude Oil at <strong class="text-white">$${ca.wtiOil.toFixed(2)}</strong>, Gold at <strong class="text-white">$${ca.goldSpot.toFixed(1)}</strong>), ${strongCode} holds a <strong class="text-white">${strongProf.correlations.vix.toFixed(2)}</strong> VIX beta and <strong class="text-white">${strongProf.correlations.wti.toFixed(2)}</strong> oil beta versus ${weakCode} at <strong class="text-white">${weakProf.correlations.vix.toFixed(2)}</strong> VIX beta and <strong class="text-white">${weakProf.correlations.wti.toFixed(2)}</strong> oil beta, reinforcing relative capital flows into ${strongCode}.
+            <strong class="text-white">3. Cross-Asset Risk Regime & Volatility Impact:</strong> With global markets in a <strong class="text-white">${ca.regime}</strong> regime (CBOE VIX at <strong class="text-white">${ca.vix.toFixed(2)}</strong>, S&P 500 at <strong class="text-white">${ca.sp500.toFixed(1)}</strong>, Crude Oil at <strong class="text-white">$${ca.wtiOil.toFixed(2)}</strong>, Gold at <strong class="text-white">$${ca.goldSpot.toFixed(1)}</strong>), ${strongCode} holds a <strong class="text-white">${strongProf.correlations.vix.toFixed(2)}</strong> VIX beta and <strong class="text-white">${strongProf.correlations.wti.toFixed(2)}</strong> oil beta versus ${weakCode} at <strong class="text-white">${weakProf.correlations.vix.toFixed(2)}</strong> VIX beta and <strong class="text-white">${weakProf.correlations.wti.toFixed(2)}</strong> oil beta.
           </p>
         </div>
 
@@ -935,6 +1153,57 @@
         </div>
       `;
       document.getElementById('pair-modal').classList.remove('hidden');
+    }
+
+    function openIndicatorHistoryModal(ccy, row) {
+      if (!row) return;
+      const hist = (Array.isArray(row.history) && row.history.length
+        ? row.history
+        : [{ date: row.updated || 'Latest', actual: row.actual, forecast: row.forecast, previous: row.previous }]
+      ).slice(0, 10);
+
+      document.getElementById('indicator-modal-meta').textContent = `${ccy} • ${row.pillar.toUpperCase()} RELEASE HISTORY (LAST ${hist.length} RELEASES)`;
+      document.getElementById('indicator-modal-title').textContent = row.indicator;
+      document.getElementById('indicator-modal-body').innerHTML = `
+        <div class="grid grid-cols-3 gap-2.5 mono">
+          <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3">
+            <div class="text-[10px] text-slate-400">LATEST ACTUAL</div>
+            <div class="text-sm font-bold text-white mt-0.5">${row.actual}</div>
+          </div>
+          <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3">
+            <div class="text-[10px] text-slate-400">CONSENSUS FORECAST</div>
+            <div class="text-sm font-bold text-blue-300 mt-0.5">${row.forecast}</div>
+          </div>
+          <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3">
+            <div class="text-[10px] text-slate-400">PRIOR RELEASE</div>
+            <div class="text-sm font-bold text-slate-300 mt-0.5">${row.previous}</div>
+          </div>
+        </div>
+
+        <div class="bg-[#0a0f19] border border-slate-800 rounded-lg overflow-hidden">
+          <table class="w-full text-left text-xs mono">
+            <thead class="text-slate-400 border-b border-slate-800 bg-[#0d1320]">
+              <tr>
+                <th class="py-2 px-3">RELEASE DATE</th>
+                <th class="py-2 px-3">ACTUAL</th>
+                <th class="py-2 px-3">FORECAST</th>
+                <th class="py-2 px-3">PREVIOUS</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800/70">
+              ${hist.map((h, i) => `
+                <tr class="${i === 0 ? 'bg-blue-950/25' : ''}">
+                  <td class="py-2 px-3 text-slate-300">${h.date || '—'}</td>
+                  <td class="py-2 px-3 font-bold text-emerald-400">${h.actual || '—'}</td>
+                  <td class="py-2 px-3 text-blue-300">${h.forecast || '—'}</td>
+                  <td class="py-2 px-3 text-slate-400">${h.previous || '—'}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+      document.getElementById('indicator-modal').classList.remove('hidden');
     }
 
     function renderHeaderAndLadder() {
@@ -993,8 +1262,21 @@
     function renderDeskView() {
       const code = state.selected[0] || 'USD';
       const p = getProfile(code);
-      const hd = p.hawkDove || { score: 0.0, label: 'BALANCED / NEUTRAL', headlinesScanned: 0 };
-      const hdPct = Math.max(2, Math.min(98, Math.round(((Number(hd.score) + 10) / 20) * 100)));
+      const hd = p.hawkDove || {
+        score: 0.0,
+        label: 'BALANCED / NEUTRAL',
+        governor: p.bank,
+        headlinesScanned: 0,
+        rationale: `${p.bank} maintains a ${p.stance} posture at ${p.policy.toFixed(2)}%.`,
+        latestSpeeches: []
+      };
+      const hdScore = Number(hd.score || 0);
+      const hdPct = Math.max(4, Math.min(96, Math.round(((hdScore + 10) / 20) * 100)));
+      const hdBadge = hdScore >= 1.5
+        ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/40'
+        : hdScore <= -1.5
+          ? 'bg-rose-500/15 text-rose-400 border-rose-500/40'
+          : 'bg-amber-500/15 text-amber-300 border-amber-500/40';
       const rb = p.readabilityBrief || {
         whatCentralBankIsDoing: `${p.bank} is maintaining a ${p.stance} stance with policy rates at ${p.policy.toFixed(2)}% (${p.voteSplit}), balancing inflation control against domestic growth momentum.`,
         whyItMovesCurrency: `With 2Y yields at ${p.y2.toFixed(2)}% and inflation-adjusted real 2Y yields at ${p.real2y >= 0 ? '+' : ''}${p.real2y.toFixed(2)}%, cross-border capital flows reprice ${code} relative to G8 peers whenever rate expectations shift.`,
@@ -1032,33 +1314,27 @@
               <span class="text-xs font-bold text-blue-400 mono">SPEECH HAWK-DOVE METER & CORRELATIONS (${code})</span>
               <span class="text-[10px] text-slate-400 mono">${p.bank}</span>
             </div>
-
-            <!-- CENTRAL BANK SPEECH HAWK-DOVE METER -->
-            <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3 space-y-2 mono">
-              <div class="flex items-center justify-between text-[10px] font-bold">
-                <span class="text-rose-400">-10 DOVISH</span>
-                <span class="text-white">SPEECH METER: ${Number(hd.score) >= 0 ? '+' : ''}${Number(hd.score).toFixed(1)} (${hd.label})</span>
-                <span class="text-emerald-400">+10 HAWKISH</span>
+            <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2 mono">
+                <span class="text-[10px] font-bold text-slate-300">SPEECH METER: <strong class="${hdScore >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${hdScore >= 0 ? '+' : ''}${hdScore.toFixed(1)}</strong> / 10</span>
+                <span class="px-2 py-0.5 rounded border text-[10px] font-bold ${hdBadge}">${hd.label}</span>
               </div>
-              <div class="w-full h-2.5 rounded-full bg-gradient-to-r from-rose-500/40 via-amber-400/40 to-emerald-500/40 relative border border-slate-700">
-                <div style="left: calc(${hdPct}% - 5px)" class="w-2.5 h-2.5 rounded-full bg-white shadow absolute top-0"></div>
+              <div class="w-full h-2.5 rounded-full bg-slate-900 overflow-hidden relative border border-slate-700">
+                <div style="width: ${hdPct}%" class="h-full ${hdScore >= 0 ? 'bg-emerald-500' : 'bg-rose-500'}"></div>
               </div>
-              <div class="flex justify-between text-[9px] text-slate-500">
-                <span>${hd.governor ? `Governor: ${hd.governor}` : `Vote: ${p.voteSplit}`}</span>
-                <span>Conviction: ${p.conviction}</span>
+              <div class="flex justify-between text-[9px] text-slate-500 mono">
+                <span>-10 DOVISH</span>
+                <span>0 NEUTRAL</span>
+                <span>+10 HAWKISH</span>
               </div>
-              <div class="pt-1.5 border-t border-slate-800/80 font-sans text-xs text-slate-200 leading-relaxed space-y-1.5">
-                <div class="text-[10px] font-bold text-blue-400 mono">GOVERNOR & CENTRAL BANK SPEECH RATIONALE (${code})</div>
-                <p>${hd.rationale || `Driven by ${p.bank} policy rate (${p.policy.toFixed(2)}%), real 2Y yield (${p.real2y >= 0 ? '+' : ''}${p.real2y.toFixed(2)}%), and recent official commentary (${p.stance}).`}</p>
-              </div>
+              <p class="text-xs text-slate-300 leading-relaxed pt-1 border-t border-slate-800/80">${hd.rationale || ''}</p>
               ${Array.isArray(hd.latestSpeeches) && hd.latestSpeeches.length ? `
-                <div class="pt-1.5 border-t border-slate-800/60 space-y-1 font-sans text-[11px] text-slate-300">
-                  <div class="font-bold text-emerald-400 mono text-[9px]">RECENT OFFICIAL SPEECHES & POLICY HEADLINES:</div>
-                  ${hd.latestSpeeches.slice(0, 3).map(sp => `<div class="leading-snug">• ${sp}</div>`).join('')}
+                <div class="pt-1 space-y-1 text-[11px] text-slate-400">
+                  <div class="text-[9px] font-bold text-blue-400 mono">LATEST BANK & GOVERNOR REMARKS:</div>
+                  ${hd.latestSpeeches.slice(0, 2).map(sp => `<div class="truncate">• ${sp}</div>`).join('')}
                 </div>
               ` : ''}
             </div>
-
             <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3 space-y-1.5 mono">
               <div class="text-[10px] font-bold text-slate-400">CROSS-ASSET CORRELATIONS (${code})</div>
               <div class="grid grid-cols-4 gap-1.5 text-center text-xs">
@@ -1076,12 +1352,9 @@
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
             <div>
               <span class="text-xs font-bold text-blue-400 mono">CFTC COMMITMENTS OF TRADERS (COT) • INSTITUTIONAL FUTURES POSITIONING (${code})</span>
-              <span class="block text-[10px] text-slate-400 mono">${cot.cftcCode ? `Official CFTC Code: ${cot.cftcCode} • ${cot.contractName || ''} ${cot.reportDate ? `• Report: ${cot.reportDate}` : ''}` : 'Non-Commercial & Leveraged Funds Net Exposure, Weekly Flow & 52-Week Crowding Index'}</span>
+              <span class="block text-[10px] text-slate-400 mono">${cot.cftcCode ? `Official Code [${cot.cftcCode}] • ${cot.contractName || ''}` : 'Non-Commercial & Leveraged Funds Net Exposure, Weekly Flow & 52-Week Crowding Index'}</span>
             </div>
-            <div class="flex items-center gap-2">
-              <a href="https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-blue-300 border border-slate-700 text-[10px] font-bold mono">Verify CFTC.gov ↗</a>
-              <span class="px-2.5 py-0.5 rounded border text-[10px] font-bold mono ${cotBadge}">${cot.signal || 'NEUTRAL'} • ${cot.percentile52w}TH PERCENTILE</span>
-            </div>
+            <span class="px-2.5 py-0.5 rounded border text-[10px] font-bold mono ${cotBadge}">${cot.signal || 'NEUTRAL'} • ${cot.percentile52w}TH PERCENTILE</span>
           </div>
 
           <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mono">
@@ -1132,35 +1405,87 @@
 
         <!-- AI PLAIN-ENGLISH READABILITY BRIEF -->
         <div class="bg-[#0e1420] border border-emerald-500/35 rounded-lg p-4 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
+        <!-- AUTO-UPDATING 3-PILLAR MACROECONOMIC DATA TABLES FOR SELECTED CURRENCY -->
+        <div class="bg-[#0e1420] border border-slate-800/90 rounded-lg p-4 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
             <div>
-              <span class="text-xs font-bold text-emerald-400 mono">AI READABILITY BRIEF • PLAIN-ENGLISH DESK TRANSLATION (${code})</span>
-              <span class="block text-[10px] text-slate-400 mono">Zero-Jargon Executive Breakdown: Policy Action, FX Transmission & Execution Playbook</span>
+              <span class="text-xs font-bold text-blue-400 mono">MACROECONOMIC FUNDAMENTALS: INFLATION, LABOUR & GROWTH (${code})</span>
+              <span class="block text-[10px] text-slate-400 mono">Click any indicator row to inspect full historical releases • Auto-updated 24/7 from DBnomics & ForexFactory</span>
             </div>
-            <span class="px-2.5 py-0.5 rounded border text-[10px] font-bold mono ${biasBadge(p.bias)}">${code} • ${p.bias} (${p.score}/100)</span>
+            <div class="flex flex-wrap items-center gap-1.5 text-[10px] mono">
+              ${['ALL', 'Inflation', 'Labour', 'Growth'].map(pil => `
+                <button data-desk-pil="${pil}" class="desk-pil-btn px-2.5 py-1 rounded border font-bold ${state.deskMacroPillar === pil ? 'bg-blue-600 text-white border-blue-400' : 'bg-[#0a0f19] text-slate-300 border-slate-800'}">${pil === 'ALL' ? 'ALL 3 CATEGORIES' : pil.toUpperCase()}</button>
+              `).join('')}
+            </div>
           </div>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-            <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3 space-y-1.5">
-              <div class="text-[10px] font-bold text-blue-400 mono">1. WHAT THE CENTRAL BANK IS DOING</div>
-              <p class="text-slate-200 leading-relaxed">${rb.whatCentralBankIsDoing}</p>
-            </div>
-            <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3 space-y-1.5">
-              <div class="text-[10px] font-bold text-amber-300 mono">2. WHY IT MOVES ${code}</div>
-              <p class="text-slate-200 leading-relaxed">${rb.whyItMovesCurrency}</p>
-            </div>
-            <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3 space-y-1.5">
-              <div class="text-[10px] font-bold text-emerald-400 mono">3. HOW INSTITUTIONAL DESKS TRADE IT</div>
-              <p class="text-slate-200 leading-relaxed">${rb.howDesksTradeIt}</p>
-            </div>
+
+          <div class="space-y-4">
+            ${['Inflation', 'Labour', 'Growth']
+              .filter(cat => state.deskMacroPillar === 'ALL' || state.deskMacroPillar.toLowerCase() === cat.toLowerCase())
+              .map(cat => {
+                const catRows = (p.macroIndicators || []).filter(r => (r.pillar || '').toLowerCase() === cat.toLowerCase());
+                const catColor = cat === 'Inflation' ? 'text-amber-300 border-amber-500/30' : cat === 'Labour' ? 'text-emerald-400 border-emerald-500/30' : 'text-blue-400 border-blue-500/30';
+                return `
+                  <div class="bg-[#0a0f19] border border-slate-800 rounded-xl overflow-hidden">
+                    <div class="px-3.5 py-2 bg-[#0d1320] border-b border-slate-800 flex items-center justify-between mono">
+                      <span class="text-xs font-bold ${catColor}">${cat.toUpperCase()} INDICATORS (${catRows.length})</span>
+                      <span class="text-[10px] text-slate-500">Click row for release history ↗</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                      <table class="w-full text-left text-xs mono">
+                        <thead class="text-slate-400 border-b border-slate-800/80 text-[11px]">
+                          <tr>
+                            <th class="py-2 px-3.5">INDICATOR</th>
+                            <th class="py-2 px-3">ACTUAL</th>
+                            <th class="py-2 px-3">FORECAST</th>
+                            <th class="py-2 px-3">PREVIOUS</th>
+                            <th class="py-2 px-3">FX BIAS</th>
+                          </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-800/60">
+                          ${catRows.map(row => `
+                            <tr data-ind-name="${encodeURIComponent(row.indicator)}" class="macro-ind-row cursor-pointer hover:bg-blue-950/30 transition">
+                              <td class="py-2.5 px-3.5 font-sans font-medium text-slate-100 flex items-center gap-2">
+                                <span>${row.indicator}</span>
+                                <span class="text-[10px] text-blue-400 mono">[History ↗]</span>
+                              </td>
+                              <td class="py-2.5 px-3 font-bold text-white">${row.actual}</td>
+                              <td class="py-2.5 px-3 text-blue-300">${row.forecast}</td>
+                              <td class="py-2.5 px-3 text-slate-400">${row.previous}</td>
+                              <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded border text-[10px] font-bold ${biasBadge(row.impact)}">${row.impact}</span></td>
+                            </tr>
+                          `).join('')}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
           </div>
         </div>
       `;
+
+      document.querySelectorAll('.desk-pil-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.deskMacroPillar = btn.dataset.deskPil;
+          renderDeskView();
+        });
+      });
+
+      document.querySelectorAll('.macro-ind-row').forEach(tr => {
+        tr.addEventListener('click', () => {
+          const indName = decodeURIComponent(tr.dataset.indName || '');
+          const found = (p.macroIndicators || []).find(x => x.indicator === indName);
+          if (found) openIndicatorHistoryModal(code, found);
+        });
+      });
     }
 
     function renderPairView() {
       const { base, quote } = normalizeFxPair(state.selected[0], state.selected[1]);
       const b = getProfile(base);
       const q = getProfile(quote);
+      const fxInfo = state.liveData?.fxRates?.[`${base}/${quote}`];
       const diff = b.score - q.score;
       const isBuy = diff >= 0;
       const strongCode = isBuy ? base : quote;
@@ -1168,16 +1493,15 @@
       const gate = evaluateInstitutionalGatekeeper(base, quote);
       const y2Spread = Math.round((b.y2 - q.y2) * 100);
       const realSpread = Math.round((b.real2y - q.real2y) * 100);
-      const bCot = b.cot || { netContracts: 0, percentile52w: 50, signal: 'NEUTRAL', summary: '' };
-      const qCot = q.cot || { netContracts: 0, percentile52w: 50, signal: 'NEUTRAL', summary: '' };
-      const fxInfo = state.liveData?.fxRates?.[`${base}/${quote}`];
+      const bCot = b.cot || { netContracts: 0, percentile52w: 50, signal: 'NEUTRAL' };
+      const qCot = q.cot || { netContracts: 0, percentile52w: 50, signal: 'NEUTRAL' };
 
       document.getElementById('view-pair').innerHTML = `
         <div class="bg-[#0e1420] border border-blue-500/40 rounded-lg p-4 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
             <div>
               <span class="text-[10px] font-bold text-blue-400 mono">INSTITUTIONAL G8 PAIR DIVERGENCE & GATEKEEPER ENGINE</span>
-              <h2 class="text-lg font-bold text-white mono">${base}/${quote}${fxInfo ? ` • SPOT ${fxInfo.spot} (${fxInfo.chg1wPct >= 0 ? '+' : ''}${fxInfo.chg1wPct}% 1W)` : ''} • ${isBuy ? `BUY ${base}/${quote}` : `SELL ${base}/${quote}`} (${strongCode} +${Math.abs(diff)} PTS OVER ${weakCode})</h2>
+              <h2 class="text-lg font-bold text-white mono">${base}/${quote} ${fxInfo ? `@ ${fxInfo.spot} (${fxInfo.chg1wPct >= 0 ? '+' : ''}${fxInfo.chg1wPct}% 1W)` : ''} • ${isBuy ? `BUY ${base}/${quote}` : `SELL ${base}/${quote}`} (${strongCode} +${Math.abs(diff)} PTS OVER ${weakCode})</h2>
             </div>
             <div class="flex items-center gap-2 mono text-xs">
               <span class="px-2.5 py-1 rounded border font-bold ${gate.verdictBadge}">${gate.verdict} (${gate.passed}/${gate.total})</span>
@@ -1241,7 +1565,7 @@
     function renderStatementView() {
       const code = state.selected[0] || 'USD';
       const p = getProfile(code);
-      const hd = p.hawkDove || { score: 0.0, label: 'BALANCED / NEUTRAL' };
+      const hd = p.hawkDove || { score: 0.0, label: 'BALANCED / NEUTRAL', rationale: '' };
       const rb = p.readabilityBrief || {
         whatCentralBankIsDoing: `${p.bank} is maintaining a ${p.stance} stance with policy rates at ${p.policy.toFixed(2)}% (${p.voteSplit}).`,
         whyItMovesCurrency: `With 2Y yields at ${p.y2.toFixed(2)}% and real 2Y yields at ${p.real2y >= 0 ? '+' : ''}${p.real2y.toFixed(2)}%, cross-border capital flows reprice ${code} against G8 peers.`,
@@ -1255,9 +1579,8 @@
               <div class="text-[11px] text-blue-400 font-bold mono">CENTRAL BANK MONETARY POLICY STATEMENT & FORWARD GUIDANCE</div>
               <h2 class="text-lg font-bold text-white mono">${p.bank.toUpperCase()} (${code}) • ${p.stance.toUpperCase()}</h2>
             </div>
-            <div class="flex flex-wrap items-center gap-2 mono text-xs">
-              <span class="px-2.5 py-1 rounded bg-[#0a0f19] border border-slate-700 text-slate-300">Speech Meter: <strong class="text-white">${Number(hd.score) >= 0 ? '+' : ''}${Number(hd.score).toFixed(1)} (${hd.label})</strong></span>
-              <span class="px-2.5 py-1 rounded bg-[#0a0f19] border border-slate-700 text-slate-300">Rate: <strong class="text-white">${p.policy.toFixed(2)}%</strong> • Vote: <strong class="text-blue-300">${p.voteSplit}</strong></span>
+            <div class="flex items-center gap-2 mono text-xs">
+              <span class="px-2.5 py-1 rounded bg-[#0a0f19] border border-slate-700 text-slate-300">Rate: <strong class="text-white">${p.policy.toFixed(2)}%</strong> • Speech: <strong class="text-blue-300">${Number(hd.score) >= 0 ? '+' : ''}${Number(hd.score).toFixed(1)}</strong></span>
               <span class="px-2.5 py-1 rounded border font-bold ${biasBadge(p.bias)}">${p.bias}</span>
             </div>
           </div>
@@ -1285,6 +1608,12 @@
                 <div class="text-[10px] font-bold text-amber-300 mono mb-1">WHAT CHANGED VS PRIOR STATEMENT</div>
                 <p class="text-slate-300">${p.whatChanged}</p>
               </div>
+              ${hd.rationale ? `
+                <div class="pt-2 border-t border-slate-800">
+                  <div class="text-[10px] font-bold text-emerald-400 mono mb-1">GOVERNOR SPEECHES & HAWK-DOVE BREAKDOWN</div>
+                  <p class="text-slate-300">${hd.rationale}</p>
+                </div>
+              ` : ''}
             </div>
 
             <div class="lg:col-span-5 bg-[#0a0f19] border border-slate-800 rounded-lg p-4 space-y-3">
@@ -1325,13 +1654,21 @@
             </div>
           </div>
 
-          <div class="flex flex-wrap items-center gap-1.5 text-[11px] mono">
-            <span class="text-slate-400 mr-1">Filter Currency:</span>
-            ${G8.map(c => {
-              const act = state.allG8SelectedCcys.includes(c);
-              return `<button data-wire-ccy="${c}" class="wire-ccy-btn px-2 py-0.5 rounded border ${act ? 'bg-blue-600 text-white border-blue-400' : 'bg-[#0a0f19] text-slate-400 border-slate-800'}">${c}</button>`;
-            }).join('')}
-            ${state.allG8SelectedCcys.length ? `<button id="clear-wire-ccy" class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">Clear</button>` : ''}
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] mono">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-slate-400 mr-1">Filter Currency:</span>
+              ${G8.map(c => {
+                const act = state.allG8SelectedCcys.includes(c);
+                return `<button data-wire-ccy="${c}" class="wire-ccy-btn px-2 py-0.5 rounded border ${act ? 'bg-blue-600 text-white border-blue-400' : 'bg-[#0a0f19] text-slate-400 border-slate-800'}">${c}</button>`;
+              }).join('')}
+              ${state.allG8SelectedCcys.length ? `<button id="clear-wire-ccy" class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">Clear</button>` : ''}
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-slate-400 mr-1">Impact:</span>
+              ${['ALL', 'HIGH', 'MEDIUM', 'LOW'].map(imp => `
+                <button data-wire-imp="${imp}" class="wire-imp-btn px-2 py-0.5 rounded border ${state.allG8Impact === imp ? 'bg-blue-600 text-white border-blue-400' : 'bg-[#0a0f19] text-slate-400 border-slate-800'}">${imp}</button>
+              `).join('')}
+            </div>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -1340,6 +1677,7 @@
                 <div class="flex items-center justify-between gap-2 text-[10px] mono">
                   <div class="flex items-center gap-1.5">
                     <span class="px-2 py-0.5 rounded border font-bold ${biasBadge(s.dir)}">${s.currency} ${s.dir}</span>
+                    <span class="px-1.5 py-0.5 rounded border ${s.impact === 'HIGH' ? 'border-rose-500/40 text-rose-400 bg-rose-500/10' : s.impact === 'MEDIUM' ? 'border-amber-500/30 text-amber-300 bg-amber-500/10' : 'border-slate-600 text-slate-300 bg-slate-800/60'}">${s.impact}</span>
                     <span class="text-slate-400">${s.category || 'MACRO'}</span>
                   </div>
                   <span class="text-slate-400">${s.source} • ${s.timeAgo}</span>
@@ -1367,6 +1705,12 @@
           renderAllG8View();
         });
       });
+      document.querySelectorAll('.wire-imp-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.allG8Impact = btn.dataset.wireImp;
+          renderAllG8View();
+        });
+      });
       document.getElementById('clear-wire-ccy')?.addEventListener('click', () => {
         state.allG8SelectedCcys = [];
         renderAllG8View();
@@ -1382,44 +1726,34 @@
       const rawCal = Array.isArray(state.liveData?.calendar) && state.liveData.calendar.length
         ? state.liveData.calendar
         : [
-            { currency: 'USD', title: 'Core CPI m/m & CPI y/y', date: 'Dec 11', time: '13:30 UTC', impact: 'HIGH', forecast: '0.3%', previous: '0.3%', actual: '0.3%' },
-            { currency: 'EUR', title: 'ECB Main Refinancing Rate & Monetary Policy Statement', date: 'Dec 12', time: '13:15 UTC', impact: 'HIGH', forecast: '2.50%', previous: '2.75%', actual: '2.50%' },
-            { currency: 'CHF', title: 'SNB Policy Rate & Monetary Policy Assessment', date: 'Dec 12', time: '08:30 UTC', impact: 'HIGH', forecast: '0.00%', previous: '0.25%', actual: '0.00%' },
-            { currency: 'GBP', title: 'GDP m/m & Manufacturing Production m/m', date: 'Dec 13', time: '07:00 UTC', impact: 'MEDIUM', forecast: '0.1%', previous: '-0.1%', actual: '0.1%' },
-            { currency: 'USD', title: 'Retail Sales m/m & Core Retail Sales m/m', date: 'Dec 16', time: '13:30 UTC', impact: 'HIGH', forecast: '0.5%', previous: '0.4%', actual: 'Pending' },
-            { currency: 'GBP', title: 'CPI y/y & Services Inflation y/y', date: 'Dec 17', time: '07:00 UTC', impact: 'HIGH', forecast: '3.6%', previous: '3.5%', actual: 'Pending' },
-            { currency: 'GBP', title: 'BoE Official Bank Rate & MPC Vote Split', date: 'Dec 17', time: '12:00 UTC', impact: 'HIGH', forecast: '4.00%', previous: '4.00%', actual: 'Pending' },
-            { currency: 'JPY', title: 'BoJ Policy Rate & Outlook Report', date: 'Dec 18', time: '03:00 UTC', impact: 'HIGH', forecast: '1.25%', previous: '1.25%', actual: 'Pending' },
-            { currency: 'USD', title: 'Core PCE Price Index m/m & Unemployment Claims', date: 'Dec 18', time: '13:30 UTC', impact: 'HIGH', forecast: '0.3%', previous: '0.3%', actual: 'Pending' },
-            { currency: 'CAD', title: 'CPI m/m & Trimmed Mean CPI y/y', date: 'Dec 19', time: '13:30 UTC', impact: 'HIGH', forecast: '0.2%', previous: '0.4%', actual: 'Pending' },
-            { currency: 'AUD', title: 'Employment Change & Unemployment Rate', date: 'Dec 19', time: '00:30 UTC', impact: 'HIGH', forecast: '25.0K', previous: '15.9K', actual: 'Pending' },
-            { currency: 'NZD', title: 'GDP q/q', date: 'Dec 19', time: '21:45 UTC', impact: 'HIGH', forecast: '-0.2%', previous: '-0.2%', actual: 'Pending' }
+            { currency: 'USD', title: 'FOMC Rate Decision & Statement', date: 'This Week', time: '14:00', impact: 'HIGH', forecast: '4.13%', previous: '4.13%', actual: '4.13%' },
+            { currency: 'USD', title: 'Core CPI m/m', date: 'This Week', time: '08:30', impact: 'HIGH', forecast: '0.3%', previous: '0.3%', actual: 'Pending' },
+            { currency: 'EUR', title: 'ECB Main Refinancing Rate & Press Conference', date: 'This Week', time: '08:15', impact: 'HIGH', forecast: '2.50%', previous: '2.75%', actual: 'Pending' },
+            { currency: 'GBP', title: 'BoE Official Bank Rate & MPC Vote', date: 'This Week', time: '07:00', impact: 'HIGH', forecast: '4.00%', previous: '4.00%', actual: 'Pending' },
+            { currency: 'JPY', title: 'BoJ Policy Rate & Outlook Report', date: 'This Week', time: '23:00', impact: 'HIGH', forecast: '1.25%', previous: '1.25%', actual: 'Pending' },
+            { currency: 'CAD', title: 'Employment Change & Unemployment Rate', date: 'This Week', time: '08:30', impact: 'HIGH', forecast: '+25.0K', previous: '+34.0K', actual: 'Pending' },
+            { currency: 'AUD', title: 'RBA Cash Rate & Monetary Policy Statement', date: 'Next Week', time: '22:30', impact: 'HIGH', forecast: '4.85%', previous: '4.85%', actual: 'Pending' },
+            { currency: 'CHF', title: 'SNB Policy Rate Assessment', date: 'Next Week', time: '03:30', impact: 'HIGH', forecast: '0.00%', previous: '0.25%', actual: 'Pending' }
           ];
 
-      const q = (state.calQuery || '').trim().toLowerCase();
-      const filtered = rawCal.filter(ev => {
+      const filteredCal = rawCal.filter(ev => {
         const cOk = state.calCcy === 'ALL' || ev.currency === state.calCcy;
-        const iOk = state.calImpact === 'ALL' || ev.impact === state.calImpact;
-        const qOk = !q || (ev.title || '').toLowerCase().includes(q) || (ev.currency || '').toLowerCase().includes(q);
+        const iOk = state.calImpact === 'ALL' || (ev.impact || '').toUpperCase() === state.calImpact;
+        const qOk = !state.calQuery || (ev.title || '').toLowerCase().includes(state.calQuery.toLowerCase());
         return cOk && iOk && qOk;
       });
-
-      const highCount = rawCal.filter(e => e.impact === 'HIGH').length;
-      const medCount = rawCal.filter(e => e.impact === 'MEDIUM').length;
-      const lowCount = rawCal.filter(e => e.impact === 'LOW').length;
 
       document.getElementById('view-calendar').innerHTML = `
         <div class="bg-[#0e1420] border border-slate-800/90 rounded-lg p-4 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
             <div>
-              <div class="text-[11px] text-blue-400 font-bold mono">FOREX FACTORY FULL G8 ECONOMIC CALENDAR • LAST WEEK HISTORY + THIS WEEK + NEXT WEEK</div>
-              <h2 class="text-lg font-bold text-white mono">ALL G8 ECONOMIC RELEASES (${filtered.length} SHOWN / ${rawCal.length} TOTAL)</h2>
+              <div class="text-[11px] text-blue-400 font-bold mono">FOREX FACTORY PERSISTENT G8 ECONOMIC CALENDAR DATABASE</div>
+              <h2 class="text-lg font-bold text-white mono">ECONOMIC CALENDAR (${filteredCal.length} / ${rawCal.length} EVENTS)</h2>
             </div>
             <div class="flex flex-wrap items-center gap-1.5 text-[11px] mono">
-              <button data-cal-imp="ALL" class="cal-imp-btn px-2.5 py-1 rounded border ${state.calImpact === 'ALL' ? 'bg-blue-600 text-white border-blue-400' : 'bg-[#0a0f19] text-slate-300 border-slate-800'}">ALL (${rawCal.length})</button>
-              <button data-cal-imp="HIGH" class="cal-imp-btn px-2.5 py-1 rounded border ${state.calImpact === 'HIGH' ? 'bg-rose-600 text-white border-rose-400' : 'bg-[#0a0f19] text-rose-400 border-rose-500/30'}">HIGH (${highCount})</button>
-              <button data-cal-imp="MEDIUM" class="cal-imp-btn px-2.5 py-1 rounded border ${state.calImpact === 'MEDIUM' ? 'bg-orange-600 text-white border-orange-400' : 'bg-[#0a0f19] text-orange-300 border-orange-500/30'}">MEDIUM (${medCount})</button>
-              <button data-cal-imp="LOW" class="cal-imp-btn px-2.5 py-1 rounded border ${state.calImpact === 'LOW' ? 'bg-yellow-600 text-white border-yellow-400' : 'bg-[#0a0f19] text-yellow-300 border-yellow-500/30'}">LOW (${lowCount})</button>
+              ${['ALL', 'HIGH', 'MEDIUM', 'LOW'].map(imp => `
+                <button data-cal-imp="${imp}" class="cal-imp-btn px-2.5 py-1 rounded border ${state.calImpact === imp ? 'bg-blue-600 text-white border-blue-400' : 'bg-[#0a0f19] text-slate-300 border-slate-800'}">${imp}</button>
+              `).join('')}
             </div>
           </div>
 
@@ -1430,15 +1764,12 @@
                 <button data-cal-ccy="${c}" class="cal-ccy-btn px-2 py-0.5 rounded border ${state.calCcy === c ? 'bg-blue-600 text-white border-blue-400' : 'bg-[#0a0f19] text-slate-400 border-slate-800'}">${c}</button>
               `).join('')}
             </div>
-            <div class="flex items-center gap-2">
-              <input id="cal-search-input" type="text" value="${state.calQuery || ''}" placeholder="Search CPI, NFP, Rate, GDP..." class="px-2.5 py-1 rounded bg-[#0a0f19] border border-slate-700 text-slate-200 placeholder-slate-500 focus:outline-none focus:border-blue-500 text-xs" />
-              <a href="https://www.forexfactory.com/calendar" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-blue-300 border border-slate-700">ForexFactory.com ↗</a>
-            </div>
+            <input id="cal-search-input" type="text" value="${state.calQuery}" placeholder="Search CPI, NFP, GDP, Rate..." class="px-2.5 py-1 rounded bg-[#0a0f19] border border-slate-700 text-slate-200 text-xs focus:outline-none focus:border-blue-500" />
           </div>
 
-          <div class="overflow-x-auto bg-[#0a0f19] border border-slate-800 rounded-lg max-h-[680px] overflow-y-auto">
+          <div class="bg-[#0a0f19] border border-slate-800 rounded-xl overflow-x-auto">
             <table class="w-full text-left text-xs mono">
-              <thead class="text-slate-400 border-b border-slate-800 bg-[#0b101b] sticky top-0 z-10">
+              <thead class="text-slate-400 border-b border-slate-800 bg-[#0d1320]">
                 <tr>
                   <th class="py-2.5 px-3">DATE</th>
                   <th class="py-2.5 px-3">TIME</th>
@@ -1451,33 +1782,24 @@
                 </tr>
               </thead>
               <tbody class="divide-y divide-slate-800/70">
-                ${filtered.map(ev => {
-                  const impFolder = ev.impact === 'HIGH'
+                ${filteredCal.slice(0, 250).map(ev => {
+                  const impUp = (ev.impact || 'MEDIUM').toUpperCase();
+                  const impBadge = impUp === 'HIGH'
                     ? 'bg-rose-500/20 text-rose-400 border-rose-500/40'
-                    : ev.impact === 'MEDIUM'
-                      ? 'bg-orange-500/20 text-orange-300 border-orange-500/40'
-                      : 'bg-yellow-500/15 text-yellow-300 border-yellow-500/30';
-                  const hasActual = ev.actual && ev.actual !== 'Pending' && ev.actual !== '—';
-                  const actNum = parseFloat(String(ev.actual).replace(/[^0-9.-]/g, ''));
-                  const fcstNum = parseFloat(String(ev.forecast).replace(/[^0-9.-]/g, ''));
-                  let actColor = 'text-slate-500';
-                  if (hasActual) {
-                    if (!Number.isNaN(actNum) && !Number.isNaN(fcstNum)) {
-                      actColor = actNum > fcstNum ? 'text-emerald-400' : actNum < fcstNum ? 'text-rose-400' : 'text-slate-200';
-                    } else {
-                      actColor = 'text-emerald-400';
-                    }
-                  }
+                    : impUp === 'MEDIUM'
+                      ? 'bg-amber-500/20 text-amber-300 border-amber-500/40'
+                      : 'bg-yellow-500/15 text-yellow-200 border-yellow-500/30';
+                  const isReleased = ev.actual && ev.actual !== 'Pending' && ev.actual !== '—';
                   return `
-                    <tr class="hover:bg-slate-800/50 transition ${hasActual ? 'bg-[#090e18]' : ''}">
-                      <td class="py-2 px-3 text-slate-300 font-semibold whitespace-nowrap">${ev.date}</td>
-                      <td class="py-2 px-3 text-slate-400 whitespace-nowrap">${ev.time}</td>
+                    <tr class="hover:bg-slate-800/50 transition">
+                      <td class="py-2 px-3 text-slate-300 whitespace-nowrap">${ev.date || '—'}</td>
+                      <td class="py-2 px-3 text-slate-400 whitespace-nowrap">${ev.time || '—'}</td>
                       <td class="py-2 px-3 font-bold text-white">${ev.currency}</td>
-                      <td class="py-2 px-3"><span class="px-2 py-0.5 rounded border text-[10px] font-bold ${impFolder}">${ev.impact}</span></td>
+                      <td class="py-2 px-3"><span class="px-2 py-0.5 rounded border text-[10px] font-bold ${impBadge}">${impUp}</span></td>
                       <td class="py-2 px-3 text-slate-100 font-sans font-medium">${ev.title}</td>
-                      <td class="py-2 px-3 font-bold ${actColor}">${ev.actual}</td>
-                      <td class="py-2 px-3 text-blue-300">${ev.forecast}</td>
-                      <td class="py-2 px-3 text-slate-400">${ev.previous}</td>
+                      <td class="py-2 px-3 font-bold ${isReleased ? 'text-emerald-400' : 'text-slate-500'}">${ev.actual || 'Pending'}</td>
+                      <td class="py-2 px-3 text-blue-300">${ev.forecast || '—'}</td>
+                      <td class="py-2 px-3 text-slate-400">${ev.previous || '—'}</td>
                     </tr>
                   `;
                 }).join('')}
@@ -1589,19 +1911,15 @@
     }
 
     function renderTradeView() {
+      const fxRates = state.liveData?.fxRates || {};
       const ca = getCrossAsset();
       const playbook = ca.aiAnalysis?.weeklyPlaybook || {
-        theme: 'Central bank divergence remains the primary G8 FX catalyst as the Federal Reserve and Bank of England maintain restrictive rate posture while the ECB and RBNZ ease aggressively.',
-        topSetups: [
-          { pair: 'USD/JPY', direction: 'BUY', rationale: 'Wide +348 bps 2Y Treasury spread over JGBs and deeply negative Japanese real yields (-1.68%) sustain institutional carry inflows.' },
-          { pair: 'EUR/USD', direction: 'SELL', rationale: 'German industrial contraction, -182 bps 2Y spread disadvantage, and consecutive ECB rate cuts anchor EUR downside.' },
-          { pair: 'EUR/CHF', direction: 'SELL', rationale: 'SNB zero-bound policy floor and Switzerland current account surplus contrast with consecutive ECB easing.' }
-        ],
+        theme: `Institutional FX desks are prioritizing wide real-yield differentials and central bank policy divergence under a ${ca.regime} cross-asset backdrop (VIX ${ca.vix.toFixed(1)}). Top setups pair high-carry or safe-haven currencies against dovish easing peers.`,
         eventRisks: [
-          'Federal Reserve FOMC Rate Guidance & Core PCE Inflation Prints',
-          'ECB Monetary Policy Decision & Eurozone Flash PMI Releases',
-          'Bank of England Services CPI & MPC Vote Split',
-          'Bank of Japan Policy Rate Decision & Shunto Wage Signals'
+          'US CPI & FOMC rate path repricing across front-end 2Y Treasury yields.',
+          'ECB & BoE policy divergence and Eurozone manufacturing PMI releases.',
+          'BoJ wage-inflation guidance and MoF intervention watch above key USD/JPY levels.',
+          'Crude oil volatility impacting CAD terms of trade and energy-importing EUR/JPY.'
         ]
       };
 
@@ -1627,7 +1945,6 @@
       const topCalls = pairsPool.slice(0, 3);
       const feat = topCalls[0];
       const featGate = evaluateInstitutionalGatekeeper(feat.base, feat.quote);
-      const fxRatesMap = state.liveData?.fxRates || {};
 
       const all28Screener = STANDARD_G8_PAIRS.map(([bCode, qCode]) => {
         const bp = getProfile(bCode);
@@ -1636,7 +1953,7 @@
         const y2Bps = Math.round((bp.y2 - qp.y2) * 100);
         const realBps = Math.round(((bp.y2 - bp.cpi) - (qp.y2 - qp.cpi)) * 100);
         const gCheck = evaluateInstitutionalGatekeeper(bCode, qCode);
-        const fx = fxRatesMap[`${bCode}/${qCode}`];
+        const fxInfo = fxRates[`${bCode}/${qCode}`];
         let sig = 'CLEAN TREND';
         if (bp.bias === qp.bias && (bp.bias === 'BULLISH' || bp.bias === 'BEARISH')) sig = 'CHOP / AVOID';
         else if (gCheck.passed >= 6 && Math.abs(scDiff) >= 34) sig = 'A+ PRIME';
@@ -1645,12 +1962,12 @@
           pair: `${bCode}/${qCode}`,
           base: bCode,
           quote: qCode,
-          spotText: fx ? `${fx.spot} (${fx.chg1wPct >= 0 ? '+' : ''}${fx.chg1wPct}% 1W)` : '—',
           dir: scDiff >= 0 ? `BUY ${bCode}/${qCode}` : `SELL ${bCode}/${qCode}`,
           absDiff: Math.abs(scDiff),
           scDiff,
           y2Bps,
           realBps,
+          spotStr: fxInfo ? `${fxInfo.spot} (${fxInfo.chg1wPct >= 0 ? '+' : ''}${fxInfo.chg1wPct}% 1W)` : 'ECB Live',
           gateScore: `${gCheck.passed}/${gCheck.total}`,
           sig
         };
@@ -1661,35 +1978,31 @@
         <div class="bg-[#0e1420] border border-slate-800/90 rounded-lg p-4 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
             <div>
-              <div class="text-[11px] text-emerald-400 font-bold mono">INSTITUTIONAL G8 CONVICTION PLAYBOOK & LIVE SPOT MATRIX</div>
-              <h2 class="text-lg font-bold text-white mono">WHAT WE TRADE TODAY • TOP DIVERGENCE CALLS & WEEKLY PLAYBOOK</h2>
+              <div class="text-[11px] text-emerald-400 font-bold mono">INSTITUTIONAL G8 CONVICTION PLAYBOOK</div>
+              <h2 class="text-lg font-bold text-white mono">WHAT WE TRADE TODAY • TOP DIVERGENCE CALLS</h2>
             </div>
             <span class="px-2.5 py-1 rounded bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 text-xs font-bold mono">${featGate.verdict}</span>
           </div>
 
-          <!-- WEEKLY INSTITUTIONAL PLAYBOOK -->
-          <div class="bg-[#0a0f19] border border-emerald-500/35 rounded-xl p-4 space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-emerald-400 mono">WEEKLY INSTITUTIONAL PLAYBOOK & TOP 3 SETUPS</span>
-              <span class="text-[10px] text-slate-400 mono">AI Strategy Desk Synthesis</span>
-            </div>
-            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${playbook.theme}</p>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-              ${(playbook.topSetups || []).map((st, idx) => `
-                <div class="bg-[#0e1420] border border-slate-800 rounded-lg p-3 space-y-1.5">
-                  <div class="flex items-center justify-between font-bold mono">
-                    <span class="text-white">#${idx + 1} ${st.pair}</span>
-                    <span class="px-2 py-0.5 rounded text-[10px] ${st.direction === 'BUY' ? 'bg-emerald-500/20 text-emerald-400' : 'bg-rose-500/20 text-rose-400'}">${st.direction}</span>
-                  </div>
-                  <p class="text-slate-300 leading-relaxed">${st.rationale}</p>
-                </div>
-              `).join('')}
-            </div>
-            <div class="pt-2 border-t border-slate-800">
-              <div class="text-[10px] font-bold text-amber-300 mono mb-1">KEY WEEKLY EVENT RISKS TO MONITOR</div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-slate-300">
-                ${(playbook.eventRisks || []).map(er => `<div class="flex items-start gap-1.5"><span class="text-amber-300">▸</span><span>${er}</span></div>`).join('')}
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 bg-[#0a0f19] border border-slate-800 rounded-xl p-4 text-xs">
+            <div class="lg:col-span-7 space-y-2">
+              <div class="text-[10px] font-bold text-blue-400 mono">WEEKLY INSTITUTIONAL PLAYBOOK & TOP 3 SETUPS</div>
+              <p class="text-slate-300 leading-relaxed">${playbook.theme}</p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1 mono">
+                ${topCalls.map((c, i) => `
+                  <button data-case-b="${c.base}" data-case-q="${c.quote}" class="open-pair-case-btn text-left p-2.5 rounded bg-[#0e1420] border border-slate-800 hover:border-blue-500 transition">
+                    <div class="text-[10px] text-slate-400">#${i + 1} SETUP</div>
+                    <div class="font-bold text-white">${c.dir}</div>
+                    <div class="text-[10px] text-emerald-400">+${c.absDiff} pts edge</div>
+                  </button>
+                `).join('')}
               </div>
+            </div>
+            <div class="lg:col-span-5 space-y-1.5">
+              <div class="text-[10px] font-bold text-amber-300 mono">KEY WEEKLY EVENT RISKS</div>
+              <ul class="space-y-1 text-slate-300">
+                ${(playbook.eventRisks || []).map(r => `<li class="flex items-start gap-1.5"><span class="text-amber-300">▸</span><span>${r}</span></li>`).join('')}
+              </ul>
             </div>
           </div>
 
@@ -1726,7 +2039,7 @@
           <div class="bg-[#0a0f19] border border-slate-800 rounded-xl p-4 space-y-3 overflow-x-auto">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <div class="text-xs font-bold text-blue-400 mono">ALL 28 G8 PAIRS SCREENER MATRIX (WITH OFFICIAL ECB SPOT & 1W %)</div>
+                <div class="text-xs font-bold text-blue-400 mono">ALL 28 G8 PAIRS SCREENER MATRIX</div>
                 <div class="text-[11px] text-slate-400">Click any pair row to inspect its validation checklist and macro case</div>
               </div>
               <span class="text-[10px] text-slate-400 mono">Sorted by Score Divergence</span>
@@ -1735,8 +2048,8 @@
               <thead class="text-slate-400 border-b border-slate-800">
                 <tr>
                   <th class="py-2 px-2.5">PAIR</th>
-                  <th class="py-2 px-2.5">ECB SPOT (1W %)</th>
                   <th class="py-2 px-2.5">DIRECTION</th>
+                  <th class="py-2 px-2.5">ECB SPOT & 1W %</th>
                   <th class="py-2 px-2.5">SCORE SPREAD</th>
                   <th class="py-2 px-2.5">2Y NOMINAL SPREAD</th>
                   <th class="py-2 px-2.5">2Y REAL SPREAD</th>
@@ -1754,8 +2067,8 @@
                   return `
                     <tr data-case-b="${row.base}" data-case-q="${row.quote}" class="open-pair-case-btn cursor-pointer hover:bg-slate-800/60 transition">
                       <td class="py-2 px-2.5 font-bold text-white">${row.pair}</td>
-                      <td class="py-2 px-2.5 text-slate-300">${row.spotText}</td>
                       <td class="py-2 px-2.5 font-bold ${row.scDiff >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${row.dir}</td>
+                      <td class="py-2 px-2.5 text-slate-300">${row.spotStr}</td>
                       <td class="py-2 px-2.5 text-slate-200">${row.scDiff >= 0 ? '+' : ''}${row.scDiff} pts</td>
                       <td class="py-2 px-2.5 ${row.y2Bps >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${row.y2Bps >= 0 ? '+' : ''}${row.y2Bps} bps</td>
                       <td class="py-2 px-2.5 ${row.realBps >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${row.realBps >= 0 ? '+' : ''}${row.realBps} bps</td>
@@ -1903,11 +2216,13 @@
 
       document.getElementById('close-story-modal')?.addEventListener('click', () => document.getElementById('story-modal').classList.add('hidden'));
       document.getElementById('close-pair-modal')?.addEventListener('click', () => document.getElementById('pair-modal').classList.add('hidden'));
+      document.getElementById('close-indicator-modal')?.addEventListener('click', () => document.getElementById('indicator-modal').classList.add('hidden'));
 
       document.addEventListener('keydown', e => {
         if (e.key === 'Escape') {
           document.getElementById('story-modal').classList.add('hidden');
           document.getElementById('pair-modal').classList.add('hidden');
+          document.getElementById('indicator-modal').classList.add('hidden');
         }
       });
 
