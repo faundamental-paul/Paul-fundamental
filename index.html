@@ -786,6 +786,7 @@
           : /PMI|RETAIL|JOBS|UNEMPLOYMENT|YIELD|BOND|OIL|GOLD|WAGE|HOUSING|TRADE|SPEECH/.test(tUp)
             ? 'MEDIUM'
             : 'LOW';
+        const finalImp = (s.impact || inferredImp).toUpperCase();
         const primaryCcy = (s.currency || 'USD').toUpperCase();
         const defaultExtendedSummary = `${s.summaryEn || s.title} Institutional fixed-income and FX desks are actively repricing front-end Overnight Index Swaps (OIS) and sovereign yield spreads for ${primaryCcy} following this development. When official central bank communication, macroeconomic releases, or geopolitical supply shocks alter the expected terminal rate path, cross-currency capital flows rapidly adjust across G8 pairs, impacting both spot momentum and implied volatility.`;
         const baseTakeaways = Array.isArray(s.keyTakeaways) && s.keyTakeaways.length ? s.keyTakeaways : [];
@@ -801,9 +802,9 @@
           summaryEn: defaultExtendedSummary,
           keyTakeaways: extendedTakeaways,
           timeAgo: formatDynamicTimeAgo(s.publishedAt, idx),
-          impact: (s.impact || inferredImp).toUpperCase()
+          impact: finalImp
         };
-      });
+      }).filter(s => s.impact === 'HIGH' || s.impact === 'MEDIUM');
     }
 
     function evaluateInstitutionalGatekeeper(base, quote) {
@@ -1384,7 +1385,7 @@
             </div>
             <div class="flex flex-wrap items-center gap-1.5">
               <span class="text-slate-400 mr-1">Impact:</span>
-              ${['ALL', 'HIGH', 'MEDIUM', 'LOW'].map(imp => `
+              ${['ALL', 'HIGH', 'MEDIUM'].map(imp => `
                 <button data-wire-imp="${imp}" class="wire-imp-btn px-2 py-0.5 rounded border ${state.allG8Impact === imp ? 'bg-blue-600 text-white border-blue-400' : 'bg-[#0a0f19] text-slate-400 border-slate-800'}">${imp}</button>
               `).join('')}
             </div>
@@ -1396,7 +1397,7 @@
                 <div class="flex items-center justify-between gap-2 text-[10px] mono">
                   <div class="flex items-center gap-1.5">
                     <span class="px-2 py-0.5 rounded border font-bold ${biasBadge(s.dir)}">${s.currency} ${s.dir}</span>
-                    <span class="px-1.5 py-0.5 rounded border ${s.impact === 'HIGH' ? 'border-rose-500/40 text-rose-400 bg-rose-500/10' : s.impact === 'MEDIUM' ? 'border-amber-500/30 text-amber-300 bg-amber-500/10' : 'border-slate-600 text-slate-300 bg-slate-800/60'}">${s.impact}</span>
+                    <span class="px-1.5 py-0.5 rounded border ${s.impact === 'HIGH' ? 'border-rose-500/40 text-rose-400 bg-rose-500/10' : 'border-amber-500/30 text-amber-300 bg-amber-500/10'}">${s.impact}</span>
                     <span class="text-slate-400">${s.category || 'MACRO'}</span>
                   </div>
                   <span class="text-slate-400">${s.source} • ${s.timeAgo}</span>
