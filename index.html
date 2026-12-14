@@ -139,20 +139,6 @@
     </div>
   </div>
 
-  <!-- MACRO INDICATOR HISTORY MODAL -->
-  <div id="indicator-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-[#0f1624] border border-slate-700 rounded-xl max-w-2xl w-full max-h-[88vh] overflow-y-auto p-5 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-        <div>
-          <div class="text-[10px] font-bold text-blue-400 mono" id="indicator-modal-meta"></div>
-          <h3 class="text-base sm:text-lg font-bold text-white" id="indicator-modal-title"></h3>
-        </div>
-        <button id="close-indicator-modal" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs mono">ESC / ✕</button>
-      </div>
-      <div id="indicator-modal-body" class="space-y-3 text-xs text-slate-300"></div>
-    </div>
-  </div>
-
   <script>
     const G8 = ['USD', 'EUR', 'GBP', 'JPY', 'CHF', 'AUD', 'NZD', 'CAD'];
     const STANDARD_G8_PAIRS = [
@@ -719,7 +705,6 @@
     const state = {
       activeTab: 'desk',
       selected: ['USD'],
-      deskMacroPillar: 'ALL',
       allG8SelectedCcys: [],
       allG8Cat: 'ALL',
       allG8Impact: 'ALL',
@@ -747,9 +732,6 @@
       if (!merged.reerValuation) {
         merged.reerValuation = 'FAIR VALUE';
         merged.reerDeviationPct = 0.0;
-      }
-      if (!Array.isArray(merged.macroIndicators)) {
-        merged.macroIndicators = [];
       }
       return merged;
     }
@@ -995,57 +977,6 @@
       document.getElementById('pair-modal').classList.remove('hidden');
     }
 
-    function openIndicatorHistoryModal(ccy, row) {
-      if (!row) return;
-      const hist = (Array.isArray(row.history) && row.history.length
-        ? row.history
-        : [{ date: row.updated || 'Latest', actual: row.actual, forecast: row.forecast, previous: row.previous }]
-      ).slice(0, 10);
-
-      document.getElementById('indicator-modal-meta').textContent = `${ccy} • ${row.pillar.toUpperCase()} RELEASE HISTORY (LAST ${hist.length} RELEASES)`;
-      document.getElementById('indicator-modal-title').textContent = row.indicator;
-      document.getElementById('indicator-modal-body').innerHTML = `
-        <div class="grid grid-cols-3 gap-2.5 mono">
-          <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3">
-            <div class="text-[10px] text-slate-400">LATEST ACTUAL</div>
-            <div class="text-sm font-bold text-white mt-0.5">${row.actual}</div>
-          </div>
-          <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3">
-            <div class="text-[10px] text-slate-400">CONSENSUS FORECAST</div>
-            <div class="text-sm font-bold text-blue-300 mt-0.5">${row.forecast}</div>
-          </div>
-          <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3">
-            <div class="text-[10px] text-slate-400">PRIOR RELEASE</div>
-            <div class="text-sm font-bold text-slate-300 mt-0.5">${row.previous}</div>
-          </div>
-        </div>
-
-        <div class="bg-[#0a0f19] border border-slate-800 rounded-lg overflow-hidden">
-          <table class="w-full text-left text-xs mono">
-            <thead class="text-slate-400 border-b border-slate-800 bg-[#0d1320]">
-              <tr>
-                <th class="py-2 px-3">RELEASE DATE</th>
-                <th class="py-2 px-3">ACTUAL</th>
-                <th class="py-2 px-3">FORECAST</th>
-                <th class="py-2 px-3">PREVIOUS</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-800/70">
-              ${hist.map((h, i) => `
-                <tr class="${i === 0 ? 'bg-blue-950/25' : ''}">
-                  <td class="py-2 px-3 text-slate-300">${h.date || '—'}</td>
-                  <td class="py-2 px-3 font-bold text-emerald-400">${h.actual || '—'}</td>
-                  <td class="py-2 px-3 text-blue-300">${h.forecast || '—'}</td>
-                  <td class="py-2 px-3 text-slate-400">${h.previous || '—'}</td>
-                </tr>
-              `).join('')}
-            </tbody>
-          </table>
-        </div>
-      `;
-      document.getElementById('indicator-modal').classList.remove('hidden');
-    }
-
     function renderHeaderAndLadder() {
       const ca = getCrossAsset();
       const regimeBtn = document.getElementById('btn-regime-pill');
@@ -1271,85 +1202,7 @@
             </div>
           </div>
         </div>
-
-        <!-- AUTO-UPDATING 3-PILLAR MACROECONOMIC DATA TABLES FOR SELECTED CURRENCY -->
-        <div class="bg-[#0e1420] border border-slate-800/90 rounded-lg p-4 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
-            <div>
-              <span class="text-xs font-bold text-blue-400 mono">MACROECONOMIC FUNDAMENTALS: INFLATION, LABOUR & GROWTH (${code})</span>
-              <span class="block text-[10px] text-slate-400 mono">Click any indicator row to inspect full historical releases • Auto-updated 24/7 from DBnomics & ForexFactory</span>
-            </div>
-            <div class="flex flex-wrap items-center gap-1.5 text-[10px] mono">
-              ${['ALL', 'Inflation', 'Labour', 'Growth'].map(pil => `
-                <button data-desk-pil="${pil}" class="desk-pil-btn px-2.5 py-1 rounded border font-bold ${state.deskMacroPillar === pil ? 'bg-blue-600 text-white border-blue-400' : 'bg-[#0a0f19] text-slate-300 border-slate-800'}">${pil === 'ALL' ? 'ALL 3 CATEGORIES' : pil.toUpperCase()}</button>
-              `).join('')}
-            </div>
-          </div>
-
-          <div class="space-y-4">
-            ${['Inflation', 'Labour', 'Growth']
-              .filter(cat => state.deskMacroPillar === 'ALL' || state.deskMacroPillar.toLowerCase() === cat.toLowerCase())
-              .map(cat => {
-                const catRows = (p.macroIndicators || []).filter(r => (r.pillar || '').toLowerCase() === cat.toLowerCase());
-                const catColor = cat === 'Inflation' ? 'text-amber-300 border-amber-500/30' : cat === 'Labour' ? 'text-emerald-400 border-emerald-500/30' : 'text-blue-400 border-blue-500/30';
-                return `
-                  <div class="bg-[#0a0f19] border border-slate-800 rounded-xl overflow-hidden">
-                    <div class="px-3.5 py-2 bg-[#0d1320] border-b border-slate-800 flex items-center justify-between mono">
-                      <span class="text-xs font-bold ${catColor}">${cat.toUpperCase()} INDICATORS (${catRows.length})</span>
-                      <span class="text-[10px] text-slate-500">Click row for release history ↗</span>
-                    </div>
-                    <div class="overflow-x-auto">
-                      <table class="w-full text-left text-xs mono">
-                        <thead class="text-slate-400 border-b border-slate-800/80 text-[11px]">
-                          <tr>
-                            <th class="py-2 px-3.5">INDICATOR</th>
-                            <th class="py-2 px-3">ACTUAL</th>
-                            <th class="py-2 px-3">FORECAST</th>
-                            <th class="py-2 px-3">PREVIOUS</th>
-                            <th class="py-2 px-3">FX BIAS</th>
-                          </tr>
-                        </thead>
-                        <tbody class="divide-y divide-slate-800/60">
-                          ${catRows.length ? catRows.map(row => `
-                            <tr data-ind-name="${encodeURIComponent(row.indicator)}" class="macro-ind-row cursor-pointer hover:bg-blue-950/30 transition">
-                              <td class="py-2.5 px-3.5 font-sans font-medium text-slate-100 flex items-center gap-2">
-                                <span>${row.indicator}</span>
-                                <span class="text-[10px] text-blue-400 mono">[History ↗]</span>
-                              </td>
-                              <td class="py-2.5 px-3 font-bold text-white">${row.actual}</td>
-                              <td class="py-2.5 px-3 text-blue-300">${row.forecast}</td>
-                              <td class="py-2.5 px-3 text-slate-400">${row.previous}</td>
-                              <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded border text-[10px] font-bold ${biasBadge(row.impact)}">${row.impact}</span></td>
-                            </tr>
-                          `).join('') : `
-                            <tr>
-                              <td colspan="5" class="py-3 px-3.5 text-slate-400">Syncing official OECD & ForexFactory ${cat} releases from feed.json...</td>
-                            </tr>
-                          `}
-                        </tbody>
-                      </table>
-                    </div>
-                  </div>
-                `;
-              }).join('')}
-          </div>
-        </div>
       `;
-
-      document.querySelectorAll('.desk-pil-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.deskMacroPillar = btn.dataset.deskPil;
-          renderDeskView();
-        });
-      });
-
-      document.querySelectorAll('.macro-ind-row').forEach(tr => {
-        tr.addEventListener('click', () => {
-          const indName = decodeURIComponent(tr.dataset.indName || '');
-          const found = (p.macroIndicators || []).find(x => x.indicator === indName);
-          if (found) openIndicatorHistoryModal(code, found);
-        });
-      });
     }
 
     function renderPairView() {
@@ -2087,13 +1940,11 @@
 
       document.getElementById('close-story-modal')?.addEventListener('click', () => document.getElementById('story-modal').classList.add('hidden'));
       document.getElementById('close-pair-modal')?.addEventListener('click', () => document.getElementById('pair-modal').classList.add('hidden'));
-      document.getElementById('close-indicator-modal')?.addEventListener('click', () => document.getElementById('indicator-modal').classList.add('hidden'));
 
       document.addEventListener('keydown', e => {
         if (e.key === 'Escape') {
           document.getElementById('story-modal').classList.add('hidden');
           document.getElementById('pair-modal').classList.add('hidden');
-          document.getElementById('indicator-modal').classList.add('hidden');
         }
       });
 
