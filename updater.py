@@ -163,23 +163,37 @@ def fetch_free_frankfurter_fx_rates():
 
 
 def fetch_live_news_wire():
-    """Fetch live RSS feeds for all G8 central banks, macro policy, and geopolitics in parallel."""
+    """Fetch ultra-fresh live RSS feeds from Bloomberg, Reuters, FT, ING Think, CNBC, FXStreet & all G8 central banks."""
     rss_feeds = [
-        ("Federal Reserve", "CENTRAL BANKS", "USD", "https://www.federalreserve.gov/feeds/press_all.xml"),
-        ("European Central Bank", "CENTRAL BANKS", "EUR", "https://www.ecb.europa.eu/rss/press.html"),
-        ("Bank of England", "CENTRAL BANKS", "GBP", "https://www.bankofengland.co.uk/rss/news"),
-        ("Bank of Japan Wire", "CENTRAL BANKS", "JPY", "https://news.google.com/rss/search?q=Bank+of+Japan+BoJ+Ueda+yen+interest+rates&hl=en-US&gl=US&ceid=US:en"),
-        ("Swiss National Bank Wire", "CENTRAL BANKS", "CHF", "https://news.google.com/rss/search?q=Swiss+National+Bank+SNB+Schlegel+franc+rates&hl=en-US&gl=US&ceid=US:en"),
-        ("Reserve Bank of Australia Wire", "CENTRAL BANKS", "AUD", "https://news.google.com/rss/search?q=Reserve+Bank+of+Australia+RBA+Bullock+Australian+dollar&hl=en-US&gl=US&ceid=US:en"),
-        ("Reserve Bank of New Zealand Wire", "CENTRAL BANKS", "NZD", "https://news.google.com/rss/search?q=Reserve+Bank+of+New+Zealand+RBNZ+OCR+kiwi+dollar&hl=en-US&gl=US&ceid=US:en"),
-        ("Bank of Canada Wire", "CENTRAL BANKS", "CAD", "https://news.google.com/rss/search?q=Bank+of+Canada+BoC+Macklem+Canadian+dollar+oil&hl=en-US&gl=US&ceid=US:en"),
-        ("US Macro & Economy Wire", "POLICY", "USD", "https://news.google.com/rss/search?q=US+economy+CPI+jobs+Treasury+yields+dollar&hl=en-US&gl=US&ceid=US:en"),
-        ("Eurozone Macro Wire", "POLICY", "EUR", "https://news.google.com/rss/search?q=ECB+Lagarde+eurozone+inflation+euro+rates&hl=en-US&gl=US&ceid=US:en"),
-        ("UK Macro Wire", "POLICY", "GBP", "https://news.google.com/rss/search?q=Bank+of+England+Bailey+UK+inflation+pound+sterling&hl=en-US&gl=US&ceid=US:en"),
-        ("Global FX & Commodities Wire", "GEOPOLITICS", "USD", "https://news.google.com/rss/search?q=forex+central+banks+crude+oil+gold+inflation&hl=en-US&gl=US&ceid=US:en")
+        ("Federal Reserve Official", "CENTRAL BANKS", "USD", "https://www.federalreserve.gov/feeds/press_all.xml"),
+        ("European Central Bank Official", "CENTRAL BANKS", "EUR", "https://www.ecb.europa.eu/rss/press.html"),
+        ("Bank of England Official", "CENTRAL BANKS", "GBP", "https://www.bankofengland.co.uk/rss/news"),
+        ("ING Think FX & Macro", "POLICY", "EUR", "https://think.ing.com/rss"),
+        ("Bloomberg FX & Rates Wire", "POLICY", "USD", "https://news.google.com/rss/search?q=site:bloomberg.com+(forex+OR+dollar+OR+euro+OR+yen+OR+central+bank+OR+rates)+when:2d&hl=en-US&gl=US&ceid=US:en"),
+        ("Reuters FX & Central Banks", "CENTRAL BANKS", "USD", "https://news.google.com/rss/search?q=site:reuters.com+(forex+OR+currency+OR+central+bank+OR+inflation+OR+interest+rates)+when:2d&hl=en-US&gl=US&ceid=US:en"),
+        ("Financial Times Markets", "POLICY", "EUR", "https://news.google.com/rss/search?q=site:ft.com+(currency+OR+central+bank+OR+inflation+OR+bonds+OR+yields)+when:3d&hl=en-US&gl=US&ceid=US:en"),
+        ("CNBC & MarketWatch Macro", "POLICY", "USD", "https://news.google.com/rss/search?q=(site:cnbc.com+OR+site:marketwatch.com)+(Fed+OR+ECB+OR+dollar+OR+yields+OR+inflation)+when:2d&hl=en-US&gl=US&ceid=US:en"),
+        ("FXStreet & ForexLive Desk", "POLICY", "USD", "https://news.google.com/rss/search?q=(site:fxstreet.com+OR+site:forexlive.com)+(USD+OR+EUR+OR+GBP+OR+JPY+OR+CAD+OR+AUD+OR+NZD+OR+CHF)+when:2d&hl=en-US&gl=US&ceid=US:en"),
+        ("USD & Fed Live Wire", "CENTRAL BANKS", "USD", "https://news.google.com/rss/search?q=(Federal+Reserve+OR+FOMC+OR+US+dollar+OR+Treasury+yields)+when:2d&hl=en-US&gl=US&ceid=US:en"),
+        ("EUR & ECB Live Wire", "CENTRAL BANKS", "EUR", "https://news.google.com/rss/search?q=(ECB+OR+Lagarde+OR+eurozone+OR+euro+dollar)+when:2d&hl=en-US&gl=US&ceid=US:en"),
+        ("GBP & BoE Live Wire", "CENTRAL BANKS", "GBP", "https://news.google.com/rss/search?q=(Bank+of+England+OR+BoE+OR+sterling+OR+UK+inflation)+when:2d&hl=en-US&gl=US&ceid=US:en"),
+        ("JPY & BoJ Live Wire", "CENTRAL BANKS", "JPY", "https://news.google.com/rss/search?q=(Bank+of+Japan+OR+BoJ+OR+Ueda+OR+Japanese+yen)+when:2d&hl=en-US&gl=US&ceid=US:en"),
+        ("CHF & SNB Live Wire", "CENTRAL BANKS", "CHF", "https://news.google.com/rss/search?q=(Swiss+National+Bank+OR+SNB+OR+Swiss+franc)+when:3d&hl=en-US&gl=US&ceid=US:en"),
+        ("AUD & RBA Live Wire", "CENTRAL BANKS", "AUD", "https://news.google.com/rss/search?q=(Reserve+Bank+of+Australia+OR+RBA+OR+Australian+dollar)+when:2d&hl=en-US&gl=US&ceid=US:en"),
+        ("NZD & RBNZ Live Wire", "CENTRAL BANKS", "NZD", "https://news.google.com/rss/search?q=(Reserve+Bank+of+New+Zealand+OR+RBNZ+OR+New+Zealand+dollar)+when:3d&hl=en-US&gl=US&ceid=US:en"),
+        ("CAD & BoC Live Wire", "CENTRAL BANKS", "CAD", "https://news.google.com/rss/search?q=(Bank+of+Canada+OR+BoC+OR+Canadian+dollar+OR+loonie)+when:2d&hl=en-US&gl=US&ceid=US:en"),
+        ("Geopolitics & Energy Wire", "GEOPOLITICS", "USD", "https://news.google.com/rss/search?q=(geopolitics+OR+tariffs+OR+sanctions+OR+crude+oil+OR+OPEC+OR+Middle+East)+markets+when:2d&hl=en-US&gl=US&ceid=US:en")
     ]
     stories = []
     seen_titles = set()
+    now_utc = datetime.datetime.now(datetime.timezone.utc)
+    max_age_seconds = 5 * 24 * 3600
+
+    def _normalize_title_key(raw_title):
+        clean_t = re.sub(r"\s+-\s+[^-]+$", "", raw_title).lower()
+        clean_t = re.sub(r"[^a-z0-9\s]", "", clean_t)
+        words = [w for w in clean_t.split() if len(w) > 2]
+        return " ".join(words[:9])
 
     def _fetch_one_rss(feed_tuple):
         source_name, default_cat, default_ccy, url = feed_tuple
@@ -187,7 +201,7 @@ def fetch_live_news_wire():
         try:
             xml_txt = http_get_text(url, timeout=10)
             root = ET.fromstring(xml_txt)
-            items = root.findall(".//item")[:10]
+            items = root.findall(".//item")[:12]
             for it in items:
                 title = (it.findtext("title") or "").strip()
                 link = (it.findtext("link") or "#").strip()
@@ -196,15 +210,26 @@ def fetch_live_news_wire():
                 if not title:
                     continue
 
-                pub_iso = datetime.datetime.now(datetime.timezone.utc).isoformat()
+                pub_dt = now_utc
                 if pub_raw:
                     try:
                         dt = parsedate_to_datetime(pub_raw)
                         if dt.tzinfo is None:
                             dt = dt.replace(tzinfo=datetime.timezone.utc)
-                        pub_iso = dt.astimezone(datetime.timezone.utc).isoformat()
+                        pub_dt = dt.astimezone(datetime.timezone.utc)
                     except Exception:
                         pass
+
+                if (now_utc - pub_dt).total_seconds() > max_age_seconds:
+                    continue
+
+                pub_iso = pub_dt.isoformat()
+                detected_source = source_name
+                if " - " in title and any(k in source_name for k in ["Wire", "Bloomberg", "Reuters", "Financial Times", "CNBC", "FXStreet"]):
+                    parts = title.rsplit(" - ", 1)
+                    if len(parts[1]) <= 35:
+                        title = parts[0].strip()
+                        detected_source = parts[1].strip()
 
                 ccy = default_ccy
                 t_up = title.upper()
@@ -225,7 +250,13 @@ def fetch_live_news_wire():
                 elif any(k in t_up for k in ["FED", "FOMC", "POWELL", "US ", "TREASURY", "DOLLAR"]):
                     ccy = "USD"
 
-                is_bear = any(k in t_up for k in ["CUT", "DOVISH", "SLOWDOWN", "CONTRACTION", "FALL", "DROP", "WEAK", "RECESSION", "EASING"])
+                cat = default_cat
+                if any(k in t_up for k in ["WAR", "TARIFF", "SANCTION", "MISSILE", "OPEC", "OIL", "MIDDLE EAST", "CHINA", "CONFLICT"]):
+                    cat = "GEOPOLITICS"
+                elif any(k in t_up for k in ["FED", "FOMC", "ECB", "BOE", "BOJ", "SNB", "RBA", "RBNZ", "BOC", "RATE", "POWELL", "LAGARDE", "BAILEY", "UEDA", "MACKLEM", "BULLOCK"]):
+                    cat = "CENTRAL BANKS"
+
+                is_bear = any(k in t_up for k in ["CUT", "DOVISH", "SLOWDOWN", "CONTRACTION", "FALL", "DROP", "WEAK", "RECESSION", "EASING", "SLUMP", "TUMBLE"])
                 direction = "BEARISH" if is_bear else "BULLISH"
 
                 if any(k in t_up for k in ["RATE", "FOMC", "ECB", "BOE", "BOJ", "SNB", "RBA", "RBNZ", "BOC", "CPI", "INFLATION", "NFP", "PAYROLL", "GDP", "TARIFF", "WAR", "POWELL", "LAGARDE", "BAILEY", "UEDA"]):
@@ -235,7 +266,7 @@ def fetch_live_news_wire():
                 else:
                     impact = "LOW"
 
-                base_desc = desc[:650] if desc else f"Official institutional wire report impacting {ccy}: {title}."
+                base_desc = desc[:650] if desc else f"Institutional desk wire report impacting {ccy}: {title}."
                 rich_summary = (
                     f"{base_desc} Institutional fixed-income, rates, and G10 foreign exchange desks are actively repricing "
                     f"front-end Overnight Index Swaps (OIS) and sovereign bond yields for {ccy} in response to this headline. "
@@ -246,9 +277,9 @@ def fetch_live_news_wire():
 
                 local_items.append({
                     "title": title,
-                    "source": source_name,
+                    "source": detected_source,
                     "publishedAt": pub_iso,
-                    "category": default_cat,
+                    "category": cat,
                     "currency": ccy,
                     "dir": direction,
                     "impact": impact,
@@ -266,48 +297,17 @@ def fetch_live_news_wire():
             print(f"[WARN] RSS feed {source_name} failed: {exc}")
         return local_items
 
-    with ThreadPoolExecutor(max_workers=12) as pool:
+    with ThreadPoolExecutor(max_workers=16) as pool:
         for batch in pool.map(_fetch_one_rss, rss_feeds):
             for st in batch:
-                low_t = st["title"].lower()
-                if low_t not in seen_titles:
-                    seen_titles.add(low_t)
+                norm_key = _normalize_title_key(st["title"])
+                if norm_key and norm_key not in seen_titles:
+                    seen_titles.add(norm_key)
                     stories.append(st)
 
-    return stories[:120]
-
-
-def compute_hawk_dove_scores(stories, rates_summary):
-    """Compute -10 (Ultra-Dovish) to +10 (Ultra-Hawkish) Speech Meter with detailed rationale per G8 bank."""
-    hawk_words = ["HIKE", "HAWKISH", "TIGHTEN", "STICKY", "PATIENT", "PATIENCE", "HOLD", "RESTRICTIVE", "RESILIENT", "ABOVE TARGET", "WAGE GROWTH", "STRONG"]
-    dove_words = ["CUT", "DOVISH", "EASE", "EASING", "SLOWDOWN", "CONTRACTION", "WEAK", "RECESSION", "SLACK", "DISINFLATION", "UNEMPLOYMENT RISING", "BELOW TARGET"]
-    result = {}
-
-    for code in G8_CODES:
-        r = rates_summary[code]
-        base_score = (r["policy"] - 2.75) * 1.4 + r["real10y"] * 1.1
-        ccy_stories = [s for s in (stories or []) if s.get("currency") == code]
-        hawk_hits = 0
-        dove_hits = 0
-        speeches = []
-        for s in ccy_stories[:10]:
-            t = (s.get("title") or "").upper()
-            speeches.append(s.get("title", ""))
-            for hw in hawk_words:
-                if hw in t:
-                    hawk_hits += 1
-                    base_score += 0.65
-            for dw in dove_words:
-                if dw in t:
-                    dove_hits += 1
-                    base_score -= 0.65
-
-        final_hd = round(max(-9.8, min(9.8, base_score)), 1)
-        if final_hd >= 5.0:
-            label = "STRONG HAWKISH"
-        elif final_hd >= 1.5:
-            label = "LEANING HAWKISH"
-        elif final_hd <= -5.0:
+    stories.sort(key=lambda x: x.get("publishedAt", ""), reverse=True)
+    print(f"[OK] Fresh institutional news wire fetched: {len(stories[:150])} unique stories (Bloomberg, Reuters, FT, ING, CNBC, FXStreet & G8 Banks)")
+    return stories[:150]
             label = "STRONG DOVISH"
         elif final_hd <= -1.5:
             label = "LEANING DOVISH"
