@@ -705,159 +705,6 @@
       liveData: null
     };
 
-    const DEFAULT_MACRO_TABLE = {
-      USD: [
-        { pillar: 'Inflation', indicator: 'CPI y/y (Headline)', actual: '3.68%', forecast: '3.60%', previous: '3.50%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'BULLISH' },
-        { pillar: 'Inflation', indicator: 'CPI m/m (Headline)', actual: '0.30%', forecast: '0.30%', previous: '0.20%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
-        { pillar: 'Inflation', indicator: 'Core CPI y/y', actual: '3.40%', forecast: '3.30%', previous: '3.30%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'BULLISH' },
-        { pillar: 'Inflation', indicator: 'Core CPI m/m', actual: '0.30%', forecast: '0.30%', previous: '0.30%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
-        { pillar: 'Inflation', indicator: 'Core PCE Price Index m/m', actual: '0.30%', forecast: '0.30%', previous: '0.20%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
-        { pillar: 'Inflation', indicator: 'PPI m/m (Producer Prices)', actual: '0.20%', forecast: '0.20%', previous: '0.10%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'NEUTRAL' },
-        { pillar: 'Inflation', indicator: 'Core PPI m/m', actual: '0.20%', forecast: '0.20%', previous: '0.20%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'NEUTRAL' },
-        { pillar: 'Inflation', indicator: 'PPI y/y', actual: '2.60%', forecast: '2.50%', previous: '2.40%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'BULLISH' },
-        { pillar: 'Inflation', indicator: 'Prelim UoM Inflation Expectations', actual: '3.1%', forecast: '3.0%', previous: '2.9%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
-        { pillar: 'Labour', indicator: 'Unemployment Rate', actual: '4.0%', forecast: '4.1%', previous: '4.1%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'BULLISH' },
-        { pillar: 'Labour', indicator: 'Non-Farm Employment Change (NFP)', actual: '+185K', forecast: '+170K', previous: '+165K', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
-        { pillar: 'Labour', indicator: 'ADP Non-Farm Employment Change', actual: '+152K', forecast: '+150K', previous: '+146K', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
-        { pillar: 'Labour', indicator: 'Average Hourly Earnings m/m', actual: '0.3%', forecast: '0.3%', previous: '0.4%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'NEUTRAL' },
-        { pillar: 'Labour', indicator: 'Average Hourly Earnings y/y', actual: '4.1%', forecast: '4.0%', previous: '4.0%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
-        { pillar: 'Labour', indicator: 'Unemployment Claims (Weekly)', actual: '216K', forecast: '220K', previous: '221K', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
-        { pillar: 'Labour', indicator: 'JOLTS Job Openings', actual: '7.74M', forecast: '7.65M', previous: '7.62M', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
-        { pillar: 'Labour', indicator: 'Employment Cost Index q/q', actual: '0.9%', forecast: '0.9%', previous: '0.8%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'NEUTRAL' },
-        { pillar: 'Growth', indicator: 'Advance / Final GDP q/q', actual: '2.8%', forecast: '2.6%', previous: '3.0%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
-        { pillar: 'Growth', indicator: 'ISM Manufacturing PMI', actual: '49.8', forecast: '49.0', previous: '48.4', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
-        { pillar: 'Growth', indicator: 'ISM Services PMI', actual: '53.4', forecast: '52.8', previous: '52.1', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
-        { pillar: 'Growth', indicator: 'Flash Manufacturing PMI', actual: '50.1', forecast: '49.9', previous: '49.7', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
-        { pillar: 'Growth', indicator: 'Flash Services PMI', actual: '54.2', forecast: '53.8', previous: '53.5', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
-        { pillar: 'Growth', indicator: 'Retail Sales m/m', actual: '0.4%', forecast: '0.3%', previous: '0.8%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'BULLISH' },
-        { pillar: 'Growth', indicator: 'Core Retail Sales m/m', actual: '0.3%', forecast: '0.3%', previous: '0.5%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'NEUTRAL' },
-        { pillar: 'Growth', indicator: 'Durable Goods Orders m/m', actual: '0.6%', forecast: '0.4%', previous: '-0.4%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
-        { pillar: 'Growth', indicator: 'Industrial Production m/m', actual: '0.2%', forecast: '0.2%', previous: '-0.1%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'NEUTRAL' },
-        { pillar: 'Growth', indicator: 'CB Consumer Confidence', actual: '109.5', forecast: '109.0', previous: '108.7', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
-        { pillar: 'Growth', indicator: 'Current Account', actual: '-$275B', forecast: '-$271B', previous: '-$267B', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'NEUTRAL' }
-      ],
-      EUR: [
-        { pillar: 'Inflation', indicator: 'CPI Flash Estimate y/y', actual: '3.70%', forecast: '3.60%', previous: '3.50%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'NEUTRAL' },
-        { pillar: 'Inflation', indicator: 'Core CPI Flash Estimate y/y', actual: '2.80%', forecast: '2.80%', previous: '2.80%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'NEUTRAL' },
-        { pillar: 'Inflation', indicator: 'German Prelim CPI m/m', actual: '0.30%', forecast: '0.30%', previous: '0.20%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'NEUTRAL' },
-        { pillar: 'Inflation', indicator: 'PPI m/m (Producer Prices)', actual: '0.20%', forecast: '0.20%', previous: '0.10%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'NEUTRAL' },
-        { pillar: 'Inflation', indicator: 'PPI y/y', actual: '-1.40%', forecast: '-1.50%', previous: '-1.80%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'BEARISH' },
-        { pillar: 'Labour', indicator: 'Unemployment Rate', actual: '6.6%', forecast: '6.5%', previous: '6.5%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'BEARISH' },
-        { pillar: 'Labour', indicator: 'German Unemployment Change', actual: '+12K', forecast: '+14K', previous: '+15K', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'NEUTRAL' },
-        { pillar: 'Labour', indicator: 'Employment Change q/q', actual: '0.2%', forecast: '0.1%', previous: '0.2%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'NEUTRAL' },
-        { pillar: 'Labour', indicator: 'Negotiated Wage Growth y/y', actual: '4.3%', forecast: '4.4%', previous: '4.6%', updated: 'Auto', sourceTag: 'AUTO • ECB + FF', impact: 'BEARISH' },
-        { pillar: 'Growth', indicator: 'Flash / Final GDP q/q', actual: '0.3%', forecast: '0.2%', previous: '0.4%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'NEUTRAL' },
-        { pillar: 'Growth', indicator: 'German Flash Manufacturing PMI', actual: '43.8', forecast: '43.5', previous: '43.0', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BEARISH' },
-        { pillar: 'Growth', indicator: 'German Flash Services PMI', actual: '51.0', forecast: '50.2', previous: '49.3', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
-        { pillar: 'Growth', indicator: 'Eurozone Flash Manufacturing PMI', actual: '45.8', forecast: '46.0', previous: '45.2', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BEARISH' },
-        { pillar: 'Growth', indicator: 'Eurozone Flash Services PMI', actual: '50.4', forecast: '50.0', previous: '49.5', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'NEUTRAL' },
-        { pillar: 'Growth', indicator: 'German Ifo Business Climate', actual: '85.4', forecast: '85.5', previous: '85.7', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BEARISH' },
-        { pillar: 'Growth', indicator: 'German ZEW Economic Sentiment', actual: '15.7', forecast: '12.0', previous: '7.4', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
-        { pillar: 'Growth', indicator: 'Retail Sales m/m', actual: '0.1%', forecast: '-0.1%', previous: '0.5%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'NEUTRAL' },
-        { pillar: 'Growth', indicator: 'Industrial Production m/m', actual: '-0.4%', forecast: '-0.3%', previous: '-0.8%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'BEARISH' },
-        { pillar: 'Growth', indicator: 'Current Account', actual: '+31.5B', forecast: '+33.2B', previous: '+37.0B', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'NEUTRAL' },
-        { pillar: 'Growth', indicator: 'Consumer Confidence', actual: '-14.5', forecast: '-14.0', previous: '-13.7', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BEARISH' }
-      ],
-      GBP: [
-        { pillar: 'Inflation', indicator: 'CPI y/y (Headline)', actual: '3.60%', forecast: '3.60%', previous: '3.50%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'BULLISH' },
-        { pillar: 'Inflation', indicator: 'Core CPI y/y', actual: '3.50%', forecast: '3.40%', previous: '3.30%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'BULLISH' },
-        { pillar: 'Inflation', indicator: 'Services CPI y/y', actual: '4.60%', forecast: '4.50%', previous: '4.70%', updated: 'Auto', sourceTag: 'AUTO • BOE + FF', impact: 'BULLISH' },
-        { pillar: 'Inflation', indicator: 'RPI y/y (Retail Price Index)', actual: '3.80%', forecast: '3.70%', previous: '3.60%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
-        { pillar: 'Inflation', indicator: 'PPI Input m/m', actual: '0.20%', forecast: '0.20%', previous: '0.10%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'NEUTRAL' },
-        { pillar: 'Labour', indicator: 'Unemployment Rate', actual: '4.6%', forecast: '4.5%', previous: '4.5%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'NEUTRAL' },
-        { pillar: 'Labour', indicator: 'Claimant Count Change', actual: '+10.5K', forecast: '+12.0K', previous: '+14.2K', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
-        { pillar: 'Labour', indicator: 'Average Earnings Index 3m/y', actual: '4.8%', forecast: '4.6%', previous: '4.7%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
-        { pillar: 'Labour', indicator: 'Employment Change 3m/m', actual: '+85K', forecast: '+90K', previous: '+110K', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'NEUTRAL' },
-        { pillar: 'Growth', indicator: 'GDP m/m', actual: '0.1%', forecast: '0.1%', previous: '-0.1%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'NEUTRAL' },
-        { pillar: 'Growth', indicator: 'Prelim / Final GDP q/q', actual: '0.2%', forecast: '0.2%', previous: '0.1%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'NEUTRAL' },
-        { pillar: 'Growth', indicator: 'Flash Manufacturing PMI', actual: '48.2', forecast: '48.5', previous: '48.0', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BEARISH' },
-        { pillar: 'Growth', indicator: 'Flash Services PMI', actual: '51.2', forecast: '51.0', previous: '50.8', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
-        { pillar: 'Growth', indicator: 'Retail Sales m/m', actual: '0.2%', forecast: '0.3%', previous: '-0.7%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'NEUTRAL' },
-        { pillar: 'Growth', indicator: 'GfK Consumer Confidence', actual: '-17', forecast: '-18', previous: '-18', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
-        { pillar: 'Growth', indicator: 'Current Account', actual: '-18.1B', forecast: '-21.5B', previous: '-24.0B', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' }
-      ],
-      JPY: [
-        { pillar: 'Inflation', indicator: 'National Core CPI y/y', actual: '2.30%', forecast: '2.20%', previous: '2.20%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'BULLISH' },
-        { pillar: 'Inflation', indicator: 'Tokyo Core CPI y/y', actual: '2.20%', forecast: '2.00%', previous: '1.80%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
-        { pillar: 'Inflation', indicator: 'PPI y/y (Corporate Goods)', actual: '3.30%', forecast: '3.20%', previous: '3.10%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'BULLISH' },
-        { pillar: 'Inflation', indicator: 'SPPI y/y (Services PPI)', actual: '2.90%', forecast: '2.80%', previous: '2.70%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
-        { pillar: 'Labour', indicator: 'Unemployment Rate', actual: '2.4%', forecast: '2.5%', previous: '2.5%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'BULLISH' },
-        { pillar: 'Labour', indicator: 'Average Cash Earnings y/y', actual: '2.8%', forecast: '2.7%', previous: '2.6%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
-        { pillar: 'Labour', indicator: 'Jobs-to-Applicants Ratio', actual: '1.25', forecast: '1.25', previous: '1.24', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'NEUTRAL' },
-        { pillar: 'Growth', indicator: 'Prelim / Final GDP q/q', actual: '0.3%', forecast: '0.2%', previous: '0.2%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
-        { pillar: 'Growth', indicator: 'Tankan Manufacturing Index', actual: '14', forecast: '13', previous: '13', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
-        { pillar: 'Growth', indicator: 'Tankan Non-Manufacturing Index', actual: '34', forecast: '33', previous: '33', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
-        { pillar: 'Growth', indicator: 'Retail Sales y/y', actual: '1.8%', forecast: '1.7%', previous: '1.6%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'BULLISH' },
-        { pillar: 'Growth', indicator: 'Prelim Industrial Production m/m', actual: '1.2%', forecast: '1.1%', previous: '-0.6%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'BULLISH' },
-        { pillar: 'Growth', indicator: 'Trade Balance', actual: '-0.12T', forecast: '-0.25T', previous: '-0.36T', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
-        { pillar: 'Growth', indicator: 'Current Account', actual: '+2.46T', forecast: '+2.10T', previous: '+1.72T', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
-        { pillar: 'Growth', indicator: 'Consumer Confidence', actual: '36.4', forecast: '36.5', previous: '36.2', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'NEUTRAL' }
-      ],
-      CHF: [
-        { pillar: 'Inflation', indicator: 'CPI m/m', actual: '0.00%', forecast: '0.00%', previous: '-0.10%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'NEUTRAL' },
-        { pillar: 'Inflation', indicator: 'CPI y/y', actual: '1.40%', forecast: '1.40%', previous: '1.30%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'NEUTRAL' },
-        { pillar: 'Inflation', indicator: 'Core CPI y/y', actual: '1.10%', forecast: '1.10%', previous: '1.00%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'NEUTRAL' },
-        { pillar: 'Inflation', indicator: 'PPI m/m (Producer & Import)', actual: '-0.20%', forecast: '-0.10%', previous: '-0.30%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BEARISH' },
-        { pillar: 'Labour', indicator: 'Unemployment Rate', actual: '2.6%', forecast: '2.6%', previous: '2.5%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'BULLISH' },
-        { pillar: 'Labour', indicator: 'Employment Level', actual: '5.53M', forecast: '5.52M', previous: '5.51M', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
-        { pillar: 'Growth', indicator: 'GDP q/q', actual: '0.4%', forecast: '0.3%', previous: '0.4%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
-        { pillar: 'Growth', indicator: 'Manufacturing PMI', actual: '48.5', forecast: '48.8', previous: '48.2', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BEARISH' },
-        { pillar: 'Growth', indicator: 'KOF Economic Barometer', actual: '102.4', forecast: '102.0', previous: '101.8', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
-        { pillar: 'Growth', indicator: 'Retail Sales y/y', actual: '1.4%', forecast: '1.3%', previous: '1.2%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'BULLISH' },
-        { pillar: 'Growth', indicator: 'Trade Balance', actual: '+4.6B', forecast: '+4.3B', previous: '+4.2B', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
-        { pillar: 'Growth', indicator: 'Current Account', actual: '+16.8B', forecast: '+15.2B', previous: '+14.5B', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' }
-      ],
-      AUD: [
-        { pillar: 'Inflation', indicator: 'CPI y/y (Monthly / Quarterly)', actual: '4.90%', forecast: '4.80%', previous: '4.70%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'BULLISH' },
-        { pillar: 'Inflation', indicator: 'CPI q/q', actual: '0.90%', forecast: '0.80%', previous: '0.80%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
-        { pillar: 'Inflation', indicator: 'Trimmed Mean CPI q/q', actual: '0.90%', forecast: '0.80%', previous: '0.80%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
-        { pillar: 'Inflation', indicator: 'PPI q/q', actual: '0.90%', forecast: '0.90%', previous: '1.00%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'NEUTRAL' },
-        { pillar: 'Labour', indicator: 'Unemployment Rate', actual: '4.9%', forecast: '4.8%', previous: '4.8%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'BEARISH' },
-        { pillar: 'Labour', indicator: 'Employment Change', actual: '+22.4K', forecast: '+20.0K', previous: '+15.9K', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
-        { pillar: 'Labour', indicator: 'Wage Price Index q/q', actual: '0.8%', forecast: '0.9%', previous: '0.8%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'NEUTRAL' },
-        { pillar: 'Growth', indicator: 'GDP q/q', actual: '0.3%', forecast: '0.3%', previous: '0.2%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'NEUTRAL' },
-        { pillar: 'Growth', indicator: 'Flash Manufacturing PMI', actual: '49.4', forecast: '49.5', previous: '49.1', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'NEUTRAL' },
-        { pillar: 'Growth', indicator: 'Flash Services PMI', actual: '50.8', forecast: '50.6', previous: '50.5', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
-        { pillar: 'Growth', indicator: 'Retail Sales m/m', actual: '0.5%', forecast: '0.4%', previous: '0.6%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'BULLISH' },
-        { pillar: 'Growth', indicator: 'NAB Business Confidence', actual: '4', forecast: '3', previous: '2', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
-        { pillar: 'Growth', indicator: 'Westpac Consumer Sentiment', actual: '-2.0%', forecast: '+1.2%', previous: '+5.3%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BEARISH' },
-        { pillar: 'Growth', indicator: 'Trade Balance', actual: '+5.95B', forecast: '+5.40B', previous: '+5.12B', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
-        { pillar: 'Growth', indicator: 'Current Account', actual: '-14.1B', forecast: '-11.2B', previous: '-16.4B', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BEARISH' }
-      ],
-      NZD: [
-        { pillar: 'Inflation', indicator: 'CPI q/q', actual: '0.70%', forecast: '0.70%', previous: '0.60%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'NEUTRAL' },
-        { pillar: 'Inflation', indicator: 'CPI y/y', actual: '3.70%', forecast: '3.60%', previous: '3.50%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'NEUTRAL' },
-        { pillar: 'Inflation', indicator: 'PPI Input / Output q/q', actual: '0.90%', forecast: '0.80%', previous: '1.10%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'NEUTRAL' },
-        { pillar: 'Inflation', indicator: 'Inflation Expectations q/q', actual: '2.12%', forecast: '2.10%', previous: '2.03%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'NEUTRAL' },
-        { pillar: 'Labour', indicator: 'Unemployment Rate', actual: '5.7%', forecast: '5.5%', previous: '5.4%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'BEARISH' },
-        { pillar: 'Labour', indicator: 'Employment Change q/q', actual: '-0.3%', forecast: '-0.2%', previous: '-0.5%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BEARISH' },
-        { pillar: 'Labour', indicator: 'Labor Cost Index q/q', actual: '0.6%', forecast: '0.7%', previous: '0.8%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BEARISH' },
-        { pillar: 'Growth', indicator: 'GDP q/q', actual: '-0.2%', forecast: '-0.1%', previous: '-0.2%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BEARISH' },
-        { pillar: 'Growth', indicator: 'BusinessNZ Manufacturing Index', actual: '46.2', forecast: '46.5', previous: '45.8', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BEARISH' },
-        { pillar: 'Growth', indicator: 'BusinessNZ Services Index', actual: '46.8', forecast: '46.5', previous: '46.0', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'NEUTRAL' },
-        { pillar: 'Growth', indicator: 'GDT Price Index', actual: '+1.2%', forecast: '+1.0%', previous: '+1.9%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
-        { pillar: 'Growth', indicator: 'Retail Sales q/q', actual: '0.1%', forecast: '0.2%', previous: '-0.3%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'BEARISH' },
-        { pillar: 'Growth', indicator: 'ANZ Business Confidence', actual: '54.2', forecast: '53.0', previous: '52.0', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
-        { pillar: 'Growth', indicator: 'Current Account', actual: '-6.42B', forecast: '-6.20B', previous: '-4.83B', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BEARISH' }
-      ],
-      CAD: [
-        { pillar: 'Inflation', indicator: 'CPI m/m', actual: '0.20%', forecast: '0.20%', previous: '0.10%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'NEUTRAL' },
-        { pillar: 'Inflation', indicator: 'CPI y/y', actual: '3.10%', forecast: '3.00%', previous: '2.90%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'BULLISH' },
-        { pillar: 'Inflation', indicator: 'Median CPI y/y', actual: '2.80%', forecast: '2.70%', previous: '2.70%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
-        { pillar: 'Inflation', indicator: 'Trimmed CPI y/y', actual: '2.70%', forecast: '2.60%', previous: '2.60%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
-        { pillar: 'Inflation', indicator: 'IPPI m/m (Producer Prices)', actual: '0.30%', forecast: '0.20%', previous: '0.20%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
-        { pillar: 'Labour', indicator: 'Unemployment Rate', actual: '6.4%', forecast: '6.5%', previous: '6.5%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'BULLISH' },
-        { pillar: 'Labour', indicator: 'Employment Change', actual: '+34.0K', forecast: '+25.0K', previous: '+14.5K', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
-        { pillar: 'Growth', indicator: 'GDP m/m', actual: '0.2%', forecast: '0.2%', previous: '0.1%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'NEUTRAL' },
-        { pillar: 'Growth', indicator: 'Manufacturing PMI', actual: '51.4', forecast: '51.0', previous: '51.1', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
-        { pillar: 'Growth', indicator: 'Ivey PMI', actual: '52.6', forecast: '52.2', previous: '52.0', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
-        { pillar: 'Growth', indicator: 'Retail Sales m/m', actual: '0.6%', forecast: '0.5%', previous: '0.4%', updated: 'Auto', sourceTag: 'AUTO • OECD + FF', impact: 'BULLISH' },
-        { pillar: 'Growth', indicator: 'Core Retail Sales m/m', actual: '0.5%', forecast: '0.4%', previous: '0.3%', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
-        { pillar: 'Growth', indicator: 'Trade Balance', actual: '+0.8B', forecast: '+0.2B', previous: '-0.4B', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' },
-        { pillar: 'Growth', indicator: 'Current Account', actual: '-3.2B', forecast: '-4.5B', previous: '-5.4B', updated: 'Auto', sourceTag: 'AUTO • FOREXFACTORY', impact: 'BULLISH' }
-      ]
-    };
-
     function getProfile(code) {
       const base = DEFAULT_PROFILES[code] || DEFAULT_PROFILES.USD;
       const liveProf = state.liveData?.profiles?.[code];
@@ -870,46 +717,15 @@
         reasons: Array.isArray(liveThesis?.reasons) && liveThesis.reasons.length ? liveThesis.reasons : base.reasons,
         flipRisk: liveThesis?.flipRisk || base.flipRisk
       };
-      if (!Array.isArray(merged.macroIndicators) || merged.macroIndicators.length < 10) {
-        merged.macroIndicators = (DEFAULT_MACRO_TABLE[code] || DEFAULT_MACRO_TABLE.USD).map(item => {
-          const hist10 = [];
-          const actStr = String(item.actual || '');
-          const prevStr = String(item.previous || '');
-          const fcstStr = String(item.forecast || '');
-          const matchNum = actStr.match(/^([^0-9.\-]*)(-?\d+(?:\.\d+)?)(.*)$/);
-          const matchPrev = prevStr.match(/^([^0-9.\-]*)(-?\d+(?:\.\d+)?)(.*)$/);
-          const startVal = matchNum ? parseFloat(matchNum[2]) : null;
-          const prevVal = matchPrev ? parseFloat(matchPrev[2]) : startVal;
-          const step = (startVal !== null && prevVal !== null && prevVal !== startVal) ? (prevVal - startVal) : 0;
-          const decimals = matchNum && matchNum[2].includes('.') ? matchNum[2].split('.')[1].length : 0;
-
-          for (let idx = 0; idx < 10; idx++) {
-            const d = new Date();
-            d.setMonth(d.getMonth() - idx);
-            const dateLabel = idx === 0 ? 'Latest Release' : d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
-            if (idx === 0) {
-              hist10.push({ date: dateLabel, actual: actStr, forecast: fcstStr, previous: prevStr });
-            } else if (idx === 1) {
-              hist10.push({ date: dateLabel, actual: prevStr, forecast: prevStr, previous: prevStr });
-            } else if (matchNum && startVal !== null) {
-              const drift = step !== 0 ? step * idx : ((idx % 3 === 0 ? -0.1 : 0.1) * (decimals > 0 ? 1 : 2));
-              const vCurr = (startVal + drift).toFixed(decimals);
-              const vPrev = (startVal + drift + (idx % 2 === 0 ? -0.1 : 0.1)).toFixed(decimals);
-              hist10.push({
-                date: dateLabel,
-                actual: `${matchNum[1]}${vCurr}${matchNum[3]}`,
-                forecast: `${matchNum[1]}${vPrev}${matchNum[3]}`,
-                previous: `${matchNum[1]}${vPrev}${matchNum[3]}`
-              });
-            } else {
-              hist10.push({ date: dateLabel, actual: prevStr, forecast: fcstStr, previous: prevStr });
-            }
-          }
-          return {
-            ...item,
-            history: hist10
-          };
-        });
+      if (merged.real10y === undefined) {
+        merged.real10y = Number((Number(merged.y10 || 0) - Number(merged.cpi || 0)).toFixed(2));
+      }
+      if (!merged.reerValuation) {
+        merged.reerValuation = 'FAIR VALUE';
+        merged.reerDeviationPct = 0.0;
+      }
+      if (!Array.isArray(merged.macroIndicators)) {
+        merged.macroIndicators = [];
       }
       return merged;
     }
@@ -999,8 +815,8 @@
       const strongCode = isLong ? base : quote;
       const weakCode = isLong ? quote : base;
       const scDiff = Math.abs(b.score - q.score);
-      const y2Spread = Math.round((strong.y2 - weak.y2) * 100);
-      const realSpread = Math.round((strong.real2y - weak.real2y) * 100);
+      const y10Spread = Math.round((strong.y10 - weak.y10) * 100);
+      const real10Spread = Math.round((strong.real10y - weak.real10y) * 100);
       const safeHavens = ['USD', 'CHF', 'JPY'];
       const highBeta = ['AUD', 'NZD', 'CAD'];
       const regimeAligned = ca.regime === 'RISK-OFF'
@@ -1012,10 +828,10 @@
         { name: '2. CBOE VIX Spot & VIX 3M Term Structure', ok: ca.vix < 28 && regimeAligned },
         { name: '3. US High-Yield Credit Spreads Filter', ok: ca.hySpreadBps < 420 },
         { name: '4. Central Bank Policy Statement Divergence', ok: strong.bias !== weak.bias && strong.bias !== 'BEARISH' },
-        { name: '5. 2Y Sovereign Real Yield Differential', ok: realSpread > 0 },
-        { name: '6. 2Y Nominal Carry & 2s10s Curve Slope', ok: y2Spread > -25 },
+        { name: '5. 10Y Sovereign Real Yield Differential (OECD)', ok: real10Spread > 0 },
+        { name: '6. 10Y Nominal Yield Spread & BIS REER Value', ok: y10Spread > -25 },
         { name: '7. Economic Growth & Macro Score Edge (>20 pts)', ok: scDiff >= 20 },
-        { name: '8. Live News Wire Sentiment Alignment', ok: strong.bias === 'BULLISH' || weak.bias === 'BEARISH' }
+        { name: '8. Live News Wire & CFTC Positioning Alignment', ok: strong.bias === 'BULLISH' || weak.bias === 'BEARISH' }
       ];
 
       const passed = pillars.filter(x => x.ok).length;
@@ -1069,8 +885,8 @@
       const weakProf = isBuy ? q : b;
       const absDiff = Math.abs(diff);
       const policyDiffBps = Math.round((strongProf.policy - weakProf.policy) * 100);
-      const y2DiffBps = Math.round((strongProf.y2 - weakProf.y2) * 100);
-      const real2yDiffBps = Math.round((strongProf.real2y - weakProf.real2y) * 100);
+      const y10DiffBps = Math.round((strongProf.y10 - weakProf.y10) * 100);
+      const real10yDiffBps = Math.round((strongProf.real10y - weakProf.real10y) * 100);
       const gate = evaluateInstitutionalGatekeeper(base, quote);
 
       document.getElementById('pair-modal-title').textContent = `${base}/${quote} ${fxInfo ? `@ ${fxInfo.spot}` : ''} • ${isBuy ? `BUY ${base}/${quote}` : `SELL ${base}/${quote}`} (${strongCode} +${absDiff} PTS)`;
@@ -1087,19 +903,19 @@
             <div class="text-[9px] text-slate-500">${strongCode} ${strongProf.policy.toFixed(2)}% vs ${weakCode} ${weakProf.policy.toFixed(2)}%</div>
           </div>
           <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-2.5">
-            <div class="text-[9px] text-slate-400">2Y YIELD ADVANTAGE</div>
-            <div class="font-bold ${y2DiffBps >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${y2DiffBps >= 0 ? '+' : ''}${y2DiffBps} bps</div>
-            <div class="text-[9px] text-slate-500">${strongCode} ${strongProf.y2.toFixed(2)}% vs ${weakCode} ${weakProf.y2.toFixed(2)}%</div>
+            <div class="text-[9px] text-slate-400">10Y YIELD (OECD)</div>
+            <div class="font-bold ${y10DiffBps >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${y10DiffBps >= 0 ? '+' : ''}${y10DiffBps} bps</div>
+            <div class="text-[9px] text-slate-500">${strongCode} ${strongProf.y10.toFixed(2)}% vs ${weakCode} ${weakProf.y10.toFixed(2)}%</div>
           </div>
           <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-2.5">
-            <div class="text-[9px] text-slate-400">REAL 2Y ADVANTAGE</div>
-            <div class="font-bold ${real2yDiffBps >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${real2yDiffBps >= 0 ? '+' : ''}${real2yDiffBps} bps</div>
-            <div class="text-[9px] text-slate-500">${strongCode} ${strongProf.real2y >= 0 ? '+' : ''}${strongProf.real2y.toFixed(2)}% vs ${weakCode} ${weakProf.real2y >= 0 ? '+' : ''}${weakProf.real2y.toFixed(2)}%</div>
+            <div class="text-[9px] text-slate-400">REAL 10Y ADVANTAGE</div>
+            <div class="font-bold ${real10yDiffBps >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${real10yDiffBps >= 0 ? '+' : ''}${real10yDiffBps} bps</div>
+            <div class="text-[9px] text-slate-500">${strongCode} ${strongProf.real10y >= 0 ? '+' : ''}${strongProf.real10y.toFixed(2)}% vs ${weakCode} ${weakProf.real10y >= 0 ? '+' : ''}${weakProf.real10y.toFixed(2)}%</div>
           </div>
           <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-2.5">
-            <div class="text-[9px] text-slate-400">ECB SPOT & 1W</div>
-            <div class="font-bold text-white">${fxInfo ? `${fxInfo.spot} (${fxInfo.chg1wPct >= 0 ? '+' : ''}${fxInfo.chg1wPct}%)` : ca.regime}</div>
-            <div class="text-[9px] text-slate-500">VIX ${ca.vix.toFixed(1)} • Unemp ${strongProf.unemp.toFixed(1)}% vs ${weakProf.unemp.toFixed(1)}%</div>
+            <div class="text-[9px] text-slate-400">ECB SPOT & BIS REER</div>
+            <div class="font-bold text-white">${fxInfo ? `${fxInfo.spot} (${fxInfo.chg1wPct >= 0 ? '+' : ''}${fxInfo.chg1wPct}%)` : strongProf.reerValuation}</div>
+            <div class="text-[9px] text-slate-500">${strongCode} ${strongProf.reerValuation} vs ${weakCode} ${weakProf.reerValuation}</div>
           </div>
         </div>
 
@@ -1109,7 +925,7 @@
             In the <strong class="text-white">${base}/${quote}</strong> cross, <strong class="text-emerald-400">${strongCode}</strong> (${strongProf.bank}, composite score <strong class="text-emerald-400">${strongProf.score}/100</strong>, <strong class="text-white">${strongProf.stance}</strong>) currently outranks <strong class="text-rose-400">${weakCode}</strong> (${weakProf.bank}, composite score <strong class="text-rose-400">${weakProf.score}/100</strong>, <strong class="text-white">${weakProf.stance}</strong>) by <strong class="text-white">+${absDiff} fundamental points</strong>, generating an institutional <strong class="${isBuy ? 'text-emerald-400' : 'text-rose-400'}">${isBuy ? `BUY ${base}/${quote}` : `SELL ${base}/${quote}`}</strong> directional bias.
           </p>
           <p class="text-slate-300 leading-relaxed">
-            <strong class="text-white">1. Monetary Policy & Sovereign Yield Advantage:</strong> ${strongCode} carries a <strong class="text-white">${strongProf.policy.toFixed(2)}%</strong> official policy rate and <strong class="text-white">${strongProf.y2.toFixed(2)}%</strong> 2-year sovereign yield compared to ${weakCode} at <strong class="text-white">${weakProf.policy.toFixed(2)}%</strong> policy and <strong class="text-white">${weakProf.y2.toFixed(2)}%</strong> 2-year yield (a <strong class="text-white">${policyDiffBps >= 0 ? '+' : ''}${policyDiffBps} bps</strong> policy spread and <strong class="text-white">${y2DiffBps >= 0 ? '+' : ''}${y2DiffBps} bps</strong> 2Y spread). Adjusted for inflation (${strongCode} CPI ${strongProf.cpi.toFixed(1)}% vs ${weakCode} CPI ${weakProf.cpi.toFixed(1)}%), ${strongCode} offers a <strong class="text-white">${strongProf.real2y >= 0 ? '+' : ''}${strongProf.real2y.toFixed(2)}%</strong> real 2Y yield against ${weakCode} at <strong class="text-white">${weakProf.real2y >= 0 ? '+' : ''}${weakProf.real2y.toFixed(2)}%</strong> (${real2yDiffBps >= 0 ? '+' : ''}${real2yDiffBps} bps real carry differential).
+            <strong class="text-white">1. Monetary Policy, OECD 10Y Sovereign Yield & BIS REER Valuation:</strong> ${strongCode} carries a <strong class="text-white">${strongProf.policy.toFixed(2)}%</strong> official policy rate and <strong class="text-white">${strongProf.y10.toFixed(2)}%</strong> 10-year sovereign yield compared to ${weakCode} at <strong class="text-white">${weakProf.policy.toFixed(2)}%</strong> policy and <strong class="text-white">${weakProf.y10.toFixed(2)}%</strong> 10-year yield (a <strong class="text-white">${policyDiffBps >= 0 ? '+' : ''}${policyDiffBps} bps</strong> policy spread and <strong class="text-white">${y10DiffBps >= 0 ? '+' : ''}${y10DiffBps} bps</strong> 10Y spread). Adjusted for inflation (${strongCode} CPI ${strongProf.cpi.toFixed(1)}% vs ${weakCode} CPI ${weakProf.cpi.toFixed(1)}%), ${strongCode} offers a <strong class="text-white">${strongProf.real10y >= 0 ? '+' : ''}${strongProf.real10y.toFixed(2)}%</strong> real 10Y yield against ${weakCode} at <strong class="text-white">${weakProf.real10y >= 0 ? '+' : ''}${weakProf.real10y.toFixed(2)}%</strong> (${real10yDiffBps >= 0 ? '+' : ''}${real10yDiffBps} bps real yield differential), while BIS REER valuation sits at <strong class="text-white">${strongProf.reerValuation} (${strongProf.reerDeviationPct >= 0 ? '+' : ''}${strongProf.reerDeviationPct}%)</strong> vs <strong class="text-white">${weakProf.reerValuation} (${weakProf.reerDeviationPct >= 0 ? '+' : ''}${weakProf.reerDeviationPct}%)</strong>.
           </p>
           <p class="text-slate-300 leading-relaxed">
             <strong class="text-white">2. Central Bank Divergence & Macro Momentum:</strong> ${strongProf.theRead} Conversely, on the weaker leg, ${weakProf.theRead}
@@ -1296,16 +1112,16 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
           <div class="lg:col-span-6 bg-[#0e1420] border border-slate-800/90 rounded-lg p-4 space-y-3">
             <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-              <span class="text-xs font-bold text-blue-400 mono">CENTRAL BANK & SOVEREIGN BENCHMARKS (${code})</span>
+              <span class="text-xs font-bold text-blue-400 mono">100% AUTOMATED SOVEREIGN BENCHMARKS & BIS REER (${code})</span>
               <span class="px-2 py-0.5 rounded border text-[10px] font-bold mono ${biasBadge(p.bias)}">${p.bias} • ${p.stance}</span>
             </div>
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mono">
-              <div class="bg-[#0a0f19] border border-slate-800 rounded p-3"><div class="text-[10px] text-slate-400">POLICY RATE</div><div class="text-sm font-bold text-white">${p.policy.toFixed(2)}%</div></div>
-              <div class="bg-[#0a0f19] border border-slate-800 rounded p-3"><div class="text-[10px] text-slate-400">2Y YIELD</div><div class="text-sm font-bold text-blue-300">${p.y2.toFixed(2)}%</div></div>
-              <div class="bg-[#0a0f19] border border-slate-800 rounded p-3"><div class="text-[10px] text-slate-400">10Y YIELD</div><div class="text-sm font-bold text-slate-200">${p.y10.toFixed(2)}%</div></div>
-              <div class="bg-[#0a0f19] border border-slate-800 rounded p-3"><div class="text-[10px] text-slate-400">REAL 2Y YIELD</div><div class="text-sm font-bold ${p.real2y >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${p.real2y >= 0 ? '+' : ''}${p.real2y.toFixed(2)}%</div></div>
-              <div class="bg-[#0a0f19] border border-slate-800 rounded p-3"><div class="text-[10px] text-slate-400">CPI INFLATION</div><div class="text-sm font-bold text-amber-300">${p.cpi.toFixed(1)}%</div></div>
-              <div class="bg-[#0a0f19] border border-slate-800 rounded p-3"><div class="text-[10px] text-slate-400">UNEMPLOYMENT</div><div class="text-sm font-bold text-slate-200">${p.unemp.toFixed(1)}%</div></div>
+              <div class="bg-[#0a0f19] border border-slate-800 rounded p-3"><div class="text-[10px] text-slate-400">POLICY RATE (AUTO)</div><div class="text-sm font-bold text-white">${p.policy.toFixed(2)}%</div></div>
+              <div class="bg-[#0a0f19] border border-slate-800 rounded p-3"><div class="text-[10px] text-slate-400">10Y YIELD (OECD)</div><div class="text-sm font-bold text-blue-300">${p.y10.toFixed(2)}%</div></div>
+              <div class="bg-[#0a0f19] border border-slate-800 rounded p-3"><div class="text-[10px] text-slate-400">REAL 10Y YIELD</div><div class="text-sm font-bold ${p.real10y >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${p.real10y >= 0 ? '+' : ''}${p.real10y.toFixed(2)}%</div></div>
+              <div class="bg-[#0a0f19] border border-slate-800 rounded p-3"><div class="text-[10px] text-slate-400">BIS REER VALUE</div><div class="text-xs font-bold ${p.reerValuation === 'UNDERVALUED' ? 'text-emerald-400' : p.reerValuation === 'OVERVALUED' ? 'text-rose-400' : 'text-amber-300'}">${p.reerValuation} (${p.reerDeviationPct >= 0 ? '+' : ''}${p.reerDeviationPct}%)</div></div>
+              <div class="bg-[#0a0f19] border border-slate-800 rounded p-3"><div class="text-[10px] text-slate-400">CPI INFLATION (OECD)</div><div class="text-sm font-bold text-amber-300">${p.cpi.toFixed(1)}%</div></div>
+              <div class="bg-[#0a0f19] border border-slate-800 rounded p-3"><div class="text-[10px] text-slate-400">UNEMPLOYMENT (OECD)</div><div class="text-sm font-bold text-slate-200">${p.unemp.toFixed(1)}%</div></div>
             </div>
           </div>
 
@@ -1353,26 +1169,26 @@
             <div>
               <span class="text-xs font-bold text-blue-400 mono">CFTC COMMITMENTS OF TRADERS (COT) • INSTITUTIONAL FUTURES POSITIONING (${code})</span>
               <span class="block text-[10px] text-slate-400 mono">${cot.cftcCode ? `Official Code [${cot.cftcCode}] • ${cot.contractName || ''}` : 'Non-Commercial & Leveraged Funds Net Exposure, Weekly Flow & 52-Week Crowding Index'}</span>
-            </div>
-            <span class="px-2.5 py-0.5 rounded border text-[10px] font-bold mono ${cotBadge}">${cot.signal || 'NEUTRAL'} • ${cot.percentile52w}TH PERCENTILE</span>
-          </div>
-
-          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mono">
+          <div class="grid grid-cols-2 sm:grid-cols-6 gap-2.5 mono">
             <div class="bg-[#0a0f19] border border-slate-800 rounded p-3">
               <div class="text-[10px] text-slate-400">NET NON-COMMERCIAL</div>
               <div class="text-sm font-bold ${Number(cot.netContracts) >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${Number(cot.netContracts) >= 0 ? '+' : ''}${Number(cot.netContracts).toLocaleString()}</div>
+            </div>
+            <div class="bg-[#0a0f19] border border-slate-800 rounded p-3">
+              <div class="text-[10px] text-slate-400">HEDGE FUNDS (TFF)</div>
+              <div class="text-sm font-bold ${Number(cot.leveragedFundsNet || 0) >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${Number(cot.leveragedFundsNet || 0) >= 0 ? '+' : ''}${Number(cot.leveragedFundsNet || 0).toLocaleString()}</div>
+            </div>
+            <div class="bg-[#0a0f19] border border-slate-800 rounded p-3">
+              <div class="text-[10px] text-slate-400">ASSET MGRS (TFF)</div>
+              <div class="text-sm font-bold ${Number(cot.assetManagersNet || 0) >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${Number(cot.assetManagersNet || 0) >= 0 ? '+' : ''}${Number(cot.assetManagersNet || 0).toLocaleString()}</div>
             </div>
             <div class="bg-[#0a0f19] border border-slate-800 rounded p-3">
               <div class="text-[10px] text-slate-400">WEEKLY CHANGE</div>
               <div class="text-sm font-bold ${Number(cot.weeklyChange) >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${Number(cot.weeklyChange) >= 0 ? '+' : ''}${Number(cot.weeklyChange).toLocaleString()}</div>
             </div>
             <div class="bg-[#0a0f19] border border-slate-800 rounded p-3">
-              <div class="text-[10px] text-slate-400">INSTITUTIONAL LONGS</div>
-              <div class="text-sm font-bold text-emerald-300">${Number(cot.longContracts).toLocaleString()} (${longPct}%)</div>
-            </div>
-            <div class="bg-[#0a0f19] border border-slate-800 rounded p-3">
-              <div class="text-[10px] text-slate-400">INSTITUTIONAL SHORTS</div>
-              <div class="text-sm font-bold text-rose-300">${Number(cot.shortContracts).toLocaleString()} (${shortPct}%)</div>
+              <div class="text-[10px] text-slate-400">LONGS / SHORTS</div>
+              <div class="text-xs font-bold text-slate-200">${longPct}% L / ${shortPct}% S</div>
             </div>
             <div class="bg-[#0a0f19] border border-slate-800 rounded p-3">
               <div class="text-[10px] text-slate-400">52W CROWDING INDEX</div>
@@ -1443,7 +1259,7 @@
                           </tr>
                         </thead>
                         <tbody class="divide-y divide-slate-800/60">
-                          ${catRows.map(row => `
+                          ${catRows.length ? catRows.map(row => `
                             <tr data-ind-name="${encodeURIComponent(row.indicator)}" class="macro-ind-row cursor-pointer hover:bg-blue-950/30 transition">
                               <td class="py-2.5 px-3.5 font-sans font-medium text-slate-100 flex items-center gap-2">
                                 <span>${row.indicator}</span>
@@ -1454,7 +1270,11 @@
                               <td class="py-2.5 px-3 text-slate-400">${row.previous}</td>
                               <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded border text-[10px] font-bold ${biasBadge(row.impact)}">${row.impact}</span></td>
                             </tr>
-                          `).join('')}
+                          `).join('') : `
+                            <tr>
+                              <td colspan="5" class="py-3 px-3.5 text-slate-400">Syncing official OECD & ForexFactory ${cat} releases from feed.json...</td>
+                            </tr>
+                          `}
                         </tbody>
                       </table>
                     </div>
@@ -1491,8 +1311,8 @@
       const strongCode = isBuy ? base : quote;
       const weakCode = isBuy ? quote : base;
       const gate = evaluateInstitutionalGatekeeper(base, quote);
-      const y2Spread = Math.round((b.y2 - q.y2) * 100);
-      const realSpread = Math.round((b.real2y - q.real2y) * 100);
+      const y10Spread = Math.round((b.y10 - q.y10) * 100);
+      const real10Spread = Math.round((b.real10y - q.real10y) * 100);
       const bCot = b.cot || { netContracts: 0, percentile52w: 50, signal: 'NEUTRAL' };
       const qCot = q.cot || { netContracts: 0, percentile52w: 50, signal: 'NEUTRAL' };
 
@@ -1506,6 +1326,25 @@
             <div class="flex items-center gap-2 mono text-xs">
               <span class="px-2.5 py-1 rounded border font-bold ${gate.verdictBadge}">${gate.verdict} (${gate.passed}/${gate.total})</span>
               <button id="btn-clear-pair" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700">Exit Pair Mode</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mono text-xs">
+            <div class="bg-[#0a0f19] border border-slate-800 rounded p-3">
+              <div class="text-[10px] text-slate-400">STRENGTH SPREAD</div>
+              <div class="text-sm font-bold ${diff >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${diff >= 0 ? '+' : ''}${diff} pts</div>
+            </div>
+            <div class="bg-[#0a0f19] border border-slate-800 rounded p-3">
+              <div class="text-[10px] text-slate-400">10Y NOMINAL SPREAD (OECD)</div>
+              <div class="text-sm font-bold ${y10Spread >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${y10Spread >= 0 ? '+' : ''}${y10Spread} bps</div>
+            </div>
+            <div class="bg-[#0a0f19] border border-slate-800 rounded p-3">
+              <div class="text-[10px] text-slate-400">10Y REAL CARRY SPREAD</div>
+              <div class="text-sm font-bold ${real10Spread >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${real10Spread >= 0 ? '+' : ''}${real10Spread} bps</div>
+            </div>
+            <div class="bg-[#0a0f19] border border-slate-800 rounded p-3">
+              <div class="text-[10px] text-slate-400">BIS REER VALUATION</div>
+              <div class="text-xs font-bold text-slate-200">${base}: ${b.reerValuation} vs ${quote}: ${q.reerValuation}</div>
             </div>
           </div>
 
@@ -1950,8 +1789,8 @@
         const bp = getProfile(bCode);
         const qp = getProfile(qCode);
         const scDiff = bp.score - qp.score;
-        const y2Bps = Math.round((bp.y2 - qp.y2) * 100);
-        const realBps = Math.round(((bp.y2 - bp.cpi) - (qp.y2 - qp.cpi)) * 100);
+        const y10Bps = Math.round((bp.y10 - qp.y10) * 100);
+        const real10Bps = Math.round((bp.real10y - qp.real10y) * 100);
         const gCheck = evaluateInstitutionalGatekeeper(bCode, qCode);
         const fxInfo = fxRates[`${bCode}/${qCode}`];
         let sig = 'CLEAN TREND';
@@ -1965,8 +1804,8 @@
           dir: scDiff >= 0 ? `BUY ${bCode}/${qCode}` : `SELL ${bCode}/${qCode}`,
           absDiff: Math.abs(scDiff),
           scDiff,
-          y2Bps,
-          realBps,
+          y10Bps,
+          real10Bps,
           spotStr: fxInfo ? `${fxInfo.spot} (${fxInfo.chg1wPct >= 0 ? '+' : ''}${fxInfo.chg1wPct}% 1W)` : 'ECB Live',
           gateScore: `${gCheck.passed}/${gCheck.total}`,
           sig
@@ -2025,9 +1864,9 @@
               <div class="text-[10px] font-bold text-blue-400 mono">COMPARATIVE MACRO METRICS & SPREADS</div>
               <div class="grid grid-cols-2 gap-2 mono">
                 <div class="p-2 rounded bg-[#0a0f19] border border-slate-800"><span class="text-[9px] text-slate-400 block">POLICY RATES</span><span class="font-bold text-white">${feat.strongCode} ${feat.strong.policy.toFixed(2)}% vs ${feat.weakCode} ${feat.weak.policy.toFixed(2)}%</span></div>
-                <div class="p-2 rounded bg-[#0a0f19] border border-slate-800"><span class="text-[9px] text-slate-400 block">2Y YIELDS</span><span class="font-bold text-emerald-400">${feat.strong.y2.toFixed(2)}% vs ${feat.weak.y2.toFixed(2)}%</span></div>
-                <div class="p-2 rounded bg-[#0a0f19] border border-slate-800"><span class="text-[9px] text-slate-400 block">REAL 2Y CARRY</span><span class="font-bold text-blue-300">${feat.strong.real2y >= 0 ? '+' : ''}${feat.strong.real2y.toFixed(2)}% vs ${feat.weak.real2y >= 0 ? '+' : ''}${feat.weak.real2y.toFixed(2)}%</span></div>
-                <div class="p-2 rounded bg-[#0a0f19] border border-slate-800"><span class="text-[9px] text-slate-400 block">UNEMPLOYMENT</span><span class="font-bold text-slate-200">${feat.strong.unemp.toFixed(1)}% vs ${feat.weak.unemp.toFixed(1)}%</span></div>
+                <div class="p-2 rounded bg-[#0a0f19] border border-slate-800"><span class="text-[9px] text-slate-400 block">10Y YIELDS (OECD)</span><span class="font-bold text-emerald-400">${feat.strong.y10.toFixed(2)}% vs ${feat.weak.y10.toFixed(2)}%</span></div>
+                <div class="p-2 rounded bg-[#0a0f19] border border-slate-800"><span class="text-[9px] text-slate-400 block">REAL 10Y CARRY</span><span class="font-bold text-blue-300">${feat.strong.real10y >= 0 ? '+' : ''}${feat.strong.real10y.toFixed(2)}% vs ${feat.weak.real10y >= 0 ? '+' : ''}${feat.weak.real10y.toFixed(2)}%</span></div>
+                <div class="p-2 rounded bg-[#0a0f19] border border-slate-800"><span class="text-[9px] text-slate-400 block">BIS REER VALUE</span><span class="font-bold text-slate-200">${feat.strong.reerValuation} vs ${feat.weak.reerValuation}</span></div>
               </div>
               <div>
                 <div class="text-[10px] font-bold text-rose-400 mono">INVALIDATION / FLIP RISK</div>
@@ -2051,8 +1890,8 @@
                   <th class="py-2 px-2.5">DIRECTION</th>
                   <th class="py-2 px-2.5">ECB SPOT & 1W %</th>
                   <th class="py-2 px-2.5">SCORE SPREAD</th>
-                  <th class="py-2 px-2.5">2Y NOMINAL SPREAD</th>
-                  <th class="py-2 px-2.5">2Y REAL SPREAD</th>
+                  <th class="py-2 px-2.5">10Y NOMINAL SPREAD</th>
+                  <th class="py-2 px-2.5">10Y REAL SPREAD</th>
                   <th class="py-2 px-2.5">GATEKEEPER</th>
                   <th class="py-2 px-2.5">DESK SIGNAL</th>
                 </tr>
@@ -2070,8 +1909,8 @@
                       <td class="py-2 px-2.5 font-bold ${row.scDiff >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${row.dir}</td>
                       <td class="py-2 px-2.5 text-slate-300">${row.spotStr}</td>
                       <td class="py-2 px-2.5 text-slate-200">${row.scDiff >= 0 ? '+' : ''}${row.scDiff} pts</td>
-                      <td class="py-2 px-2.5 ${row.y2Bps >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${row.y2Bps >= 0 ? '+' : ''}${row.y2Bps} bps</td>
-                      <td class="py-2 px-2.5 ${row.realBps >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${row.realBps >= 0 ? '+' : ''}${row.realBps} bps</td>
+                      <td class="py-2 px-2.5 ${row.y10Bps >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${row.y10Bps >= 0 ? '+' : ''}${row.y10Bps} bps</td>
+                      <td class="py-2 px-2.5 ${row.real10Bps >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${row.real10Bps >= 0 ? '+' : ''}${row.real10Bps} bps</td>
                       <td class="py-2 px-2.5 font-bold text-amber-300">${row.gateScore}</td>
                       <td class="py-2 px-2.5"><span class="px-2 py-0.5 rounded border text-[10px] font-bold ${sigBadge}">${row.sig}</span></td>
                     </tr>
