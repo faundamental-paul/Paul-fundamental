@@ -264,7 +264,7 @@ def fetch_live_news_wire():
                 elif any(k in t_up for k in ["PMI", "RETAIL", "JOBS", "UNEMPLOYMENT", "YIELD", "BOND", "OIL", "GOLD", "WAGE", "HOUSING", "TRADE", "SPEECH"]):
                     impact = "MEDIUM"
                 else:
-                    impact = "LOW"
+                    continue
 
                 base_desc = desc[:650] if desc else f"Institutional desk wire report impacting {ccy}: {title}."
                 rich_summary = (
@@ -300,14 +300,41 @@ def fetch_live_news_wire():
     with ThreadPoolExecutor(max_workers=16) as pool:
         for batch in pool.map(_fetch_one_rss, rss_feeds):
             for st in batch:
+                if st.get("impact") not in ["HIGH", "MEDIUM"]:
+                    continue
                 norm_key = _normalize_title_key(st["title"])
                 if norm_key and norm_key not in seen_titles:
                     seen_titles.add(norm_key)
                     stories.append(st)
 
+    # Merge previous HIGH/MEDIUM stories under 5 days old so they stay visible for days
+    if os.path.exists("feed.json"):
+        try:
+            with open("feed.json", "r", encoding="utf-8") as f:
+                old_feed = json.load(f)
+                for old_st in (old_feed.get("stories") or []):
+                    if old_st.get("impact") not in ["HIGH", "MEDIUM"]:
+                        continue
+                    pub_str = old_st.get("publishedAt", "")
+                    if pub_str:
+                        try:
+                            old_dt = datetime.datetime.fromisoformat(pub_str.replace("Z", "+00:00"))
+                            if old_dt.tzinfo is None:
+                                old_dt = old_dt.replace(tzinfo=datetime.timezone.utc)
+                            if (now_utc - old_dt).total_seconds() > max_age_seconds:
+                                continue
+                        except Exception:
+                            pass
+                    norm_key = _normalize_title_key(old_st.get("title", ""))
+                    if norm_key and norm_key not in seen_titles:
+                        seen_titles.add(norm_key)
+                        stories.append(old_st)
+        except Exception:
+            pass
+
     stories.sort(key=lambda x: x.get("publishedAt", ""), reverse=True)
-    print(f"[OK] Fresh institutional news wire fetched: {len(stories[:150])} unique stories (Bloomberg, Reuters, FT, ING, CNBC, FXStreet & G8 Banks)")
-    return stories[:150]
+    print(f"[OK] Fresh institutional news wire fetched: {len(stories[:250])} HIGH/MEDIUM stories retained up to 5 days")
+    return stories[:250]
 
 
 def compute_hawk_dove_scores(stories, rates_summary):
