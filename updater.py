@@ -162,6 +162,29 @@ def fetch_free_frankfurter_fx_rates():
     return fx_rates
 
 
+def build_news_specific_takeaways(title, detected_source, desc, ccy, direction, cat):
+    """Extract key takeaways strictly from the specific news headline and article body."""
+    clean_desc = re.sub(r"\s+", " ", (desc or "")).strip()
+    if clean_desc.lower().startswith(title.lower()[:40]):
+        clean_desc = clean_desc[len(title):].lstrip(" -—:.")
+
+    sentences = [
+        s.strip()
+        for s in re.split(r'(?<=[.!?])\s+', clean_desc)
+        if len(s.strip()) > 22 and s.strip().lower() != title.lower()
+    ]
+
+    takeaways = [f"Headline ({detected_source}): {title}."]
+    if sentences:
+        takeaways.append(f"Report Detail: {sentences[0]}")
+    if len(sentences) > 1:
+        takeaways.append(f"Additional Context: {sentences[1]}")
+    else:
+        takeaways.append(f"Catalyst Focus: {cat.title()} release directly affecting {ccy} rate expectations and pricing.")
+    takeaways.append(f"Currency Direction ({ccy} {direction}): Shifts short-term momentum and rate-path pricing for {ccy}.")
+    return takeaways[:4]
+
+
 def fetch_live_news_wire():
     """Fetch ultra-fresh live RSS feeds from Bloomberg, Reuters, FT, ING Think, CNBC, FXStreet & all G8 central banks."""
     rss_feeds = [
@@ -266,14 +289,8 @@ def fetch_live_news_wire():
                 else:
                     continue
 
-                base_desc = desc[:650] if desc else f"Institutional desk wire report impacting {ccy}: {title}."
-                rich_summary = (
-                    f"{base_desc} Institutional fixed-income, rates, and G10 foreign exchange desks are actively repricing "
-                    f"front-end Overnight Index Swaps (OIS) and sovereign bond yields for {ccy} in response to this headline. "
-                    f"Whenever official central bank communication, macroeconomic inflation or labor releases, or geopolitical supply shocks "
-                    f"shift expectations for the terminal policy rate path, cross-currency capital flows rapidly adjust across G8 pairs, "
-                    f"altering carry attractiveness, real yield differentials, and implied options volatility."
-                )
+                base_desc = desc[:650] if desc else f"{detected_source} report: {title}."
+                takeaways = build_news_specific_takeaways(title, detected_source, base_desc, ccy, direction, cat)
 
                 local_items.append({
                     "title": title,
@@ -284,13 +301,8 @@ def fetch_live_news_wire():
                     "dir": direction,
                     "impact": impact,
                     "currencyImpacts": [{"code": ccy, "dir": direction}],
-                    "summaryEn": rich_summary,
-                    "keyTakeaways": [
-                        f"Primary FX Transmission ({ccy} {direction}): Reprices front-end OIS swap curves and sovereign yield differentials for {ccy} over the next 3 to 6 central bank meetings.",
-                        f"Central Bank Policy Path & Guidance: Alters institutional expectations regarding {ccy} rate holds, easing pace, terminal neutral rate pricing, and internal committee hawk-dove balance.",
-                        f"Cross-Asset & Liquidity Confirmation: Macro funds monitor CBOE VIX spot, VIX 3M term structure, and US High-Yield credit spreads to confirm whether {ccy} momentum is backed by structural capital flows.",
-                        f"Relative Value & Pair Execution: Pair {ccy} against an opposing G8 currency with divergent monetary policy and verify Gatekeeper alignment before deploying full risk."
-                    ],
+                    "summaryEn": base_desc,
+                    "keyTakeaways": takeaways,
                     "url": link
                 })
         except Exception as exc:
@@ -307,7 +319,7 @@ def fetch_live_news_wire():
                     seen_titles.add(norm_key)
                     stories.append(st)
 
-    # Merge previous HIGH/MEDIUM stories under 5 days old so they stay visible for days
+    # Merge previous HIGH/MEDIUM stories under 5 days old and rebuild their takeaways strictly from the story
     if os.path.exists("feed.json"):
         try:
             with open("feed.json", "r", encoding="utf-8") as f:
@@ -328,6 +340,14 @@ def fetch_live_news_wire():
                     norm_key = _normalize_title_key(old_st.get("title", ""))
                     if norm_key and norm_key not in seen_titles:
                         seen_titles.add(norm_key)
+                        old_st["keyTakeaways"] = build_news_specific_takeaways(
+                            old_st.get("title", ""),
+                            old_st.get("source", "News Wire"),
+                            old_st.get("summaryEn", ""),
+                            old_st.get("currency", "USD"),
+                            old_st.get("dir", "BULLISH"),
+                            old_st.get("category", "MACRO")
+                        )
                         stories.append(old_st)
         except Exception:
             pass
