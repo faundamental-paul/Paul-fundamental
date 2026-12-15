@@ -76,7 +76,7 @@
       <nav class="flex items-center gap-1 py-1.5 text-xs mono" id="main-tabs">
         <button data-tab="desk" class="tab-btn px-3 py-1.5 rounded font-semibold bg-blue-600 text-white">DESK</button>
         <button data-tab="statement" class="tab-btn px-3 py-1.5 rounded font-semibold text-slate-400 hover:text-white hover:bg-slate-800/70">POLICY STATEMENT</button>
-        <button data-tab="calendar" class="tab-btn px-3 py-1.5 rounded font-semibold text-slate-400 hover:text-white hover:bg-slate-800/70">ECONOMIC CALENDAR (3M)</button>
+        <button data-tab="calendar" class="tab-btn px-3 py-1.5 rounded font-semibold text-slate-400 hover:text-white hover:bg-slate-800/70">ECONOMIC CALENDAR</button>
         <button data-tab="allg8" class="tab-btn px-3 py-1.5 rounded font-semibold text-slate-400 hover:text-white hover:bg-slate-800/70">ALL G8</button>
         <button data-tab="risk" class="tab-btn px-3 py-1.5 rounded font-semibold text-slate-400 hover:text-white hover:bg-slate-800/70">RISK REGIME</button>
         <button data-tab="trade" class="tab-btn px-3 py-1.5 rounded font-semibold text-slate-400 hover:text-white hover:bg-slate-800/70">WHAT WE TRADE</button>
@@ -94,7 +94,7 @@
       <div class="flex items-center justify-between mb-2">
         <div class="flex items-center gap-2">
           <span class="text-[11px] font-bold tracking-wider text-slate-300 mono">G8 FUNDAMENTAL STRENGTH LADDER (1–100)</span>
-          <span class="text-[10px] text-slate-500 mono">Bullish → Bearish Ranking • Click 2nd currency on DESK for Pair Comparison</span>
+          <span class="text-[10px] text-slate-500 mono">Multi-Factor Auto-Scored (Rates, Real Yields, Labor, REER, COT, VIX) • Click 2nd currency on DESK for Pair Mode</span>
         </div>
         <span class="text-[10px] text-blue-400 mono" id="active-selection-label">Active: USD</span>
       </div>
@@ -116,7 +116,7 @@
 
   <!-- STORY DETAIL MODAL -->
   <div id="story-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-[#0f1624] border border-slate-700 rounded-xl max-w-2xl w-full max-h-[88vh] overflow-y-auto p-5 shadow-2xl space-y-4">
+    <div class="bg-[#0f1624] border border-slate-700 rounded-xl max-w-3xl w-full max-h-[88vh] overflow-y-auto p-5 shadow-2xl space-y-4">
       <div class="flex items-start justify-between gap-3 border-b border-slate-800 pb-3">
         <div>
           <div class="flex items-center gap-2 text-[11px] mono mb-1" id="story-modal-meta"></div>
@@ -144,7 +144,7 @@
 
   <!-- PAIR CASE MODAL -->
   <div id="pair-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-[#0f1624] border border-slate-700 rounded-xl max-w-2xl w-full max-h-[88vh] overflow-y-auto p-5 shadow-2xl space-y-4">
+    <div class="bg-[#0f1624] border border-slate-700 rounded-xl max-w-3xl w-full max-h-[88vh] overflow-y-auto p-5 shadow-2xl space-y-4">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3">
         <h3 class="text-base sm:text-lg font-bold text-white mono" id="pair-modal-title"></h3>
         <button id="close-pair-modal" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs mono">✕</button>
@@ -170,6 +170,38 @@
       return found ? { base: found[0], quote: found[1] } : { base: c1, quote: c2 };
     }
 
+    function parseNumericVal(valStr) {
+      if (valStr === null || valStr === undefined) return null;
+      const s = String(valStr).trim().replace(/,/g, '');
+      if (!s || ['—', '-', 'Pending', 'N/A'].includes(s)) return null;
+      const m = s.match(/(-?\d+(?:\.\d+)?)/);
+      if (!m) return null;
+      let num = parseFloat(m[1]);
+      const low = s.toLowerCase();
+      if (low.endsWith('b')) num *= 1e9;
+      else if (low.endsWith('m')) num *= 1e6;
+      else if (low.endsWith('k')) num *= 1e3;
+      return num;
+    }
+
+    function computeRowStatus(actualStr, forecastStr, prevStr = '') {
+      const a = parseNumericVal(actualStr);
+      const f = parseNumericVal(forecastStr);
+      if (a !== null && f !== null) {
+        if (Math.abs(a - f) < 1e-9) return 'INLINE';
+        return a > f ? 'BEAT' : 'MISS';
+      }
+      if (a !== null) {
+        const p = parseNumericVal(prevStr);
+        if (p !== null) {
+          if (Math.abs(a - p) < 1e-9) return 'INLINE';
+          return a > p ? 'BEAT' : 'MISS';
+        }
+        return 'RELEASED';
+      }
+      return 'UPCOMING';
+    }
+
     const DEFAULT_PROFILES = {
       USD: {
         bank: 'Federal Reserve (FOMC)',
@@ -181,11 +213,12 @@
         hawkDove: {
           score: 6.4,
           label: 'STRONG HAWKISH',
-          headlinesScanned: 6,
-          rationale: 'Why +6.4 (STRONG HAWKISH): Driven by restrictive Fed policy rate at 4.13%, positive real 10Y yield (+1.28%), sticky core services CPI (3.68%), and low 4.0% unemployment.',
+          headlinesScanned: 8,
+          rationale: 'Why +6.4 (STRONG HAWKISH): The Federal Reserve holds its policy target range at 4.00%–4.25% (effective 4.13%) while maintaining an inflation-adjusted real 10Y Treasury yield of +1.28%. Sticky core services inflation (housing, healthcare, and non-housing services ex-energy) combined with a resilient 4.0% unemployment rate prevents FOMC governors from committing to consecutive rate reductions. Committee speakers repeatedly stressed that cutting prematurely risks re-accelerating price pressures.',
           latestSpeeches: [
-            'Fed Officials Signal Patience on Rate Cuts as Core Services Inflation Remains Sticky',
-            'FOMC Minutes Highlight Resilient US GDP Growth & Tight Labor Market Conditions'
+            'Chair Powell & FOMC Governors Signal Patience on Rate Cuts Until Core Services Disinflation Resumes',
+            'FOMC Minutes Emphasize Resilient US GDP Expansion, Tight Labor Market & Upside Inflation Tail Risks',
+            'Regional Fed Presidents Warn Neutral Rate (R-Star) Has Shifted Structurally Higher Post-Pandemic'
           ]
         },
         nextMeeting: 'Jan 29',
@@ -207,27 +240,29 @@
           weeklyChange: 3820,
           percentile52w: 76,
           signal: 'NET LONG',
-          summary: 'Leveraged funds and asset managers expanded net USD Index long exposure by +3,820 contracts to +19,450 net long (76th percentile).'
+          summary: 'CFTC Legacy & Traders in Financial Futures (TFF) positioning confirms broad institutional accumulation of the US Dollar. Leveraged hedge funds expanded net long exposure by +2,410 contracts to +12,400 net long, while institutional asset managers raised long USD Index holdings to +16,800 contracts. Total non-commercial net positioning stands at +19,450 contracts (76th percentile over 52 weeks), leaving room before hitting extreme crowding (>90th percentile).'
         },
         correlations: { wti: 0.34, gold: -0.62, sp500: -0.41, vix: 0.58 },
-        theRead: 'The Federal Reserve held the federal funds target range steady at 4.00%–4.25% (effective 4.13%) while signaling institutional patience before delivering further rate reductions.',
-        whatChanged: 'Removed language suggesting downside labor fragility, replacing it with a balanced assessment underscoring persistent core inflation stickiness.',
-        rateTriggerGuidance: 'HIKE TRIGGER: Core PCE >3.1% YoY & NFP >250K. HOLD CONDITION: Core inflation 2.4%–2.9% & unemployment ~4.0%. CUT TRIGGER: Unemployment >4.6% & Core CPI <2.3%.',
-        committeeDynamics: '11-1 vote in favor of holding rates steady.',
+        theRead: 'At its latest policy meeting, the Federal Open Market Committee (FOMC) voted 11-1 to maintain the federal funds target range at 4.00%–4.25% (effective rate 4.13%) and kept the pace of quantitative tightening (QT) steady. Chair Powell emphasized during the press conference that the US economy is expanding at a solid pace, consumer spending remains supported by healthy household balance sheets, and the labor market has stabilized around full employment. Crucially, the Committee noted that while goods inflation has cooled, core services inflation remains stubbornly above the 2.0% symmetric target—meaning policy must stay restrictive for longer until incoming CPI, PCE, and wage data provide greater confidence.',
+        whatChanged: 'Compared to the prior FOMC statement, the Committee explicitly removed language stating that "downside risks to employment have increased," replacing it with balanced phrasing noting that labor market conditions have stabilized while inflation remains "somewhat elevated." The updated Summary of Economic Projections (SEP / Dot Plot) also revised the terminal neutral rate estimate higher and pared back projected rate cuts over the next four quarters.',
+        rateTriggerGuidance: 'HIKE TRIGGER (+25 bps): Core PCE re-accelerating above 3.1% YoY alongside Nonfarm Payrolls > +250K and Average Hourly Earnings > 4.2% YoY. HOLD CONDITION: Core inflation hovering between 2.4%–2.9% YoY with unemployment steady around 3.9%–4.3%. CUT TRIGGER (-25 bps): Unemployment rate rising decisively above 4.6% (Sahm-style labor deterioration) OR Core CPI falling below 2.3% YoY for two consecutive prints.',
+        committeeDynamics: '11-1 vote in favor of holding rates steady. Core Board governors and regional hawks (including Bowman, Schmid, and Musalem) strongly favor holding rates restrictive until services inflation cools, while only one dovish dissent advocated a precautionary 25 bps insurance cut.',
         views: {
-          inflation: 'Headline CPI at 3.68% YoY and sticky core services prevent rapid rate cuts.',
-          growth: 'US real GDP growth continues outperforming G8 peers.',
-          labour: 'Unemployment at 4.0% and steady payroll gains confirm a resilient labor market.',
-          risk: 'Elevated CBOE VIX reinforces structural safe-haven demand for USD.'
+          inflation: 'Headline US CPI at 3.68% YoY and sticky supercore services inflation (non-housing services ex-energy, shelter, and medical care) remain well above the Federal Reserve’s 2.0% symmetric price-stability mandate. While core goods prices have stabilized near flat-to-slightly-negative territory, persistent wage pass-through into labor-intensive service sectors prevents the FOMC from initiating consecutive rate cuts. Front-end 2Y Treasury yields and SOFR futures continue to price a prolonged restrictive plateau, sustaining a +1.28% positive inflation-adjusted 10Y real yield that attracts structural sovereign and institutional capital inflows into USD.',
+          growth: 'US real GDP expansion continues to outperform all other G8 economies on both a quarterly annualized and year-over-year basis. Domestic demand is anchored by resilient household consumption, strong real disposable income gains, secular capital expenditure in artificial intelligence infrastructure and domestic manufacturing reshoring, and expansionary fiscal impulse. Regional Fed manufacturing and ISM Services surveys consistently confirm an economy operating near potential with minimal recessionary drag, giving the FOMC ample room to prioritize inflation containment over growth support.',
+          labour: 'A 4.0% unemployment rate, steady monthly Nonfarm Payroll additions, and historically low initial jobless claims confirm a remarkably balanced and resilient US labor market. Although the pace of job openings (JOLTS) and voluntary quits has normalized from post-pandemic extremes—reducing fears of an acute wage-price spiral—average hourly earnings growth near 3.9%–4.1% YoY remains above the ~3.0% pace consistent with 2.0% inflation. Until unemployment rises decisively above the FOMC’s 4.4%–4.6% threshold, labor market conditions argue against premature monetary easing.',
+          risk: 'With CBOE VIX holding above 20.0, US High-Yield credit spreads elevated near 342 bps, and persistent geopolitical risk premiums across energy and trade corridors, the US Dollar retains its dual institutional advantage: high positive nominal and real carry during calm sessions, and unmatched global reserve-currency liquidity during Risk-Off equity drawdowns (+0.58 correlation to VIX). Global dollar funding demand tightens whenever cross-asset volatility rises, systematically compressing high-beta G8 currencies against USD.'
         },
-        thesisHeadline: 'US Growth Exceptionalism, Positive Real 10Y Carry & Safe-Haven Liquidity Anchor USD',
-        thesisSummary: 'The US Dollar remains the #1 ranked G8 currency, anchored by superior domestic growth, positive real 10Y yields (+1.28%), and a Hawkish Hold FOMC stance.',
+        thesisHeadline: 'US Growth Exceptionalism, Positive Real 10Y Carry (+1.28%) & Safe-Haven Liquidity Anchor USD',
+        thesisSummary: 'The US Dollar commands the #1 rank on the G8 Fundamental Strength Ladder (84/100), underpinned by superior domestic GDP growth, positive inflation-adjusted 10Y Treasury yields (+1.28%), and a Hawkish Hold FOMC posture that contrasts sharply with active easing cycles in Europe and Oceania. Institutional capital flows continue to favor USD fixed-income assets as wide front-end and 10Y sovereign yield spreads penalize low-yielding funding currencies such as EUR, JPY, and CHF.',
         reasons: [
-          'Positive inflation-adjusted real 10Y Treasury yield (+1.28%) among major G8 liquidity currencies.',
-          'FOMC Hawkish Hold posture contrasts sharply with active easing cycles at the ECB and RBNZ.',
-          'US GDP growth confirms structural economic outperformance over Europe and Asia.'
+          'Highest positive inflation-adjusted real 10Y yield (+1.28%, 4.96% nominal 10Y Treasury minus 3.68% CPI) among major G8 reserve currencies, generating unmatched risk-adjusted sovereign carry.',
+          'FOMC Hawkish Hold posture (4.00%–4.25% target range) and upward-revised terminal neutral rate projections maintain wide 10Y yield spreads over EUR (+222 bps), JPY (+334 bps), and CHF (+444 bps).',
+          'US economic resilience (4.0% unemployment, solid retail sales, and services PMI expansion) eliminates any near-term FOMC urgency for emergency rate reductions.',
+          'Positive beta to CBOE VIX (+0.58) ensures USD acts as the primary global liquidity hedge during Risk-Off equity and credit drawdowns.',
+          'CFTC Legacy & TFF positioning shows steady institutional accumulation (+19,450 net non-commercial contracts, 76th percentile) without hitting extreme overcrowding (>90th percentile).'
         ],
-        flipRisk: 'Nonfarm Payrolls dropping below +75K or unemployment spiking above 4.6%.'
+        flipRisk: 'Nonfarm Payrolls dropping below +75K for two consecutive months, the US unemployment rate spiking above 4.6% (triggering Sahm-rule recession fears), or Core PCE plunging below 2.2% YoY and forcing Chair Powell to pivot toward consecutive 25–50 bps rate cuts.'
       },
       CHF: {
         bank: 'Swiss National Bank (SNB)',
@@ -236,7 +271,16 @@
         conviction: 'High Conviction',
         stance: 'Defensive Floor',
         voteSplit: 'Unanimous Hold',
-        hawkDove: { score: -1.4, label: 'BALANCED / NEUTRAL', headlinesScanned: 4, rationale: 'SNB policy rate sits at its 0.00% zero lower bound with inflation anchored at 1.40% and a high threshold for negative rates.', latestSpeeches: ['SNB Signals High Threshold Before Considering Negative Interest Rates'] },
+        hawkDove: {
+          score: -1.4,
+          label: 'BALANCED / NEUTRAL',
+          headlinesScanned: 5,
+          rationale: 'Why -1.4 (BALANCED / NEUTRAL): Although the SNB policy rate stands at 0.00%, President Schlegel and the Governing Board made clear that the hurdle for reintroducing negative interest rates (-0.25%) is extraordinarily high. With Swiss inflation well-behaved at 1.40% YoY and unemployment at just 2.6%, the SNB has reached its terminal floor while the ECB continues cutting.',
+          latestSpeeches: [
+            'SNB President Schlegel Signals Very High Threshold Before Reconsidering Negative Interest Rates',
+            'SNB Governing Board Highlights Swiss Price Stability (1.4% CPI) & Selective FX Intervention Readiness'
+          ]
+        },
         nextMeeting: 'Mar 20',
         policy: 0.00,
         y10: 0.52,
@@ -245,17 +289,39 @@
         real10y: -0.88,
         reerValuation: 'FAIR VALUE',
         reerDeviationPct: 1.8,
-        cot: { cftcCode: '092741', contractName: 'SWISS FRANC - CME', netContracts: -14200, longContracts: 21400, shortContracts: 35600, leveragedFundsNet: -8400, assetManagersNet: -4200, weeklyChange: 4650, percentile52w: 62, signal: 'SHORT COVERING', summary: 'Non-commercial accounts covered +4,650 CHF short contracts as the SNB held its 0.00% floor.' },
+        cot: {
+          cftcCode: '092741',
+          contractName: 'SWISS FRANC - CHICAGO MERCANTILE EXCHANGE',
+          netContracts: -14200,
+          longContracts: 21400,
+          shortContracts: 35600,
+          leveragedFundsNet: -8400,
+          assetManagersNet: -4200,
+          weeklyChange: 4650,
+          percentile52w: 62,
+          signal: 'SHORT COVERING',
+          summary: 'CFTC positioning reveals active institutional short-covering in the Swiss Franc. Non-commercial accounts reduced net CHF shorts by +4,650 contracts over the past week as the SNB held its 0.00% zero lower bound and VIX volatility spurred safe-haven repatriation into Switzerland.'
+        },
         correlations: { wti: -0.28, gold: 0.71, sp500: -0.54, vix: 0.66 },
-        theRead: 'The Swiss National Bank held its policy rate steady at 0.00%, establishing a high threshold before reconsidering negative rates.',
-        whatChanged: 'Signaled its easing cycle has effectively reached its terminal floor at 0.00%.',
-        rateTriggerGuidance: 'HIKE TRIGGER: Swiss CPI >1.8% YoY. HOLD CONDITION: CPI 0.5%–1.5%. CUT TRIGGER: EUR/CHF plunging below 0.9150 with deflation.',
-        committeeDynamics: 'Governing Board unanimous on preserving ammunition at 0.00%.',
-        views: { inflation: 'Low 1.40% YoY inflation preserves real purchasing power.', growth: 'High-margin pharma & precision exports insulate Switzerland.', labour: 'Unemployment at 2.6% remains one of the tightest in the G8.', risk: 'Strongest European safe-haven hedge during Risk-Off episodes.' },
-        thesisHeadline: 'SNB Zero-Bound Policy Floor, Current Account Surplus & Safe-Haven Flows Propel CHF',
-        thesisSummary: 'The Swiss Franc stands as the premier European safe-haven currency as the SNB reaches its 0.00% floor while the ECB continues easing.',
-        reasons: ['SNB at 0.00% zero lower bound vs dovish ECB.', 'Massive ~8.0% of GDP current account surplus.', 'Strong positive beta (+0.66 to VIX and +0.71 to Gold).'],
-        flipRisk: 'Surprise SNB return to negative interest rates (-0.25%).'
+        theRead: 'The Swiss National Bank held its policy rate steady at 0.00% and reiterated its willingness to be active in the foreign exchange market only if excessive Franc appreciation threatens medium-term price stability. President Schlegel emphasized that negative interest rates carry undesirable side effects for pension funds and banks, establishing a firm 0.00% policy floor.',
+        whatChanged: 'Signaled that the SNB easing cycle has effectively reached its terminal floor at 0.00%, narrowing the policy rate differential against the ECB as Frankfurt continues cutting rates.',
+        rateTriggerGuidance: 'HIKE TRIGGER (+25 bps): Swiss headline CPI rising above 1.8% YoY alongside strong domestic wage settlements. HOLD CONDITION: CPI anchored within the 0.5%–1.5% price stability band. CUT TRIGGER (-25 bps into negative territory): EUR/CHF plunging below 0.9150 accompanied by outright YoY deflation.',
+        committeeDynamics: 'Governing Board unanimous on holding at 0.00% and relying on targeted FX operations rather than negative rates.',
+        views: {
+          inflation: 'Swiss headline CPI stands at a remarkably benign 1.40% YoY, comfortably inside the Swiss National Bank’s 0.0%–2.0% price-stability definition. Because Switzerland enjoys low energy intensity, high structural productivity, and a strong currency that dampens imported goods inflation, domestic price pressures remain fully anchored. This low inflation profile preserves real purchasing power for Swiss assets and insulates Switzerland from the stagflationary dynamics affecting neighboring Eurozone economies.',
+          growth: 'Switzerland’s high-value-added export sector—dominated by pharmaceuticals, biotechnology, precision medical instruments, luxury goods, and wealth management—continues to generate steady real GDP expansion despite industrial stagnation in Germany and France. A massive structural current account surplus (~8.0% of GDP) creates continuous, non-speculative commercial demand for Swiss Francs every single quarter regardless of short-term interest rate differentials.',
+          labour: 'The Swiss unemployment rate sits at just 2.6%, representing one of the tightest and most resilient labor markets across the entire G8 universe. High labor participation, specialized technical skills, and steady nominal wage growth keep domestic household consumption stable and eliminate any domestic macroeconomic urgency for the SNB to experiment with distortionary negative interest rates.',
+          risk: 'The Swiss Franc is the undisputed premier European safe-haven currency (+0.66 correlation with CBOE VIX and +0.71 correlation with Gold Spot). Whenever global equity volatility rises, sovereign debt concerns resurface in the Eurozone, or geopolitical tensions escalate, institutional capital repatriates rapidly into CHF, driving persistent structural downside in EUR/CHF and high-beta CHF crosses.'
+        },
+        thesisHeadline: 'SNB 0.00% Policy Floor, ~8% GDP Current Account Surplus & Safe-Haven Flows Propel CHF',
+        thesisSummary: 'The Swiss Franc ranks #2 on the G8 Fundamental Strength Ladder (76/100) as the premier European safe-haven currency. With the Swiss National Bank defending its 0.00% zero-bound policy floor and signaling an extraordinarily high threshold against negative interest rates, the policy rate gap between the SNB and an easing ECB continues to compress in favor of CHF.',
+        reasons: [
+          'SNB has reached its 0.00% zero lower bound with a very high threshold against reintroducing negative interest rates, steadily narrowing the EUR–CHF policy spread as the ECB cuts.',
+          'Massive ~8.0% of GDP structural current account surplus generates continuous commercial corporate repatriation demand for CHF.',
+          'Strong positive correlation with CBOE VIX (+0.66) and Gold (+0.71) drives aggressive safe-haven inflows whenever global risk sentiment deteriorates.',
+          'CFTC positioning confirms active institutional short-covering (+4,650 contracts covered over the past week) as macro funds unwind legacy CHF carry shorts.'
+        ],
+        flipRisk: 'A surprise SNB return to negative interest rates (-0.25%), aggressive unsterilized SNB FX intervention selling CHF to weaken the Franc, or a global Risk-On surge pushing VIX below 14.0.'
       },
       GBP: {
         bank: 'Bank of England (BoE)',
@@ -264,7 +330,16 @@
         conviction: 'Moderate Conviction',
         stance: 'Gradual Cut',
         voteSplit: '7-2 Hold',
-        hawkDove: { score: 4.8, label: 'LEANING HAWKISH', headlinesScanned: 6, rationale: 'Driven by 4.00% Bank Rate, positive real 10Y Gilt yields (+1.05%), and stubborn UK services inflation.', latestSpeeches: ['BoE Governor Bailey Warns Sticky UK Services Inflation Requires Gradual Approach'] },
+        hawkDove: {
+          score: 4.8,
+          label: 'LEANING HAWKISH',
+          headlinesScanned: 7,
+          rationale: 'Why +4.8 (LEANING HAWKISH): Bank Rate remains restrictive at 4.00% with positive real 10Y Gilt yields (+1.05%), and the MPC voted 7-2 to hold rates steady due to stubborn UK services inflation (4.6% YoY) and elevated private-sector wage growth.',
+          latestSpeeches: [
+            'BoE Governor Bailey Warns Sticky UK Services Inflation Requires a Strictly Gradual Approach',
+            'MPC External Hawks Highlight Second-Round Wage & Employer Tax Pass-Through Risks'
+          ]
+        },
         nextMeeting: 'Feb 06',
         policy: 4.00,
         y10: 4.65,
@@ -273,17 +348,39 @@
         real10y: 1.05,
         reerValuation: 'FAIR VALUE',
         reerDeviationPct: 1.2,
-        cot: { cftcCode: '096742', contractName: 'BRITISH POUND - CME', netContracts: 31200, longContracts: 78500, shortContracts: 47300, leveragedFundsNet: 18400, assetManagersNet: 14200, weeklyChange: 2150, percentile52w: 68, signal: 'NET LONG', summary: 'Institutional asset managers added +2,150 net GBP contracts.' },
+        cot: {
+          cftcCode: '096742',
+          contractName: 'BRITISH POUND - CHICAGO MERCANTILE EXCHANGE',
+          netContracts: 31200,
+          longContracts: 78500,
+          shortContracts: 47300,
+          leveragedFundsNet: 18400,
+          assetManagersNet: 14200,
+          weeklyChange: 2150,
+          percentile52w: 68,
+          signal: 'NET LONG',
+          summary: 'Institutional asset managers and leveraged funds added +2,150 net GBP contracts, bringing total non-commercial net longs to +31,200 contracts (68th percentile) as UK Gilt carry attracts cross-border inflows.'
+        },
         correlations: { wti: 0.12, gold: -0.18, sp500: 0.36, vix: -0.31 },
-        theRead: 'The MPC held Bank Rate at 4.00% and reiterated that persistent UK services inflation requires a strictly gradual approach.',
-        whatChanged: 'Placed heavier emphasis on second-round domestic wage persistence.',
-        rateTriggerGuidance: 'HIKE TRIGGER: UK services CPI >5.2%. HOLD CONDITION: Services CPI >4.2%. CUT TRIGGER: Services CPI <3.8% and unemployment >4.9%.',
-        committeeDynamics: '7-2 vote split with external hawks warning against premature easing.',
-        views: { inflation: 'Headline CPI at 3.60% and services inflation at 4.6% slow BoE cuts.', growth: 'Fiscal spending and resilient services PMI support modest growth.', labour: 'Wage growth near 4.8% reinforces BoE caution.', risk: 'Outperforms EUR, NZD, and JPY on carry.' },
+        theRead: 'The Bank of England Monetary Policy Committee voted 7-2 to maintain Bank Rate at 4.00%. Governor Bailey stressed that domestic price and wage pressures are unwinding only slowly, requiring policy to remain restrictive for sufficiently long to return inflation sustainably to the 2.0% target.',
+        whatChanged: 'Placed heavier emphasis on second-round domestic wage persistence and fiscal stimulus pass-through into services prices.',
+        rateTriggerGuidance: 'HIKE TRIGGER (+25 bps): UK services CPI surging above 5.2% alongside wage growth > 5.5%. HOLD CONDITION: Services CPI remaining above 4.2%. CUT TRIGGER (-25 bps): Services CPI cooling below 3.8% and unemployment rising above 4.9%.',
+        committeeDynamics: '7-2 vote split with external hawks warning against premature easing while two doves favored a 25 bps cut.',
+        views: {
+          inflation: 'UK headline CPI at 3.60% YoY and stubbornly elevated services inflation near 4.6% YoY remain the primary obstacle preventing the Bank of England from matching the ECB’s rapid easing pace. Domestic cost pass-through from employer National Insurance contributions, regulated price resets, and sticky hospitality/services pricing keep underlying inflation pressures persistent, forcing the MPC to maintain a restrictive 4.00% Bank Rate and preserving a +1.05% positive real 10Y Gilt yield.',
+          growth: 'UK GDP growth is supported by expansionary fiscal impulse, public-sector investment, and resilient domestic services PMI activity, outpacing stagnant core Eurozone industrial peers. While higher mortgage refinancing rates temper residential construction, improving real household disposable income and business investment sustain positive quarterly expansion and keep UK Gilt yields attractive to foreign reserve managers.',
+          labour: 'Private-sector regular pay growth hovering near 4.8% YoY remains roughly 150–180 bps above the level consistent with the BoE’s 2.0% inflation target. Although the headline unemployment rate has edged up gradually to 4.6% as vacancy-to-unemployment ratios normalize, elevated nominal wage settlements keep external MPC hawks firmly opposed to consecutive rate cuts.',
+          risk: 'Sterling trades as a high-carry European currency that outperforms low-yielding peers (EUR, JPY, NZD) whenever global volatility remains contained below panic levels. Its +191 bps 10Y Gilt yield advantage over German Bunds provides strong institutional carry protection, though a sharp global equity sell-off (VIX > 26) can trigger temporary profit-taking in GBP/USD and GBP/JPY.'
+        },
         thesisHeadline: 'Sticky UK Services Inflation & +191 bps 10Y Gilt Spread Over Bunds Support GBP',
-        thesisSummary: 'Sterling commands a restrictive 4.00% policy rate and a +1.05% real 10Y yield.',
-        reasons: ['Restrictive 4.00% Bank Rate anchors carry demand.', '+191 bps 10Y Gilt yield advantage over German Bunds.', 'Positive +1.05% real 10Y yield ranks near the top of the G8.'],
-        flipRisk: 'Sharp slowdown in UK private-sector wage growth below 3.8%.'
+        thesisSummary: 'Sterling commands a restrictive 4.00% Bank Rate and a +1.05% inflation-adjusted real 10Y Gilt yield, giving GBP structural carry superiority over EUR, JPY, and NZD. Sticky UK services inflation and resilient wage growth prevent the BoE from cutting rapidly, keeping downward pressure on EUR/GBP.',
+        reasons: [
+          'Restrictive 4.00% Bank Rate and +1.05% real 10Y Gilt yield rank second highest among major G8 economies behind USD.',
+          '+191 bps 10Y UK Gilt yield advantage over German Bunds anchors institutional carry flows in short EUR/GBP.',
+          'Sticky UK services CPI (~4.6% YoY) and private-sector wage growth (~4.8% YoY) force the MPC into a strictly gradual policy path.',
+          'CFTC positioning confirms institutional net long accumulation (+31,200 net contracts, 68th percentile) with room to expand.'
+        ],
+        flipRisk: 'A sharp slowdown in UK private-sector wage growth below 3.8% YoY, services inflation dropping under 3.6%, or UK Services PMI contracting below 49.0.'
       },
       CAD: {
         bank: 'Bank of Canada (BoC)',
@@ -292,7 +389,16 @@
         conviction: 'Moderate Conviction',
         stance: 'Neutral Hold',
         voteSplit: 'Unanimous Hold',
-        hawkDove: { score: 1.8, label: 'LEANING HAWKISH', headlinesScanned: 4, rationale: 'BoC stepped down from 50 bps cuts to a data-dependent hold at 2.75% as firm crude oil supported terms of trade.', latestSpeeches: ['BoC Governor Macklem Signals More Gradual, Data-Dependent Rate Path'] },
+        hawkDove: {
+          score: 1.8,
+          label: 'LEANING HAWKISH',
+          headlinesScanned: 5,
+          rationale: 'Why +1.8 (LEANING HAWKISH): After delivering front-loaded cuts earlier in the cycle, the Bank of Canada shifted to a data-dependent neutral hold at 2.75%, supported by firm crude oil prices and an undervalued BIS REER (-3.2%).',
+          latestSpeeches: [
+            'BoC Governor Macklem Signals More Gradual, Data-Dependent Policy Cadence at 2.75%',
+            'Bank of Canada Highlights Housing & Consumption Recovery Following Prior Rate Reductions'
+          ]
+        },
         nextMeeting: 'Jan 29',
         policy: 2.75,
         y10: 3.48,
@@ -301,17 +407,39 @@
         real10y: 0.38,
         reerValuation: 'UNDERVALUED',
         reerDeviationPct: -3.2,
-        cot: { cftcCode: '090741', contractName: 'CANADIAN DOLLAR - CME', netContracts: -98400, longContracts: 34200, shortContracts: 132600, leveragedFundsNet: -54200, assetManagersNet: -41800, weeklyChange: 6400, percentile52w: 14, signal: 'CROWDED SHORT', summary: 'Non-commercial CAD positioning sits heavily net short at -98,400 contracts (14th percentile), creating short-squeeze potential.' },
+        cot: {
+          cftcCode: '090741',
+          contractName: 'CANADIAN DOLLAR - CHICAGO MERCANTILE EXCHANGE',
+          netContracts: -98400,
+          longContracts: 34200,
+          shortContracts: 132600,
+          leveragedFundsNet: -54200,
+          assetManagersNet: -41800,
+          weeklyChange: 6400,
+          percentile52w: 14,
+          signal: 'CROWDED SHORT',
+          summary: 'CFTC positioning shows heavily crowded speculative shorts at -98,400 net contracts (14th percentile), with +6,400 contracts covered this week—creating asymmetric short-squeeze upside whenever oil rallies or Canadian data beats.'
+        },
         correlations: { wti: 0.68, gold: 0.14, sp500: 0.42, vix: -0.35 },
-        theRead: 'The Bank of Canada shifted toward a gradual, data-dependent policy cadence at 2.75%.',
-        whatChanged: 'Dropped explicit forward guidance pointing to continuous 50 bps rate cuts.',
-        rateTriggerGuidance: 'HIKE TRIGGER: Core CPI-median >3.2%. HOLD CONDITION: CPI 2.3%–3.1%. CUT TRIGGER: Unemployment >6.9% or broad US trade tariffs.',
-        committeeDynamics: 'Governing Council unified on moderating the pace of reductions.',
-        views: { inflation: 'Headline CPI at 3.10% keeps BoC cautious.', growth: 'Lower borrowing costs are reviving housing and retail activity.', labour: 'Unemployment at 6.4% is stabilizing.', risk: 'Elevated crude oil prices support CAD terms of trade.' },
-        thesisHeadline: 'Crude Oil Terms-of-Trade, Undervalued BIS REER & BoC Hold Cushion CAD',
-        thesisSummary: 'Firm crude oil prices and an undervalued BIS REER (-3.2%) give CAD tactical support against EUR and JPY.',
-        reasons: ['Strong +0.68 correlation with crude oil prices.', 'BIS REER sits -3.2% undervalued vs 5-year average.', 'Positive +0.38% real 10Y yield beats EUR and JPY.'],
-        flipRisk: 'Crude oil collapsing below $68/bbl or sweeping US tariffs.'
+        theRead: 'The Bank of Canada held its overnight target rate at 2.75% and formally transitioned away from outsized 50 bps rate cuts toward a gradual, meeting-by-meeting evaluation of incoming inflation and growth.',
+        whatChanged: 'Dropped explicit forward guidance pointing to continuous 50 bps rate reductions.',
+        rateTriggerGuidance: 'HIKE TRIGGER: Core CPI-median rising above 3.2%. HOLD CONDITION: Headline CPI 2.3%–3.1% with steady oil prices. CUT TRIGGER: Unemployment spiking above 6.9% or broad US trade tariffs hitting Canadian exports.',
+        committeeDynamics: 'Governing Council unified on moderating the pace of rate adjustments.',
+        views: {
+          inflation: 'Canadian headline CPI at 3.10% YoY and sticky core CPI-trim/median measures near the upper bound of the Bank of Canada’s 1.0%–3.0% control range have prompted the Governing Council to halt oversized 50 bps rate reductions. Shelter inflation, mortgage interest costs, and rebounding goods prices confirm that prior rate cuts are already transmitting into the domestic economy, keeping the BoC on a cautious hold at 2.75%.',
+          growth: 'Canadian economic activity is recovering steadily as lower borrowing costs revive residential housing transactions, household consumption, and business credit demand. Furthermore, firm WTI crude oil prices near $80/bbl boost Canadian energy export revenues, corporate tax receipts, and national terms of trade relative to energy-importing G8 economies.',
+          labour: 'Canada’s unemployment rate at 6.4% reflects earlier rapid labor force expansion from immigration, though slower population growth targets and steady monthly job creation are beginning to stabilize labor market slack. Wage growth remains firm near 3.8%–4.0%, supporting household debt serviceability.',
+          risk: 'CAD exhibits a strong +0.68 positive correlation with WTI crude oil and trades at a -3.2% BIS REER undervaluation relative to its 5-year average. Combined with heavily crowded speculative short positioning on the CME (14th percentile), CAD offers asymmetric upside against weak European and Asian currencies whenever oil stays firm.'
+        },
+        thesisHeadline: 'Crude Oil Terms-of-Trade (+0.68 Beta), Undervalued BIS REER & BoC Hold Cushion CAD',
+        thesisSummary: 'Firm WTI crude oil prices, an undervalued BIS REER (-3.2%), and crowded CFTC short positioning give CAD tactical strength against EUR and JPY following the Bank of Canada’s pivot to a data-dependent neutral hold at 2.75%.',
+        reasons: [
+          'Strong +0.68 correlation with WTI crude oil boosts Canadian trade balances and fiscal revenues when energy prices remain elevated.',
+          'BIS REER sits -3.2% undervalued vs 5-year historical norms, limiting structural downside.',
+          'Positive +0.38% real 10Y yield outperforms both EUR (-0.96%) and JPY (-0.68%).',
+          'Heavily crowded CFTC speculative shorts (-98,400 net contracts, 14th percentile) create potent short-squeeze fuel.'
+        ],
+        flipRisk: 'WTI crude oil collapsing below $68/bbl, Canadian unemployment spiking above 6.9%, or sweeping US trade tariffs targeting Canadian exports.'
       },
       AUD: {
         bank: 'Reserve Bank of Australia (RBA)',
@@ -320,7 +448,16 @@
         conviction: 'Low Conviction',
         stance: 'Cautious Hold',
         voteSplit: 'Unanimous Hold',
-        hawkDove: { score: 3.6, label: 'LEANING HAWKISH', headlinesScanned: 4, rationale: 'RBA maintains a restrictive 4.85% cash rate as trimmed-mean underlying CPI remains elevated.', latestSpeeches: ['RBA Governor Bullock Emphasizes Underlying Services Inflation Must Cool Further'] },
+        hawkDove: {
+          score: 3.6,
+          label: 'LEANING HAWKISH',
+          headlinesScanned: 5,
+          rationale: 'Why +3.6 (LEANING HAWKISH): The RBA maintains the highest nominal cash rate in the G8 at 4.85% because trimmed-mean underlying inflation remains sticky, though elevated global VIX (>20) caps AUD/USD upside.',
+          latestSpeeches: [
+            'RBA Governor Bullock Emphasizes Trimmed-Mean Services Inflation Must Cool Sustainably',
+            'RBA Board Minutes Note Tight Labor Market & Public Infrastructure Demand Offset Household Caution'
+          ]
+        },
         nextMeeting: 'Feb 18',
         policy: 4.85,
         y10: 4.78,
@@ -329,17 +466,38 @@
         real10y: -0.12,
         reerValuation: 'FAIR VALUE',
         reerDeviationPct: -0.8,
-        cot: { cftcCode: '232741', contractName: 'AUSTRALIAN DOLLAR - CME', netContracts: -36800, longContracts: 48900, shortContracts: 85700, leveragedFundsNet: -21400, assetManagersNet: -14900, weeklyChange: -3100, percentile52w: 28, signal: 'NET SHORT', summary: 'Speculators hold -36,800 net short AUD contracts due to VIX > 20 Risk-Off hedging.' },
+        cot: {
+          cftcCode: '232741',
+          contractName: 'AUSTRALIAN DOLLAR - CHICAGO MERCANTILE EXCHANGE',
+          netContracts: -36800,
+          longContracts: 48900,
+          shortContracts: 85700,
+          leveragedFundsNet: -21400,
+          assetManagersNet: -14900,
+          weeklyChange: -3100,
+          percentile52w: 28,
+          signal: 'NET SHORT',
+          summary: 'Speculative accounts hold -36,800 net short AUD contracts (28th percentile) as Risk-Off VIX volatility outweighs Australia’s high 4.85% nominal cash rate.'
+        },
         correlations: { wti: 0.29, gold: 0.48, sp500: 0.64, vix: -0.61 },
-        theRead: 'The RBA held the cash rate at 4.85%, emphasizing persistent trimmed-mean underlying inflation.',
-        whatChanged: 'Maintained a cautious tone regarding sticky services inflation.',
-        rateTriggerGuidance: 'HIKE TRIGGER: Trimmed-mean CPI >4.2%. HOLD CONDITION: Trimmed-mean cooling toward 3.0%. CUT TRIGGER: Trimmed-mean <2.9% and unemployment >5.2%.',
-        committeeDynamics: 'Board consensus favors patience while monitoring quarterly CPI.',
-        views: { inflation: 'Headline CPI at 4.90% keeps the RBA on hold.', growth: 'Public infrastructure spending offsets sluggish private consumption.', labour: 'Unemployment at 4.9% reflects gradual normalization.', risk: 'High negative beta (-0.61) to VIX caps AUD/USD upside.' },
+        theRead: 'The Reserve Bank of Australia held the official cash rate at 4.85%, reiterating that underlying trimmed-mean inflation remains too high to justify near-term policy easing.',
+        whatChanged: 'Maintained a vigilant stance on domestic services inflation while acknowledging soft private household consumption.',
+        rateTriggerGuidance: 'HIKE TRIGGER: Trimmed-mean CPI accelerating above 4.2%. HOLD CONDITION: Trimmed-mean cooling gradually toward 3.0%. CUT TRIGGER: Trimmed-mean CPI falling below 2.9% alongside unemployment > 5.2%.',
+        committeeDynamics: 'Board consensus favors patience while monitoring quarterly CPI prints.',
+        views: {
+          inflation: 'Australian headline CPI at 4.90% YoY and stubborn trimmed-mean underlying inflation remain well above the RBA’s 2.0%–3.0% target band. Persistent services inflation across insurance, rents, healthcare, and domestic utilities has forced Governor Bullock to maintain the highest nominal cash rate in the G8 at 4.85%, delaying RBA easing well behind the RBNZ, ECB, and BoC.',
+          growth: 'Australian GDP growth is sustained by robust public infrastructure investment, federal/state fiscal outlays, and steady Asian demand for iron ore, LNG, and base metals, offsetting sluggish private household consumption weighed down by variable-rate mortgage sensitivity.',
+          labour: 'Unemployment at 4.9% reflects only a very gradual normalization from multi-decade lows, supported by strong public-sector hiring and elevated labor participation. Tight labor conditions keep unit labor costs elevated, reinforcing the RBA’s cautious hold stance.',
+          risk: 'AUD carries a high negative beta (-0.61) to CBOE VIX and strong positive beta (+0.64) to global equities. Consequently, while AUD’s 4.85% cash rate drives strong outperformance in AUD/NZD and AUD/EUR, elevated VIX (>20) caps upside in AUD/USD.'
+        },
         thesisHeadline: 'Restrictive 4.85% RBA Cash Rate Clashes With Risk-Off VIX Headwinds',
-        thesisSummary: 'AUD benefits from a 4.85% cash rate, though elevated VIX (>20) weighs on AUD/USD.',
-        reasons: ['Highest nominal cash rate (4.85%) in the G8.', '+23 bps 10Y yield advantage over New Zealand.', 'Outperforms NZD and EUR when volatility stabilizes.'],
-        flipRisk: 'VIX spiking above 25 alongside weaker Chinese industrial demand.'
+        thesisSummary: 'AUD benefits from the highest nominal cash rate in the G8 (4.85%), enabling structural outperformance vs NZD and EUR, though Risk-Off VIX (>20) headwinds cap AUD/USD upside.',
+        reasons: [
+          'Highest nominal cash rate (4.85%) in the G8 creates a +185 bps policy spread over NZD and +235 bps over EUR.',
+          '+23 bps 10Y sovereign yield advantage over New Zealand supports structural upside in AUD/NZD.',
+          'Strong +0.48 correlation with Gold provides a partial commodity buffer during geopolitical uncertainty.'
+        ],
+        flipRisk: 'CBOE VIX spiking above 25 alongside weaker Chinese industrial commodity demand or a sharp drop in Australian trimmed-mean CPI.'
       },
       NZD: {
         bank: 'Reserve Bank of New Zealand (RBNZ)',
@@ -348,7 +506,16 @@
         conviction: 'High Conviction',
         stance: 'Dovish Easing',
         voteSplit: 'Unanimous Cut',
-        hawkDove: { score: -4.1, label: 'LEANING DOVISH', headlinesScanned: 4, rationale: 'RBNZ cut rates down to 3.00% as New Zealand unemployment rose to 5.7% and domestic growth contracted.', latestSpeeches: ['RBNZ Projects Lower OCR Path as Domestic Spare Capacity Widens'] },
+        hawkDove: {
+          score: -4.1,
+          label: 'LEANING DOVISH',
+          headlinesScanned: 5,
+          rationale: 'Why -4.1 (LEANING DOVISH): The RBNZ aggressively reduced the Official Cash Rate down to 3.00% as New Zealand unemployment climbed to 5.7% and domestic GDP contracted into spare capacity.',
+          latestSpeeches: [
+            'RBNZ Monetary Policy Statement Projects Lower OCR Track as Spare Capacity Widens',
+            'RBNZ Highlights Rising 5.7% Unemployment & Subdued Domestic Household Demand'
+          ]
+        },
         nextMeeting: 'Feb 19',
         policy: 3.00,
         y10: 4.55,
@@ -357,17 +524,38 @@
         real10y: 0.85,
         reerValuation: 'UNDERVALUED',
         reerDeviationPct: -3.5,
-        cot: { cftcCode: '112741', contractName: 'NZ DOLLAR - CME', netContracts: -44200, longContracts: 19800, shortContracts: 64000, leveragedFundsNet: -26500, assetManagersNet: -16200, weeklyChange: -5200, percentile52w: 18, signal: 'NET SHORT', summary: 'Leveraged funds expanded net NZD short exposure to -44,200 contracts.' },
+        cot: {
+          cftcCode: '112741',
+          contractName: 'NZ DOLLAR - CHICAGO MERCANTILE EXCHANGE',
+          netContracts: -44200,
+          longContracts: 19800,
+          shortContracts: 64000,
+          leveragedFundsNet: -26500,
+          assetManagersNet: -16200,
+          weeklyChange: -5200,
+          percentile52w: 18,
+          signal: 'NET SHORT',
+          summary: 'Leveraged funds expanded net NZD short exposure by -5,200 contracts to -44,200 net short (18th percentile) in response to front-loaded RBNZ rate cuts.'
+        },
         correlations: { wti: 0.21, gold: 0.35, sp500: 0.68, vix: -0.65 },
-        theRead: 'The RBNZ reduced the OCR to 3.00%, citing widening spare capacity and rising unemployment (5.7%).',
-        whatChanged: 'Explicitly guided toward maintaining accommodative settings.',
-        rateTriggerGuidance: 'HIKE TRIGGER: CPI >4.2% & surging dairy prices. HOLD CONDITION: OCR near 3.00%. CUT TRIGGER: Unemployment >6.0% with GDP contraction.',
+        theRead: 'The Reserve Bank of New Zealand lowered the Official Cash Rate to 3.00%, citing widening domestic spare capacity, rising unemployment (5.7%), and subdued business investment.',
+        whatChanged: 'Explicitly guided toward maintaining accommodative monetary settings to revive growth.',
+        rateTriggerGuidance: 'HIKE TRIGGER: CPI > 4.2% with surging dairy export prices. HOLD CONDITION: OCR stabilizing near 3.00%. CUT TRIGGER: Unemployment > 6.0% alongside further GDP contraction.',
         committeeDynamics: 'MPC unified on keeping the OCR accommodative.',
-        views: { inflation: 'CPI weighed down by weak domestic demand.', growth: 'Economy remains in a shallow slump.', labour: 'Unemployment at 5.7% confirms widening slack.', risk: 'Vulnerable to VIX > 20 Risk-Off liquidation.' },
-        thesisHeadline: 'Aggressive RBNZ Easing & Rising Unemployment (5.7%) Weigh Heavily on NZD',
-        thesisSummary: 'With unemployment climbing to 5.7%, the RBNZ has cut rates faster than G8 peers.',
-        reasons: ['RBNZ brought OCR down to 3.00% through front-loaded cuts.', 'Unemployment rising to 5.7% signals domestic slack.', 'High negative beta (-0.65) to VIX amplifies losses.'],
-        flipRisk: 'Global Risk-On surge with VIX < 15.'
+        views: {
+          inflation: 'New Zealand headline CPI has cooled sufficiently—driven by falling tradables inflation and weak domestic retail pricing power—to allow the RBNZ to slash the Official Cash Rate down to 3.00%. Unlike Australia, New Zealand’s high proportion of short-term fixed mortgages transmits monetary tightening rapidly into household cash flows, crushing domestic inflation pressures.',
+          growth: 'The New Zealand economy has experienced a pronounced cyclical contraction with negative per-capita GDP growth, weak business capital expenditure, and subdued construction activity. Widening negative output gaps require prolonged accommodative monetary policy to restore trend growth.',
+          labour: 'New Zealand’s unemployment rate rising to 5.7% confirms significant labor market deterioration, falling job advertisements, and moderating private-sector wage growth—giving the RBNZ clear justification to remain dovish.',
+          risk: 'With a high negative correlation to CBOE VIX (-0.65) and heavy reliance on external capital inflows to fund its current account deficit, NZD suffers severe liquidation during Risk-Off episodes and underperforms USD, CHF, GBP, and AUD.'
+        },
+        thesisHeadline: 'Front-Loaded RBNZ Easing & Rising Unemployment (5.7%) Weigh Heavily on NZD',
+        thesisSummary: 'With unemployment climbing to 5.7% and domestic GDP contracting, the RBNZ has cut rates faster than G8 peers down to 3.00%, leaving NZD structurally vulnerable against USD, CHF, GBP, and AUD.',
+        reasons: [
+          'RBNZ brought the Official Cash Rate down to 3.00% through aggressive front-loaded rate reductions.',
+          'Unemployment rising to 5.7% signals widening domestic economic slack and falling wage pressure.',
+          'High negative beta (-0.65) to CBOE VIX amplifies downside during Risk-Off equity liquidation.'
+        ],
+        flipRisk: 'Global Risk-On surge with VIX dropping below 15 alongside sharply rebounding Fonterra dairy auction prices.'
       },
       EUR: {
         bank: 'European Central Bank (ECB)',
@@ -376,7 +564,16 @@
         conviction: 'High Conviction',
         stance: 'Dovish Easing',
         voteSplit: 'Unanimous Cut',
-        hawkDove: { score: -5.6, label: 'STRONG DOVISH', headlinesScanned: 6, rationale: 'Driven by ECB rate cuts down to 2.50%, negative real 10Y Bund yields (-0.96%), and German industrial stagnation.', latestSpeeches: ['ECB Signals Consecutive Rate Cuts Toward Neutral as German Manufacturing Contracts'] },
+        hawkDove: {
+          score: -5.6,
+          label: 'STRONG DOVISH',
+          headlinesScanned: 8,
+          rationale: 'Why -5.6 (STRONG DOVISH): The ECB cut its deposit facility rate to 2.50% and dropped its commitment to keep rates sufficiently restrictive, weighed down by German industrial contraction, negative real 10Y Bund yields (-0.96%), and 6.6% unemployment.',
+          latestSpeeches: [
+            'ECB President Lagarde Signals Direction of Travel Remains Clearly Downward Toward Neutral',
+            'ECB Governing Council Doves Warn Eurozone Manufacturing Stagnation Risks Undershooting Inflation Target'
+          ]
+        },
         nextMeeting: 'Jan 30',
         policy: 2.50,
         y10: 2.74,
@@ -385,17 +582,39 @@
         real10y: -0.96,
         reerValuation: 'FAIR VALUE',
         reerDeviationPct: -0.5,
-        cot: { cftcCode: '099741', contractName: 'EURO FX - CME', netContracts: -68500, longContracts: 152400, shortContracts: 220900, leveragedFundsNet: -48200, assetManagersNet: -19500, weeklyChange: -8900, percentile52w: 19, signal: 'NET SHORT', summary: 'Institutional asset managers and leveraged funds pushed net EUR shorts to -68,500 contracts.' },
+        cot: {
+          cftcCode: '099741',
+          contractName: 'EURO FX - CHICAGO MERCANTILE EXCHANGE',
+          netContracts: -68500,
+          longContracts: 152400,
+          shortContracts: 220900,
+          leveragedFundsNet: -48200,
+          assetManagersNet: -19500,
+          weeklyChange: -8900,
+          percentile52w: 19,
+          signal: 'NET SHORT',
+          summary: 'Institutional asset managers and leveraged hedge funds increased net EUR shorts by -8,900 contracts to -68,500 net short (19th percentile) as Bund-Treasury yield spreads widened.'
+        },
         correlations: { wti: -0.46, gold: 0.22, sp500: 0.39, vix: -0.48 },
-        theRead: 'The ECB lowered the deposit rate to 2.50% and removed its pledge to keep policy sufficiently restrictive.',
-        whatChanged: 'Dropped the restrictive policy commitment and downgraded GDP projections.',
-        rateTriggerGuidance: 'HIKE TRIGGER: Negotiated wages >5.0% & CPI >4.2%. HOLD CONDITION: Deposit rate 2.00%–2.50%. CUT TRIGGER: Composite PMI <49.5.',
-        committeeDynamics: 'Doves dominate the Governing Council.',
-        views: { inflation: 'Negative -0.96% real 10Y yield.', growth: 'German industrial recession drags Eurozone GDP.', labour: 'Unemployment at 6.6% is the highest in the G8.', risk: 'Net energy importer hurt by firm crude oil.' },
+        theRead: 'The European Central Bank lowered the deposit facility rate to 2.50% and officially removed its prior pledge to keep policy rates "sufficiently restrictive for as long as necessary." President Lagarde emphasized that Eurozone growth momentum has weakened markedly, led by German industrial contraction and subdued consumer confidence.',
+        whatChanged: 'Dropped the restrictive policy commitment from the statement and downgraded Eurozone GDP growth projections.',
+        rateTriggerGuidance: 'HIKE TRIGGER: Negotiated wages > 5.0% & CPI > 4.2%. HOLD CONDITION: Deposit rate reaching neutral 2.00%–2.25%. CUT TRIGGER: Eurozone Composite PMI remaining below 49.5.',
+        committeeDynamics: 'Doves dominate the Governing Council as core northern economies stagnate.',
+        views: {
+          inflation: 'Eurozone headline CPI at 3.70% vs a 2.74% 10Y German Bund yield leaves European fixed-income investors with a deeply negative inflation-adjusted real 10Y yield (-0.96%). Meanwhile, collapsing manufacturing producer prices and weak consumer demand convince ECB doves that medium-term inflation will undershoot 2.0% unless rates are lowered toward neutral.',
+          growth: 'Chronic German industrial recession, high structural European energy costs, weak automotive exports, and political/fiscal fragmentation in France and Germany drag down Eurozone GDP growth. Composite PMI surveys hovering near contraction confirm ongoing economic stagnation across the currency bloc.',
+          labour: 'The Eurozone unemployment rate at 6.6% is the highest across all G8 economies, reflecting structural labor market rigidities and rising industrial layoffs in Germany and core manufacturing hubs.',
+          risk: 'As a major net energy importer (-0.46 correlation with WTI crude oil) with wide negative 10Y yield spreads against US Treasuries (-222 bps) and UK Gilts (-191 bps), EUR remains the premier institutional funding short across G8 portfolios.'
+        },
         thesisHeadline: 'German Industrial Stagnation, -222 bps 10Y Spread & Dovish ECB Drive EUR Weakness',
-        thesisSummary: 'With German 10Y Bund yields at 2.74% (-222 bps below US Treasuries), EUR remains an institutional short.',
-        reasons: ['-222 bps 10Y nominal yield disadvantage vs US Treasuries.', 'ECB guiding for accommodative policy.', 'Negative real 10Y yield (-0.96%).'],
-        flipRisk: 'Major German fiscal stimulus or Eurozone Composite PMI > 52.0.'
+        thesisSummary: 'With German 10Y Bund yields at 2.74% (-222 bps below US Treasuries) and negative real yields (-0.96%), EUR remains a core institutional short against USD, CHF, and GBP.',
+        reasons: [
+          '-222 bps 10Y nominal yield disadvantage vs US Treasuries and -191 bps vs UK Gilts drives persistent capital outflows.',
+          'ECB dropped its restrictive policy pledge and continues easing its deposit rate toward neutral (2.00%–2.25%).',
+          'Negative inflation-adjusted real 10Y yield (-0.96%) and highest G8 unemployment (6.6%) weigh on the single currency.',
+          'CFTC positioning shows institutional asset managers and hedge funds expanding net EUR shorts (-68,500 contracts, 19th percentile).'
+        ],
+        flipRisk: 'A major German constitutional debt-brake reform unlocking large fiscal stimulus, or Eurozone Composite PMI rebounding decisively above 52.0.'
       },
       JPY: {
         bank: 'Bank of Japan (BoJ)',
@@ -404,7 +623,16 @@
         conviction: 'High Conviction',
         stance: 'Ultra-Gradual',
         voteSplit: '8-1 Hold',
-        hawkDove: { score: -3.2, label: 'LEANING DOVISH', headlinesScanned: 5, rationale: 'BoJ keeps negative real 10Y JGB yields (-0.68%) and Governor Ueda stressed patience.', latestSpeeches: ['BoJ Governor Ueda Signals Patience on Further Rate Hikes Amid External Trade Uncertainty'] },
+        hawkDove: {
+          score: -3.2,
+          label: 'LEANING DOVISH',
+          headlinesScanned: 6,
+          rationale: 'Why -3.2 (LEANING DOVISH): The Bank of Japan holds the overnight call rate at 1.25% with negative real 10Y JGB yields (-0.68%), while Governor Ueda emphasized patience and external trade uncertainty before taking further normalization steps.',
+          latestSpeeches: [
+            'BoJ Governor Ueda Stresses Patience on Further Rate Hikes Amid Global Trade Uncertainty',
+            'BoJ Policy Board Highlights Need to Verify Spring Shunto Wage Momentum Before Adjusting Policy'
+          ]
+        },
         nextMeeting: 'Jan 24',
         policy: 1.25,
         y10: 1.62,
@@ -413,17 +641,38 @@
         real10y: -0.68,
         reerValuation: 'UNDERVALUED',
         reerDeviationPct: -11.4,
-        cot: { cftcCode: '097741', contractName: 'JAPANESE YEN - CME', netContracts: -49600, longContracts: 61200, shortContracts: 110800, leveragedFundsNet: -34800, assetManagersNet: -12400, weeklyChange: -4300, percentile52w: 32, signal: 'NET SHORT', summary: 'Non-commercial accounts hold -49,600 net short JPY contracts as negative real yields keep Yen as a funding currency.' },
+        cot: {
+          cftcCode: '097741',
+          contractName: 'JAPANESE YEN - CHICAGO MERCANTILE EXCHANGE',
+          netContracts: -49600,
+          longContracts: 61200,
+          shortContracts: 110800,
+          leveragedFundsNet: -34800,
+          assetManagersNet: -12400,
+          weeklyChange: -4300,
+          percentile52w: 32,
+          signal: 'NET SHORT',
+          summary: 'Non-commercial accounts expanded net short JPY exposure by -4,300 contracts to -49,600 net short (32nd percentile) as wide nominal yield spreads keep Yen in demand as a carry funding currency.'
+        },
         correlations: { wti: -0.58, gold: 0.31, sp500: -0.44, vix: 0.49 },
-        theRead: 'The Bank of Japan held the overnight call rate at 1.25%, signaling ultra-gradual normalization.',
-        whatChanged: 'Stressed heightened patience while monitoring spring Shunto wage talks.',
-        rateTriggerGuidance: 'HIKE TRIGGER: Shunto wage hikes >5.0% & USD/JPY >158.00. HOLD CONDITION: Trade uncertainty. CUT TRIGGER: Global recession shock.',
-        committeeDynamics: '8-1 vote in favor of holding at 1.25%.',
-        views: { inflation: 'CPI at 2.30% leaves a negative real 10Y yield (-0.68%).', growth: 'Modest recovery weighed down by imported energy costs.', labour: 'Tight 2.4% unemployment supports gradual wage gains.', risk: 'Weakens on carry when VIX < 24; rallies if VIX > 25.' },
-        thesisHeadline: 'Negative Real Yields (-0.68%) & Ultra-Gradual BoJ Keep JPY as Funding Short',
-        thesisSummary: 'With a -334 bps 10Y spread against US Treasuries, JPY remains the primary carry funding currency.',
-        reasons: ['Negative real 10Y yield (-0.68%).', '-334 bps 10Y nominal spread vs US Treasuries.', 'Ultra-gradual BoJ policy normalization.'],
-        flipRisk: 'VIX spiking above 25 or direct MoF/BoJ FX intervention above 158.00.'
+        theRead: 'The Bank of Japan voted 8-1 to maintain the uncollateralized overnight call rate at 1.25%, reiterating that real interest rates remain deeply negative and monetary conditions remain accommodative.',
+        whatChanged: 'Stressed heightened patience while monitoring spring Shunto wage negotiations and US trade policy.',
+        rateTriggerGuidance: 'HIKE TRIGGER (+25 bps): Shunto wage settlements > 5.0% alongside USD/JPY breaking above 158.00. HOLD CONDITION: External trade uncertainty. CUT TRIGGER: Severe global recession shock.',
+        committeeDynamics: '8-1 vote in favor of holding at 1.25% with only one hawkish dissent.',
+        views: {
+          inflation: 'Japanese CPI at 2.30% YoY vs a 1.62% 10Y JGB yield leaves Japan with a negative real 10Y yield (-0.68%) and the lowest nominal policy rate in the G8 (1.25%). Because Governor Ueda demands clear proof that domestic service prices and small-business wages are rising sustainably before tightening further, real Japanese rates remain deeply accommodative.',
+          growth: 'Japanese GDP growth remains modest and uneven, as sluggish private household consumption—hurt by negative real wage growth over the past year—offsets corporate capex and inbound tourism revenues.',
+          labour: 'Japan’s tight 2.4% unemployment rate reflects structural demographic labor shortages, supporting gradual Shunto spring wage negotiations, though small and medium enterprises still struggle to pass higher labor costs onto consumers.',
+          risk: 'JPY trades with a stark regime split: while CBOE VIX remains below 24–25, JPY weakens steadily as a carry funding currency due to its -334 bps 10Y spread vs US Treasuries and negative oil beta (-0.58); however, any VIX spike above 25 triggers violent carry-unwind short covering.'
+        },
+        thesisHeadline: 'Negative Real Yields (-0.68%), -334 bps US Spread & Ultra-Gradual BoJ Keep JPY Soft',
+        thesisSummary: 'With a -334 bps 10Y nominal spread against US Treasuries and ultra-gradual BoJ guidance, JPY remains the primary institutional funding short while VIX stays below 25.0.',
+        reasons: [
+          'Negative inflation-adjusted real 10Y yield (-0.68%) and lowest policy rate (1.25%) among major G8 economies.',
+          '-334 bps 10Y nominal yield spread vs US Treasuries fuels persistent retail and institutional carry outflows.',
+          'Negative correlation with WTI crude oil (-0.58) pressures Japan’s energy import trade balance.'
+        ],
+        flipRisk: 'CBOE VIX spiking above 25.0 (triggering global carry unwind) or direct MoF/BoJ FX intervention above 158.00 in USD/JPY.'
       }
     };
 
@@ -436,11 +685,12 @@
         dir: 'BULLISH',
         impact: 'HIGH',
         currencyImpacts: [{ code: 'USD', dir: 'BULLISH' }, { code: 'EUR', dir: 'BEARISH' }],
-        summaryEn: 'Multiple Federal Reserve policymakers emphasized that resilient US economic growth and sticky core services inflation warrant holding the policy rate steady.',
+        summaryEn: 'Multiple Federal Reserve policymakers emphasized that resilient US economic growth, low 4.0% unemployment, and sticky core services inflation warrant holding the federal funds target range steady at 4.00%–4.25%. Officials noted that cutting prematurely could stall progress toward the 2.0% inflation objective.',
         keyTakeaways: [
-          'Headline (Federal Reserve Press): Fed Officials Signal Patience on Rate Cuts as Core Services Inflation Remains Sticky.',
-          'Report Detail: Resilient US economic growth and sticky core services inflation warrant holding policy rates steady.',
-          'Currency Direction (USD BULLISH): Reinforces the Hawkish Hold stance.'
+          'Primary Release & Headline (Federal Reserve Press): Fed Officials Signal Patience on Rate Cuts as Core Services Inflation Remains Sticky.',
+          'Macro & Inflation Breakdown: Non-housing core services inflation and shelter components remain elevated, preventing near-term FOMC easing.',
+          'Yield Curve & Rate Path Impact: Front-end SOFR and 2Y Treasury yields re-priced higher, widening the US 10Y yield advantage to +222 bps over German Bunds.',
+          'Currency Direction (USD BULLISH / EUR BEARISH): Reinforces institutional long USD positioning across G8 pairs.'
         ],
         url: 'https://www.federalreserve.gov/'
       },
@@ -452,10 +702,11 @@
         dir: 'BULLISH',
         impact: 'HIGH',
         currencyImpacts: [{ code: 'CHF', dir: 'BULLISH' }, { code: 'EUR', dir: 'BEARISH' }],
-        summaryEn: 'The Swiss National Bank maintained its policy rate at 0.00%, signaling limited room for additional cuts.',
+        summaryEn: 'The Swiss National Bank maintained its policy rate at 0.00%, signaling a very high threshold before reconsidering negative interest rates. With Swiss CPI anchored at 1.40% and unemployment at 2.6%, safe-haven flows continue favoring CHF.',
         keyTakeaways: [
-          'Headline (Swiss National Bank): SNB Holds Policy Rate at 0.00% Zero-Bound Floor.',
-          'Currency Direction (CHF BULLISH): SNB at zero lower bound contrasts with dovish ECB policy.'
+          'Primary Release & Headline (Swiss National Bank): SNB Holds Policy Rate at 0.00% Zero-Bound Floor.',
+          'Policy Floor Signal: President Schlegel emphasized undesirable side effects of negative rates, effectively ending the cutting cycle at 0.00%.',
+          'Currency Direction (CHF BULLISH): Contrasts sharply with active ECB rate cuts, pressuring EUR/CHF lower.'
         ],
         url: 'https://www.snb.ch/'
       },
@@ -467,10 +718,11 @@
         dir: 'BEARISH',
         impact: 'HIGH',
         currencyImpacts: [{ code: 'EUR', dir: 'BEARISH' }, { code: 'USD', dir: 'BULLISH' }],
-        summaryEn: 'ECB policymakers emphasized downside Eurozone growth risks as German factory orders remained in contraction.',
+        summaryEn: 'ECB policymakers emphasized downside Eurozone growth risks as German factory orders and manufacturing PMIs remained in contraction, reinforcing expectations for continued accommodative settings.',
         keyTakeaways: [
-          'Headline (European Central Bank): ECB Signals Accommodative Policy as German Manufacturing Contracts.',
-          'Currency Direction (EUR BEARISH): Maintains structural bearish bias on EUR/USD.'
+          'Primary Release & Headline (European Central Bank): ECB Signals Accommodative Policy as German Manufacturing Contracts.',
+          'Growth & Labor Weakness: Eurozone unemployment at 6.6% and German industrial stagnation weigh heavily on the single currency.',
+          'Currency Direction (EUR BEARISH): Maintains structural bearish bias on EUR/USD, EUR/CHF, and EUR/GBP.'
         ],
         url: 'https://www.ecb.europa.eu/'
       },
@@ -482,10 +734,11 @@
         dir: 'BULLISH',
         impact: 'MEDIUM',
         currencyImpacts: [{ code: 'CAD', dir: 'BULLISH' }, { code: 'JPY', dir: 'BEARISH' }],
-        summaryEn: 'Elevated shipping risk premiums support crude oil prices, bolstering Canadian terms of trade.',
+        summaryEn: 'Elevated shipping risk premiums support WTI crude oil near $80/bbl, bolstering Canadian terms of trade while pressuring energy-importing currencies such as JPY and EUR.',
         keyTakeaways: [
-          'Headline (Macro Wire): Geopolitical Shipping Risk Premiums Keep Crude Oil Elevated.',
-          'Currency Direction (CAD BULLISH): Supports CAD/JPY upside.'
+          'Primary Release & Headline (Macro Wire): Geopolitical Shipping Risk Premiums Keep Crude Oil Elevated.',
+          'Terms-of-Trade Divergence: Canada benefits as a net crude exporter (+0.68 CAD correlation), whereas Japan suffers imported energy cost pressure.',
+          'Currency Direction (CAD BULLISH / JPY BEARISH): Supports tactical CAD/JPY upside.'
         ],
         url: 'https://www.eia.gov/'
       }
@@ -495,14 +748,15 @@
       activeTab: 'desk',
       selected: ['USD'],
       deskPillarFilter: 'ALL',
-      deskImpactFilter: 'ALL',
+      deskImpacts: ['HIGH', 'MEDIUM', 'LOW'],
       calSelectedCcys: [],
       calPillarFilter: 'ALL',
-      calImpact: 'ALL',
-      calRange: '90D',
+      calImpacts: ['HIGH', 'MEDIUM', 'LOW'],
+      calRange: '30D',
+      calShowPassed: true,
       allG8SelectedCcys: [],
       allG8Cat: 'ALL',
-      allG8Impact: 'ALL',
+      allG8Impacts: ['HIGH', 'MEDIUM'],
       liveData: null
     };
 
@@ -586,11 +840,12 @@
         });
       }
       if (!bullets.length) {
-        bullets.push(`Headline (${source}): ${title}.`);
-        if (fullRaw) bullets.push(`Report Detail: ${fullRaw.slice(0, 260)}`);
-        bullets.push(`Currency Impact (${primaryCcy} ${dir}): Shapes near-term central bank rate expectations for ${primaryCcy}.`);
+        bullets.push(`Primary Headline (${source}): ${title}.`);
+        if (fullRaw) bullets.push(`Full Release Context: ${fullRaw.slice(0, 420)}`);
+        bullets.push(`Monetary Policy & Yield Curve Transmission (${primaryCcy} ${dir}): Directly shapes front-end OIS rate expectations and sovereign yield spreads for ${primaryCcy}.`);
+        bullets.push(`Desk Execution Playbook: Pair ${primaryCcy} (${dir}) against opposing G8 currencies on the strength ladder.`);
       }
-      return bullets.slice(0, 4);
+      return bullets.slice(0, 5);
     }
 
     function getStories() {
@@ -631,15 +886,21 @@
       titleEl.textContent = story.title;
       bodyEl.innerHTML = `
         <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3.5 space-y-1.5">
-          <div class="text-[10px] font-bold text-blue-400 mono">WHAT HAPPENED IN THIS RELEASE (BRIEF)</div>
+          <div class="text-[10px] font-bold text-blue-400 mono">WHAT HAPPENED IN THIS RELEASE (EXECUTIVE SUMMARY)</div>
           <p class="text-slate-200 leading-relaxed">${story.summaryEn || ''}</p>
         </div>
         <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3.5 space-y-2">
           <div class="text-[10px] font-bold text-emerald-400 mono">KEY TAKEAWAYS FROM THE ORIGINAL ARTICLE</div>
-          <ul class="space-y-1.5 text-xs text-slate-300">
+          <ul class="space-y-2 text-xs text-slate-300">
             ${(story.keyTakeaways || []).map(k => `<li class="flex items-start gap-2"><span class="text-emerald-400 mt-0.5">▸</span><span>${k}</span></li>`).join('')}
           </ul>
         </div>
+        ${story.fullArticleText ? `
+          <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3.5 space-y-1.5">
+            <div class="text-[10px] font-bold text-amber-300 mono">ORIGINAL ARTICLE EXTRACT</div>
+            <p class="text-xs text-slate-400 leading-relaxed">${story.fullArticleText.slice(0, 1200)}</p>
+          </div>
+        ` : ''}
         ${story.url ? `<div class="pt-1 flex justify-end"><a href="${story.url}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold mono">Open Original Report ↗</a></div>` : ''}
       `;
       document.getElementById('story-modal').classList.remove('hidden');
@@ -653,36 +914,44 @@
       const isBuy = diff >= 0;
       const strong = isBuy ? b : q;
       const weak = isBuy ? q : b;
+      const strongCode = isBuy ? baseCode : quoteCode;
+      const weakCode = isBuy ? quoteCode : baseCode;
       const absDiff = Math.abs(diff);
+      const policySpreadBps = Math.round((strong.policy - weak.policy) * 100);
       const nomSpreadBps = Math.round((strong.y10 - weak.y10) * 100);
       const realSpreadBps = Math.round((strong.real10y - weak.real10y) * 100);
-      const cotStrong = strong.cot || { percentile52w: 50 };
+      const laborSpread = Number((weak.unemp - strong.unemp).toFixed(1));
+      const cotStrong = strong.cot || { percentile52w: 50, netContracts: 0 };
+      const cotWeak = weak.cot || { percentile52w: 50, netContracts: 0 };
 
       const checks = [
-        { label: '1. Strength Score Divergence (>= 22 pts)', pass: absDiff >= 22, detail: `${absDiff} pts spread (${strong.score} vs ${weak.score})` },
-        { label: '2. Monetary Policy Stance Divergence', pass: strong.bias !== weak.bias, detail: `${strong.stance} (${strong.bias}) vs ${weak.stance} (${weak.bias})` },
-        { label: '3. 10Y Nominal Sovereign Yield Advantage', pass: nomSpreadBps > 0, detail: `${nomSpreadBps >= 0 ? '+' : ''}${nomSpreadBps} bps (${strong.y10.toFixed(2)}% vs ${weak.y10.toFixed(2)}%)` },
-        { label: '4. Inflation-Adjusted Real 10Y Carry Edge', pass: realSpreadBps > 0, detail: `${realSpreadBps >= 0 ? '+' : ''}${realSpreadBps} bps (${strong.real10y.toFixed(2)}% vs ${weak.real10y.toFixed(2)}%)` },
-        { label: '5. BIS REER Valuation Alignment', pass: strong.reerValuation !== 'OVERVALUED', detail: `Strong REER: ${strong.reerValuation} (${strong.reerDeviationPct}%)` },
-        { label: '6. CFTC Institutional Crowding Filter (< 88th pct)', pass: Number(cotStrong.percentile52w || 50) < 88, detail: `52W COT Percentile: ${cotStrong.percentile52w}th` },
-        { label: '7. Cross-Asset Volatility Regime Fit', pass: ca.vix < 28, detail: `${ca.regime} (CBOE VIX ${ca.vix.toFixed(1)})` }
+        { label: '1. Fundamental Strength Score Divergence (>= 22 pts)', pass: absDiff >= 22, detail: `${absDiff} pts spread (${strongCode} ${strong.score}/100 vs ${weakCode} ${weak.score}/100)` },
+        { label: '2. Central Bank Monetary Policy Stance Divergence', pass: strong.bias !== weak.bias, detail: `${strongCode} ${strong.stance} (${strong.bias}) vs ${weakCode} ${weak.stance} (${weak.bias})` },
+        { label: '3. Central Bank Policy Rate Carry Differential', pass: policySpreadBps >= 0, detail: `${policySpreadBps >= 0 ? '+' : ''}${policySpreadBps} bps (${strong.policy.toFixed(2)}% vs ${weak.policy.toFixed(2)}%)` },
+        { label: '4. 10Y Nominal Sovereign Yield Spread (OECD)', pass: nomSpreadBps > 0, detail: `${nomSpreadBps >= 0 ? '+' : ''}${nomSpreadBps} bps (${strong.y10.toFixed(2)}% vs ${weak.y10.toFixed(2)}%)` },
+        { label: '5. Inflation-Adjusted Real 10Y Yield Edge', pass: realSpreadBps > 0, detail: `${realSpreadBps >= 0 ? '+' : ''}${realSpreadBps} bps (${strong.real10y.toFixed(2)}% vs ${weak.real10y.toFixed(2)}%)` },
+        { label: '6. Labor Market Tightness Differential (Unemployment)', pass: laborSpread >= 0, detail: `${strongCode} ${strong.unemp.toFixed(1)}% vs ${weakCode} ${weak.unemp.toFixed(1)}% (${laborSpread >= 0 ? '+' : ''}${laborSpread}% tighter)` },
+        { label: '7. BIS REER Valuation Alignment (No Overvaluation Trap)', pass: strong.reerValuation !== 'OVERVALUED', detail: `${strongCode} REER: ${strong.reerValuation} (${strong.reerDeviationPct}%) vs ${weakCode}: ${weak.reerValuation}` },
+        { label: '8. CFTC Long Leg Crowding Room (< 88th pct)', pass: Number(cotStrong.percentile52w || 50) < 88, detail: `${strongCode} COT 52W Percentile: ${cotStrong.percentile52w}th (${Number(cotStrong.netContracts).toLocaleString()} net)` },
+        { label: '9. CFTC Short Leg Positioning Confirmation', pass: Number(cotWeak.percentile52w || 50) <= 65, detail: `${weakCode} COT 52W Percentile: ${cotWeak.percentile52w}th (${Number(cotWeak.netContracts).toLocaleString()} net)` },
+        { label: '10. Cross-Asset Volatility & VIX Regime Fit', pass: ca.vix < 28, detail: `${ca.regime} Regime (CBOE VIX ${ca.vix.toFixed(2)} • HY Spread ${ca.hySpreadBps} bps)` }
       ];
 
       const passed = checks.filter(c => c.pass).length;
       const total = checks.length;
       let verdict = 'SELECTIVE / REDUCE SIZE';
       let verdictBadge = 'bg-amber-500/20 text-amber-300 border-amber-500/40';
-      if (passed >= 6 && absDiff >= 30) {
+      if (passed >= 8 && absDiff >= 30) {
         verdict = 'APPROVED • A+ INSTITUTIONAL';
         verdictBadge = 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40';
-      } else if (passed >= 5 && absDiff >= 20) {
+      } else if (passed >= 6 && absDiff >= 20) {
         verdict = 'APPROVED • STANDARD SIZE';
         verdictBadge = 'bg-blue-500/20 text-blue-300 border-blue-500/40';
       } else if (absDiff < 16 || strong.bias === weak.bias) {
         verdict = 'REJECTED • CHOP / LOW EDGE';
         verdictBadge = 'bg-rose-500/20 text-rose-400 border-rose-500/40';
       }
-      return { passed, total, verdict, verdictBadge, checks };
+      return { passed, total, verdict, verdictBadge, checks, policySpreadBps, nomSpreadBps, realSpreadBps };
     }
 
     function openPairCaseModal(baseCode, quoteCode) {
@@ -706,7 +975,7 @@
           <span class="px-2 py-0.5 rounded border font-bold ${gate.verdictBadge}">${gate.verdict} (${gate.passed}/${gate.total})</span>
         </div>
         <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3.5 space-y-2">
-          <div class="text-[10px] font-bold text-blue-400 mono">INSTITUTIONAL GATEKEEPER 7-POINT CHECKLIST</div>
+          <div class="text-[10px] font-bold text-blue-400 mono">INSTITUTIONAL GATEKEEPER 10-POINT CHECKLIST</div>
           <div class="space-y-1.5 text-xs">
             ${gate.checks.map(c => `
               <div class="flex items-center justify-between gap-2 border-b border-slate-800/60 pb-1">
@@ -717,13 +986,19 @@
           </div>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-          <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3 space-y-1.5">
-            <div class="font-bold text-emerald-400 mono">LONG LEG: ${strongCode} (${strong.score}/100)</div>
-            <p class="text-slate-300 leading-relaxed">${strong.thesisSummary}</p>
+          <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3.5 space-y-2">
+            <div class="font-bold text-emerald-400 mono">LONG LEG: ${strongCode} (${strong.score}/100 • ${strong.stance})</div>
+            <p class="text-slate-200 leading-relaxed">${strong.thesisSummary}</p>
+            <ul class="space-y-1 text-slate-300">
+              ${(strong.reasons || []).map(r => `<li>• ${r}</li>`).join('')}
+            </ul>
           </div>
-          <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3 space-y-1.5">
-            <div class="font-bold text-rose-400 mono">SHORT LEG: ${weakCode} (${weak.score}/100)</div>
-            <p class="text-slate-300 leading-relaxed">${weak.thesisSummary}</p>
+          <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3.5 space-y-2">
+            <div class="font-bold text-rose-400 mono">SHORT LEG: ${weakCode} (${weak.score}/100 • ${weak.stance})</div>
+            <p class="text-slate-200 leading-relaxed">${weak.thesisSummary}</p>
+            <ul class="space-y-1 text-slate-300">
+              ${(weak.reasons || []).map(r => `<li>• ${r}</li>`).join('')}
+            </ul>
           </div>
         </div>
       `;
@@ -816,10 +1091,6 @@
       }
     }
 
-    function buildFallbackCalendar90d() {
-      return [];
-    }
-
     function getCalendarEvents() {
       const liveEvs = state.liveData?.economicCalendar?.events;
       return Array.isArray(liveEvs) ? liveEvs : [];
@@ -827,8 +1098,20 @@
 
     function getCurrencyScorecard(code) {
       const liveRows = state.liveData?.economicCalendar?.scorecards?.[code];
-      if (Array.isArray(liveRows) && liveRows.length) return liveRows;
+      if (Array.isArray(liveRows) && liveRows.length) {
+        return liveRows.map(r => ({
+          ...r,
+          status: computeRowStatus(r.actual, r.forecast, r.previous)
+        }));
+      }
       return [];
+    }
+
+    function toggleImpactSelection(arr, imp) {
+      if (arr.includes(imp)) {
+        return arr.length > 1 ? arr.filter(x => x !== imp) : arr;
+      }
+      return [...arr, imp];
     }
 
     function openCalendarEventModal(ev) {
@@ -840,6 +1123,7 @@
           ? 'bg-amber-500/20 text-amber-300 border-amber-500/40'
           : 'bg-slate-700/40 text-slate-300 border-slate-600';
       const hist = Array.isArray(ev.history) ? ev.history : [];
+      const rowStatus = computeRowStatus(ev.actual, ev.forecast, ev.previous);
 
       document.getElementById('cal-modal-meta').innerHTML = `
         <span class="px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/40 font-bold">${ev.currency}</span>
@@ -852,7 +1136,7 @@
         <div class="grid grid-cols-3 gap-2.5 mono text-xs">
           <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3">
             <div class="text-[10px] text-slate-400">ACTUAL</div>
-            <div class="text-sm font-bold ${ev.actual ? 'text-emerald-400' : 'text-slate-400'}">${ev.actual || 'Pending Release'}</div>
+            <div class="text-sm font-bold ${rowStatus === 'BEAT' ? 'text-emerald-400' : rowStatus === 'MISS' ? 'text-rose-400' : ev.actual ? 'text-white' : 'text-slate-400'}">${ev.actual || 'Pending Release'}</div>
           </div>
           <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3">
             <div class="text-[10px] text-slate-400">FORECAST (CONSENSUS)</div>
@@ -867,7 +1151,7 @@
         <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3.5 text-xs space-y-1">
           <div class="text-[10px] font-bold text-blue-400 mono">INSTITUTIONAL MARKET IMPACT & ${ev.currency} DESK CONTEXT</div>
           <p class="text-slate-300 leading-relaxed">
-            <strong class="text-emerald-400">Higher than Forecast (Beat):</strong> Hawkish / Bullish for <strong class="text-white">${ev.currency}</strong> (supports ${prof.bank} rate expectations).
+            <strong class="text-emerald-400">Higher than Forecast (Beat):</strong> Hawkish / Bullish for <strong class="text-white">${ev.currency}</strong> (supports ${prof.bank} rate expectations & front-end yields).
             <strong class="text-rose-400 ml-2">Lower than Forecast (Miss):</strong> Dovish / Bearish for <strong class="text-white">${ev.currency}</strong>.
           </p>
         </div>
@@ -889,10 +1173,11 @@
             </thead>
             <tbody class="divide-y divide-slate-800/70">
               ${hist.map(h => {
-                const actCls = h.surprise === 'BEAT' ? 'text-emerald-400 font-bold' : h.surprise === 'MISS' ? 'text-rose-400 font-bold' : 'text-slate-200';
-                const surpBadge = h.surprise === 'BEAT'
+                const surp = computeRowStatus(h.actual, h.forecast, h.previous);
+                const actCls = surp === 'BEAT' ? 'text-emerald-400 font-bold' : surp === 'MISS' ? 'text-rose-400 font-bold' : 'text-slate-200';
+                const surpBadge = surp === 'BEAT'
                   ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/40'
-                  : h.surprise === 'MISS'
+                  : surp === 'MISS'
                     ? 'bg-rose-500/15 text-rose-400 border-rose-500/40'
                     : 'bg-slate-800 text-slate-300 border-slate-700';
                 return `
@@ -901,7 +1186,7 @@
                     <td class="py-1.5 px-2 ${actCls}">${h.actual}</td>
                     <td class="py-1.5 px-2 text-slate-300">${h.forecast}</td>
                     <td class="py-1.5 px-2 text-slate-400">${h.previous}</td>
-                    <td class="py-1.5 px-2"><span class="px-1.5 py-0.5 rounded border text-[10px] ${surpBadge}">${h.surprise}</span></td>
+                    <td class="py-1.5 px-2"><span class="px-1.5 py-0.5 rounded border text-[10px] ${surpBadge}">${surp}</span></td>
                   </tr>
                 `;
               }).join('')}
@@ -914,9 +1199,10 @@
 
     function renderCalendarView() {
       const allEvents = getCalendarEvents();
+      const now = new Date();
       const today = new Date();
       today.setHours(0, 0, 0, 0);
-      const maxDays = state.calRange === 'TODAY' ? 0 : state.calRange === '7D' ? 7 : state.calRange === '30D' ? 30 : 90;
+      const maxDays = state.calRange === 'TODAY' ? 0 : state.calRange === '7D' ? 7 : 30;
       const cutoff = new Date(today.getTime() + maxDays * 86400000);
 
       const filtered = allEvents.filter(ev => {
@@ -924,29 +1210,33 @@
         const dateOk = dt >= today && dt <= cutoff;
         const ccyOk = state.calSelectedCcys.length === 0 || state.calSelectedCcys.includes(ev.currency);
         const pilOk = state.calPillarFilter === 'ALL' || (ev.pillar || '').toUpperCase() === state.calPillarFilter;
-        const impOk = state.calImpact === 'ALL' || ev.impact === state.calImpact;
-        return dateOk && ccyOk && pilOk && impOk;
+        const impOk = state.calImpacts.includes((ev.impact || 'LOW').toUpperCase());
+        const evTs = ev.timestampUtc ? Date.parse(ev.timestampUtc) : NaN;
+        const isPassed = Boolean(ev.isPassed) || (!Number.isNaN(evTs) && evTs <= now.getTime());
+        const passOk = state.calShowPassed || !isPassed;
+        return dateOk && ccyOk && pilOk && impOk && passOk;
       });
 
-      const endWinDate = new Date(today.getTime() + 90 * 86400000);
-      const winLabel = `${today.toLocaleDateString('en-US', { month: 'short', day: '2-digit' })} → ${endWinDate.toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' })}`;
+      const winLabel = `${today.toLocaleDateString('en-US', { month: 'short', day: '2-digit' })} → ${cutoff.toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' })}`;
 
       document.getElementById('view-calendar').innerHTML = `
         <div class="bg-[#0e1420] border border-slate-800/90 rounded-lg p-4 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
             <div>
-              <div class="text-[11px] text-blue-400 font-bold mono">ROLLING 3-MONTH (90-DAY) G8 ECONOMIC CALENDAR • FOREX FACTORY STYLE</div>
-              <h2 class="text-lg font-bold text-white mono">UPCOMING MACRO RELEASES (${winLabel}) • ${filtered.length} EVENTS</h2>
+              <div class="text-[11px] text-blue-400 font-bold mono">OFFICIAL FOREX FACTORY G8 ECONOMIC CALENDAR • LIVE ACTUALS & MULTI-FILTER</div>
+              <h2 class="text-lg font-bold text-white mono">MACRO RELEASES (${winLabel}) • ${filtered.length} EVENTS</h2>
             </div>
             <div class="flex flex-wrap items-center gap-1.5 text-[11px] mono">
               ${[
                 { id: 'TODAY', lbl: 'TODAY' },
                 { id: '7D', lbl: 'NEXT 7 DAYS' },
-                { id: '30D', lbl: 'NEXT 30 DAYS' },
-                { id: '90D', lbl: 'NEXT 3 MONTHS (90D)' }
+                { id: '30D', lbl: 'ALL FEED (30D)' }
               ].map(r => `
                 <button data-cal-range="${r.id}" class="cal-range-btn px-2.5 py-1 rounded border ${state.calRange === r.id ? 'bg-blue-600 text-white border-blue-400' : 'bg-[#0a0f19] text-slate-300 border-slate-800'}">${r.lbl}</button>
               `).join('')}
+              <button id="toggle-cal-passed" class="px-2.5 py-1 rounded border ${state.calShowPassed ? 'bg-slate-800 text-emerald-400 border-emerald-500/40' : 'bg-[#0a0f19] text-slate-400 border-slate-800'}">
+                ${state.calShowPassed ? '✓ Showing Passed Today' : 'Hiding Passed Events'}
+              </button>
             </div>
           </div>
 
@@ -966,10 +1256,15 @@
               `).join('')}
             </div>
             <div class="flex flex-wrap items-center gap-1.5">
-              <span class="text-slate-400 mr-1">Impact:</span>
-              ${['ALL', 'HIGH', 'MEDIUM', 'LOW'].map(imp => `
-                <button data-cal-imp="${imp}" class="cal-imp-btn px-2 py-0.5 rounded border ${state.calImpact === imp ? 'bg-blue-600 text-white border-blue-400' : 'bg-[#0a0f19] text-slate-400 border-slate-800'}">${imp}</button>
-              `).join('')}
+              <span class="text-slate-400 mr-1">Impact (Multi-Select):</span>
+              ${['HIGH', 'MEDIUM', 'LOW'].map(imp => {
+                const active = state.calImpacts.includes(imp);
+                const btnCls = active
+                  ? (imp === 'HIGH' ? 'bg-rose-600 text-white border-rose-400' : imp === 'MEDIUM' ? 'bg-amber-500 text-slate-950 border-amber-300 font-bold' : 'bg-yellow-300 text-slate-950 border-yellow-200 font-bold')
+                  : 'bg-[#0a0f19] text-slate-500 border-slate-800';
+                return `<button data-cal-imp="${imp}" class="cal-imp-btn px-2.5 py-0.5 rounded border ${btnCls}">${active ? '✓ ' : ''}${imp}</button>`;
+              }).join('')}
+              <button id="cal-imp-all" class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">All 3</button>
             </div>
           </div>
 
@@ -978,9 +1273,9 @@
               <thead class="text-slate-400 border-b border-slate-800 bg-[#0c121e]">
                 <tr>
                   <th class="py-2.5 px-3">DATE & TIME (UTC)</th>
-                  <th class="py-2.5 px-2.5">CCY</th>
-                  <th class="py-2.5 px-2.5">PILLAR</th>
-                  <th class="py-2.5 px-2.5">IMPACT</th>
+                  <th class="py-2.5 px-2">STATUS</th>
+                  <th class="py-2.5 px-2">CCY</th>
+                  <th class="py-2.5 px-2">IMPACT</th>
                   <th class="py-2.5 px-3">EVENT (CLICK FOR FULL HISTORY)</th>
                   <th class="py-2.5 px-2.5">ACTUAL</th>
                   <th class="py-2.5 px-2.5">FORECAST</th>
@@ -990,19 +1285,36 @@
               </thead>
               <tbody class="divide-y divide-slate-800/70">
                 ${filtered.map((ev, idx) => {
+                  const evTs = ev.timestampUtc ? Date.parse(ev.timestampUtc) : NaN;
+                  const isPassed = Boolean(ev.isPassed) || (!Number.isNaN(evTs) && evTs <= now.getTime());
+                  const st = computeRowStatus(ev.actual, ev.forecast, ev.previous);
                   const folderColor = ev.impact === 'HIGH'
                     ? 'bg-rose-500 text-white'
                     : ev.impact === 'MEDIUM'
                       ? 'bg-amber-500 text-slate-950'
                       : 'bg-yellow-300/80 text-slate-950';
+                  const actualText = ev.actual
+                    ? ev.actual
+                    : (isPassed ? 'Awaiting FF Sync' : 'Upcoming');
+                  const actualCls = st === 'BEAT'
+                    ? 'text-emerald-400 font-bold'
+                    : st === 'MISS'
+                      ? 'text-rose-400 font-bold'
+                      : ev.actual
+                        ? 'text-white font-bold'
+                        : (isPassed ? 'text-amber-300/80 italic' : 'text-slate-500');
                   return `
-                    <tr data-cal-idx="${idx}" class="cal-ev-row cursor-pointer hover:bg-slate-800/60 transition">
+                    <tr data-cal-idx="${idx}" class="cal-ev-row cursor-pointer hover:bg-slate-800/60 transition ${isPassed ? 'bg-slate-900/35' : ''}">
                       <td class="py-2 px-3 text-slate-300 whitespace-nowrap"><span class="text-white font-semibold">${ev.dayLabel}</span> • ${ev.time}</td>
-                      <td class="py-2 px-2.5 font-bold text-blue-300">${ev.currency}</td>
-                      <td class="py-2 px-2.5 text-[10px] text-slate-400">${ev.pillar || 'MACRO'}</td>
-                      <td class="py-2 px-2.5"><span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold ${folderColor}">${ev.impact}</span></td>
+                      <td class="py-2 px-2 whitespace-nowrap">
+                        ${isPassed
+                          ? '<span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700 text-[10px]">RELEASED</span>'
+                          : '<span class="px-1.5 py-0.5 rounded bg-blue-500/15 text-blue-300 border border-blue-500/30 text-[10px]">UPCOMING</span>'}
+                      </td>
+                      <td class="py-2 px-2 font-bold text-blue-300">${ev.currency}</td>
+                      <td class="py-2 px-2"><span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold ${folderColor}">${ev.impact}</span></td>
                       <td class="py-2 px-3 font-semibold text-white">${ev.title}</td>
-                      <td class="py-2 px-2.5 font-bold ${ev.actual ? 'text-emerald-400' : 'text-slate-500'}">${ev.actual || '—'}</td>
+                      <td class="py-2 px-2.5 ${actualCls}">${actualText}</td>
                       <td class="py-2 px-2.5 text-slate-200">${ev.forecast || '—'}</td>
                       <td class="py-2 px-2.5 text-slate-400">${ev.previous || '—'}</td>
                       <td class="py-2 px-2.5 text-blue-400 underline">12M History ↗</td>
@@ -1021,6 +1333,10 @@
           renderCalendarView();
         });
       });
+      document.getElementById('toggle-cal-passed')?.addEventListener('click', () => {
+        state.calShowPassed = !state.calShowPassed;
+        renderCalendarView();
+      });
       document.querySelectorAll('.cal-ccy-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const c = btn.dataset.calCcy;
@@ -1038,9 +1354,13 @@
       });
       document.querySelectorAll('.cal-imp-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          state.calImpact = btn.dataset.calImp;
+          state.calImpacts = toggleImpactSelection(state.calImpacts, btn.dataset.calImp);
           renderCalendarView();
         });
+      });
+      document.getElementById('cal-imp-all')?.addEventListener('click', () => {
+        state.calImpacts = ['HIGH', 'MEDIUM', 'LOW'];
+        renderCalendarView();
       });
       document.getElementById('clear-cal-ccy')?.addEventListener('click', () => {
         state.calSelectedCcys = [];
@@ -1059,7 +1379,7 @@
       const scorecardRows = getCurrencyScorecard(code);
       const filteredScorecard = scorecardRows.filter(r => {
         const pilOk = state.deskPillarFilter === 'ALL' || (r.pillar || '').toUpperCase() === state.deskPillarFilter;
-        const impOk = state.deskImpactFilter === 'ALL' || (r.impact || '').toUpperCase() === state.deskImpactFilter;
+        const impOk = state.deskImpacts.includes((r.impact || 'LOW').toUpperCase());
         return pilOk && impOk;
       });
       const pillarSections = [
@@ -1085,9 +1405,9 @@
           ? 'bg-rose-500/15 text-rose-400 border-rose-500/40'
           : 'bg-amber-500/15 text-amber-300 border-amber-500/40';
       const rb = p.readabilityBrief || {
-        whatCentralBankIsDoing: `${p.bank} is maintaining a ${p.stance} stance with policy rates at ${p.policy.toFixed(2)}% (${p.voteSplit}), balancing inflation control against domestic growth momentum.`,
-        whyItMovesCurrency: `With 10Y yields at ${p.y10.toFixed(2)}% and inflation-adjusted real 10Y yields at ${p.real10y >= 0 ? '+' : ''}${p.real10y.toFixed(2)}%, cross-border capital flows reprice ${code} relative to G8 peers whenever rate expectations shift.`,
-        howDesksTradeIt: `Institutional desks treat ${code} as ${p.bias} (${p.score}/100) and pair it against opposing G8 currencies on the ladder while monitoring ${p.flipRisk}`
+        whatCentralBankIsDoing: `${p.bank} is maintaining a ${p.stance} posture with policy rates at ${p.policy.toFixed(2)}% (${p.voteSplit}). ${p.theRead}`,
+        whyItMovesCurrency: `With nominal 10Y yields at ${p.y10.toFixed(2)}% and inflation-adjusted real 10Y yields at ${p.real10y >= 0 ? '+' : ''}${p.real10y.toFixed(2)}%, cross-border capital flows continuously reprice ${code} relative to G8 peers whenever front-end rate expectations shift. ${p.views?.inflation || ''}`,
+        howDesksTradeIt: `Institutional desks classify ${code} as ${p.bias} (${p.score}/100, ${p.conviction}) and pair it against opposing G8 currencies on the strength ladder while monitoring invalidation risks: ${p.flipRisk}`
       };
       const cot = p.cot || { netContracts: 0, longContracts: 45000, shortContracts: 45000, leveragedFundsNet: 0, assetManagersNet: 0, weeklyChange: 0, percentile52w: 50, signal: 'NEUTRAL', summary: '' };
       const totalGross = Math.max(1, Number(cot.longContracts || 0) + Number(cot.shortContracts || 0));
@@ -1114,6 +1434,10 @@
               <div class="bg-[#0a0f19] border border-slate-800 rounded p-3"><div class="text-[10px] text-slate-400">CPI INFLATION (OECD)</div><div class="text-sm font-bold text-amber-300">${p.cpi.toFixed(1)}%</div></div>
               <div class="bg-[#0a0f19] border border-slate-800 rounded p-3"><div class="text-[10px] text-slate-400">UNEMPLOYMENT (OECD)</div><div class="text-sm font-bold text-slate-200">${p.unemp.toFixed(1)}%</div></div>
             </div>
+            <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3 text-xs text-slate-300 leading-relaxed space-y-1">
+              <div class="text-[10px] font-bold text-emerald-400 mono">MULTI-FACTOR SCORE ATTRIBUTION (${code}: ${p.score}/100)</div>
+              <p>${p.thesisSummary}</p>
+            </div>
           </div>
 
           <div class="lg:col-span-6 bg-[#0e1420] border border-slate-800/90 rounded-lg p-4 space-y-3">
@@ -1136,9 +1460,9 @@
               </div>
               <p class="text-xs text-slate-300 leading-relaxed pt-1 border-t border-slate-800/80">${hd.rationale || ''}</p>
               ${Array.isArray(hd.latestSpeeches) && hd.latestSpeeches.length ? `
-                <div class="pt-1 space-y-1 text-[11px] text-slate-400">
+                <div class="pt-1 space-y-1 text-[11px] text-slate-300">
                   <div class="text-[9px] font-bold text-blue-400 mono">LATEST BANK & GOVERNOR REMARKS:</div>
-                  ${hd.latestSpeeches.slice(0, 2).map(sp => `<div class="truncate">• ${sp}</div>`).join('')}
+                  ${hd.latestSpeeches.map(sp => `<div>• ${sp}</div>`).join('')}
                 </div>
               ` : ''}
             </div>
@@ -1154,7 +1478,7 @@
           </div>
         </div>
 
-        <!-- STRUCTURED PER-CURRENCY ECONOMIC RELEASES TABLE (HIGH, MEDIUM & LOW IMPACT) -->
+        <!-- STRUCTURED PER-CURRENCY ECONOMIC RELEASES TABLE (HIGH, MEDIUM & LOW MULTI-SELECT) -->
         <div class="w-full bg-[#0e1420] border border-blue-500/35 rounded-lg p-4 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
             <div>
@@ -1170,10 +1494,15 @@
 
           <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] mono">
             <div class="flex flex-wrap items-center gap-1.5">
-              <span class="text-slate-400 mr-1">Impact Folder:</span>
-              ${['ALL', 'HIGH', 'MEDIUM', 'LOW'].map(imp => `
-                <button data-desk-imp="${imp}" class="desk-imp-btn px-2.5 py-0.5 rounded border ${state.deskImpactFilter === imp ? 'bg-rose-600 text-white border-rose-400' : 'bg-[#0a0f19] text-slate-300 border-slate-800'}">${imp}</button>
-              `).join('')}
+              <span class="text-slate-400 mr-1">Impact Folder (Multi-Select):</span>
+              ${['HIGH', 'MEDIUM', 'LOW'].map(imp => {
+                const active = state.deskImpacts.includes(imp);
+                const btnCls = active
+                  ? (imp === 'HIGH' ? 'bg-rose-600 text-white border-rose-400' : imp === 'MEDIUM' ? 'bg-amber-500 text-slate-950 border-amber-300 font-bold' : 'bg-yellow-300 text-slate-950 border-yellow-200 font-bold')
+                  : 'bg-[#0a0f19] text-slate-500 border-slate-800';
+                return `<button data-desk-imp="${imp}" class="desk-imp-btn px-2.5 py-0.5 rounded border ${btnCls}">${active ? '✓ ' : ''}${imp}</button>`;
+              }).join('')}
+              <button id="desk-imp-all" class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">All 3</button>
             </div>
             <span class="text-slate-400">Click any indicator row to inspect full 12-month release history</span>
           </div>
@@ -1204,26 +1533,29 @@
                       </thead>
                       <tbody class="divide-y divide-slate-800/70">
                         ${rows.map(r => {
+                          const st = computeRowStatus(r.actual, r.forecast, r.previous);
                           const impCls = r.impact === 'HIGH'
                             ? 'bg-rose-500 text-white'
                             : r.impact === 'MEDIUM'
                               ? 'bg-amber-500 text-slate-950'
                               : 'bg-yellow-300/85 text-slate-950';
-                          const stBadge = r.status === 'BEAT'
+                          const stBadge = st === 'BEAT'
                             ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/40'
-                            : r.status === 'MISS'
+                            : st === 'MISS'
                               ? 'bg-rose-500/15 text-rose-400 border-rose-500/40'
                               : 'bg-slate-800 text-slate-300 border-slate-700';
-                          const stLabel = r.status === 'BEAT'
+                          const stLabel = st === 'BEAT'
                             ? '▲ BEAT (> FCST)'
-                            : r.status === 'MISS'
+                            : st === 'MISS'
                               ? '▼ MISS (< FCST)'
-                              : '• INLINE';
+                              : st === 'INLINE'
+                                ? '• INLINE (= FCST)'
+                                : st;
                           return `
                             <tr data-sc-title="${encodeURIComponent(r.title)}" class="desk-sc-row cursor-pointer hover:bg-slate-800/60 transition">
                               <td class="py-2 px-3"><span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold ${impCls}">${r.impact}</span></td>
                               <td class="py-2 px-3 font-semibold text-white">${r.title}</td>
-                              <td class="py-2 px-3 font-bold ${r.status === 'BEAT' ? 'text-emerald-400' : r.status === 'MISS' ? 'text-rose-400' : 'text-white'}">${r.actual}</td>
+                              <td class="py-2 px-3 font-bold ${st === 'BEAT' ? 'text-emerald-400' : st === 'MISS' ? 'text-rose-400' : 'text-white'}">${r.actual}</td>
                               <td class="py-2 px-3 text-slate-200">${r.forecast}</td>
                               <td class="py-2 px-3 text-slate-400">${r.previous}</td>
                               <td class="py-2 px-3"><span class="px-2 py-0.5 rounded border text-[10px] font-bold ${stBadge}">${stLabel}</span></td>
@@ -1270,7 +1602,7 @@
             </div>
             <div class="bg-[#0a0f19] border border-slate-800 rounded p-3">
               <div class="text-[10px] text-slate-400">LONGS / SHORTS</div>
-              <div class="text-xs font-bold text-slate-200">${longPct}% L / ${shortPct}% S</div>
+              <div class="text-xs font-bold text-slate-200">${longPct}% L / ${shortPct}% S (${Number(cot.longContracts).toLocaleString()} / ${Number(cot.shortContracts).toLocaleString()})</div>
             </div>
             <div class="bg-[#0a0f19] border border-slate-800 rounded p-3">
               <div class="text-[10px] text-slate-400">52W CROWDING INDEX</div>
@@ -1294,9 +1626,9 @@
                 <span>${cot.percentile52w >= 85 ? 'Extreme Long Risk' : cot.percentile52w <= 15 ? 'Short Squeeze Risk' : 'Healthy Positioning Room'}</span>
               </div>
             </div>
-            <div class="lg:col-span-8 bg-[#0a0f19] border border-slate-800 rounded-lg p-3 text-xs text-slate-300 leading-relaxed">
-              <span class="text-[10px] font-bold text-blue-400 mono block mb-1">INSTITUTIONAL COT & TFF FLOW INTERPRETATION (${code})</span>
-              ${cot.summary}
+            <div class="lg:col-span-8 bg-[#0a0f19] border border-slate-800 rounded-lg p-3.5 text-xs text-slate-200 leading-relaxed space-y-1">
+              <span class="text-[10px] font-bold text-blue-400 mono block">INSTITUTIONAL COT & TFF FLOW INTERPRETATION (${code})</span>
+              <p>${cot.summary}</p>
             </div>
           </div>
         </div>
@@ -1306,20 +1638,20 @@
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
             <div>
               <span class="text-xs font-bold text-emerald-400 mono">AI READABILITY BRIEF • PLAIN-ENGLISH DESK TRANSLATION (${code})</span>
-              <span class="block text-[10px] text-slate-400 mono">Zero-Jargon Executive Breakdown: Policy Action, FX Transmission & Execution Playbook</span>
+              <span class="block text-[10px] text-slate-400 mono">Comprehensive Executive Breakdown: Policy Action, FX Transmission & Execution Playbook</span>
             </div>
             <span class="px-2.5 py-0.5 rounded border text-[10px] font-bold mono ${biasBadge(p.bias)}">${code} • ${p.bias} (${p.score}/100)</span>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-            <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3 space-y-1.5">
+            <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3.5 space-y-1.5">
               <div class="text-[10px] font-bold text-blue-400 mono">1. WHAT THE CENTRAL BANK IS DOING</div>
               <p class="text-slate-200 leading-relaxed">${rb.whatCentralBankIsDoing}</p>
             </div>
-            <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3 space-y-1.5">
+            <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3.5 space-y-1.5">
               <div class="text-[10px] font-bold text-amber-300 mono">2. WHY IT MOVES ${code}</div>
               <p class="text-slate-200 leading-relaxed">${rb.whyItMovesCurrency}</p>
             </div>
-            <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3 space-y-1.5">
+            <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3.5 space-y-1.5">
               <div class="text-[10px] font-bold text-emerald-400 mono">3. HOW INSTITUTIONAL DESKS TRADE IT</div>
               <p class="text-slate-200 leading-relaxed">${rb.howDesksTradeIt}</p>
             </div>
@@ -1335,9 +1667,13 @@
       });
       document.querySelectorAll('.desk-imp-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          state.deskImpactFilter = btn.dataset.deskImp;
+          state.deskImpacts = toggleImpactSelection(state.deskImpacts, btn.dataset.deskImp);
           renderDeskView();
         });
+      });
+      document.getElementById('desk-imp-all')?.addEventListener('click', () => {
+        state.deskImpacts = ['HIGH', 'MEDIUM', 'LOW'];
+        renderDeskView();
       });
       document.querySelectorAll('.desk-sc-row').forEach(row => {
         row.addEventListener('click', () => {
@@ -1370,6 +1706,8 @@
       const isBuy = diff >= 0;
       const strongCode = isBuy ? base : quote;
       const weakCode = isBuy ? quote : base;
+      const strong = isBuy ? b : q;
+      const weak = isBuy ? q : b;
       const gate = evaluateInstitutionalGatekeeper(base, quote);
       const y10Spread = Math.round((b.y10 - q.y10) * 100);
       const real10Spread = Math.round((b.real10y - q.real10y) * 100);
@@ -1408,27 +1746,36 @@
             </div>
           </div>
 
+          <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-4 space-y-2 text-xs">
+            <div class="text-[10px] font-bold text-emerald-400 mono">FULL INSTITUTIONAL RATIONALE FOR ${isBuy ? `BUYING ${base}/${quote}` : `SELLING ${base}/${quote}`}</div>
+            <p class="text-slate-200 leading-relaxed">
+              This pair represents a <strong class="text-white">${Math.abs(diff)}-point fundamental divergence</strong> between <strong class="text-emerald-400">${strongCode} (${strong.bank}, ${strong.stance}, ${strong.score}/100)</strong> and <strong class="text-rose-400">${weakCode} (${weak.bank}, ${weak.stance}, ${weak.score}/100)</strong>. On the yield curve, ${strongCode} offers a <strong class="text-white">${gate.policySpreadBps >= 0 ? '+' : ''}${gate.policySpreadBps} bps</strong> policy rate differential, <strong class="text-white">${gate.nomSpreadBps >= 0 ? '+' : ''}${gate.nomSpreadBps} bps</strong> 10Y sovereign bond advantage, and <strong class="text-white">${gate.realSpreadBps >= 0 ? '+' : ''}${gate.realSpreadBps} bps</strong> real inflation-adjusted carry edge over ${weakCode}.
+            </p>
+          </div>
+
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
-            <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3.5 space-y-2">
+            <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-4 space-y-2">
               <div class="flex items-center justify-between">
                 <span class="font-bold text-white mono">${base} — ${b.bank}</span>
                 <span class="px-2 py-0.5 rounded border font-bold mono ${biasBadge(b.bias)}">${b.bias} (${b.score}/100)</span>
               </div>
-              <p class="text-slate-300 leading-relaxed">${b.thesisSummary}</p>
+              <p class="text-slate-200 leading-relaxed">${b.thesisSummary}</p>
+              <p class="text-slate-300 leading-relaxed">${b.theRead}</p>
               <div class="text-[11px] text-slate-400 mono">COT Net: ${Number(bCot.netContracts) >= 0 ? '+' : ''}${Number(bCot.netContracts).toLocaleString()} (${bCot.percentile52w}th pct)</div>
             </div>
-            <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3.5 space-y-2">
+            <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-4 space-y-2">
               <div class="flex items-center justify-between">
                 <span class="font-bold text-white mono">${quote} — ${q.bank}</span>
                 <span class="px-2 py-0.5 rounded border font-bold mono ${biasBadge(q.bias)}">${q.bias} (${q.score}/100)</span>
               </div>
-              <p class="text-slate-300 leading-relaxed">${q.thesisSummary}</p>
+              <p class="text-slate-200 leading-relaxed">${q.thesisSummary}</p>
+              <p class="text-slate-300 leading-relaxed">${q.theRead}</p>
               <div class="text-[11px] text-slate-400 mono">COT Net: ${Number(qCot.netContracts) >= 0 ? '+' : ''}${Number(qCot.netContracts).toLocaleString()} (${qCot.percentile52w}th pct)</div>
             </div>
           </div>
 
           <div class="flex justify-end">
-            <button data-case-b="${base}" data-case-q="${quote}" class="open-pair-case-btn px-3.5 py-1.5 rounded bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold mono">Open Full ${base}/${quote} Institutional Case ↗</button>
+            <button data-case-b="${base}" data-case-q="${quote}" class="open-pair-case-btn px-3.5 py-1.5 rounded bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold mono">Open Full ${base}/${quote} 10-Point Gatekeeper Case ↗</button>
           </div>
         </div>
       `;
@@ -1445,9 +1792,9 @@
     function renderStatementView() {
       const code = state.selected[0] || 'USD';
       const p = getProfile(code);
-      const hd = p.hawkDove || { score: 0.0, label: 'BALANCED / NEUTRAL', rationale: '' };
+      const hd = p.hawkDove || { score: 0.0, label: 'BALANCED / NEUTRAL', rationale: '', latestSpeeches: [] };
       const rb = p.readabilityBrief || {
-        whatCentralBankIsDoing: `${p.bank} is maintaining a ${p.stance} stance with policy rates at ${p.policy.toFixed(2)}% (${p.voteSplit}).`,
+        whatCentralBankIsDoing: `${p.bank} is maintaining a ${p.stance} stance with policy rates at ${p.policy.toFixed(2)}% (${p.voteSplit}). ${p.theRead}`,
         whyItMovesCurrency: `With 10Y yields at ${p.y10.toFixed(2)}% and real 10Y yields at ${p.real10y >= 0 ? '+' : ''}${p.real10y.toFixed(2)}%, cross-border capital flows reprice ${code} against G8 peers.`,
         howDesksTradeIt: `Desks classify ${code} as ${p.bias} (${p.score}/100) and pair it against opposing G8 currencies while monitoring ${p.flipRisk}`
       };
@@ -1456,54 +1803,64 @@
         <div class="bg-[#0e1420] border border-slate-800/90 rounded-lg p-4 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
             <div>
-              <div class="text-[11px] text-blue-400 font-bold mono">CENTRAL BANK MONETARY POLICY STATEMENT & FORWARD GUIDANCE</div>
-              <h2 class="text-lg font-bold text-white mono">${p.bank.toUpperCase()} (${code}) • ${p.stance.toUpperCase()}</h2>
+              <div class="text-[11px] text-blue-400 font-bold mono">CENTRAL BANK MONETARY POLICY STATEMENT & FULL PRESS CONFERENCE DECONSTRUCTION</div>
+              <h2 class="text-lg font-bold text-white mono">${p.bank.toUpperCase()} (${code}) • ${p.stance.toUpperCase()} • NEXT MEETING: ${p.nextMeeting}</h2>
             </div>
             <div class="flex items-center gap-2 mono text-xs">
-              <span class="px-2.5 py-1 rounded bg-[#0a0f19] border border-slate-700 text-slate-300">Rate: <strong class="text-white">${p.policy.toFixed(2)}%</strong> • Speech: <strong class="text-blue-300">${Number(hd.score) >= 0 ? '+' : ''}${Number(hd.score).toFixed(1)}</strong></span>
+              <span class="px-2.5 py-1 rounded bg-[#0a0f19] border border-slate-700 text-slate-300">Policy Rate: <strong class="text-white">${p.policy.toFixed(2)}%</strong> • Vote: <strong class="text-amber-300">${p.voteSplit}</strong> • Speech: <strong class="text-blue-300">${Number(hd.score) >= 0 ? '+' : ''}${Number(hd.score).toFixed(1)}</strong></span>
               <span class="px-2.5 py-1 rounded border font-bold ${biasBadge(p.bias)}">${p.bias}</span>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs bg-[#0a0f19] border border-emerald-500/30 rounded-lg p-3.5">
-            <div class="space-y-1">
-              <div class="text-[10px] font-bold text-blue-400 mono">PLAIN-ENGLISH: POLICY ACTION</div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs bg-[#0a0f19] border border-emerald-500/30 rounded-lg p-4">
+            <div class="space-y-1.5">
+              <div class="text-[10px] font-bold text-blue-400 mono">1. PLAIN-ENGLISH: POLICY ACTION</div>
               <p class="text-slate-200 leading-relaxed">${rb.whatCentralBankIsDoing}</p>
             </div>
-            <div class="space-y-1">
-              <div class="text-[10px] font-bold text-amber-300 mono">PLAIN-ENGLISH: FX IMPACT</div>
+            <div class="space-y-1.5">
+              <div class="text-[10px] font-bold text-amber-300 mono">2. PLAIN-ENGLISH: FX & YIELD IMPACT</div>
               <p class="text-slate-200 leading-relaxed">${rb.whyItMovesCurrency}</p>
             </div>
-            <div class="space-y-1">
-              <div class="text-[10px] font-bold text-emerald-400 mono">PLAIN-ENGLISH: DESK EXECUTION</div>
+            <div class="space-y-1.5">
+              <div class="text-[10px] font-bold text-emerald-400 mono">3. PLAIN-ENGLISH: DESK EXECUTION</div>
               <p class="text-slate-200 leading-relaxed">${rb.howDesksTradeIt}</p>
             </div>
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 text-xs sm:text-sm text-slate-200 leading-relaxed">
             <div class="lg:col-span-7 bg-[#0a0f19] border border-slate-800 rounded-lg p-4 space-y-3">
-              <div class="text-[10px] font-bold text-blue-400 mono">OFFICIAL STATEMENT & PRESS CONFERENCE DECONSTRUCTION</div>
+              <div class="text-[10px] font-bold text-blue-400 mono">COMPLETE OFFICIAL STATEMENT & PRESS CONFERENCE READOUT</div>
               <p>${p.theRead}</p>
+              <p class="text-slate-300">${p.thesisSummary}</p>
               <div class="pt-2 border-t border-slate-800">
-                <div class="text-[10px] font-bold text-amber-300 mono mb-1">WHAT CHANGED VS PRIOR STATEMENT</div>
-                <p class="text-slate-300">${p.whatChanged}</p>
+                <div class="text-[10px] font-bold text-amber-300 mono mb-1">WHAT CHANGED VS PRIOR POLICY STATEMENT (REDLINE ANALYSIS)</div>
+                <p class="text-slate-200">${p.whatChanged}</p>
               </div>
-              ${hd.rationale ? `
-                <div class="pt-2 border-t border-slate-800">
-                  <div class="text-[10px] font-bold text-emerald-400 mono mb-1">GOVERNOR SPEECHES & HAWK-DOVE BREAKDOWN</div>
-                  <p class="text-slate-300">${hd.rationale}</p>
-                </div>
-              ` : ''}
+              <div class="pt-2 border-t border-slate-800">
+                <div class="text-[10px] font-bold text-emerald-400 mono mb-1">GOVERNOR SPEECHES & HAWK-DOVE BREAKDOWN</div>
+                <p class="text-slate-200">${hd.rationale || ''}</p>
+                ${Array.isArray(hd.latestSpeeches) && hd.latestSpeeches.length ? `
+                  <ul class="mt-2 space-y-1 text-xs text-slate-300">
+                    ${hd.latestSpeeches.map(sp => `<li>▸ ${sp}</li>`).join('')}
+                  </ul>
+                ` : ''}
+              </div>
             </div>
 
             <div class="lg:col-span-5 bg-[#0a0f19] border border-slate-800 rounded-lg p-4 space-y-3">
               <div>
-                <div class="text-[10px] font-bold text-emerald-400 mono mb-1">EXACT RATE HIKE / HOLD / CUT TRIGGERS</div>
-                <p class="text-xs text-slate-300 leading-relaxed">${p.rateTriggerGuidance}</p>
+                <div class="text-[10px] font-bold text-emerald-400 mono mb-1">EXACT RATE HIKE / HOLD / CUT REACTION FUNCTION</div>
+                <p class="text-xs text-slate-200 leading-relaxed">${p.rateTriggerGuidance}</p>
               </div>
               <div class="pt-2 border-t border-slate-800">
-                <div class="text-[10px] font-bold text-blue-400 mono mb-1">COMMITTEE DYNAMICS & HAWK-DOVE BALANCE</div>
-                <p class="text-xs text-slate-300 leading-relaxed">${p.committeeDynamics}</p>
+                <div class="text-[10px] font-bold text-blue-400 mono mb-1">COMMITTEE DYNAMICS & HAWK-DOVE VOTE SPLIT</div>
+                <p class="text-xs text-slate-200 leading-relaxed">${p.committeeDynamics}</p>
+              </div>
+              <div class="pt-2 border-t border-slate-800 space-y-1.5">
+                <div class="text-[10px] font-bold text-amber-300 mono">PILLAR-BY-PILLAR CENTRAL BANK ASSESSMENT</div>
+                ${Object.entries(p.views || {}).map(([k, txt]) => `
+                  <div class="text-xs text-slate-300"><strong class="uppercase text-white">${k}:</strong> ${txt}</div>
+                `).join('')}
               </div>
             </div>
           </div>
@@ -1516,7 +1873,7 @@
       const filtered = stories.filter(s => {
         const ccyOk = state.allG8SelectedCcys.length === 0 || state.allG8SelectedCcys.includes(s.currency);
         const catOk = state.allG8Cat === 'ALL' || (s.category || '').toUpperCase() === state.allG8Cat;
-        const impOk = state.allG8Impact === 'ALL' || (s.impact || '').toUpperCase() === state.allG8Impact;
+        const impOk = state.allG8Impacts.includes((s.impact || 'HIGH').toUpperCase());
         return ccyOk && catOk && impOk;
       });
 
@@ -1544,16 +1901,17 @@
               ${state.allG8SelectedCcys.length ? `<button id="clear-wire-ccy" class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">Clear</button>` : ''}
             </div>
             <div class="flex flex-wrap items-center gap-1.5">
-              <span class="text-slate-400 mr-1">Impact:</span>
-              ${['ALL', 'HIGH', 'MEDIUM'].map(imp => `
-                <button data-wire-imp="${imp}" class="wire-imp-btn px-2 py-0.5 rounded border ${state.allG8Impact === imp ? 'bg-blue-600 text-white border-blue-400' : 'bg-[#0a0f19] text-slate-400 border-slate-800'}">${imp}</button>
-              `).join('')}
+              <span class="text-slate-400 mr-1">Impact (Multi-Select):</span>
+              ${['HIGH', 'MEDIUM', 'LOW'].map(imp => {
+                const active = state.allG8Impacts.includes(imp);
+                return `<button data-wire-imp="${imp}" class="wire-imp-btn px-2.5 py-0.5 rounded border ${active ? 'bg-blue-600 text-white border-blue-400' : 'bg-[#0a0f19] text-slate-400 border-slate-800'}">${active ? '✓ ' : ''}${imp}</button>`;
+              }).join('')}
             </div>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             ${filtered.map((s, i) => `
-              <div data-story-idx="${i}" class="story-card-btn cursor-pointer bg-[#0a0f19] border border-slate-800 hover:border-blue-500/50 rounded-lg p-3.5 space-y-2 transition">
+              <div data-story-idx="${i}" class="story-card-btn cursor-pointer bg-[#0a0f19] border border-slate-800 hover:border-blue-500/50 rounded-lg p-4 space-y-3 transition">
                 <div class="flex items-center justify-between gap-2 text-[10px] mono">
                   <div class="flex items-center gap-1.5">
                     <span class="px-2 py-0.5 rounded border font-bold ${biasBadge(s.dir)}">${s.currency} ${s.dir}</span>
@@ -1562,8 +1920,13 @@
                   </div>
                   <span class="text-slate-400">${s.source} • ${s.timeAgo}</span>
                 </div>
-                <h3 class="text-xs sm:text-sm font-bold text-white leading-snug">${s.title}</h3>
-                <p class="text-xs text-slate-400 line-clamp-2">${s.summaryEn}</p>
+                <h3 class="text-sm sm:text-base font-bold text-white leading-snug">${s.title}</h3>
+                <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${s.summaryEn}</p>
+                <div class="pt-2 border-t border-slate-800/80 space-y-1.5 text-xs text-slate-300">
+                  <div class="text-[10px] font-bold text-emerald-400 mono">COMPREHENSIVE KEY TAKEAWAYS & FX TRANSMISSION:</div>
+                  ${(s.keyTakeaways || []).map(k => `<div class="leading-relaxed">▸ ${k}</div>`).join('')}
+                </div>
+                <div class="text-[10px] text-blue-400 font-bold mono pt-1">Click to read full institutional breakdown & original source ↗</div>
               </div>
             `).join('')}
           </div>
@@ -1587,7 +1950,7 @@
       });
       document.querySelectorAll('.wire-imp-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          state.allG8Impact = btn.dataset.wireImp;
+          state.allG8Impacts = toggleImpactSelection(state.allG8Impacts, btn.dataset.wireImp);
           renderAllG8View();
         });
       });
@@ -1608,17 +1971,18 @@
       const riskOffPct = 100 - riskOnPct;
       const ai = ca.aiAnalysis || {
         whyHeadline: `${ca.regime} Regime Dominates Global Cross-Asset Flows (${riskOffPct}% Risk-Off / ${riskOnPct}% Risk-On)`,
-        executiveWhy: `Global macro markets are operating under a ${ca.regime} posture as CBOE VIX holds at ${ca.vix.toFixed(2)} against VIX 3M at ${ca.vix3m.toFixed(2)}, while US High-Yield credit spreads sit at ${ca.hySpreadBps} bps and crude oil trades near $${ca.wtiOil.toFixed(2)}.`,
-        volatilityChannel: `CBOE VIX at ${ca.vix.toFixed(2)} and VIX 3M at ${ca.vix3m.toFixed(2)} keep systematic volatility-targeting funds defensive.`,
-        creditAndLiquidityChannel: `S&P 500 at ${ca.sp500.toFixed(1)} and High-Yield spreads at ${ca.hySpreadBps} bps signal selective risk appetite.`,
-        commoditiesAndGeopolitics: `WTI Crude Oil at $${ca.wtiOil.toFixed(2)} and Gold Spot at $${ca.goldSpot.toFixed(1)} reflect ongoing hedging.`,
-        fxRotationPlaybook: `In a ${ca.regime} regime, institutional capital rotates into USD and CHF while trimming cyclical exposure in AUD, NZD, and EUR.`,
+        executiveWhy: `Global macro and foreign exchange markets are operating under a ${ca.regime} regime as CBOE VIX holds at ${ca.vix.toFixed(2)} against VIX 3M at ${ca.vix3m.toFixed(2)} (term spread ${ca.vixTermSpread.toFixed(2)}), while US High-Yield credit spreads sit at ${ca.hySpreadBps} bps and WTI crude oil trades near $${ca.wtiOil.toFixed(2)}/bbl. Under this volatility backdrop, institutional systematic funds reduce gross leverage in high-beta cyclical currencies (AUD, NZD, EUR) and rotate capital into defensive liquidity and real-yield anchors (USD, CHF).`,
+        volatilityChannel: `CBOE VIX spot at ${ca.vix.toFixed(2)} sits above the institutional 19.0 risk-threshold, forcing volatility-targeting portfolios and CTA trend models to trim equity beta and high-beta FX carry exposure. The VIX–VIX3M term structure spread (${ca.vixTermSpread.toFixed(2)}) reflects persistent near-term event hedging demand ahead of G8 central bank decisions and inflation releases.`,
+        creditAndLiquidityChannel: `S&P 500 trading at ${ca.sp500.toFixed(1)} (${ca.sp500ChgPct >= 0 ? '+' : ''}${ca.sp500ChgPct}%) alongside US High-Yield corporate credit spreads at ${ca.hySpreadBps} bps signals cautious institutional risk appetite. Wider credit spreads tighten global dollar funding liquidity, reinforcing structural demand for USD and CHF over deficit-financed currencies.`,
+        commoditiesAndGeopolitics: `WTI Crude Oil at $${ca.wtiOil.toFixed(2)}/bbl and Gold Spot at $${ca.goldSpot.toFixed(1)}/oz confirm active geopolitical and inflation tail-risk hedging. Elevated energy prices act as a terms-of-trade tax on net energy importers (EUR, JPY) while cushioning net energy exporters (CAD, USD).`,
+        fxRotationPlaybook: `In a ${ca.regime} regime (VIX ${ca.vix.toFixed(1)}), institutional FX desks favor long USD and CHF positions against cyclical laggards (EUR, NZD, AUD). Note that JPY remains a conditional funding short while VIX stays below 25.0 due to its -334 bps 10Y yield gap vs US Treasuries, but would experience violent short-covering if VIX spikes above 25.0.`,
         allDrivers: [
-          `CBOE VIX spot at ${ca.vix.toFixed(2)} remains elevated above 18.0.`,
-          `US High-Yield credit spreads at ${ca.hySpreadBps} bps restrain leverage expansion.`,
-          `Gold Spot holding firm at $${ca.goldSpot.toFixed(1)} confirms geopolitical hedging.`
+          `CBOE VIX spot at ${ca.vix.toFixed(2)} remains elevated above the 19.0 Risk-Off threshold.`,
+          `US High-Yield credit spreads at ${ca.hySpreadBps} bps restrain systematic leverage expansion.`,
+          `Gold Spot holding near $${ca.goldSpot.toFixed(1)}/oz confirms persistent sovereign and institutional hedging.`,
+          `WTI Crude Oil at $${ca.wtiOil.toFixed(2)}/bbl creates sharp terms-of-trade divergence between CAD/USD and EUR/JPY.`
         ],
-        regimeFlipTriggers: `A sustained drop in CBOE VIX below 16.5 alongside High-Yield spreads compressing below 300 bps would shift the desk to RISK-ON.`
+        regimeFlipTriggers: `A sustained compression in CBOE VIX below 16.5 alongside VIX–VIX3M contango steepening below -2.0 and US High-Yield spreads tightening under 300 bps would shift the terminal back to RISK-ON, triggering rotation into AUD, NZD, and GBP.`
       };
 
       document.getElementById('view-risk').innerHTML = `
@@ -1646,6 +2010,26 @@
             <div class="text-[10px] font-bold text-blue-400 mono">EXECUTIVE RISK SENTIMENT SYNTHESIS</div>
             <p>${ai.executiveWhy}</p>
           </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs">
+            <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-4 space-y-1.5">
+              <div class="text-[10px] font-bold text-rose-400 mono">1. VOLATILITY & VIX TERM STRUCTURE CHANNEL</div>
+              <p class="text-slate-200 leading-relaxed">${ai.volatilityChannel}</p>
+            </div>
+            <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-4 space-y-1.5">
+              <div class="text-[10px] font-bold text-amber-300 mono">2. CREDIT SPREADS & DOLLAR LIQUIDITY CHANNEL</div>
+              <p class="text-slate-200 leading-relaxed">${ai.creditAndLiquidityChannel}</p>
+            </div>
+            <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-4 space-y-1.5">
+              <div class="text-[10px] font-bold text-blue-400 mono">3. COMMODITIES & GEOPOLITICAL TERMS OF TRADE</div>
+              <p class="text-slate-200 leading-relaxed">${ai.commoditiesAndGeopolitics}</p>
+            </div>
+            <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-4 space-y-1.5">
+              <div class="text-[10px] font-bold text-emerald-400 mono">4. G8 FX ROTATION PLAYBOOK & REGIME FLIP TRIGGERS</div>
+              <p class="text-slate-200 leading-relaxed">${ai.fxRotationPlaybook}</p>
+              <p class="text-slate-300 leading-relaxed pt-1 border-t border-slate-800"><strong class="text-amber-300">Flip Trigger:</strong> ${ai.regimeFlipTriggers}</p>
+            </div>
+          </div>
         </div>
       `;
     }
@@ -1653,19 +2037,13 @@
     function renderTradeView() {
       const fxRates = state.liveData?.fxRates || {};
       const ca = getCrossAsset();
-      const playbook = ca.aiAnalysis?.weeklyPlaybook || {
-        theme: `Institutional FX desks are prioritizing wide real-yield differentials and central bank policy divergence under a ${ca.regime} cross-asset backdrop (VIX ${ca.vix.toFixed(1)}).`,
-        eventRisks: [
-          'US CPI & FOMC rate path repricing across front-end Treasury yields.',
-          'ECB & BoE policy divergence and Eurozone manufacturing PMI releases.'
-        ]
-      };
 
       const pairsPool = STANDARD_G8_PAIRS.map(([baseCode, quoteCode]) => {
         const b = getProfile(baseCode);
         const q = getProfile(quoteCode);
         const diff = b.score - q.score;
         const isLong = diff >= 0;
+        const gate = evaluateInstitutionalGatekeeper(baseCode, quoteCode);
         return {
           pair: `${baseCode}/${quoteCode}`,
           base: baseCode,
@@ -1676,13 +2054,13 @@
           strong: isLong ? b : q,
           weak: isLong ? q : b,
           strongCode: isLong ? baseCode : quoteCode,
-          weakCode: isLong ? quoteCode : baseCode
+          weakCode: isLong ? quoteCode : baseCode,
+          gate
         };
       });
-      pairsPool.sort((a, b) => b.absDiff - a.absDiff);
+      pairsPool.sort((a, b) => (b.absDiff + b.gate.passed * 2) - (a.absDiff + a.gate.passed * 2));
       const topCalls = pairsPool.slice(0, 3);
       const feat = topCalls[0];
-      const featGate = evaluateInstitutionalGatekeeper(feat.base, feat.quote);
 
       const all28Screener = STANDARD_G8_PAIRS.map(([bCode, qCode]) => {
         const bp = getProfile(bCode);
@@ -1694,7 +2072,7 @@
         const fxInfo = fxRates[`${bCode}/${qCode}`];
         let sig = 'CLEAN TREND';
         if (bp.bias === qp.bias && (bp.bias === 'BULLISH' || bp.bias === 'BEARISH')) sig = 'CHOP / AVOID';
-        else if (gCheck.passed >= 6 && Math.abs(scDiff) >= 34) sig = 'A+ PRIME';
+        else if (gCheck.passed >= 8 && Math.abs(scDiff) >= 34) sig = 'A+ PRIME';
         else if (Math.abs(scDiff) < 16) sig = 'RANGE / LOW EDGE';
         return {
           pair: `${bCode}/${qCode}`,
@@ -1716,16 +2094,58 @@
         <div class="bg-[#0e1420] border border-slate-800/90 rounded-lg p-4 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
             <div>
-              <div class="text-[11px] text-emerald-400 font-bold mono">INSTITUTIONAL G8 CONVICTION PLAYBOOK</div>
-              <h2 class="text-lg font-bold text-white mono">WHAT WE TRADE TODAY • TOP DIVERGENCE CALLS</h2>
+              <div class="text-[11px] text-emerald-400 font-bold mono">DYNAMIC INSTITUTIONAL G8 CONVICTION PLAYBOOK (AUTO-UPDATED EVERY 15M)</div>
+              <h2 class="text-lg font-bold text-white mono">WHAT WE TRADE TODAY • TOP 3 DIVERGENCE CALLS (${ca.regime} REGIME)</h2>
             </div>
-            <span class="px-2.5 py-1 rounded bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 text-xs font-bold mono">${featGate.verdict}</span>
+            <span class="px-2.5 py-1 rounded bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 text-xs font-bold mono">${feat.gate.verdict} (${feat.gate.passed}/${feat.gate.total})</span>
+          </div>
+
+          <!-- TOP 3 CONVICTION CALLS WITH FULL INSTITUTIONAL REASONS -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            ${topCalls.map((call, idx) => {
+              const fxSpot = fxRates[call.pair]?.spot || 'Live ECB';
+              return `
+                <div class="bg-[#0a0f19] border ${idx === 0 ? 'border-emerald-500/50' : 'border-slate-800'} rounded-xl p-4 space-y-3 flex flex-col justify-between">
+                  <div class="space-y-2.5">
+                    <div class="flex items-center justify-between gap-2 mono">
+                      <span class="px-2 py-0.5 rounded bg-blue-600/20 text-blue-300 border border-blue-500/40 text-[10px] font-bold">RANK #${idx + 1} CONVICTION</span>
+                      <span class="px-2 py-0.5 rounded border text-[10px] font-bold ${call.gate.verdictBadge}">GATEKEEPER ${call.gate.passed}/${call.gate.total}</span>
+                    </div>
+                    <div class="flex items-baseline justify-between mono">
+                      <h3 class="text-base font-bold text-white">${call.dir}</h3>
+                      <span class="text-xs text-slate-400">Spot: ${fxSpot}</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-1.5 text-center mono text-[11px] bg-[#0e1420] p-2 rounded border border-slate-800">
+                      <div><span class="text-[9px] text-slate-400 block">SPREAD</span><strong class="text-emerald-400">+${call.absDiff} pts</strong></div>
+                      <div><span class="text-[9px] text-slate-400 block">10Y YIELD</span><strong class="text-blue-300">${call.gate.nomSpreadBps >= 0 ? '+' : ''}${call.gate.nomSpreadBps} bps</strong></div>
+                      <div><span class="text-[9px] text-slate-400 block">REAL CARRY</span><strong class="text-amber-300">${call.gate.realSpreadBps >= 0 ? '+' : ''}${call.gate.realSpreadBps} bps</strong></div>
+                    </div>
+                    <p class="text-xs text-slate-200 leading-relaxed">
+                      <strong>Core Divergence:</strong> Long <strong class="text-emerald-400">${call.strongCode}</strong> (${call.strong.bank}, ${call.strong.stance}, ${call.strong.score}/100) vs Short <strong class="text-rose-400">${call.weakCode}</strong> (${call.weak.bank}, ${call.weak.stance}, ${call.weak.score}/100).
+                    </p>
+                    <div class="space-y-1.5 text-xs text-slate-300 border-t border-slate-800 pt-2">
+                      <div class="text-[10px] font-bold text-emerald-400 mono">ALL INSTITUTIONAL REASONS TO EXECUTE:</div>
+                      <ul class="space-y-1">
+                        <li>▸ <strong>Monetary Policy Gap:</strong> ${call.strongCode} (${call.strong.policy.toFixed(2)}%, ${call.strong.stance}) vs ${call.weakCode} (${call.weak.policy.toFixed(2)}%, ${call.weak.stance}) creates a ${call.gate.policySpreadBps >= 0 ? '+' : ''}${call.gate.policySpreadBps} bps rate edge.</li>
+                        <li>▸ <strong>Real Yield & Bond Flows:</strong> ${call.strongCode} real 10Y yield (${call.strong.real10y >= 0 ? '+' : ''}${call.strong.real10y.toFixed(2)}%) beats ${call.weakCode} (${call.weak.real10y >= 0 ? '+' : ''}${call.weak.real10y.toFixed(2)}%) by ${call.gate.realSpreadBps >= 0 ? '+' : ''}${call.gate.realSpreadBps} bps.</li>
+                        <li>▸ <strong>Macro & Labor Strength:</strong> ${(call.strong.reasons || [])[0] || call.strong.thesisSummary}</li>
+                        <li>▸ <strong>Short Leg Weakness:</strong> ${(call.weak.reasons || [])[0] || call.weak.thesisSummary}</li>
+                        <li>▸ <strong>Risk Regime Fit:</strong> Aligned with current ${ca.regime} backdrop (CBOE VIX ${ca.vix.toFixed(1)}).</li>
+                      </ul>
+                    </div>
+                  </div>
+                  <button data-case-b="${call.base}" data-case-q="${call.quote}" class="open-pair-case-btn w-full py-2 rounded bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold mono transition">
+                    Inspect Full ${call.pair} 10-Point Gatekeeper ↗
+                  </button>
+                </div>
+              `;
+            }).join('')}
           </div>
 
           <div class="bg-[#0a0f19] border border-slate-800 rounded-xl p-4 space-y-3 overflow-x-auto">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="text-xs font-bold text-blue-400 mono">ALL 28 G8 PAIRS SCREENER MATRIX</div>
-              <span class="text-[10px] text-slate-400 mono">Click any pair row for full checklist</span>
+              <span class="text-[10px] text-slate-400 mono">Click any pair row for full 10-point institutional checklist</span>
             </div>
             <table class="w-full text-left text-xs mono">
               <thead class="text-slate-400 border-b border-slate-800">
@@ -1783,42 +2203,44 @@
       const p = getProfile(code);
 
       container.innerHTML = `
-        <div class="lg:col-span-12 bg-[#0e1420] border border-slate-800/90 rounded-lg p-4 space-y-4">
+        <div class="lg:col-span-12 bg-[#0e1420] border border-slate-800/90 rounded-lg p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
             <div>
-              <div class="text-[11px] text-blue-400 font-bold mono">FULL INSTITUTIONAL FUNDAMENTAL DOSSIER • ${p.bank.toUpperCase()}</div>
-              <h3 class="text-base sm:text-lg font-bold text-white">${p.thesisHeadline}</h3>
+              <div class="text-[11px] text-blue-400 font-bold mono">FULL INSTITUTIONAL FUNDAMENTAL DOSSIER • ${p.bank.toUpperCase()} (${code})</div>
+              <h3 class="text-base sm:text-xl font-bold text-white">${p.thesisHeadline}</h3>
             </div>
-            <span class="px-2.5 py-1 rounded border text-xs font-bold mono ${biasBadge(p.bias)}">${code} • ${p.bias} (${p.score}/100)</span>
+            <span class="px-3 py-1 rounded border text-xs font-bold mono ${biasBadge(p.bias)}">${code} • ${p.bias} (${p.score}/100 • ${p.conviction})</span>
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 text-xs sm:text-sm text-slate-200 leading-relaxed">
             <div class="lg:col-span-7 bg-[#0a0f19] border border-slate-800 rounded-lg p-4 space-y-3">
-              <div class="text-[10px] font-bold text-blue-400 mono">EXECUTIVE MACRO THESIS & CENTRAL BANK STATEMENT READ</div>
-              <p>${p.thesisSummary}</p>
+              <div class="text-[10px] font-bold text-blue-400 mono">EXECUTIVE MACRO THESIS, CENTRAL BANK STATEMENT READ & FORWARD GUIDANCE</div>
+              <p class="text-slate-100 font-medium">${p.thesisSummary}</p>
               <p>${p.theRead}</p>
-              <p class="text-slate-300"><strong class="text-amber-300">Policy Shift & What Changed:</strong> ${p.whatChanged}</p>
-              <p class="text-slate-300"><strong class="text-emerald-300">Rate Hike vs Rate Cut Triggers:</strong> ${p.rateTriggerGuidance}</p>
-              <p class="text-slate-300"><strong class="text-blue-300">Committee Dynamics:</strong> ${p.committeeDynamics}</p>
+              <div class="pt-2 border-t border-slate-800 space-y-2">
+                <p class="text-slate-200"><strong class="text-amber-300">Policy Shift & What Changed vs Prior Meeting:</strong> ${p.whatChanged}</p>
+                <p class="text-slate-200"><strong class="text-emerald-300">Exact Rate Hike / Hold / Cut Reaction Function:</strong> ${p.rateTriggerGuidance}</p>
+                <p class="text-slate-200"><strong class="text-blue-300">Committee Dynamics & Vote Split (${p.voteSplit}):</strong> ${p.committeeDynamics}</p>
+              </div>
             </div>
 
             <div class="lg:col-span-5 bg-[#0a0f19] border border-slate-800 rounded-lg p-4 space-y-3">
-              <div class="text-[10px] font-bold text-emerald-400 mono">INSTITUTIONAL MACRO DRIVERS & INVALIDATION RISK</div>
-              <ul class="space-y-2 text-xs text-slate-300">
+              <div class="text-[10px] font-bold text-emerald-400 mono">KEY INSTITUTIONAL MACRO DRIVERS & CAPITAL FLOW CATALYSTS</div>
+              <ul class="space-y-2.5 text-xs sm:text-sm text-slate-200">
                 ${p.reasons.map(r => `<li class="flex items-start gap-2"><span class="text-emerald-400 mt-0.5">▸</span><span>${r}</span></li>`).join('')}
               </ul>
-              <div class="pt-2 border-t border-slate-800 text-xs">
-                <span class="text-[10px] font-bold text-rose-400 mono block mb-1">INVALIDATION / FLIP RISK</span>
-                <p class="text-slate-300">${p.flipRisk}</p>
+              <div class="pt-3 border-t border-slate-800 text-xs sm:text-sm">
+                <span class="text-[10px] font-bold text-rose-400 mono block mb-1">INVALIDATION / THESIS FLIP RISK</span>
+                <p class="text-slate-200">${p.flipRisk}</p>
               </div>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs sm:text-sm">
             ${Object.entries(p.views || {}).map(([k, txt]) => `
-              <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3 space-y-1">
-                <div class="text-[10px] font-bold uppercase text-blue-400 mono">${k} PILLAR</div>
-                <p class="text-slate-300 leading-relaxed">${txt}</p>
+              <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-4 space-y-2">
+                <div class="text-[11px] font-bold uppercase text-blue-400 mono border-b border-slate-800 pb-1">${k} PILLAR INSTITUTIONAL DEEP-DIVE</div>
+                <p class="text-slate-200 leading-relaxed">${txt}</p>
               </div>
             `).join('')}
           </div>
