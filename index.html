@@ -648,8 +648,9 @@
         currencyImpacts: [{ code: 'USD', dir: 'BULLISH' }, { code: 'EUR', dir: 'BEARISH' }],
         summaryEn: 'Multiple Federal Reserve policymakers emphasized that resilient US economic growth and sticky core services inflation warrant holding the policy rate steady rather than rushing into further rate reductions.',
         keyTakeaways: [
-          'US 10Y Treasury yields firmed near 4.96%, widening the rate advantage over EUR and JPY.',
-          'Reinforces the Hawkish Hold stance and supports long USD positioning.'
+          'Headline (Federal Reserve Press): Fed Officials Signal Patience on Rate Cuts as Core Services Inflation Remains Sticky.',
+          'Report Detail: Multiple Federal Reserve policymakers emphasized that resilient US economic growth and sticky core services inflation warrant holding the policy rate steady rather than rushing into further rate reductions.',
+          'Currency Direction (USD BULLISH): Reinforces the Hawkish Hold stance and supports long USD positioning.'
         ],
         url: 'https://www.federalreserve.gov/'
       },
@@ -663,8 +664,9 @@
         currencyImpacts: [{ code: 'CHF', dir: 'BULLISH' }, { code: 'EUR', dir: 'BEARISH' }],
         summaryEn: 'The Swiss National Bank maintained its policy rate at 0.00%, signaling limited room for additional cuts while safe-haven flows into CHF accelerated.',
         keyTakeaways: [
-          'SNB at zero lower bound contrasts with dovish ECB policy.',
-          'Switzerland current account surplus underpins structural EUR/CHF downside.'
+          'Headline (Swiss National Bank): SNB Holds Policy Rate at 0.00% Zero-Bound Floor as Safe-Haven Demand Lifts CHF.',
+          'Report Detail: The Swiss National Bank maintained its policy rate at 0.00%, signaling limited room for additional cuts while safe-haven flows into CHF accelerated.',
+          'Currency Direction (CHF BULLISH): SNB at zero lower bound contrasts with dovish ECB policy.'
         ],
         url: 'https://www.snb.ch/'
       },
@@ -678,8 +680,9 @@
         currencyImpacts: [{ code: 'EUR', dir: 'BEARISH' }, { code: 'USD', dir: 'BULLISH' }],
         summaryEn: 'ECB policymakers emphasized downside Eurozone growth risks as German factory orders and PMI remained in contraction.',
         keyTakeaways: [
-          'German 10Y Bund yields remain -222 bps below US 10Y Treasuries.',
-          'Maintains structural bearish bias on EUR/USD and EUR/CHF.'
+          'Headline (European Central Bank): ECB Signals Accommodative Policy as German Manufacturing Contracts.',
+          'Report Detail: ECB policymakers emphasized downside Eurozone growth risks as German factory orders and PMI remained in contraction.',
+          'Currency Direction (EUR BEARISH): Maintains structural bearish bias on EUR/USD and EUR/CHF.'
         ],
         url: 'https://www.ecb.europa.eu/'
       },
@@ -693,8 +696,9 @@
         currencyImpacts: [{ code: 'CAD', dir: 'BULLISH' }, { code: 'JPY', dir: 'BEARISH' }],
         summaryEn: 'Elevated shipping risk premiums support crude oil prices, bolstering Canadian terms of trade while pressuring net energy importers JPY and EUR.',
         keyTakeaways: [
-          'Supports CAD/JPY upside and cushions CAD against broad Risk-Off pressure.',
-          'Keeps CBOE VIX elevated.'
+          'Headline (Macro Wire): Geopolitical Shipping Risk Premiums Keep Crude Oil Elevated.',
+          'Report Detail: Elevated shipping risk premiums support crude oil prices, bolstering Canadian terms of trade while pressuring net energy importers JPY and EUR.',
+          'Currency Direction (CAD BULLISH): Supports CAD/JPY upside and cushions CAD terms of trade.'
         ],
         url: 'https://www.eia.gov/'
       }
@@ -776,6 +780,33 @@
       return hrs < 24 ? `${hrs}h ago` : `${Math.floor(hrs / 24)}d ago`;
     }
 
+    function buildStrictNewsTakeaways(story, primaryCcy) {
+      const title = (story.title || '').trim();
+      const source = (story.source || 'News Wire').trim();
+      const dir = (story.dir || 'BULLISH').toUpperCase();
+      const cat = (story.category || 'MACRO').toUpperCase();
+      let cleanBody = (story.summaryEn || '').replace(/\s+/g, ' ').trim();
+      if (title && cleanBody.toLowerCase().startsWith(title.toLowerCase().slice(0, 40))) {
+        cleanBody = cleanBody.slice(title.length).replace(/^[\s\-—:.]+/, '').trim();
+      }
+      const sentences = cleanBody
+        .split(/(?<=[.!?])\s+/)
+        .map(x => x.trim())
+        .filter(x => x.length > 20 && x.toLowerCase() !== title.toLowerCase() && !/CBOE VIX|High-Yield credit|Gatekeeper|Institutional desk wire report/i.test(x));
+
+      const out = [`Headline (${source}): ${title}`];
+      if (sentences[0]) {
+        out.push(`Report Detail: ${sentences[0]}`);
+      }
+      if (sentences[1]) {
+        out.push(`Additional Context: ${sentences[1]}`);
+      } else {
+        out.push(`Catalyst Scope: ${cat} release directly affecting ${primaryCcy} rate expectations and FX pricing.`);
+      }
+      out.push(`Currency Implication (${primaryCcy} ${dir}): Shifts short-term directional momentum and policy pricing for ${primaryCcy}.`);
+      return out;
+    }
+
     function getStories() {
       const live = state.liveData?.stories;
       const rawList = Array.isArray(live) && live.length ? live : FALLBACK_STORIES;
@@ -788,19 +819,18 @@
             : 'LOW';
         const finalImp = (s.impact || inferredImp).toUpperCase();
         const primaryCcy = (s.currency || 'USD').toUpperCase();
-        const defaultExtendedSummary = `${s.summaryEn || s.title} Institutional fixed-income and FX desks are actively repricing front-end Overnight Index Swaps (OIS) and sovereign yield spreads for ${primaryCcy} following this development. When official central bank communication, macroeconomic releases, or geopolitical supply shocks alter the expected terminal rate path, cross-currency capital flows rapidly adjust across G8 pairs, impacting both spot momentum and implied volatility.`;
-        const baseTakeaways = Array.isArray(s.keyTakeaways) && s.keyTakeaways.length ? s.keyTakeaways : [];
-        const extendedTakeaways = baseTakeaways.length >= 4 ? baseTakeaways : [
-          ...baseTakeaways,
-          `Primary FX Transmission (${primaryCcy} ${s.dir || 'BULLISH'}): Reprices front-end OIS swap curves and sovereign yield differentials for ${primaryCcy} over the next 3 to 6 meetings.`,
-          `Cross-Asset & Liquidity Spillover: Institutional macro funds monitor CBOE VIX and High-Yield credit spreads to confirm whether ${primaryCcy} moves represent durable fundamental divergence or temporary positioning noise.`,
-          `Execution & Pair Selection: Pair ${primaryCcy} against a G8 counterpart with an opposing central bank stance and confirm Gatekeeper alignment before deploying full risk.`
-        ];
+        const rawSummary = (s.summaryEn || s.title || '').trim();
+        const filteredExisting = Array.isArray(s.keyTakeaways)
+          ? s.keyTakeaways.filter(k => !/CBOE VIX|High-Yield credit|Gatekeeper|cross-asset/i.test(k))
+          : [];
+        const newsSpecificTakeaways = filteredExisting.length >= 3
+          ? filteredExisting
+          : buildStrictNewsTakeaways(s, primaryCcy);
         return {
           ...s,
           currency: primaryCcy,
-          summaryEn: defaultExtendedSummary,
-          keyTakeaways: extendedTakeaways,
+          summaryEn: rawSummary,
+          keyTakeaways: newsSpecificTakeaways,
           timeAgo: formatDynamicTimeAgo(s.publishedAt, idx),
           impact: finalImp
         };
@@ -862,7 +892,7 @@
           <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${story.summaryEn || story.title}</p>
         </div>
         <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3.5 space-y-2">
-          <div class="text-[10px] font-bold text-emerald-400 mono">INSTITUTIONAL KEY TAKEAWAYS</div>
+          <div class="text-[10px] font-bold text-emerald-400 mono">KEY TAKEAWAYS FROM THIS STORY</div>
           <ul class="space-y-1.5 text-xs text-slate-300">
             ${kts.map(k => `<li class="flex items-start gap-2"><span class="text-emerald-400">▸</span><span>${k}</span></li>`).join('')}
           </ul>
@@ -1843,6 +1873,10 @@
           renderAllG8View();
         }
       }, 60000);
+
+      setInterval(() => {
+        loadLiveFeed();
+      }, 5 * 60 * 1000);
 
       render();
       loadLiveFeed();
