@@ -785,26 +785,22 @@
       const source = (story.source || 'News Wire').trim();
       const dir = (story.dir || 'BULLISH').toUpperCase();
       const cat = (story.category || 'MACRO').toUpperCase();
-      let cleanBody = (story.summaryEn || '').replace(/\s+/g, ' ').trim();
-      if (title && cleanBody.toLowerCase().startsWith(title.toLowerCase().slice(0, 40))) {
-        cleanBody = cleanBody.slice(title.length).replace(/^[\s\-—:.]+/, '').trim();
-      }
-      const sentences = cleanBody
+      const fullRaw = (story.fullArticleText || story.summaryEn || '').replace(/\s+/g, ' ').trim();
+      const sentences = fullRaw
         .split(/(?<=[.!?])\s+/)
         .map(x => x.trim())
-        .filter(x => x.length > 20 && x.toLowerCase() !== title.toLowerCase() && !/CBOE VIX|High-Yield credit|Gatekeeper|Institutional desk wire report/i.test(x));
+        .filter(x => x.length > 25 && x.toLowerCase() !== title.toLower() && !/CBOE VIX|High-Yield credit|Gatekeeper/i.test(x));
 
-      const out = [`Headline (${source}): ${title}`];
-      if (sentences[0]) {
-        out.push(`Report Detail: ${sentences[0]}`);
+      const shortSummary = sentences[0]
+        ? (sentences[0].length > 220 ? `${sentences[0].slice(0, 217)}...` : sentences[0])
+        : `${source} reported: ${title}.`;
+
+      const takeaways = sentences.slice(1, 5);
+      if (takeaways.length < 2) {
+        takeaways.push(`Headline Catalyst (${source}): ${title}.`);
+        takeaways.push(`FX Market Impact (${primaryCcy} ${dir}): ${cat} development shaping ${primaryCcy} rate expectations.`);
       }
-      if (sentences[1]) {
-        out.push(`Additional Context: ${sentences[1]}`);
-      } else {
-        out.push(`Catalyst Scope: ${cat} release directly affecting ${primaryCcy} rate expectations and FX pricing.`);
-      }
-      out.push(`Currency Implication (${primaryCcy} ${dir}): Shifts short-term directional momentum and policy pricing for ${primaryCcy}.`);
-      return out;
+      return { shortSummary, takeaways };
     }
 
     function getStories() {
@@ -819,17 +815,20 @@
             : 'LOW';
         const finalImp = (s.impact || inferredImp).toUpperCase();
         const primaryCcy = (s.currency || 'USD').toUpperCase();
-        const rawSummary = (s.summaryEn || s.title || '').trim();
+        const built = buildStrictNewsTakeaways(s, primaryCcy);
         const filteredExisting = Array.isArray(s.keyTakeaways)
-          ? s.keyTakeaways.filter(k => !/CBOE VIX|High-Yield credit|Gatekeeper|cross-asset/i.test(k))
+          ? s.keyTakeaways.filter(k => !/CBOE VIX|High-Yield credit|Gatekeeper|cross-asset|Report Detail:/i.test(k))
           : [];
-        const newsSpecificTakeaways = filteredExisting.length >= 3
+        const finalSummary = (s.summaryEn && s.summaryEn.length <= 240 && !s.summaryEn.startsWith('Headline ('))
+          ? s.summaryEn.trim()
+          : built.shortSummary;
+        const newsSpecificTakeaways = filteredExisting.length >= 2
           ? filteredExisting
-          : buildStrictNewsTakeaways(s, primaryCcy);
+          : built.takeaways;
         return {
           ...s,
           currency: primaryCcy,
-          summaryEn: rawSummary,
+          summaryEn: finalSummary,
           keyTakeaways: newsSpecificTakeaways,
           timeAgo: formatDynamicTimeAgo(s.publishedAt, idx),
           impact: finalImp
@@ -888,11 +887,11 @@
       document.getElementById('modal-story-title').textContent = story.title;
       document.getElementById('modal-story-body').innerHTML = `
         <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3.5 space-y-1.5">
-          <div class="text-[10px] font-bold text-blue-400 mono">WHAT HAPPENED IN THIS RELEASE</div>
+          <div class="text-[10px] font-bold text-blue-400 mono">WHAT HAPPENED IN THIS RELEASE (BRIEF)</div>
           <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${story.summaryEn || story.title}</p>
         </div>
         <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3.5 space-y-2">
-          <div class="text-[10px] font-bold text-emerald-400 mono">KEY TAKEAWAYS FROM THIS STORY</div>
+          <div class="text-[10px] font-bold text-emerald-400 mono">KEY TAKEAWAYS FROM THE ORIGINAL ARTICLE</div>
           <ul class="space-y-1.5 text-xs text-slate-300">
             ${kts.map(k => `<li class="flex items-start gap-2"><span class="text-emerald-400">▸</span><span>${k}</span></li>`).join('')}
           </ul>
