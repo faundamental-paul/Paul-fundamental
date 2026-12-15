@@ -1,30 +1,10 @@
-detail_snippet = article_txt[:950] if article_txt else (
-                    f"Institutional wire coverage from {source_name} highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across {ccy} currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings."
-                )
-                stories.append({
-                    "title": title,
-                    "source": source_name,
-                    "category": "CENTRAL BANKS",
-                    "currency": ccy,
-                    "dir": direction,
-                    "impact": "HIGH",
-                    "currencyImpacts": [{"code": ccy, "dir": direction}],
-                    "publishedAt": pub_date,
-                    "summaryEn": f"Comprehensive institutional macro report regarding {ccy} ({source_name}): {title}. {detail_snippet[:520]} This development carries direct implications for {ccy} front-end rate expectations, cross-border fixed-income flows, and institutional FX positioning across G8 crosses.",
-                    "fullArticleText": article_txt,
-                    "keyTakeaways": [
-                        f"Primary Release & Institutional Headline ({source_name}): {title}.",
-                        f"Detailed Fact Pattern & Full Release Context: {detail_snippet}",
-                        f"Monetary Policy & Yield Curve Transmission ({ccy} {direction}): Directly shapes front-end OIS swap pricing, 2Y–10Y sovereign yield spreads, and real inflation-adjusted carry attractiveness for {ccy}.",
-                        f"Cross-Asset & Capital Flow Mechanics: Institutional asset managers and macro hedge funds use this catalyst to calibrate gross exposure and relative-value spreads between {ccy} and opposing G8 currencies.",
-                        f"Desk Execution & Invalidation Playbook: Favor pairing {ccy} ({direction}) against divergent G8 peers on the fundamental strength ladder while monitoring upcoming CPI, labor, and central bank speaker remarks for confirmation."
-                    ],
-                    "url": link,
-                })
-        except Exception:
-            pass
-    return stories[:28]
-
+import json
+import os
+import re
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from datetime import datetime, timedelta, timezone
 
 G8_CURRENCIES = ["USD", "EUR", "GBP", "JPY", "CHF", "AUD", "NZD", "CAD"]
 
@@ -213,7 +193,7 @@ def fetch_live_news_wire():
             url = f"https://news.google.com/rss/search?q={urllib.parse.quote(q_str)}&hl=en-US&gl=US&ceid=US:en"
             xml_txt = http_get_text(url, timeout=10)
             root = ET.fromstring(xml_txt)
-            for item in root.findall(".//item")[:3]:
+            for item in root.findall(".//item")[:4]:
                 title = (item.findtext("title") or "").strip()
                 link = (item.findtext("link") or "").strip()
                 pub_date = (item.findtext("pubDate") or "").strip()
@@ -226,8 +206,8 @@ def fetch_live_news_wire():
                 is_bearish = any(w in low for w in ("cut", "dovish", "slow", "fall", "drop", "weak", "contract", "slump", "ease"))
                 direction = "BEARISH" if is_bearish else "BULLISH"
                 article_txt = fetch_original_article_text(link)
-                detail_snippet = article_txt[:520] if article_txt else (
-                    f"Institutional wire coverage from {source_name} highlights shifting monetary policy expectations and front-end yield repricing across {ccy} currency pairs."
+                detail_snippet = article_txt[:950] if article_txt else (
+                    f"Institutional wire coverage from {source_name} highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across {ccy} currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings."
                 )
                 stories.append({
                     "title": title,
@@ -238,19 +218,20 @@ def fetch_live_news_wire():
                     "impact": "HIGH",
                     "currencyImpacts": [{"code": ccy, "dir": direction}],
                     "publishedAt": pub_date,
-                    "summaryEn": f"Official macro report regarding {ccy} ({source_name}): {title}. {detail_snippet[:240]}",
+                    "summaryEn": f"Comprehensive institutional macro report regarding {ccy} ({source_name}): {title}. {detail_snippet[:520]} This development carries direct implications for {ccy} front-end rate expectations, cross-border fixed-income flows, and institutional FX positioning across G8 crosses.",
                     "fullArticleText": article_txt,
                     "keyTakeaways": [
-                        f"Primary Release & Headline ({source_name}): {title}.",
-                        f"Detailed Institutional Context: {detail_snippet}",
-                        f"Monetary Policy & Yield Curve Transmission ({ccy} {direction}): Directly influences front-end OIS rate expectations, 2Y–10Y sovereign yield spreads, and institutional carry positioning in {ccy}.",
-                        f"Desk Execution Implication: Pair {ccy} ({direction}) against opposing G8 currencies on the fundamental strength ladder while monitoring upcoming CPI/Labor releases."
+                        f"Primary Release & Institutional Headline ({source_name}): {title}.",
+                        f"Detailed Fact Pattern & Full Release Context: {detail_snippet}",
+                        f"Monetary Policy & Yield Curve Transmission ({ccy} {direction}): Directly shapes front-end OIS swap pricing, 2Y–10Y sovereign yield spreads, and real inflation-adjusted carry attractiveness for {ccy}.",
+                        f"Cross-Asset & Capital Flow Mechanics: Institutional asset managers and macro hedge funds use this catalyst to calibrate gross exposure and relative-value spreads between {ccy} and opposing G8 currencies.",
+                        f"Desk Execution & Invalidation Playbook: Favor pairing {ccy} ({direction}) against divergent G8 peers on the fundamental strength ladder while monitoring upcoming CPI, labor, and central bank speaker remarks for confirmation."
                     ],
                     "url": link,
                 })
         except Exception:
             pass
-    return stories[:24]
+    return stories[:28]
 
 
 def fetch_economic_calendar_90d():
@@ -294,7 +275,6 @@ def fetch_economic_calendar_90d():
             hr = 0
         return datetime(dt_obj.year, dt_obj.month, dt_obj.day, hr, mn, tzinfo=timezone.utc)
 
-    # 1. Parse XML feeds
     for url in ff_xml_urls:
         try:
             xml_txt = http_get_text(url, timeout=12)
@@ -348,7 +328,6 @@ def fetch_economic_calendar_90d():
         except Exception:
             pass
 
-    # 2. Merge JSON mirrors (often populate Actual values faster right after release)
     for j_url in ff_json_urls:
         try:
             j_list = http_get_json(j_url, timeout=12)
@@ -390,7 +369,6 @@ def fetch_economic_calendar_90d():
                         events_map[ev_key]["previous"] = previous
                     events_map[ev_key]["isPassed"] = is_passed
                 else:
-                    # Also match by date + currency + title in case time format differed slightly
                     alt_match = next(
                         (k for k, v in events_map.items() if v["date"] == dt_obj.isoformat() and v["currency"] == ccy and v["title"].lower() == title.lower()),
                         None,
@@ -426,7 +404,6 @@ def fetch_economic_calendar_90d():
 
     events = sorted(events_map.values(), key=lambda x: (x["date"], x["timestampUtc"], x["currency"]))
 
-    # Load existing persistent history & scorecards from feed.json so real released prints accumulate forever
     existing_history_map = {}
     existing_scorecards = {}
     if os.path.exists("feed.json"):
@@ -472,7 +449,6 @@ def fetch_economic_calendar_90d():
                 hist.append(prev_entry)
         ev["history"] = hist[:24]
 
-    # Build per-currency scorecards persistently (never delete past indicators; recalculate BEAT/MISS accurately)
     scorecards = {}
     for ccy in G8_CURRENCIES:
         ccy_evs = [e for e in events if e["currency"] == ccy]
@@ -512,7 +488,6 @@ def fetch_economic_calendar_90d():
                 "history": ev.get("history", prev_row.get("history", [])),
             }
 
-        # Re-verify every existing row's BEAT/MISS status mathematically so none are falsely labeled INLINE
         rows = []
         for r in merged_by_title.values():
             r["status"] = compute_surprise_status(r.get("actual", ""), r.get("forecast", ""), r.get("previous", ""))
@@ -560,7 +535,6 @@ def recalculate_dynamic_g8_profiles(existing_profiles, cross_asset, economic_cal
         reer_dev = float(prof.get("reerDeviationPct", d["reerDev"]))
         cot_pct = float(prof.get("cot", {}).get("percentile52w", d["cotPct"]))
 
-        # Multi-factor institutional scoring formula (0-100)
         score = 50.0
         score += (policy - 2.75) * 4.2
         score += real10y * 9.5
@@ -568,7 +542,6 @@ def recalculate_dynamic_g8_profiles(existing_profiles, cross_asset, economic_cal
         score += ((cot_pct - 50.0) / 50.0) * 6.5
         score -= reer_dev * 0.45
 
-        # Safe-haven vs high-beta adjustment based on live CBOE VIX
         if ccy in ("USD", "CHF"):
             score += 7.5 if is_risk_off else -2.0
         elif ccy in ("AUD", "NZD", "EUR"):
@@ -576,7 +549,6 @@ def recalculate_dynamic_g8_profiles(existing_profiles, cross_asset, economic_cal
         elif ccy == "JPY":
             score += 4.5 if vix >= 25.0 else -6.0
 
-        # Macro surprise impulse from recent scorecard releases
         ccy_rows = scorecards.get(ccy, [])
         beats = sum(1 for r in ccy_rows if r.get("status") == "BEAT")
         misses = sum(1 for r in ccy_rows if r.get("status") == "MISS")
