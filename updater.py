@@ -264,19 +264,19 @@ def fetch_economic_calendar_90d():
                     "history": [],
                 })
         except Exception as e:
-            print(f"[WARN] Forex Factory feed fetch issue ({url}): {e}")
-
-    # Load existing persistent history from feed.json so real released prints accumulate over time
+    # Load existing persistent history & scorecards from feed.json so real released prints accumulate forever
     existing_history_map = {}
+    existing_scorecards = {}
     if os.path.exists("feed.json"):
         try:
             with open("feed.json", "r", encoding="utf-8") as f:
                 old_data = json.load(f)
+            existing_scorecards = old_data.get("economicCalendar", {}).get("scorecards", {})
             for old_ev in old_data.get("economicCalendar", {}).get("events", []):
                 k = f"{old_ev.get('currency')}|{old_ev.get('title', '').lower()}"
                 if old_ev.get("history"):
                     existing_history_map[k] = old_ev["history"]
-            for ccy_k, sc_rows in old_data.get("economicCalendar", {}).get("scorecards", {}).items():
+            for ccy_k, sc_rows in existing_scorecards.items():
                 for r in sc_rows:
                     k = f"{ccy_k}|{r.get('title', '').lower()}"
                     if r.get("history") and k not in existing_history_map:
@@ -319,23 +319,22 @@ def fetch_economic_calendar_90d():
             if not hist:
                 hist.append(prev_entry)
         ev["history"] = hist[:24]
-
-    events.sort(key=lambda x: (x["date"], x["time"], x["currency"]))
-
-    # Build per-currency scorecards strictly from genuine Forex Factory events
+    # Build per-currency scorecards persistently (never delete past indicators; only update on new releases)
     scorecards = {}
     for ccy in G8_CURRENCIES:
         ccy_evs = [e for e in events if e["currency"] == ccy]
-        seen_titles = set()
-        rows = []
+        merged_by_title = {
+            r["title"].lower(): dict(r)
+            for r in existing_scorecards.get(ccy, [])
+            if isinstance(r, dict) and r.get("title")
+        }
         for ev in ccy_evs:
-            if ev["title"] in seen_titles:
-                continue
-            seen_titles.add(ev["title"])
-            latest_actual = ev["actual"] if ev["actual"] else (ev["previous"] if ev["previous"] else "Pending")
-            latest_forecast = ev["forecast"] or "—"
-            latest_prev = ev["previous"] or "—"
-            latest_date = ev["dayLabel"]
+            t_key = ev["title"].lower()
+            prev_row = merged_by_title.get(t_key, {})
+            latest_actual = ev["actual"] if ev["actual"] else (ev["previous"] if ev["previous"] else prev_row.get("actual", "Pending"))
+            latest_forecast = ev["forecast"] or prev_row.get("forecast", "—")
+            latest_prev = ev["previous"] or prev_row.get("previous", "—")
+            latest_date = ev["dayLabel"] if ev["actual"] else prev_row.get("lastReleaseDate", ev["dayLabel"])
 
             a_num, f_num = _to_f(ev["actual"]), _to_f(ev["forecast"])
             if a_num is not None and f_num is not None:
@@ -343,11 +342,11 @@ def fetch_economic_calendar_90d():
             elif ev["actual"]:
                 status = "RELEASED"
             else:
-                status = "UPCOMING"
+                status = prev_row.get("status", "UPCOMING")
 
-            rows.append({
+            merged_by_title[t_key] = {
                 "id": ev["id"],
-                "pillar": ev.get("pillar", "MACRO"),
+                "pillar": ev.get("pillar", prev_row.get("pillar", "MACRO")),
                 "title": ev["title"],
                 "impact": ev["impact"],
                 "lastReleaseDate": latest_date,
@@ -357,8 +356,9 @@ def fetch_economic_calendar_90d():
                 "previous": latest_prev,
                 "status": status,
                 "source": ev.get("source", "Forex Factory"),
-                "history": ev.get("history", []),
-            })
+                "history": ev.get("history", prev_row.get("history", [])),
+            }
+        rows = list(merged_by_title.values())
         pillar_order = {"INFLATION": 0, "LABOR": 1, "GROWTH": 2, "CENTRAL BANK": 3}
         imp_order = {"HIGH": 0, "MEDIUM": 1, "LOW": 2}
         rows.sort(key=lambda r: (pillar_order.get(r["pillar"], 9), imp_order.get(r["impact"], 9), r["title"]))
