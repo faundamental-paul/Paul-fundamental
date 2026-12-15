@@ -817,138 +817,18 @@
     }
 
     function buildFallbackCalendar90d() {
-      const start = new Date();
-      start.setHours(0, 0, 0, 0);
-      const templates = [
-        ['USD', 'INFLATION', 'HIGH', 'CPI m/m & Headline CPI y/y', '13:30', '3.6%', '3.7%', 'US Bureau of Labor Statistics'],
-        ['USD', 'INFLATION', 'HIGH', 'Core PCE Price Index m/m & y/y', '13:30', '2.8%', '2.8%', 'US Bureau of Economic Analysis'],
-        ['USD', 'INFLATION', 'MEDIUM', 'PPI m/m & Core PPI m/m', '13:30', '0.2%', '0.2%', 'US Bureau of Labor Statistics'],
-        ['USD', 'INFLATION', 'LOW', 'Import & Export Prices m/m', '13:30', '0.1%', '0.2%', 'US Bureau of Labor Statistics'],
-        ['USD', 'LABOR', 'HIGH', 'Non-Farm Employment Change (NFP)', '13:30', '175K', '185K', 'US Bureau of Labor Statistics'],
-        ['USD', 'LABOR', 'HIGH', 'Unemployment Rate & Average Hourly Earnings', '13:30', '4.0%', '4.0%', 'US Bureau of Labor Statistics'],
-        ['USD', 'LABOR', 'MEDIUM', 'ADP Non-Farm Employment & JOLTS', '13:15', '150K', '162K', 'ADP / US BLS'],
-        ['USD', 'LABOR', 'LOW', 'Challenger Job Cuts y/y', '12:30', '48.2K', '51.4K', 'Challenger, Gray & Christmas'],
-        ['USD', 'GROWTH', 'HIGH', 'Advance GDP q/q Annualized', '13:30', '2.6%', '2.8%', 'US Bureau of Economic Analysis'],
-        ['USD', 'GROWTH', 'HIGH', 'ISM Manufacturing & Services PMI', '15:00', '51.4', '51.0', 'ISM'],
-        ['USD', 'GROWTH', 'MEDIUM', 'Retail Sales m/m & Durable Goods', '13:30', '0.4%', '0.5%', 'US Census Bureau'],
-        ['USD', 'GROWTH', 'LOW', 'CB Consumer Confidence & Building Permits', '15:00', '104.2', '103.5', 'Conference Board / Census'],
-        ['USD', 'CENTRAL BANK', 'HIGH', 'Federal Funds Rate & FOMC Statement', '19:00', '4.13%', '4.13%', 'Federal Reserve'],
-        ['USD', 'CENTRAL BANK', 'LOW', 'TIC Long-Term Purchases', '21:00', '68.4B', '62.1B', 'US Treasury'],
-        ['EUR', 'INFLATION', 'HIGH', 'Eurozone Flash CPI y/y & Core CPI', '10:00', '2.4%', '2.5%', 'Eurostat'],
-        ['EUR', 'INFLATION', 'LOW', 'German WPI m/m & Eurozone PPI m/m', '07:00', '0.1%', '0.0%', 'Destatis / Eurostat'],
-        ['EUR', 'LABOR', 'MEDIUM', 'Eurozone Unemployment Rate', '10:00', '6.6%', '6.6%', 'Eurostat'],
-        ['EUR', 'GROWTH', 'HIGH', 'German Flash Manufacturing & Services PMI', '08:30', '48.2', '47.8', 'S&P Global / HCOB'],
-        ['EUR', 'GROWTH', 'LOW', 'Eurozone Industrial Production & Trade Balance', '10:00', '0.2%', '-0.1%', 'Eurostat'],
-        ['EUR', 'CENTRAL BANK', 'HIGH', 'ECB Deposit Rate & Press Conference', '13:15', '2.50%', '2.50%', 'European Central Bank'],
-        ['GBP', 'INFLATION', 'HIGH', 'UK CPI y/y & Services CPI y/y', '07:00', '3.5%', '3.6%', 'ONS'],
-        ['GBP', 'INFLATION', 'LOW', 'BRC Shop Price Index y/y', '00:01', '0.8%', '0.6%', 'BRC'],
-        ['GBP', 'LABOR', 'HIGH', 'Claimant Count & Average Earnings 3m/y', '07:00', '4.7%', '4.8%', 'ONS'],
-        ['GBP', 'GROWTH', 'HIGH', 'UK Monthly GDP m/m & Flash PMI', '07:00', '0.2%', '0.1%', 'ONS / S&P Global'],
-        ['GBP', 'GROWTH', 'LOW', 'GfK Consumer Confidence & Industrial Prod', '07:00', '-17', '-18', 'GfK / ONS'],
-        ['GBP', 'CENTRAL BANK', 'HIGH', 'BoE Official Bank Rate & MPC Vote', '12:00', '4.00%', '4.00%', 'Bank of England'],
-        ['JPY', 'INFLATION', 'HIGH', 'Tokyo Core CPI & National Core CPI y/y', '23:30', '2.2%', '2.2%', 'Statistics Bureau of Japan'],
-        ['JPY', 'INFLATION', 'LOW', 'SPPI Services Producer Price Index y/y', '23:50', '2.9%', '2.8%', 'Bank of Japan'],
-        ['JPY', 'LABOR', 'MEDIUM', 'Japan Unemployment Rate & Cash Earnings', '23:30', '2.4%', '2.4%', 'Statistics Bureau of Japan'],
-        ['JPY', 'GROWTH', 'HIGH', 'Japan Prelim GDP q/q & Tankan Index', '23:50', '0.3%', '0.2%', 'Cabinet Office / BoJ'],
-        ['JPY', 'GROWTH', 'LOW', 'Economy Watchers Sentiment & Trade Balance', '05:00', '49.4', '48.9', 'Cabinet Office Japan'],
-        ['JPY', 'CENTRAL BANK', 'HIGH', 'BoJ Policy Rate & Outlook Report', '03:00', '1.25%', '1.25%', 'Bank of Japan'],
-        ['CHF', 'INFLATION', 'HIGH', 'Swiss CPI m/m & y/y', '07:30', '1.4%', '1.4%', 'Federal Statistical Office'],
-        ['CHF', 'LABOR', 'MEDIUM', 'Swiss Unemployment Rate', '06:45', '2.6%', '2.6%', 'SECO'],
-        ['CHF', 'GROWTH', 'MEDIUM', 'Swiss GDP q/q & KOF Barometer', '08:00', '0.4%', '0.4%', 'SECO / KOF'],
-        ['CHF', 'GROWTH', 'LOW', 'procure.ch Manufacturing PMI', '08:30', '48.8', '48.2', 'procure.ch'],
-        ['CHF', 'CENTRAL BANK', 'HIGH', 'SNB Policy Rate & Assessment', '08:30', '0.00%', '0.00%', 'Swiss National Bank'],
-        ['AUD', 'INFLATION', 'HIGH', 'Australian Monthly & Trimmed-Mean CPI', '00:30', '4.7%', '4.9%', 'ABS'],
-        ['AUD', 'LABOR', 'HIGH', 'Australian Employment Change & Unemp Rate', '00:30', '25.0K', '34.2K', 'ABS'],
-        ['AUD', 'GROWTH', 'HIGH', 'Australian Quarterly GDP q/q & Retail Sales', '00:30', '0.4%', '0.3%', 'ABS'],
-        ['AUD', 'GROWTH', 'LOW', 'Westpac Consumer Sentiment & Building Approvals', '00:30', '3.2%', '2.8%', 'Westpac / ABS'],
-        ['AUD', 'CENTRAL BANK', 'HIGH', 'RBA Cash Rate & Rate Statement', '03:30', '4.85%', '4.85%', 'Reserve Bank of Australia'],
-        ['NZD', 'INFLATION', 'HIGH', 'New Zealand Quarterly CPI q/q & y/y', '21:45', '3.5%', '3.7%', 'Stats NZ'],
-        ['NZD', 'LABOR', 'HIGH', 'NZ Employment Change & Unemployment Rate', '21:45', '5.7%', '5.7%', 'Stats NZ'],
-        ['NZD', 'GROWTH', 'HIGH', 'NZ Quarterly GDP q/q & GDT Dairy Index', '21:45', '0.1%', '-0.2%', 'Stats NZ / GDT'],
-        ['NZD', 'GROWTH', 'LOW', 'BusinessNZ Manufacturing & Services Index', '21:30', '47.8', '46.9', 'BusinessNZ'],
-        ['NZD', 'CENTRAL BANK', 'HIGH', 'RBNZ Official Cash Rate & Statement', '01:00', '3.00%', '3.00%', 'Reserve Bank of New Zealand'],
-        ['CAD', 'INFLATION', 'HIGH', 'Canadian CPI m/m & Core CPI-Trim y/y', '13:30', '3.0%', '3.1%', 'Statistics Canada'],
-        ['CAD', 'LABOR', 'HIGH', 'Canadian Employment Change & Unemp Rate', '13:30', '22.0K', '28.5K', 'Statistics Canada'],
-        ['CAD', 'GROWTH', 'HIGH', 'Canadian Monthly GDP m/m & Retail Sales', '13:30', '0.2%', '0.1%', 'Statistics Canada'],
-        ['CAD', 'GROWTH', 'LOW', 'Canadian Housing Starts & Building Permits', '13:15', '242K', '240K', 'CMHC / StatCan'],
-        ['CAD', 'CENTRAL BANK', 'HIGH', 'BoC Overnight Rate & Policy Report', '14:45', '2.75%', '2.75%', 'Bank of Canada']
-      ];
-      const out = [];
-      for (let d = 0; d <= 90; d++) {
-        const cur = new Date(start.getTime() + d * 86400000);
-        const wd = cur.getDay();
-        if (wd === 0 || wd === 6) continue;
-        const tpl = templates[d % templates.length];
-        const iso = cur.toISOString().slice(0, 10);
-        const dayLbl = cur.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: '2-digit', year: 'numeric' });
-        const hist = [];
-        for (let m = 1; m <= 12; m++) {
-          const pd = new Date(cur.getTime() - m * 30 * 86400000);
-          hist.push({
-            date: pd.toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' }),
-            actual: tpl[5],
-            forecast: tpl[6],
-            previous: tpl[6],
-            surprise: m % 3 === 0 ? 'BEAT' : m % 3 === 1 ? 'MISS' : 'INLINE'
-          });
-        }
-        out.push({
-          id: `fb_ev_${d}`,
-          date: iso,
-          dayLabel: dayLbl,
-          time: tpl[4],
-          currency: tpl[0],
-          pillar: tpl[1],
-          impact: tpl[2],
-          title: tpl[3],
-          actual: d === 0 ? tpl[5] : '',
-          forecast: tpl[5],
-          previous: tpl[6],
-          source: tpl[7],
-          history: hist
-        });
-      }
-      return out;
+      return [];
     }
 
     function getCalendarEvents() {
       const liveEvs = state.liveData?.economicCalendar?.events;
-      const raw = Array.isArray(liveEvs) && liveEvs.length ? liveEvs : buildFallbackCalendar90d();
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-      const max90 = new Date(today.getTime() + 90 * 86400000);
-      return raw.filter(ev => {
-        const dt = new Date(`${ev.date}T00:00:00`);
-        return !Number.isNaN(dt.getTime()) && dt >= today && dt <= max90;
-      });
+      return Array.isArray(liveEvs) ? liveEvs : [];
     }
 
     function getCurrencyScorecard(code) {
       const liveRows = state.liveData?.economicCalendar?.scorecards?.[code];
       if (Array.isArray(liveRows) && liveRows.length) return liveRows;
-      const evs = getCalendarEvents().filter(e => e.currency === code);
-      const seen = new Set();
-      const rows = [];
-      evs.forEach(ev => {
-        if (seen.has(ev.title)) return;
-        seen.add(ev.title);
-        const h0 = ev.history?.[0] || {};
-        rows.push({
-          id: ev.id,
-          pillar: ev.pillar || 'GROWTH',
-          title: ev.title,
-          impact: ev.impact,
-          lastReleaseDate: ev.actual ? ev.dayLabel : (h0.date || 'Recent'),
-          nextReleaseDate: ev.dayLabel,
-          actual: ev.actual || h0.actual || ev.previous || '—',
-          forecast: ev.forecast || h0.forecast || '—',
-          previous: ev.previous || h0.previous || '—',
-          status: h0.surprise || 'INLINE',
-          source: ev.source || 'Official',
-          history: ev.history || []
-        });
-      });
-      return rows;
+      return [];
     }
 
     function openCalendarEventModal(ev) {
