@@ -263,7 +263,9 @@ def fetch_economic_calendar_90d():
                     "source": "Forex Factory Official Feed",
                     "history": [],
                 })
-        except Exception as e:
+        except Exception:
+            pass
+
     # Load existing persistent history & scorecards from feed.json so real released prints accumulate forever
     existing_history_map = {}
     existing_scorecards = {}
