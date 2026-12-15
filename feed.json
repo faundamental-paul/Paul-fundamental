@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T21:15:37Z",
+  "updatedAt": "2026-12-15T21:31:14Z",
   "crossAsset": {
     "regime": "RISK-OFF",
     "vix": 20.4,
@@ -127,12 +127,61 @@
       "chg1wPct": -0.65
     }
   },
-  "profiles": {},
+  "profiles": {
+    "USD": {
+      "score": 77,
+      "bias": "BULLISH",
+      "conviction": "High Conviction",
+      "real10y": 1.28
+    },
+    "EUR": {
+      "score": 20,
+      "bias": "BEARISH",
+      "conviction": "High Conviction",
+      "real10y": -0.96
+    },
+    "GBP": {
+      "score": 68,
+      "bias": "BULLISH",
+      "conviction": "Moderate Conviction",
+      "real10y": 1.05
+    },
+    "JPY": {
+      "score": 36,
+      "bias": "BEARISH",
+      "conviction": "Moderate Conviction",
+      "real10y": -0.68
+    },
+    "CHF": {
+      "score": 44,
+      "bias": "NEUTRAL",
+      "conviction": "Low Conviction",
+      "real10y": -0.88
+    },
+    "AUD": {
+      "score": 47,
+      "bias": "NEUTRAL",
+      "conviction": "Low Conviction",
+      "real10y": -0.12
+    },
+    "NZD": {
+      "score": 46,
+      "bias": "NEUTRAL",
+      "conviction": "Low Conviction",
+      "real10y": 0.85
+    },
+    "CAD": {
+      "score": 51,
+      "bias": "NEUTRAL",
+      "conviction": "Low Conviction",
+      "real10y": 0.38
+    }
+  },
   "theses": {},
   "stories": [
     {
-      "title": "US CPI Preview: Will Inflation Tip the Scales on a Fed Rate Hike Next Month? - Investing.com",
-      "source": "Investing.com",
+      "title": "New York Federal Reserve president forecasts more rate hikes in 2027 - The Hill",
+      "source": "The Hill",
       "category": "CENTRAL BANKS",
       "currency": "USD",
       "dir": "BULLISH",
@@ -143,18 +192,21 @@
           "dir": "BULLISH"
         }
       ],
-      "publishedAt": "Thu, 10 Dec 2026 08:00:00 GMT",
-      "summaryEn": "Official macro report regarding USD: US CPI Preview: Will Inflation Tip the Scales on a Fed Rate Hike Next Month? - Investing.com.",
+      "publishedAt": "Tue, 15 Dec 2026 21:02:00 GMT",
+      "summaryEn": "Comprehensive institutional macro report regarding USD (The Hill): New York Federal Reserve president forecasts more rate hikes in 2027 - The Hill. Institutional wire coverage from The Hill highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across USD currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings. This development carries direct implications for USD front-end rate expectations, cross-border fixed-income flows, and institutional FX positioning across G8 crosses.",
       "fullArticleText": "",
       "keyTakeaways": [
-        "Headline (Investing.com): US CPI Preview: Will Inflation Tip the Scales on a Fed Rate Hike Next Month? - Investing.com.",
-        "Currency Impact (USD BULLISH): Directly shapes central bank rate expectations for USD."
+        "Primary Release & Institutional Headline (The Hill): New York Federal Reserve president forecasts more rate hikes in 2027 - The Hill.",
+        "Detailed Fact Pattern & Full Release Context: Institutional wire coverage from The Hill highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across USD currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings.",
+        "Monetary Policy & Yield Curve Transmission (USD BULLISH): Directly shapes front-end OIS swap pricing, 2Y–10Y sovereign yield spreads, and real inflation-adjusted carry attractiveness for USD.",
+        "Cross-Asset & Capital Flow Mechanics: Institutional asset managers and macro hedge funds use this catalyst to calibrate gross exposure and relative-value spreads between USD and opposing G8 currencies.",
+        "Desk Execution & Invalidation Playbook: Favor pairing USD (BULLISH) against divergent G8 peers on the fundamental strength ladder while monitoring upcoming CPI, labor, and central bank speaker remarks for confirmation."
       ],
-      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNZXhCSUF0MjV2NzgxeHpLZ0pDRm51a1VhRWNJN3NGa1ZVdUNrenhxRDFYeFdQaHZqLVlUN3BUQ1VOVThVN19YQTE2VTBoZmRXQ3lVNmZfZHBRNTg1WXQ3YnhqdTRhNERMdHVLb2lodzFTcnd6bEZfSlpBY1V0Z0JXb2NWTG9OWGRrR2k2V25xUjBaR216WlZzZDd0LW0yM04zNm9BSUl5RS1WYWhoZjZTQ1hiZmxZam9kRkYw?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPUHVNelo1UmRFOC1lSzJ2VG4ybU1hYUxnX3huX21KbDJLUENQMzBKN1VsMmNyb3RmT05jMmR0SDh3V1dKUmtGNlJiNlhJWjlIY0xkbVVoY2drWUNJaUJ3Uk1QZzhqUGotMXFRLUdYek00cUZ2NjZMX2tPdGdKUVVOR21fLW7SAYoBQVVfeXFMTWRqeVlXb3h0T3IwejZvZ1ZjSG9aWXdHZkI0cElETlk2c1BsbUNXRGF2X28wbzBXdmp4WE0xdGtFWXBEVEdaNjdEcWlfNG9nelg1bUtkVF9TYXFMSlJPamthRHIyUGhlU19YeV83a3VfYUdpZ2pnS2NyVE1OSi1IWW5zWGtRUm5oM193?oc=5"
     },
     {
-      "title": "US jobs growth collapsed to 57,000 in June 2026 — what it means for UK investors - IG",
-      "source": "IG",
+      "title": "Hotter-than-expected wholesale inflation keeps Fed rate hike in play for January - Yahoo Finance",
+      "source": "Yahoo Finance",
       "category": "CENTRAL BANKS",
       "currency": "USD",
       "dir": "BULLISH",
@@ -165,36 +217,67 @@
           "dir": "BULLISH"
         }
       ],
-      "publishedAt": "Sun, 13 Dec 2026 18:11:30 GMT",
-      "summaryEn": "Official macro report regarding USD: US jobs growth collapsed to 57,000 in June 2026 — what it means for UK investors - IG.",
+      "publishedAt": "Tue, 15 Dec 2026 14:34:50 GMT",
+      "summaryEn": "Comprehensive institutional macro report regarding USD (Yahoo Finance): Hotter-than-expected wholesale inflation keeps Fed rate hike in play for January - Yahoo Finance. Institutional wire coverage from Yahoo Finance highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across USD currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings. This development carries direct implications for USD front-end rate expectations, cross-border fixed-income flows, and institutional FX positioning across G8 crosses.",
       "fullArticleText": "",
       "keyTakeaways": [
-        "Headline (IG): US jobs growth collapsed to 57,000 in June 2026 — what it means for UK investors - IG.",
-        "Currency Impact (USD BULLISH): Directly shapes central bank rate expectations for USD."
+        "Primary Release & Institutional Headline (Yahoo Finance): Hotter-than-expected wholesale inflation keeps Fed rate hike in play for January - Yahoo Finance.",
+        "Detailed Fact Pattern & Full Release Context: Institutional wire coverage from Yahoo Finance highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across USD currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings.",
+        "Monetary Policy & Yield Curve Transmission (USD BULLISH): Directly shapes front-end OIS swap pricing, 2Y–10Y sovereign yield spreads, and real inflation-adjusted carry attractiveness for USD.",
+        "Cross-Asset & Capital Flow Mechanics: Institutional asset managers and macro hedge funds use this catalyst to calibrate gross exposure and relative-value spreads between USD and opposing G8 currencies.",
+        "Desk Execution & Invalidation Playbook: Favor pairing USD (BULLISH) against divergent G8 peers on the fundamental strength ladder while monitoring upcoming CPI, labor, and central bank speaker remarks for confirmation."
       ],
-      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPakh1LVhuTVB6eUxEVVNLUF9iNmNvNzlBQWtyWDY5YU8tSVl6VUtKamNOdXZCRXVIbEdsNGZmendXa3J6T0t4bzFwaVZGVzQwMXNpbTh1Sm96YzFlZ2ZrZGttRG5nR3ZqT2Rtb0JVWlBOVTRJSnYyd1J0dWZWR09sQkxLN0V3TXFtWmRtUFVod0lYUld0cjZYQjBvVU9adVlOSkE?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQTjJyUGR3S3RXQ1VmaDByenVwelpMeERBQ1lEMnA5TWlzZGdqWWYybHgwX2xtUHlWa2I2ZWxnc1p5T2ZvVWJWM2xuUE9DYy1Nb0FqcTk2MjdQZlRGdkdyNUJjYWZPTDRwTmxOSHBKV3dLZ1kyT192N2pRQ25UX0dmdnUyeTAwX0FjZFFRckpXZWVTclBwWllhbFVxejgyOV9BRHBKNF8zbWtFUUhORE9Eb01Mb2RmUWNsM0U4ZzZBUWJvZHJGdTlYTHFJT1kzdWJqODROal8zVXNUWkND?oc=5"
     },
     {
-      "title": "Experts Predict No Fed Rate Cut Next Week: What It Means - Newsweek",
-      "source": "Newsweek",
+      "title": "St. Louis Fed President Musalem sees 'a few more' rate hikes to control inflation - CNBC",
+      "source": "CNBC",
       "category": "CENTRAL BANKS",
       "currency": "USD",
-      "dir": "BEARISH",
+      "dir": "BULLISH",
       "impact": "HIGH",
       "currencyImpacts": [
         {
           "code": "USD",
-          "dir": "BEARISH"
+          "dir": "BULLISH"
         }
       ],
-      "publishedAt": "Fri, 11 Sep 2026 07:00:00 GMT",
-      "summaryEn": "Official macro report regarding USD: Experts Predict No Fed Rate Cut Next Week: What It Means - Newsweek.",
+      "publishedAt": "Mon, 14 Dec 2026 14:00:44 GMT",
+      "summaryEn": "Comprehensive institutional macro report regarding USD (CNBC): St. Louis Fed President Musalem sees 'a few more' rate hikes to control inflation - CNBC. Institutional wire coverage from CNBC highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across USD currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings. This development carries direct implications for USD front-end rate expectations, cross-border fixed-income flows, and institutional FX positioning across G8 crosses.",
       "fullArticleText": "",
       "keyTakeaways": [
-        "Headline (Newsweek): Experts Predict No Fed Rate Cut Next Week: What It Means - Newsweek.",
-        "Currency Impact (USD BEARISH): Directly shapes central bank rate expectations for USD."
+        "Primary Release & Institutional Headline (CNBC): St. Louis Fed President Musalem sees 'a few more' rate hikes to control inflation - CNBC.",
+        "Detailed Fact Pattern & Full Release Context: Institutional wire coverage from CNBC highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across USD currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings.",
+        "Monetary Policy & Yield Curve Transmission (USD BULLISH): Directly shapes front-end OIS swap pricing, 2Y–10Y sovereign yield spreads, and real inflation-adjusted carry attractiveness for USD.",
+        "Cross-Asset & Capital Flow Mechanics: Institutional asset managers and macro hedge funds use this catalyst to calibrate gross exposure and relative-value spreads between USD and opposing G8 currencies.",
+        "Desk Execution & Invalidation Playbook: Favor pairing USD (BULLISH) against divergent G8 peers on the fundamental strength ladder while monitoring upcoming CPI, labor, and central bank speaker remarks for confirmation."
       ],
-      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOT2gxejhKMWQ2Z0xyRmJyNUxieFRZUmtQZXcyazh5REJjRExVN1VINFZmZVhiZkxXRVp4TmoxWWlWQWRrVktrcDM1TmtRRkltcDZPM1pNOXFFcGlnaEpKenpyM0IyNXVMT3dVMU90ZnU3bnZ1WTduMDJxcy11OExIZWNiVGh0aU0?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxORExKdlN4dC14R1I4VjA1blNHQTE5VHBINVNKN0pZaENRZk5OT3lfNWdBZDh2Q3c1SDhFMGV5OUtIaS00NDc0TVNTcmFzNlV4dGRhcVhFMGlnRnJwNWVNZHdkYWJTdDZOSEFQUDM1Y2wtUWhoTXBKaXpTY1VVOER0YkwzSFBMWkdOTTUyYTJrVdIBlAFBVV95cUxQWXBDd1pQVEV6alBsdXFaaHdzUUNtV3lPcDBEeE1pdWVUM3ZpQzVkajJsV0ZvaTQ0UG80X3VjWHhGWUZoc1FiTExfS0xrU3FSNzZVbE9nUW5BaTFONjRXRVN4Zy1sUWNibGNFZGJsS09YLVJaMW1iSXlNUkkyLVpQZkozUHRaRjFWYUlCd2ZzRzhBaEIx?oc=5"
+    },
+    {
+      "title": "Fed’s Williams Says More Tightening Needed to Curb Inflation - Bloomberg.com",
+      "source": "Bloomberg.com",
+      "category": "CENTRAL BANKS",
+      "currency": "USD",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "publishedAt": "Tue, 15 Dec 2026 20:00:00 GMT",
+      "summaryEn": "Comprehensive institutional macro report regarding USD (Bloomberg.com): Fed’s Williams Says More Tightening Needed to Curb Inflation - Bloomberg.com. Institutional wire coverage from Bloomberg.com highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across USD currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings. This development carries direct implications for USD front-end rate expectations, cross-border fixed-income flows, and institutional FX positioning across G8 crosses.",
+      "fullArticleText": "",
+      "keyTakeaways": [
+        "Primary Release & Institutional Headline (Bloomberg.com): Fed’s Williams Says More Tightening Needed to Curb Inflation - Bloomberg.com.",
+        "Detailed Fact Pattern & Full Release Context: Institutional wire coverage from Bloomberg.com highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across USD currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings.",
+        "Monetary Policy & Yield Curve Transmission (USD BULLISH): Directly shapes front-end OIS swap pricing, 2Y–10Y sovereign yield spreads, and real inflation-adjusted carry attractiveness for USD.",
+        "Cross-Asset & Capital Flow Mechanics: Institutional asset managers and macro hedge funds use this catalyst to calibrate gross exposure and relative-value spreads between USD and opposing G8 currencies.",
+        "Desk Execution & Invalidation Playbook: Favor pairing USD (BULLISH) against divergent G8 peers on the fundamental strength ladder while monitoring upcoming CPI, labor, and central bank speaker remarks for confirmation."
+      ],
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQOWxZTzJlU2FPcGRmTkN4UExKTjZhR1BZYk5sUkljNWtGMll3b0U3cmVrd3BFUkh2aWJzWFlNd0tqdmU0UjNvUGdGOFVzVlpTSVg1QjJxcUU1a2VKZVVXWjJfM0E5M3VlN0MxdDJEWS0zSlVhSUtWTmY5TmhqVWt2ZDZ2alhiaE5XMGo4cDh3SjY3TVp4TjF4N19tY2w0Rmw1eEJvYlBIWnlXTWYzUzNWdA?oc=5"
     },
     {
       "title": "Eurozone Economic Calendar - EUbusiness.com",
@@ -210,11 +293,14 @@
         }
       ],
       "publishedAt": "Sat, 12 Dec 2026 14:00:00 GMT",
-      "summaryEn": "Official macro report regarding EUR: Eurozone Economic Calendar - EUbusiness.com.",
+      "summaryEn": "Comprehensive institutional macro report regarding EUR (EUbusiness.com): Eurozone Economic Calendar - EUbusiness.com. Institutional wire coverage from EUbusiness.com highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across EUR currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings. This development carries direct implications for EUR front-end rate expectations, cross-border fixed-income flows, and institutional FX positioning across G8 crosses.",
       "fullArticleText": "",
       "keyTakeaways": [
-        "Headline (EUbusiness.com): Eurozone Economic Calendar - EUbusiness.com.",
-        "Currency Impact (EUR BULLISH): Directly shapes central bank rate expectations for EUR."
+        "Primary Release & Institutional Headline (EUbusiness.com): Eurozone Economic Calendar - EUbusiness.com.",
+        "Detailed Fact Pattern & Full Release Context: Institutional wire coverage from EUbusiness.com highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across EUR currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings.",
+        "Monetary Policy & Yield Curve Transmission (EUR BULLISH): Directly shapes front-end OIS swap pricing, 2Y–10Y sovereign yield spreads, and real inflation-adjusted carry attractiveness for EUR.",
+        "Cross-Asset & Capital Flow Mechanics: Institutional asset managers and macro hedge funds use this catalyst to calibrate gross exposure and relative-value spreads between EUR and opposing G8 currencies.",
+        "Desk Execution & Invalidation Playbook: Favor pairing EUR (BULLISH) against divergent G8 peers on the fundamental strength ladder while monitoring upcoming CPI, labor, and central bank speaker remarks for confirmation."
       ],
       "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5fM2hLY0ZSOUstVW9hYU9yWFJ5QmtLNWRxbjNwOFluNkV1eWx5MnRLQ0JEc1lRTGZlSWVNTlY1aUkteXI1NThhWlVJZTJhZUlNa2VHYmFtOS0xMjlIZHlz?oc=5"
     },
@@ -232,11 +318,14 @@
         }
       ],
       "publishedAt": "Wed, 04 Nov 2026 08:00:00 GMT",
-      "summaryEn": "Official macro report regarding EUR: The ECB’s Next Big Mistake? - Foundation for Economic Education.",
+      "summaryEn": "Comprehensive institutional macro report regarding EUR (Foundation for Economic Education): The ECB’s Next Big Mistake? - Foundation for Economic Education. Institutional wire coverage from Foundation for Economic Education highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across EUR currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings. This development carries direct implications for EUR front-end rate expectations, cross-border fixed-income flows, and institutional FX positioning across G8 crosses.",
       "fullArticleText": "",
       "keyTakeaways": [
-        "Headline (Foundation for Economic Education): The ECB’s Next Big Mistake? - Foundation for Economic Education.",
-        "Currency Impact (EUR BULLISH): Directly shapes central bank rate expectations for EUR."
+        "Primary Release & Institutional Headline (Foundation for Economic Education): The ECB’s Next Big Mistake? - Foundation for Economic Education.",
+        "Detailed Fact Pattern & Full Release Context: Institutional wire coverage from Foundation for Economic Education highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across EUR currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings.",
+        "Monetary Policy & Yield Curve Transmission (EUR BULLISH): Directly shapes front-end OIS swap pricing, 2Y–10Y sovereign yield spreads, and real inflation-adjusted carry attractiveness for EUR.",
+        "Cross-Asset & Capital Flow Mechanics: Institutional asset managers and macro hedge funds use this catalyst to calibrate gross exposure and relative-value spreads between EUR and opposing G8 currencies.",
+        "Desk Execution & Invalidation Playbook: Favor pairing EUR (BULLISH) against divergent G8 peers on the fundamental strength ladder while monitoring upcoming CPI, labor, and central bank speaker remarks for confirmation."
       ],
       "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE54M1R5VjM3bnRsMU5fX0hSV3hSNW5mNzVRYTNFOVJnSzF3ZE1XYXlIam5FTENrbkYyUk54UEk5VElXRVNwbDJGMHVjaG92SmRtOFBHWExMcWYzNklNcFBuUw?oc=5"
     },
@@ -254,13 +343,41 @@
         }
       ],
       "publishedAt": "Thu, 22 Oct 2026 07:00:00 GMT",
-      "summaryEn": "Official macro report regarding EUR: ECB June hike a done deal, another likely in September, economists say - Reuters.",
+      "summaryEn": "Comprehensive institutional macro report regarding EUR (Reuters): ECB June hike a done deal, another likely in September, economists say - Reuters. Institutional wire coverage from Reuters highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across EUR currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings. This development carries direct implications for EUR front-end rate expectations, cross-border fixed-income flows, and institutional FX positioning across G8 crosses.",
       "fullArticleText": "",
       "keyTakeaways": [
-        "Headline (Reuters): ECB June hike a done deal, another likely in September, economists say - Reuters.",
-        "Currency Impact (EUR BULLISH): Directly shapes central bank rate expectations for EUR."
+        "Primary Release & Institutional Headline (Reuters): ECB June hike a done deal, another likely in September, economists say - Reuters.",
+        "Detailed Fact Pattern & Full Release Context: Institutional wire coverage from Reuters highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across EUR currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings.",
+        "Monetary Policy & Yield Curve Transmission (EUR BULLISH): Directly shapes front-end OIS swap pricing, 2Y–10Y sovereign yield spreads, and real inflation-adjusted carry attractiveness for EUR.",
+        "Cross-Asset & Capital Flow Mechanics: Institutional asset managers and macro hedge funds use this catalyst to calibrate gross exposure and relative-value spreads between EUR and opposing G8 currencies.",
+        "Desk Execution & Invalidation Playbook: Favor pairing EUR (BULLISH) against divergent G8 peers on the fundamental strength ladder while monitoring upcoming CPI, labor, and central bank speaker remarks for confirmation."
       ],
       "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNM0FnLVBhTU9kLVVQNjlqOXlQcHFhdXVtbl9abkNWb1NNRjRCdG1PMWlBaVlTbHgybGhqWE1TMkV3NHk4OTVPekVpQkhsQzJGOTJrbGJpSmxyRlFscEl3dFNVYk9FalBLN2FXSGstZ0JmemxnVU9HbW1SZzVpT2ZSVHlSc0JpYkkzN0hIV2V0VnBEQk1mdENNSEFLY1VQTXlSampQX2pmRGo2ZTNV?oc=5"
+    },
+    {
+      "title": "Robust manufacturing PMI to boost USD? - JD Supra",
+      "source": "JD Supra",
+      "category": "CENTRAL BANKS",
+      "currency": "EUR",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "currencyImpacts": [
+        {
+          "code": "EUR",
+          "dir": "BULLISH"
+        }
+      ],
+      "publishedAt": "Fri, 16 Oct 2026 07:00:00 GMT",
+      "summaryEn": "Comprehensive institutional macro report regarding EUR (JD Supra): Robust manufacturing PMI to boost USD? - JD Supra. Institutional wire coverage from JD Supra highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across EUR currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings. This development carries direct implications for EUR front-end rate expectations, cross-border fixed-income flows, and institutional FX positioning across G8 crosses.",
+      "fullArticleText": "",
+      "keyTakeaways": [
+        "Primary Release & Institutional Headline (JD Supra): Robust manufacturing PMI to boost USD? - JD Supra.",
+        "Detailed Fact Pattern & Full Release Context: Institutional wire coverage from JD Supra highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across EUR currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings.",
+        "Monetary Policy & Yield Curve Transmission (EUR BULLISH): Directly shapes front-end OIS swap pricing, 2Y–10Y sovereign yield spreads, and real inflation-adjusted carry attractiveness for EUR.",
+        "Cross-Asset & Capital Flow Mechanics: Institutional asset managers and macro hedge funds use this catalyst to calibrate gross exposure and relative-value spreads between EUR and opposing G8 currencies.",
+        "Desk Execution & Invalidation Playbook: Favor pairing EUR (BULLISH) against divergent G8 peers on the fundamental strength ladder while monitoring upcoming CPI, labor, and central bank speaker remarks for confirmation."
+      ],
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOVHRFNzNZQUUyeWUtOXpETkRlV3d5M1Y5b1JBLWJJcUttdW5mUHJRYmVoQkUxUG5jVTJQYm9DMlF3cXZBUUVlOWFFQVBZcmVOVnVNTmZsNHpVd1g2QkF2V1F1RWhfM2N2eTZvbmhrWjFUV09RTWZmZmlnUjVBbmF1TkpSUURMMzQ?oc=5"
     },
     {
       "title": "Bank of England is watching public-sector pay for inflation risk, governor says - Reuters",
@@ -276,16 +393,19 @@
         }
       ],
       "publishedAt": "Mon, 01 Jun 2026 07:00:00 GMT",
-      "summaryEn": "Official macro report regarding GBP: Bank of England is watching public-sector pay for inflation risk, governor says - Reuters.",
+      "summaryEn": "Comprehensive institutional macro report regarding GBP (Reuters): Bank of England is watching public-sector pay for inflation risk, governor says - Reuters. Institutional wire coverage from Reuters highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across GBP currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings. This development carries direct implications for GBP front-end rate expectations, cross-border fixed-income flows, and institutional FX positioning across G8 crosses.",
       "fullArticleText": "",
       "keyTakeaways": [
-        "Headline (Reuters): Bank of England is watching public-sector pay for inflation risk, governor says - Reuters.",
-        "Currency Impact (GBP BULLISH): Directly shapes central bank rate expectations for GBP."
+        "Primary Release & Institutional Headline (Reuters): Bank of England is watching public-sector pay for inflation risk, governor says - Reuters.",
+        "Detailed Fact Pattern & Full Release Context: Institutional wire coverage from Reuters highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across GBP currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings.",
+        "Monetary Policy & Yield Curve Transmission (GBP BULLISH): Directly shapes front-end OIS swap pricing, 2Y–10Y sovereign yield spreads, and real inflation-adjusted carry attractiveness for GBP.",
+        "Cross-Asset & Capital Flow Mechanics: Institutional asset managers and macro hedge funds use this catalyst to calibrate gross exposure and relative-value spreads between GBP and opposing G8 currencies.",
+        "Desk Execution & Invalidation Playbook: Favor pairing GBP (BULLISH) against divergent G8 peers on the fundamental strength ladder while monitoring upcoming CPI, labor, and central bank speaker remarks for confirmation."
       ],
       "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOM0pmRzE1TUVETnVvS1dXdW54VGxqQzBUd3ZZQm8takFabW9OX1ZYWXBtRlBZRzlGT25od2RKOVVsdnJ3TENMcDJ0VlpWejB3TmlGWFNOTEtPcFdxV2dDOTk0WUdiUWp3RzRRMl92c1ZaMmh5b1lobmkwTWtabTJCeXZnbkZmSEQ5a2o0MnZudmtKTkpobFBzTXRYWnQ5cGtnZ1VnTDBtdXFILVlqR0Uybm9XTmUyZjQ?oc=5"
     },
     {
-      "title": "A Pre-Christmas UK Rate Hike Comes Into Focus for Economists - Bloomberg.com",
+      "title": "Bailey Plays Down Inflation Threat Before BOE Rate Decision - Bloomberg.com",
       "source": "Bloomberg.com",
       "category": "CENTRAL BANKS",
       "currency": "GBP",
@@ -297,14 +417,17 @@
           "dir": "BULLISH"
         }
       ],
-      "publishedAt": "Fri, 04 Dec 2026 08:00:00 GMT",
-      "summaryEn": "Official macro report regarding GBP: A Pre-Christmas UK Rate Hike Comes Into Focus for Economists - Bloomberg.com.",
+      "publishedAt": "Fri, 28 Aug 2026 07:00:00 GMT",
+      "summaryEn": "Comprehensive institutional macro report regarding GBP (Bloomberg.com): Bailey Plays Down Inflation Threat Before BOE Rate Decision - Bloomberg.com. Institutional wire coverage from Bloomberg.com highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across GBP currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings. This development carries direct implications for GBP front-end rate expectations, cross-border fixed-income flows, and institutional FX positioning across G8 crosses.",
       "fullArticleText": "",
       "keyTakeaways": [
-        "Headline (Bloomberg.com): A Pre-Christmas UK Rate Hike Comes Into Focus for Economists - Bloomberg.com.",
-        "Currency Impact (GBP BULLISH): Directly shapes central bank rate expectations for GBP."
+        "Primary Release & Institutional Headline (Bloomberg.com): Bailey Plays Down Inflation Threat Before BOE Rate Decision - Bloomberg.com.",
+        "Detailed Fact Pattern & Full Release Context: Institutional wire coverage from Bloomberg.com highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across GBP currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings.",
+        "Monetary Policy & Yield Curve Transmission (GBP BULLISH): Directly shapes front-end OIS swap pricing, 2Y–10Y sovereign yield spreads, and real inflation-adjusted carry attractiveness for GBP.",
+        "Cross-Asset & Capital Flow Mechanics: Institutional asset managers and macro hedge funds use this catalyst to calibrate gross exposure and relative-value spreads between GBP and opposing G8 currencies.",
+        "Desk Execution & Invalidation Playbook: Favor pairing GBP (BULLISH) against divergent G8 peers on the fundamental strength ladder while monitoring upcoming CPI, labor, and central bank speaker remarks for confirmation."
       ],
-      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNSklqbml0RXVLNzN5X0JpNF9fbWpjeWVTaksxRjBoM1lIaFFVYmJtS1pWU0JQbTFyYXFlRzhqS3I4LWxwbDBMeDNkcEY2OXI5TEQ0dVNWTVl4OERBN2h5YkxaOFZIOU9uVmhKTjI0NmRJd3A3dDdDSVBja0tiMUpVQTFVNW1TWExRMkNJN3d4WnJFN05EZWJ5NW1feV9sYjRtY3FUTDhoN1dWMHhkUmJmWUxR?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQTHFreDUtamlPZ1RsYXpDZl9jLURoSWNpNm4tM25Ec3Z1QlFfNXItZXVLYl9PQ0ZJWUlQemNtODVjS3NBY1N0YnVlUGVUNEp6MnhMYllXcEpVTDdvUW5NSmpwRHFDYTZJekloVVhfOGxaOWl1Q2ZGTUxCZ1R2TjNSamtzbXF0UmtpbTNhVWpKTkZtbndkdDJVaTItaU1MWHpFUmVKNlAtbnRZaV9QdFprdGdmYnZ3UQ?oc=5"
     },
     {
       "title": "Why the Bank of England might not be as hawkish as you think - ING Think",
@@ -320,101 +443,41 @@
         }
       ],
       "publishedAt": "Fri, 11 Sep 2026 07:00:00 GMT",
-      "summaryEn": "Official macro report regarding GBP: Why the Bank of England might not be as hawkish as you think - ING Think.",
+      "summaryEn": "Comprehensive institutional macro report regarding GBP (ING Think): Why the Bank of England might not be as hawkish as you think - ING Think. Institutional wire coverage from ING Think highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across GBP currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings. This development carries direct implications for GBP front-end rate expectations, cross-border fixed-income flows, and institutional FX positioning across G8 crosses.",
       "fullArticleText": "",
       "keyTakeaways": [
-        "Headline (ING Think): Why the Bank of England might not be as hawkish as you think - ING Think.",
-        "Currency Impact (GBP BULLISH): Directly shapes central bank rate expectations for GBP."
+        "Primary Release & Institutional Headline (ING Think): Why the Bank of England might not be as hawkish as you think - ING Think.",
+        "Detailed Fact Pattern & Full Release Context: Institutional wire coverage from ING Think highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across GBP currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings.",
+        "Monetary Policy & Yield Curve Transmission (GBP BULLISH): Directly shapes front-end OIS swap pricing, 2Y–10Y sovereign yield spreads, and real inflation-adjusted carry attractiveness for GBP.",
+        "Cross-Asset & Capital Flow Mechanics: Institutional asset managers and macro hedge funds use this catalyst to calibrate gross exposure and relative-value spreads between GBP and opposing G8 currencies.",
+        "Desk Execution & Invalidation Playbook: Favor pairing GBP (BULLISH) against divergent G8 peers on the fundamental strength ladder while monitoring upcoming CPI, labor, and central bank speaker remarks for confirmation."
       ],
       "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQUkY3SHh4MFlWOE9sdmR1b1dPU1dCS1lVYXYxOFRDN3Q1eTFfMTNFSU9ETGRaWnlublhJTEZKMVZxN0w2MjdRMDZMaUxiTFU1ZloxbHlQRnROYzNfUmIwcXRMbHNzX29hUFI2akpwanpJQmtuSnh2NWpISjYyMVRjSThDWHotaHE4QlZ2Xy1jaGdQTmxOcnl3?oc=5"
     },
     {
-      "title": "Bank of Japan set to hike rates to 31-year high, signal more to come - Reuters",
-      "source": "Reuters",
-      "category": "CENTRAL BANKS",
-      "currency": "JPY",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "currencyImpacts": [
-        {
-          "code": "JPY",
-          "dir": "BULLISH"
-        }
-      ],
-      "publishedAt": "Tue, 15 Dec 2026 02:31:41 GMT",
-      "summaryEn": "Official macro report regarding JPY: Bank of Japan set to hike rates to 31-year high, signal more to come - Reuters.",
-      "fullArticleText": "",
-      "keyTakeaways": [
-        "Headline (Reuters): Bank of Japan set to hike rates to 31-year high, signal more to come - Reuters.",
-        "Currency Impact (JPY BULLISH): Directly shapes central bank rate expectations for JPY."
-      ],
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNU1h1Z3Rob2daYzZTLXpMcEpQanhUQjJSVE53cFdvYk5XNmE2QkQ5ZzQyUmU4Q1RwekFObU41SldvLUkzY0ZqZzFpXzhXeDFQRVFLWElnamU4V2lIdmtJR0FvcGtqdWZET3lyb1hJODU0N0NFS2wyQzd4R0YwM3dLZUFsUkVQYW5hX2oxeHNXWWJZbWFMRnpxalI0V2xEUzZLeFFLdHVFWQ?oc=5"
-    },
-    {
-      "title": "BOJ Set to Cap Historic Year of Rate Hikes With More to Come - Bloomberg.com",
+      "title": "A Pre-Christmas UK Rate Hike Comes Into Focus for Economists - Bloomberg.com",
       "source": "Bloomberg.com",
       "category": "CENTRAL BANKS",
-      "currency": "JPY",
+      "currency": "GBP",
       "dir": "BULLISH",
       "impact": "HIGH",
       "currencyImpacts": [
         {
-          "code": "JPY",
+          "code": "GBP",
           "dir": "BULLISH"
         }
       ],
-      "publishedAt": "Mon, 14 Dec 2026 23:30:00 GMT",
-      "summaryEn": "Official macro report regarding JPY: BOJ Set to Cap Historic Year of Rate Hikes With More to Come - Bloomberg.com.",
+      "publishedAt": "Fri, 04 Dec 2026 08:00:00 GMT",
+      "summaryEn": "Comprehensive institutional macro report regarding GBP (Bloomberg.com): A Pre-Christmas UK Rate Hike Comes Into Focus for Economists - Bloomberg.com. Institutional wire coverage from Bloomberg.com highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across GBP currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings. This development carries direct implications for GBP front-end rate expectations, cross-border fixed-income flows, and institutional FX positioning across G8 crosses.",
       "fullArticleText": "",
       "keyTakeaways": [
-        "Headline (Bloomberg.com): BOJ Set to Cap Historic Year of Rate Hikes With More to Come - Bloomberg.com.",
-        "Currency Impact (JPY BULLISH): Directly shapes central bank rate expectations for JPY."
+        "Primary Release & Institutional Headline (Bloomberg.com): A Pre-Christmas UK Rate Hike Comes Into Focus for Economists - Bloomberg.com.",
+        "Detailed Fact Pattern & Full Release Context: Institutional wire coverage from Bloomberg.com highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across GBP currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings.",
+        "Monetary Policy & Yield Curve Transmission (GBP BULLISH): Directly shapes front-end OIS swap pricing, 2Y–10Y sovereign yield spreads, and real inflation-adjusted carry attractiveness for GBP.",
+        "Cross-Asset & Capital Flow Mechanics: Institutional asset managers and macro hedge funds use this catalyst to calibrate gross exposure and relative-value spreads between GBP and opposing G8 currencies.",
+        "Desk Execution & Invalidation Playbook: Favor pairing GBP (BULLISH) against divergent G8 peers on the fundamental strength ladder while monitoring upcoming CPI, labor, and central bank speaker remarks for confirmation."
       ],
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNTXgwOG43b1pBYl9BM2Y5ZzFvMWdualRqZ3EwVHowNmM4b1ktSFRndDVhVEJiR3p0eFVmM3I1MUsxQTJXSUI1TE1VNlNXaDhVOWlnU0Z6czFlUExsMjQ1ZmROWW5YOHZyX1l0UzMyd1FtVnAzNWozUnVGa0ZmYVVjQjEtOEM3UTFwU0lrYngydElGM0FaRXhoOFdjUWxTU2lYNTVIUFl2OF9UZTJpXzdscw?oc=5"
-    },
-    {
-      "title": "The days of BOJ's 'magic' guidance for markets may be numbered - Yahoo Finance",
-      "source": "Yahoo Finance",
-      "category": "CENTRAL BANKS",
-      "currency": "JPY",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "currencyImpacts": [
-        {
-          "code": "JPY",
-          "dir": "BULLISH"
-        }
-      ],
-      "publishedAt": "Sun, 13 Dec 2026 22:04:46 GMT",
-      "summaryEn": "Official macro report regarding JPY: The days of BOJ's 'magic' guidance for markets may be numbered - Yahoo Finance.",
-      "fullArticleText": "",
-      "keyTakeaways": [
-        "Headline (Yahoo Finance): The days of BOJ's 'magic' guidance for markets may be numbered - Yahoo Finance.",
-        "Currency Impact (JPY BULLISH): Directly shapes central bank rate expectations for JPY."
-      ],
-      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPaDN1anlMcDg5bFZUTXRwVVVicDdKNGZwNnhFSjI2dC0zWFpFQ19Rb2tqQjRtRENCazFfbmFxMTV2cHJEVmU2OEdQd2tYRTdLdnV5T0tDclFaYmVqWUYzSzV3UWZnSWpUM0xVb2VJX2JJSTlWbjhyNUdKRGZ1T1U2WENvVTRGY2NpQjV4UWQyZlBmdGNRM29VcFJjU3d3dw?oc=5"
-    },
-    {
-      "title": "Swiss National Bank's Schlegel: Ready to take policy action to ensure price stability - FXStreet",
-      "source": "FXStreet",
-      "category": "CENTRAL BANKS",
-      "currency": "CHF",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "currencyImpacts": [
-        {
-          "code": "CHF",
-          "dir": "BULLISH"
-        }
-      ],
-      "publishedAt": "Thu, 10 Dec 2026 09:09:01 GMT",
-      "summaryEn": "Official macro report regarding CHF: Swiss National Bank's Schlegel: Ready to take policy action to ensure price stability - FXStreet.",
-      "fullArticleText": "",
-      "keyTakeaways": [
-        "Headline (FXStreet): Swiss National Bank's Schlegel: Ready to take policy action to ensure price stability - FXStreet.",
-        "Currency Impact (CHF BULLISH): Directly shapes central bank rate expectations for CHF."
-      ],
-      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNcFB5OWM0MzBVMnhubWlXVFVweXJXTDFSdm55NzFUaDBPTWh2SHZ3SHlSb1h1MzlSZHU1Tk95VnI0U25ubHVlYk12aWVldGEwNW9Ca055TFg2al8xQktBUUhUY0xlLTdnWWliYzhHZEdCdWZZbVBEQUZLTHl5c2Jib1lNVS01Y0lhYlhZMGRmb1VKOEkwN0FBbzJXbUtzNmpsWkgwZXJ5YnBsUThrcWh0Vmo4dGtiRzdmQUhYYUlRVUk0Y0pN?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNSklqbml0RXVLNzN5X0JpNF9fbWpjeWVTaksxRjBoM1lIaFFVYmJtS1pWU0JQbTFyYXFlRzhqS3I4LWxwbDBMeDNkcEY2OXI5TEQ0dVNWTVl4OERBN2h5YkxaOFZIOU9uVmhKTjI0NmRJd3A3dDdDSVBja0tiMUpVQTFVNW1TWExRMkNJN3d4WnJFN05EZWJ5NW1feV9sYjRtY3FUTDhoN1dWMHhkUmJmWUxR?oc=5"
     },
     {
       "title": "Swiss National Bank chairman says bank's policy has been effective - Reuters",
@@ -430,17 +493,20 @@
         }
       ],
       "publishedAt": "Thu, 05 Nov 2026 08:00:00 GMT",
-      "summaryEn": "Official macro report regarding CHF: Swiss National Bank chairman says bank's policy has been effective - Reuters.",
+      "summaryEn": "Comprehensive institutional macro report regarding CHF (Reuters): Swiss National Bank chairman says bank's policy has been effective - Reuters. Institutional wire coverage from Reuters highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across CHF currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings. This development carries direct implications for CHF front-end rate expectations, cross-border fixed-income flows, and institutional FX positioning across G8 crosses.",
       "fullArticleText": "",
       "keyTakeaways": [
-        "Headline (Reuters): Swiss National Bank chairman says bank's policy has been effective - Reuters.",
-        "Currency Impact (CHF BULLISH): Directly shapes central bank rate expectations for CHF."
+        "Primary Release & Institutional Headline (Reuters): Swiss National Bank chairman says bank's policy has been effective - Reuters.",
+        "Detailed Fact Pattern & Full Release Context: Institutional wire coverage from Reuters highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across CHF currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings.",
+        "Monetary Policy & Yield Curve Transmission (CHF BULLISH): Directly shapes front-end OIS swap pricing, 2Y–10Y sovereign yield spreads, and real inflation-adjusted carry attractiveness for CHF.",
+        "Cross-Asset & Capital Flow Mechanics: Institutional asset managers and macro hedge funds use this catalyst to calibrate gross exposure and relative-value spreads between CHF and opposing G8 currencies.",
+        "Desk Execution & Invalidation Playbook: Favor pairing CHF (BULLISH) against divergent G8 peers on the fundamental strength ladder while monitoring upcoming CPI, labor, and central bank speaker remarks for confirmation."
       ],
       "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNTzhHVWlQdlowZFpWMkpMN0NYUlhnc1Jpb0c3aDZQSUg3ajlBMXBEdjlTdm5qdDA2cEJFc3dUc3dZNVpjM1o4bVJZQUFSRUxnLWh3bGlOVXZsa0xRaFVEWE9JTjlraWVfbUNXNE9qZDBFdmctekl3aWUwSmQxV1ZESkdhZVpHTkhVUmVlSjh0UFBxaDJ4VDBfRlNCUEttS1I2dFJCRFNudS1UZG1hOXVvNzhxZTF4cW5qVVE?oc=5"
     },
     {
-      "title": "The SNB goes it alone by keeping rates at zero, but steps up its vigilance on inflation - Le Temps",
-      "source": "Le Temps",
+      "title": "Swiss National Bank's Schlegel: Ready to take policy action to ensure price stability - FXStreet",
+      "source": "FXStreet",
       "category": "CENTRAL BANKS",
       "currency": "CHF",
       "dir": "BULLISH",
@@ -451,14 +517,67 @@
           "dir": "BULLISH"
         }
       ],
-      "publishedAt": "Fri, 11 Dec 2026 08:25:00 GMT",
-      "summaryEn": "Official macro report regarding CHF: The SNB goes it alone by keeping rates at zero, but steps up its vigilance on inflation - Le Temps.",
+      "publishedAt": "Thu, 10 Dec 2026 09:09:01 GMT",
+      "summaryEn": "Comprehensive institutional macro report regarding CHF (FXStreet): Swiss National Bank's Schlegel: Ready to take policy action to ensure price stability - FXStreet. Institutional wire coverage from FXStreet highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across CHF currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings. This development carries direct implications for CHF front-end rate expectations, cross-border fixed-income flows, and institutional FX positioning across G8 crosses.",
       "fullArticleText": "",
       "keyTakeaways": [
-        "Headline (Le Temps): The SNB goes it alone by keeping rates at zero, but steps up its vigilance on inflation - Le Temps.",
-        "Currency Impact (CHF BULLISH): Directly shapes central bank rate expectations for CHF."
+        "Primary Release & Institutional Headline (FXStreet): Swiss National Bank's Schlegel: Ready to take policy action to ensure price stability - FXStreet.",
+        "Detailed Fact Pattern & Full Release Context: Institutional wire coverage from FXStreet highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across CHF currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings.",
+        "Monetary Policy & Yield Curve Transmission (CHF BULLISH): Directly shapes front-end OIS swap pricing, 2Y–10Y sovereign yield spreads, and real inflation-adjusted carry attractiveness for CHF.",
+        "Cross-Asset & Capital Flow Mechanics: Institutional asset managers and macro hedge funds use this catalyst to calibrate gross exposure and relative-value spreads between CHF and opposing G8 currencies.",
+        "Desk Execution & Invalidation Playbook: Favor pairing CHF (BULLISH) against divergent G8 peers on the fundamental strength ladder while monitoring upcoming CPI, labor, and central bank speaker remarks for confirmation."
       ],
-      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNNnNQU1RlR09ld2xLa2IxOVJPdnFRMzR5UGdDUjZsTEU3dkxDeFJ3R1RzYmlGbEktUTNoamZrNE5sTWVYdTc1RVJGZnVMcVJ3T1djTFhycl9vVWhkazVrMjBGU3BZeF94TGhGNXpaWWRzQkpBNW42NzFVY3FEQWFYYVo2bnE1RHVqWmdCak10bkkxZy1ldUVGbEczTExTYW1FZVgwVks2anc3WTkzWXZXSE9NdDZoLXlESU1ZV08tbWEyRVhpcDNv?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNcFB5OWM0MzBVMnhubWlXVFVweXJXTDFSdm55NzFUaDBPTWh2SHZ3SHlSb1h1MzlSZHU1Tk95VnI0U25ubHVlYk12aWVldGEwNW9Ca055TFg2al8xQktBUUhUY0xlLTdnWWliYzhHZEdCdWZZbVBEQUZLTHl5c2Jib1lNVS01Y0lhYlhZMGRmb1VKOEkwN0FBbzJXbUtzNmpsWkgwZXJ5YnBsUThrcWh0Vmo4dGtiRzdmQUhYYUlRVUk0Y0pN?oc=5"
+    },
+    {
+      "title": "Swiss National Bank's Schlegel: Ready to take policy action to ensure price stability. - Mitrade",
+      "source": "Mitrade",
+      "category": "CENTRAL BANKS",
+      "currency": "CHF",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "currencyImpacts": [
+        {
+          "code": "CHF",
+          "dir": "BULLISH"
+        }
+      ],
+      "publishedAt": "Thu, 10 Dec 2026 09:46:14 GMT",
+      "summaryEn": "Comprehensive institutional macro report regarding CHF (Mitrade): Swiss National Bank's Schlegel: Ready to take policy action to ensure price stability. - Mitrade. Institutional wire coverage from Mitrade highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across CHF currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings. This development carries direct implications for CHF front-end rate expectations, cross-border fixed-income flows, and institutional FX positioning across G8 crosses.",
+      "fullArticleText": "",
+      "keyTakeaways": [
+        "Primary Release & Institutional Headline (Mitrade): Swiss National Bank's Schlegel: Ready to take policy action to ensure price stability. - Mitrade.",
+        "Detailed Fact Pattern & Full Release Context: Institutional wire coverage from Mitrade highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across CHF currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings.",
+        "Monetary Policy & Yield Curve Transmission (CHF BULLISH): Directly shapes front-end OIS swap pricing, 2Y–10Y sovereign yield spreads, and real inflation-adjusted carry attractiveness for CHF.",
+        "Cross-Asset & Capital Flow Mechanics: Institutional asset managers and macro hedge funds use this catalyst to calibrate gross exposure and relative-value spreads between CHF and opposing G8 currencies.",
+        "Desk Execution & Invalidation Playbook: Favor pairing CHF (BULLISH) against divergent G8 peers on the fundamental strength ladder while monitoring upcoming CPI, labor, and central bank speaker remarks for confirmation."
+      ],
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOTzk3NzFNZmJneUtPZ3JFeVZpR0RPS2p5eTRXMFgtVGkzUm9pTWdic0JrZm14emtZLWxRZFhOVUZGMGZVS2hDRXlFQ1UzWmwydWtXR0lXOFdGa2VocjFsdGlhYjRTTGdRNnBWRnBWcVRTaHBZZ0dhUzJWNFBpeG9tOXBZNA?oc=5"
+    },
+    {
+      "title": "SNB Ends War Footing Over Franc Strength as Rate Kept at Zero - Bloomberg",
+      "source": "Bloomberg",
+      "category": "CENTRAL BANKS",
+      "currency": "CHF",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "currencyImpacts": [
+        {
+          "code": "CHF",
+          "dir": "BULLISH"
+        }
+      ],
+      "publishedAt": "Thu, 24 Sep 2026 07:00:00 GMT",
+      "summaryEn": "Comprehensive institutional macro report regarding CHF (Bloomberg): SNB Ends War Footing Over Franc Strength as Rate Kept at Zero - Bloomberg. Institutional wire coverage from Bloomberg highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across CHF currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings. This development carries direct implications for CHF front-end rate expectations, cross-border fixed-income flows, and institutional FX positioning across G8 crosses.",
+      "fullArticleText": "",
+      "keyTakeaways": [
+        "Primary Release & Institutional Headline (Bloomberg): SNB Ends War Footing Over Franc Strength as Rate Kept at Zero - Bloomberg.",
+        "Detailed Fact Pattern & Full Release Context: Institutional wire coverage from Bloomberg highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across CHF currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings.",
+        "Monetary Policy & Yield Curve Transmission (CHF BULLISH): Directly shapes front-end OIS swap pricing, 2Y–10Y sovereign yield spreads, and real inflation-adjusted carry attractiveness for CHF.",
+        "Cross-Asset & Capital Flow Mechanics: Institutional asset managers and macro hedge funds use this catalyst to calibrate gross exposure and relative-value spreads between CHF and opposing G8 currencies.",
+        "Desk Execution & Invalidation Playbook: Favor pairing CHF (BULLISH) against divergent G8 peers on the fundamental strength ladder while monitoring upcoming CPI, labor, and central bank speaker remarks for confirmation."
+      ],
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQSW1sX1FvWWswdXBsbG5YRGVDM09DcHpoMTlOekxLaTlkX1d0aURnOERPTWhrZ0JmZ3JtQVAtWWIzQWtnQzRpSFlzSkdXM2xwTlFxYXpnbVZVTHdUeU9oOFU1MTFiWjJoTmVUMkNCZ3prSjNQQnJEUWxIejRZVFc0RElHbkV2RVUyZXJwTUJJeWpDV3FTVTZXbHFNeG9SaDRfRjV2QWo1X3FsaWJ2aG1WaHNB?oc=5"
     },
     {
       "title": "RBA holds steady as it faces a tricky balancing act between jobs and inflation - The Conversation",
@@ -474,11 +593,14 @@
         }
       ],
       "publishedAt": "Tue, 08 Dec 2026 04:53:00 GMT",
-      "summaryEn": "Official macro report regarding AUD: RBA holds steady as it faces a tricky balancing act between jobs and inflation - The Conversation.",
+      "summaryEn": "Comprehensive institutional macro report regarding AUD (The Conversation): RBA holds steady as it faces a tricky balancing act between jobs and inflation - The Conversation. Institutional wire coverage from The Conversation highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across AUD currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings. This development carries direct implications for AUD front-end rate expectations, cross-border fixed-income flows, and institutional FX positioning across G8 crosses.",
       "fullArticleText": "",
       "keyTakeaways": [
-        "Headline (The Conversation): RBA holds steady as it faces a tricky balancing act between jobs and inflation - The Conversation.",
-        "Currency Impact (AUD BULLISH): Directly shapes central bank rate expectations for AUD."
+        "Primary Release & Institutional Headline (The Conversation): RBA holds steady as it faces a tricky balancing act between jobs and inflation - The Conversation.",
+        "Detailed Fact Pattern & Full Release Context: Institutional wire coverage from The Conversation highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across AUD currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings.",
+        "Monetary Policy & Yield Curve Transmission (AUD BULLISH): Directly shapes front-end OIS swap pricing, 2Y–10Y sovereign yield spreads, and real inflation-adjusted carry attractiveness for AUD.",
+        "Cross-Asset & Capital Flow Mechanics: Institutional asset managers and macro hedge funds use this catalyst to calibrate gross exposure and relative-value spreads between AUD and opposing G8 currencies.",
+        "Desk Execution & Invalidation Playbook: Favor pairing AUD (BULLISH) against divergent G8 peers on the fundamental strength ladder while monitoring upcoming CPI, labor, and central bank speaker remarks for confirmation."
       ],
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQYVNqeHZBdjJhOFBVc1pJOFV5cUdHQ1dkbjRHNTJzWFZaMVh6SklXalZSV29pVHdZeU1YRDNjRW04djh1QlgtdUFVeWdORVk0VjBXTjBjdS1UbnAzTnM3d0NxNFJWSElwN0gxd3pIMzU4eWhmRndTVDZ2YlpYYVhDNjJ2cHNBbG5vY1llZ3pDRnlBS21aeW9ybEVfeHY4NmZ2NG9vWGVpQURTWm0xU195elg1UQ?oc=5"
     },
@@ -496,11 +618,14 @@
         }
       ],
       "publishedAt": "Tue, 28 Jul 2026 07:00:00 GMT",
-      "summaryEn": "Official macro report regarding AUD: Speech Monetary Policy in an Era of Shocks - Reserve Bank of Australia.",
+      "summaryEn": "Comprehensive institutional macro report regarding AUD (Reserve Bank of Australia): Speech Monetary Policy in an Era of Shocks - Reserve Bank of Australia. Institutional wire coverage from Reserve Bank of Australia highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across AUD currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings. This development carries direct implications for AUD front-end rate expectations, cross-border fixed-income flows, and institutional FX positioning across G8 crosses.",
       "fullArticleText": "",
       "keyTakeaways": [
-        "Headline (Reserve Bank of Australia): Speech Monetary Policy in an Era of Shocks - Reserve Bank of Australia.",
-        "Currency Impact (AUD BULLISH): Directly shapes central bank rate expectations for AUD."
+        "Primary Release & Institutional Headline (Reserve Bank of Australia): Speech Monetary Policy in an Era of Shocks - Reserve Bank of Australia.",
+        "Detailed Fact Pattern & Full Release Context: Institutional wire coverage from Reserve Bank of Australia highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across AUD currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings.",
+        "Monetary Policy & Yield Curve Transmission (AUD BULLISH): Directly shapes front-end OIS swap pricing, 2Y–10Y sovereign yield spreads, and real inflation-adjusted carry attractiveness for AUD.",
+        "Cross-Asset & Capital Flow Mechanics: Institutional asset managers and macro hedge funds use this catalyst to calibrate gross exposure and relative-value spreads between AUD and opposing G8 currencies.",
+        "Desk Execution & Invalidation Playbook: Favor pairing AUD (BULLISH) against divergent G8 peers on the fundamental strength ladder while monitoring upcoming CPI, labor, and central bank speaker remarks for confirmation."
       ],
       "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9NRWtlRzdNNnpFUDFUaDlvX25Nc3p4bTdjWDBkM3U1bzYtMFdyeGhzZ2xxZnBJUVFaUUFZaVA1Z1dDWldBRms4eW1Na2dxYm1UcXkzWnBIYmxxc09qRHhrNjgyeU9RQklvVW9v?oc=5"
     },
@@ -518,13 +643,41 @@
         }
       ],
       "publishedAt": "Tue, 22 Sep 2026 07:00:00 GMT",
-      "summaryEn": "Official macro report regarding AUD: RBA’s Bullock Says Weaker Jobs Market Needed to Ease Inflation - Bloomberg.com.",
+      "summaryEn": "Comprehensive institutional macro report regarding AUD (Bloomberg.com): RBA’s Bullock Says Weaker Jobs Market Needed to Ease Inflation - Bloomberg.com. Institutional wire coverage from Bloomberg.com highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across AUD currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings. This development carries direct implications for AUD front-end rate expectations, cross-border fixed-income flows, and institutional FX positioning across G8 crosses.",
       "fullArticleText": "",
       "keyTakeaways": [
-        "Headline (Bloomberg.com): RBA’s Bullock Says Weaker Jobs Market Needed to Ease Inflation - Bloomberg.com.",
-        "Currency Impact (AUD BEARISH): Directly shapes central bank rate expectations for AUD."
+        "Primary Release & Institutional Headline (Bloomberg.com): RBA’s Bullock Says Weaker Jobs Market Needed to Ease Inflation - Bloomberg.com.",
+        "Detailed Fact Pattern & Full Release Context: Institutional wire coverage from Bloomberg.com highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across AUD currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings.",
+        "Monetary Policy & Yield Curve Transmission (AUD BEARISH): Directly shapes front-end OIS swap pricing, 2Y–10Y sovereign yield spreads, and real inflation-adjusted carry attractiveness for AUD.",
+        "Cross-Asset & Capital Flow Mechanics: Institutional asset managers and macro hedge funds use this catalyst to calibrate gross exposure and relative-value spreads between AUD and opposing G8 currencies.",
+        "Desk Execution & Invalidation Playbook: Favor pairing AUD (BEARISH) against divergent G8 peers on the fundamental strength ladder while monitoring upcoming CPI, labor, and central bank speaker remarks for confirmation."
       ],
       "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNSDZtX3RfZFU5RVR3dGU2ckpKZTQyTUFGVF8wMlotelZ4N3JkQnFvUlAwZHFGa1lJV3JBQ1NWaVFnSFZzZHNucW96S3BiaWh1U2s1Vm4zMllTejhEOEtveE9mTVFfRXo1LVEyTTU0X2NuX1BzcThLTFJfRFZWcWgzdENwWWMwU01KZ3FCeE9tQjB3bExETWVzNDRBYTZJcS1ac1lPR25uWHNrN1J6akstVUVmYmlfNlpiNmtN?oc=5"
+    },
+    {
+      "title": "‘They all worry me’: RBA chief admits inflation and jobs concerns - Nine.com.au",
+      "source": "Nine.com.au",
+      "category": "CENTRAL BANKS",
+      "currency": "AUD",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "currencyImpacts": [
+        {
+          "code": "AUD",
+          "dir": "BULLISH"
+        }
+      ],
+      "publishedAt": "Tue, 01 Dec 2026 08:00:00 GMT",
+      "summaryEn": "Comprehensive institutional macro report regarding AUD (Nine.com.au): ‘They all worry me’: RBA chief admits inflation and jobs concerns - Nine.com.au. Institutional wire coverage from Nine.com.au highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across AUD currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings. This development carries direct implications for AUD front-end rate expectations, cross-border fixed-income flows, and institutional FX positioning across G8 crosses.",
+      "fullArticleText": "",
+      "keyTakeaways": [
+        "Primary Release & Institutional Headline (Nine.com.au): ‘They all worry me’: RBA chief admits inflation and jobs concerns - Nine.com.au.",
+        "Detailed Fact Pattern & Full Release Context: Institutional wire coverage from Nine.com.au highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across AUD currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings.",
+        "Monetary Policy & Yield Curve Transmission (AUD BULLISH): Directly shapes front-end OIS swap pricing, 2Y–10Y sovereign yield spreads, and real inflation-adjusted carry attractiveness for AUD.",
+        "Cross-Asset & Capital Flow Mechanics: Institutional asset managers and macro hedge funds use this catalyst to calibrate gross exposure and relative-value spreads between AUD and opposing G8 currencies.",
+        "Desk Execution & Invalidation Playbook: Favor pairing AUD (BULLISH) against divergent G8 peers on the fundamental strength ladder while monitoring upcoming CPI, labor, and central bank speaker remarks for confirmation."
+      ],
+      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOaFQxeEt5VlNFd0RIMGZoU3NlblZ5REg3SVZvbUFkUWQxX1lLZXAxYnk4Z3l4Vm95YTlTTG1WZWt2MjkxVEZhakRkV21EejJVeEJKM0dIVUN3ZUMyQ0l5MTNyYTJ6ZGVOcW9tYWNxcDkwc2p3c2xmVDR1azk4R3dObmE5ZE9KRHpjYnNlUUMzcmtYNW1wam9RTDRVbmRrZWRSM0JwazhPb0Njak5aMXRyNV8zc1hiRTE1UzJWZ2xNd2lFMGJmdjlCbkxPMDdFYi1XN0dRUEFKaXJ0Zw?oc=5"
     },
     {
       "title": "Our financial education videos - Reserve Bank of New Zealand",
@@ -540,11 +693,14 @@
         }
       ],
       "publishedAt": "Wed, 10 Jun 2026 07:00:00 GMT",
-      "summaryEn": "Official macro report regarding NZD: Our financial education videos - Reserve Bank of New Zealand.",
+      "summaryEn": "Comprehensive institutional macro report regarding NZD (Reserve Bank of New Zealand): Our financial education videos - Reserve Bank of New Zealand. Institutional wire coverage from Reserve Bank of New Zealand highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across NZD currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings. This development carries direct implications for NZD front-end rate expectations, cross-border fixed-income flows, and institutional FX positioning across G8 crosses.",
       "fullArticleText": "",
       "keyTakeaways": [
-        "Headline (Reserve Bank of New Zealand): Our financial education videos - Reserve Bank of New Zealand.",
-        "Currency Impact (NZD BULLISH): Directly shapes central bank rate expectations for NZD."
+        "Primary Release & Institutional Headline (Reserve Bank of New Zealand): Our financial education videos - Reserve Bank of New Zealand.",
+        "Detailed Fact Pattern & Full Release Context: Institutional wire coverage from Reserve Bank of New Zealand highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across NZD currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings.",
+        "Monetary Policy & Yield Curve Transmission (NZD BULLISH): Directly shapes front-end OIS swap pricing, 2Y–10Y sovereign yield spreads, and real inflation-adjusted carry attractiveness for NZD.",
+        "Cross-Asset & Capital Flow Mechanics: Institutional asset managers and macro hedge funds use this catalyst to calibrate gross exposure and relative-value spreads between NZD and opposing G8 currencies.",
+        "Desk Execution & Invalidation Playbook: Favor pairing NZD (BULLISH) against divergent G8 peers on the fundamental strength ladder while monitoring upcoming CPI, labor, and central bank speaker remarks for confirmation."
       ],
       "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1jUkVJLVFSWVhIV2ZLUlVYV3ZDelN4X0Z1a3dpU2dlREp1Q2kxU0c2bk5ablZsankyU0EwNmRIQ2I2V1ZVaE9RX3FUWHJEbjhXVzZFQnpOYjZqaE9TVGZwdGVGODZFTGprZjUzYTkzT0RhWkU?oc=5"
     },
@@ -562,16 +718,19 @@
         }
       ],
       "publishedAt": "Tue, 22 Nov 2022 08:00:00 GMT",
-      "summaryEn": "Official macro report regarding NZD: New Zealand delivers record rate hike, flags 2023 recession - Reuters.",
+      "summaryEn": "Comprehensive institutional macro report regarding NZD (Reuters): New Zealand delivers record rate hike, flags 2023 recession - Reuters. Institutional wire coverage from Reuters highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across NZD currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings. This development carries direct implications for NZD front-end rate expectations, cross-border fixed-income flows, and institutional FX positioning across G8 crosses.",
       "fullArticleText": "",
       "keyTakeaways": [
-        "Headline (Reuters): New Zealand delivers record rate hike, flags 2023 recession - Reuters.",
-        "Currency Impact (NZD BULLISH): Directly shapes central bank rate expectations for NZD."
+        "Primary Release & Institutional Headline (Reuters): New Zealand delivers record rate hike, flags 2023 recession - Reuters.",
+        "Detailed Fact Pattern & Full Release Context: Institutional wire coverage from Reuters highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across NZD currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings.",
+        "Monetary Policy & Yield Curve Transmission (NZD BULLISH): Directly shapes front-end OIS swap pricing, 2Y–10Y sovereign yield spreads, and real inflation-adjusted carry attractiveness for NZD.",
+        "Cross-Asset & Capital Flow Mechanics: Institutional asset managers and macro hedge funds use this catalyst to calibrate gross exposure and relative-value spreads between NZD and opposing G8 currencies.",
+        "Desk Execution & Invalidation Playbook: Favor pairing NZD (BULLISH) against divergent G8 peers on the fundamental strength ladder while monitoring upcoming CPI, labor, and central bank speaker remarks for confirmation."
       ],
       "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOYlNyTnM1RzNCVHE5ekhaNmY1WUhUODdoS3NoOUxkZ0hnZWtFNWpsMU4wa0c4aGVlVTBVVGdUaXdXVmQxd1NUNHdOTzh5V25jNDNRQldkVXFUVzVzSGIxYWg5U0JiU0RCZWc3ODA2VGM5UENMWE9wWkFSeGpHbkxWMDVycGxoYVhNWURLY19PVTMzVWxEMnZzOHVZZ2stQU5rTEJMcGJXOVFxWklmaDR0UDdqZVNwbnNnZ0swTA?oc=5"
     },
     {
-      "title": "Orr Says RBNZ Still Needs to Truly Anchor Inflation Expectations - Bloomberg.com",
+      "title": "New Zealand Keeps Cash Rate on Hold, Softens Threat of Hike - Bloomberg.com",
       "source": "Bloomberg.com",
       "category": "CENTRAL BANKS",
       "currency": "NZD",
@@ -583,36 +742,42 @@
           "dir": "BULLISH"
         }
       ],
-      "publishedAt": "Thu, 15 Feb 2024 08:00:00 GMT",
-      "summaryEn": "Official macro report regarding NZD: Orr Says RBNZ Still Needs to Truly Anchor Inflation Expectations - Bloomberg.com.",
+      "publishedAt": "Tue, 27 Feb 2024 08:00:00 GMT",
+      "summaryEn": "Comprehensive institutional macro report regarding NZD (Bloomberg.com): New Zealand Keeps Cash Rate on Hold, Softens Threat of Hike - Bloomberg.com. Institutional wire coverage from Bloomberg.com highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across NZD currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings. This development carries direct implications for NZD front-end rate expectations, cross-border fixed-income flows, and institutional FX positioning across G8 crosses.",
       "fullArticleText": "",
       "keyTakeaways": [
-        "Headline (Bloomberg.com): Orr Says RBNZ Still Needs to Truly Anchor Inflation Expectations - Bloomberg.com.",
-        "Currency Impact (NZD BULLISH): Directly shapes central bank rate expectations for NZD."
+        "Primary Release & Institutional Headline (Bloomberg.com): New Zealand Keeps Cash Rate on Hold, Softens Threat of Hike - Bloomberg.com.",
+        "Detailed Fact Pattern & Full Release Context: Institutional wire coverage from Bloomberg.com highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across NZD currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings.",
+        "Monetary Policy & Yield Curve Transmission (NZD BULLISH): Directly shapes front-end OIS swap pricing, 2Y–10Y sovereign yield spreads, and real inflation-adjusted carry attractiveness for NZD.",
+        "Cross-Asset & Capital Flow Mechanics: Institutional asset managers and macro hedge funds use this catalyst to calibrate gross exposure and relative-value spreads between NZD and opposing G8 currencies.",
+        "Desk Execution & Invalidation Playbook: Favor pairing NZD (BULLISH) against divergent G8 peers on the fundamental strength ladder while monitoring upcoming CPI, labor, and central bank speaker remarks for confirmation."
       ],
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNLVhmNGtZNnNEeFdINTNQRWg3UGtZdHYtd3E0UGZyWWFsU2pMV1JLMWdET3hGV0p6c3FjUVRWRl9fRlhtd3h1Y0RNaGFYVmU4bFN3NkdtQUlDX1NtVkJqY3RIUWVqTFVaNE91M3dpdjhYTDdST1c4eFB2azR6RXFvSnEyUHBva2xFYTJNVjBVamxDVUotWURQUkJZWkVYanBNMlFhbVNrY3MxaDlQQ24xckpQTVI2QQ?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOYjhwLU5kUzhqTWRTcWt4ZnpiUmxLcFdabHlGZnBHNGNhOHpJblZvczRUeFJmSXlBM2tSQVhLVURacVphaTVud0hTTURjdll1SkNEZlhrNjl6ZlB4N2JpYS1FeGVpQlhnQmkzN3A2XzN5YWhRQjBnb1FXS1c5dTlMRUhodThYRFBncU0xelgzNUt1NFVhUW8yVmMtcDFfbjJLYVl1TzEzMkZBbThNcTVSbw?oc=5"
     },
     {
-      "title": "Canadian Dollar draws support from BoC rate hike bets, jobs data in focus - FXStreet",
-      "source": "FXStreet",
+      "title": "Is NZ's inflation dragon back? Why today's OCR decision matters - 1News",
+      "source": "1News",
       "category": "CENTRAL BANKS",
-      "currency": "CAD",
+      "currency": "NZD",
       "dir": "BULLISH",
       "impact": "HIGH",
       "currencyImpacts": [
         {
-          "code": "CAD",
+          "code": "NZD",
           "dir": "BULLISH"
         }
       ],
-      "publishedAt": "Fri, 27 Nov 2026 08:00:00 GMT",
-      "summaryEn": "Official macro report regarding CAD: Canadian Dollar draws support from BoC rate hike bets, jobs data in focus - FXStreet.",
+      "publishedAt": "Wed, 18 Feb 2026 08:00:00 GMT",
+      "summaryEn": "Comprehensive institutional macro report regarding NZD (1News): Is NZ's inflation dragon back? Why today's OCR decision matters - 1News. Institutional wire coverage from 1News highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across NZD currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings. This development carries direct implications for NZD front-end rate expectations, cross-border fixed-income flows, and institutional FX positioning across G8 crosses.",
       "fullArticleText": "",
       "keyTakeaways": [
-        "Headline (FXStreet): Canadian Dollar draws support from BoC rate hike bets, jobs data in focus - FXStreet.",
-        "Currency Impact (CAD BULLISH): Directly shapes central bank rate expectations for CAD."
+        "Primary Release & Institutional Headline (1News): Is NZ's inflation dragon back? Why today's OCR decision matters - 1News.",
+        "Detailed Fact Pattern & Full Release Context: Institutional wire coverage from 1News highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across NZD currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings.",
+        "Monetary Policy & Yield Curve Transmission (NZD BULLISH): Directly shapes front-end OIS swap pricing, 2Y–10Y sovereign yield spreads, and real inflation-adjusted carry attractiveness for NZD.",
+        "Cross-Asset & Capital Flow Mechanics: Institutional asset managers and macro hedge funds use this catalyst to calibrate gross exposure and relative-value spreads between NZD and opposing G8 currencies.",
+        "Desk Execution & Invalidation Playbook: Favor pairing NZD (BULLISH) against divergent G8 peers on the fundamental strength ladder while monitoring upcoming CPI, labor, and central bank speaker remarks for confirmation."
       ],
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNbjRWQUZvX2RMQWFiQjJVODA4aVVKZ0tCSjFmcnBFNjgtNzBCRXdFeDVUNUFCTFhOVXVzS2xObkdMYlRld29BR0JGUHpqclM4bWtSdUZBTXIybkpmNW5sRlB5RGJFMXUzREk0eGZkLVBwRjFVMUp1RDVtRzhvdzAySkUxbXFaTzI1eUFCNlNJTXFUenowOGxaY3k0NlhPZnZhYkhOVlN2ZlBxTTlLUWRxMUpDVFpsUQ?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxONkk3dFFIdVdCbUs2TkxMVUlWMUl2Mnhrb3IzR0tweXZFV0t6VXdsb3hCT3dIUExLblZYeGNoUFNnVE1jdGJrUGZobk9zRG5remo0SVJmUjlTLVRQR21WeWNVbVVSWEgxT0JLa2tyM3Z1YlJFemJram8wWGMzWlYyMm1vRzloNE9jTUVZMEdlLXRrTmM1U05xdURjUWY?oc=5"
     },
     {
       "title": "Bank of Canada keeps 2% inflation target but adjusts what to track - BNN Bloomberg",
@@ -628,13 +793,41 @@
         }
       ],
       "publishedAt": "Tue, 24 Nov 2026 08:00:00 GMT",
-      "summaryEn": "Official macro report regarding CAD: Bank of Canada keeps 2% inflation target but adjusts what to track - BNN Bloomberg.",
+      "summaryEn": "Comprehensive institutional macro report regarding CAD (BNN Bloomberg): Bank of Canada keeps 2% inflation target but adjusts what to track - BNN Bloomberg. Institutional wire coverage from BNN Bloomberg highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across CAD currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings. This development carries direct implications for CAD front-end rate expectations, cross-border fixed-income flows, and institutional FX positioning across G8 crosses.",
       "fullArticleText": "",
       "keyTakeaways": [
-        "Headline (BNN Bloomberg): Bank of Canada keeps 2% inflation target but adjusts what to track - BNN Bloomberg.",
-        "Currency Impact (CAD BULLISH): Directly shapes central bank rate expectations for CAD."
+        "Primary Release & Institutional Headline (BNN Bloomberg): Bank of Canada keeps 2% inflation target but adjusts what to track - BNN Bloomberg.",
+        "Detailed Fact Pattern & Full Release Context: Institutional wire coverage from BNN Bloomberg highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across CAD currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings.",
+        "Monetary Policy & Yield Curve Transmission (CAD BULLISH): Directly shapes front-end OIS swap pricing, 2Y–10Y sovereign yield spreads, and real inflation-adjusted carry attractiveness for CAD.",
+        "Cross-Asset & Capital Flow Mechanics: Institutional asset managers and macro hedge funds use this catalyst to calibrate gross exposure and relative-value spreads between CAD and opposing G8 currencies.",
+        "Desk Execution & Invalidation Playbook: Favor pairing CAD (BULLISH) against divergent G8 peers on the fundamental strength ladder while monitoring upcoming CPI, labor, and central bank speaker remarks for confirmation."
       ],
       "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQTEphb3RfRzU3bDlGa3RGekpDZnRTSG9aYTNyM2w3RjZDU3VKelJIZ3BjbnA5dFFKcW5ueFpsNWJuSkVELWs5a2FuMkFjQ2F3aWJva2hnR25KZFZkYW1yTDN6OFo4WTRzdXdqQ3hoNUFYVEY5MVdWbDFQTGtYZ1p5MkVSVThlbnh6bHZvVXpJaTVmRkhDN2tYNlJGOGNYM004MUtkWm41UlBDVE1FRVhGbDg5Znp6c2RPVjVoYjZ1SHp4UHdrUHNuM1RUUkhGeVJOV0praA?oc=5"
+    },
+    {
+      "title": "Canadian Dollar draws support from BoC rate hike bets, jobs data in focus - FXStreet",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "CAD",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "currencyImpacts": [
+        {
+          "code": "CAD",
+          "dir": "BULLISH"
+        }
+      ],
+      "publishedAt": "Fri, 27 Nov 2026 08:00:00 GMT",
+      "summaryEn": "Comprehensive institutional macro report regarding CAD (FXStreet): Canadian Dollar draws support from BoC rate hike bets, jobs data in focus - FXStreet. Institutional wire coverage from FXStreet highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across CAD currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings. This development carries direct implications for CAD front-end rate expectations, cross-border fixed-income flows, and institutional FX positioning across G8 crosses.",
+      "fullArticleText": "",
+      "keyTakeaways": [
+        "Primary Release & Institutional Headline (FXStreet): Canadian Dollar draws support from BoC rate hike bets, jobs data in focus - FXStreet.",
+        "Detailed Fact Pattern & Full Release Context: Institutional wire coverage from FXStreet highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across CAD currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings.",
+        "Monetary Policy & Yield Curve Transmission (CAD BULLISH): Directly shapes front-end OIS swap pricing, 2Y–10Y sovereign yield spreads, and real inflation-adjusted carry attractiveness for CAD.",
+        "Cross-Asset & Capital Flow Mechanics: Institutional asset managers and macro hedge funds use this catalyst to calibrate gross exposure and relative-value spreads between CAD and opposing G8 currencies.",
+        "Desk Execution & Invalidation Playbook: Favor pairing CAD (BULLISH) against divergent G8 peers on the fundamental strength ladder while monitoring upcoming CPI, labor, and central bank speaker remarks for confirmation."
+      ],
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNbjRWQUZvX2RMQWFiQjJVODA4aVVKZ0tCSjFmcnBFNjgtNzBCRXdFeDVUNUFCTFhOVXVzS2xObkdMYlRld29BR0JGUHpqclM4bWtSdUZBTXIybkpmNW5sRlB5RGJFMXUzREk0eGZkLVBwRjFVMUp1RDVtRzhvdzAySkUxbXFaTzI1eUFCNlNJTXFUenowOGxaY3k0NlhPZnZhYkhOVlN2ZlBxTTlLUWRxMUpDVFpsUQ?oc=5"
     },
     {
       "title": "Canadian Dollar finds support in BoC rate hike expectations as jobs data take centre stage - www.tmgm.com",
@@ -650,13 +843,41 @@
         }
       ],
       "publishedAt": "Fri, 27 Nov 2026 08:00:00 GMT",
-      "summaryEn": "Official macro report regarding CAD: Canadian Dollar finds support in BoC rate hike expectations as jobs data take centre stage - www.tmgm.com.",
+      "summaryEn": "Comprehensive institutional macro report regarding CAD (www.tmgm.com): Canadian Dollar finds support in BoC rate hike expectations as jobs data take centre stage - www.tmgm.com. Institutional wire coverage from www.tmgm.com highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across CAD currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings. This development carries direct implications for CAD front-end rate expectations, cross-border fixed-income flows, and institutional FX positioning across G8 crosses.",
       "fullArticleText": "",
       "keyTakeaways": [
-        "Headline (www.tmgm.com): Canadian Dollar finds support in BoC rate hike expectations as jobs data take centre stage - www.tmgm.com.",
-        "Currency Impact (CAD BULLISH): Directly shapes central bank rate expectations for CAD."
+        "Primary Release & Institutional Headline (www.tmgm.com): Canadian Dollar finds support in BoC rate hike expectations as jobs data take centre stage - www.tmgm.com.",
+        "Detailed Fact Pattern & Full Release Context: Institutional wire coverage from www.tmgm.com highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across CAD currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings.",
+        "Monetary Policy & Yield Curve Transmission (CAD BULLISH): Directly shapes front-end OIS swap pricing, 2Y–10Y sovereign yield spreads, and real inflation-adjusted carry attractiveness for CAD.",
+        "Cross-Asset & Capital Flow Mechanics: Institutional asset managers and macro hedge funds use this catalyst to calibrate gross exposure and relative-value spreads between CAD and opposing G8 currencies.",
+        "Desk Execution & Invalidation Playbook: Favor pairing CAD (BULLISH) against divergent G8 peers on the fundamental strength ladder while monitoring upcoming CPI, labor, and central bank speaker remarks for confirmation."
       ],
       "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPTjFvUWU3N2lZbzIzZDRXY2pCVzJibUh5VThPU05vendoblpoWkk2QzdvQ1pmNDhENzRVaUxLZjRLZjBNMElHSFdOUjd6WUE4Umw3Z3loSzFnLXJ6WlZhSUdFbFBmdExpZEJWTmQtOTA0eDFjSU1MZERSMGxCWW5RZVNNSFpCWVRHcWF4eWlSLWFsS2lyeG1HbXdIZF81VVdXWDhQTWcwUV9EcGllTl9KRmwtTGx0eUR4UUNYZ0pDVTRGUjJla1Z4dGZBU2Y2WjBCbTlrS2xEU3A?oc=5"
+    },
+    {
+      "title": "Canadian Dollar trades cautiously against US Dollar ahead of US-Canada employment data | FXStreet - شبكة تواصل الإخبارية",
+      "source": "شبكة تواصل الإخبارية",
+      "category": "CENTRAL BANKS",
+      "currency": "CAD",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "currencyImpacts": [
+        {
+          "code": "CAD",
+          "dir": "BULLISH"
+        }
+      ],
+      "publishedAt": "Fri, 04 Dec 2026 03:32:19 GMT",
+      "summaryEn": "Comprehensive institutional macro report regarding CAD (شبكة تواصل الإخبارية): Canadian Dollar trades cautiously against US Dollar ahead of US-Canada employment data | FXStreet - شبكة تواصل الإخبارية. Institutional wire coverage from شبكة تواصل الإخبارية highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across CAD currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings. This development carries direct implications for CAD front-end rate expectations, cross-border fixed-income flows, and institutional FX positioning across G8 crosses.",
+      "fullArticleText": "",
+      "keyTakeaways": [
+        "Primary Release & Institutional Headline (شبكة تواصل الإخبارية): Canadian Dollar trades cautiously against US Dollar ahead of US-Canada employment data | FXStreet - شبكة تواصل الإخبارية.",
+        "Detailed Fact Pattern & Full Release Context: Institutional wire coverage from شبكة تواصل الإخبارية highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across CAD currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings.",
+        "Monetary Policy & Yield Curve Transmission (CAD BULLISH): Directly shapes front-end OIS swap pricing, 2Y–10Y sovereign yield spreads, and real inflation-adjusted carry attractiveness for CAD.",
+        "Cross-Asset & Capital Flow Mechanics: Institutional asset managers and macro hedge funds use this catalyst to calibrate gross exposure and relative-value spreads between CAD and opposing G8 currencies.",
+        "Desk Execution & Invalidation Playbook: Favor pairing CAD (BULLISH) against divergent G8 peers on the fundamental strength ladder while monitoring upcoming CPI, labor, and central bank speaker remarks for confirmation."
+      ],
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFB5bmd3Yl9BZDJjNmRVVkExQ3ZTR1g3WTlWVzltdXhlbUVTRldWajFDeFhmUURTNWRTZVY4Z0xUYkNLb3cwal80bTMzRUlxVmFIN3Vn?oc=5"
     }
   ],
   "economicCalendar": {
@@ -664,10 +885,12 @@
     "windowEnd": "2027-01-14",
     "events": [
       {
-        "id": "ev_4221345476408467672",
+        "id": "ev_7566914219739876998",
         "date": "2026-12-13",
         "dayLabel": "Sun, Dec 13, 2026",
         "time": "9:30pm",
+        "timestampUtc": "2026-12-13T21:30:00Z",
+        "isPassed": true,
         "currency": "NZD",
         "pillar": "GROWTH",
         "impact": "LOW",
@@ -687,10 +910,12 @@
         ]
       },
       {
-        "id": "ev_3380790561445153388",
+        "id": "ev_144338766073315327",
         "date": "2026-12-13",
         "dayLabel": "Sun, Dec 13, 2026",
         "time": "11:50pm",
+        "timestampUtc": "2026-12-13T23:50:00Z",
+        "isPassed": true,
         "currency": "JPY",
         "pillar": "GROWTH",
         "impact": "LOW",
@@ -710,10 +935,12 @@
         ]
       },
       {
-        "id": "ev_8765487556097130932",
+        "id": "ev_4063792554500176648",
         "date": "2026-12-13",
         "dayLabel": "Sun, Dec 13, 2026",
         "time": "11:50pm",
+        "timestampUtc": "2026-12-13T23:50:00Z",
+        "isPassed": true,
         "currency": "JPY",
         "pillar": "GROWTH",
         "impact": "LOW",
@@ -733,10 +960,12 @@
         ]
       },
       {
-        "id": "ev_5602514464501237898",
+        "id": "ev_6524634378605608855",
         "date": "2026-12-14",
         "dayLabel": "Mon, Dec 14, 2026",
         "time": "12:01am",
+        "timestampUtc": "2026-12-14T00:01:00Z",
+        "isPassed": true,
         "currency": "GBP",
         "pillar": "CENTRAL BANK",
         "impact": "LOW",
@@ -756,10 +985,12 @@
         ]
       },
       {
-        "id": "ev_5025041551440105368",
+        "id": "ev_711855182296309693",
         "date": "2026-12-14",
         "dayLabel": "Mon, Dec 14, 2026",
         "time": "4:30am",
+        "timestampUtc": "2026-12-14T04:30:00Z",
+        "isPassed": true,
         "currency": "JPY",
         "pillar": "GROWTH",
         "impact": "LOW",
@@ -779,10 +1010,12 @@
         ]
       },
       {
-        "id": "ev_6432183007406971364",
+        "id": "ev_6542146294125712951",
         "date": "2026-12-14",
         "dayLabel": "Mon, Dec 14, 2026",
         "time": "8:00am",
+        "timestampUtc": "2026-12-14T08:00:00Z",
+        "isPassed": true,
         "currency": "CHF",
         "pillar": "CENTRAL BANK",
         "impact": "LOW",
@@ -879,10 +1112,12 @@
         ]
       },
       {
-        "id": "ev_1325478811692417586",
+        "id": "ev_6364571604122231058",
         "date": "2026-12-14",
         "dayLabel": "Mon, Dec 14, 2026",
         "time": "1:30pm",
+        "timestampUtc": "2026-12-14T13:30:00Z",
+        "isPassed": true,
         "currency": "CAD",
         "pillar": "INFLATION",
         "impact": "HIGH",
@@ -902,10 +1137,12 @@
         ]
       },
       {
-        "id": "ev_7380358738980541639",
+        "id": "ev_6385597220275551667",
         "date": "2026-12-14",
         "dayLabel": "Mon, Dec 14, 2026",
         "time": "1:30pm",
+        "timestampUtc": "2026-12-14T13:30:00Z",
+        "isPassed": true,
         "currency": "CAD",
         "pillar": "INFLATION",
         "impact": "HIGH",
@@ -925,10 +1162,12 @@
         ]
       },
       {
-        "id": "ev_4682875630608516804",
+        "id": "ev_4255405795385444596",
         "date": "2026-12-14",
         "dayLabel": "Mon, Dec 14, 2026",
         "time": "1:30pm",
+        "timestampUtc": "2026-12-14T13:30:00Z",
+        "isPassed": true,
         "currency": "CAD",
         "pillar": "INFLATION",
         "impact": "HIGH",
@@ -948,10 +1187,12 @@
         ]
       },
       {
-        "id": "ev_819492521398728893",
+        "id": "ev_7898574048529984039",
         "date": "2026-12-14",
         "dayLabel": "Mon, Dec 14, 2026",
         "time": "1:30pm",
+        "timestampUtc": "2026-12-14T13:30:00Z",
+        "isPassed": true,
         "currency": "CAD",
         "pillar": "INFLATION",
         "impact": "LOW",
@@ -971,10 +1212,12 @@
         ]
       },
       {
-        "id": "ev_3338306898835220540",
+        "id": "ev_8389046213507086340",
         "date": "2026-12-14",
         "dayLabel": "Mon, Dec 14, 2026",
         "time": "1:30pm",
+        "timestampUtc": "2026-12-14T13:30:00Z",
+        "isPassed": true,
         "currency": "CAD",
         "pillar": "GROWTH",
         "impact": "LOW",
@@ -994,10 +1237,12 @@
         ]
       },
       {
-        "id": "ev_5279679834827191382",
+        "id": "ev_8162905773577635681",
         "date": "2026-12-14",
         "dayLabel": "Mon, Dec 14, 2026",
         "time": "1:30pm",
+        "timestampUtc": "2026-12-14T13:30:00Z",
+        "isPassed": true,
         "currency": "USD",
         "pillar": "CENTRAL BANK",
         "impact": "LOW",
@@ -1009,10 +1254,12 @@
         "history": []
       },
       {
-        "id": "ev_5388181545239711360",
+        "id": "ev_8592411909513436577",
         "date": "2026-12-14",
         "dayLabel": "Mon, Dec 14, 2026",
         "time": "2:30pm",
+        "timestampUtc": "2026-12-14T14:30:00Z",
+        "isPassed": true,
         "currency": "GBP",
         "pillar": "CENTRAL BANK",
         "impact": "LOW",
@@ -1032,10 +1279,12 @@
         ]
       },
       {
-        "id": "ev_5809043753055028902",
+        "id": "ev_4390833906003727827",
         "date": "2026-12-14",
         "dayLabel": "Mon, Dec 14, 2026",
         "time": "10:30pm",
+        "timestampUtc": "2026-12-14T22:30:00Z",
+        "isPassed": true,
         "currency": "AUD",
         "pillar": "CENTRAL BANK",
         "impact": "LOW",
@@ -1047,10 +1296,12 @@
         "history": []
       },
       {
-        "id": "ev_192138930916000132",
+        "id": "ev_8598557665370045946",
         "date": "2026-12-14",
         "dayLabel": "Mon, Dec 14, 2026",
         "time": "11:30pm",
+        "timestampUtc": "2026-12-14T23:30:00Z",
+        "isPassed": true,
         "currency": "AUD",
         "pillar": "GROWTH",
         "impact": "LOW",
@@ -1070,10 +1321,12 @@
         ]
       },
       {
-        "id": "ev_6889388646589236515",
+        "id": "ev_8596673413631902205",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "7:00am",
+        "timestampUtc": "2026-12-15T07:00:00Z",
+        "isPassed": true,
         "currency": "EUR",
         "pillar": "INFLATION",
         "impact": "LOW",
@@ -1170,10 +1423,12 @@
         ]
       },
       {
-        "id": "ev_2432468955234869664",
+        "id": "ev_557575576089690189",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "7:00am",
+        "timestampUtc": "2026-12-15T07:00:00Z",
+        "isPassed": true,
         "currency": "GBP",
         "pillar": "LABOR",
         "impact": "HIGH",
@@ -1270,10 +1525,12 @@
         ]
       },
       {
-        "id": "ev_1236826958157572283",
+        "id": "ev_3687822912499649324",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "7:00am",
+        "timestampUtc": "2026-12-15T07:00:00Z",
+        "isPassed": true,
         "currency": "GBP",
         "pillar": "LABOR",
         "impact": "MEDIUM",
@@ -1370,10 +1627,12 @@
         ]
       },
       {
-        "id": "ev_5859910184449081171",
+        "id": "ev_4399684469550856452",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "7:00am",
+        "timestampUtc": "2026-12-15T07:00:00Z",
+        "isPassed": true,
         "currency": "GBP",
         "pillar": "LABOR",
         "impact": "LOW",
@@ -1470,10 +1729,12 @@
         ]
       },
       {
-        "id": "ev_1431213044835722254",
+        "id": "ev_2606258184235287123",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "7:00am",
+        "timestampUtc": "2026-12-15T07:00:00Z",
+        "isPassed": true,
         "currency": "GBP",
         "pillar": "LABOR",
         "impact": "LOW",
@@ -1570,10 +1831,12 @@
         ]
       },
       {
-        "id": "ev_185436363332419734",
+        "id": "ev_3537411343458094951",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "7:30am",
+        "timestampUtc": "2026-12-15T07:30:00Z",
+        "isPassed": true,
         "currency": "CHF",
         "pillar": "INFLATION",
         "impact": "LOW",
@@ -1670,10 +1933,12 @@
         ]
       },
       {
-        "id": "ev_3442949515924383294",
+        "id": "ev_4648399427619669226",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "10:00am",
+        "timestampUtc": "2026-12-15T10:00:00Z",
+        "isPassed": true,
         "currency": "EUR",
         "pillar": "GROWTH",
         "impact": "LOW",
@@ -1770,10 +2035,12 @@
         ]
       },
       {
-        "id": "ev_3603556016541660870",
+        "id": "ev_3519921075107469623",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "10:00am",
+        "timestampUtc": "2026-12-15T10:00:00Z",
+        "isPassed": true,
         "currency": "EUR",
         "pillar": "GROWTH",
         "impact": "LOW",
@@ -1870,10 +2137,12 @@
         ]
       },
       {
-        "id": "ev_1146216891280363657",
+        "id": "ev_4687932291891991714",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "10:00am",
+        "timestampUtc": "2026-12-15T10:00:00Z",
+        "isPassed": true,
         "currency": "EUR",
         "pillar": "GROWTH",
         "impact": "LOW",
@@ -1970,10 +2239,12 @@
         ]
       },
       {
-        "id": "ev_8575335142582302643",
+        "id": "ev_132006172997794704",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "12:00pm",
+        "timestampUtc": "2026-12-15T12:00:00Z",
+        "isPassed": true,
         "currency": "USD",
         "pillar": "CENTRAL BANK",
         "impact": "LOW",
@@ -2070,10 +2341,12 @@
         ]
       },
       {
-        "id": "ev_1099095310719866987",
+        "id": "ev_8593428575969683050",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "1:15pm",
+        "timestampUtc": "2026-12-15T13:15:00Z",
+        "isPassed": true,
         "currency": "CAD",
         "pillar": "GROWTH",
         "impact": "LOW",
@@ -2170,10 +2443,12 @@
         ]
       },
       {
-        "id": "ev_2499224151140357970",
+        "id": "ev_8422360763368556891",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "1:15pm",
+        "timestampUtc": "2026-12-15T13:15:00Z",
+        "isPassed": true,
         "currency": "USD",
         "pillar": "LABOR",
         "impact": "LOW",
@@ -2270,10 +2545,12 @@
         ]
       },
       {
-        "id": "ev_6292989338189747717",
+        "id": "ev_8552395188158789797",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "1:30pm",
+        "timestampUtc": "2026-12-15T13:30:00Z",
+        "isPassed": true,
         "currency": "CAD",
         "pillar": "GROWTH",
         "impact": "LOW",
@@ -2370,10 +2647,12 @@
         ]
       },
       {
-        "id": "ev_4238285644714029277",
+        "id": "ev_5026715734338893551",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "1:30pm",
+        "timestampUtc": "2026-12-15T13:30:00Z",
+        "isPassed": true,
         "currency": "USD",
         "pillar": "INFLATION",
         "impact": "HIGH",
@@ -2470,10 +2749,12 @@
         ]
       },
       {
-        "id": "ev_1406119474978961653",
+        "id": "ev_1867011951532726312",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "1:30pm",
+        "timestampUtc": "2026-12-15T13:30:00Z",
+        "isPassed": true,
         "currency": "USD",
         "pillar": "INFLATION",
         "impact": "HIGH",
@@ -2570,10 +2851,12 @@
         ]
       },
       {
-        "id": "ev_6844710721653290141",
+        "id": "ev_6550998438200561065",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "1:30pm",
+        "timestampUtc": "2026-12-15T13:30:00Z",
+        "isPassed": true,
         "currency": "USD",
         "pillar": "GROWTH",
         "impact": "LOW",
@@ -2670,10 +2953,12 @@
         ]
       },
       {
-        "id": "ev_1061479966401594898",
+        "id": "ev_2243958481493362697",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "2:13pm",
+        "timestampUtc": "2026-12-15T14:13:00Z",
+        "isPassed": true,
         "currency": "NZD",
         "pillar": "INFLATION",
         "impact": "LOW",
@@ -2770,10 +3055,12 @@
         ]
       },
       {
-        "id": "ev_8554263083922242403",
+        "id": "ev_720410254315396467",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "3:00pm",
+        "timestampUtc": "2026-12-15T15:00:00Z",
+        "isPassed": true,
         "currency": "USD",
         "pillar": "CENTRAL BANK",
         "impact": "LOW",
@@ -2870,10 +3157,12 @@
         ]
       },
       {
-        "id": "ev_5050521659822345838",
+        "id": "ev_1490987498819930406",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "6:15pm",
+        "timestampUtc": "2026-12-15T18:15:00Z",
+        "isPassed": true,
         "currency": "USD",
         "pillar": "CENTRAL BANK",
         "impact": "LOW",
@@ -2970,10 +3259,12 @@
         ]
       },
       {
-        "id": "ev_1366822843464298169",
+        "id": "ev_1716695097406600532",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "7:20pm",
+        "timestampUtc": "2026-12-15T19:20:00Z",
+        "isPassed": true,
         "currency": "CAD",
         "pillar": "CENTRAL BANK",
         "impact": "MEDIUM",
@@ -3070,10 +3361,12 @@
         ]
       },
       {
-        "id": "ev_7792574211278306764",
+        "id": "ev_3911172217925418100",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "8:00pm",
+        "timestampUtc": "2026-12-15T20:00:00Z",
+        "isPassed": true,
         "currency": "NZD",
         "pillar": "GROWTH",
         "impact": "LOW",
@@ -3170,10 +3463,12 @@
         ]
       },
       {
-        "id": "ev_3583607022328922346",
+        "id": "ev_4358921703219471315",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "9:00pm",
+        "timestampUtc": "2026-12-15T21:00:00Z",
+        "isPassed": true,
         "currency": "USD",
         "pillar": "CENTRAL BANK",
         "impact": "LOW",
@@ -3270,10 +3565,12 @@
         ]
       },
       {
-        "id": "ev_5763247256511053967",
+        "id": "ev_5354433498363837097",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "9:30pm",
+        "timestampUtc": "2026-12-15T21:30:00Z",
+        "isPassed": true,
         "currency": "USD",
         "pillar": "CENTRAL BANK",
         "impact": "LOW",
@@ -3370,10 +3667,12 @@
         ]
       },
       {
-        "id": "ev_6658254962094784423",
+        "id": "ev_359657352430373096",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "9:45pm",
+        "timestampUtc": "2026-12-15T21:45:00Z",
+        "isPassed": false,
         "currency": "NZD",
         "pillar": "GROWTH",
         "impact": "LOW",
@@ -3470,10 +3769,12 @@
         ]
       },
       {
-        "id": "ev_707413214101408314",
+        "id": "ev_5453048602461158816",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "10:00pm",
+        "timestampUtc": "2026-12-15T22:00:00Z",
+        "isPassed": false,
         "currency": "AUD",
         "pillar": "GROWTH",
         "impact": "LOW",
@@ -3570,10 +3871,12 @@
         ]
       },
       {
-        "id": "ev_8833663390657823710",
+        "id": "ev_5272222072809027795",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "10:00pm",
+        "timestampUtc": "2026-12-15T22:00:00Z",
+        "isPassed": false,
         "currency": "AUD",
         "pillar": "GROWTH",
         "impact": "LOW",
@@ -3670,10 +3973,12 @@
         ]
       },
       {
-        "id": "ev_8972643712222549431",
+        "id": "ev_3326491716530814974",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "11:30pm",
+        "timestampUtc": "2026-12-15T23:30:00Z",
+        "isPassed": false,
         "currency": "AUD",
         "pillar": "CENTRAL BANK",
         "impact": "LOW",
@@ -3770,10 +4075,12 @@
         ]
       },
       {
-        "id": "ev_7301504001951910809",
+        "id": "ev_8173662393770014195",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "11:50pm",
+        "timestampUtc": "2026-12-15T23:50:00Z",
+        "isPassed": false,
         "currency": "JPY",
         "pillar": "GROWTH",
         "impact": "LOW",
@@ -3870,10 +4177,12 @@
         ]
       },
       {
-        "id": "ev_2127529722666313111",
+        "id": "ev_5838480571944405035",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "11:50pm",
+        "timestampUtc": "2026-12-15T23:50:00Z",
+        "isPassed": false,
         "currency": "JPY",
         "pillar": "GROWTH",
         "impact": "LOW",
@@ -3970,10 +4279,12 @@
         ]
       },
       {
-        "id": "ev_98153227843796947",
+        "id": "ev_4275155735015590004",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "12:30am",
+        "timestampUtc": "2026-12-16T00:30:00Z",
+        "isPassed": false,
         "currency": "JPY",
         "pillar": "GROWTH",
         "impact": "LOW",
@@ -4070,10 +4381,12 @@
         ]
       },
       {
-        "id": "ev_6707894533909843758",
+        "id": "ev_3325195868902109049",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "4:30am",
+        "timestampUtc": "2026-12-16T04:30:00Z",
+        "isPassed": false,
         "currency": "JPY",
         "pillar": "CENTRAL BANK",
         "impact": "LOW",
@@ -4170,10 +4483,12 @@
         ]
       },
       {
-        "id": "ev_3247929822345125595",
+        "id": "ev_3686291373586161506",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "7:00am",
+        "timestampUtc": "2026-12-16T07:00:00Z",
+        "isPassed": false,
         "currency": "GBP",
         "pillar": "INFLATION",
         "impact": "HIGH",
@@ -4270,10 +4585,12 @@
         ]
       },
       {
-        "id": "ev_482209683994211337",
+        "id": "ev_336155336674669683",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "7:00am",
+        "timestampUtc": "2026-12-16T07:00:00Z",
+        "isPassed": false,
         "currency": "GBP",
         "pillar": "INFLATION",
         "impact": "LOW",
@@ -4370,10 +4687,12 @@
         ]
       },
       {
-        "id": "ev_7133156014538638338",
+        "id": "ev_2766075634187005942",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "7:00am",
+        "timestampUtc": "2026-12-16T07:00:00Z",
+        "isPassed": false,
         "currency": "GBP",
         "pillar": "INFLATION",
         "impact": "LOW",
@@ -4470,10 +4789,12 @@
         ]
       },
       {
-        "id": "ev_862594104200650345",
+        "id": "ev_6754759456602617458",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "7:00am",
+        "timestampUtc": "2026-12-16T07:00:00Z",
+        "isPassed": false,
         "currency": "GBP",
         "pillar": "INFLATION",
         "impact": "LOW",
@@ -4570,10 +4891,12 @@
         ]
       },
       {
-        "id": "ev_1779775370146688018",
+        "id": "ev_3883361410132226402",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "7:00am",
+        "timestampUtc": "2026-12-16T07:00:00Z",
+        "isPassed": false,
         "currency": "GBP",
         "pillar": "CENTRAL BANK",
         "impact": "LOW",
@@ -4670,10 +4993,12 @@
         ]
       },
       {
-        "id": "ev_5406493906865104704",
+        "id": "ev_5737820595733801582",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "8:15am",
+        "timestampUtc": "2026-12-16T08:15:00Z",
+        "isPassed": false,
         "currency": "EUR",
         "pillar": "GROWTH",
         "impact": "MEDIUM",
@@ -4770,10 +5095,12 @@
         ]
       },
       {
-        "id": "ev_2947355909165698551",
+        "id": "ev_536313606202513173",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "8:15am",
+        "timestampUtc": "2026-12-16T08:15:00Z",
+        "isPassed": false,
         "currency": "EUR",
         "pillar": "GROWTH",
         "impact": "MEDIUM",
@@ -4870,10 +5197,12 @@
         ]
       },
       {
-        "id": "ev_5442948933004784060",
+        "id": "ev_3947201555636743796",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "8:30am",
+        "timestampUtc": "2026-12-16T08:30:00Z",
+        "isPassed": false,
         "currency": "EUR",
         "pillar": "GROWTH",
         "impact": "MEDIUM",
@@ -4970,10 +5299,12 @@
         ]
       },
       {
-        "id": "ev_6398404151100056314",
+        "id": "ev_7742043431758286259",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "8:30am",
+        "timestampUtc": "2026-12-16T08:30:00Z",
+        "isPassed": false,
         "currency": "EUR",
         "pillar": "GROWTH",
         "impact": "MEDIUM",
@@ -5070,10 +5401,12 @@
         ]
       },
       {
-        "id": "ev_6944704155800339125",
+        "id": "ev_5949889405460711307",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "9:00am",
+        "timestampUtc": "2026-12-16T09:00:00Z",
+        "isPassed": false,
         "currency": "EUR",
         "pillar": "GROWTH",
         "impact": "LOW",
@@ -5170,10 +5503,12 @@
         ]
       },
       {
-        "id": "ev_8088521765647480111",
+        "id": "ev_2055303159453916396",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "9:00am",
+        "timestampUtc": "2026-12-16T09:00:00Z",
+        "isPassed": false,
         "currency": "EUR",
         "pillar": "GROWTH",
         "impact": "LOW",
@@ -5270,10 +5605,12 @@
         ]
       },
       {
-        "id": "ev_1865754385102978212",
+        "id": "ev_6820316092098355673",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "9:30am",
+        "timestampUtc": "2026-12-16T09:30:00Z",
+        "isPassed": false,
         "currency": "GBP",
         "pillar": "GROWTH",
         "impact": "MEDIUM",
@@ -5370,10 +5707,12 @@
         ]
       },
       {
-        "id": "ev_2864213547088660300",
+        "id": "ev_9209516996893606829",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "9:30am",
+        "timestampUtc": "2026-12-16T09:30:00Z",
+        "isPassed": false,
         "currency": "GBP",
         "pillar": "GROWTH",
         "impact": "MEDIUM",
@@ -5470,10 +5809,12 @@
         ]
       },
       {
-        "id": "ev_5966216087232912350",
+        "id": "ev_3747254446610677032",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "9:30am",
+        "timestampUtc": "2026-12-16T09:30:00Z",
+        "isPassed": false,
         "currency": "GBP",
         "pillar": "CENTRAL BANK",
         "impact": "LOW",
@@ -5570,10 +5911,12 @@
         ]
       },
       {
-        "id": "ev_9011095399768433908",
+        "id": "ev_3084857768086037869",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "10:00am",
+        "timestampUtc": "2026-12-16T10:00:00Z",
+        "isPassed": false,
         "currency": "EUR",
         "pillar": "GROWTH",
         "impact": "LOW",
@@ -5670,10 +6013,12 @@
         ]
       },
       {
-        "id": "ev_5608723608541610011",
+        "id": "ev_2713010900822763162",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "10:00am",
+        "timestampUtc": "2026-12-16T10:00:00Z",
+        "isPassed": false,
         "currency": "EUR",
         "pillar": "GROWTH",
         "impact": "LOW",
@@ -5770,10 +6115,12 @@
         ]
       },
       {
-        "id": "ev_8846037215505343142",
+        "id": "ev_6693551068000430846",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "1:30pm",
+        "timestampUtc": "2026-12-16T13:30:00Z",
+        "isPassed": false,
         "currency": "USD",
         "pillar": "GROWTH",
         "impact": "HIGH",
@@ -5870,10 +6217,12 @@
         ]
       },
       {
-        "id": "ev_7741409197591294268",
+        "id": "ev_7154888110429949836",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "1:30pm",
+        "timestampUtc": "2026-12-16T13:30:00Z",
+        "isPassed": false,
         "currency": "USD",
         "pillar": "GROWTH",
         "impact": "HIGH",
@@ -5970,10 +6319,12 @@
         ]
       },
       {
-        "id": "ev_1615193120679088419",
+        "id": "ev_2826254574746668336",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "2:00pm",
+        "timestampUtc": "2026-12-16T14:00:00Z",
+        "isPassed": false,
         "currency": "CHF",
         "pillar": "CENTRAL BANK",
         "impact": "LOW",
@@ -6070,10 +6421,12 @@
         ]
       },
       {
-        "id": "ev_2753314739675284679",
+        "id": "ev_6814135256166061107",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "2:00pm",
+        "timestampUtc": "2026-12-16T14:00:00Z",
+        "isPassed": false,
         "currency": "USD",
         "pillar": "CENTRAL BANK",
         "impact": "LOW",
@@ -6170,10 +6523,12 @@
         ]
       },
       {
-        "id": "ev_1590396807531525379",
+        "id": "ev_2033252844293167574",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "2:15pm",
+        "timestampUtc": "2026-12-16T14:15:00Z",
+        "isPassed": false,
         "currency": "USD",
         "pillar": "CENTRAL BANK",
         "impact": "LOW",
@@ -6270,10 +6625,12 @@
         ]
       },
       {
-        "id": "ev_6058938596870221252",
+        "id": "ev_3216232076524117053",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "2:15pm",
+        "timestampUtc": "2026-12-16T14:15:00Z",
+        "isPassed": false,
         "currency": "USD",
         "pillar": "GROWTH",
         "impact": "LOW",
@@ -6370,10 +6727,12 @@
         ]
       },
       {
-        "id": "ev_324033969840545454",
+        "id": "ev_5959915445850535221",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "2:45pm",
+        "timestampUtc": "2026-12-16T14:45:00Z",
+        "isPassed": false,
         "currency": "USD",
         "pillar": "GROWTH",
         "impact": "LOW",
@@ -6470,10 +6829,12 @@
         ]
       },
       {
-        "id": "ev_1494990694707638108",
+        "id": "ev_8267034641732559147",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "2:45pm",
+        "timestampUtc": "2026-12-16T14:45:00Z",
+        "isPassed": false,
         "currency": "USD",
         "pillar": "GROWTH",
         "impact": "LOW",
@@ -6570,10 +6931,12 @@
         ]
       },
       {
-        "id": "ev_562740845266104239",
+        "id": "ev_3518449189783820356",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "3:00pm",
+        "timestampUtc": "2026-12-16T15:00:00Z",
+        "isPassed": false,
         "currency": "USD",
         "pillar": "CENTRAL BANK",
         "impact": "LOW",
@@ -6670,10 +7033,12 @@
         ]
       },
       {
-        "id": "ev_4816548968055213282",
+        "id": "ev_6922017604214572123",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "3:00pm",
+        "timestampUtc": "2026-12-16T15:00:00Z",
+        "isPassed": false,
         "currency": "USD",
         "pillar": "GROWTH",
         "impact": "LOW",
@@ -6770,10 +7135,12 @@
         ]
       },
       {
-        "id": "ev_447367887026341457",
+        "id": "ev_3853206949684187289",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "3:30pm",
+        "timestampUtc": "2026-12-16T15:30:00Z",
+        "isPassed": false,
         "currency": "USD",
         "pillar": "CENTRAL BANK",
         "impact": "LOW",
@@ -6870,10 +7237,12 @@
         ]
       },
       {
-        "id": "ev_5731324980276986691",
+        "id": "ev_8509550608869606829",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "9:45pm",
+        "timestampUtc": "2026-12-16T21:45:00Z",
+        "isPassed": false,
         "currency": "NZD",
         "pillar": "GROWTH",
         "impact": "HIGH",
@@ -6970,10 +7339,12 @@
         ]
       },
       {
-        "id": "ev_8065359769160044503",
+        "id": "ev_6659380655265933478",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "12:00am",
+        "timestampUtc": "2026-12-17T00:00:00Z",
+        "isPassed": false,
         "currency": "AUD",
         "pillar": "INFLATION",
         "impact": "LOW",
@@ -7070,10 +7441,12 @@
         ]
       },
       {
-        "id": "ev_7694083456823646323",
+        "id": "ev_1141513444382086653",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "12:30am",
+        "timestampUtc": "2026-12-17T00:30:00Z",
+        "isPassed": false,
         "currency": "AUD",
         "pillar": "LABOR",
         "impact": "HIGH",
@@ -7170,10 +7543,12 @@
         ]
       },
       {
-        "id": "ev_448966449430592669",
+        "id": "ev_6368009842185417423",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "12:30am",
+        "timestampUtc": "2026-12-17T00:30:00Z",
+        "isPassed": false,
         "currency": "AUD",
         "pillar": "LABOR",
         "impact": "HIGH",
@@ -7270,10 +7645,12 @@
         ]
       },
       {
-        "id": "ev_6770575592715129430",
+        "id": "ev_5155278391123778113",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "8:00am",
+        "timestampUtc": "2026-12-17T08:00:00Z",
+        "isPassed": false,
         "currency": "CHF",
         "pillar": "CENTRAL BANK",
         "impact": "LOW",
@@ -7370,10 +7747,12 @@
         ]
       },
       {
-        "id": "ev_5019688029879004217",
+        "id": "ev_2906153700144112559",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "9:00am",
+        "timestampUtc": "2026-12-17T09:00:00Z",
+        "isPassed": false,
         "currency": "EUR",
         "pillar": "GROWTH",
         "impact": "LOW",
@@ -7470,10 +7849,12 @@
         ]
       },
       {
-        "id": "ev_3011439471446782502",
+        "id": "ev_6200286189420220915",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "10:00am",
+        "timestampUtc": "2026-12-17T10:00:00Z",
+        "isPassed": false,
         "currency": "EUR",
         "pillar": "INFLATION",
         "impact": "LOW",
@@ -7570,10 +7951,12 @@
         ]
       },
       {
-        "id": "ev_5862575394207487093",
+        "id": "ev_8651194627749798465",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "10:00am",
+        "timestampUtc": "2026-12-17T10:00:00Z",
+        "isPassed": false,
         "currency": "EUR",
         "pillar": "INFLATION",
         "impact": "LOW",
@@ -7670,10 +8053,12 @@
         ]
       },
       {
-        "id": "ev_1283963094689813084",
+        "id": "ev_7081883061787424716",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "11:15am",
+        "timestampUtc": "2026-12-17T11:15:00Z",
+        "isPassed": false,
         "currency": "EUR",
         "pillar": "CENTRAL BANK",
         "impact": "MEDIUM",
@@ -7770,10 +8155,12 @@
         ]
       },
       {
-        "id": "ev_8988444049731752338",
+        "id": "ev_372877532996161776",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "12:00pm",
+        "timestampUtc": "2026-12-17T12:00:00Z",
+        "isPassed": false,
         "currency": "GBP",
         "pillar": "CENTRAL BANK",
         "impact": "HIGH",
@@ -7870,10 +8257,12 @@
         ]
       },
       {
-        "id": "ev_5284143422968152296",
+        "id": "ev_7921276294223313467",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "12:00pm",
+        "timestampUtc": "2026-12-17T12:00:00Z",
+        "isPassed": false,
         "currency": "GBP",
         "pillar": "CENTRAL BANK",
         "impact": "HIGH",
@@ -7970,10 +8359,12 @@
         ]
       },
       {
-        "id": "ev_6756741475184584558",
+        "id": "ev_4347882912508491049",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "12:00pm",
+        "timestampUtc": "2026-12-17T12:00:00Z",
+        "isPassed": false,
         "currency": "GBP",
         "pillar": "CENTRAL BANK",
         "impact": "HIGH",
@@ -8070,10 +8461,12 @@
         ]
       },
       {
-        "id": "ev_5355505639955569733",
+        "id": "ev_7674664858604489514",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "1:15pm",
+        "timestampUtc": "2026-12-17T13:15:00Z",
+        "isPassed": false,
         "currency": "EUR",
         "pillar": "CENTRAL BANK",
         "impact": "HIGH",
@@ -8170,10 +8563,12 @@
         ]
       },
       {
-        "id": "ev_2647024688033544418",
+        "id": "ev_2234288049519145807",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "1:15pm",
+        "timestampUtc": "2026-12-17T13:15:00Z",
+        "isPassed": false,
         "currency": "EUR",
         "pillar": "CENTRAL BANK",
         "impact": "HIGH",
@@ -8270,10 +8665,12 @@
         ]
       },
       {
-        "id": "ev_2560337345064601320",
+        "id": "ev_8782331261542841818",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "1:30pm",
+        "timestampUtc": "2026-12-17T13:30:00Z",
+        "isPassed": false,
         "currency": "CAD",
         "pillar": "CENTRAL BANK",
         "impact": "LOW",
@@ -8370,10 +8767,12 @@
         ]
       },
       {
-        "id": "ev_7829499965421282574",
+        "id": "ev_974951898665485255",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "1:30pm",
+        "timestampUtc": "2026-12-17T13:30:00Z",
+        "isPassed": false,
         "currency": "CAD",
         "pillar": "INFLATION",
         "impact": "LOW",
@@ -8470,10 +8869,12 @@
         ]
       },
       {
-        "id": "ev_2572782391195864850",
+        "id": "ev_3604413606314393416",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "1:30pm",
+        "timestampUtc": "2026-12-17T13:30:00Z",
+        "isPassed": false,
         "currency": "CAD",
         "pillar": "CENTRAL BANK",
         "impact": "LOW",
@@ -8570,10 +8971,12 @@
         ]
       },
       {
-        "id": "ev_7886844150255649045",
+        "id": "ev_6985293936183599053",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "1:30pm",
+        "timestampUtc": "2026-12-17T13:30:00Z",
+        "isPassed": false,
         "currency": "CAD",
         "pillar": "CENTRAL BANK",
         "impact": "LOW",
@@ -8670,10 +9073,12 @@
         ]
       },
       {
-        "id": "ev_7163257981594373961",
+        "id": "ev_339240219347521107",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "1:30pm",
+        "timestampUtc": "2026-12-17T13:30:00Z",
+        "isPassed": false,
         "currency": "USD",
         "pillar": "GROWTH",
         "impact": "MEDIUM",
@@ -8770,10 +9175,12 @@
         ]
       },
       {
-        "id": "ev_7855436299972097717",
+        "id": "ev_604754846725788807",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "1:30pm",
+        "timestampUtc": "2026-12-17T13:30:00Z",
+        "isPassed": false,
         "currency": "USD",
         "pillar": "GROWTH",
         "impact": "LOW",
@@ -8870,10 +9277,12 @@
         ]
       },
       {
-        "id": "ev_1831598614098619251",
+        "id": "ev_4857787660880850031",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "1:30pm",
+        "timestampUtc": "2026-12-17T13:30:00Z",
+        "isPassed": false,
         "currency": "USD",
         "pillar": "GROWTH",
         "impact": "LOW",
@@ -8970,10 +9379,12 @@
         ]
       },
       {
-        "id": "ev_1329233402797697874",
+        "id": "ev_5907239153885809749",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "1:30pm",
+        "timestampUtc": "2026-12-17T13:30:00Z",
+        "isPassed": false,
         "currency": "USD",
         "pillar": "INFLATION",
         "impact": "LOW",
@@ -9070,10 +9481,12 @@
         ]
       },
       {
-        "id": "ev_2539514979393269782",
+        "id": "ev_8463013997744536595",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "1:30pm",
+        "timestampUtc": "2026-12-17T13:30:00Z",
+        "isPassed": false,
         "currency": "USD",
         "pillar": "LABOR",
         "impact": "LOW",
@@ -9170,10 +9583,12 @@
         ]
       },
       {
-        "id": "ev_8960181287344904814",
+        "id": "ev_6548063225336716354",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "1:45pm",
+        "timestampUtc": "2026-12-17T13:45:00Z",
+        "isPassed": false,
         "currency": "EUR",
         "pillar": "CENTRAL BANK",
         "impact": "HIGH",
@@ -9270,10 +9685,12 @@
         ]
       },
       {
-        "id": "ev_3880838118382070954",
+        "id": "ev_415591689631835642",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "3:00pm",
+        "timestampUtc": "2026-12-17T15:00:00Z",
+        "isPassed": false,
         "currency": "USD",
         "pillar": "GROWTH",
         "impact": "LOW",
@@ -9370,10 +9787,12 @@
         ]
       },
       {
-        "id": "ev_6135641102959948812",
+        "id": "ev_1993405518926195075",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "3:30pm",
+        "timestampUtc": "2026-12-17T15:30:00Z",
+        "isPassed": false,
         "currency": "USD",
         "pillar": "CENTRAL BANK",
         "impact": "LOW",
@@ -9470,10 +9889,12 @@
         ]
       },
       {
-        "id": "ev_3301392114086300454",
+        "id": "ev_4102964506519986801",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "7:00pm",
+        "timestampUtc": "2026-12-17T19:00:00Z",
+        "isPassed": false,
         "currency": "GBP",
         "pillar": "CENTRAL BANK",
         "impact": "LOW",
@@ -9570,10 +9991,12 @@
         ]
       },
       {
-        "id": "ev_3449031412769362892",
+        "id": "ev_6819967658092506666",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "9:45pm",
+        "timestampUtc": "2026-12-17T21:45:00Z",
+        "isPassed": false,
         "currency": "NZD",
         "pillar": "CENTRAL BANK",
         "impact": "LOW",
@@ -9670,10 +10093,12 @@
         ]
       },
       {
-        "id": "ev_6723884122116457980",
+        "id": "ev_6965354752885760143",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "9:45pm",
+        "timestampUtc": "2026-12-17T21:45:00Z",
+        "isPassed": false,
         "currency": "NZD",
         "pillar": "GROWTH",
         "impact": "LOW",
@@ -9770,10 +10195,12 @@
         ]
       },
       {
-        "id": "ev_2666723683046462256",
+        "id": "ev_68484624528816769",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "11:30pm",
+        "timestampUtc": "2026-12-17T23:30:00Z",
+        "isPassed": false,
         "currency": "JPY",
         "pillar": "INFLATION",
         "impact": "LOW",
@@ -9870,10 +10297,12 @@
         ]
       },
       {
-        "id": "ev_1112433773105581527",
+        "id": "ev_4416611950930678789",
         "date": "2026-12-18",
         "dayLabel": "Fri, Dec 18, 2026",
         "time": "12:00am",
+        "timestampUtc": "2026-12-18T00:00:00Z",
+        "isPassed": false,
         "currency": "NZD",
         "pillar": "GROWTH",
         "impact": "LOW",
@@ -9970,10 +10399,12 @@
         ]
       },
       {
-        "id": "ev_3242063574623858027",
+        "id": "ev_1710581852731427253",
         "date": "2026-12-18",
         "dayLabel": "Fri, Dec 18, 2026",
         "time": "12:01am",
+        "timestampUtc": "2026-12-18T00:01:00Z",
+        "isPassed": false,
         "currency": "GBP",
         "pillar": "GROWTH",
         "impact": "LOW",
@@ -10070,10 +10501,12 @@
         ]
       },
       {
-        "id": "ev_3840636503842915565",
+        "id": "ev_7588797609192433331",
         "date": "2026-12-18",
         "dayLabel": "Fri, Dec 18, 2026",
         "time": "3:30am",
+        "timestampUtc": "2026-12-18T03:30:00Z",
+        "isPassed": false,
         "currency": "JPY",
         "pillar": "CENTRAL BANK",
         "impact": "HIGH",
@@ -10170,10 +10603,12 @@
         ]
       },
       {
-        "id": "ev_6263883975131136026",
+        "id": "ev_6795766930291285146",
         "date": "2026-12-18",
         "dayLabel": "Fri, Dec 18, 2026",
         "time": "3:30am",
+        "timestampUtc": "2026-12-18T03:30:00Z",
+        "isPassed": false,
         "currency": "JPY",
         "pillar": "CENTRAL BANK",
         "impact": "HIGH",
@@ -10270,10 +10705,12 @@
         ]
       },
       {
-        "id": "ev_6140534370494577749",
+        "id": "ev_8446381053486799424",
         "date": "2026-12-18",
         "dayLabel": "Fri, Dec 18, 2026",
         "time": "6:30am",
+        "timestampUtc": "2026-12-18T06:30:00Z",
+        "isPassed": false,
         "currency": "JPY",
         "pillar": "CENTRAL BANK",
         "impact": "HIGH",
@@ -10370,10 +10807,12 @@
         ]
       },
       {
-        "id": "ev_935893536335757476",
+        "id": "ev_9103291279360494869",
         "date": "2026-12-18",
         "dayLabel": "Fri, Dec 18, 2026",
         "time": "7:00am",
+        "timestampUtc": "2026-12-18T07:00:00Z",
+        "isPassed": false,
         "currency": "EUR",
         "pillar": "CENTRAL BANK",
         "impact": "LOW",
@@ -10470,10 +10909,12 @@
         ]
       },
       {
-        "id": "ev_7316480947890102186",
+        "id": "ev_1607624138560822137",
         "date": "2026-12-18",
         "dayLabel": "Fri, Dec 18, 2026",
         "time": "7:00am",
+        "timestampUtc": "2026-12-18T07:00:00Z",
+        "isPassed": false,
         "currency": "EUR",
         "pillar": "INFLATION",
         "impact": "LOW",
@@ -10570,10 +11011,12 @@
         ]
       },
       {
-        "id": "ev_6121630771541439934",
+        "id": "ev_5981271801099408920",
         "date": "2026-12-18",
         "dayLabel": "Fri, Dec 18, 2026",
         "time": "7:00am",
+        "timestampUtc": "2026-12-18T07:00:00Z",
+        "isPassed": false,
         "currency": "GBP",
         "pillar": "GROWTH",
         "impact": "MEDIUM",
@@ -10670,10 +11113,12 @@
         ]
       },
       {
-        "id": "ev_1081979541099363749",
+        "id": "ev_5002707429641425158",
         "date": "2026-12-18",
         "dayLabel": "Fri, Dec 18, 2026",
         "time": "9:00am",
+        "timestampUtc": "2026-12-18T09:00:00Z",
+        "isPassed": false,
         "currency": "EUR",
         "pillar": "GROWTH",
         "impact": "LOW",
@@ -10770,10 +11215,12 @@
         ]
       },
       {
-        "id": "ev_8257964027179673225",
+        "id": "ev_8597171969038983314",
         "date": "2026-12-18",
         "dayLabel": "Fri, Dec 18, 2026",
         "time": "11:00am",
+        "timestampUtc": "2026-12-18T11:00:00Z",
+        "isPassed": false,
         "currency": "GBP",
         "pillar": "GROWTH",
         "impact": "LOW",
@@ -10870,10 +11317,12 @@
         ]
       },
       {
-        "id": "ev_2436738118238198818",
+        "id": "ev_2174133599939286824",
         "date": "2026-12-18",
         "dayLabel": "Fri, Dec 18, 2026",
         "time": "11:15am",
+        "timestampUtc": "2026-12-18T11:15:00Z",
+        "isPassed": false,
         "currency": "EUR",
         "pillar": "CENTRAL BANK",
         "impact": "MEDIUM",
@@ -10970,10 +11419,12 @@
         ]
       },
       {
-        "id": "ev_1553864308355294127",
+        "id": "ev_1289335428474262485",
         "date": "2026-12-18",
         "dayLabel": "Fri, Dec 18, 2026",
         "time": "1:30pm",
+        "timestampUtc": "2026-12-18T13:30:00Z",
+        "isPassed": false,
         "currency": "CAD",
         "pillar": "GROWTH",
         "impact": "LOW",
@@ -11070,10 +11521,12 @@
         ]
       },
       {
-        "id": "ev_2065412027260257861",
+        "id": "ev_7785596699073941705",
         "date": "2026-12-18",
         "dayLabel": "Fri, Dec 18, 2026",
         "time": "1:30pm",
+        "timestampUtc": "2026-12-18T13:30:00Z",
+        "isPassed": false,
         "currency": "CAD",
         "pillar": "GROWTH",
         "impact": "LOW",
@@ -11170,10 +11623,12 @@
         ]
       },
       {
-        "id": "ev_7004059596642704690",
+        "id": "ev_5682991048509500317",
         "date": "2026-12-18",
         "dayLabel": "Fri, Dec 18, 2026",
         "time": "1:30pm",
+        "timestampUtc": "2026-12-18T13:30:00Z",
+        "isPassed": false,
         "currency": "USD",
         "pillar": "GROWTH",
         "impact": "LOW",
@@ -11270,10 +11725,12 @@
         ]
       },
       {
-        "id": "ev_1395775713044906611",
+        "id": "ev_4979203075490818184",
         "date": "2026-12-18",
         "dayLabel": "Fri, Dec 18, 2026",
         "time": "2:00pm",
+        "timestampUtc": "2026-12-18T14:00:00Z",
+        "isPassed": false,
         "currency": "EUR",
         "pillar": "CENTRAL BANK",
         "impact": "LOW",
@@ -11370,10 +11827,12 @@
         ]
       },
       {
-        "id": "ev_4666956335693952834",
+        "id": "ev_1120769484936789472",
         "date": "2026-12-18",
         "dayLabel": "Fri, Dec 18, 2026",
         "time": "3:00pm",
+        "timestampUtc": "2026-12-18T15:00:00Z",
+        "isPassed": false,
         "currency": "USD",
         "pillar": "GROWTH",
         "impact": "MEDIUM",
@@ -11470,10 +11929,12 @@
         ]
       },
       {
-        "id": "ev_2294787650334567646",
+        "id": "ev_5747597110252772318",
         "date": "2026-12-18",
         "dayLabel": "Fri, Dec 18, 2026",
         "time": "3:00pm",
+        "timestampUtc": "2026-12-18T15:00:00Z",
+        "isPassed": false,
         "currency": "USD",
         "pillar": "INFLATION",
         "impact": "MEDIUM",
@@ -11570,10 +12031,12 @@
         ]
       },
       {
-        "id": "ev_535756144748676659",
+        "id": "ev_5613587078927781255",
         "date": "2026-12-18",
         "dayLabel": "Fri, Dec 18, 2026",
         "time": "3:00pm",
+        "timestampUtc": "2026-12-18T15:00:00Z",
+        "isPassed": false,
         "currency": "USD",
         "pillar": "CENTRAL BANK",
         "impact": "LOW",
@@ -11673,7 +12136,7 @@
     "scorecards": {
       "USD": [
         {
-          "id": "ev_4238285644714029277",
+          "id": "ev_5026715734338893551",
           "pillar": "INFLATION",
           "title": "Core PPI m/m",
           "impact": "HIGH",
@@ -11682,7 +12145,7 @@
           "actual": "0.3%",
           "forecast": "0.2%",
           "previous": "0.3%",
-          "status": "UPCOMING",
+          "status": "BEAT",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -11772,7 +12235,7 @@
           ]
         },
         {
-          "id": "ev_1406119474978961653",
+          "id": "ev_1867011951532726312",
           "pillar": "INFLATION",
           "title": "PPI m/m",
           "impact": "HIGH",
@@ -11781,7 +12244,7 @@
           "actual": "0.3%",
           "forecast": "-0.1%",
           "previous": "0.3%",
-          "status": "UPCOMING",
+          "status": "BEAT",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -11871,7 +12334,7 @@
           ]
         },
         {
-          "id": "ev_2294787650334567646",
+          "id": "ev_5747597110252772318",
           "pillar": "INFLATION",
           "title": "Revised UoM Inflation Expectations",
           "impact": "MEDIUM",
@@ -11880,7 +12343,7 @@
           "actual": "3.5%",
           "forecast": "—",
           "previous": "3.5%",
-          "status": "UPCOMING",
+          "status": "INLINE",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -11970,7 +12433,7 @@
           ]
         },
         {
-          "id": "ev_1329233402797697874",
+          "id": "ev_5907239153885809749",
           "pillar": "INFLATION",
           "title": "Import Prices m/m",
           "impact": "LOW",
@@ -11979,7 +12442,7 @@
           "actual": "1.1%",
           "forecast": "-0.4%",
           "previous": "1.1%",
-          "status": "UPCOMING",
+          "status": "BEAT",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -12069,7 +12532,7 @@
           ]
         },
         {
-          "id": "ev_2499224151140357970",
+          "id": "ev_8422360763368556891",
           "pillar": "LABOR",
           "title": "ADP Weekly Employment Change",
           "impact": "LOW",
@@ -12078,7 +12541,7 @@
           "actual": "9.0K",
           "forecast": "—",
           "previous": "9.0K",
-          "status": "UPCOMING",
+          "status": "INLINE",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -12168,7 +12631,7 @@
           ]
         },
         {
-          "id": "ev_2539514979393269782",
+          "id": "ev_8463013997744536595",
           "pillar": "LABOR",
           "title": "Unemployment Claims",
           "impact": "LOW",
@@ -12177,7 +12640,7 @@
           "actual": "193K",
           "forecast": "195K",
           "previous": "193K",
-          "status": "UPCOMING",
+          "status": "MISS",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -12267,7 +12730,7 @@
           ]
         },
         {
-          "id": "ev_8846037215505343142",
+          "id": "ev_6693551068000430846",
           "pillar": "GROWTH",
           "title": "Core Retail Sales m/m",
           "impact": "HIGH",
@@ -12276,7 +12739,7 @@
           "actual": "0.6%",
           "forecast": "-0.1%",
           "previous": "0.6%",
-          "status": "UPCOMING",
+          "status": "BEAT",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -12366,7 +12829,7 @@
           ]
         },
         {
-          "id": "ev_7741409197591294268",
+          "id": "ev_7154888110429949836",
           "pillar": "GROWTH",
           "title": "Retail Sales m/m",
           "impact": "HIGH",
@@ -12375,7 +12838,7 @@
           "actual": "0.2%",
           "forecast": "0.0%",
           "previous": "0.2%",
-          "status": "UPCOMING",
+          "status": "BEAT",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -12465,7 +12928,7 @@
           ]
         },
         {
-          "id": "ev_7163257981594373961",
+          "id": "ev_339240219347521107",
           "pillar": "GROWTH",
           "title": "Philly Fed Manufacturing Index",
           "impact": "MEDIUM",
@@ -12474,7 +12937,7 @@
           "actual": "6.3",
           "forecast": "12.3",
           "previous": "6.3",
-          "status": "UPCOMING",
+          "status": "MISS",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -12564,7 +13027,7 @@
           ]
         },
         {
-          "id": "ev_4666956335693952834",
+          "id": "ev_1120769484936789472",
           "pillar": "GROWTH",
           "title": "Revised UoM Consumer Sentiment",
           "impact": "MEDIUM",
@@ -12573,7 +13036,7 @@
           "actual": "55.7",
           "forecast": "55.8",
           "previous": "55.7",
-          "status": "UPCOMING",
+          "status": "MISS",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -12663,7 +13126,7 @@
           ]
         },
         {
-          "id": "ev_7855436299972097717",
+          "id": "ev_604754846725788807",
           "pillar": "GROWTH",
           "title": "Building Permits",
           "impact": "LOW",
@@ -12672,7 +13135,7 @@
           "actual": "1.30M",
           "forecast": "1.31M",
           "previous": "1.30M",
-          "status": "UPCOMING",
+          "status": "MISS",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -12762,7 +13225,7 @@
           ]
         },
         {
-          "id": "ev_7004059596642704690",
+          "id": "ev_5682991048509500317",
           "pillar": "GROWTH",
           "title": "Current Account",
           "impact": "LOW",
@@ -12771,7 +13234,7 @@
           "actual": "-246B",
           "forecast": "-327B",
           "previous": "-246B",
-          "status": "UPCOMING",
+          "status": "BEAT",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -12861,7 +13324,7 @@
           ]
         },
         {
-          "id": "ev_6844710721653290141",
+          "id": "ev_6550998438200561065",
           "pillar": "GROWTH",
           "title": "Empire State Manufacturing Index",
           "impact": "LOW",
@@ -12870,7 +13333,7 @@
           "actual": "7.8",
           "forecast": "10.4",
           "previous": "7.8",
-          "status": "UPCOMING",
+          "status": "MISS",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -12960,7 +13423,7 @@
           ]
         },
         {
-          "id": "ev_324033969840545454",
+          "id": "ev_5959915445850535221",
           "pillar": "GROWTH",
           "title": "Flash Manufacturing PMI",
           "impact": "LOW",
@@ -12969,7 +13432,7 @@
           "actual": "54.5",
           "forecast": "54.0",
           "previous": "54.5",
-          "status": "UPCOMING",
+          "status": "BEAT",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -13059,7 +13522,7 @@
           ]
         },
         {
-          "id": "ev_1494990694707638108",
+          "id": "ev_8267034641732559147",
           "pillar": "GROWTH",
           "title": "Flash Services PMI",
           "impact": "LOW",
@@ -13068,7 +13531,7 @@
           "actual": "54.7",
           "forecast": "54.4",
           "previous": "54.7",
-          "status": "UPCOMING",
+          "status": "BEAT",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -13158,7 +13621,7 @@
           ]
         },
         {
-          "id": "ev_1831598614098619251",
+          "id": "ev_4857787660880850031",
           "pillar": "GROWTH",
           "title": "Housing Starts",
           "impact": "LOW",
@@ -13167,7 +13630,7 @@
           "actual": "1.31M",
           "forecast": "1.26M",
           "previous": "1.31M",
-          "status": "UPCOMING",
+          "status": "BEAT",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -13257,7 +13720,7 @@
           ]
         },
         {
-          "id": "ev_6058938596870221252",
+          "id": "ev_3216232076524117053",
           "pillar": "GROWTH",
           "title": "Industrial Production m/m",
           "impact": "LOW",
@@ -13266,7 +13729,7 @@
           "actual": "-0.4%",
           "forecast": "0.1%",
           "previous": "-0.4%",
-          "status": "UPCOMING",
+          "status": "MISS",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -13356,7 +13819,7 @@
           ]
         },
         {
-          "id": "ev_4816548968055213282",
+          "id": "ev_6922017604214572123",
           "pillar": "GROWTH",
           "title": "NAHB Housing Market Index",
           "impact": "LOW",
@@ -13365,7 +13828,7 @@
           "actual": "25",
           "forecast": "26",
           "previous": "25",
-          "status": "UPCOMING",
+          "status": "MISS",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -13455,7 +13918,7 @@
           ]
         },
         {
-          "id": "ev_3880838118382070954",
+          "id": "ev_415591689631835642",
           "pillar": "GROWTH",
           "title": "Pending Home Sales m/m",
           "impact": "LOW",
@@ -13464,7 +13927,7 @@
           "actual": "-4.7%",
           "forecast": "-0.1%",
           "previous": "-4.7%",
-          "status": "UPCOMING",
+          "status": "MISS",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -13554,7 +14017,7 @@
           ]
         },
         {
-          "id": "ev_5763247256511053967",
+          "id": "ev_5354433498363837097",
           "pillar": "CENTRAL BANK",
           "title": "API Weekly Statistical Bulletin",
           "impact": "LOW",
@@ -13653,7 +14116,7 @@
           ]
         },
         {
-          "id": "ev_562740845266104239",
+          "id": "ev_3518449189783820356",
           "pillar": "CENTRAL BANK",
           "title": "Business Inventories m/m",
           "impact": "LOW",
@@ -13662,7 +14125,7 @@
           "actual": "0.5%",
           "forecast": "0.7%",
           "previous": "0.5%",
-          "status": "UPCOMING",
+          "status": "MISS",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -13752,7 +14215,7 @@
           ]
         },
         {
-          "id": "ev_535756144748676659",
+          "id": "ev_5613587078927781255",
           "pillar": "CENTRAL BANK",
           "title": "CB Leading Index m/m",
           "impact": "LOW",
@@ -13761,7 +14224,7 @@
           "actual": "-0.3%",
           "forecast": "-0.1%",
           "previous": "-0.3%",
-          "status": "UPCOMING",
+          "status": "MISS",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -13851,7 +14314,7 @@
           ]
         },
         {
-          "id": "ev_1590396807531525379",
+          "id": "ev_2033252844293167574",
           "pillar": "CENTRAL BANK",
           "title": "Capacity Utilization Rate",
           "impact": "LOW",
@@ -13860,7 +14323,7 @@
           "actual": "76.4%",
           "forecast": "76.7%",
           "previous": "76.4%",
-          "status": "UPCOMING",
+          "status": "MISS",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -13950,7 +14413,7 @@
           ]
         },
         {
-          "id": "ev_447367887026341457",
+          "id": "ev_3853206949684187289",
           "pillar": "CENTRAL BANK",
           "title": "Crude Oil Inventories",
           "impact": "LOW",
@@ -13959,7 +14422,7 @@
           "actual": "2.4M",
           "forecast": "2.1M",
           "previous": "2.4M",
-          "status": "UPCOMING",
+          "status": "BEAT",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -14049,7 +14512,7 @@
           ]
         },
         {
-          "id": "ev_2753314739675284679",
+          "id": "ev_6814135256166061107",
           "pillar": "CENTRAL BANK",
           "title": "FOMC Member Bowman Speaks",
           "impact": "LOW",
@@ -14148,7 +14611,7 @@
           ]
         },
         {
-          "id": "ev_5279679834827191382",
+          "id": "ev_8162905773577635681",
           "pillar": "CENTRAL BANK",
           "title": "FOMC Member Musalem Speaks",
           "impact": "LOW",
@@ -14162,7 +14625,7 @@
           "history": []
         },
         {
-          "id": "ev_5050521659822345838",
+          "id": "ev_1490987498819930406",
           "pillar": "CENTRAL BANK",
           "title": "FOMC Member Williams Speaks",
           "impact": "LOW",
@@ -14261,7 +14724,7 @@
           ]
         },
         {
-          "id": "ev_6135641102959948812",
+          "id": "ev_1993405518926195075",
           "pillar": "CENTRAL BANK",
           "title": "Natural Gas Storage",
           "impact": "LOW",
@@ -14270,7 +14733,7 @@
           "actual": "-23B",
           "forecast": "—",
           "previous": "-23B",
-          "status": "UPCOMING",
+          "status": "INLINE",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -14360,7 +14823,7 @@
           ]
         },
         {
-          "id": "ev_3583607022328922346",
+          "id": "ev_4358921703219471315",
           "pillar": "CENTRAL BANK",
           "title": "TIC Long-Term Purchases",
           "impact": "LOW",
@@ -14369,7 +14832,7 @@
           "actual": "155.3B",
           "forecast": "164.2B",
           "previous": "155.3B",
-          "status": "UPCOMING",
+          "status": "MISS",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -14461,7 +14924,7 @@
       ],
       "EUR": [
         {
-          "id": "ev_5862575394207487093",
+          "id": "ev_8651194627749798465",
           "pillar": "INFLATION",
           "title": "Final CPI y/y",
           "impact": "LOW",
@@ -14470,7 +14933,7 @@
           "actual": "3.7%",
           "forecast": "3.7%",
           "previous": "3.7%",
-          "status": "UPCOMING",
+          "status": "INLINE",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -14560,7 +15023,7 @@
           ]
         },
         {
-          "id": "ev_3011439471446782502",
+          "id": "ev_6200286189420220915",
           "pillar": "INFLATION",
           "title": "Final Core CPI y/y",
           "impact": "LOW",
@@ -14569,7 +15032,7 @@
           "actual": "2.4%",
           "forecast": "2.4%",
           "previous": "2.4%",
-          "status": "UPCOMING",
+          "status": "INLINE",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -14659,7 +15122,7 @@
           ]
         },
         {
-          "id": "ev_7316480947890102186",
+          "id": "ev_1607624138560822137",
           "pillar": "INFLATION",
           "title": "German PPI m/m",
           "impact": "LOW",
@@ -14668,7 +15131,7 @@
           "actual": "1.4%",
           "forecast": "-0.1%",
           "previous": "1.4%",
-          "status": "UPCOMING",
+          "status": "BEAT",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -14758,7 +15221,7 @@
           ]
         },
         {
-          "id": "ev_6889388646589236515",
+          "id": "ev_8596673413631902205",
           "pillar": "INFLATION",
           "title": "German WPI m/m",
           "impact": "LOW",
@@ -14767,7 +15230,7 @@
           "actual": "0.4%",
           "forecast": "0.5%",
           "previous": "0.4%",
-          "status": "UPCOMING",
+          "status": "MISS",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -14857,7 +15320,7 @@
           ]
         },
         {
-          "id": "ev_5406493906865104704",
+          "id": "ev_5737820595733801582",
           "pillar": "GROWTH",
           "title": "French Flash Manufacturing PMI",
           "impact": "MEDIUM",
@@ -14866,7 +15329,7 @@
           "actual": "47.9",
           "forecast": "47.9",
           "previous": "47.9",
-          "status": "UPCOMING",
+          "status": "INLINE",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -14956,7 +15419,7 @@
           ]
         },
         {
-          "id": "ev_2947355909165698551",
+          "id": "ev_536313606202513173",
           "pillar": "GROWTH",
           "title": "French Flash Services PMI",
           "impact": "MEDIUM",
@@ -14965,7 +15428,7 @@
           "actual": "46.6",
           "forecast": "48.1",
           "previous": "46.6",
-          "status": "UPCOMING",
+          "status": "MISS",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -15055,7 +15518,7 @@
           ]
         },
         {
-          "id": "ev_5442948933004784060",
+          "id": "ev_3947201555636743796",
           "pillar": "GROWTH",
           "title": "German Flash Manufacturing PMI",
           "impact": "MEDIUM",
@@ -15064,7 +15527,7 @@
           "actual": "55.0",
           "forecast": "54.8",
           "previous": "55.0",
-          "status": "UPCOMING",
+          "status": "BEAT",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -15154,7 +15617,7 @@
           ]
         },
         {
-          "id": "ev_6398404151100056314",
+          "id": "ev_7742043431758286259",
           "pillar": "GROWTH",
           "title": "German Flash Services PMI",
           "impact": "MEDIUM",
@@ -15163,7 +15626,7 @@
           "actual": "54.0",
           "forecast": "54.6",
           "previous": "54.0",
-          "status": "UPCOMING",
+          "status": "MISS",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -15253,7 +15716,7 @@
           ]
         },
         {
-          "id": "ev_1081979541099363749",
+          "id": "ev_5002707429641425158",
           "pillar": "GROWTH",
           "title": "Current Account",
           "impact": "LOW",
@@ -15262,7 +15725,7 @@
           "actual": "12.5B",
           "forecast": "10.2B",
           "previous": "12.5B",
-          "status": "UPCOMING",
+          "status": "BEAT",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -15352,7 +15815,7 @@
           ]
         },
         {
-          "id": "ev_6944704155800339125",
+          "id": "ev_5949889405460711307",
           "pillar": "GROWTH",
           "title": "Flash Manufacturing PMI",
           "impact": "LOW",
@@ -15361,7 +15824,7 @@
           "actual": "52.9",
           "forecast": "52.9",
           "previous": "52.9",
-          "status": "UPCOMING",
+          "status": "INLINE",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -15451,7 +15914,7 @@
           ]
         },
         {
-          "id": "ev_8088521765647480111",
+          "id": "ev_2055303159453916396",
           "pillar": "GROWTH",
           "title": "Flash Services PMI",
           "impact": "LOW",
@@ -15460,7 +15923,7 @@
           "actual": "51.2",
           "forecast": "51.6",
           "previous": "51.2",
-          "status": "UPCOMING",
+          "status": "MISS",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -15550,7 +16013,7 @@
           ]
         },
         {
-          "id": "ev_3603556016541660870",
+          "id": "ev_3519921075107469623",
           "pillar": "GROWTH",
           "title": "German ZEW Economic Sentiment",
           "impact": "LOW",
@@ -15559,7 +16022,7 @@
           "actual": "35.6",
           "forecast": "31.5",
           "previous": "35.6",
-          "status": "UPCOMING",
+          "status": "BEAT",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -15649,7 +16112,7 @@
           ]
         },
         {
-          "id": "ev_5019688029879004217",
+          "id": "ev_2906153700144112559",
           "pillar": "GROWTH",
           "title": "German ifo Business Climate",
           "impact": "LOW",
@@ -15658,7 +16121,7 @@
           "actual": "90.6",
           "forecast": "90.7",
           "previous": "90.6",
-          "status": "UPCOMING",
+          "status": "MISS",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -15748,7 +16211,7 @@
           ]
         },
         {
-          "id": "ev_3442949515924383294",
+          "id": "ev_4648399427619669226",
           "pillar": "GROWTH",
           "title": "Industrial Production m/m",
           "impact": "LOW",
@@ -15757,7 +16220,7 @@
           "actual": "0.2%",
           "forecast": "-0.1%",
           "previous": "0.2%",
-          "status": "UPCOMING",
+          "status": "BEAT",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -15847,7 +16310,7 @@
           ]
         },
         {
-          "id": "ev_9011095399768433908",
+          "id": "ev_3084857768086037869",
           "pillar": "GROWTH",
           "title": "Italian Trade Balance",
           "impact": "LOW",
@@ -15856,7 +16319,7 @@
           "actual": "2.08B",
           "forecast": "2.87B",
           "previous": "2.08B",
-          "status": "UPCOMING",
+          "status": "MISS",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -15946,7 +16409,7 @@
           ]
         },
         {
-          "id": "ev_5608723608541610011",
+          "id": "ev_2713010900822763162",
           "pillar": "GROWTH",
           "title": "Trade Balance",
           "impact": "LOW",
@@ -15955,7 +16418,7 @@
           "actual": "-8.7B",
           "forecast": "-5.2B",
           "previous": "-8.7B",
-          "status": "UPCOMING",
+          "status": "MISS",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -16045,7 +16508,7 @@
           ]
         },
         {
-          "id": "ev_1146216891280363657",
+          "id": "ev_4687932291891991714",
           "pillar": "GROWTH",
           "title": "ZEW Economic Sentiment",
           "impact": "LOW",
@@ -16054,7 +16517,7 @@
           "actual": "26.5",
           "forecast": "23.3",
           "previous": "26.5",
-          "status": "UPCOMING",
+          "status": "BEAT",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -16144,7 +16607,7 @@
           ]
         },
         {
-          "id": "ev_8960181287344904814",
+          "id": "ev_6548063225336716354",
           "pillar": "CENTRAL BANK",
           "title": "ECB Press Conference",
           "impact": "HIGH",
@@ -16243,7 +16706,7 @@
           ]
         },
         {
-          "id": "ev_5355505639955569733",
+          "id": "ev_7674664858604489514",
           "pillar": "CENTRAL BANK",
           "title": "Main Refinancing Rate",
           "impact": "HIGH",
@@ -16252,7 +16715,7 @@
           "actual": "2.65%",
           "forecast": "2.90%",
           "previous": "2.65%",
-          "status": "UPCOMING",
+          "status": "MISS",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -16342,7 +16805,7 @@
           ]
         },
         {
-          "id": "ev_2647024688033544418",
+          "id": "ev_2234288049519145807",
           "pillar": "CENTRAL BANK",
           "title": "Monetary Policy Statement",
           "impact": "HIGH",
@@ -16441,7 +16904,7 @@
           ]
         },
         {
-          "id": "ev_2436738118238198818",
+          "id": "ev_2174133599939286824",
           "pillar": "CENTRAL BANK",
           "title": "EU Economic Summit",
           "impact": "MEDIUM",
@@ -16540,7 +17003,7 @@
           ]
         },
         {
-          "id": "ev_1395775713044906611",
+          "id": "ev_4979203075490818184",
           "pillar": "CENTRAL BANK",
           "title": "Belgian NBB Business Climate",
           "impact": "LOW",
@@ -16549,7 +17012,7 @@
           "actual": "-14.7",
           "forecast": "-14.1",
           "previous": "-14.7",
-          "status": "UPCOMING",
+          "status": "MISS",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -16639,7 +17102,7 @@
           ]
         },
         {
-          "id": "ev_935893536335757476",
+          "id": "ev_9103291279360494869",
           "pillar": "CENTRAL BANK",
           "title": "German GfK Consumer Climate",
           "impact": "LOW",
@@ -16648,7 +17111,7 @@
           "actual": "-30.2",
           "forecast": "-29.7",
           "previous": "-30.2",
-          "status": "UPCOMING",
+          "status": "MISS",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -16740,7 +17203,7 @@
       ],
       "GBP": [
         {
-          "id": "ev_3247929822345125595",
+          "id": "ev_3686291373586161506",
           "pillar": "INFLATION",
           "title": "CPI y/y",
           "impact": "HIGH",
@@ -16749,7 +17212,7 @@
           "actual": "3.6%",
           "forecast": "3.7%",
           "previous": "3.6%",
-          "status": "UPCOMING",
+          "status": "MISS",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -16839,7 +17302,7 @@
           ]
         },
         {
-          "id": "ev_482209683994211337",
+          "id": "ev_336155336674669683",
           "pillar": "INFLATION",
           "title": "Core CPI y/y",
           "impact": "LOW",
@@ -16848,7 +17311,7 @@
           "actual": "2.8%",
           "forecast": "2.9%",
           "previous": "2.8%",
-          "status": "UPCOMING",
+          "status": "MISS",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -16938,7 +17401,7 @@
           ]
         },
         {
-          "id": "ev_7133156014538638338",
+          "id": "ev_2766075634187005942",
           "pillar": "INFLATION",
           "title": "PPI Input m/m",
           "impact": "LOW",
@@ -16947,7 +17410,7 @@
           "actual": "2.2%",
           "forecast": "-0.5%",
           "previous": "2.2%",
-          "status": "UPCOMING",
+          "status": "BEAT",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -17037,7 +17500,7 @@
           ]
         },
         {
-          "id": "ev_862594104200650345",
+          "id": "ev_6754759456602617458",
           "pillar": "INFLATION",
           "title": "PPI Output m/m",
           "impact": "LOW",
@@ -17046,7 +17509,7 @@
           "actual": "0.4%",
           "forecast": "-0.1%",
           "previous": "0.4%",
-          "status": "UPCOMING",
+          "status": "BEAT",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -17136,7 +17599,7 @@
           ]
         },
         {
-          "id": "ev_2432468955234869664",
+          "id": "ev_557575576089690189",
           "pillar": "LABOR",
           "title": "Unemployment Rate",
           "impact": "HIGH",
@@ -17145,7 +17608,7 @@
           "actual": "4.6%",
           "forecast": "4.6%",
           "previous": "4.6%",
-          "status": "UPCOMING",
+          "status": "INLINE",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -17235,7 +17698,7 @@
           ]
         },
         {
-          "id": "ev_1236826958157572283",
+          "id": "ev_3687822912499649324",
           "pillar": "LABOR",
           "title": "Average Earnings Index 3m/y",
           "impact": "MEDIUM",
@@ -17244,7 +17707,7 @@
           "actual": "3.6%",
           "forecast": "3.4%",
           "previous": "3.6%",
-          "status": "UPCOMING",
+          "status": "BEAT",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -17334,7 +17797,7 @@
           ]
         },
         {
-          "id": "ev_5859910184449081171",
+          "id": "ev_4399684469550856452",
           "pillar": "LABOR",
           "title": "Claimant Count Change",
           "impact": "LOW",
@@ -17343,7 +17806,7 @@
           "actual": "33.2K",
           "forecast": "25.3K",
           "previous": "33.2K",
-          "status": "UPCOMING",
+          "status": "BEAT",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -17433,7 +17896,7 @@
           ]
         },
         {
-          "id": "ev_1431213044835722254",
+          "id": "ev_2606258184235287123",
           "pillar": "LABOR",
           "title": "HMRC Payrolls Change",
           "impact": "LOW",
@@ -17442,7 +17905,7 @@
           "actual": "-34K",
           "forecast": "-10K",
           "previous": "-34K",
-          "status": "UPCOMING",
+          "status": "MISS",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -17532,7 +17995,7 @@
           ]
         },
         {
-          "id": "ev_1865754385102978212",
+          "id": "ev_6820316092098355673",
           "pillar": "GROWTH",
           "title": "Flash Manufacturing PMI",
           "impact": "MEDIUM",
@@ -17541,7 +18004,7 @@
           "actual": "52.7",
           "forecast": "52.9",
           "previous": "52.7",
-          "status": "UPCOMING",
+          "status": "MISS",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -17631,7 +18094,7 @@
           ]
         },
         {
-          "id": "ev_2864213547088660300",
+          "id": "ev_9209516996893606829",
           "pillar": "GROWTH",
           "title": "Flash Services PMI",
           "impact": "MEDIUM",
@@ -17640,7 +18103,7 @@
           "actual": "52.0",
           "forecast": "53.0",
           "previous": "52.0",
-          "status": "UPCOMING",
+          "status": "MISS",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -17730,7 +18193,7 @@
           ]
         },
         {
-          "id": "ev_6121630771541439934",
+          "id": "ev_5981271801099408920",
           "pillar": "GROWTH",
           "title": "Retail Sales m/m",
           "impact": "MEDIUM",
@@ -17739,7 +18202,7 @@
           "actual": "0.7%",
           "forecast": "-0.3%",
           "previous": "0.7%",
-          "status": "UPCOMING",
+          "status": "BEAT",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -17829,7 +18292,7 @@
           ]
         },
         {
-          "id": "ev_8257964027179673225",
+          "id": "ev_8597171969038983314",
           "pillar": "GROWTH",
           "title": "CBI Industrial Order Expectations",
           "impact": "LOW",
@@ -17838,7 +18301,7 @@
           "actual": "-12",
           "forecast": "-13",
           "previous": "-12",
-          "status": "UPCOMING",
+          "status": "BEAT",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -17928,7 +18391,7 @@
           ]
         },
         {
-          "id": "ev_3242063574623858027",
+          "id": "ev_1710581852731427253",
           "pillar": "GROWTH",
           "title": "GfK Consumer Confidence",
           "impact": "LOW",
@@ -17937,7 +18400,7 @@
           "actual": "-22",
           "forecast": "-21",
           "previous": "-22",
-          "status": "UPCOMING",
+          "status": "MISS",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -18027,7 +18490,7 @@
           ]
         },
         {
-          "id": "ev_5284143422968152296",
+          "id": "ev_7921276294223313467",
           "pillar": "CENTRAL BANK",
           "title": "MPC Official Bank Rate Votes",
           "impact": "HIGH",
@@ -18036,7 +18499,7 @@
           "actual": "9-0-0",
           "forecast": "5-0-4",
           "previous": "9-0-0",
-          "status": "UPCOMING",
+          "status": "BEAT",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -18126,7 +18589,7 @@
           ]
         },
         {
-          "id": "ev_8988444049731752338",
+          "id": "ev_372877532996161776",
           "pillar": "CENTRAL BANK",
           "title": "Monetary Policy Summary",
           "impact": "HIGH",
@@ -18225,7 +18688,7 @@
           ]
         },
         {
-          "id": "ev_6756741475184584558",
+          "id": "ev_4347882912508491049",
           "pillar": "CENTRAL BANK",
           "title": "Official Bank Rate",
           "impact": "HIGH",
@@ -18234,7 +18697,7 @@
           "actual": "4.00%",
           "forecast": "4.25%",
           "previous": "4.00%",
-          "status": "UPCOMING",
+          "status": "MISS",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -18324,7 +18787,7 @@
           ]
         },
         {
-          "id": "ev_5388181545239711360",
+          "id": "ev_8592411909513436577",
           "pillar": "CENTRAL BANK",
           "title": "CB Leading Index m/m",
           "impact": "LOW",
@@ -18333,7 +18796,7 @@
           "actual": "-0.1%",
           "forecast": "—",
           "previous": "-0.1%",
-          "status": "UPCOMING",
+          "status": "INLINE",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -18346,7 +18809,7 @@
           ]
         },
         {
-          "id": "ev_5966216087232912350",
+          "id": "ev_3747254446610677032",
           "pillar": "CENTRAL BANK",
           "title": "HPI y/y",
           "impact": "LOW",
@@ -18355,7 +18818,7 @@
           "actual": "1.2%",
           "forecast": "1.0%",
           "previous": "1.2%",
-          "status": "UPCOMING",
+          "status": "BEAT",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -18445,7 +18908,7 @@
           ]
         },
         {
-          "id": "ev_3301392114086300454",
+          "id": "ev_4102964506519986801",
           "pillar": "CENTRAL BANK",
           "title": "MPC Member Mann Speaks",
           "impact": "LOW",
@@ -18544,7 +19007,7 @@
           ]
         },
         {
-          "id": "ev_1779775370146688018",
+          "id": "ev_3883361410132226402",
           "pillar": "CENTRAL BANK",
           "title": "RPI y/y",
           "impact": "LOW",
@@ -18553,7 +19016,7 @@
           "actual": "4.2%",
           "forecast": "4.5%",
           "previous": "4.2%",
-          "status": "UPCOMING",
+          "status": "MISS",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -18643,7 +19106,7 @@
           ]
         },
         {
-          "id": "ev_5602514464501237898",
+          "id": "ev_6524634378605608855",
           "pillar": "CENTRAL BANK",
           "title": "Rightmove HPI m/m",
           "impact": "LOW",
@@ -18652,7 +19115,7 @@
           "actual": "-1.8%",
           "forecast": "—",
           "previous": "-1.8%",
-          "status": "UPCOMING",
+          "status": "INLINE",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -18667,7 +19130,7 @@
       ],
       "JPY": [
         {
-          "id": "ev_2666723683046462256",
+          "id": "ev_68484624528816769",
           "pillar": "INFLATION",
           "title": "National Core CPI y/y",
           "impact": "LOW",
@@ -18676,7 +19139,7 @@
           "actual": "2.2%",
           "forecast": "2.6%",
           "previous": "2.2%",
-          "status": "UPCOMING",
+          "status": "MISS",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -18766,7 +19229,7 @@
           ]
         },
         {
-          "id": "ev_7301504001951910809",
+          "id": "ev_8173662393770014195",
           "pillar": "GROWTH",
           "title": "Core Machinery Orders m/m",
           "impact": "LOW",
@@ -18775,7 +19238,7 @@
           "actual": "-0.3%",
           "forecast": "1.6%",
           "previous": "-0.3%",
-          "status": "UPCOMING",
+          "status": "MISS",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -18865,7 +19328,7 @@
           ]
         },
         {
-          "id": "ev_98153227843796947",
+          "id": "ev_4275155735015590004",
           "pillar": "GROWTH",
           "title": "Flash Manufacturing PMI",
           "impact": "LOW",
@@ -18874,7 +19337,7 @@
           "actual": "53.7",
           "forecast": "53.5",
           "previous": "53.7",
-          "status": "UPCOMING",
+          "status": "BEAT",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -18964,7 +19427,7 @@
           ]
         },
         {
-          "id": "ev_5025041551440105368",
+          "id": "ev_711855182296309693",
           "pillar": "GROWTH",
           "title": "Revised Industrial Production m/m",
           "impact": "LOW",
@@ -18973,7 +19436,7 @@
           "actual": "-1.6%",
           "forecast": "-1.6%",
           "previous": "-1.6%",
-          "status": "UPCOMING",
+          "status": "INLINE",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -18986,7 +19449,7 @@
           ]
         },
         {
-          "id": "ev_3380790561445153388",
+          "id": "ev_144338766073315327",
           "pillar": "GROWTH",
           "title": "Tankan Manufacturing Index",
           "impact": "LOW",
@@ -18995,7 +19458,7 @@
           "actual": "24",
           "forecast": "26",
           "previous": "24",
-          "status": "UPCOMING",
+          "status": "MISS",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -19008,7 +19471,7 @@
           ]
         },
         {
-          "id": "ev_8765487556097130932",
+          "id": "ev_4063792554500176648",
           "pillar": "GROWTH",
           "title": "Tankan Non-Manufacturing Index",
           "impact": "LOW",
@@ -19017,7 +19480,7 @@
           "actual": "35",
           "forecast": "35",
           "previous": "35",
-          "status": "UPCOMING",
+          "status": "INLINE",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -19030,7 +19493,7 @@
           ]
         },
         {
-          "id": "ev_2127529722666313111",
+          "id": "ev_5838480571944405035",
           "pillar": "GROWTH",
           "title": "Trade Balance",
           "impact": "LOW",
@@ -19039,7 +19502,7 @@
           "actual": "-0.77T",
           "forecast": "-0.78T",
           "previous": "-0.77T",
-          "status": "UPCOMING",
+          "status": "BEAT",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -19129,7 +19592,7 @@
           ]
         },
         {
-          "id": "ev_3840636503842915565",
+          "id": "ev_7588797609192433331",
           "pillar": "CENTRAL BANK",
           "title": "BOJ Policy Rate",
           "impact": "HIGH",
@@ -19138,7 +19601,7 @@
           "actual": "<1.25%",
           "forecast": "<1.50%",
           "previous": "<1.25%",
-          "status": "UPCOMING",
+          "status": "MISS",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -19228,7 +19691,7 @@
           ]
         },
         {
-          "id": "ev_6140534370494577749",
+          "id": "ev_8446381053486799424",
           "pillar": "CENTRAL BANK",
           "title": "BOJ Press Conference",
           "impact": "HIGH",
@@ -19327,7 +19790,7 @@
           ]
         },
         {
-          "id": "ev_6263883975131136026",
+          "id": "ev_6795766930291285146",
           "pillar": "CENTRAL BANK",
           "title": "Monetary Policy Statement",
           "impact": "HIGH",
@@ -19426,7 +19889,7 @@
           ]
         },
         {
-          "id": "ev_6707894533909843758",
+          "id": "ev_3325195868902109049",
           "pillar": "CENTRAL BANK",
           "title": "Tertiary Industry Activity m/m",
           "impact": "LOW",
@@ -19435,7 +19898,7 @@
           "actual": "-0.5%",
           "forecast": "0.7%",
           "previous": "-0.5%",
-          "status": "UPCOMING",
+          "status": "MISS",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -19527,7 +19990,7 @@
       ],
       "CHF": [
         {
-          "id": "ev_185436363332419734",
+          "id": "ev_3537411343458094951",
           "pillar": "INFLATION",
           "title": "PPI m/m",
           "impact": "LOW",
@@ -19536,7 +19999,7 @@
           "actual": "0.9%",
           "forecast": "0.4%",
           "previous": "0.9%",
-          "status": "UPCOMING",
+          "status": "BEAT",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -19626,7 +20089,7 @@
           ]
         },
         {
-          "id": "ev_6432183007406971364",
+          "id": "ev_6542146294125712951",
           "pillar": "CENTRAL BANK",
           "title": "SECO Consumer Climate",
           "impact": "LOW",
@@ -19635,7 +20098,7 @@
           "actual": "-45",
           "forecast": "-40",
           "previous": "-45",
-          "status": "UPCOMING",
+          "status": "MISS",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -19725,7 +20188,7 @@
           ]
         },
         {
-          "id": "ev_6770575592715129430",
+          "id": "ev_5155278391123778113",
           "pillar": "CENTRAL BANK",
           "title": "SECO Economic Forecasts",
           "impact": "LOW",
@@ -19824,7 +20287,7 @@
           ]
         },
         {
-          "id": "ev_1615193120679088419",
+          "id": "ev_2826254574746668336",
           "pillar": "CENTRAL BANK",
           "title": "SNB Quarterly Bulletin",
           "impact": "LOW",
@@ -19925,7 +20388,7 @@
       ],
       "AUD": [
         {
-          "id": "ev_8065359769160044503",
+          "id": "ev_6659380655265933478",
           "pillar": "INFLATION",
           "title": "MI Inflation Expectations",
           "impact": "LOW",
@@ -19934,7 +20397,7 @@
           "actual": "5.3%",
           "forecast": "—",
           "previous": "5.3%",
-          "status": "UPCOMING",
+          "status": "INLINE",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -20024,7 +20487,7 @@
           ]
         },
         {
-          "id": "ev_7694083456823646323",
+          "id": "ev_1141513444382086653",
           "pillar": "LABOR",
           "title": "Employment Change",
           "impact": "HIGH",
@@ -20033,7 +20496,7 @@
           "actual": "-43.5K",
           "forecast": "23.0K",
           "previous": "-43.5K",
-          "status": "UPCOMING",
+          "status": "MISS",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -20123,7 +20586,7 @@
           ]
         },
         {
-          "id": "ev_448966449430592669",
+          "id": "ev_6368009842185417423",
           "pillar": "LABOR",
           "title": "Unemployment Rate",
           "impact": "HIGH",
@@ -20132,7 +20595,7 @@
           "actual": "4.9%",
           "forecast": "4.9%",
           "previous": "4.9%",
-          "status": "UPCOMING",
+          "status": "INLINE",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -20222,7 +20685,7 @@
           ]
         },
         {
-          "id": "ev_707413214101408314",
+          "id": "ev_5453048602461158816",
           "pillar": "GROWTH",
           "title": "Flash Manufacturing PMI",
           "impact": "LOW",
@@ -20231,7 +20694,7 @@
           "actual": "48.7",
           "forecast": "—",
           "previous": "48.7",
-          "status": "UPCOMING",
+          "status": "INLINE",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -20321,7 +20784,7 @@
           ]
         },
         {
-          "id": "ev_8833663390657823710",
+          "id": "ev_5272222072809027795",
           "pillar": "GROWTH",
           "title": "Flash Services PMI",
           "impact": "LOW",
@@ -20330,7 +20793,7 @@
           "actual": "46.2",
           "forecast": "—",
           "previous": "46.2",
-          "status": "UPCOMING",
+          "status": "INLINE",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -20420,7 +20883,7 @@
           ]
         },
         {
-          "id": "ev_192138930916000132",
+          "id": "ev_8598557665370045946",
           "pillar": "GROWTH",
           "title": "Westpac Consumer Sentiment",
           "impact": "LOW",
@@ -20429,7 +20892,7 @@
           "actual": "-2.7%",
           "forecast": "—",
           "previous": "-2.7%",
-          "status": "UPCOMING",
+          "status": "INLINE",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -20442,7 +20905,7 @@
           ]
         },
         {
-          "id": "ev_8972643712222549431",
+          "id": "ev_3326491716530814974",
           "pillar": "CENTRAL BANK",
           "title": "MI Leading Index m/m",
           "impact": "LOW",
@@ -20451,7 +20914,7 @@
           "actual": "0.0%",
           "forecast": "—",
           "previous": "0.0%",
-          "status": "UPCOMING",
+          "status": "INLINE",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -20541,7 +21004,7 @@
           ]
         },
         {
-          "id": "ev_5809043753055028902",
+          "id": "ev_4390833906003727827",
           "pillar": "CENTRAL BANK",
           "title": "RBA Assist Gov Kent Speaks",
           "impact": "LOW",
@@ -20557,7 +21020,7 @@
       ],
       "NZD": [
         {
-          "id": "ev_1061479966401594898",
+          "id": "ev_2243958481493362697",
           "pillar": "INFLATION",
           "title": "GDT Price Index",
           "impact": "LOW",
@@ -20566,7 +21029,7 @@
           "actual": "-3.6%",
           "forecast": "—",
           "previous": "-3.6%",
-          "status": "UPCOMING",
+          "status": "INLINE",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -20656,7 +21119,7 @@
           ]
         },
         {
-          "id": "ev_5731324980276986691",
+          "id": "ev_8509550608869606829",
           "pillar": "GROWTH",
           "title": "GDP q/q",
           "impact": "HIGH",
@@ -20665,7 +21128,7 @@
           "actual": "0.2%",
           "forecast": "0.5%",
           "previous": "0.2%",
-          "status": "UPCOMING",
+          "status": "MISS",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -20755,7 +21218,7 @@
           ]
         },
         {
-          "id": "ev_1112433773105581527",
+          "id": "ev_4416611950930678789",
           "pillar": "GROWTH",
           "title": "ANZ Business Confidence",
           "impact": "LOW",
@@ -20764,7 +21227,7 @@
           "actual": "57.0",
           "forecast": "—",
           "previous": "57.0",
-          "status": "UPCOMING",
+          "status": "INLINE",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -20854,7 +21317,7 @@
           ]
         },
         {
-          "id": "ev_4221345476408467672",
+          "id": "ev_7566914219739876998",
           "pillar": "GROWTH",
           "title": "BusinessNZ Services Index",
           "impact": "LOW",
@@ -20863,7 +21326,7 @@
           "actual": "51.7",
           "forecast": "—",
           "previous": "51.7",
-          "status": "UPCOMING",
+          "status": "INLINE",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -20876,7 +21339,7 @@
           ]
         },
         {
-          "id": "ev_6658254962094784423",
+          "id": "ev_359657352430373096",
           "pillar": "GROWTH",
           "title": "Current Account",
           "impact": "LOW",
@@ -20885,7 +21348,7 @@
           "actual": "-1.67B",
           "forecast": "-9.14B",
           "previous": "-1.67B",
-          "status": "UPCOMING",
+          "status": "BEAT",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -20975,7 +21438,7 @@
           ]
         },
         {
-          "id": "ev_6723884122116457980",
+          "id": "ev_6965354752885760143",
           "pillar": "GROWTH",
           "title": "Trade Balance",
           "impact": "LOW",
@@ -20984,7 +21447,7 @@
           "actual": "-2772M",
           "forecast": "-1630M",
           "previous": "-2772M",
-          "status": "UPCOMING",
+          "status": "MISS",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -21074,7 +21537,7 @@
           ]
         },
         {
-          "id": "ev_7792574211278306764",
+          "id": "ev_3911172217925418100",
           "pillar": "GROWTH",
           "title": "Westpac Consumer Sentiment",
           "impact": "LOW",
@@ -21083,7 +21546,7 @@
           "actual": "89.5",
           "forecast": "—",
           "previous": "89.5",
-          "status": "UPCOMING",
+          "status": "INLINE",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -21173,7 +21636,7 @@
           ]
         },
         {
-          "id": "ev_3449031412769362892",
+          "id": "ev_6819967658092506666",
           "pillar": "CENTRAL BANK",
           "title": "FPI m/m",
           "impact": "LOW",
@@ -21182,7 +21645,7 @@
           "actual": "-0.4%",
           "forecast": "—",
           "previous": "-0.4%",
-          "status": "UPCOMING",
+          "status": "INLINE",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -21274,7 +21737,7 @@
       ],
       "CAD": [
         {
-          "id": "ev_1325478811692417586",
+          "id": "ev_6364571604122231058",
           "pillar": "INFLATION",
           "title": "CPI m/m",
           "impact": "HIGH",
@@ -21283,7 +21746,7 @@
           "actual": "0.2%",
           "forecast": "-0.4%",
           "previous": "0.2%",
-          "status": "UPCOMING",
+          "status": "BEAT",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -21296,7 +21759,7 @@
           ]
         },
         {
-          "id": "ev_7380358738980541639",
+          "id": "ev_6385597220275551667",
           "pillar": "INFLATION",
           "title": "Median CPI y/y",
           "impact": "HIGH",
@@ -21305,7 +21768,7 @@
           "actual": "2.0%",
           "forecast": "2.1%",
           "previous": "2.0%",
-          "status": "UPCOMING",
+          "status": "MISS",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -21318,7 +21781,7 @@
           ]
         },
         {
-          "id": "ev_4682875630608516804",
+          "id": "ev_4255405795385444596",
           "pillar": "INFLATION",
           "title": "Trimmed CPI y/y",
           "impact": "HIGH",
@@ -21327,7 +21790,7 @@
           "actual": "1.8%",
           "forecast": "1.9%",
           "previous": "1.8%",
-          "status": "UPCOMING",
+          "status": "MISS",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -21340,7 +21803,7 @@
           ]
         },
         {
-          "id": "ev_819492521398728893",
+          "id": "ev_7898574048529984039",
           "pillar": "INFLATION",
           "title": "Core CPI m/m",
           "impact": "LOW",
@@ -21349,7 +21812,7 @@
           "actual": "0.4%",
           "forecast": "—",
           "previous": "0.4%",
-          "status": "UPCOMING",
+          "status": "INLINE",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -21362,7 +21825,7 @@
           ]
         },
         {
-          "id": "ev_7829499965421282574",
+          "id": "ev_974951898665485255",
           "pillar": "INFLATION",
           "title": "IPPI m/m",
           "impact": "LOW",
@@ -21371,7 +21834,7 @@
           "actual": "0.3%",
           "forecast": "-0.1%",
           "previous": "0.3%",
-          "status": "UPCOMING",
+          "status": "BEAT",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -21461,7 +21924,7 @@
           ]
         },
         {
-          "id": "ev_1553864308355294127",
+          "id": "ev_1289335428474262485",
           "pillar": "GROWTH",
           "title": "Core Retail Sales m/m",
           "impact": "LOW",
@@ -21470,7 +21933,7 @@
           "actual": "1.0%",
           "forecast": "-1.1%",
           "previous": "1.0%",
-          "status": "UPCOMING",
+          "status": "BEAT",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -21560,7 +22023,7 @@
           ]
         },
         {
-          "id": "ev_1099095310719866987",
+          "id": "ev_8593428575969683050",
           "pillar": "GROWTH",
           "title": "Housing Starts",
           "impact": "LOW",
@@ -21569,7 +22032,7 @@
           "actual": "245K",
           "forecast": "248K",
           "previous": "245K",
-          "status": "UPCOMING",
+          "status": "MISS",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -21659,7 +22122,7 @@
           ]
         },
         {
-          "id": "ev_3338306898835220540",
+          "id": "ev_8389046213507086340",
           "pillar": "GROWTH",
           "title": "Manufacturing Sales m/m",
           "impact": "LOW",
@@ -21668,7 +22131,7 @@
           "actual": "0.0%",
           "forecast": "2.0%",
           "previous": "0.0%",
-          "status": "UPCOMING",
+          "status": "MISS",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -21681,7 +22144,7 @@
           ]
         },
         {
-          "id": "ev_2065412027260257861",
+          "id": "ev_7785596699073941705",
           "pillar": "GROWTH",
           "title": "Retail Sales m/m",
           "impact": "LOW",
@@ -21690,7 +22153,7 @@
           "actual": "0.8%",
           "forecast": "-1.4%",
           "previous": "0.8%",
-          "status": "UPCOMING",
+          "status": "BEAT",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -21780,7 +22243,7 @@
           ]
         },
         {
-          "id": "ev_6292989338189747717",
+          "id": "ev_8552395188158789797",
           "pillar": "GROWTH",
           "title": "Wholesale Sales m/m",
           "impact": "LOW",
@@ -21789,7 +22252,7 @@
           "actual": "0.7%",
           "forecast": "-1.7%",
           "previous": "0.7%",
-          "status": "UPCOMING",
+          "status": "BEAT",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -21879,7 +22342,7 @@
           ]
         },
         {
-          "id": "ev_1366822843464298169",
+          "id": "ev_1716695097406600532",
           "pillar": "CENTRAL BANK",
           "title": "BOC Gov Macklem Speaks",
           "impact": "MEDIUM",
@@ -21978,7 +22441,7 @@
           ]
         },
         {
-          "id": "ev_2560337345064601320",
+          "id": "ev_8782331261542841818",
           "pillar": "CENTRAL BANK",
           "title": "Foreign Securities Purchases",
           "impact": "LOW",
@@ -21987,7 +22450,7 @@
           "actual": "19.46B",
           "forecast": "15.48B",
           "previous": "19.46B",
-          "status": "UPCOMING",
+          "status": "BEAT",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -22077,7 +22540,7 @@
           ]
         },
         {
-          "id": "ev_2572782391195864850",
+          "id": "ev_3604413606314393416",
           "pillar": "CENTRAL BANK",
           "title": "NHPI m/m",
           "impact": "LOW",
@@ -22086,7 +22549,7 @@
           "actual": "-0.2%",
           "forecast": "—",
           "previous": "-0.2%",
-          "status": "UPCOMING",
+          "status": "INLINE",
           "source": "Forex Factory Official Feed",
           "history": [
             {
@@ -22176,7 +22639,7 @@
           ]
         },
         {
-          "id": "ev_7886844150255649045",
+          "id": "ev_6985293936183599053",
           "pillar": "CENTRAL BANK",
           "title": "RMPI m/m",
           "impact": "LOW",
@@ -22185,7 +22648,7 @@
           "actual": "-1.0%",
           "forecast": "-2.3%",
           "previous": "-1.0%",
-          "status": "UPCOMING",
+          "status": "BEAT",
           "source": "Forex Factory Official Feed",
           "history": [
             {
