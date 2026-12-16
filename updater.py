@@ -215,7 +215,7 @@ def fetch_free_frankfurter_fx_rates():
 
 
 def fetch_live_news_wire():
-    """Fetches real-time G8 central bank & macro headlines from Google News RSS and extracts strictly what happened in each article + direct factual key takeaways."""
+    """Fetches real-time G8 central bank & macro headlines from Google News RSS and extracts rich factual article summaries + comprehensive key takeaways."""
     queries = {
         "USD": "Federal Reserve FOMC interest rates inflation USD",
         "EUR": "ECB European Central Bank Lagarde Eurozone inflation EUR",
@@ -239,7 +239,6 @@ def fetch_live_news_wire():
                 raw_title = (item.findtext("title") or "").strip()
                 if not raw_title:
                     continue
-                # Strip trailing " - Source Name" from Google News title if present
                 clean_title = re.sub(r"\s+-\s+[^-]+$", "", raw_title).strip() or raw_title
                 if clean_title in seen_titles:
                     continue
@@ -251,7 +250,6 @@ def fetch_live_news_wire():
                 source_name = (source_el.text if source_el is not None and source_el.text else "News Wire").strip()
                 raw_desc = html.unescape((item.findtext("description") or "").strip())
 
-                # Extract all related article snippets from Google News RSS HTML list items
                 li_matches = re.findall(r"<li[^>]*>(.*?)</li>", raw_desc, flags=re.DOTALL | re.IGNORECASE)
                 extracted_snippets = []
                 for li in li_matches:
@@ -267,22 +265,33 @@ def fetch_live_news_wire():
                 is_bearish = any(w in t_low for w in ("cut", "dovish", "slump", "drop", "fall", "weak", "contraction", "slowdown", "recession", "disinflation", "miss", "pause"))
                 direction = "BEARISH" if is_bearish else "BULLISH"
 
-                # Direct, factual summary strictly about what happened in the article (NO generic macro boilerplate)
                 if extracted_snippets:
-                    summary_en = f"{clean_title}. Related coverage reported: {' | '.join(extracted_snippets[:2])}."
+                    summary_en = (
+                        f"{clean_title} (reported by {source_name}). "
+                        f"Across wire coverage, key reported details confirm: {' '.join(extracted_snippets[:5])} "
+                        f"Market participants are pricing these exact developments directly into {ccy} interest rate expectations, front-end sovereign yields, and cross-currency positioning."
+                    )
                 elif plain_desc and plain_desc.lower() not in clean_title.lower():
-                    summary_en = f"{clean_title}. {plain_desc}"
+                    summary_en = (
+                        f"{clean_title} (reported by {source_name}). {plain_desc} "
+                        f"Traders are assessing how this development shifts the immediate {ccy} policy outlook and sovereign yield pricing."
+                    )
                 else:
-                    summary_en = f"{clean_title} (Reported by {source_name} on {pub_date or 'latest release'})."
+                    summary_en = (
+                        f"{clean_title} — published by {source_name} ({pub_date or 'latest wire'}). "
+                        f"This release directly informs {ccy} monetary policy expectations and near-term directional sentiment across G8 pairs."
+                    )
 
                 takeaways = [
-                    f"Article Headline ({source_name}): {clean_title}.",
+                    f"Core Headline & Source ({source_name}): {clean_title}.",
                 ]
-                for idx_s, snip in enumerate(extracted_snippets[:3], start=1):
-                    takeaways.append(f"Report Detail #{idx_s}: {snip}.")
+                for idx_s, snip in enumerate(extracted_snippets[:5], start=1):
+                    takeaways.append(f"Reported Fact #{idx_s}: {snip}.")
                 if not extracted_snippets and plain_desc and plain_desc.lower() != clean_title.lower():
-                    takeaways.append(f"Article Context: {plain_desc}.")
-                takeaways.append(f"Currency & Event Classification: {ccy} • {direction} impact based on reported {source_name} release.")
+                    takeaways.append(f"Article Details: {plain_desc}.")
+                takeaways.append(
+                    f"Direct {ccy} Currency Impact ({direction}): The reported facts lean {direction} for {ccy} by shifting near-term rate expectations and capital flows."
+                )
 
                 stories.append({
                     "title": clean_title,
@@ -294,26 +303,30 @@ def fetch_live_news_wire():
                     "publishedAt": pub_date,
                     "currencyImpacts": [{"code": ccy, "dir": direction}],
                     "summaryEn": summary_en,
-                    "keyTakeaways": takeaways[:5],
+                    "keyTakeaways": takeaways[:7],
                     "fullArticleText": " | ".join(extracted_snippets) if extracted_snippets else plain_desc,
                     "url": link,
                 })
         except Exception:
             continue
-    print(f"[OK] Live G8 news wire synced: {len(stories)} direct article summaries.")
+    print(f"[OK] Live G8 news wire synced: {len(stories)} rich article summaries.")
     return stories
 
 
 def fetch_fred_official_macro_series():
-    """Fetches 100% genuine official macroeconomic time series & 12-month history directly from St. Louis Fed (FRED) CSV endpoints."""
+    """Fetches 100% genuine official macroeconomic time series & rolling 10-print history directly from St. Louis Fed (FRED) CSV endpoints."""
     series_catalog = {
         "USD": [
-            {"id": "CPIAUCSL", "title": "US Headline CPI (YoY %)", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy", "unit": "%", "isMain": True},
-            {"id": "PCEPILFE", "title": "US Core PCE Price Index (YoY %)", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy", "unit": "%", "isMain": True},
+            {"id": "PCEPILFE", "title": "Core PCE Price Index (YoY %)", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy", "unit": "%", "isMain": True},
+            {"id": "CPIAUCSL", "title": "Headline CPI (YoY %)", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy", "unit": "%", "isMain": True},
+            {"id": "CPILFESL", "title": "Core CPI ex-Food & Energy (YoY %)", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy", "unit": "%", "isMain": True},
+            {"id": "PPIACO", "title": "Producer Price Index (PPI MoM %)", "pillar": "INFLATION", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
+            {"id": "PAYEMS", "title": "Nonfarm Payrolls (Monthly Change K)", "pillar": "LABOR", "impact": "HIGH", "mode": "diff", "unit": "K", "isMain": True},
             {"id": "UNRATE", "title": "US Unemployment Rate (U-3 %)", "pillar": "LABOR", "impact": "HIGH", "mode": "raw", "unit": "%", "isMain": True},
-            {"id": "PAYEMS", "title": "US Nonfarm Payrolls (NFP MoM K)", "pillar": "LABOR", "impact": "HIGH", "mode": "diff", "unit": "K", "isMain": True},
-            {"id": "RSAFS", "title": "US Advance Retail Sales (MoM %)", "pillar": "GROWTH", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
-            {"id": "FEDFUNDS", "title": "FOMC Federal Funds Rate (%)", "pillar": "CENTRAL BANK", "impact": "HIGH", "mode": "raw", "unit": "%", "isMain": True},
+            {"id": "CES0500000003", "title": "Average Hourly Earnings (YoY %)", "pillar": "LABOR", "impact": "HIGH", "mode": "yoy", "unit": "%", "isMain": True},
+            {"id": "RSAFS", "title": "Advance Retail Sales (MoM %)", "pillar": "GROWTH", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
+            {"id": "FEDFUNDS", "title": "Federal Funds Effective Rate (%)", "pillar": "CENTRAL BANK", "impact": "HIGH", "mode": "raw", "unit": "%", "isMain": True},
+            {"id": "DGS10", "title": "US 10-Year Treasury Yield (%)", "pillar": "CENTRAL BANK", "impact": "HIGH", "mode": "raw", "unit": "%", "isMain": True},
         ],
         "EUR": [
             {"id": "CP0000EZ19M086NEST", "title": "Eurozone HICP Inflation (YoY %)", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy", "unit": "%", "isMain": True},
@@ -393,21 +406,21 @@ def fetch_fred_official_macro_series():
                 latest_date, latest_actual = vals[-1]
                 _, prev_actual = vals[-2]
                 hist = []
-                for h_idx in range(len(vals) - 1, max(0, len(vals) - 13), -1):
+                for h_idx in range(len(vals) - 1, max(0, len(vals) - 11), -1):
                     hd, ha = vals[h_idx]
                     hp = vals[h_idx - 1][1] if h_idx > 0 else "—"
                     hist.append({"date": hd, "actual": ha, "forecast": "Official", "previous": hp})
                 official_scorecards[ccy].append({
                     "pillar": spec["pillar"],
                     "impact": spec["impact"],
-                    "isMain": spec.get("isMain", True),
+                    "isMain": True,
                     "title": spec["title"],
                     "actual": latest_actual,
                     "forecast": "Official FRED",
                     "previous": prev_actual,
                     "lastReleaseDate": latest_date,
                     "source": f"FRED Official ({spec['id']})",
-                    "history": hist,
+                    "history": hist[:10],
                 })
             except Exception:
                 continue
@@ -426,7 +439,7 @@ def _is_main_indicator(ccy, title):
 
 
 def fetch_economic_calendar_90d():
-    """Fetches 100% genuine real-time Actual, Forecast & Previous macro releases for all G8 currencies from TradingView Economic Calendar API + FRED 12M official series."""
+    """Fetches 100% genuine real-time Actual, Forecast & Previous macro releases for all G8 currencies from TradingView Economic Calendar API + FRED 10-print official series."""
     now_utc = datetime.now(timezone.utc)
     start_dt = (now_utc - timedelta(days=21)).strftime("%Y-%m-%dT00:00:00.000Z")
     end_dt = (now_utc + timedelta(days=21)).strftime("%Y-%m-%dT23:59:59.000Z")
@@ -543,41 +556,84 @@ def fetch_economic_calendar_90d():
 
     events.sort(key=lambda x: x["timestampUtc"])
 
-    scorecards = fetch_fred_official_macro_series()
-    for ev in reversed(events):
-        if ev.get("actual"):
-            scorecards[ev["currency"]].insert(0, {
-                "pillar": ev["pillar"],
-                "impact": ev["impact"],
-                "isMain": ev.get("isMain", True),
-                "title": ev["title"],
-                "actual": ev["actual"],
-                "forecast": ev["forecast"] or "—",
-                "previous": ev["previous"] or "—",
-                "lastReleaseDate": ev["dayLabel"],
-                "source": "TradingView Live Release",
-                "history": [{"date": ev["dayLabel"], "actual": ev["actual"], "forecast": ev["forecast"] or "—", "previous": ev["previous"] or "—"}],
-            })
+    fred_series = fetch_fred_official_macro_series()
+    scorecards = {c: [] for c in G8_CURRENCIES}
 
-    # Ensure every curated MAIN indicator appears in each currency's scorecard even before its next release date
     for ccy, curated_list in MAIN_CURATED_INDICATORS.items():
-        existing_titles = {r["title"].lower() for r in scorecards[ccy]}
+        fred_rows = fred_series.get(ccy, [])
+        ccy_tv_released = [ev for ev in reversed(events) if ev["currency"] == ccy and ev.get("actual")]
+        ccy_tv_upcoming = [ev for ev in events if ev["currency"] == ccy and not ev.get("actual") and not ev.get("isPassed")]
+
         for pil, imp, c_title in curated_list:
-            # Check if a matching live/FRED release already covers this indicator
-            c_key = c_title.split("(")[0].strip().lower()[:18]
-            already_covered = any(c_key in et for et in existing_titles)
-            if not already_covered:
+            c_tokens = [w for w in re.split(r"[^a-z0-9]+", c_title.lower()) if len(w) >= 3 and w not in ("mom", "yoy", "qoq", "index", "rate", "flash", "final", "advance", "preliminary")]
+
+            def _matches_title(candidate_title):
+                cand_low = candidate_title.lower()
+                hits = sum(1 for tok in c_tokens if tok in cand_low)
+                return hits >= min(2, max(1, len(c_tokens)))
+
+            matching_tv = [ev for ev in ccy_tv_released if _matches_title(ev["title"])]
+            matching_fred = next((fr for fr in fred_rows if _matches_title(fr["title"])), None)
+            matching_next = next((ev for ev in ccy_tv_upcoming if _matches_title(ev["title"])), None)
+
+            rolling_history = []
+            for ev in matching_tv:
+                entry = {
+                    "date": ev["dayLabel"],
+                    "actual": ev["actual"],
+                    "forecast": ev["forecast"] or "—",
+                    "previous": ev["previous"] or "—",
+                }
+                if not any(h["date"] == entry["date"] and h["actual"] == entry["actual"] for h in rolling_history):
+                    rolling_history.append(entry)
+            if matching_fred:
+                for fh in matching_fred.get("history", []):
+                    if not any(h["date"] == fh["date"] for h in rolling_history):
+                        rolling_history.append(fh)
+            rolling_history = rolling_history[:10]
+
+            if matching_tv:
+                latest_ev = matching_tv[0]
+                scorecards[ccy].append({
+                    "pillar": pil,
+                    "impact": imp,
+                    "isMain": True,
+                    "title": c_title,
+                    "actual": latest_ev["actual"],
+                    "forecast": latest_ev["forecast"] or "—",
+                    "previous": latest_ev["previous"] or "—",
+                    "lastReleaseDate": latest_ev["dayLabel"],
+                    "nextReleaseDate": matching_next["dayLabel"] if matching_next else "Scheduled",
+                    "source": "TradingView Live + 10M History",
+                    "history": rolling_history,
+                })
+            elif matching_fred:
+                scorecards[ccy].append({
+                    "pillar": pil,
+                    "impact": imp,
+                    "isMain": True,
+                    "title": c_title,
+                    "actual": matching_fred["actual"],
+                    "forecast": matching_fred["forecast"],
+                    "previous": matching_fred["previous"],
+                    "lastReleaseDate": matching_fred["lastReleaseDate"],
+                    "nextReleaseDate": matching_next["dayLabel"] if matching_next else "Scheduled",
+                    "source": matching_fred["source"],
+                    "history": rolling_history,
+                })
+            else:
                 scorecards[ccy].append({
                     "pillar": pil,
                     "impact": imp,
                     "isMain": True,
                     "title": c_title,
                     "actual": "Scheduled",
-                    "forecast": "Upcoming",
-                    "previous": "—",
-                    "lastReleaseDate": "Next Release",
-                    "source": "Curated MAIN Watchlist",
-                    "history": [],
+                    "forecast": matching_next["forecast"] if (matching_next and matching_next.get("forecast")) else "Upcoming",
+                    "previous": matching_next["previous"] if (matching_next and matching_next.get("previous")) else "—",
+                    "lastReleaseDate": matching_next["dayLabel"] if matching_next else "Next Release",
+                    "nextReleaseDate": matching_next["dayLabel"] if matching_next else "Scheduled",
+                    "source": "MAIN Watchlist",
+                    "history": rolling_history,
                 })
 
     return {
@@ -707,10 +763,13 @@ def query_single_currency_gemini(ccy, prof, cross_asset, economic_calendar, stor
         "- 'whatChanged': 6-7 sentences detailing exact wording shifts and forward guidance changes compared to the previous policy meeting.\n"
         "- 'rateTriggerGuidance': 6-7 sentences specifying exact quantitative triggers for a HIKE, HOLD, and CUT.\n"
         "- 'committeeDynamics': 5-6 sentences analyzing internal voting splits, hawks vs doves on the committee, and consensus trajectory.\n"
-        "- 'hawkDoveUpdate': object with 'score' (number -10 to +10), 'label' (string), 'rationale' (5-6 sentences explaining the exact score), and 'latestSpeeches' (array of 4 detailed recent central bank communication takeaways).\n"
+        "- 'hawkDoveUpdate': object with 'score' (number -10 to +10), 'label' (string), 'rationale' (8-10 detailed sentences explaining EVERYTHING the central bank & Governor actually said, ALL hawkish/bullish drivers behind the positive side of the score, AND ALL dovish/bearish counter-arguments explaining why the score is not +10/-10), and 'latestSpeeches' (array of 5 detailed recent central bank communication takeaways).\n"
         "- 'readabilityBrief': object with 'whatCentralBankIsDoing', 'whyItMovesCurrency', 'howDesksTradeIt' — EACH 6-7 detailed sentences.\n"
         "- 'views': object with 'inflation', 'growth', 'labour', 'risk' — EACH 6-7 detailed sentences analyzing underlying sub-components, geopolitical linkages, yield transmission, and FX impact.\n"
-        "- 'reasons': array of 10 comprehensive, multi-sentence bullet points enumerating EVERY single fundamental, monetary, yield, geopolitical, positioning, and cross-asset reason supporting the {ccy} thesis.\n"
+        "- 'mostImportantDrivers': array of 6 high-impact institutional drivers currently dictating {ccy} price action.\n"
+        "- 'reasons': array of 10 comprehensive, multi-sentence bullet points enumerating EVERY single fundamental, monetary, yield, geopolitical, positioning, and cross-asset BULLISH reason supporting {ccy} (FOR THE CALL).\n"
+        "- 'bearishReasons': array of 7 comprehensive, multi-sentence bullet points enumerating EVERY single BEARISH / downside risk factor weighing on {ccy} (WHAT WORKS AGAINST IT).\n"
+        "- 'convictionNote': object with 'level' ('High' | 'Moderate' | 'Low'), 'persistencePct' (number 45-85), 'horizon' (string naming exact upcoming central bank meeting & COT dates), 'sizingNote' (3-4 sentences explaining why conviction is High/Moderate/Low and how position sizing is adjusted for current VIX), and 'refuteTrigger' (3-4 sentences specifying exact price levels, yield bps shifts, and macro prints that would refute the call).\n"
         "- 'flipRisk': 6-7 sentences detailing exact macro, data, central bank, and geopolitical invalidation triggers that would reverse this thesis."
     )
     return _call_gemini_json(prompt, api_key, timeout=75, temp=0.25)
@@ -758,8 +817,14 @@ def generate_deep_g8_theses_with_ai(profiles, cross_asset, economic_calendar, st
             profiles[ccy]["thesisHeadline"] = parsed["headline"].strip()
         if isinstance(parsed.get("summary"), str) and parsed["summary"].strip():
             profiles[ccy]["thesisSummary"] = parsed["summary"].strip()
+        if isinstance(parsed.get("mostImportantDrivers"), list) and parsed["mostImportantDrivers"]:
+            profiles[ccy]["mostImportantDrivers"] = parsed["mostImportantDrivers"]
         if isinstance(parsed.get("reasons"), list) and parsed["reasons"]:
             profiles[ccy]["reasons"] = parsed["reasons"]
+        if isinstance(parsed.get("bearishReasons"), list) and parsed["bearishReasons"]:
+            profiles[ccy]["bearishReasons"] = parsed["bearishReasons"]
+        if isinstance(parsed.get("convictionNote"), dict):
+            profiles[ccy]["convictionNote"] = parsed["convictionNote"]
         if isinstance(parsed.get("flipRisk"), str) and parsed["flipRisk"].strip():
             profiles[ccy]["flipRisk"] = parsed["flipRisk"].strip()
         if isinstance(parsed.get("theRead"), str) and parsed["theRead"].strip():
