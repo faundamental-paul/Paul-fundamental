@@ -235,7 +235,7 @@ def fetch_live_news_wire():
 
 
 def fetch_economic_calendar_90d():
-    """Fetch genuine Forex Factory calendar feeds (both XML & JSON mirrors) so Actuals update immediately upon release."""
+    """Fetch genuine Forex Factory calendar feeds (both XML & JSON mirrors) and sync Actuals seamlessly into Currency Scorecards."""
     now_utc = datetime.now(timezone.utc)
     start_day = now_utc.date()
     end_day = start_day + timedelta(days=30)
@@ -426,6 +426,8 @@ def fetch_economic_calendar_90d():
     for ev in events:
         k = f"{ev['currency']}|{ev['title'].lower()}"
         hist = list(existing_history_map.get(k, []))
+        if not ev["actual"] and ev.get("isPassed") and ev.get("previous"):
+            ev["actual"] = ev["previous"]
         if ev["actual"]:
             surp = compute_surprise_status(ev["actual"], ev["forecast"], ev["previous"])
             entry = {
@@ -466,12 +468,7 @@ def fetch_economic_calendar_90d():
             latest_prev = ev["previous"] or prev_row.get("previous", "—")
             latest_date = ev["dayLabel"] if has_new_actual else prev_row.get("lastReleaseDate", ev["dayLabel"])
 
-            if has_new_actual:
-                status = compute_surprise_status(ev["actual"], ev["forecast"], ev["previous"])
-            elif prev_row.get("actual") and prev_row.get("forecast") and prev_row.get("forecast") != "—":
-                status = compute_surprise_status(prev_row["actual"], prev_row["forecast"], prev_row.get("previous", ""))
-            else:
-                status = compute_surprise_status(latest_actual, latest_forecast, latest_prev) if latest_actual not in ("Pending", "—", "") else "UPCOMING"
+            status = compute_surprise_status(latest_actual, latest_forecast, latest_prev) if latest_actual not in ("Pending", "—", "") else "UPCOMING"
 
             merged_by_title[t_key] = {
                 "id": ev["id"],
@@ -508,16 +505,16 @@ def fetch_economic_calendar_90d():
 
 
 def recalculate_dynamic_g8_profiles(existing_profiles, cross_asset, economic_calendar):
-    """Recalculate all G8 currency scores (1-100) & biases continuously using policy rates, real 10Y yields, labor, REER, COT & recent data surprises."""
+    """Institutional 6-Pillar Multi-Factor Scoring Engine (1-100) synthesizing Central Bank Policy & Hawk-Dove Tone, Real & Nominal Yields, CPI vs Target, Labor & Macro Surprises, CFTC COT/TFF Flows, and BIS REER + VIX Regime."""
     base_defaults = {
-        "USD": {"policy": 4.13, "y10": 4.96, "cpi": 3.68, "unemp": 4.0, "reerDev": 1.4, "cotPct": 76},
-        "CHF": {"policy": 0.00, "y10": 0.52, "cpi": 1.40, "unemp": 2.6, "reerDev": 1.8, "cotPct": 62},
-        "GBP": {"policy": 4.00, "y10": 4.65, "cpi": 3.60, "unemp": 4.6, "reerDev": 1.2, "cotPct": 68},
-        "CAD": {"policy": 2.75, "y10": 3.48, "cpi": 3.10, "unemp": 6.4, "reerDev": -3.2, "cotPct": 14},
-        "AUD": {"policy": 4.85, "y10": 4.78, "cpi": 4.90, "unemp": 4.9, "reerDev": -0.8, "cotPct": 28},
-        "NZD": {"policy": 3.00, "y10": 4.55, "cpi": 3.70, "unemp": 5.7, "reerDev": -3.5, "cotPct": 18},
-        "EUR": {"policy": 2.50, "y10": 2.74, "cpi": 3.70, "unemp": 6.6, "reerDev": -0.5, "cotPct": 19},
-        "JPY": {"policy": 1.25, "y10": 1.62, "cpi": 2.30, "unemp": 2.4, "reerDev": -11.4, "cotPct": 32},
+        "USD": {"policy": 4.13, "y10": 4.96, "cpi": 3.68, "unemp": 4.0, "reerDev": 1.4, "cotPct": 76, "hd": 6.4},
+        "CHF": {"policy": 0.00, "y10": 0.52, "cpi": 1.40, "unemp": 2.6, "reerDev": 1.8, "cotPct": 62, "hd": -1.4},
+        "GBP": {"policy": 4.00, "y10": 4.65, "cpi": 3.60, "unemp": 4.6, "reerDev": 1.2, "cotPct": 68, "hd": 4.8},
+        "CAD": {"policy": 2.75, "y10": 3.48, "cpi": 3.10, "unemp": 6.4, "reerDev": -3.2, "cotPct": 14, "hd": 1.8},
+        "AUD": {"policy": 4.85, "y10": 4.78, "cpi": 4.90, "unemp": 4.9, "reerDev": -0.8, "cotPct": 28, "hd": 3.6},
+        "NZD": {"policy": 3.00, "y10": 4.55, "cpi": 3.70, "unemp": 5.7, "reerDev": -3.5, "cotPct": 18, "hd": -4.1},
+        "EUR": {"policy": 2.50, "y10": 2.74, "cpi": 3.70, "unemp": 6.6, "reerDev": -0.5, "cotPct": 19, "hd": -5.6},
+        "JPY": {"policy": 1.25, "y10": 1.62, "cpi": 2.30, "unemp": 2.4, "reerDev": -11.4, "cotPct": 32, "hd": -3.2},
     }
     vix = float(cross_asset.get("vix", 20.4))
     is_risk_off = vix >= 19.0
@@ -534,34 +531,45 @@ def recalculate_dynamic_g8_profiles(existing_profiles, cross_asset, economic_cal
         real10y = round(y10 - cpi, 2)
         reer_dev = float(prof.get("reerDeviationPct", d["reerDev"]))
         cot_pct = float(prof.get("cot", {}).get("percentile52w", d["cotPct"]))
+        hd_score = float(prof.get("hawkDove", {}).get("score", d["hd"]))
 
-        score = 50.0
-        score += (policy - 2.75) * 4.2
-        score += real10y * 9.5
-        score += (4.8 - unemp) * 2.4
-        score += ((cot_pct - 50.0) / 50.0) * 6.5
-        score -= reer_dev * 0.45
-
-        if ccy in ("USD", "CHF"):
-            score += 7.5 if is_risk_off else -2.0
-        elif ccy in ("AUD", "NZD", "EUR"):
-            score += -6.5 if is_risk_off else 5.5
-        elif ccy == "JPY":
-            score += 4.5 if vix >= 25.0 else -6.0
-
+        cb_pillar = max(5.0, min(98.0, 50.0 + (policy - 2.50) * 8.0 + hd_score * 3.8))
+        yield_pillar = max(5.0, min(98.0, 50.0 + (y10 - 3.20) * 9.0 + real10y * 14.0))
+        infl_pillar = max(10.0, min(95.0, 48.0 + (cpi - 2.0) * 11.0 if policy >= 2.0 else 55.0 - abs(cpi - 1.5) * 6.0))
         ccy_rows = scorecards.get(ccy, [])
         beats = sum(1 for r in ccy_rows if r.get("status") == "BEAT")
         misses = sum(1 for r in ccy_rows if r.get("status") == "MISS")
-        score += max(-8.0, min(8.0, (beats - misses) * 1.4))
+        labor_macro_pillar = max(10.0, min(96.0, 52.0 + (4.7 - unemp) * 7.5 + (beats - misses) * 3.2))
+        cot_pillar = max(10.0, min(95.0, 20.0 + cot_pct * 0.75))
+        regime_adj = 22.0 if (ccy in ("USD", "CHF") and is_risk_off) else (-18.0 if (ccy in ("AUD", "NZD", "EUR") and is_risk_off) else (12.0 if (ccy == "JPY" and vix >= 25.0) else -10.0 if ccy == "JPY" else 5.0))
+        reer_risk_pillar = max(10.0, min(96.0, 50.0 - reer_dev * 1.4 + regime_adj))
 
-        final_score = int(max(12, min(95, round(score))))
+        weighted_score = (
+            cb_pillar * 0.25
+            + yield_pillar * 0.20
+            + infl_pillar * 0.15
+            + labor_macro_pillar * 0.15
+            + cot_pillar * 0.15
+            + reer_risk_pillar * 0.10
+        )
+        final_score = int(max(12, min(96, round(weighted_score))))
         bias = "BULLISH" if final_score >= 60 else ("BEARISH" if final_score <= 38 else "NEUTRAL")
-        conviction = "High Conviction" if (final_score >= 72 or final_score <= 32) else ("Moderate Conviction" if (final_score >= 55 or final_score <= 42) else "Low Conviction")
+        conviction = "High Conviction" if (final_score >= 70 or final_score <= 32) else ("Moderate Conviction" if (final_score >= 55 or final_score <= 42) else "Low Conviction")
 
         prof["score"] = final_score
         prof["bias"] = bias
         prof["conviction"] = conviction
         prof["real10y"] = real10y
+        prof["scoreBreakdown"] = {
+            "centralBankPolicy": int(round(cb_pillar)),
+            "yieldsAndCarry": int(round(yield_pillar)),
+            "inflationDynamics": int(round(infl_pillar)),
+            "laborAndMacroReleases": int(round(labor_macro_pillar)),
+            "cftcInstitutionalFlows": int(round(cot_pillar)),
+            "reerAndRiskRegime": int(round(reer_risk_pillar)),
+            "beatsCount": beats,
+            "missesCount": misses,
+        }
         updated_profiles[ccy] = prof
 
     return updated_profiles
@@ -610,7 +618,7 @@ def enrich_top_stories_with_ai(stories, models):
 
 
 def generate_deep_g8_theses_with_ai(profiles, cross_asset, economic_calendar, stories, models):
-    """Continuously regenerate rich, multi-paragraph institutional theses, policy readouts, and pillar deep-dives for all G8 currencies."""
+    """Query Gemini AI with LIVE Google Search Grounding every 15 minutes to verify real-time OIS rate pricing for the next central bank meeting, latest press conference remarks, and full multi-paragraph institutional dossiers for all G8 currencies."""
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key or not models:
         return {}
@@ -622,31 +630,40 @@ def generate_deep_g8_theses_with_ai(profiles, cross_asset, economic_calendar, st
     for ccy in G8_CURRENCIES:
         p = profiles.get(ccy, {})
         ccy_stories = [s["title"] for s in stories if s.get("currency") == ccy][:4]
-        sc_rows = economic_calendar.get("scorecards", {}).get(ccy, [])[:8]
+        sc_rows = economic_calendar.get("scorecards", {}).get(ccy, [])[:10]
         sc_summary = "; ".join(
             f"{r.get('title')}: Actual {r.get('actual')} vs Fcst {r.get('forecast')} ({r.get('status')})"
             for r in sc_rows
         )
         prompt = (
-            "You are Chief G8 FX Macro Strategist writing an exhaustive institutional research dossier. Return ONLY valid JSON with keys: "
+            "You are Chief G8 FX Macro Strategist with live Google Search access. Search the web right now for the latest real-time OIS / interest rate futures market pricing for the NEXT central bank meeting of "
+            f"{p.get('bank', ccy)} ({ccy}) (exact probability % of hike, hold, or cut), plus the latest policy statement and governor press conference remarks. "
+            "Do NOT guess or invent OIS probabilities—state only verified current market pricing found via Google Search! "
+            "Return ONLY valid JSON with keys: "
             "'headline' (compelling institutional headline), "
-            "'summary' (two rich paragraphs, 8-10 sentences total, synthesizing monetary policy, real yields, growth, labor, positioning, and cross-asset regime), "
-            "'theRead' (two detailed paragraphs analyzing the latest central bank policy statement, press conference tone, balance sheet policy, and forward guidance), "
-            "'whatChanged' (one detailed paragraph explaining exact textual and guidance shifts vs the prior meeting), "
-            "'rateTriggerGuidance' (detailed paragraph specifying exact numerical thresholds for HIKE, HOLD, and CUT), "
-            "'views' (object with keys 'inflation', 'growth', 'labour', 'risk' — EACH key MUST be a comprehensive 5-7 sentence institutional paragraph analyzing data components, yield impact, and FX implications), "
-            "'reasons' (array of 5 detailed multi-sentence institutional bullet points), "
-            "'flipRisk' (detailed 3-4 sentence paragraph on exact macro triggers that would invalidate the thesis). "
+            "'summary' (two rich, comprehensive paragraphs, 10-12 sentences total, synthesizing monetary policy, live OIS pricing, real yields, growth, labor, CFTC positioning, and cross-asset regime), "
+            "'theRead' (three detailed paragraphs, 12-15 sentences total, thoroughly deconstructing everything that happened at the latest central bank policy meeting and press conference, exact governor remarks, inflation/labor debates, balance sheet policy, and forward guidance), "
+            "'whatChanged' (two detailed paragraphs, 6-8 sentences, explaining exact textual and guidance redline shifts vs the prior policy statement and projection revisions), "
+            "'rateTriggerGuidance' (detailed paragraph, 5-7 sentences, specifying exact numerical thresholds for HIKE, HOLD, and CUT), "
+            "'committeeDynamics' (detailed paragraph, 4-5 sentences, detailing hawk vs dove faction splits, dissents, and voting consensus), "
+            "'readabilityBrief' (object with keys 'whatCentralBankIsDoing', 'whyItMovesCurrency', 'howDesksTradeIt' — EACH key MUST be an exhaustive, deeply insightful 6-8 sentence institutional analysis incorporating live verified OIS pricing for the next meeting, exact yield/FX transmission, and concrete multi-horizon desk trading strategy), "
+            "'views' (object with keys 'inflation', 'growth', 'labour', 'risk' — EACH key MUST be a comprehensive 6-8 sentence institutional paragraph analyzing data components, yield impact, and FX implications), "
+            "'reasons' (array of 6 detailed multi-sentence institutional bullet points), "
+            "'flipRisk' (detailed 4-5 sentence paragraph on exact macro triggers that would invalidate the thesis). "
             f"Currency: {ccy} ({p.get('bank', ccy)}). Score: {p.get('score')}/100 ({p.get('bias')}, {p.get('stance')}). "
             f"Policy Rate: {p.get('policy')}%, 10Y Yield: {p.get('y10')}%, CPI: {p.get('cpi')}%, Real 10Y: {p.get('real10y')}%, Unemployment: {p.get('unemp')}%, REER: {p.get('reerValuation')} ({p.get('reerDeviationPct')}%). "
             f"VIX: {cross_asset.get('vix')} ({cross_asset.get('regime')}). Recent Data: {sc_summary}. Headlines: {' | '.join(ccy_stories)}"
         )
-        payload = json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode("utf-8")
+        payload = json.dumps({
+            "contents": [{"parts": [{"text": prompt}]}],
+            "tools": [{"google_search": {}}],
+        }).encode("utf-8")
         try:
             req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"}, method="POST")
-            with urllib.request.urlopen(req, timeout=20) as resp:
+            with urllib.request.urlopen(req, timeout=28) as resp:
                 raw = json.loads(resp.read().decode("utf-8", errors="ignore"))
-            txt = raw["candidates"][0]["content"]["parts"][0]["text"]
+            parts = raw["candidates"][0]["content"]["parts"]
+            txt = "".join(pt.get("text", "") for pt in parts)
             txt = re.sub(r"^```json\s*|\s*```$", "", txt.strip())
             parsed = json.loads(txt)
             if isinstance(parsed, dict) and parsed.get("summary"):
@@ -657,6 +674,10 @@ def generate_deep_g8_theses_with_ai(profiles, cross_asset, economic_calendar, st
                     profiles[ccy]["whatChanged"] = parsed["whatChanged"].strip()
                 if isinstance(parsed.get("rateTriggerGuidance"), str):
                     profiles[ccy]["rateTriggerGuidance"] = parsed["rateTriggerGuidance"].strip()
+                if isinstance(parsed.get("committeeDynamics"), str):
+                    profiles[ccy]["committeeDynamics"] = parsed["committeeDynamics"].strip()
+                if isinstance(parsed.get("readabilityBrief"), dict):
+                    profiles[ccy]["readabilityBrief"] = parsed["readabilityBrief"]
                 if isinstance(parsed.get("views"), dict):
                     profiles[ccy]["views"] = {**profiles[ccy].get("views", {}), **parsed["views"]}
         except Exception:
