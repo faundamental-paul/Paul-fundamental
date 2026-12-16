@@ -428,8 +428,6 @@ def fetch_economic_calendar_90d():
     for ev in events:
         k = f"{ev['currency']}|{ev['title'].lower()}"
         hist = list(existing_history_map.get(k, []))
-        if not ev["actual"] and ev.get("isPassed") and ev.get("previous"):
-            ev["actual"] = ev["previous"]
         if ev["actual"]:
             surp = compute_surprise_status(ev["actual"], ev["forecast"], ev["previous"])
             entry = {
@@ -598,11 +596,12 @@ def query_single_currency_gemini(ccy, prof, cross_asset, economic_calendar, stor
     prompt = (
         f"Today is {today_str}. Use Google Search right now to get the real current central bank & OIS market data for {ccy} ({bank}). "
         "Note: Kevin Warsh became Federal Reserve Chair in May 2026 replacing Jerome Powell. Do NOT invent numbers—use verified facts found via Google Search today. "
+        "CRITICAL DATE RULE: Exclude any policy meeting that already occurred on or before today's date! The first row of 'oisPricingSchedule' MUST be the NEXT upcoming future meeting after today, covering the rolling NEXT 12 MONTHS. "
         "Return ONLY valid raw JSON (no markdown fences) with these exact keys: "
         "'livePolicyRate' (number), 'liveY10' (number), 'liveCpi' (number), 'liveUnemp' (number), "
         "'currentGovernor' (string), 'nextMeetingDate' (string), "
         "'ois12mOutlook' (string: 4-5 sentences summarizing rolling 12-month OIS rate path and cumulative bps priced in), "
-        "'oisPricingSchedule' (array of 6-8 objects for ALL upcoming policy meetings in the rolling NEXT 12 MONTHS starting from the next meeting—each object with: 'meeting', 'impliedRate', 'bpsPricedIn' cumulative bps e.g. '0 bps' or '-25 bps' or '+25 bps', 'hikeProb', 'holdProb', 'cutProb', 'impliedAction', 'marketRationale' 2 sentences), "
+        "'oisPricingSchedule' (array of 6-8 objects for ALL upcoming FUTURE policy meetings in the rolling NEXT 12 MONTHS starting strictly after today—each object with: 'meeting', 'impliedRate', 'bpsPricedIn' cumulative bps e.g. '0 bps' or '-25 bps' or '+25 bps', 'hikeProb', 'holdProb', 'cutProb', 'impliedAction', 'marketRationale' 2 sentences), "
         "'headline' (string), "
         "'summary' (two rich paragraphs separated by \\n\\n, 10-12 sentences total, explaining EVERY macro, geopolitical, rate, labor, inflation, and flow driver behind why the currency is bullish/bearish/neutral), "
         "'theRead' (two detailed paragraphs separated by \\n\\n, 10-12 sentences total, deconstructing the latest policy meeting, press conference, and current Chair/Governor remarks), "
@@ -701,11 +700,6 @@ def generate_deep_g8_theses_with_ai(profiles, cross_asset, economic_calendar, st
             profiles[ccy]["views"] = {**profiles[ccy].get("views", {}), **parsed["views"]}
 
     return theses_out, now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
-        if isinstance(parsed.get("views"), dict):
-            profiles[ccy]["views"] = {**profiles[ccy].get("views", {}), **parsed["views"]}
-
-    new_timestamp = now_utc.strftime("%Y-%m-%dT%H:%M:%SZ") if success_count >= 4 else last_ai_search_at
-    return theses_out, new_timestamp
 
 
 def main():
