@@ -1,3 +1,4 @@
+import concurrent.futures
 import json
 import os
 import re
@@ -506,7 +507,7 @@ def fetch_economic_calendar_90d():
 
 
 def recalculate_dynamic_g8_profiles(existing_profiles, cross_asset, economic_calendar):
-    """Institutional 6-Pillar Multi-Factor Scoring Engine (1-100) synthesizing Central Bank Policy & Hawk-Dove Tone, Real & Nominal Yields, CPI vs Target, Labor & Macro Surprises, CFTC COT/TFF Flows, and BIS REER + VIX Regime."""
+    """Institutional 6-Pillar Multi-Factor Scoring Engine (1-100)."""
     base_defaults = {
         "USD": {"policy": 4.13, "y10": 4.96, "cpi": 3.68, "unemp": 4.0, "reerDev": 1.4, "cotPct": 76, "hd": 6.4},
         "CHF": {"policy": 0.00, "y10": 0.52, "cpi": 1.40, "unemp": 2.6, "reerDev": 1.8, "cotPct": 62, "hd": -1.4},
@@ -576,152 +577,135 @@ def recalculate_dynamic_g8_profiles(existing_profiles, cross_asset, economic_cal
     return updated_profiles
 
 
-def resolve_gemini_models():
-    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if not api_key:
-        return []
-    discovered = []
-    try:
-        list_url = f"https://generativelanguage.googleapis.com/v1beta/models?key={api_key}"
-        data = http_get_json(list_url, timeout=12)
-        for m in data.get("models", []):
-            methods = m.get("supportedGenerationMethods", [])
-            name = m.get("name", "").replace("models/", "").strip()
-            if "generateContent" in methods and "gemini" in name.lower():
-                if not any(skip in name.lower() for skip in ("embedding", "aqa", "imagen", "veo", "tts", "audio", "robotics")):
-                    discovered.append(name)
-    except Exception as err:
-        print(f"[AI WARN] Model discovery failed: {err}")
+def query_single_currency_gemini(ccy, prof, cross_asset, economic_calendar, stories, api_key):
+    """Run fast, isolated Google Search Grounding for ONE currency in parallel so it NEVER times out and uses minimal tokens."""
+    today_str = datetime.now(timezone.utc).strftime("%B %d, %Y")
+    bank_names = {
+        "USD": "Federal Reserve (FOMC)",
+        "EUR": "European Central Bank (ECB)",
+        "GBP": "Bank of England (BoE)",
+        "JPY": "Bank of Japan (BoJ)",
+        "CHF": "Swiss National Bank (SNB)",
+        "AUD": "Reserve Bank of Australia (RBA)",
+        "NZD": "Reserve Bank of New Zealand (RBNZ)",
+        "CAD": "Bank of Canada (BoC)",
+    }
+    bank = bank_names.get(ccy, ccy)
+    ccy_stories = [s["title"] for s in stories if s.get("currency") == ccy][:2]
+    sc_rows = economic_calendar.get("scorecards", {}).get(ccy, [])[:5]
+    sc_summary = "; ".join(f"{r.get('title')}: {r.get('actual')} vs {r.get('forecast')}" for r in sc_rows)
 
-    preferred_order = [
-        "gemini-3-flash-preview",
-        "gemini-3.1-pro-preview",
-        "gemini-2.5-flash",
-        "gemini-2.5-flash-lite",
-        "gemini-flash-latest",
-        "gemini-pro-latest",
-    ]
-    ordered = [m for m in preferred_order if m in discovered]
-    for m in discovered:
-        if m not in ordered:
-            ordered.append(m)
-    if not ordered:
-        ordered = ["gemini-3-flash-preview", "gemini-flash-latest", "gemini-2.5-flash-lite"]
-    print(f"[AI MODELS] Active models on your key: {ordered[:4]}")
-    return ordered[:4]
+    prompt = (
+        f"Today is {today_str}. Use Google Search right now to get the real current central bank & OIS market data for {ccy} ({bank}). "
+        "Note: Kevin Warsh became Federal Reserve Chair in May 2026 replacing Jerome Powell. Do NOT invent numbers—use verified facts found via Google Search today. "
+        "Return ONLY valid raw JSON (no markdown fences) with these exact keys: "
+        "'livePolicyRate' (number), 'liveY10' (number), 'liveCpi' (number), 'liveUnemp' (number), "
+        "'currentGovernor' (string), 'nextMeetingDate' (string), "
+        "'ois12mOutlook' (string: 4-5 sentences summarizing rolling 12-month OIS rate path and cumulative bps priced in), "
+        "'oisPricingSchedule' (array of 6-8 objects for ALL upcoming policy meetings in the rolling NEXT 12 MONTHS starting from the next meeting—each object with: 'meeting', 'impliedRate', 'bpsPricedIn' cumulative bps e.g. '0 bps' or '-25 bps' or '+25 bps', 'hikeProb', 'holdProb', 'cutProb', 'impliedAction', 'marketRationale' 2 sentences), "
+        "'headline' (string), "
+        "'summary' (two rich paragraphs separated by \\n\\n, 10-12 sentences total, explaining EVERY macro, geopolitical, rate, labor, inflation, and flow driver behind why the currency is bullish/bearish/neutral), "
+        "'theRead' (two detailed paragraphs separated by \\n\\n, 10-12 sentences total, deconstructing the latest policy meeting, press conference, and current Chair/Governor remarks), "
+        "'whatChanged' (4-5 sentences on exact statement changes vs prior meeting), "
+        "'rateTriggerGuidance' (4-5 sentences specifying exact HIKE, HOLD, and CUT triggers), "
+        "'committeeDynamics' (3-4 sentences on committee voting split and hawk-dove dynamics), "
+        "'hawkDoveUpdate' (object with 'score' number -10 to +10, 'label' string, 'rationale' 3-4 sentences citing current Chair/Governor, and 'latestSpeeches' array of 3 real recent remarks), "
+        "'readabilityBrief' (object with 'whatCentralBankIsDoing', 'whyItMovesCurrency', 'howDesksTradeIt' — EACH 4-5 sentences incorporating live OIS probabilities and cumulative bps priced in), "
+        "'views' (object with 'inflation', 'growth', 'labour', 'risk' — EACH 4-5 sentences analyzing components, geopolitics, yields, and FX impact), "
+        "'reasons' (array of 6 detailed multi-sentence bullet points listing EVERY reason why this currency is strong or weak), "
+        "'flipRisk' (3-4 sentences on exact macro/geopolitical invalidation triggers). "
+        f"Context: Score {prof.get('score')}/100 ({prof.get('bias')}), VIX {cross_asset.get('vix')} ({cross_asset.get('regime')}), Data: {sc_summary}, News: {' | '.join(ccy_stories)}"
+    )
+
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key={api_key}"
+    payload = json.dumps({
+        "contents": [{"parts": [{"text": prompt}]}],
+        "tools": [{"google_search": {}}],
+    }).encode("utf-8")
+
+    req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"}, method="POST")
+    with urllib.request.urlopen(req, timeout=110) as resp:
+        raw = json.loads(resp.read().decode("utf-8", errors="ignore"))
+    parts = raw.get("candidates", [{}])[0].get("content", {}).get("parts", [])
+    txt = "".join(pt.get("text", "") for pt in parts).strip()
+    txt = re.sub(r"^```(?:json)?\s*|\s*```$", "", txt)
+    start_i = txt.find("{")
+    end_i = txt.rfind("}")
+    if start_i != -1 and end_i != -1 and end_i > start_i:
+        return json.loads(txt[start_i:end_i + 1])
+    return None
 
 
-def enrich_top_stories_with_ai(stories, models):
-    # Preserve full Gemini API quota for live Google Search Grounding on the 8 G8 central banks & 12M OIS pricing
-    return stories
-
-
-def generate_deep_g8_theses_with_ai(profiles, cross_asset, economic_calendar, stories, models):
-    """Query Gemini AI with LIVE Google Search Grounding in ONE single batched request for all G8 currencies (eliminates HTTP 429 rate limits completely)."""
+def generate_deep_g8_theses_with_ai(profiles, cross_asset, economic_calendar, stories, existing_theses, last_ai_search_at):
+    """Run parallel fast Gemini + Google Search requests per currency with a 60-minute cache so cron-job.org every 15m stays ultra-cheap and never times out."""
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
         print("[WARN] GEMINI_API_KEY is missing in GitHub Secrets! AI live search skipped.")
-        return {}
-    if not models:
-        return {}
+        return existing_theses, last_ai_search_at
 
-    today_str = datetime.now(timezone.utc).strftime("%B %d, %Y")
-    g8_context_lines = []
-    for ccy in G8_CURRENCIES:
-        p = profiles.get(ccy, {})
-        ccy_stories = [s["title"] for s in stories if s.get("currency") == ccy][:2]
-        sc_rows = economic_calendar.get("scorecards", {}).get(ccy, [])[:5]
-        sc_summary = "; ".join(f"{r.get('title')}: {r.get('actual')} vs {r.get('forecast')}" for r in sc_rows)
-        g8_context_lines.append(
-            f"- {ccy} ({p.get('bank', ccy)}): Score {p.get('score')}/100 ({p.get('bias')}, {p.get('stance')}). Recent Data: {sc_summary}. News: {' | '.join(ccy_stories)}"
-        )
-
-    prompt = (
-        f"Today's exact date is {today_str}. You are Chief G8 FX Macro Strategist with live Google Search access. "
-        f"Search Google right now for the latest verified real-world central bank & macro data as of {today_str} for ALL 8 G8 currencies: USD (Fed), EUR (ECB), GBP (BoE), JPY (BoJ), CHF (SNB), AUD (RBA), NZD (RBNZ), CAD (BoC). "
-        "Note: Kevin Warsh became Federal Reserve Chair in May 2026 replacing Jerome Powell. Do NOT guess or invent numbers—use ONLY verified live facts found via Google Search today! "
-        "Return ONLY a single valid raw JSON object (no markdown fences) whose top-level keys are exact currency codes: \"USD\", \"EUR\", \"GBP\", \"JPY\", \"CHF\", \"AUD\", \"NZD\", \"CAD\". "
-        "Each currency object MUST contain these exact keys: "
-        "'livePolicyRate' (number), 'liveY10' (number), 'liveCpi' (number), 'liveUnemp' (number), "
-        "'currentGovernor' (string: full name & title of current Chair/Governor), "
-        "'nextMeetingDate' (string: exact date of next scheduled policy meeting), "
-        "'ois12mOutlook' (string: 4-5 sentence institutional summary of the rolling 12-month rate path, cumulative bps priced in, and key catalysts), "
-        "'oisPricingSchedule' (array of 6-8 objects covering ALL upcoming scheduled policy meetings over the rolling NEXT 12 MONTHS starting from the next unheld meeting—each with: 'meeting', 'impliedRate', 'bpsPricedIn' cumulative bps change e.g. '0 bps' or '-25 bps' or '+25 bps', 'hikeProb', 'holdProb', 'cutProb', 'impliedAction', 'marketRationale' 2 sentences), "
-        "'headline' (string), "
-        "'summary' (three rich paragraphs separated by \\n\\n, 12-15 sentences total, synthesizing EVERY driver behind why the currency is bullish/bearish/neutral: upcoming meetings, rolling 12M OIS bps pricing, macro releases, geopolitics, central bank speeches, real yields, CFTC positioning, and cross-asset regime), "
-        "'theRead' (three detailed paragraphs separated by \\n\\n, 14-18 sentences total, deconstructing everything that happened at the latest central bank policy meeting and press conference, exact current Chair/Governor remarks, Q&A nuances, and forward guidance), "
-        "'whatChanged' (detailed paragraph, 6-8 sentences, explaining exact redline shifts vs prior policy statement), "
-        "'rateTriggerGuidance' (detailed paragraph, 5-7 sentences, specifying exact numerical thresholds for HIKE, HOLD, and CUT), "
-        "'committeeDynamics' (detailed paragraph, 4-5 sentences, detailing hawk vs dove faction splits and voting consensus), "
-        "'hawkDoveUpdate' (object with 'score' number from -10 to +10, 'label' string, 'rationale' 4-5 sentences citing current Chair/Governor, and 'latestSpeeches' array of 3 real recent remarks), "
-        "'readabilityBrief' (object with keys 'whatCentralBankIsDoing', 'whyItMovesCurrency', 'howDesksTradeIt' — EACH 6-7 sentences incorporating live verified OIS probabilities and cumulative bps priced in over 12 months), "
-        "'views' (object with keys 'inflation', 'growth', 'labour', 'risk' — EACH 6-7 sentences analyzing data components, geopolitics, yield impact, and FX implications), "
-        "'reasons' (array of 7 detailed multi-sentence institutional bullet points listing EVERY reason why this currency is strong or weak), "
-        "'flipRisk' (detailed 4-5 sentence paragraph on exact macro and geopolitical triggers that would invalidate the thesis). "
-        f"Cross-Asset Backdrop: VIX {cross_asset.get('vix')} ({cross_asset.get('regime')}). G8 Context:\n" + "\n".join(g8_context_lines)
-    )
-
-    parsed_all = None
-    for model in models:
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
-        payload = json.dumps({
-            "contents": [{"parts": [{"text": prompt}]}],
-            "tools": [{"google_search": {}}],
-        }).encode("utf-8")
+    now_utc = datetime.now(timezone.utc)
+    if last_ai_search_at and isinstance(existing_theses, dict) and len(existing_theses) >= 8:
         try:
-            req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"}, method="POST")
-            with urllib.request.urlopen(req, timeout=90) as resp:
-                raw = json.loads(resp.read().decode("utf-8", errors="ignore"))
-            parts = raw.get("candidates", [{}])[0].get("content", {}).get("parts", [])
-            txt = "".join(pt.get("text", "") for pt in parts).strip()
-            txt = re.sub(r"^```(?:json)?\s*|\s*```$", "", txt)
-            start_i = txt.find("{")
-            end_i = txt.rfind("}")
-            if start_i != -1 and end_i != -1 and end_i > start_i:
-                candidate = json.loads(txt[start_i:end_i + 1])
-                if isinstance(candidate, dict) and any(c in candidate for c in G8_CURRENCIES):
-                    parsed_all = candidate
-                    print(f"[AI OK] All G8 live Google Search & 12M OIS pricing updated in 1 request via {model}!")
-                    break
+            prev_dt = datetime.fromisoformat(last_ai_search_at.replace("Z", "+00:00"))
+            age_mins = (now_utc - prev_dt).total_seconds() / 60.0
+            if age_mins < 55.0:
+                print(f"[AI CACHE] Using verified Gemini Google Search data from {int(age_mins)}m ago (refreshes every 60m to save API balance).")
+                return existing_theses, last_ai_search_at
+        except Exception:
+            pass
+
+    theses_out = dict(existing_theses or {})
+    success_count = 0
+
+    def worker(ccy):
+        try:
+            res = query_single_currency_gemini(ccy, profiles.get(ccy, {}), cross_asset, economic_calendar, stories, api_key)
+            return ccy, res, None
         except Exception as err:
-            print(f"[AI WARN] Batched G8 search via {model} failed: {err}")
-            time.sleep(3)
+            return ccy, None, str(err)
 
-    if not isinstance(parsed_all, dict):
-        return {}
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as executor:
+        futures = [executor.submit(worker, ccy) for ccy in G8_CURRENCIES]
+        for fut in concurrent.futures.as_completed(futures):
+            ccy, parsed, err = fut.result()
+            if isinstance(parsed, dict) and parsed.get("summary"):
+                theses_out[ccy] = parsed
+                success_count += 1
+                print(f"[AI OK] {ccy} live Google Search & 12M OIS pricing updated (Governor: {parsed.get('currentGovernor', 'N/A')}, Next: {parsed.get('nextMeetingDate', 'N/A')}).")
+            else:
+                print(f"[AI WARN] {ccy} search failed: {err}")
 
-    theses_out = {}
-    for ccy in G8_CURRENCIES:
-        parsed = parsed_all.get(ccy)
-        if isinstance(parsed, dict) and parsed.get("summary"):
-            theses_out[ccy] = parsed
-            print(f"[AI OK] {ccy} synced (Governor: {parsed.get('currentGovernor', 'N/A')}, Next: {parsed.get('nextMeetingDate', 'N/A')}).")
-            for num_k, prof_k in [("livePolicyRate", "policy"), ("liveY10", "y10"), ("liveCpi", "cpi"), ("liveUnemp", "unemp")]:
-                val = parsed.get(num_k)
-                if isinstance(val, (int, float)):
-                    profiles[ccy][prof_k] = round(float(val), 2)
-            profiles[ccy]["real10y"] = round(float(profiles[ccy].get("y10", 0)) - float(profiles[ccy].get("cpi", 0)), 2)
-            if isinstance(parsed.get("nextMeetingDate"), str) and parsed["nextMeetingDate"].strip():
-                profiles[ccy]["nextMeeting"] = parsed["nextMeetingDate"].strip()
-            if isinstance(parsed.get("ois12mOutlook"), str) and parsed["ois12mOutlook"].strip():
-                profiles[ccy]["ois12mOutlook"] = parsed["ois12mOutlook"].strip()
-            if isinstance(parsed.get("oisPricingSchedule"), list):
-                profiles[ccy]["oisPricingSchedule"] = parsed["oisPricingSchedule"]
-            if isinstance(parsed.get("theRead"), str):
-                profiles[ccy]["theRead"] = parsed["theRead"].strip()
-            if isinstance(parsed.get("whatChanged"), str):
-                profiles[ccy]["whatChanged"] = parsed["whatChanged"].strip()
-            if isinstance(parsed.get("rateTriggerGuidance"), str):
-                profiles[ccy]["rateTriggerGuidance"] = parsed["rateTriggerGuidance"].strip()
-            if isinstance(parsed.get("committeeDynamics"), str):
-                profiles[ccy]["committeeDynamics"] = parsed["committeeDynamics"].strip()
-            if isinstance(parsed.get("hawkDoveUpdate"), dict):
-                profiles[ccy]["hawkDove"] = {**profiles[ccy].get("hawkDove", {}), **parsed["hawkDoveUpdate"]}
-            if isinstance(parsed.get("readabilityBrief"), dict):
-                profiles[ccy]["readabilityBrief"] = parsed["readabilityBrief"]
-            if isinstance(parsed.get("views"), dict):
-                profiles[ccy]["views"] = {**profiles[ccy].get("views", {}), **parsed["views"]}
-    return theses_out
+    for ccy, parsed in theses_out.items():
+        if not isinstance(parsed, dict):
+            continue
+        for num_k, prof_k in [("livePolicyRate", "policy"), ("liveY10", "y10"), ("liveCpi", "cpi"), ("liveUnemp", "unemp")]:
+            val = parsed.get(num_k)
+            if isinstance(val, (int, float)):
+                profiles[ccy][prof_k] = round(float(val), 2)
+        profiles[ccy]["real10y"] = round(float(profiles[ccy].get("y10", 0)) - float(profiles[ccy].get("cpi", 0)), 2)
+        if isinstance(parsed.get("nextMeetingDate"), str) and parsed["nextMeetingDate"].strip():
+            profiles[ccy]["nextMeeting"] = parsed["nextMeetingDate"].strip()
+        if isinstance(parsed.get("ois12mOutlook"), str) and parsed["ois12mOutlook"].strip():
+            profiles[ccy]["ois12mOutlook"] = parsed["ois12mOutlook"].strip()
+        if isinstance(parsed.get("oisPricingSchedule"), list):
+            profiles[ccy]["oisPricingSchedule"] = parsed["oisPricingSchedule"]
+        if isinstance(parsed.get("theRead"), str):
+            profiles[ccy]["theRead"] = parsed["theRead"].strip()
+        if isinstance(parsed.get("whatChanged"), str):
+            profiles[ccy]["whatChanged"] = parsed["whatChanged"].strip()
+        if isinstance(parsed.get("rateTriggerGuidance"), str):
+            profiles[ccy]["rateTriggerGuidance"] = parsed["rateTriggerGuidance"].strip()
+        if isinstance(parsed.get("committeeDynamics"), str):
+            profiles[ccy]["committeeDynamics"] = parsed["committeeDynamics"].strip()
+        if isinstance(parsed.get("hawkDoveUpdate"), dict):
+            profiles[ccy]["hawkDove"] = {**profiles[ccy].get("hawkDove", {}), **parsed["hawkDoveUpdate"]}
+        if isinstance(parsed.get("readabilityBrief"), dict):
+            profiles[ccy]["readabilityBrief"] = parsed["readabilityBrief"]
+        if isinstance(parsed.get("views"), dict):
+            profiles[ccy]["views"] = {**profiles[ccy].get("views", {}), **parsed["views"]}
+
+    new_timestamp = now_utc.strftime("%Y-%m-%dT%H:%M:%SZ") if success_count >= 4 else last_ai_search_at
+    return theses_out, new_timestamp
 
 
 def main():
@@ -737,14 +721,19 @@ def main():
     fx_rates = fetch_free_frankfurter_fx_rates()
     stories = fetch_live_news_wire()
     economic_calendar = fetch_economic_calendar_90d()
-    models = resolve_gemini_models()
-    stories = enrich_top_stories_with_ai(stories, models)
     updated_profiles = recalculate_dynamic_g8_profiles(existing.get("profiles", {}), cross_asset, economic_calendar)
-    deep_theses = generate_deep_g8_theses_with_ai(updated_profiles, cross_asset, economic_calendar, stories, models)
-    merged_theses = {**existing.get("theses", {}), **deep_theses}
+    merged_theses, new_ai_ts = generate_deep_g8_theses_with_ai(
+        updated_profiles,
+        cross_asset,
+        economic_calendar,
+        stories,
+        existing.get("theses", {}),
+        existing.get("lastAiSearchAt", ""),
+    )
 
     feed = {
         "updatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "lastAiSearchAt": new_ai_ts,
         "crossAsset": cross_asset,
         "fxRates": fx_rates or existing.get("fxRates", {}),
         "profiles": updated_profiles,
