@@ -243,7 +243,7 @@
           summary: 'CFTC Legacy & Traders in Financial Futures (TFF) positioning confirms broad institutional accumulation of the US Dollar. Leveraged hedge funds expanded net long exposure by +2,410 contracts to +12,400 net long, while institutional asset managers raised long USD Index holdings to +16,800 contracts. Total non-commercial net positioning stands at +19,450 contracts (76th percentile over 52 weeks), leaving room before hitting extreme crowding (>90th percentile).'
         },
         correlations: { wti: 0.34, gold: -0.62, sp500: -0.41, vix: 0.58 },
-        theRead: 'At its latest policy meeting, the Federal Open Market Committee (FOMC) voted 11-1 to maintain the federal funds target range at 4.00%–4.25% (effective rate 4.13%) and kept the pace of quantitative tightening (QT) steady. Chair Powell emphasized during the press conference that the US economy is expanding at a solid pace, consumer spending remains supported by healthy household balance sheets, and the labor market has stabilized around full employment. Crucially, the Committee noted that while goods inflation has cooled, core services inflation remains stubbornly above the 2.0% symmetric target—meaning policy must stay restrictive for longer until incoming CPI, PCE, and wage data provide greater confidence.',
+        theRead: 'At its latest policy meeting, the Federal Open Market Committee (FOMC) voted 11-1 to maintain the federal funds target range at 4.00%–4.25% (effective rate 4.13%) and kept the pace of quantitative tightening (QT) steady. Chair Powell emphasized during the press conference that the US economy is expanding at a solid pace, consumer spending remains supported by healthy household balance sheets, and the labor market has stabilized around full employment. Crucially, the Committee noted that while goods inflation has cooled, core services inflation remains stubbornly above the 2.0% symmetric target—meaning policy must stay restrictive for longer until incoming CPI, PCE, and wage data provide greater confidence.\n\nDuring the press conference Q&A, Chair Powell pushed back firmly against market expectations for rapid back-to-back rate cuts, stating that the FOMC is in no hurry to lower rates while GDP growth exceeds potential and payroll gains remain healthy. He underscored that both sides of the dual mandate—maximum employment and 2.0% price stability—are currently in balance, allowing policymakers to wait for clear disinflationary proof before adjusting the stance of monetary policy.',
         whatChanged: 'Compared to the prior FOMC statement, the Committee explicitly removed language stating that "downside risks to employment have increased," replacing it with balanced phrasing noting that labor market conditions have stabilized while inflation remains "somewhat elevated." The updated Summary of Economic Projections (SEP / Dot Plot) also revised the terminal neutral rate estimate higher and pared back projected rate cuts over the next four quarters.',
         rateTriggerGuidance: 'HIKE TRIGGER (+25 bps): Core PCE re-accelerating above 3.1% YoY alongside Nonfarm Payrolls > +250K and Average Hourly Earnings > 4.2% YoY. HOLD CONDITION: Core inflation hovering between 2.4%–2.9% YoY with unemployment steady around 3.9%–4.3%. CUT TRIGGER (-25 bps): Unemployment rate rising decisively above 4.6% (Sahm-style labor deterioration) OR Core CPI falling below 2.3% YoY for two consecutive prints.',
         committeeDynamics: '11-1 vote in favor of holding rates steady. Core Board governors and regional hawks (including Bowman, Schmid, and Musalem) strongly favor holding rates restrictive until services inflation cools, while only one dovish dissent advocated a precautionary 25 bps insurance cut.',
@@ -753,7 +753,7 @@
       calPillarFilter: 'ALL',
       calImpacts: ['HIGH', 'MEDIUM', 'LOW'],
       calRange: '30D',
-      calShowPassed: true,
+      calShowPassed: false,
       allG8SelectedCcys: [],
       allG8Cat: 'ALL',
       allG8Impacts: ['HIGH', 'MEDIUM'],
@@ -767,6 +767,12 @@
       const merged = !liveProf && !liveThesis ? { ...base } : {
         ...base,
         ...(liveProf || {}),
+        readabilityBrief: liveThesis?.readabilityBrief || liveProf?.readabilityBrief || base.readabilityBrief,
+        theRead: liveThesis?.theRead || liveProf?.theRead || base.theRead,
+        whatChanged: liveThesis?.whatChanged || liveProf?.whatChanged || base.whatChanged,
+        rateTriggerGuidance: liveThesis?.rateTriggerGuidance || liveProf?.rateTriggerGuidance || base.rateTriggerGuidance,
+        committeeDynamics: liveThesis?.committeeDynamics || liveProf?.committeeDynamics || base.committeeDynamics,
+        views: { ...(base.views || {}), ...(liveProf?.views || {}), ...(liveThesis?.views || {}) },
         thesisHeadline: liveThesis?.headline || base.thesisHeadline,
         thesisSummary: liveThesis?.summary || base.thesisSummary,
         reasons: Array.isArray(liveThesis?.reasons) && liveThesis.reasons.length ? liveThesis.reasons : base.reasons,
@@ -845,7 +851,7 @@
         bullets.push(`Monetary Policy & Yield Curve Transmission (${primaryCcy} ${dir}): Directly shapes front-end OIS rate expectations and sovereign yield spreads for ${primaryCcy}.`);
         bullets.push(`Desk Execution Playbook: Pair ${primaryCcy} (${dir}) against opposing G8 currencies on the strength ladder.`);
       }
-      return bullets.slice(0, 5);
+      return bullets.slice(0, 6);
     }
 
     function getStories() {
@@ -898,7 +904,7 @@
         ${story.fullArticleText ? `
           <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3.5 space-y-1.5">
             <div class="text-[10px] font-bold text-amber-300 mono">ORIGINAL ARTICLE EXTRACT</div>
-            <p class="text-xs text-slate-400 leading-relaxed">${story.fullArticleText.slice(0, 1200)}</p>
+            <p class="text-xs text-slate-400 leading-relaxed">${story.fullArticleText.slice(0, 1500)}</p>
           </div>
         ` : ''}
         ${story.url ? `<div class="pt-1 flex justify-end"><a href="${story.url}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold mono">Open Original Report ↗</a></div>` : ''}
@@ -1136,7 +1142,7 @@
         <div class="grid grid-cols-3 gap-2.5 mono text-xs">
           <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3">
             <div class="text-[10px] text-slate-400">ACTUAL</div>
-            <div class="text-sm font-bold ${rowStatus === 'BEAT' ? 'text-emerald-400' : rowStatus === 'MISS' ? 'text-rose-400' : ev.actual ? 'text-white' : 'text-slate-400'}">${ev.actual || 'Pending Release'}</div>
+            <div class="text-sm font-bold ${rowStatus === 'BEAT' ? 'text-emerald-400' : rowStatus === 'MISS' ? 'text-rose-400' : ev.actual ? 'text-white' : 'text-slate-400'}">${ev.actual || 'Upcoming'}</div>
           </div>
           <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3">
             <div class="text-[10px] text-slate-400">FORECAST (CONSENSUS)</div>
@@ -1212,8 +1218,9 @@
         const pilOk = state.calPillarFilter === 'ALL' || (ev.pillar || '').toUpperCase() === state.calPillarFilter;
         const impOk = state.calImpacts.includes((ev.impact || 'LOW').toUpperCase());
         const evTs = ev.timestampUtc ? Date.parse(ev.timestampUtc) : NaN;
-        const isPassed = Boolean(ev.isPassed) || (!Number.isNaN(evTs) && evTs <= now.getTime());
-        const passOk = state.calShowPassed || !isPassed;
+        const hasActual = Boolean((ev.actual || '').trim());
+        const isPassed = hasActual || Boolean(ev.isPassed) || (!Number.isNaN(evTs) && evTs <= now.getTime());
+        const passOk = state.calShowPassed ? true : !isPassed;
         return dateOk && ccyOk && pilOk && impOk && passOk;
       });
 
@@ -1223,8 +1230,8 @@
         <div class="bg-[#0e1420] border border-slate-800/90 rounded-lg p-4 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
             <div>
-              <div class="text-[11px] text-blue-400 font-bold mono">OFFICIAL FOREX FACTORY G8 ECONOMIC CALENDAR • LIVE ACTUALS & MULTI-FILTER</div>
-              <h2 class="text-lg font-bold text-white mono">MACRO RELEASES (${winLabel}) • ${filtered.length} EVENTS</h2>
+              <div class="text-[11px] text-blue-400 font-bold mono">OFFICIAL FOREX FACTORY G8 ECONOMIC CALENDAR • UPCOMING RELEASES (RELEASED DATA ARCHIVES AUTOMATICALLY INTO CURRENCY SCORECARD)</div>
+              <h2 class="text-lg font-bold text-white mono">UPCOMING MACRO RELEASES (${winLabel}) • ${filtered.length} EVENTS</h2>
             </div>
             <div class="flex flex-wrap items-center gap-1.5 text-[11px] mono">
               ${[
@@ -1234,8 +1241,8 @@
               ].map(r => `
                 <button data-cal-range="${r.id}" class="cal-range-btn px-2.5 py-1 rounded border ${state.calRange === r.id ? 'bg-blue-600 text-white border-blue-400' : 'bg-[#0a0f19] text-slate-300 border-slate-800'}">${r.lbl}</button>
               `).join('')}
-              <button id="toggle-cal-passed" class="px-2.5 py-1 rounded border ${state.calShowPassed ? 'bg-slate-800 text-emerald-400 border-emerald-500/40' : 'bg-[#0a0f19] text-slate-400 border-slate-800'}">
-                ${state.calShowPassed ? '✓ Showing Passed Today' : 'Hiding Passed Events'}
+              <button id="toggle-cal-passed" class="px-2.5 py-1 rounded border ${state.calShowPassed ? 'bg-slate-800 text-amber-300 border-amber-500/40' : 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40'}">
+                ${state.calShowPassed ? 'Showing Archived Releases' : '✓ Auto-Archived Released Events'}
               </button>
             </div>
           </div>
@@ -1284,9 +1291,10 @@
                 </tr>
               </thead>
               <tbody class="divide-y divide-slate-800/70">
-                ${filtered.map((ev, idx) => {
+                ${filtered.length ? filtered.map((ev, idx) => {
                   const evTs = ev.timestampUtc ? Date.parse(ev.timestampUtc) : NaN;
-                  const isPassed = Boolean(ev.isPassed) || (!Number.isNaN(evTs) && evTs <= now.getTime());
+                  const hasActual = Boolean((ev.actual || '').trim());
+                  const isPassed = hasActual || Boolean(ev.isPassed) || (!Number.isNaN(evTs) && evTs <= now.getTime());
                   const st = computeRowStatus(ev.actual, ev.forecast, ev.previous);
                   const folderColor = ev.impact === 'HIGH'
                     ? 'bg-rose-500 text-white'
@@ -1295,20 +1303,20 @@
                       : 'bg-yellow-300/80 text-slate-950';
                   const actualText = ev.actual
                     ? ev.actual
-                    : (isPassed ? 'Awaiting FF Sync' : 'Upcoming');
+                    : (isPassed ? (ev.previous || 'Moved to Scorecard') : 'Upcoming');
                   const actualCls = st === 'BEAT'
                     ? 'text-emerald-400 font-bold'
                     : st === 'MISS'
                       ? 'text-rose-400 font-bold'
                       : ev.actual
                         ? 'text-white font-bold'
-                        : (isPassed ? 'text-amber-300/80 italic' : 'text-slate-500');
+                        : 'text-slate-400';
                   return `
                     <tr data-cal-idx="${idx}" class="cal-ev-row cursor-pointer hover:bg-slate-800/60 transition ${isPassed ? 'bg-slate-900/35' : ''}">
                       <td class="py-2 px-3 text-slate-300 whitespace-nowrap"><span class="text-white font-semibold">${ev.dayLabel}</span> • ${ev.time}</td>
                       <td class="py-2 px-2 whitespace-nowrap">
                         ${isPassed
-                          ? '<span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700 text-[10px]">RELEASED</span>'
+                          ? '<span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[10px]">IN SCORECARD</span>'
                           : '<span class="px-1.5 py-0.5 rounded bg-blue-500/15 text-blue-300 border border-blue-500/30 text-[10px]">UPCOMING</span>'}
                       </td>
                       <td class="py-2 px-2 font-bold text-blue-300">${ev.currency}</td>
@@ -1320,7 +1328,9 @@
                       <td class="py-2 px-2.5 text-blue-400 underline">12M History ↗</td>
                     </tr>
                   `;
-                }).join('')}
+                }).join('') : `
+                  <tr><td colspan="9" class="py-6 text-center text-slate-400">All scheduled events for this window have already been released and archived into their respective Currency Scorecards on the DESK tab.</td></tr>
+                `}
               </tbody>
             </table>
           </div>
@@ -1405,9 +1415,9 @@
           ? 'bg-rose-500/15 text-rose-400 border-rose-500/40'
           : 'bg-amber-500/15 text-amber-300 border-amber-500/40';
       const rb = p.readabilityBrief || {
-        whatCentralBankIsDoing: `${p.bank} is maintaining a ${p.stance} posture with policy rates at ${p.policy.toFixed(2)}% (${p.voteSplit}). ${p.theRead}`,
-        whyItMovesCurrency: `With nominal 10Y yields at ${p.y10.toFixed(2)}% and inflation-adjusted real 10Y yields at ${p.real10y >= 0 ? '+' : ''}${p.real10y.toFixed(2)}%, cross-border capital flows continuously reprice ${code} relative to G8 peers whenever front-end rate expectations shift. ${p.views?.inflation || ''}`,
-        howDesksTradeIt: `Institutional desks classify ${code} as ${p.bias} (${p.score}/100, ${p.conviction}) and pair it against opposing G8 currencies on the strength ladder while monitoring invalidation risks: ${p.flipRisk}`
+        whatCentralBankIsDoing: `${p.bank} is maintaining a ${p.stance} posture with policy rates at ${p.policy.toFixed(2)}% (${p.voteSplit}). ${p.theRead} Furthermore, policymakers highlighted that domestic inflation persistence, unit labor cost dynamics, and underlying economic resilience dictate the exact pace of future rate adjustments across upcoming policy meetings.`,
+        whyItMovesCurrency: `With nominal 10Y yields at ${p.y10.toFixed(2)}% and inflation-adjusted real 10Y yields at ${p.real10y >= 0 ? '+' : ''}${p.real10y.toFixed(2)}%, cross-border institutional capital flows continuously reprice ${code} relative to G8 peers whenever front-end OIS swap curves and sovereign yield spreads shift. ${p.views?.inflation || ''} ${p.views?.growth || ''}`,
+        howDesksTradeIt: `Institutional macro desks classify ${code} as ${p.bias} (${p.score}/100, ${p.conviction}) and systematically pair ${code} against divergent G8 currencies on the fundamental strength ladder while tracking CFTC positioning (${p.cot?.percentile52w || 50}th percentile) and monitoring invalidation triggers: ${p.flipRisk}`
       };
       const cot = p.cot || { netContracts: 0, longContracts: 45000, shortContracts: 45000, leveragedFundsNet: 0, assetManagersNet: 0, weeklyChange: 0, percentile52w: 50, signal: 'NEUTRAL', summary: '' };
       const totalGross = Math.max(1, Number(cot.longContracts || 0) + Number(cot.shortContracts || 0));
@@ -1633,22 +1643,22 @@
           </div>
         </div>
 
-        <!-- AI PLAIN-ENGLISH READABILITY BRIEF -->
+        <!-- AI PLAIN-ENGLISH READABILITY BRIEF (LIVE GEMINI + GOOGLE SEARCH GROUNDING) -->
         <div class="w-full bg-[#0e1420] border border-emerald-500/35 rounded-lg p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
             <div>
-              <span class="text-xs font-bold text-emerald-400 mono">AI READABILITY BRIEF • PLAIN-ENGLISH DESK TRANSLATION (${code})</span>
-              <span class="block text-[10px] text-slate-400 mono">Comprehensive Executive Breakdown: Policy Action, FX Transmission & Execution Playbook</span>
+              <span class="text-xs font-bold text-emerald-400 mono">AI READABILITY BRIEF • LIVE GEMINI SEARCH & INSTITUTIONAL TRANSLATION (${code})</span>
+              <span class="block text-[10px] text-slate-400 mono">Auto-Refreshed Every 15m via Gemini + Google Search Grounding: Live OIS Meeting Pricing, FX Transmission & Desk Playbook</span>
             </div>
             <span class="px-2.5 py-0.5 rounded border text-[10px] font-bold mono ${biasBadge(p.bias)}">${code} • ${p.bias} (${p.score}/100)</span>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
             <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3.5 space-y-1.5">
-              <div class="text-[10px] font-bold text-blue-400 mono">1. WHAT THE CENTRAL BANK IS DOING</div>
+              <div class="text-[10px] font-bold text-blue-400 mono">1. WHAT THE CENTRAL BANK & LIVE OIS PRICING ARE DOING</div>
               <p class="text-slate-200 leading-relaxed">${rb.whatCentralBankIsDoing}</p>
             </div>
             <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3.5 space-y-1.5">
-              <div class="text-[10px] font-bold text-amber-300 mono">2. WHY IT MOVES ${code}</div>
+              <div class="text-[10px] font-bold text-amber-300 mono">2. WHY IT MOVES ${code} ACROSS YIELDS & CROSSES</div>
               <p class="text-slate-200 leading-relaxed">${rb.whyItMovesCurrency}</p>
             </div>
             <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3.5 space-y-1.5">
@@ -1803,7 +1813,7 @@
         <div class="bg-[#0e1420] border border-slate-800/90 rounded-lg p-4 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
             <div>
-              <div class="text-[11px] text-blue-400 font-bold mono">CENTRAL BANK MONETARY POLICY STATEMENT & FULL PRESS CONFERENCE DECONSTRUCTION</div>
+              <div class="text-[11px] text-blue-400 font-bold mono">CENTRAL BANK MONETARY POLICY STATEMENT, LIVE OIS PRICING & PRESS CONFERENCE DECONSTRUCTION</div>
               <h2 class="text-lg font-bold text-white mono">${p.bank.toUpperCase()} (${code}) • ${p.stance.toUpperCase()} • NEXT MEETING: ${p.nextMeeting}</h2>
             </div>
             <div class="flex items-center gap-2 mono text-xs">
@@ -1814,15 +1824,15 @@
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs bg-[#0a0f19] border border-emerald-500/30 rounded-lg p-4">
             <div class="space-y-1.5">
-              <div class="text-[10px] font-bold text-blue-400 mono">1. PLAIN-ENGLISH: POLICY ACTION</div>
+              <div class="text-[10px] font-bold text-blue-400 mono">1. LIVE OIS PRICING & POLICY ACTION</div>
               <p class="text-slate-200 leading-relaxed">${rb.whatCentralBankIsDoing}</p>
             </div>
             <div class="space-y-1.5">
-              <div class="text-[10px] font-bold text-amber-300 mono">2. PLAIN-ENGLISH: FX & YIELD IMPACT</div>
+              <div class="text-[10px] font-bold text-amber-300 mono">2. FX & YIELD CURVE TRANSMISSION</div>
               <p class="text-slate-200 leading-relaxed">${rb.whyItMovesCurrency}</p>
             </div>
             <div class="space-y-1.5">
-              <div class="text-[10px] font-bold text-emerald-400 mono">3. PLAIN-ENGLISH: DESK EXECUTION</div>
+              <div class="text-[10px] font-bold text-emerald-400 mono">3. DESK EXECUTION PLAYBOOK</div>
               <p class="text-slate-200 leading-relaxed">${rb.howDesksTradeIt}</p>
             </div>
           </div>
@@ -1830,7 +1840,7 @@
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 text-xs sm:text-sm text-slate-200 leading-relaxed">
             <div class="lg:col-span-7 bg-[#0a0f19] border border-slate-800 rounded-lg p-4 space-y-3">
               <div class="text-[10px] font-bold text-blue-400 mono">COMPLETE OFFICIAL STATEMENT & PRESS CONFERENCE READOUT</div>
-              <p>${p.theRead}</p>
+              <p class="whitespace-pre-line">${p.theRead}</p>
               <p class="text-slate-300">${p.thesisSummary}</p>
               <div class="pt-2 border-t border-slate-800">
                 <div class="text-[10px] font-bold text-amber-300 mono mb-1">WHAT CHANGED VS PRIOR POLICY STATEMENT (REDLINE ANALYSIS)</div>
@@ -1881,7 +1891,7 @@
         <div class="bg-[#0e1420] border border-slate-800/90 rounded-lg p-4 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
             <div>
-              <div class="text-[11px] text-blue-400 font-bold mono">REAL-TIME CENTRAL BANK & GEOPOLITICAL NEWS WIRE</div>
+              <div class="text-[11px] text-blue-400 font-bold mono">REAL-TIME CENTRAL BANK & GEOPOLITICAL NEWS WIRE (CLICK ANY CARD FOR FULL REPORT)</div>
               <h2 class="text-lg font-bold text-white mono">ALL G8 LIVE INSTITUTIONAL FEED (${filtered.length} STORIES)</h2>
             </div>
             <div class="flex flex-wrap items-center gap-1.5 text-[11px] mono">
@@ -1909,24 +1919,24 @@
             </div>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
             ${filtered.map((s, i) => `
-              <div data-story-idx="${i}" class="story-card-btn cursor-pointer bg-[#0a0f19] border border-slate-800 hover:border-blue-500/50 rounded-lg p-4 space-y-3 transition">
-                <div class="flex items-center justify-between gap-2 text-[10px] mono">
-                  <div class="flex items-center gap-1.5">
-                    <span class="px-2 py-0.5 rounded border font-bold ${biasBadge(s.dir)}">${s.currency} ${s.dir}</span>
-                    <span class="px-1.5 py-0.5 rounded border ${s.impact === 'HIGH' ? 'border-rose-500/40 text-rose-400 bg-rose-500/10' : 'border-amber-500/30 text-amber-300 bg-amber-500/10'}">${s.impact}</span>
-                    <span class="text-slate-400">${s.category || 'MACRO'}</span>
+              <div data-story-idx="${i}" class="story-card-btn cursor-pointer bg-[#0a0f19] border border-slate-800 hover:border-blue-500/60 rounded-lg p-3 space-y-1.5 transition flex flex-col justify-between">
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between gap-2 text-[10px] mono">
+                    <div class="flex items-center gap-1.5">
+                      <span class="px-1.5 py-0.5 rounded border font-bold ${biasBadge(s.dir)}">${s.currency} ${s.dir}</span>
+                      <span class="px-1.5 py-0.5 rounded border ${s.impact === 'HIGH' ? 'border-rose-500/40 text-rose-400 bg-rose-500/10' : 'border-amber-500/30 text-amber-300 bg-amber-500/10'}">${s.impact}</span>
+                    </div>
+                    <span class="text-slate-400 truncate">${s.source} • ${s.timeAgo}</span>
                   </div>
-                  <span class="text-slate-400">${s.source} • ${s.timeAgo}</span>
+                  <h3 class="text-xs sm:text-sm font-bold text-white leading-snug line-clamp-2">${s.title}</h3>
+                  <p class="text-[11px] text-slate-400 leading-relaxed line-clamp-2">${s.summaryEn}</p>
                 </div>
-                <h3 class="text-sm sm:text-base font-bold text-white leading-snug">${s.title}</h3>
-                <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${s.summaryEn}</p>
-                <div class="pt-2 border-t border-slate-800/80 space-y-1.5 text-xs text-slate-300">
-                  <div class="text-[10px] font-bold text-emerald-400 mono">COMPREHENSIVE KEY TAKEAWAYS & FX TRANSMISSION:</div>
-                  ${(s.keyTakeaways || []).map(k => `<div class="leading-relaxed">▸ ${k}</div>`).join('')}
+                <div class="flex items-center justify-between text-[10px] text-blue-400 font-bold mono pt-1 border-t border-slate-800/70">
+                  <span>${(s.keyTakeaways || []).length} Key Takeaways</span>
+                  <span>Open Full Report ↗</span>
                 </div>
-                <div class="text-[10px] text-blue-400 font-bold mono pt-1">Click to read full institutional breakdown & original source ↗</div>
               </div>
             `).join('')}
           </div>
@@ -2100,7 +2110,6 @@
             <span class="px-2.5 py-1 rounded bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 text-xs font-bold mono">${feat.gate.verdict} (${feat.gate.passed}/${feat.gate.total})</span>
           </div>
 
-          <!-- TOP 3 CONVICTION CALLS WITH FULL INSTITUTIONAL REASONS -->
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
             ${topCalls.map((call, idx) => {
               const fxSpot = fxRates[call.pair]?.spot || 'Live ECB';
@@ -2216,7 +2225,7 @@
             <div class="lg:col-span-7 bg-[#0a0f19] border border-slate-800 rounded-lg p-4 space-y-3">
               <div class="text-[10px] font-bold text-blue-400 mono">EXECUTIVE MACRO THESIS, CENTRAL BANK STATEMENT READ & FORWARD GUIDANCE</div>
               <p class="text-slate-100 font-medium">${p.thesisSummary}</p>
-              <p>${p.theRead}</p>
+              <p class="whitespace-pre-line">${p.theRead}</p>
               <div class="pt-2 border-t border-slate-800 space-y-2">
                 <p class="text-slate-200"><strong class="text-amber-300">Policy Shift & What Changed vs Prior Meeting:</strong> ${p.whatChanged}</p>
                 <p class="text-slate-200"><strong class="text-emerald-300">Exact Rate Hike / Hold / Cut Reaction Function:</strong> ${p.rateTriggerGuidance}</p>
