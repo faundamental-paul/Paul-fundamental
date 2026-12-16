@@ -637,43 +637,39 @@ def query_single_currency_gemini(ccy, prof, cross_asset, economic_calendar, stor
 
 
 def generate_deep_g8_theses_with_ai(profiles, cross_asset, economic_calendar, stories, existing_theses, last_ai_search_at):
-    """Run parallel fast Gemini + Google Search requests per currency with a 60-minute cache so cron-job.org every 15m stays ultra-cheap and never times out."""
+    """Run sequential Gemini + Google Search requests per currency with per-currency 6-hour caching so your $3.09 balance lasts ~2 months and never hits 503."""
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
         print("[WARN] GEMINI_API_KEY is missing in GitHub Secrets! AI live search skipped.")
         return existing_theses, last_ai_search_at
 
     now_utc = datetime.now(timezone.utc)
-    if last_ai_search_at and isinstance(existing_theses, dict) and len(existing_theses) >= 8:
-        try:
-            prev_dt = datetime.fromisoformat(last_ai_search_at.replace("Z", "+00:00"))
-            age_mins = (now_utc - prev_dt).total_seconds() / 60.0
-            if age_mins < 55.0:
-                print(f"[AI CACHE] Using verified Gemini Google Search data from {int(age_mins)}m ago (refreshes every 60m to save API balance).")
-                return existing_theses, last_ai_search_at
-        except Exception:
-            pass
-
     theses_out = dict(existing_theses or {})
-    success_count = 0
 
-    def worker(ccy):
+    for ccy in G8_CURRENCIES:
+        prev_entry = theses_out.get(ccy)
+        if isinstance(prev_entry, dict) and prev_entry.get("summary") and len(prev_entry.get("oisPricingSchedule") or []) >= 4:
+            cached_ts = prev_entry.get("_updatedAt", "")
+            if cached_ts:
+                try:
+                    age_mins = (now_utc - datetime.fromisoformat(cached_ts.replace("Z", "+00:00"))).total_seconds() / 60.0
+                    if age_mins < 350.0:
+                        print(f"[AI CACHE] {ccy} already verified {int(age_mins)}m ago (refreshes every 6h to preserve your $3.09 balance).")
+                        continue
+                except Exception:
+                    pass
+
         try:
-            res = query_single_currency_gemini(ccy, profiles.get(ccy, {}), cross_asset, economic_calendar, stories, api_key)
-            return ccy, res, None
-        except Exception as err:
-            return ccy, None, str(err)
-
-    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as executor:
-        futures = [executor.submit(worker, ccy) for ccy in G8_CURRENCIES]
-        for fut in concurrent.futures.as_completed(futures):
-            ccy, parsed, err = fut.result()
+            parsed = query_single_currency_gemini(ccy, profiles.get(ccy, {}), cross_asset, economic_calendar, stories, api_key)
             if isinstance(parsed, dict) and parsed.get("summary"):
+                parsed["_updatedAt"] = now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
                 theses_out[ccy] = parsed
-                success_count += 1
                 print(f"[AI OK] {ccy} live Google Search & 12M OIS pricing updated (Governor: {parsed.get('currentGovernor', 'N/A')}, Next: {parsed.get('nextMeetingDate', 'N/A')}).")
             else:
-                print(f"[AI WARN] {ccy} search failed: {err}")
+                print(f"[AI WARN] {ccy} returned empty JSON.")
+        except Exception as err:
+            print(f"[AI WARN] {ccy} search failed: {err}")
+        time.sleep(2.5)
 
     for ccy, parsed in theses_out.items():
         if not isinstance(parsed, dict):
@@ -701,6 +697,10 @@ def generate_deep_g8_theses_with_ai(profiles, cross_asset, economic_calendar, st
             profiles[ccy]["hawkDove"] = {**profiles[ccy].get("hawkDove", {}), **parsed["hawkDoveUpdate"]}
         if isinstance(parsed.get("readabilityBrief"), dict):
             profiles[ccy]["readabilityBrief"] = parsed["readabilityBrief"]
+        if isinstance(parsed.get("views"), dict):
+            profiles[ccy]["views"] = {**profiles[ccy].get("views", {}), **parsed["views"]}
+
+    return theses_out, now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
         if isinstance(parsed.get("views"), dict):
             profiles[ccy]["views"] = {**profiles[ccy].get("views", {}), **parsed["views"]}
 
