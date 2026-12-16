@@ -1,6 +1,7 @@
 import json
 import os
 import re
+import time
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -583,42 +584,12 @@ def resolve_gemini_models():
 
 
 def enrich_top_stories_with_ai(stories, models):
-    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if not api_key or not models or not stories:
-        return stories
-
-    model = models[0]
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
-
-    for s in stories[:12]:
-        article_body = (s.get("fullArticleText") or s.get("summaryEn") or "").strip()
-        if len(article_body) < 40:
-            continue
-        prompt = (
-            "You are a senior institutional FX macro strategist at a Tier-1 global macro hedge fund. Return ONLY valid JSON with keys: "
-            "'briefSummary' (6-8 rich, deeply analytical institutional sentences explaining everything that happened in the release, exact data points, policy nuances, geopolitical context, bond yield implications, and FX transmission) and "
-            "'keyTakeaways' (array of 6-7 long, thorough, multi-sentence bullet strings extracting every important fact, number, central bank speaker nuance, yield curve impact, geopolitical angle, and actionable FX trading takeaway from the article). "
-            f"Currency: {s['currency']} ({s['dir']}). Headline: {s['title']}. Article text: {article_body[:3200]}"
-        )
-        payload = json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode("utf-8")
-        try:
-            req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"}, method="POST")
-            with urllib.request.urlopen(req, timeout=16) as resp:
-                raw = json.loads(resp.read().decode("utf-8", errors="ignore"))
-            txt = raw["candidates"][0]["content"]["parts"][0]["text"]
-            txt = re.sub(r"^```json\s*|\s*```$", "", txt.strip())
-            parsed = json.loads(txt)
-            if isinstance(parsed.get("briefSummary"), str) and parsed["briefSummary"].strip():
-                s["summaryEn"] = parsed["briefSummary"].strip()
-            if isinstance(parsed.get("keyTakeaways"), list) and len(parsed["keyTakeaways"]) >= 2:
-                s["keyTakeaways"] = [str(x).strip() for x in parsed["keyTakeaways"][:6] if str(x).strip()]
-        except Exception:
-            pass
+    # Preserve full Gemini API quota for live Google Search Grounding on the 8 G8 central banks & 12M OIS pricing
     return stories
 
 
 def generate_deep_g8_theses_with_ai(profiles, cross_asset, economic_calendar, stories, models):
-    """Query Gemini AI with LIVE Google Search Grounding every 15 minutes to verify real-time OIS rate pricing for the next central bank meetings, current central bank Chair/Governor, latest press conference remarks, and full multi-paragraph institutional dossiers for all G8 currencies."""
+    """Query Gemini AI with LIVE Google Search Grounding every 15 minutes to verify real-time policy rates, 10Y yields, CPI, unemployment, OIS rate pricing for the next 12 months, current central bank Chair/Governor, and full institutional dossiers for all G8 currencies."""
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
         print("[WARN] GEMINI_API_KEY is missing in GitHub Secrets! AI live search skipped.")
@@ -629,7 +600,9 @@ def generate_deep_g8_theses_with_ai(profiles, cross_asset, economic_calendar, st
     today_str = datetime.now(timezone.utc).strftime("%B %d, %Y")
     theses_out = {}
 
-    for ccy in G8_CURRENCIES:
+    for idx, ccy in enumerate(G8_CURRENCIES):
+        if idx > 0:
+            time.sleep(4.5)
         p = profiles.get(ccy, {})
         ccy_stories = [s["title"] for s in stories if s.get("currency") == ccy][:4]
         sc_rows = economic_calendar.get("scorecards", {}).get(ccy, [])[:10]
@@ -639,15 +612,21 @@ def generate_deep_g8_theses_with_ai(profiles, cross_asset, economic_calendar, st
         )
         prompt = (
             f"Today's exact date is {today_str}. You are Chief G8 FX Macro Strategist with live Google Search access. "
-            f"Search Google right now for: (1) who is the CURRENT Chair/Governor of {p.get('bank', ccy)} ({ccy}) as of {today_str} (for example, Kevin Warsh is Fed Chair since May 2026, NOT Jerome Powell), "
-            "(2) the exact current interest rate / OIS / futures market pricing probabilities (% chance of Hike, Hold, or Cut) for the NEXT central bank meeting AND the next 3-6 months of meetings, and "
-            "(3) the latest official policy statement, press conference remarks, and speeches from the past 2 weeks. "
-            "Do NOT guess or invent OIS probabilities or outdated officials—use ONLY verified live facts found via Google Search today! "
+            f"Search Google right now for the latest verified real-world data for {p.get('bank', ccy)} ({ccy}) as of {today_str}: "
+            "(1) exact current official central bank policy interest rate (number), 10-year government bond yield (number), latest YoY CPI inflation rate (number), and latest unemployment rate (number), "
+            "(2) full name & title of the CURRENT Chair/Governor as of today (note: Kevin Warsh became Federal Reserve Chair in May 2026, replacing Jerome Powell), "
+            "(3) exact upcoming policy meeting dates over the rolling NEXT 12 MONTHS and real market-implied OIS / rate futures probabilities (% Hike, % Hold, % Cut, implied rate, and cumulative bps priced in), and "
+            "(4) latest policy statement, press conference remarks, and speeches. "
+            "Do NOT guess or invent numbers—use ONLY verified live facts found via Google Search today! "
             "Return ONLY a valid raw JSON object (no markdown fences) with these exact keys: "
+            "'livePolicyRate' (number e.g. 4.13), "
+            "'liveY10' (number e.g. 4.96), "
+            "'liveCpi' (number e.g. 3.68), "
+            "'liveUnemp' (number e.g. 4.0), "
             "'currentGovernor' (string: full name & title of current Chair/Governor), "
             "'nextMeetingDate' (string: exact date of next scheduled policy meeting), "
-            "'ois12mOutlook' (string: 4-5 sentence institutional summary of the rolling 12-month rate path, total cumulative BPS priced in over the next 12 months, terminal rate pricing, and key macro catalysts that could shift the curve), "
-            "'oisPricingSchedule' (array of 8 objects covering ALL upcoming scheduled policy meetings over the rolling NEXT 12 MONTHS starting from the next unheld meeting—if a meeting just passed, exclude it and include the next forward meeting 12 months out—each with: 'meeting' e.g. 'Jan 2027 FOMC', 'impliedRate' e.g. '4.13%', 'bpsPricedIn' cumulative bps change from current rate e.g. '0 bps' or '-25 bps' or '+25 bps', 'hikeProb' e.g. '12%', 'holdProb' e.g. '84%', 'cutProb' e.g. '4%', 'impliedAction' e.g. 'Hold 4.00%-4.25%', 'marketRationale' 2 sentences explaining why OIS/futures price those exact odds and bps), "
+            "'ois12mOutlook' (string: 4-5 sentence institutional summary of the rolling 12-month rate path, total cumulative BPS priced in over the next 12 months, terminal rate pricing, and key macro catalysts), "
+            "'oisPricingSchedule' (array of 6-8 objects covering ALL upcoming scheduled policy meetings over the rolling NEXT 12 MONTHS starting from the next unheld meeting—each with: 'meeting' e.g. 'Jan 28-29, 2027 FOMC', 'impliedRate' e.g. '4.13%', 'bpsPricedIn' cumulative bps change from current rate e.g. '0 bps' or '-25 bps' or '+25 bps', 'hikeProb' e.g. '12%', 'holdProb' e.g. '84%', 'cutProb' e.g. '4%', 'impliedAction' e.g. 'Hold 4.00%-4.25%', 'marketRationale' 2 sentences explaining why OIS/futures price those exact odds and bps), "
             "'headline' (compelling institutional headline), "
             "'summary' (three rich paragraphs, 14-18 sentences total, synthesizing EVERY single driver behind why the currency is bullish/bearish/neutral: upcoming central bank meetings, rolling 12M OIS bps pricing, recent macroeconomic releases, geopolitical developments, central bank speeches, real yields, growth, labor, CFTC positioning, and cross-asset regime), "
             "'theRead' (four detailed paragraphs, 18-22 sentences total, thoroughly deconstructing everything that happened at the latest central bank policy meeting and press conference, exact current Chair/Governor remarks, Q&A nuances, inflation/labor debates, balance sheet policy, and forward guidance), "
@@ -660,7 +639,6 @@ def generate_deep_g8_theses_with_ai(profiles, cross_asset, economic_calendar, st
             "'reasons' (array of 8 detailed multi-sentence institutional bullet points listing EVERY reason why this currency is strong or weak—covering policy rate, 12M OIS bps pricing, nominal & real 10Y yields, inflation, labor, GDP/PMIs, geopolitics, CFTC COT, BIS REER, and VIX regime), "
             "'flipRisk' (detailed 5-6 sentence paragraph on exact macro and geopolitical triggers that would invalidate the thesis). "
             f"Currency: {ccy} ({p.get('bank', ccy)}). Score: {p.get('score')}/100 ({p.get('bias')}, {p.get('stance')}). "
-            f"Policy Rate: {p.get('policy')}%, 10Y Yield: {p.get('y10')}%, CPI: {p.get('cpi')}%, Real 10Y: {p.get('real10y')}%, Unemployment: {p.get('unemp')}%, REER: {p.get('reerValuation')} ({p.get('reerDeviationPct')}%). "
             f"VIX: {cross_asset.get('vix')} ({cross_asset.get('regime')}). Recent Data: {sc_summary}. Headlines: {' | '.join(ccy_stories)}"
         )
 
@@ -673,9 +651,9 @@ def generate_deep_g8_theses_with_ai(profiles, cross_asset, economic_calendar, st
             }).encode("utf-8")
             try:
                 req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"}, method="POST")
-                with urllib.request.urlopen(req, timeout=35) as resp:
+                with urllib.request.urlopen(req, timeout=60) as resp:
                     raw = json.loads(resp.read().decode("utf-8", errors="ignore"))
-                parts = raw["candidates"][0]["content"]["parts"]
+                parts = raw.get("candidates", [{}])[0].get("content", {}).get("parts", [])
                 txt = "".join(pt.get("text", "") for pt in parts).strip()
                 txt = re.sub(r"^```(?:json)?\s*|\s*```$", "", txt)
                 start_i = txt.find("{")
@@ -690,6 +668,11 @@ def generate_deep_g8_theses_with_ai(profiles, cross_asset, economic_calendar, st
 
         if isinstance(parsed, dict) and parsed.get("summary"):
             theses_out[ccy] = parsed
+            for num_k, prof_k in [("livePolicyRate", "policy"), ("liveY10", "y10"), ("liveCpi", "cpi"), ("liveUnemp", "unemp")]:
+                val = parsed.get(num_k)
+                if isinstance(val, (int, float)):
+                    profiles[ccy][prof_k] = round(float(val), 2)
+            profiles[ccy]["real10y"] = round(float(profiles[ccy].get("y10", 0)) - float(profiles[ccy].get("cpi", 0)), 2)
             if isinstance(parsed.get("nextMeetingDate"), str) and parsed["nextMeetingDate"].strip():
                 profiles[ccy]["nextMeeting"] = parsed["nextMeetingDate"].strip()
             if isinstance(parsed.get("ois12mOutlook"), str) and parsed["ois12mOutlook"].strip():
