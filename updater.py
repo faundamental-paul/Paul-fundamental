@@ -575,8 +575,58 @@ def recalculate_dynamic_g8_profiles(existing_profiles, cross_asset, economic_cal
     return updated_profiles
 
 
+def _call_gemini_json(prompt, api_key, timeout=90, temp=0.0):
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key={api_key}"
+    payload = json.dumps({
+        "contents": [{"parts": [{"text": prompt}]}],
+        "tools": [{"google_search": {}}],
+        "generationConfig": {"temperature": temp},
+    }).encode("utf-8")
+    req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"}, method="POST")
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        raw = json.loads(resp.read().decode("utf-8", errors="ignore"))
+    parts = raw.get("candidates", [{}])[0].get("content", {}).get("parts", [])
+    txt = "".join(pt.get("text", "") for pt in parts).strip()
+    txt = re.sub(r"^```(?:json)?\s*|\s*```$", "", txt)
+    start_i = txt.find("{")
+    end_i = txt.rfind("}")
+    if start_i != -1 and end_i != -1 and end_i > start_i:
+        return json.loads(txt[start_i:end_i + 1])
+    return None
+
+
+def verify_ois_pricing_with_google_search(ccy, bank, today_str, api_key):
+    """Step 1: Dedicated low-token Google Search Grounding query ONLY for verified OIS meeting probabilities & official rates."""
+    ois_query_hints = {
+        "USD": "FOMC FedWatch implied rate probabilities next meetings 2027 Reuters FXStreet",
+        "EUR": "ECB OIS estr implied rate probabilities next meetings 2027 Reuters FXStreet",
+        "GBP": "Bank of England SONIA OIS implied rate probabilities next meetings 2027 Reuters FXStreet",
+        "JPY": "Bank of Japan TONA OIS implied rate probabilities next meetings 2027 Reuters FXStreet",
+        "CHF": "Swiss National Bank SARON OIS implied rate probabilities next meetings 2027 Reuters FXStreet",
+        "AUD": "RBA cash rate futures OIS implied probabilities next meetings 2027 Reuters FXStreet",
+        "NZD": "RBNZ OCR OIS implied rate probabilities next meetings 2027 Reuters FXStreet",
+        "CAD": "Bank of Canada CORRA OIS implied rate probabilities January 27 2027 Reuters FXStreet",
+    }
+    search_hint = ois_query_hints.get(ccy, f"{bank} OIS implied rate probabilities next meetings 2027")
+    prompt = (
+        f"Today is {today_str}. Search Google specifically for: '{search_hint}' and current {bank} official policy rate, 10Y yield, CPI YoY, and unemployment rate. "
+        "Note: Kevin Warsh became Federal Reserve Chair in May 2026 replacing Jerome Powell. "
+        "CRITICAL ANTI-HALLUCINATION RULES:\n"
+        "1. NEVER guess or invent OIS probabilities! If Google Search results do not explicitly confirm the exact percentage for a meeting, output 'N/A' for hikeProb/holdProb/cutProb instead of making up numbers.\n"
+        "2. Exclude ANY policy meeting that already happened on or before today's date! Row 1 of 'oisPricingSchedule' MUST be the NEXT upcoming future meeting strictly after today, covering all upcoming meetings over the next 12 months.\n"
+        "3. Distinguish MARGINAL single-meeting probabilities ('hikeProb', 'holdProb', 'cutProb' for that specific meeting) from CUMULATIVE bps priced in ('bpsPricedIn' relative to today's policy rate, e.g., '+0 bps', '+4 bps', '+25 bps', '-25 bps'). Do NOT confuse cumulative mid-year hike odds with the immediate next meeting!\n"
+        "Return ONLY valid raw JSON with keys: "
+        "'livePolicyRate' (number), 'liveY10' (number), 'liveCpi' (number), 'liveUnemp' (number), "
+        "'currentGovernor' (string), 'nextMeetingDate' (string, exact next future meeting date), "
+        "'ois12mOutlook' (string, 3-4 sentences summarizing the verified 12-month OIS path), "
+        "'oisPricingSchedule' (array of 6-8 objects for all upcoming meetings in the next 12 months, each with: "
+        "'meeting', 'impliedRate', 'bpsPricedIn', 'hikeProb', 'holdProb', 'cutProb', 'impliedAction', 'marketRationale' 1-2 sentences)."
+    )
+    return _call_gemini_json(prompt, api_key, timeout=75, temp=0.0)
+
+
 def query_single_currency_gemini(ccy, prof, cross_asset, economic_calendar, stories, api_key):
-    """Run fast, isolated Google Search Grounding for ONE currency in parallel so it NEVER times out and uses minimal tokens."""
+    """2-Step Pipeline: Step 1 verifies exact OIS & rates via Google Search; Step 2 writes deep institutional narrative anchored to Step 1."""
     today_str = datetime.now(timezone.utc).strftime("%B %d, %Y")
     bank_names = {
         "USD": "Federal Reserve (FOMC)",
@@ -589,19 +639,20 @@ def query_single_currency_gemini(ccy, prof, cross_asset, economic_calendar, stor
         "CAD": "Bank of Canada (BoC)",
     }
     bank = bank_names.get(ccy, ccy)
+
+    verified_ois = verify_ois_pricing_with_google_search(ccy, bank, today_str, api_key)
+    if not isinstance(verified_ois, dict) or not verified_ois.get("oisPricingSchedule"):
+        return None
+
     ccy_stories = [s["title"] for s in stories if s.get("currency") == ccy][:2]
     sc_rows = economic_calendar.get("scorecards", {}).get(ccy, [])[:5]
     sc_summary = "; ".join(f"{r.get('title')}: {r.get('actual')} vs {r.get('forecast')}" for r in sc_rows)
+    first_mtg = verified_ois["oisPricingSchedule"][0]
 
-    prompt = (
-        f"Today is {today_str}. Use Google Search right now to get the real current central bank & OIS market data for {ccy} ({bank}). "
-        "Note: Kevin Warsh became Federal Reserve Chair in May 2026 replacing Jerome Powell. Do NOT invent numbers—use verified facts found via Google Search today. "
-        "CRITICAL DATE RULE: Exclude any policy meeting that already occurred on or before today's date! The first row of 'oisPricingSchedule' MUST be the NEXT upcoming future meeting after today, covering the rolling NEXT 12 MONTHS. "
-        "Return ONLY valid raw JSON (no markdown fences) with these exact keys: "
-        "'livePolicyRate' (number), 'liveY10' (number), 'liveCpi' (number), 'liveUnemp' (number), "
-        "'currentGovernor' (string), 'nextMeetingDate' (string), "
-        "'ois12mOutlook' (string: 4-5 sentences summarizing rolling 12-month OIS rate path and cumulative bps priced in), "
-        "'oisPricingSchedule' (array of 6-8 objects for ALL upcoming FUTURE policy meetings in the rolling NEXT 12 MONTHS starting strictly after today—each object with: 'meeting', 'impliedRate', 'bpsPricedIn' cumulative bps e.g. '0 bps' or '-25 bps' or '+25 bps', 'hikeProb', 'holdProb', 'cutProb', 'impliedAction', 'marketRationale' 2 sentences), "
+    narrative_prompt = (
+        f"Today is {today_str}. Using the VERIFIED OIS & official rate data below for {ccy} ({bank}) plus Google Search for latest central bank speeches and geopolitics, write the deep institutional desk dossier.\n"
+        f"VERIFIED DATA (DO NOT CONTRADICT THESE NUMBERS): Policy Rate={verified_ois.get('livePolicyRate')}%, 10Y Yield={verified_ois.get('liveY10')}%, CPI={verified_ois.get('liveCpi')}%, Unemp={verified_ois.get('liveUnemp')}%, Governor={verified_ois.get('currentGovernor')}, Next Meeting={verified_ois.get('nextMeetingDate')} ({first_mtg.get('hikeProb')} Hike / {first_mtg.get('holdProb')} Hold / {first_mtg.get('cutProb')} Cut, {first_mtg.get('bpsPricedIn')}).\n"
+        "Return ONLY valid raw JSON with keys: "
         "'headline' (string), "
         "'summary' (two rich paragraphs separated by \\n\\n, 10-12 sentences total, explaining EVERY macro, geopolitical, rate, labor, inflation, and flow driver behind why the currency is bullish/bearish/neutral), "
         "'theRead' (two detailed paragraphs separated by \\n\\n, 10-12 sentences total, deconstructing the latest policy meeting, press conference, and current Chair/Governor remarks), "
@@ -609,30 +660,16 @@ def query_single_currency_gemini(ccy, prof, cross_asset, economic_calendar, stor
         "'rateTriggerGuidance' (4-5 sentences specifying exact HIKE, HOLD, and CUT triggers), "
         "'committeeDynamics' (3-4 sentences on committee voting split and hawk-dove dynamics), "
         "'hawkDoveUpdate' (object with 'score' number -10 to +10, 'label' string, 'rationale' 3-4 sentences citing current Chair/Governor, and 'latestSpeeches' array of 3 real recent remarks), "
-        "'readabilityBrief' (object with 'whatCentralBankIsDoing', 'whyItMovesCurrency', 'howDesksTradeIt' — EACH 4-5 sentences incorporating live OIS probabilities and cumulative bps priced in), "
+        "'readabilityBrief' (object with 'whatCentralBankIsDoing', 'whyItMovesCurrency', 'howDesksTradeIt' — EACH 4-5 sentences citing the exact verified OIS probabilities above), "
         "'views' (object with 'inflation', 'growth', 'labour', 'risk' — EACH 4-5 sentences analyzing components, geopolitics, yields, and FX impact), "
         "'reasons' (array of 6 detailed multi-sentence bullet points listing EVERY reason why this currency is strong or weak), "
         "'flipRisk' (3-4 sentences on exact macro/geopolitical invalidation triggers). "
         f"Context: Score {prof.get('score')}/100 ({prof.get('bias')}), VIX {cross_asset.get('vix')} ({cross_asset.get('regime')}), Data: {sc_summary}, News: {' | '.join(ccy_stories)}"
     )
-
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key={api_key}"
-    payload = json.dumps({
-        "contents": [{"parts": [{"text": prompt}]}],
-        "tools": [{"google_search": {}}],
-    }).encode("utf-8")
-
-    req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"}, method="POST")
-    with urllib.request.urlopen(req, timeout=110) as resp:
-        raw = json.loads(resp.read().decode("utf-8", errors="ignore"))
-    parts = raw.get("candidates", [{}])[0].get("content", {}).get("parts", [])
-    txt = "".join(pt.get("text", "") for pt in parts).strip()
-    txt = re.sub(r"^```(?:json)?\s*|\s*```$", "", txt)
-    start_i = txt.find("{")
-    end_i = txt.rfind("}")
-    if start_i != -1 and end_i != -1 and end_i > start_i:
-        return json.loads(txt[start_i:end_i + 1])
-    return None
+    narrative = _call_gemini_json(narrative_prompt, api_key, timeout=90, temp=0.2)
+    if not isinstance(narrative, dict) or not narrative.get("summary"):
+        return None
+    return {**verified_ois, **narrative}
 
 
 def generate_deep_g8_theses_with_ai(profiles, cross_asset, economic_calendar, stories, existing_theses, last_ai_search_at):
