@@ -580,7 +580,35 @@ def resolve_gemini_models():
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
         return []
-    return ["gemini-2.5-flash", "gemini-2.0-flash"]
+    discovered = []
+    try:
+        list_url = f"https://generativelanguage.googleapis.com/v1beta/models?key={api_key}"
+        data = http_get_json(list_url, timeout=12)
+        for m in data.get("models", []):
+            methods = m.get("supportedGenerationMethods", [])
+            name = m.get("name", "").replace("models/", "").strip()
+            if "generateContent" in methods and "gemini" in name.lower():
+                if not any(skip in name.lower() for skip in ("embedding", "aqa", "imagen", "veo", "tts", "audio", "robotics")):
+                    discovered.append(name)
+    except Exception as err:
+        print(f"[AI WARN] Model discovery failed: {err}")
+
+    preferred_order = [
+        "gemini-3-flash-preview",
+        "gemini-3.1-pro-preview",
+        "gemini-2.5-flash",
+        "gemini-2.5-flash-lite",
+        "gemini-flash-latest",
+        "gemini-pro-latest",
+    ]
+    ordered = [m for m in preferred_order if m in discovered]
+    for m in discovered:
+        if m not in ordered:
+            ordered.append(m)
+    if not ordered:
+        ordered = ["gemini-3-flash-preview", "gemini-flash-latest", "gemini-2.5-flash-lite"]
+    print(f"[AI MODELS] Active models on your key: {ordered[:4]}")
+    return ordered[:4]
 
 
 def enrich_top_stories_with_ai(stories, models):
