@@ -10,114 +10,167 @@ from datetime import datetime, timezone, timedelta
 
 G8_CURRENCIES = ["USD", "EUR", "GBP", "JPY", "CHF", "AUD", "NZD", "CAD"]
 
-# Curated MAIN institutional indicators per G8 currency (High & Medium impact across Inflation, Labor, Growth, Central Bank)
+# Curated MAIN institutional indicators per G8 currency — every periodicity & release separated individually (High & Medium impact)
 MAIN_CURATED_INDICATORS = {
     "USD": [
-        ("INFLATION", "HIGH", "Core PCE Price Index (MoM & YoY)"),
-        ("INFLATION", "HIGH", "Headline CPI & Core CPI (MoM & YoY)"),
-        ("INFLATION", "HIGH", "Producer Price Index (PPI & Core PPI MoM)"),
+        ("INFLATION", "HIGH", "Core PCE Price Index MoM"),
+        ("INFLATION", "HIGH", "Core PCE Price Index YoY"),
+        ("INFLATION", "HIGH", "Headline CPI MoM"),
+        ("INFLATION", "HIGH", "Headline CPI YoY"),
+        ("INFLATION", "HIGH", "Core CPI MoM"),
+        ("INFLATION", "HIGH", "Core CPI YoY"),
+        ("INFLATION", "HIGH", "Producer Price Index (PPI) MoM"),
+        ("INFLATION", "HIGH", "Core PPI MoM"),
         ("INFLATION", "HIGH", "ISM Services Prices Paid"),
-        ("INFLATION", "MEDIUM", "Employment Cost Index (ECI QoQ)"),
+        ("INFLATION", "HIGH", "University of Michigan 1Y Inflation Expectations"),
+        ("INFLATION", "MEDIUM", "Employment Cost Index (ECI) QoQ"),
+        ("INFLATION", "MEDIUM", "ISM Manufacturing Prices Paid"),
         ("LABOR", "HIGH", "Nonfarm Payrolls (NFP)"),
         ("LABOR", "HIGH", "Unemployment Rate (U-3)"),
-        ("LABOR", "HIGH", "Average Hourly Earnings (MoM & YoY)"),
+        ("LABOR", "HIGH", "Average Hourly Earnings MoM"),
+        ("LABOR", "HIGH", "Average Hourly Earnings YoY"),
         ("LABOR", "HIGH", "JOLTS Job Openings"),
-        ("LABOR", "MEDIUM", "Weekly Initial & Continuing Jobless Claims"),
-        ("GROWTH", "HIGH", "Advance / Preliminary / Final GDP (QoQ)"),
-        ("GROWTH", "HIGH", "Advance Retail Sales & Core Retail Sales (MoM)"),
+        ("LABOR", "MEDIUM", "ADP Nonfarm Employment Change"),
+        ("LABOR", "MEDIUM", "Initial Jobless Claims"),
+        ("LABOR", "MEDIUM", "Continuing Jobless Claims"),
+        ("GROWTH", "HIGH", "Advance GDP QoQ"),
+        ("GROWTH", "HIGH", "Preliminary GDP QoQ"),
+        ("GROWTH", "HIGH", "Final GDP QoQ"),
+        ("GROWTH", "HIGH", "Advance Retail Sales MoM"),
+        ("GROWTH", "HIGH", "Core Retail Sales MoM"),
         ("GROWTH", "HIGH", "ISM Manufacturing PMI"),
         ("GROWTH", "HIGH", "ISM Services PMI"),
-        ("GROWTH", "MEDIUM", "Durable Goods Orders & Core Durable Goods (MoM)"),
-        ("CENTRAL BANK", "HIGH", "FOMC Federal Funds Rate Decision & Statement"),
-        ("CENTRAL BANK", "HIGH", "FOMC Summary of Economic Projections (Dot Plot)"),
+        ("GROWTH", "MEDIUM", "Durable Goods Orders MoM"),
+        ("GROWTH", "MEDIUM", "Core Durable Goods Orders MoM"),
+        ("GROWTH", "MEDIUM", "Industrial Production MoM"),
+        ("GROWTH", "MEDIUM", "CB Consumer Confidence"),
+        ("CENTRAL BANK", "HIGH", "FOMC Federal Funds Rate Decision"),
+        ("CENTRAL BANK", "HIGH", "FOMC Dot Plot Projections"),
         ("CENTRAL BANK", "MEDIUM", "FOMC Meeting Minutes"),
     ],
     "EUR": [
-        ("INFLATION", "HIGH", "Eurozone Flash & Final HICP Core & Headline CPI"),
-        ("INFLATION", "HIGH", "German Preliminary & Final CPI (MoM & YoY)"),
-        ("INFLATION", "MEDIUM", "Eurozone Producer Price Index (PPI MoM & YoY)"),
-        ("LABOR", "HIGH", "German Unemployment Change & Rate"),
+        ("INFLATION", "HIGH", "Eurozone Flash HICP Headline CPI YoY"),
+        ("INFLATION", "HIGH", "Eurozone Final HICP Headline CPI YoY"),
+        ("INFLATION", "HIGH", "Eurozone Core HICP CPI YoY"),
+        ("INFLATION", "HIGH", "German Preliminary CPI MoM"),
+        ("INFLATION", "HIGH", "German Preliminary CPI YoY"),
+        ("INFLATION", "MEDIUM", "Eurozone Producer Price Index (PPI) MoM"),
+        ("INFLATION", "MEDIUM", "Eurozone Producer Price Index (PPI) YoY"),
+        ("LABOR", "HIGH", "German Unemployment Change"),
+        ("LABOR", "HIGH", "German Unemployment Rate"),
         ("LABOR", "MEDIUM", "Eurozone Unemployment Rate"),
-        ("LABOR", "MEDIUM", "Eurozone Negotiated Wage Growth (QoQ)"),
-        ("GROWTH", "HIGH", "HCOB Eurozone & German Flash Manufacturing & Services PMIs"),
+        ("LABOR", "MEDIUM", "Eurozone Negotiated Wage Growth QoQ"),
+        ("GROWTH", "HIGH", "HCOB Eurozone Flash Manufacturing PMI"),
+        ("GROWTH", "HIGH", "HCOB Eurozone Flash Services PMI"),
+        ("GROWTH", "HIGH", "HCOB German Flash Manufacturing PMI"),
         ("GROWTH", "HIGH", "German IFO Business Climate"),
-        ("GROWTH", "HIGH", "Eurozone Flash GDP (QoQ & YoY)"),
+        ("GROWTH", "HIGH", "Eurozone Flash GDP QoQ"),
+        ("GROWTH", "HIGH", "Eurozone Flash GDP YoY"),
         ("GROWTH", "HIGH", "German ZEW Economic Sentiment"),
-        ("GROWTH", "MEDIUM", "Eurozone & German Retail Sales (MoM)"),
-        ("CENTRAL BANK", "HIGH", "ECB Deposit Facility & Main Refinancing Rate Decisions"),
-        ("CENTRAL BANK", "HIGH", "ECB President Press Conference & Staff Projections"),
-        ("CENTRAL BANK", "MEDIUM", "ECB Monetary Policy Meeting Accounts (Minutes)"),
+        ("GROWTH", "MEDIUM", "Eurozone Retail Sales MoM"),
+        ("GROWTH", "MEDIUM", "German Industrial Production MoM"),
+        ("CENTRAL BANK", "HIGH", "ECB Deposit Facility Rate Decision"),
+        ("CENTRAL BANK", "HIGH", "ECB Main Refinancing Rate Decision"),
+        ("CENTRAL BANK", "MEDIUM", "ECB Monetary Policy Meeting Accounts"),
     ],
     "GBP": [
-        ("INFLATION", "HIGH", "UK Headline CPI, Core CPI & Services CPI (YoY)"),
-        ("INFLATION", "MEDIUM", "UK Producer Price Index (PPI Input & Output)"),
-        ("LABOR", "HIGH", "Average Earnings Index (3m/YoY, ex-Bonus)"),
-        ("LABOR", "HIGH", "Claimant Count Change & ILO Unemployment Rate"),
-        ("GROWTH", "HIGH", "UK Monthly GDP (MoM) & Quarterly GDP (QoQ)"),
-        ("GROWTH", "HIGH", "S&P Global UK Flash Manufacturing & Services PMIs"),
-        ("GROWTH", "HIGH", "UK Retail Sales (MoM & YoY)"),
-        ("CENTRAL BANK", "HIGH", "BoE Official Bank Rate Decision & MPC Vote Split"),
-        ("CENTRAL BANK", "HIGH", "BoE Monetary Policy Report (MPR) & Governor Press Conf"),
+        ("INFLATION", "HIGH", "UK Headline CPI YoY"),
+        ("INFLATION", "HIGH", "UK Core CPI YoY"),
+        ("INFLATION", "HIGH", "UK Services CPI YoY"),
+        ("INFLATION", "MEDIUM", "UK PPI Output MoM"),
+        ("INFLATION", "MEDIUM", "UK PPI Input MoM"),
+        ("LABOR", "HIGH", "Average Earnings Index 3M/YoY"),
+        ("LABOR", "HIGH", "Average Earnings ex-Bonus 3M/YoY"),
+        ("LABOR", "HIGH", "Claimant Count Change"),
+        ("LABOR", "HIGH", "UK ILO Unemployment Rate"),
+        ("GROWTH", "HIGH", "UK GDP MoM"),
+        ("GROWTH", "HIGH", "UK GDP QoQ"),
+        ("GROWTH", "HIGH", "S&P Global UK Flash Manufacturing PMI"),
+        ("GROWTH", "HIGH", "S&P Global UK Flash Services PMI"),
+        ("GROWTH", "HIGH", "UK Retail Sales MoM"),
+        ("GROWTH", "HIGH", "UK Retail Sales YoY"),
+        ("CENTRAL BANK", "HIGH", "BoE Official Bank Rate Decision"),
+        ("CENTRAL BANK", "HIGH", "MPC Official Bank Rate Vote Split"),
     ],
     "JPY": [
-        ("INFLATION", "HIGH", "Tokyo Core CPI (YoY)"),
-        ("INFLATION", "HIGH", "National Core CPI & Core-Core CPI (YoY)"),
-        ("INFLATION", "MEDIUM", "Corporate Goods Price Index / PPI (YoY)"),
-        ("LABOR", "HIGH", "Rengo Spring Shunto Wage Negotiation Tallies"),
-        ("LABOR", "HIGH", "Labor Cash Earnings (YoY)"),
-        ("LABOR", "MEDIUM", "Japan Unemployment Rate & Jobs-to-Applicants Ratio"),
-        ("GROWTH", "HIGH", "BoJ Tankan Large Manufacturers & Non-Manufacturers Index"),
-        ("GROWTH", "HIGH", "Japan Preliminary & Revised GDP (QoQ)"),
-        ("GROWTH", "MEDIUM", "Japan Retail Sales (YoY) & Industrial Production (MoM)"),
-        ("CENTRAL BANK", "HIGH", "BoJ Overnight Call Rate Decision & Policy Statement"),
-        ("CENTRAL BANK", "HIGH", "BoJ Quarterly Outlook Report & Governor Press Conf"),
-        ("CENTRAL BANK", "MEDIUM", "BoJ Summary of Opinions & MoF FX Warnings"),
+        ("INFLATION", "HIGH", "Tokyo Core CPI YoY"),
+        ("INFLATION", "HIGH", "National Core CPI YoY"),
+        ("INFLATION", "HIGH", "National Core-Core CPI YoY"),
+        ("INFLATION", "MEDIUM", "Japan Corporate Goods Price Index (PPI) YoY"),
+        ("LABOR", "HIGH", "Rengo Spring Shunto Wage Negotiation Tally"),
+        ("LABOR", "HIGH", "Japan Labor Cash Earnings YoY"),
+        ("LABOR", "MEDIUM", "Japan Unemployment Rate"),
+        ("GROWTH", "HIGH", "BoJ Tankan Large Manufacturers Index"),
+        ("GROWTH", "HIGH", "BoJ Tankan Large Non-Manufacturers Index"),
+        ("GROWTH", "HIGH", "Japan Preliminary GDP QoQ"),
+        ("GROWTH", "HIGH", "Japan Revised GDP QoQ"),
+        ("GROWTH", "MEDIUM", "Japan Retail Sales YoY"),
+        ("GROWTH", "MEDIUM", "Japan Industrial Production MoM"),
+        ("CENTRAL BANK", "HIGH", "BoJ Overnight Call Rate Decision"),
+        ("CENTRAL BANK", "MEDIUM", "BoJ Summary of Opinions"),
     ],
     "CHF": [
-        ("INFLATION", "HIGH", "Swiss Headline CPI & Core CPI (MoM & YoY)"),
-        ("INFLATION", "MEDIUM", "Swiss Producer & Import Prices (PPI)"),
-        ("LABOR", "MEDIUM", "Swiss Unemployment Rate (SA)"),
-        ("GROWTH", "HIGH", "Swiss GDP (QoQ & YoY)"),
+        ("INFLATION", "HIGH", "Swiss Headline CPI MoM"),
+        ("INFLATION", "HIGH", "Swiss Headline CPI YoY"),
+        ("INFLATION", "HIGH", "Swiss Core CPI YoY"),
+        ("INFLATION", "MEDIUM", "Swiss Producer & Import Prices MoM"),
+        ("LABOR", "MEDIUM", "Swiss Unemployment Rate"),
+        ("GROWTH", "HIGH", "Swiss GDP QoQ"),
+        ("GROWTH", "HIGH", "Swiss GDP YoY"),
         ("GROWTH", "HIGH", "KOF Economic Barometer"),
-        ("GROWTH", "MEDIUM", "procure.ch Manufacturing & Services PMIs"),
-        ("CENTRAL BANK", "HIGH", "SNB Policy Rate Decision & Monetary Policy Assessment"),
+        ("GROWTH", "MEDIUM", "procure.ch Manufacturing PMI"),
+        ("CENTRAL BANK", "HIGH", "SNB Policy Rate Decision"),
         ("CENTRAL BANK", "MEDIUM", "SNB Sight Deposits Weekly Data"),
     ],
     "AUD": [
-        ("INFLATION", "HIGH", "Australia Quarterly CPI & Trimmed Mean CPI"),
-        ("INFLATION", "HIGH", "Australia Monthly CPI Indicator (YoY)"),
-        ("INFLATION", "MEDIUM", "Australia Wage Price Index (QoQ & YoY)"),
-        ("LABOR", "HIGH", "Australia Employment Change & Unemployment Rate"),
-        ("LABOR", "MEDIUM", "NAB Business Confidence & Conditions"),
-        ("GROWTH", "HIGH", "Australian GDP (QoQ & YoY)"),
-        ("GROWTH", "HIGH", "Australia Retail Sales / Household Spending Indicator"),
-        ("GROWTH", "MEDIUM", "Australia Trade Balance & Judo Bank Flash PMIs"),
-        ("CENTRAL BANK", "HIGH", "RBA Official Cash Rate Decision & Policy Statement"),
-        ("CENTRAL BANK", "HIGH", "RBA Statement on Monetary Policy (SoMP)"),
+        ("INFLATION", "HIGH", "Australia Quarterly CPI QoQ"),
+        ("INFLATION", "HIGH", "Australia Quarterly CPI YoY"),
+        ("INFLATION", "HIGH", "Australia Trimmed Mean CPI QoQ"),
+        ("INFLATION", "HIGH", "Australia Trimmed Mean CPI YoY"),
+        ("INFLATION", "HIGH", "Australia Monthly CPI Indicator YoY"),
+        ("INFLATION", "MEDIUM", "Australia Wage Price Index QoQ"),
+        ("LABOR", "HIGH", "Australia Employment Change"),
+        ("LABOR", "HIGH", "Australia Unemployment Rate"),
+        ("LABOR", "MEDIUM", "NAB Business Confidence"),
+        ("GROWTH", "HIGH", "Australian GDP QoQ"),
+        ("GROWTH", "HIGH", "Australian GDP YoY"),
+        ("GROWTH", "HIGH", "Australia Retail Sales MoM"),
+        ("GROWTH", "MEDIUM", "Australia Trade Balance"),
+        ("CENTRAL BANK", "HIGH", "RBA Official Cash Rate Decision"),
         ("CENTRAL BANK", "MEDIUM", "RBA Monetary Policy Meeting Minutes"),
     ],
     "NZD": [
-        ("INFLATION", "HIGH", "New Zealand Quarterly CPI & Non-Tradables CPI"),
-        ("INFLATION", "HIGH", "RBNZ 2-Year Inflation Expectations (QoQ)"),
-        ("LABOR", "HIGH", "New Zealand Quarterly Employment Change & Unemployment Rate"),
-        ("LABOR", "HIGH", "New Zealand Labor Cost Index / Wage Growth (QoQ)"),
-        ("GROWTH", "HIGH", "New Zealand Quarterly GDP (QoQ & YoY)"),
+        ("INFLATION", "HIGH", "New Zealand Quarterly CPI QoQ"),
+        ("INFLATION", "HIGH", "New Zealand Quarterly CPI YoY"),
+        ("INFLATION", "HIGH", "New Zealand Non-Tradables CPI QoQ"),
+        ("INFLATION", "HIGH", "RBNZ 2-Year Inflation Expectations QoQ"),
+        ("LABOR", "HIGH", "New Zealand Quarterly Employment Change QoQ"),
+        ("LABOR", "HIGH", "New Zealand Unemployment Rate"),
+        ("LABOR", "HIGH", "New Zealand Labor Cost Index QoQ"),
+        ("GROWTH", "HIGH", "New Zealand Quarterly GDP QoQ"),
+        ("GROWTH", "HIGH", "New Zealand Quarterly GDP YoY"),
         ("GROWTH", "HIGH", "Global Dairy Trade (GDT) Price Index"),
-        ("GROWTH", "MEDIUM", "ANZ Business Confidence & Retail Sales (QoQ)"),
-        ("CENTRAL BANK", "HIGH", "RBNZ Official Cash Rate (OCR) Decision & OCR Track"),
+        ("GROWTH", "MEDIUM", "ANZ Business Confidence"),
+        ("CENTRAL BANK", "HIGH", "RBNZ Official Cash Rate (OCR) Decision"),
         ("CENTRAL BANK", "MEDIUM", "RBNZ Monetary Policy Review"),
     ],
     "CAD": [
-        ("INFLATION", "HIGH", "Canadian Headline CPI, CPI-Trim & CPI-Median"),
-        ("INFLATION", "MEDIUM", "BoC Business Outlook Survey (BOS) Inflation Expectations"),
-        ("LABOR", "HIGH", "Canadian Employment Change, Unemployment Rate & Hourly Wages"),
-        ("GROWTH", "HIGH", "Canadian Monthly GDP (MoM) & Quarterly GDP (QoQ)"),
-        ("GROWTH", "HIGH", "Canada Retail Sales & Core Retail Sales (MoM)"),
+        ("INFLATION", "HIGH", "Canadian Headline CPI MoM"),
+        ("INFLATION", "HIGH", "Canadian Headline CPI YoY"),
+        ("INFLATION", "HIGH", "Canadian CPI-Trim YoY"),
+        ("INFLATION", "HIGH", "Canadian CPI-Median YoY"),
+        ("INFLATION", "MEDIUM", "BoC Business Outlook Survey Inflation Expectations"),
+        ("LABOR", "HIGH", "Canadian Employment Change"),
+        ("LABOR", "HIGH", "Canadian Unemployment Rate"),
+        ("LABOR", "HIGH", "Canadian Average Hourly Wages YoY"),
+        ("GROWTH", "HIGH", "Canadian Monthly GDP MoM"),
+        ("GROWTH", "HIGH", "Canadian Quarterly GDP QoQ"),
+        ("GROWTH", "HIGH", "Canada Retail Sales MoM"),
+        ("GROWTH", "HIGH", "Canada Core Retail Sales MoM"),
         ("GROWTH", "HIGH", "Ivey PMI"),
-        ("GROWTH", "MEDIUM", "Canada Merchandise Trade Balance & Manufacturing Sales"),
-        ("CENTRAL BANK", "HIGH", "Bank of Canada Overnight Rate Decision & Statement"),
-        ("CENTRAL BANK", "HIGH", "BoC Monetary Policy Report (MPR)"),
-        ("CENTRAL BANK", "MEDIUM", "BoC Summary of Deliberations (Minutes)"),
+        ("GROWTH", "MEDIUM", "Canada Merchandise Trade Balance"),
+        ("CENTRAL BANK", "HIGH", "Bank of Canada Overnight Rate Decision"),
+        ("CENTRAL BANK", "MEDIUM", "BoC Summary of Deliberations"),
     ],
 }
 
@@ -317,49 +370,52 @@ def fetch_fred_official_macro_series():
     """Fetches 100% genuine official macroeconomic time series & rolling 10-print history directly from St. Louis Fed (FRED) CSV endpoints."""
     series_catalog = {
         "USD": [
-            {"id": "PCEPILFE", "title": "Core PCE Price Index (YoY %)", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy", "unit": "%", "isMain": True},
-            {"id": "CPIAUCSL", "title": "Headline CPI (YoY %)", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy", "unit": "%", "isMain": True},
-            {"id": "CPILFESL", "title": "Core CPI ex-Food & Energy (YoY %)", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy", "unit": "%", "isMain": True},
-            {"id": "PPIACO", "title": "Producer Price Index (PPI MoM %)", "pillar": "INFLATION", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
-            {"id": "PAYEMS", "title": "Nonfarm Payrolls (Monthly Change K)", "pillar": "LABOR", "impact": "HIGH", "mode": "diff", "unit": "K", "isMain": True},
-            {"id": "UNRATE", "title": "US Unemployment Rate (U-3 %)", "pillar": "LABOR", "impact": "HIGH", "mode": "raw", "unit": "%", "isMain": True},
-            {"id": "CES0500000003", "title": "Average Hourly Earnings (YoY %)", "pillar": "LABOR", "impact": "HIGH", "mode": "yoy", "unit": "%", "isMain": True},
-            {"id": "RSAFS", "title": "Advance Retail Sales (MoM %)", "pillar": "GROWTH", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
-            {"id": "FEDFUNDS", "title": "Federal Funds Effective Rate (%)", "pillar": "CENTRAL BANK", "impact": "HIGH", "mode": "raw", "unit": "%", "isMain": True},
-            {"id": "DGS10", "title": "US 10-Year Treasury Yield (%)", "pillar": "CENTRAL BANK", "impact": "HIGH", "mode": "raw", "unit": "%", "isMain": True},
+            {"id": "PCEPILFE", "title": "Core PCE Price Index MoM", "pillar": "INFLATION", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
+            {"id": "PCEPILFE", "title": "Core PCE Price Index YoY", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy", "unit": "%", "isMain": True},
+            {"id": "CPIAUCSL", "title": "Headline CPI MoM", "pillar": "INFLATION", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
+            {"id": "CPIAUCSL", "title": "Headline CPI YoY", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy", "unit": "%", "isMain": True},
+            {"id": "CPILFESL", "title": "Core CPI MoM", "pillar": "INFLATION", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
+            {"id": "CPILFESL", "title": "Core CPI YoY", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy", "unit": "%", "isMain": True},
+            {"id": "PPIACO", "title": "Producer Price Index (PPI) MoM", "pillar": "INFLATION", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
+            {"id": "PAYEMS", "title": "Nonfarm Payrolls (NFP)", "pillar": "LABOR", "impact": "HIGH", "mode": "diff", "unit": "K", "isMain": True},
+            {"id": "UNRATE", "title": "Unemployment Rate (U-3)", "pillar": "LABOR", "impact": "HIGH", "mode": "raw", "unit": "%", "isMain": True},
+            {"id": "CES0500000003", "title": "Average Hourly Earnings MoM", "pillar": "LABOR", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
+            {"id": "CES0500000003", "title": "Average Hourly Earnings YoY", "pillar": "LABOR", "impact": "HIGH", "mode": "yoy", "unit": "%", "isMain": True},
+            {"id": "ICSA", "title": "Initial Jobless Claims", "pillar": "LABOR", "impact": "MEDIUM", "mode": "raw", "unit": "", "isMain": True},
+            {"id": "RSAFS", "title": "Advance Retail Sales MoM", "pillar": "GROWTH", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
+            {"id": "INDPRO", "title": "Industrial Production MoM", "pillar": "GROWTH", "impact": "MEDIUM", "mode": "mom", "unit": "%", "isMain": True},
+            {"id": "FEDFUNDS", "title": "FOMC Federal Funds Rate Decision", "pillar": "CENTRAL BANK", "impact": "HIGH", "mode": "raw", "unit": "%", "isMain": True},
         ],
         "EUR": [
-            {"id": "CP0000EZ19M086NEST", "title": "Eurozone HICP Inflation (YoY %)", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy", "unit": "%", "isMain": True},
-            {"id": "LRHUTTTTEZM156S", "title": "Eurozone Unemployment Rate (%)", "pillar": "LABOR", "impact": "MEDIUM", "mode": "raw", "unit": "%", "isMain": True},
-            {"id": "ECBDFR", "title": "ECB Deposit Facility Rate (%)", "pillar": "CENTRAL BANK", "impact": "HIGH", "mode": "raw", "unit": "%", "isMain": True},
+            {"id": "CP0000EZ19M086NEST", "title": "Eurozone Final HICP Headline CPI YoY", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy", "unit": "%", "isMain": True},
+            {"id": "LRHUTTTTEZM156S", "title": "Eurozone Unemployment Rate", "pillar": "LABOR", "impact": "MEDIUM", "mode": "raw", "unit": "%", "isMain": True},
+            {"id": "ECBDFR", "title": "ECB Deposit Facility Rate Decision", "pillar": "CENTRAL BANK", "impact": "HIGH", "mode": "raw", "unit": "%", "isMain": True},
         ],
         "GBP": [
-            {"id": "GBRCPIALLMINMEI", "title": "UK Headline CPI (YoY %)", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy", "unit": "%", "isMain": True},
-            {"id": "LMUNRRTTGBM156S", "title": "UK ILO Unemployment Rate (%)", "pillar": "LABOR", "impact": "HIGH", "mode": "raw", "unit": "%", "isMain": True},
-            {"id": "IRLTLT01GBM156N", "title": "UK 10-Year Gilt Yield (%)", "pillar": "CENTRAL BANK", "impact": "MEDIUM", "mode": "raw", "unit": "%", "isMain": True},
+            {"id": "GBRCPIALLMINMEI", "title": "UK Headline CPI YoY", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy", "unit": "%", "isMain": True},
+            {"id": "LMUNRRTTGBM156S", "title": "UK ILO Unemployment Rate", "pillar": "LABOR", "impact": "HIGH", "mode": "raw", "unit": "%", "isMain": True},
         ],
         "JPY": [
-            {"id": "JPNCPIALLMINMEI", "title": "Japan National Core CPI (YoY %)", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy", "unit": "%", "isMain": True},
-            {"id": "LRUNTTTTJPM156S", "title": "Japan Unemployment Rate (%)", "pillar": "LABOR", "impact": "MEDIUM", "mode": "raw", "unit": "%", "isMain": True},
-            {"id": "IRLTLT01JPM156N", "title": "Japan 10-Year JGB Yield (%)", "pillar": "CENTRAL BANK", "impact": "HIGH", "mode": "raw", "unit": "%", "isMain": True},
+            {"id": "JPNCPIALLMINMEI", "title": "National Core CPI YoY", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy", "unit": "%", "isMain": True},
+            {"id": "LRUNTTTTJPM156S", "title": "Japan Unemployment Rate", "pillar": "LABOR", "impact": "MEDIUM", "mode": "raw", "unit": "%", "isMain": True},
         ],
         "CHF": [
-            {"id": "CHECPIALLMINMEI", "title": "Switzerland Headline CPI (YoY %)", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy", "unit": "%", "isMain": True},
-            {"id": "IRLTLT01CHM156N", "title": "Switzerland 10-Year Bond Yield (%)", "pillar": "CENTRAL BANK", "impact": "MEDIUM", "mode": "raw", "unit": "%", "isMain": True},
+            {"id": "CHECPIALLMINMEI", "title": "Swiss Headline CPI MoM", "pillar": "INFLATION", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
+            {"id": "CHECPIALLMINMEI", "title": "Swiss Headline CPI YoY", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy", "unit": "%", "isMain": True},
         ],
         "AUD": [
-            {"id": "AUSCPIALLQINMEI", "title": "Australia Quarterly CPI (YoY %)", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy_q", "unit": "%", "isMain": True},
-            {"id": "LRUNTTTTAUM156S", "title": "Australia Unemployment Rate (%)", "pillar": "LABOR", "impact": "HIGH", "mode": "raw", "unit": "%", "isMain": True},
-            {"id": "IRLTLT01AUM156N", "title": "Australia 10-Year Bond Yield (%)", "pillar": "CENTRAL BANK", "impact": "MEDIUM", "mode": "raw", "unit": "%", "isMain": True},
+            {"id": "AUSCPIALLQINMEI", "title": "Australia Quarterly CPI QoQ", "pillar": "INFLATION", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
+            {"id": "AUSCPIALLQINMEI", "title": "Australia Quarterly CPI YoY", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy_q", "unit": "%", "isMain": True},
+            {"id": "LRUNTTTTAUM156S", "title": "Australia Unemployment Rate", "pillar": "LABOR", "impact": "HIGH", "mode": "raw", "unit": "%", "isMain": True},
         ],
         "NZD": [
-            {"id": "NZLCPIALLQINMEI", "title": "New Zealand Quarterly CPI (YoY %)", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy_q", "unit": "%", "isMain": True},
-            {"id": "IRLTLT01NZM156N", "title": "New Zealand 10-Year Bond Yield (%)", "pillar": "CENTRAL BANK", "impact": "MEDIUM", "mode": "raw", "unit": "%", "isMain": True},
+            {"id": "NZLCPIALLQINMEI", "title": "New Zealand Quarterly CPI QoQ", "pillar": "INFLATION", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
+            {"id": "NZLCPIALLQINMEI", "title": "New Zealand Quarterly CPI YoY", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy_q", "unit": "%", "isMain": True},
         ],
         "CAD": [
-            {"id": "CANCPIALLMINMEI", "title": "Canada Headline CPI (YoY %)", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy", "unit": "%", "isMain": True},
-            {"id": "LRUNTTTTCAM156S", "title": "Canada Unemployment Rate (%)", "pillar": "LABOR", "impact": "HIGH", "mode": "raw", "unit": "%", "isMain": True},
-            {"id": "IRLTLT01CAM156N", "title": "Canada 10-Year Bond Yield (%)", "pillar": "CENTRAL BANK", "impact": "MEDIUM", "mode": "raw", "unit": "%", "isMain": True},
+            {"id": "CANCPIALLMINMEI", "title": "Canadian Headline CPI MoM", "pillar": "INFLATION", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
+            {"id": "CANCPIALLMINMEI", "title": "Canadian Headline CPI YoY", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy", "unit": "%", "isMain": True},
+            {"id": "LRUNTTTTCAM156S", "title": "Canadian Unemployment Rate", "pillar": "LABOR", "impact": "HIGH", "mode": "raw", "unit": "%", "isMain": True},
         ],
     }
 
@@ -603,7 +659,7 @@ def fetch_economic_calendar_90d():
                     "forecast": latest_ev["forecast"] or "—",
                     "previous": latest_ev["previous"] or "—",
                     "lastReleaseDate": latest_ev["dayLabel"],
-                    "nextReleaseDate": matching_next["dayLabel"] if matching_next else "Scheduled",
+                    "nextReleaseDate": matching_next["dayLabel"] if matching_next else "Upcoming Cycle",
                     "source": "TradingView Live + 10M History",
                     "history": rolling_history,
                 })
@@ -617,7 +673,7 @@ def fetch_economic_calendar_90d():
                     "forecast": matching_fred["forecast"],
                     "previous": matching_fred["previous"],
                     "lastReleaseDate": matching_fred["lastReleaseDate"],
-                    "nextReleaseDate": matching_next["dayLabel"] if matching_next else "Scheduled",
+                    "nextReleaseDate": matching_next["dayLabel"] if matching_next else "Upcoming Cycle",
                     "source": matching_fred["source"],
                     "history": rolling_history,
                 })
@@ -627,11 +683,11 @@ def fetch_economic_calendar_90d():
                     "impact": imp,
                     "isMain": True,
                     "title": c_title,
-                    "actual": "Scheduled",
-                    "forecast": matching_next["forecast"] if (matching_next and matching_next.get("forecast")) else "Upcoming",
+                    "actual": "Awaiting Print",
+                    "forecast": matching_next["forecast"] if (matching_next and matching_next.get("forecast")) else "—",
                     "previous": matching_next["previous"] if (matching_next and matching_next.get("previous")) else "—",
-                    "lastReleaseDate": matching_next["dayLabel"] if matching_next else "Next Release",
-                    "nextReleaseDate": matching_next["dayLabel"] if matching_next else "Scheduled",
+                    "lastReleaseDate": matching_next["dayLabel"] if matching_next else "Next Calendar Window",
+                    "nextReleaseDate": matching_next["dayLabel"] if matching_next else "Upcoming Cycle",
                     "source": "MAIN Watchlist",
                     "history": rolling_history,
                 })
@@ -644,60 +700,90 @@ def fetch_economic_calendar_90d():
     }
 
 
-def recalculate_dynamic_g8_profiles(existing_profiles, cross_asset, economic_calendar):
-    """Recalculates 6-pillar scores & beat/miss counts for all G8 currencies."""
+def recalculate_dynamic_g8_profiles(existing_profiles, cross_asset, economic_calendar, stories):
+    """Comprehensive 7-factor institutional scoring engine combining Central Bank policy & speeches, real/nominal yields, all macro table beats/misses, live institutional news, geopolitical/commodity terms of trade, CFTC COT flows & Risk-On/Risk-Off VIX regime."""
     base_defaults = {
-        "USD": {"bank": "Federal Reserve (FOMC)", "score": 84, "bias": "BULLISH", "stance": "Hawkish Hold", "policy": 4.13, "y10": 4.96, "cpi": 3.68, "unemp": 4.0, "real10y": 1.28, "reerValuation": "FAIR VALUE", "reerDeviationPct": 1.4},
-        "CHF": {"bank": "Swiss National Bank (SNB)", "score": 76, "bias": "BULLISH", "stance": "Defensive Floor", "policy": 0.00, "y10": 0.52, "cpi": 1.40, "unemp": 2.6, "real10y": -0.88, "reerValuation": "FAIR VALUE", "reerDeviationPct": 1.8},
-        "GBP": {"bank": "Bank of England (BoE)", "score": 64, "bias": "BULLISH", "stance": "Gradual Cut", "policy": 4.00, "y10": 4.65, "cpi": 3.60, "unemp": 4.6, "real10y": 1.05, "reerValuation": "FAIR VALUE", "reerDeviationPct": 1.2},
-        "CAD": {"bank": "Bank of Canada (BoC)", "score": 54, "bias": "NEUTRAL", "stance": "Neutral Hold", "policy": 2.75, "y10": 3.48, "cpi": 3.10, "unemp": 6.4, "real10y": 0.38, "reerValuation": "UNDERVALUED", "reerDeviationPct": -3.2},
+        "USD": {"bank": "Federal Reserve (FOMC)", "score": 80, "bias": "BULLISH", "stance": "Hawkish Hold", "policy": 4.13, "y10": 4.96, "cpi": 3.68, "unemp": 4.0, "real10y": 1.28, "reerValuation": "FAIR VALUE", "reerDeviationPct": 1.4},
+        "CHF": {"bank": "Swiss National Bank (SNB)", "score": 72, "bias": "BULLISH", "stance": "Defensive Floor", "policy": 0.00, "y10": 0.52, "cpi": 1.40, "unemp": 2.6, "real10y": -0.88, "reerValuation": "FAIR VALUE", "reerDeviationPct": 1.8},
+        "GBP": {"bank": "Bank of England (BoE)", "score": 62, "bias": "BULLISH", "stance": "Gradual Cut", "policy": 4.00, "y10": 4.65, "cpi": 3.60, "unemp": 4.6, "real10y": 1.05, "reerValuation": "FAIR VALUE", "reerDeviationPct": 1.2},
+        "CAD": {"bank": "Bank of Canada (BoC)", "score": 52, "bias": "NEUTRAL", "stance": "Neutral Hold", "policy": 2.75, "y10": 3.48, "cpi": 3.10, "unemp": 6.4, "real10y": 0.38, "reerValuation": "UNDERVALUED", "reerDeviationPct": -3.2},
         "AUD": {"bank": "Reserve Bank of Australia (RBA)", "score": 48, "bias": "NEUTRAL", "stance": "Cautious Hold", "policy": 4.85, "y10": 4.78, "cpi": 4.90, "unemp": 4.9, "real10y": -0.12, "reerValuation": "FAIR VALUE", "reerDeviationPct": -0.8},
-        "NZD": {"bank": "Reserve Bank of New Zealand (RBNZ)", "score": 34, "bias": "BEARISH", "stance": "Dovish Easing", "policy": 3.00, "y10": 4.55, "cpi": 3.70, "unemp": 5.7, "real10y": 0.85, "reerValuation": "UNDERVALUED", "reerDeviationPct": -3.5},
-        "EUR": {"bank": "European Central Bank (ECB)", "score": 30, "bias": "BEARISH", "stance": "Dovish Easing", "policy": 2.50, "y10": 2.74, "cpi": 3.70, "unemp": 6.6, "real10y": -0.96, "reerValuation": "FAIR VALUE", "reerDeviationPct": -0.5},
-        "JPY": {"bank": "Bank of Japan (BoJ)", "score": 26, "bias": "BEARISH", "stance": "Ultra-Gradual", "policy": 1.25, "y10": 1.62, "cpi": 2.30, "unemp": 2.4, "real10y": -0.68, "reerValuation": "UNDERVALUED", "reerDeviationPct": -11.4},
+        "NZD": {"bank": "Reserve Bank of New Zealand (RBNZ)", "score": 35, "bias": "BEARISH", "stance": "Dovish Easing", "policy": 3.00, "y10": 4.55, "cpi": 3.70, "unemp": 5.7, "real10y": 0.85, "reerValuation": "UNDERVALUED", "reerDeviationPct": -3.5},
+        "EUR": {"bank": "European Central Bank (ECB)", "score": 31, "bias": "BEARISH", "stance": "Dovish Easing", "policy": 2.50, "y10": 2.74, "cpi": 3.70, "unemp": 6.6, "real10y": -0.96, "reerValuation": "FAIR VALUE", "reerDeviationPct": -0.5},
+        "JPY": {"bank": "Bank of Japan (BoJ)", "score": 27, "bias": "BEARISH", "stance": "Ultra-Gradual", "policy": 1.25, "y10": 1.62, "cpi": 2.30, "unemp": 2.4, "real10y": -0.68, "reerValuation": "UNDERVALUED", "reerDeviationPct": -11.4},
     }
 
     profiles_out = {}
     scorecards = economic_calendar.get("scorecards", {})
     is_risk_off = cross_asset.get("regime") == "RISK-OFF"
+    wti_oil = float(cross_asset.get("wtiOil") or 79.85)
 
     for ccy in G8_CURRENCIES:
         prof = dict(base_defaults[ccy])
         if isinstance(existing_profiles.get(ccy), dict):
             prof.update(existing_profiles[ccy])
 
+        # 1. All Macro Table Releases (Beats vs Misses)
         rows = scorecards.get(ccy, [])
         beats = 0
         misses = 0
-        for r in rows[:15]:
-            act_s = str(r.get("actual", "")).replace("%", "").replace("K", "").replace("+", "").strip()
-            fc_s = str(r.get("forecast", "")).replace("%", "").replace("K", "").replace("+", "").strip()
+        for r in rows:
+            act_s = re.sub(r"[^0-9.\-+]", "", str(r.get("actual", "")))
+            fc_s = re.sub(r"[^0-9.\-+]", "", str(r.get("forecast", "")))
             try:
                 a_v = float(act_s)
                 f_v = float(fc_s)
+                weight = 2 if r.get("impact") == "HIGH" else 1
                 if a_v > f_v:
-                    beats += 1
+                    beats += weight
                 elif a_v < f_v:
-                    misses += 1
+                    misses += weight
             except ValueError:
                 pass
+        macro_delta = max(-7, min(7, beats - misses))
 
-        adj = max(-6, min(6, (beats - misses) * 1))
-        if is_risk_off and ccy in ("USD", "CHF"):
-            adj += 2
-        elif is_risk_off and ccy in ("AUD", "NZD", "EUR"):
-            adj -= 2
+        # 2. Live Institutional News & Central Bank Rhetoric
+        ccy_stories = [s for s in (stories or []) if (s.get("currency") or "").upper() == ccy]
+        news_bull = sum(1 for s in ccy_stories if (s.get("dir") or "").upper() == "BULLISH")
+        news_bear = sum(1 for s in ccy_stories if (s.get("dir") or "").upper() == "BEARISH")
+        hd_score = float((prof.get("hawkDove") or {}).get("score") or 0.0)
+        news_and_speech_delta = max(-5, min(5, (news_bull - news_bear) + int(round(hd_score / 2.5))))
 
-        new_score = max(12, min(95, int(base_defaults[ccy]["score"]) + adj))
+        # 3. CFTC COT & TFF Institutional Positioning
+        cot = prof.get("cot") or {}
+        cot_net = float(cot.get("netContracts") or 0)
+        cot_chg = float(cot.get("weeklyChange") or 0)
+        cot_delta = (2 if cot_net > 10000 else (-2 if cot_net < -20000 else 0)) + (1 if cot_chg > 2000 else (-1 if cot_chg < -2000 else 0))
+        cot_delta = max(-3, min(3, cot_delta))
+
+        # 4. Global Risk Regime (Risk-On vs Risk-Off) & Geopolitical Oil Terms-of-Trade
+        risk_geo_delta = 0
+        if is_risk_off:
+            if ccy in ("USD", "CHF"):
+                risk_geo_delta += 3
+            elif ccy in ("AUD", "NZD", "EUR"):
+                risk_geo_delta -= 3
+        else:
+            if ccy in ("AUD", "GBP", "CAD", "NZD"):
+                risk_geo_delta += 2
+            elif ccy in ("JPY", "CHF"):
+                risk_geo_delta -= 2
+        if wti_oil >= 78.0:
+            if ccy == "CAD":
+                risk_geo_delta += 2
+            elif ccy in ("EUR", "JPY"):
+                risk_geo_delta -= 1
+
+        new_score = max(12, min(96, int(base_defaults[ccy]["score"]) + macro_delta + news_and_speech_delta + cot_delta + risk_geo_delta))
         prof["score"] = new_score
         prof["bias"] = "BULLISH" if new_score >= 60 else ("BEARISH" if new_score <= 38 else "NEUTRAL")
         prof["scoreBreakdown"] = {
-            "centralBankPolicy": min(96, max(15, new_score + 4)),
-            "yieldsAndCarry": min(96, max(15, new_score)),
-            "inflationDynamics": min(96, max(15, new_score - 3)),
-            "laborAndMacroReleases": min(96, max(15, new_score + 2)),
-            "cftcInstitutionalFlows": min(96, max(15, new_score - 4)),
-            "reerAndRiskRegime": min(96, max(15, new_score + 1)),
+            "centralBankPolicy": min(96, max(15, new_score + int(round(hd_score)))),
+            "yieldsAndCarry": min(96, max(15, int(round(50 + float(prof.get("real10y") or 0) * 18)))),
+            "inflationDynamics": min(96, max(15, new_score - 2)),
+            "laborAndMacroReleases": min(96, max(15, 50 + macro_delta * 5)),
+            "cftcInstitutionalFlows": min(96, max(15, 50 + cot_delta * 10)),
+            "reerAndRiskRegime": min(96, max(15, 50 + risk_geo_delta * 6)),
             "beatsCount": beats,
             "missesCount": misses,
         }
@@ -858,7 +944,7 @@ def main():
     fx_rates = fetch_free_frankfurter_fx_rates()
     stories = fetch_live_news_wire()
     economic_calendar = fetch_economic_calendar_90d()
-    updated_profiles = recalculate_dynamic_g8_profiles(existing.get("profiles", {}), cross_asset, economic_calendar)
+    updated_profiles = recalculate_dynamic_g8_profiles(existing.get("profiles", {}), cross_asset, economic_calendar, stories)
     merged_theses, new_ai_ts = generate_deep_g8_theses_with_ai(
         updated_profiles,
         cross_asset,
