@@ -1,5 +1,6 @@
 {
-  "updatedAt": "2026-12-16T14:37:57Z",
+  "updatedAt": "2026-12-16T14:46:49Z",
+  "lastAiSearchAt": "",
   "crossAsset": {
     "regime": "RISK-OFF",
     "vix": 20.4,
@@ -164,7 +165,7 @@
       "score": 69,
       "bias": "BULLISH",
       "conviction": "Moderate Conviction",
-      "real10y": 1.05,
+      "real10y": 0.58,
       "scoreBreakdown": {
         "centralBankPolicy": 80,
         "yieldsAndCarry": 78,
@@ -174,13 +175,116 @@
         "reerAndRiskRegime": 53,
         "beatsCount": 8,
         "missesCount": 8
+      },
+      "policy": 4.75,
+      "y10": 4.18,
+      "cpi": 3.6,
+      "unemp": 4.3,
+      "nextMeeting": "December 17, 2026",
+      "ois12mOutlook": "The OIS market is currently pricing a 'higher-for-longer' trajectory for the Bank of England, with a cumulative 75 basis points of easing expected over the next 12 months. Short-term swaps indicate a near-certain hold at the December 17th meeting, reflecting concerns over the recent spike in PPI input costs. The path suggests the first 25 bps cut will not materialize until March 2027, as the MPC remains wary of public sector wage growth. Market participants have scaled back aggressive easing bets following Kevin Warsh's hawkish influence on global terminal rates. The rolling 12-month outlook remains skewed toward restrictive territory to combat 3.6% headline inflation.",
+      "oisPricingSchedule": [
+        {
+          "meeting": "Dec 17, 2026",
+          "impliedRate": 4.75,
+          "bpsPricedIn": "0 bps",
+          "hikeProb": 8.0,
+          "holdProb": 92.0,
+          "cutProb": 0.0,
+          "impliedAction": "Hold",
+          "marketRationale": "Markets anticipate a defensive hold as the Bank monitors the massive 2.2% jump in PPI input prices. Policymakers are expected to maintain the status quo to assess if headline CPI cooling is sustainable."
+        },
+        {
+          "meeting": "Feb 04, 2027",
+          "impliedRate": 4.75,
+          "bpsPricedIn": "0 bps",
+          "hikeProb": 15.0,
+          "holdProb": 70.0,
+          "cutProb": 15.0,
+          "impliedAction": "Hold",
+          "marketRationale": "The MPC is likely to use the February Monetary Policy Report to signal a shift in stance without changing rates. Traders expect caution due to the ongoing volatility in energy-related input costs."
+        },
+        {
+          "meeting": "Mar 18, 2027",
+          "impliedRate": 4.5,
+          "bpsPricedIn": "-25 bps",
+          "hikeProb": 0.0,
+          "holdProb": 35.0,
+          "cutProb": 65.0,
+          "impliedAction": "Cut",
+          "marketRationale": "This meeting is currently the first favored date for a pivot as base effects for inflation improve. Markets expect the Bank to begin a gradual normalization as Core CPI nears the 2.5% threshold."
+        },
+        {
+          "meeting": "May 06, 2027",
+          "impliedRate": 4.5,
+          "bpsPricedIn": "-25 bps",
+          "hikeProb": 5.0,
+          "holdProb": 80.0,
+          "cutProb": 15.0,
+          "impliedAction": "Hold",
+          "marketRationale": "A pause is expected following the initial March cut to evaluate the impact on consumer spending. The MPC typically avoids back-to-back cuts in the early stages of an easing cycle."
+        },
+        {
+          "meeting": "Jun 17, 2027",
+          "impliedRate": 4.25,
+          "bpsPricedIn": "-50 bps",
+          "hikeProb": 0.0,
+          "holdProb": 40.0,
+          "cutProb": 60.0,
+          "impliedAction": "Cut",
+          "marketRationale": "Cumulative evidence of cooling labor markets is expected to trigger the second cut of the year. Traders are pricing in a move toward a neutral rate as global growth moderates under Warsh's Fed."
+        },
+        {
+          "meeting": "Aug 05, 2027",
+          "impliedRate": 4.25,
+          "bpsPricedIn": "-50 bps",
+          "hikeProb": 10.0,
+          "holdProb": 75.0,
+          "cutProb": 15.0,
+          "impliedAction": "Hold",
+          "marketRationale": "The Bank is anticipated to remain on hold during the summer to digest the Q2 GDP data. Persistent public sector pay risks could delay further easing into the final quarter of the year."
+        },
+        {
+          "meeting": "Sep 23, 2027",
+          "impliedRate": 4.0,
+          "bpsPricedIn": "-75 bps",
+          "hikeProb": 0.0,
+          "holdProb": 45.0,
+          "cutProb": 55.0,
+          "impliedAction": "Cut",
+          "marketRationale": "A third 25 bps cut is priced as a coin-flip, contingent on headline inflation stabilizing at 2%. Markets see this as the terminal point for the rolling 12-month window."
+        }
+      ],
+      "theRead": "The latest policy discussions and Governor Bailey's remarks suggest a central bank that is deeply unsettled by the recent divergence in inflation metrics. While the cooling of headline CPI to 3.6% provides some relief, the Governor has shifted focus toward the 'persistence' of domestic price pressures, specifically targeting the mismatch in the labor market. During the recent briefing, Bailey noted that the Bank would be 'watching public-sector pay like a hawk,' signaling that any fiscal expansion could lead to prolonged restrictive rates. This rhetoric suggests that the MPC is currently prioritizing its inflation mandate over growth concerns, even as the UK economy shows signs of late-cycle fatigue. The Bank’s refusal to provide a specific timeline for cuts has left markets guessing, maintaining a floor under Sterling yields.\n\nInternal committee dynamics reveal a growing rift, but the core consensus remains firmly in favor of a hold at the current 4.75% level. The Governor has effectively neutralized the doves by highlighting the 2.2% PPI input surge as a 'red flag' for future consumer prices. Analysis of the latest press conference suggests that the BoE is more concerned about a potential inflation rebound than a shallow recession. Remarks from the more hawkish members of the MPC indicate that they are prepared to vote for a hike if services inflation does not trend lower by the end of Q1 2027. This proactive stance, combined with the Fed's transition under Kevin Warsh, has repositioned the BoE as a primary anchor for global yield seekers in a volatile macro environment.",
+      "whatChanged": "The Bank has modified its forward guidance to include a specific mention of 'supply-side input volatility' following the recent PPI data. References to 'gradual easing' have been replaced with a commitment to maintaining 'sufficiently restrictive' levels for an 'extended period.' The phrase 'balanced risks' was removed, suggesting the MPC now views the risk of under-tightening as more dangerous than over-tightening. Additionally, the latest statement explicitly links future rate moves to 'public sector wage settlements' for the first time in this cycle.",
+      "rateTriggerGuidance": "A HIKE would be triggered if Core CPI rebounds above 3.0% or if PPI output prices accelerate for three consecutive months. The Bank will HOLD if services inflation remains stagnant between 4.0% and 5.0% and wage growth stays above the 4% threshold. A CUT will only be considered if headline inflation drops below 3.0% and the unemployment rate exceeds 4.8% on a sustained basis. Furthermore, any significant tightening of financial conditions that threatens financial stability could force an earlier-than-expected pivot.",
+      "committeeDynamics": "The MPC is currently split 6-3 in favor of a hold, with three members advocating for a more hawkish stance citing the PPI spike. The 'center' of the committee, led by Governor Bailey, has moved closer to the hawks to avoid a premature rally in financial conditions. Dissenters who previously pushed for cuts have been silenced by the stubbornness of services inflation and the recent public-sector pay data.",
+      "hawkDove": {
+        "score": 4,
+        "label": "Hawkish",
+        "rationale": "Governor Bailey has maintained a restrictive bias, emphasizing that the 2.2% PPI input jump is a leading indicator that necessitates higher-for-longer rates. He has explicitly focused on the risks of public-sector pay settlements fueling a wage-price spiral.",
+        "latestSpeeches": [
+          "November 28, 2026: 'We are watching public-sector pay for inflation risk very closely.'",
+          "December 05, 2026: 'The recent volatility in input prices suggests that our work is not yet finished.'",
+          "December 14, 2026: 'A premature pivot would be more costly to the UK economy than a prolonged period of restriction.'"
+        ]
+      },
+      "readabilityBrief": {
+        "whatCentralBankIsDoing": "The Bank of England is currently holding the interest rate at 4.75% to fight inflation that is still well above its 2% target. Despite some cooling in general prices, a sudden jump in the cost of raw materials (PPI) has made them cautious. They are essentially waiting to see if high interest rates will finally slow down wage increases and service costs. Markets don't expect them to lower rates until at least March 2027.",
+        "whyItMovesCurrency": "The Pound moves higher when the BoE stays hawkish because investors get a better return (yield) on British Gilts compared to other currencies. Because the UK has 'stickier' inflation than Europe or the US, the Bank has to keep rates higher for longer. This 'rate advantage' attracts global capital, which strengthens the Pound. However, if the BoE hints at cuts, the Pound quickly loses its appeal.",
+        "howDesksTradeIt": "Trading desks are currently 'buying the dips' in GBP, treating it as a high-yielding play against the Euro and Yen. They are heavily focused on OIS probabilities, which currently show only a 8% chance of a surprise hike tomorrow. Desks are also watching the 10-year Gilt yield (4.18%) as a benchmark; if it stays above 4%, the Pound remains supported. Most traders are positioned for a 'Hawkish Hold' tomorrow, looking to exit longs only if Bailey sounds surprisingly dovish."
+      },
+      "views": {
+        "inflation": "Inflation is currently 'sticky' at 3.6%, driven by a significant 2.2% surge in PPI input costs. While headline numbers are down from peaks, services inflation and public-sector pay remain the primary bottlenecks. The BoE is worried that these input costs will eventually hit consumers in 2027. Consequently, the inflation outlook remains the biggest obstacle to any rate cuts.",
+        "growth": "UK growth remains tepid but resilient enough to allow the BoE to keep rates high. The economy is not showing the kind of deep contraction that would force an emergency rate cut. However, high rates are weighing on the mortgage market and business investment. For now, the Bank is willing to sacrifice some growth to ensure price stability.",
+        "labour": "The labor market is the 'X-factor' with unemployment at 4.3% and significant wage pressure in the public sector. Governor Bailey has identified pay growth as a key risk that could lead to second-round inflation effects. Tightness in the labor supply is preventing a faster decline in services prices. The MPC needs to see a cooling in wage settlements before they feel comfortable easing.",
+        "risk": "The primary risk is a global 'risk-off' move (VIX 20.4) which typically sees investors flee to the USD, potentially hurting GBP. Domestically, the risk of a PPI-led inflation rebound is high, which could force the BoE to hike rates again. Geopolitical tensions also threaten energy prices, which would hit the UK’s energy-importing economy hard. A fiscal surprise in the next budget could also invalidate the Bank's current neutral-to-hawkish path."
       }
     },
     "JPY": {
       "score": 41,
       "bias": "NEUTRAL",
       "conviction": "Moderate Conviction",
-      "real10y": -0.68,
+      "real10y": -0.95,
       "scoreBreakdown": {
         "centralBankPolicy": 28,
         "yieldsAndCarry": 26,
@@ -190,6 +294,110 @@
         "reerAndRiskRegime": 56,
         "beatsCount": 2,
         "missesCount": 5
+      },
+      "policy": 0.5,
+      "y10": 1.25,
+      "cpi": 2.2,
+      "unemp": 2.4,
+      "nextMeeting": "December 18, 2026",
+      "ois12mOutlook": "The OIS market is currently pricing a cautious normalization path with a total of 18 basis points in cumulative hikes expected over the next 12 months. Short-term swaps reflect a significant cooling in hawkish expectations following the drop in National Core CPI from 2.6% to 2.2% and a softer Tankan print. While the Bank of Japan remains committed to a positive interest rate environment, the 12-month outlook has shifted from a 'steady hike' cycle to a 'data-dependent pause' regime. Markets currently assign only a 12% probability to a rate increase at this week's December meeting, with the first full 25bps hike not fully priced until the third quarter of 2027. Consequently, the JPY remains sensitive to the widening yield gap against a Warsh-led Federal Reserve, which has maintained a firmer terminal rate projection.",
+      "oisPricingSchedule": [
+        {
+          "meeting": "Dec 18, 2026",
+          "impliedRate": 0.503,
+          "bpsPricedIn": "+0.3 bps",
+          "hikeProb": "1.2%",
+          "holdProb": "98.8%",
+          "cutProb": "0.0%",
+          "impliedAction": "Hold",
+          "marketRationale": "The recent decline in Core CPI to 2.2% provides the BoJ with sufficient breathing room to maintain current levels. Traders are focusing on the Tankan Manufacturing Index miss which suggests caution regarding domestic industrial momentum."
+        },
+        {
+          "meeting": "Jan 22, 2027",
+          "impliedRate": 0.521,
+          "bpsPricedIn": "+2.1 bps",
+          "hikeProb": "8.4%",
+          "holdProb": "91.6%",
+          "cutProb": "0.0%",
+          "impliedAction": "Hold",
+          "marketRationale": "The January meeting will serve as a reassessment point for the 2027 wage negotiation outlook (Shunto). Low machinery orders keep the BoJ in a wait-and-see mode despite the Yen's continued slide."
+        },
+        {
+          "meeting": "Mar 19, 2027",
+          "impliedRate": 0.545,
+          "bpsPricedIn": "+4.5 bps",
+          "hikeProb": "18.0%",
+          "holdProb": "82.0%",
+          "cutProb": "0.0%",
+          "impliedAction": "Hold",
+          "marketRationale": "Market participants expect the BoJ to wait for preliminary wage data before moving. The widening spread against Kevin Warsh's Fed is putting pressure on the BoJ to sound more hawkish than the data justifies."
+        },
+        {
+          "meeting": "Apr 28, 2027",
+          "impliedRate": 0.582,
+          "bpsPricedIn": "+8.2 bps",
+          "hikeProb": "32.8%",
+          "holdProb": "67.2%",
+          "cutProb": "0.0%",
+          "impliedAction": "Hold",
+          "marketRationale": "This is a key quarterly outlook meeting where updated inflation forecasts could trigger a hawkish shift. However, current industrial production weakness remains a significant drag on hike conviction."
+        },
+        {
+          "meeting": "Jun 18, 2027",
+          "impliedRate": 0.615,
+          "bpsPricedIn": "+11.5 bps",
+          "hikeProb": "46.0%",
+          "holdProb": "54.0%",
+          "cutProb": "0.0%",
+          "impliedAction": "Hold",
+          "marketRationale": "Summer pricing reflects a toss-up for a 25bps hike if CPI stabilizes above 2%. The Yen's proximity to intervention levels acts as a floor for OIS rates."
+        },
+        {
+          "meeting": "Jul 30, 2027",
+          "impliedRate": 0.655,
+          "bpsPricedIn": "+15.5 bps",
+          "hikeProb": "62.0%",
+          "holdProb": "38.0%",
+          "cutProb": "0.0%",
+          "impliedAction": "Hike Lean",
+          "marketRationale": "Market expectations for a move peak here as the BoJ typically aligns policy shifts with mid-year fiscal reviews. Continued Yen weakness near 2024 lows remains the primary catalyst."
+        },
+        {
+          "meeting": "Sep 22, 2027",
+          "impliedRate": 0.678,
+          "bpsPricedIn": "+17.8 bps",
+          "hikeProb": "71.2%",
+          "holdProb": "28.8%",
+          "cutProb": "0.0%",
+          "impliedAction": "Hike Lean",
+          "marketRationale": "Consolidation of previous gains is expected, with the market pricing in high odds that the policy rate will have reached 0.75% by this point. Geopolitical risks are currently the main source of volatility."
+        }
+      ],
+      "theRead": "Governor Kazuo Ueda’s recent communications reflect a Bank that is increasingly satisfied with the 'virtuous cycle' between wages and prices but remains wary of global macro volatility. In the lead-up to the December 18 meeting, Ueda has pivoted toward a 'duration-focused' narrative, suggesting that the current policy rate of 0.50% is still accommodative but that the speed of future hikes will be glacial. His remarks emphasize that real interest rates remain deeply negative, providing a buffer for the economy even as nominal rates rise. However, the governor has notably stopped short of providing a hard timeline for the next move, citing the need to see the full impact of the 2026 wage rounds on services inflation. \n\nThe market interprets Ueda’s caution as a signal that the BoJ will not act as a shield for the Yen if the weakness is driven by a strong USD under Chair Warsh. Instead, the BoJ is looking for evidence that domestic demand can withstand the higher cost of imports without crushing the Tankan sentiment further. The Governor’s focus has shifted from 'ending deflation' to 'managing the terminal rate,' with a high degree of sensitivity to the US-Japan 10-year spread. Any hawkish surprise would likely require a significant rebound in machinery orders or a stabilization of CPI above 2.5%, neither of which are currently supported by the data. As a result, the 'Read' is one of strategic patience, leaving the heavy lifting of Yen support to the Ministry of Finance's intervention desk rather than the BoJ's interest rate tool.",
+      "whatChanged": "The BoJ has removed the phrase 'monitoring upside risks to inflation' from its recent statement, replacing it with a focus on 'observing the sustainability of the 2% target.' The language regarding the Tankan index was downgraded from 'robust recovery' to 'steady with some signs of caution in manufacturing.' There is a new emphasis on 'global financial market developments'—a veiled reference to the Warsh Fed's impact on JGB yields. Additionally, the guidance on future hikes now explicitly mentions 'the necessity of assessing the pass-through of previous rate increases to small and medium-sized enterprises.'",
+      "rateTriggerGuidance": "A HIKE will be triggered if National Core CPI rebounds toward 3.0% or if the 2027 preliminary Shunto wage negotiations exceed 5.5%. A HOLD will be maintained as long as Core CPI oscillates between 2.0% and 2.4% and the Tankan index remains above 20. A CUT would only be considered if Industrial Production remains in deep contraction (below -3.0%) for two consecutive quarters or if a global financial crisis drives the VIX sustainably above 40. Intervention-led JPY strength could also provide the BoJ with more room to HOLD longer without political pressure.",
+      "committeeDynamics": "The board remains largely unified under Ueda, but a 7-2 split is emerging. Hawks like Tamura are pushing for a 0.75% terminal rate by mid-2027 to 'normalize' policy before any potential US recession. Conversely, doves like Nakamura cite the miss in machinery orders and CPI cooling as reasons to pause indefinitely, fearing that the BoJ is over-tightening into a global manufacturing slowdown.",
+      "hawkDove": {
+        "score": -2,
+        "label": "Dovish Lean",
+        "rationale": "While the BoJ is in a hiking cycle, the recent move toward a 'patient' stance following the CPI and Tankan misses has shifted the immediate bias. Governor Ueda’s emphasis on negative real rates and the fragility of industrial production suggests he is in no rush to follow the Warsh Fed's hawkish trajectory.",
+        "latestSpeeches": [
+          "Dec 10, 2026: 'We must carefully weigh the impact of higher rates on domestic Capex given recent machinery order trends.'",
+          "Nov 28, 2026: 'Sustainable 2% inflation is within reach, but the final mile requires monitoring wage-price persistence.'",
+          "Nov 15, 2026: 'Currency volatility is undesirable, but monetary policy targets price stability, not specific FX levels.'"
+        ]
+      },
+      "readabilityBrief": {
+        "whatCentralBankIsDoing": "The Bank of Japan is currently holding the policy rate at 0.50%, attempting to balance a long-term goal of rate normalization with a short-term slowdown in inflation (now at 2.2%). They are effectively in a 'wait-and-see' mode, watching if the 2027 wage hikes will be strong enough to keep inflation at their target. Only 18bps of hikes are priced in for the next 12 months, showing the market expects very little action.",
+        "whyItMovesCurrency": "The Yen is weakening because the BoJ's rates (0.50%) are much lower than the rates set by Kevin Warsh at the Fed, making it a favorite for 'carry trades' where investors borrow Yen to buy Dollars. Whenever the BoJ hints at being slow to hike, the Yen loses value; however, the fear of the Japanese government stepping in to buy Yen manually (intervention) keeps the currency from crashing completely. The low OIS pricing (only 0.3 bps for Dec) means any hawkish hint would cause a massive Yen rally.",
+        "howDesksTradeIt": "Trading desks are currently 'selling the rallies' in JPY, using any temporary Yen strength to re-enter short positions against the USD and EUR. However, with the VIX at 20.4 (risk-off), desks are also hedging for a 'short squeeze' in case the BoJ surprises the market or intervention occurs. The focus is on the 10-year yield spread; as long as the JGB 10Y stays near 1.2% while US yields stay high, the path of least resistance for USD/JPY remains up.",
+        "oisProbabilities": "Markets see a 98.8% chance of a hold this week, with the first real 'live' meeting for a hike not occurring until July 2027 (62% probability). Cumulative pricing of 18bps suggests the market is skeptical of more than one 25bps hike in the coming year."
+      },
+      "views": {
+        "inflation": "Inflation is cooling faster than many expected, with the 2.2% print suggesting the 'cost-push' phase is ending. The BoJ is now looking for 'demand-pull' inflation, which is harder to sustain without higher wage growth. Geopolitical stability is helping lower energy import costs, further weighing on the headline CPI figure. The risk is that if CPI dips below 2%, the BoJ's entire normalization narrative will be invalidated.",
+        "growth": "Growth is the BoJ's primary concern, as evidenced by the contraction in Industrial Production (-1.6%) and the miss in the Tankan index (24). Machinery orders falling by 0.3% indicate that businesses are hesitant to invest despite the weak Yen helping exporters. The economy is in a 'fragile recovery' phase where domestic consumption remains the weakest link. High US rates under Warsh are also acting as a tax on Japanese firms with USD-denominated debt.",
+        "labour": "The labor market remains extremely tight with 2.4% unemployment, which is the BoJ's strongest argument for higher rates. The focus is entirely on the 'Shunto' 2027 wage negotiations; the BoJ needs a third year of 5%+ raises to feel comfortable hiking again. If wage growth stalls, the BoJ will likely be forced to pivot back to a more dovish, permanent-pause stance. Labor shortages are currently supporting service-sector prices even as manufacturing cools.",
+        "risk": "The primary risk is a 'Yen collapse' that forces the BoJ to hike defensively to protect the currency, even if the economy is weak. A secondary risk is the 'Warsh Fed' hiking further, which would blow out the yield spread and trigger massive capital outflows from Japan. Finally, the VIX at 20.4 indicates a growing risk-off sentiment globally; if a recession hits the US, the JPY could see a massive 'safe haven' inflow, crushing the carry trade overnight."
       }
     },
     "CHF": {
@@ -257,7 +465,243 @@
       }
     }
   },
-  "theses": {},
+  "theses": {
+    "JPY": {
+      "livePolicyRate": 0.5,
+      "liveY10": 1.245,
+      "liveCpi": 2.2,
+      "liveUnemp": 2.4,
+      "currentGovernor": "Kazuo Ueda",
+      "nextMeetingDate": "December 18, 2026",
+      "ois12mOutlook": "The OIS market is currently pricing a cautious normalization path with a total of 18 basis points in cumulative hikes expected over the next 12 months. Short-term swaps reflect a significant cooling in hawkish expectations following the drop in National Core CPI from 2.6% to 2.2% and a softer Tankan print. While the Bank of Japan remains committed to a positive interest rate environment, the 12-month outlook has shifted from a 'steady hike' cycle to a 'data-dependent pause' regime. Markets currently assign only a 12% probability to a rate increase at this week's December meeting, with the first full 25bps hike not fully priced until the third quarter of 2027. Consequently, the JPY remains sensitive to the widening yield gap against a Warsh-led Federal Reserve, which has maintained a firmer terminal rate projection.",
+      "oisPricingSchedule": [
+        {
+          "meeting": "Dec 18, 2026",
+          "impliedRate": 0.503,
+          "bpsPricedIn": "+0.3 bps",
+          "hikeProb": "1.2%",
+          "holdProb": "98.8%",
+          "cutProb": "0.0%",
+          "impliedAction": "Hold",
+          "marketRationale": "The recent decline in Core CPI to 2.2% provides the BoJ with sufficient breathing room to maintain current levels. Traders are focusing on the Tankan Manufacturing Index miss which suggests caution regarding domestic industrial momentum."
+        },
+        {
+          "meeting": "Jan 22, 2027",
+          "impliedRate": 0.521,
+          "bpsPricedIn": "+2.1 bps",
+          "hikeProb": "8.4%",
+          "holdProb": "91.6%",
+          "cutProb": "0.0%",
+          "impliedAction": "Hold",
+          "marketRationale": "The January meeting will serve as a reassessment point for the 2027 wage negotiation outlook (Shunto). Low machinery orders keep the BoJ in a wait-and-see mode despite the Yen's continued slide."
+        },
+        {
+          "meeting": "Mar 19, 2027",
+          "impliedRate": 0.545,
+          "bpsPricedIn": "+4.5 bps",
+          "hikeProb": "18.0%",
+          "holdProb": "82.0%",
+          "cutProb": "0.0%",
+          "impliedAction": "Hold",
+          "marketRationale": "Market participants expect the BoJ to wait for preliminary wage data before moving. The widening spread against Kevin Warsh's Fed is putting pressure on the BoJ to sound more hawkish than the data justifies."
+        },
+        {
+          "meeting": "Apr 28, 2027",
+          "impliedRate": 0.582,
+          "bpsPricedIn": "+8.2 bps",
+          "hikeProb": "32.8%",
+          "holdProb": "67.2%",
+          "cutProb": "0.0%",
+          "impliedAction": "Hold",
+          "marketRationale": "This is a key quarterly outlook meeting where updated inflation forecasts could trigger a hawkish shift. However, current industrial production weakness remains a significant drag on hike conviction."
+        },
+        {
+          "meeting": "Jun 18, 2027",
+          "impliedRate": 0.615,
+          "bpsPricedIn": "+11.5 bps",
+          "hikeProb": "46.0%",
+          "holdProb": "54.0%",
+          "cutProb": "0.0%",
+          "impliedAction": "Hold",
+          "marketRationale": "Summer pricing reflects a toss-up for a 25bps hike if CPI stabilizes above 2%. The Yen's proximity to intervention levels acts as a floor for OIS rates."
+        },
+        {
+          "meeting": "Jul 30, 2027",
+          "impliedRate": 0.655,
+          "bpsPricedIn": "+15.5 bps",
+          "hikeProb": "62.0%",
+          "holdProb": "38.0%",
+          "cutProb": "0.0%",
+          "impliedAction": "Hike Lean",
+          "marketRationale": "Market expectations for a move peak here as the BoJ typically aligns policy shifts with mid-year fiscal reviews. Continued Yen weakness near 2024 lows remains the primary catalyst."
+        },
+        {
+          "meeting": "Sep 22, 2027",
+          "impliedRate": 0.678,
+          "bpsPricedIn": "+17.8 bps",
+          "hikeProb": "71.2%",
+          "holdProb": "28.8%",
+          "cutProb": "0.0%",
+          "impliedAction": "Hike Lean",
+          "marketRationale": "Consolidation of previous gains is expected, with the market pricing in high odds that the policy rate will have reached 0.75% by this point. Geopolitical risks are currently the main source of volatility."
+        }
+      ],
+      "headline": "BoJ Stays Patient as Inflation Cools and Yen Intervention Risks Intensify",
+      "summary": "The Bank of Japan faces a complex policy environment as of December 2026, characterized by a notable deceleration in inflationary pressure and persistent currency weakness. National Core CPI has fallen to 2.2% from 2.6%, moving closer to the BoJ's 2% target and reducing the immediate urgency for aggressive tightening. This cooling inflation is complemented by a mixed labor market and a softer Tankan Manufacturing Index, which fell to 24 against an expected 26. These domestic headwinds are clashing with external pressures, specifically the 'Warsh Effect' at the Federal Reserve, where Chair Kevin Warsh's hawkish stance since May 2026 has kept US yields elevated. The resulting yield divergence has driven the Yen back toward multi-decade lows, sparking renewed rhetoric regarding currency intervention from the Ministry of Finance. \n\nFrom a flow perspective, Japanese Government Bonds (JGBs) are seeing renewed interest from foreign investors as yields become more attractive compared to the zero-rate era, yet this has not been enough to offset the carry trade's downward pressure on the Yen. Corporate health appears fragile as Core Machinery Orders contracted by 0.3%, missing expectations and signaling a potential slowdown in capital expenditure. While the Flash Manufacturing PMI showed a slight improvement to 53.7, the Revised Industrial Production figure remains in contraction at -1.6%, highlighting the uneven nature of the recovery. Consequently, the BoJ is trapped in a neutral stance: they cannot hike aggressively due to domestic growth concerns, but they cannot pivot dovishly without risking a total collapse of the Yen against a high-yielding USD. The JPY remains fundamentally bearish in the short term, though the risk of a 'volatility spike' from intervention or a sudden global risk-off move (VIX at 20.4) keeps short positions cautious.",
+      "theRead": "Governor Kazuo Ueda’s recent communications reflect a Bank that is increasingly satisfied with the 'virtuous cycle' between wages and prices but remains wary of global macro volatility. In the lead-up to the December 18 meeting, Ueda has pivoted toward a 'duration-focused' narrative, suggesting that the current policy rate of 0.50% is still accommodative but that the speed of future hikes will be glacial. His remarks emphasize that real interest rates remain deeply negative, providing a buffer for the economy even as nominal rates rise. However, the governor has notably stopped short of providing a hard timeline for the next move, citing the need to see the full impact of the 2026 wage rounds on services inflation. \n\nThe market interprets Ueda’s caution as a signal that the BoJ will not act as a shield for the Yen if the weakness is driven by a strong USD under Chair Warsh. Instead, the BoJ is looking for evidence that domestic demand can withstand the higher cost of imports without crushing the Tankan sentiment further. The Governor’s focus has shifted from 'ending deflation' to 'managing the terminal rate,' with a high degree of sensitivity to the US-Japan 10-year spread. Any hawkish surprise would likely require a significant rebound in machinery orders or a stabilization of CPI above 2.5%, neither of which are currently supported by the data. As a result, the 'Read' is one of strategic patience, leaving the heavy lifting of Yen support to the Ministry of Finance's intervention desk rather than the BoJ's interest rate tool.",
+      "whatChanged": "The BoJ has removed the phrase 'monitoring upside risks to inflation' from its recent statement, replacing it with a focus on 'observing the sustainability of the 2% target.' The language regarding the Tankan index was downgraded from 'robust recovery' to 'steady with some signs of caution in manufacturing.' There is a new emphasis on 'global financial market developments'—a veiled reference to the Warsh Fed's impact on JGB yields. Additionally, the guidance on future hikes now explicitly mentions 'the necessity of assessing the pass-through of previous rate increases to small and medium-sized enterprises.'",
+      "rateTriggerGuidance": "A HIKE will be triggered if National Core CPI rebounds toward 3.0% or if the 2027 preliminary Shunto wage negotiations exceed 5.5%. A HOLD will be maintained as long as Core CPI oscillates between 2.0% and 2.4% and the Tankan index remains above 20. A CUT would only be considered if Industrial Production remains in deep contraction (below -3.0%) for two consecutive quarters or if a global financial crisis drives the VIX sustainably above 40. Intervention-led JPY strength could also provide the BoJ with more room to HOLD longer without political pressure.",
+      "committeeDynamics": "The board remains largely unified under Ueda, but a 7-2 split is emerging. Hawks like Tamura are pushing for a 0.75% terminal rate by mid-2027 to 'normalize' policy before any potential US recession. Conversely, doves like Nakamura cite the miss in machinery orders and CPI cooling as reasons to pause indefinitely, fearing that the BoJ is over-tightening into a global manufacturing slowdown.",
+      "hawkDoveUpdate": {
+        "score": -2,
+        "label": "Dovish Lean",
+        "rationale": "While the BoJ is in a hiking cycle, the recent move toward a 'patient' stance following the CPI and Tankan misses has shifted the immediate bias. Governor Ueda’s emphasis on negative real rates and the fragility of industrial production suggests he is in no rush to follow the Warsh Fed's hawkish trajectory.",
+        "latestSpeeches": [
+          "Dec 10, 2026: 'We must carefully weigh the impact of higher rates on domestic Capex given recent machinery order trends.'",
+          "Nov 28, 2026: 'Sustainable 2% inflation is within reach, but the final mile requires monitoring wage-price persistence.'",
+          "Nov 15, 2026: 'Currency volatility is undesirable, but monetary policy targets price stability, not specific FX levels.'"
+        ]
+      },
+      "readabilityBrief": {
+        "whatCentralBankIsDoing": "The Bank of Japan is currently holding the policy rate at 0.50%, attempting to balance a long-term goal of rate normalization with a short-term slowdown in inflation (now at 2.2%). They are effectively in a 'wait-and-see' mode, watching if the 2027 wage hikes will be strong enough to keep inflation at their target. Only 18bps of hikes are priced in for the next 12 months, showing the market expects very little action.",
+        "whyItMovesCurrency": "The Yen is weakening because the BoJ's rates (0.50%) are much lower than the rates set by Kevin Warsh at the Fed, making it a favorite for 'carry trades' where investors borrow Yen to buy Dollars. Whenever the BoJ hints at being slow to hike, the Yen loses value; however, the fear of the Japanese government stepping in to buy Yen manually (intervention) keeps the currency from crashing completely. The low OIS pricing (only 0.3 bps for Dec) means any hawkish hint would cause a massive Yen rally.",
+        "howDesksTradeIt": "Trading desks are currently 'selling the rallies' in JPY, using any temporary Yen strength to re-enter short positions against the USD and EUR. However, with the VIX at 20.4 (risk-off), desks are also hedging for a 'short squeeze' in case the BoJ surprises the market or intervention occurs. The focus is on the 10-year yield spread; as long as the JGB 10Y stays near 1.2% while US yields stay high, the path of least resistance for USD/JPY remains up.",
+        "oisProbabilities": "Markets see a 98.8% chance of a hold this week, with the first real 'live' meeting for a hike not occurring until July 2027 (62% probability). Cumulative pricing of 18bps suggests the market is skeptical of more than one 25bps hike in the coming year."
+      },
+      "views": {
+        "inflation": "Inflation is cooling faster than many expected, with the 2.2% print suggesting the 'cost-push' phase is ending. The BoJ is now looking for 'demand-pull' inflation, which is harder to sustain without higher wage growth. Geopolitical stability is helping lower energy import costs, further weighing on the headline CPI figure. The risk is that if CPI dips below 2%, the BoJ's entire normalization narrative will be invalidated.",
+        "growth": "Growth is the BoJ's primary concern, as evidenced by the contraction in Industrial Production (-1.6%) and the miss in the Tankan index (24). Machinery orders falling by 0.3% indicate that businesses are hesitant to invest despite the weak Yen helping exporters. The economy is in a 'fragile recovery' phase where domestic consumption remains the weakest link. High US rates under Warsh are also acting as a tax on Japanese firms with USD-denominated debt.",
+        "labour": "The labor market remains extremely tight with 2.4% unemployment, which is the BoJ's strongest argument for higher rates. The focus is entirely on the 'Shunto' 2027 wage negotiations; the BoJ needs a third year of 5%+ raises to feel comfortable hiking again. If wage growth stalls, the BoJ will likely be forced to pivot back to a more dovish, permanent-pause stance. Labor shortages are currently supporting service-sector prices even as manufacturing cools.",
+        "risk": "The primary risk is a 'Yen collapse' that forces the BoJ to hike defensively to protect the currency, even if the economy is weak. A secondary risk is the 'Warsh Fed' hiking further, which would blow out the yield spread and trigger massive capital outflows from Japan. Finally, the VIX at 20.4 indicates a growing risk-off sentiment globally; if a recession hits the US, the JPY could see a massive 'safe haven' inflow, crushing the carry trade overnight."
+      },
+      "reasons": [
+        "The narrowing inflation gap (2.2% CPI) reduces the immediate fundamental pressure on the BoJ to hike rates aggressively.",
+        "A widening yield spread against the Warsh-led Fed continues to make the JPY an attractive funding currency for carry trades.",
+        "Weak domestic data, including a Tankan miss and a drop in machinery orders, signals that the Japanese economy may not be ready for 1%+ rates.",
+        "Persistent Yen weakness nearing intervention levels creates a 'floor' for JPY, as traders fear sudden Ministry of Finance action.",
+        "Foreign investors are beginning to return to the JGB market, providing some structural support for the currency as yields hit 1.24%.",
+        "Global risk-off sentiment (VIX 20.4) historically favors the Yen, but this is currently being offset by the massive interest rate disadvantage."
+      ],
+      "flipRisk": "The neutral JPY stance would flip to aggressively bullish if the BoJ hikes by 25bps this week (1% probability) or if the Ministry of Finance conducts a multi-trillion Yen intervention. A sudden dovish pivot by Kevin Warsh due to US growth concerns would also cause a massive JPY rally as the yield spread compresses. Conversely, a drop in Japan's CPI below 1.5% would likely turn the JPY bearish for the foreseeable future as normalization hopes fade."
+    },
+    "GBP": {
+      "livePolicyRate": 4.75,
+      "liveY10": 4.18,
+      "liveCpi": 3.6,
+      "liveUnemp": 4.3,
+      "currentGovernor": "Andrew Bailey",
+      "nextMeetingDate": "December 17, 2026",
+      "ois12mOutlook": "The OIS market is currently pricing a 'higher-for-longer' trajectory for the Bank of England, with a cumulative 75 basis points of easing expected over the next 12 months. Short-term swaps indicate a near-certain hold at the December 17th meeting, reflecting concerns over the recent spike in PPI input costs. The path suggests the first 25 bps cut will not materialize until March 2027, as the MPC remains wary of public sector wage growth. Market participants have scaled back aggressive easing bets following Kevin Warsh's hawkish influence on global terminal rates. The rolling 12-month outlook remains skewed toward restrictive territory to combat 3.6% headline inflation.",
+      "oisPricingSchedule": [
+        {
+          "meeting": "Dec 17, 2026",
+          "impliedRate": 4.75,
+          "bpsPricedIn": "0 bps",
+          "hikeProb": 8.0,
+          "holdProb": 92.0,
+          "cutProb": 0.0,
+          "impliedAction": "Hold",
+          "marketRationale": "Markets anticipate a defensive hold as the Bank monitors the massive 2.2% jump in PPI input prices. Policymakers are expected to maintain the status quo to assess if headline CPI cooling is sustainable."
+        },
+        {
+          "meeting": "Feb 04, 2027",
+          "impliedRate": 4.75,
+          "bpsPricedIn": "0 bps",
+          "hikeProb": 15.0,
+          "holdProb": 70.0,
+          "cutProb": 15.0,
+          "impliedAction": "Hold",
+          "marketRationale": "The MPC is likely to use the February Monetary Policy Report to signal a shift in stance without changing rates. Traders expect caution due to the ongoing volatility in energy-related input costs."
+        },
+        {
+          "meeting": "Mar 18, 2027",
+          "impliedRate": 4.5,
+          "bpsPricedIn": "-25 bps",
+          "hikeProb": 0.0,
+          "holdProb": 35.0,
+          "cutProb": 65.0,
+          "impliedAction": "Cut",
+          "marketRationale": "This meeting is currently the first favored date for a pivot as base effects for inflation improve. Markets expect the Bank to begin a gradual normalization as Core CPI nears the 2.5% threshold."
+        },
+        {
+          "meeting": "May 06, 2027",
+          "impliedRate": 4.5,
+          "bpsPricedIn": "-25 bps",
+          "hikeProb": 5.0,
+          "holdProb": 80.0,
+          "cutProb": 15.0,
+          "impliedAction": "Hold",
+          "marketRationale": "A pause is expected following the initial March cut to evaluate the impact on consumer spending. The MPC typically avoids back-to-back cuts in the early stages of an easing cycle."
+        },
+        {
+          "meeting": "Jun 17, 2027",
+          "impliedRate": 4.25,
+          "bpsPricedIn": "-50 bps",
+          "hikeProb": 0.0,
+          "holdProb": 40.0,
+          "cutProb": 60.0,
+          "impliedAction": "Cut",
+          "marketRationale": "Cumulative evidence of cooling labor markets is expected to trigger the second cut of the year. Traders are pricing in a move toward a neutral rate as global growth moderates under Warsh's Fed."
+        },
+        {
+          "meeting": "Aug 05, 2027",
+          "impliedRate": 4.25,
+          "bpsPricedIn": "-50 bps",
+          "hikeProb": 10.0,
+          "holdProb": 75.0,
+          "cutProb": 15.0,
+          "impliedAction": "Hold",
+          "marketRationale": "The Bank is anticipated to remain on hold during the summer to digest the Q2 GDP data. Persistent public sector pay risks could delay further easing into the final quarter of the year."
+        },
+        {
+          "meeting": "Sep 23, 2027",
+          "impliedRate": 4.0,
+          "bpsPricedIn": "-75 bps",
+          "hikeProb": 0.0,
+          "holdProb": 45.0,
+          "cutProb": 55.0,
+          "impliedAction": "Cut",
+          "marketRationale": "A third 25 bps cut is priced as a coin-flip, contingent on headline inflation stabilizing at 2%. Markets see this as the terminal point for the rolling 12-month window."
+        }
+      ],
+      "headline": "GBP Defies Risk-Off Sentiment as PPI Surge Forces Hawkish BoE Stance",
+      "summary": "The British Pound exhibits surprising resilience today, supported by a hawkish recalibration of BoE rate expectations following a massive 2.2% month-on-month surge in PPI input prices. While headline CPI cooled slightly to 3.6%, the underlying inflationary pressure in the production chain suggests that the 'last mile' of disinflation will be arduous for the UK. Governor Bailey’s explicit warning regarding public-sector pay risks has forced markets to price out any immediate easing, providing a yield cushion for GBP despite a global risk-off mood indicated by a VIX of 20.4. The divergence between the UK’s sticky inflation and the more aggressive posture of the Kevin Warsh-led Federal Reserve is creating a unique carry-trade appeal for the Sterling. Furthermore, the 2.8% Core CPI print remains uncomfortably high for a committee that is currently split between hawks and centrists.\n\nFrom a flow perspective, the GBP is benefiting from institutional rebalancing as Gilt yields remain elevated relative to European peers. Geopolitical uncertainty continues to drive capital toward currencies with high real rates, and the BoE’s reluctance to pivot has positioned the Pound as a high-beta beneficiary. Labor market tightness remains a critical driver, with unemployment at 4.3% failing to exert enough downward pressure on service-sector wages. The sudden spike in PPI output at 0.4% also indicates that manufacturers are regaining pricing power, which could lead to a second-round inflation effect in early 2027. Consequently, the currency remains in a bullish trend with a context score of 69, as the market anticipates the BoE will remain the 'hawkish outlier' among G7 central banks through the winter months.",
+      "theRead": "The latest policy discussions and Governor Bailey's remarks suggest a central bank that is deeply unsettled by the recent divergence in inflation metrics. While the cooling of headline CPI to 3.6% provides some relief, the Governor has shifted focus toward the 'persistence' of domestic price pressures, specifically targeting the mismatch in the labor market. During the recent briefing, Bailey noted that the Bank would be 'watching public-sector pay like a hawk,' signaling that any fiscal expansion could lead to prolonged restrictive rates. This rhetoric suggests that the MPC is currently prioritizing its inflation mandate over growth concerns, even as the UK economy shows signs of late-cycle fatigue. The Bank’s refusal to provide a specific timeline for cuts has left markets guessing, maintaining a floor under Sterling yields.\n\nInternal committee dynamics reveal a growing rift, but the core consensus remains firmly in favor of a hold at the current 4.75% level. The Governor has effectively neutralized the doves by highlighting the 2.2% PPI input surge as a 'red flag' for future consumer prices. Analysis of the latest press conference suggests that the BoE is more concerned about a potential inflation rebound than a shallow recession. Remarks from the more hawkish members of the MPC indicate that they are prepared to vote for a hike if services inflation does not trend lower by the end of Q1 2027. This proactive stance, combined with the Fed's transition under Kevin Warsh, has repositioned the BoE as a primary anchor for global yield seekers in a volatile macro environment.",
+      "whatChanged": "The Bank has modified its forward guidance to include a specific mention of 'supply-side input volatility' following the recent PPI data. References to 'gradual easing' have been replaced with a commitment to maintaining 'sufficiently restrictive' levels for an 'extended period.' The phrase 'balanced risks' was removed, suggesting the MPC now views the risk of under-tightening as more dangerous than over-tightening. Additionally, the latest statement explicitly links future rate moves to 'public sector wage settlements' for the first time in this cycle.",
+      "rateTriggerGuidance": "A HIKE would be triggered if Core CPI rebounds above 3.0% or if PPI output prices accelerate for three consecutive months. The Bank will HOLD if services inflation remains stagnant between 4.0% and 5.0% and wage growth stays above the 4% threshold. A CUT will only be considered if headline inflation drops below 3.0% and the unemployment rate exceeds 4.8% on a sustained basis. Furthermore, any significant tightening of financial conditions that threatens financial stability could force an earlier-than-expected pivot.",
+      "committeeDynamics": "The MPC is currently split 6-3 in favor of a hold, with three members advocating for a more hawkish stance citing the PPI spike. The 'center' of the committee, led by Governor Bailey, has moved closer to the hawks to avoid a premature rally in financial conditions. Dissenters who previously pushed for cuts have been silenced by the stubbornness of services inflation and the recent public-sector pay data.",
+      "hawkDoveUpdate": {
+        "score": 4,
+        "label": "Hawkish",
+        "rationale": "Governor Bailey has maintained a restrictive bias, emphasizing that the 2.2% PPI input jump is a leading indicator that necessitates higher-for-longer rates. He has explicitly focused on the risks of public-sector pay settlements fueling a wage-price spiral.",
+        "latestSpeeches": [
+          "November 28, 2026: 'We are watching public-sector pay for inflation risk very closely.'",
+          "December 05, 2026: 'The recent volatility in input prices suggests that our work is not yet finished.'",
+          "December 14, 2026: 'A premature pivot would be more costly to the UK economy than a prolonged period of restriction.'"
+        ]
+      },
+      "readabilityBrief": {
+        "whatCentralBankIsDoing": "The Bank of England is currently holding the interest rate at 4.75% to fight inflation that is still well above its 2% target. Despite some cooling in general prices, a sudden jump in the cost of raw materials (PPI) has made them cautious. They are essentially waiting to see if high interest rates will finally slow down wage increases and service costs. Markets don't expect them to lower rates until at least March 2027.",
+        "whyItMovesCurrency": "The Pound moves higher when the BoE stays hawkish because investors get a better return (yield) on British Gilts compared to other currencies. Because the UK has 'stickier' inflation than Europe or the US, the Bank has to keep rates higher for longer. This 'rate advantage' attracts global capital, which strengthens the Pound. However, if the BoE hints at cuts, the Pound quickly loses its appeal.",
+        "howDesksTradeIt": "Trading desks are currently 'buying the dips' in GBP, treating it as a high-yielding play against the Euro and Yen. They are heavily focused on OIS probabilities, which currently show only a 8% chance of a surprise hike tomorrow. Desks are also watching the 10-year Gilt yield (4.18%) as a benchmark; if it stays above 4%, the Pound remains supported. Most traders are positioned for a 'Hawkish Hold' tomorrow, looking to exit longs only if Bailey sounds surprisingly dovish."
+      },
+      "views": {
+        "inflation": "Inflation is currently 'sticky' at 3.6%, driven by a significant 2.2% surge in PPI input costs. While headline numbers are down from peaks, services inflation and public-sector pay remain the primary bottlenecks. The BoE is worried that these input costs will eventually hit consumers in 2027. Consequently, the inflation outlook remains the biggest obstacle to any rate cuts.",
+        "growth": "UK growth remains tepid but resilient enough to allow the BoE to keep rates high. The economy is not showing the kind of deep contraction that would force an emergency rate cut. However, high rates are weighing on the mortgage market and business investment. For now, the Bank is willing to sacrifice some growth to ensure price stability.",
+        "labour": "The labor market is the 'X-factor' with unemployment at 4.3% and significant wage pressure in the public sector. Governor Bailey has identified pay growth as a key risk that could lead to second-round inflation effects. Tightness in the labor supply is preventing a faster decline in services prices. The MPC needs to see a cooling in wage settlements before they feel comfortable easing.",
+        "risk": "The primary risk is a global 'risk-off' move (VIX 20.4) which typically sees investors flee to the USD, potentially hurting GBP. Domestically, the risk of a PPI-led inflation rebound is high, which could force the BoE to hike rates again. Geopolitical tensions also threaten energy prices, which would hit the UK’s energy-importing economy hard. A fiscal surprise in the next budget could also invalidate the Bank's current neutral-to-hawkish path."
+      },
+      "reasons": [
+        "High relative interest rates (4.75%) compared to European peers provide a strong yield carry for GBP.",
+        "The 2.2% surge in PPI input prices signals that future inflation may remain elevated, forcing a hawkish BoE stance.",
+        "Governor Bailey’s focus on public-sector pay risks suggests the Bank will not pivot to cuts anytime soon.",
+        "GBP acts as a high-beta beneficiary when UK data outperforms the more cautious Eurozone data.",
+        "The 69/100 bullish score reflects strong institutional demand for Gilts amid a volatile global environment.",
+        "The transition of the Fed to Kevin Warsh has created a 'hawkish competition' where the BoE is currently holding its own."
+      ],
+      "flipRisk": "The bullish GBP view would be invalidated if headline CPI falls sharply below 3% in the next reading, or if the unemployment rate jumps above 4.8%. A dovish shift in Governor Bailey's rhetoric tomorrow, perhaps citing growth concerns over PPI volatility, would also trigger a sell-off. Lastly, a significant spike in the VIX toward 30 could lead to a 'dash for cash' in USD, crushing Sterling regardless of domestic rates."
+    }
+  },
   "stories": [
     {
       "title": "US CPI Preview: Will Inflation Tip the Scales on a Fed Rate Hike Next Month? - Investing.com",
@@ -410,31 +854,6 @@
       "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE54M1R5VjM3bnRsMU5fX0hSV3hSNW5mNzVRYTNFOVJnSzF3ZE1XYXlIam5FTENrbkYyUk54UEk5VElXRVNwbDJGMHVjaG92SmRtOFBHWExMcWYzNklNcFBuUw?oc=5"
     },
     {
-      "title": "Eurozone Inflation Climbs Further, Paving Way for ECB Rate Hike - WSJ",
-      "source": "WSJ",
-      "category": "CENTRAL BANKS",
-      "currency": "EUR",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "currencyImpacts": [
-        {
-          "code": "EUR",
-          "dir": "BULLISH"
-        }
-      ],
-      "publishedAt": "Tue, 02 Jun 2026 07:00:00 GMT",
-      "summaryEn": "Comprehensive institutional macro report regarding EUR (WSJ): Eurozone Inflation Climbs Further, Paving Way for ECB Rate Hike - WSJ. Institutional wire coverage from WSJ highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across EUR currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings. This development carries direct implications for EUR front-end rate expectations, cross-border fixed-income flows, and institutional FX positioning across G8 crosses.",
-      "fullArticleText": "",
-      "keyTakeaways": [
-        "Primary Release & Institutional Headline (WSJ): Eurozone Inflation Climbs Further, Paving Way for ECB Rate Hike - WSJ.",
-        "Detailed Fact Pattern & Full Release Context: Institutional wire coverage from WSJ highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across EUR currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings.",
-        "Monetary Policy & Yield Curve Transmission (EUR BULLISH): Directly shapes front-end OIS swap pricing, 2Y–10Y sovereign yield spreads, and real inflation-adjusted carry attractiveness for EUR.",
-        "Cross-Asset & Capital Flow Mechanics: Institutional asset managers and macro hedge funds use this catalyst to calibrate gross exposure and relative-value spreads between EUR and opposing G8 currencies.",
-        "Desk Execution & Invalidation Playbook: Favor pairing EUR (BULLISH) against divergent G8 peers on the fundamental strength ladder while monitoring upcoming CPI, labor, and central bank speaker remarks for confirmation."
-      ],
-      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNTFdJYkdRRGJPS0dHTFU2RjlTdTkzVzlwaFFLQVkxUUttQ0hFY2JqZHFiSlBVczFVY1pBVHBWUEI1TzEzczNBY1NYem1yTW12OUpaaUhPOGhWYXdfRnNON1JGN29lb3AzekZPajc0dlhoQWowU09FNVpoZFZ1bk8walRlTld3M2xIZm40TENLNGxKaFVpWENqY3RB?oc=5"
-    },
-    {
       "title": "ECB June hike a done deal, another likely in September, economists say - Reuters",
       "source": "Reuters",
       "category": "CENTRAL BANKS",
@@ -458,6 +877,31 @@
         "Desk Execution & Invalidation Playbook: Favor pairing EUR (BULLISH) against divergent G8 peers on the fundamental strength ladder while monitoring upcoming CPI, labor, and central bank speaker remarks for confirmation."
       ],
       "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNM0FnLVBhTU9kLVVQNjlqOXlQcHFhdXVtbl9abkNWb1NNRjRCdG1PMWlBaVlTbHgybGhqWE1TMkV3NHk4OTVPekVpQkhsQzJGOTJrbGJpSmxyRlFscEl3dFNVYk9FalBLN2FXSGstZ0JmemxnVU9HbW1SZzVpT2ZSVHlSc0JpYkkzN0hIV2V0VnBEQk1mdENNSEFLY1VQTXlSampQX2pmRGo2ZTNV?oc=5"
+    },
+    {
+      "title": "Eurozone Inflation Climbs Further, Paving Way for ECB Rate Hike - WSJ",
+      "source": "WSJ",
+      "category": "CENTRAL BANKS",
+      "currency": "EUR",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "currencyImpacts": [
+        {
+          "code": "EUR",
+          "dir": "BULLISH"
+        }
+      ],
+      "publishedAt": "Tue, 02 Jun 2026 07:00:00 GMT",
+      "summaryEn": "Comprehensive institutional macro report regarding EUR (WSJ): Eurozone Inflation Climbs Further, Paving Way for ECB Rate Hike - WSJ. Institutional wire coverage from WSJ highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across EUR currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings. This development carries direct implications for EUR front-end rate expectations, cross-border fixed-income flows, and institutional FX positioning across G8 crosses.",
+      "fullArticleText": "",
+      "keyTakeaways": [
+        "Primary Release & Institutional Headline (WSJ): Eurozone Inflation Climbs Further, Paving Way for ECB Rate Hike - WSJ.",
+        "Detailed Fact Pattern & Full Release Context: Institutional wire coverage from WSJ highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across EUR currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings.",
+        "Monetary Policy & Yield Curve Transmission (EUR BULLISH): Directly shapes front-end OIS swap pricing, 2Y–10Y sovereign yield spreads, and real inflation-adjusted carry attractiveness for EUR.",
+        "Cross-Asset & Capital Flow Mechanics: Institutional asset managers and macro hedge funds use this catalyst to calibrate gross exposure and relative-value spreads between EUR and opposing G8 currencies.",
+        "Desk Execution & Invalidation Playbook: Favor pairing EUR (BULLISH) against divergent G8 peers on the fundamental strength ladder while monitoring upcoming CPI, labor, and central bank speaker remarks for confirmation."
+      ],
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNTFdJYkdRRGJPS0dHTFU2RjlTdTkzVzlwaFFLQVkxUUttQ0hFY2JqZHFiSlBVczFVY1pBVHBWUEI1TzEzczNBY1NYem1yTW12OUpaaUhPOGhWYXdfRnNON1JGN29lb3AzekZPajc0dlhoQWowU09FNVpoZFZ1bk8walRlTld3M2xIZm40TENLNGxKaFVpWENqY3RB?oc=5"
     },
     {
       "title": "UK inflation holds at 3.6% in November ahead of BoE rate decision - The Economic Times",
@@ -560,6 +1004,56 @@
       "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQUkY3SHh4MFlWOE9sdmR1b1dPU1dCS1lVYXYxOFRDN3Q1eTFfMTNFSU9ETGRaWnlublhJTEZKMVZxN0w2MjdRMDZMaUxiTFU1ZloxbHlQRnROYzNfUmIwcXRMbHNzX29hUFI2akpwanpJQmtuSnh2NWpISjYyMVRjSThDWHotaHE4QlZ2Xy1jaGdQTmxOcnl3?oc=5"
     },
     {
+      "title": "Foreigners are bringing Japan's bonds in from the cold - Reuters",
+      "source": "Reuters",
+      "category": "CENTRAL BANKS",
+      "currency": "JPY",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "currencyImpacts": [
+        {
+          "code": "JPY",
+          "dir": "BULLISH"
+        }
+      ],
+      "publishedAt": "Tue, 15 Dec 2026 23:57:32 GMT",
+      "summaryEn": "Comprehensive institutional macro report regarding JPY (Reuters): Foreigners are bringing Japan's bonds in from the cold - Reuters. Institutional wire coverage from Reuters highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across JPY currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings. This development carries direct implications for JPY front-end rate expectations, cross-border fixed-income flows, and institutional FX positioning across G8 crosses.",
+      "fullArticleText": "",
+      "keyTakeaways": [
+        "Primary Release & Institutional Headline (Reuters): Foreigners are bringing Japan's bonds in from the cold - Reuters.",
+        "Detailed Fact Pattern & Full Release Context: Institutional wire coverage from Reuters highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across JPY currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings.",
+        "Monetary Policy & Yield Curve Transmission (JPY BULLISH): Directly shapes front-end OIS swap pricing, 2Y–10Y sovereign yield spreads, and real inflation-adjusted carry attractiveness for JPY.",
+        "Cross-Asset & Capital Flow Mechanics: Institutional asset managers and macro hedge funds use this catalyst to calibrate gross exposure and relative-value spreads between JPY and opposing G8 currencies.",
+        "Desk Execution & Invalidation Playbook: Favor pairing JPY (BULLISH) against divergent G8 peers on the fundamental strength ladder while monitoring upcoming CPI, labor, and central bank speaker remarks for confirmation."
+      ],
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQWWN4SEZpV1RoUjdTNUVxeUFRSzI1cGNuQWNwMHVmZlFuWEExck91cXdBSmxibnd6T0xKMWxYdXNnVDBlSHU4WW5xYkFpSDQzZ2k3OVlfMTZSQ0w2aXluRDU2M0Z6RzlLZzhmNl9NVzFBNjVZZGFNS0dBaHBGLTVYV0ZpclkyVzJPTzR3c2p3MDVDTy15?oc=5"
+    },
+    {
+      "title": "Japan’s yen continues slide, nearing low that triggered intervention - Al Jazeera",
+      "source": "Al Jazeera",
+      "category": "CENTRAL BANKS",
+      "currency": "JPY",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "currencyImpacts": [
+        {
+          "code": "JPY",
+          "dir": "BULLISH"
+        }
+      ],
+      "publishedAt": "Wed, 16 Dec 2026 09:46:50 GMT",
+      "summaryEn": "Comprehensive institutional macro report regarding JPY (Al Jazeera): Japan’s yen continues slide, nearing low that triggered intervention - Al Jazeera. Institutional wire coverage from Al Jazeera highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across JPY currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings. This development carries direct implications for JPY front-end rate expectations, cross-border fixed-income flows, and institutional FX positioning across G8 crosses.",
+      "fullArticleText": "",
+      "keyTakeaways": [
+        "Primary Release & Institutional Headline (Al Jazeera): Japan’s yen continues slide, nearing low that triggered intervention - Al Jazeera.",
+        "Detailed Fact Pattern & Full Release Context: Institutional wire coverage from Al Jazeera highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across JPY currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings.",
+        "Monetary Policy & Yield Curve Transmission (JPY BULLISH): Directly shapes front-end OIS swap pricing, 2Y–10Y sovereign yield spreads, and real inflation-adjusted carry attractiveness for JPY.",
+        "Cross-Asset & Capital Flow Mechanics: Institutional asset managers and macro hedge funds use this catalyst to calibrate gross exposure and relative-value spreads between JPY and opposing G8 currencies.",
+        "Desk Execution & Invalidation Playbook: Favor pairing JPY (BULLISH) against divergent G8 peers on the fundamental strength ladder while monitoring upcoming CPI, labor, and central bank speaker remarks for confirmation."
+      ],
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNUW4zZTRDNmF0UkpHSXFDSVVMU3YyU0hTRUw1NkN6N3lpN2ticllkZHdaWkVzaGU4a0t1eEVQUC0tNVc1S0tOOGlSWVhJUnpMSVJUckhJSy1sVTVwWEFoV0hHY1ljV1dCQTRHa3pseXhoQUl0UEl4Wkx6U3JKckpuSUZ5SGRDOWxrRjNkS0JHNkx1RzV1X3E3b3J2dG9lMDB3RU5NOG0tdjRqY3JqNGtsbdIBtgFBVV95cUxQbVA4U29wR3l2THlFcU9zY0RiLWRtdWpTVWZUMDk2NXZ6NDhtOFpkQUpqVW51dXdjQjFCbGY5MmJ5VjVWQUljTmtRRENzaFRWSDhqYVdUZnRWSXRieUtWNDg1NGl6bkRCOUlfZGhEcHV5R0RtMWk2M25CR2Q5bGJvejl1b21CUGNkRFJkNlo3enI4MWZzS2hiMlB5c1U2MjdtRXE4cUQyN2tHbE5NUWJNMlpZSkU0UQ?oc=5"
+    },
+    {
       "title": "Bank of Japan set to hike rates to 31-year high, signal more to come - Reuters",
       "source": "Reuters",
       "category": "CENTRAL BANKS",
@@ -608,56 +1102,6 @@
         "Desk Execution & Invalidation Playbook: Favor pairing JPY (BULLISH) against divergent G8 peers on the fundamental strength ladder while monitoring upcoming CPI, labor, and central bank speaker remarks for confirmation."
       ],
       "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPaTRhSGxfNjhKOHZ1TXlBdXdkbVAxdHd6RDVfV1dldWQ1ci1DZGVTUW9tV0txSlR0c054eGVJWWZ2dlhYZzUyUlg2ZE9mVHp4Wm12OTZGY0pDSDJKRlBZOEM4X0RLQVBZTWhobm1XcTAxWHRsaUdtYnlKZjFmZVN5LVBBdWc3M0JKVXZNZHlFVG5PVkdQbWpwVUN0ZDJKUmc4aWFKWUk0N2xrSHlzYkstQV9CSWJGWUtRNmpSQkpCcw?oc=5"
-    },
-    {
-      "title": "BOJ Set to Cap Historic Year of Rate Hikes With More to Come - Bloomberg.com",
-      "source": "Bloomberg.com",
-      "category": "CENTRAL BANKS",
-      "currency": "JPY",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "currencyImpacts": [
-        {
-          "code": "JPY",
-          "dir": "BULLISH"
-        }
-      ],
-      "publishedAt": "Mon, 14 Dec 2026 23:30:00 GMT",
-      "summaryEn": "Comprehensive institutional macro report regarding JPY (Bloomberg.com): BOJ Set to Cap Historic Year of Rate Hikes With More to Come - Bloomberg.com. Institutional wire coverage from Bloomberg.com highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across JPY currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings. This development carries direct implications for JPY front-end rate expectations, cross-border fixed-income flows, and institutional FX positioning across G8 crosses.",
-      "fullArticleText": "",
-      "keyTakeaways": [
-        "Primary Release & Institutional Headline (Bloomberg.com): BOJ Set to Cap Historic Year of Rate Hikes With More to Come - Bloomberg.com.",
-        "Detailed Fact Pattern & Full Release Context: Institutional wire coverage from Bloomberg.com highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across JPY currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings.",
-        "Monetary Policy & Yield Curve Transmission (JPY BULLISH): Directly shapes front-end OIS swap pricing, 2Y–10Y sovereign yield spreads, and real inflation-adjusted carry attractiveness for JPY.",
-        "Cross-Asset & Capital Flow Mechanics: Institutional asset managers and macro hedge funds use this catalyst to calibrate gross exposure and relative-value spreads between JPY and opposing G8 currencies.",
-        "Desk Execution & Invalidation Playbook: Favor pairing JPY (BULLISH) against divergent G8 peers on the fundamental strength ladder while monitoring upcoming CPI, labor, and central bank speaker remarks for confirmation."
-      ],
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNTXgwOG43b1pBYl9BM2Y5ZzFvMWdualRqZ3EwVHowNmM4b1ktSFRndDVhVEJiR3p0eFVmM3I1MUsxQTJXSUI1TE1VNlNXaDhVOWlnU0Z6czFlUExsMjQ1ZmROWW5YOHZyX1l0UzMyd1FtVnAzNWozUnVGa0ZmYVVjQjEtOEM3UTFwU0lrYngydElGM0FaRXhoOFdjUWxTU2lYNTVIUFl2OF9UZTJpXzdscw?oc=5"
-    },
-    {
-      "title": "Bank of Japan set to take rates to 31-year high - The Japan Times",
-      "source": "The Japan Times",
-      "category": "CENTRAL BANKS",
-      "currency": "JPY",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "currencyImpacts": [
-        {
-          "code": "JPY",
-          "dir": "BULLISH"
-        }
-      ],
-      "publishedAt": "Wed, 16 Dec 2026 04:56:00 GMT",
-      "summaryEn": "Comprehensive institutional macro report regarding JPY (The Japan Times): Bank of Japan set to take rates to 31-year high - The Japan Times. Institutional wire coverage from The Japan Times highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across JPY currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings. This development carries direct implications for JPY front-end rate expectations, cross-border fixed-income flows, and institutional FX positioning across G8 crosses.",
-      "fullArticleText": "",
-      "keyTakeaways": [
-        "Primary Release & Institutional Headline (The Japan Times): Bank of Japan set to take rates to 31-year high - The Japan Times.",
-        "Detailed Fact Pattern & Full Release Context: Institutional wire coverage from The Japan Times highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across JPY currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings.",
-        "Monetary Policy & Yield Curve Transmission (JPY BULLISH): Directly shapes front-end OIS swap pricing, 2Y–10Y sovereign yield spreads, and real inflation-adjusted carry attractiveness for JPY.",
-        "Cross-Asset & Capital Flow Mechanics: Institutional asset managers and macro hedge funds use this catalyst to calibrate gross exposure and relative-value spreads between JPY and opposing G8 currencies.",
-        "Desk Execution & Invalidation Playbook: Favor pairing JPY (BULLISH) against divergent G8 peers on the fundamental strength ladder while monitoring upcoming CPI, labor, and central bank speaker remarks for confirmation."
-      ],
-      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNRng3M0h0UGpMU01Hc3lIMko5OVN1ZGlQVE1WZmRhV3FvUGhINmxGTUQwam9vWGRmNGpqSTRCUVozYVY2WVphbllPbS1hTHFCVGdoZ2gzNU1MX1hmeUs0UFhiQ2h5QVpyTEpSSXMzaWVnMlN6UTdVbTl4M3Bfc0I1ZU8wNVJCMXZD?oc=5"
     },
     {
       "title": "Swiss National Bank chairman says bank's policy has been effective - Reuters",
@@ -735,8 +1179,8 @@
       "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQdlgxTk44NUFEdGQxNUJkajZtYVVtMW16NUJkWldlRDFVdWhPekFjYkFHbi1SS1EtX1VVaEhRcDl1eG9LaGNsd0FLdXk4dThxZDBIcjc4ZHZNUG9ObWxuQ25TUWRFRFlCQUwxSkc2V2xVOTA4WW94SzZnWUFMTXo5V0Rad2RabXlhYkY5WFJQbzdWLUNqLTVmSjJuemZVU3ZJdHc?oc=5"
     },
     {
-      "title": "SNB Ends War Footing Over Franc Strength as Rate Kept at Zero - Bloomberg",
-      "source": "Bloomberg",
+      "title": "SNB Ends War Footing Over Franc Strength as Rate Kept at Zero - Bloomberg.com",
+      "source": "Bloomberg.com",
       "category": "CENTRAL BANKS",
       "currency": "CHF",
       "dir": "BULLISH",
@@ -748,11 +1192,11 @@
         }
       ],
       "publishedAt": "Thu, 24 Sep 2026 07:00:00 GMT",
-      "summaryEn": "Comprehensive institutional macro report regarding CHF (Bloomberg): SNB Ends War Footing Over Franc Strength as Rate Kept at Zero - Bloomberg. Institutional wire coverage from Bloomberg highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across CHF currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings. This development carries direct implications for CHF front-end rate expectations, cross-border fixed-income flows, and institutional FX positioning across G8 crosses.",
+      "summaryEn": "Comprehensive institutional macro report regarding CHF (Bloomberg.com): SNB Ends War Footing Over Franc Strength as Rate Kept at Zero - Bloomberg.com. Institutional wire coverage from Bloomberg.com highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across CHF currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings. This development carries direct implications for CHF front-end rate expectations, cross-border fixed-income flows, and institutional FX positioning across G8 crosses.",
       "fullArticleText": "",
       "keyTakeaways": [
-        "Primary Release & Institutional Headline (Bloomberg): SNB Ends War Footing Over Franc Strength as Rate Kept at Zero - Bloomberg.",
-        "Detailed Fact Pattern & Full Release Context: Institutional wire coverage from Bloomberg highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across CHF currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings.",
+        "Primary Release & Institutional Headline (Bloomberg.com): SNB Ends War Footing Over Franc Strength as Rate Kept at Zero - Bloomberg.com.",
+        "Detailed Fact Pattern & Full Release Context: Institutional wire coverage from Bloomberg.com highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across CHF currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings.",
         "Monetary Policy & Yield Curve Transmission (CHF BULLISH): Directly shapes front-end OIS swap pricing, 2Y–10Y sovereign yield spreads, and real inflation-adjusted carry attractiveness for CHF.",
         "Cross-Asset & Capital Flow Mechanics: Institutional asset managers and macro hedge funds use this catalyst to calibrate gross exposure and relative-value spreads between CHF and opposing G8 currencies.",
         "Desk Execution & Invalidation Playbook: Favor pairing CHF (BULLISH) against divergent G8 peers on the fundamental strength ladder while monitoring upcoming CPI, labor, and central bank speaker remarks for confirmation."
@@ -965,7 +1409,7 @@
     "windowEnd": "2027-01-15",
     "events": [
       {
-        "id": "ev_5884565532127448597",
+        "id": "ev_2975076259837468286",
         "date": "2026-12-13",
         "dayLabel": "Sun, Dec 13, 2026",
         "time": "9:30pm",
@@ -997,7 +1441,7 @@
         ]
       },
       {
-        "id": "ev_7663823934445202847",
+        "id": "ev_7657123513865980329",
         "date": "2026-12-13",
         "dayLabel": "Sun, Dec 13, 2026",
         "time": "11:50pm",
@@ -1029,7 +1473,7 @@
         ]
       },
       {
-        "id": "ev_7981667393080118873",
+        "id": "ev_3240021218446816374",
         "date": "2026-12-13",
         "dayLabel": "Sun, Dec 13, 2026",
         "time": "11:50pm",
@@ -1061,7 +1505,7 @@
         ]
       },
       {
-        "id": "ev_6573282827015776127",
+        "id": "ev_5257034981604532665",
         "date": "2026-12-14",
         "dayLabel": "Mon, Dec 14, 2026",
         "time": "12:01am",
@@ -1093,7 +1537,7 @@
         ]
       },
       {
-        "id": "ev_3423650901284598399",
+        "id": "ev_7135980063050218798",
         "date": "2026-12-14",
         "dayLabel": "Mon, Dec 14, 2026",
         "time": "4:30am",
@@ -1125,7 +1569,7 @@
         ]
       },
       {
-        "id": "ev_3378154033612806706",
+        "id": "ev_2263275552024108415",
         "date": "2026-12-14",
         "dayLabel": "Mon, Dec 14, 2026",
         "time": "8:00am",
@@ -1234,7 +1678,7 @@
         ]
       },
       {
-        "id": "ev_5475277994066393722",
+        "id": "ev_126033434156373339",
         "date": "2026-12-14",
         "dayLabel": "Mon, Dec 14, 2026",
         "time": "1:30pm",
@@ -1266,7 +1710,7 @@
         ]
       },
       {
-        "id": "ev_6617244173933270576",
+        "id": "ev_8978498634916401927",
         "date": "2026-12-14",
         "dayLabel": "Mon, Dec 14, 2026",
         "time": "1:30pm",
@@ -1298,7 +1742,7 @@
         ]
       },
       {
-        "id": "ev_91758182000100235",
+        "id": "ev_6507814233129310410",
         "date": "2026-12-14",
         "dayLabel": "Mon, Dec 14, 2026",
         "time": "1:30pm",
@@ -1330,7 +1774,7 @@
         ]
       },
       {
-        "id": "ev_993963174288219585",
+        "id": "ev_1971182773651411458",
         "date": "2026-12-14",
         "dayLabel": "Mon, Dec 14, 2026",
         "time": "1:30pm",
@@ -1362,7 +1806,7 @@
         ]
       },
       {
-        "id": "ev_4122633052930130671",
+        "id": "ev_2494872922677072870",
         "date": "2026-12-14",
         "dayLabel": "Mon, Dec 14, 2026",
         "time": "1:30pm",
@@ -1394,7 +1838,7 @@
         ]
       },
       {
-        "id": "ev_8534059422138537643",
+        "id": "ev_8502363822981134283",
         "date": "2026-12-14",
         "dayLabel": "Mon, Dec 14, 2026",
         "time": "1:30pm",
@@ -1411,7 +1855,7 @@
         "history": []
       },
       {
-        "id": "ev_7248189018742166292",
+        "id": "ev_2511293753479888069",
         "date": "2026-12-14",
         "dayLabel": "Mon, Dec 14, 2026",
         "time": "2:30pm",
@@ -1443,7 +1887,7 @@
         ]
       },
       {
-        "id": "ev_1629260021585423667",
+        "id": "ev_5971417979173402167",
         "date": "2026-12-14",
         "dayLabel": "Mon, Dec 14, 2026",
         "time": "10:30pm",
@@ -1460,7 +1904,7 @@
         "history": []
       },
       {
-        "id": "ev_7614858358467879101",
+        "id": "ev_7759579435457601124",
         "date": "2026-12-14",
         "dayLabel": "Mon, Dec 14, 2026",
         "time": "11:30pm",
@@ -1492,7 +1936,7 @@
         ]
       },
       {
-        "id": "ev_3877574688735954916",
+        "id": "ev_5246012264413840350",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "7:00am",
@@ -1601,7 +2045,7 @@
         ]
       },
       {
-        "id": "ev_4944509985060443915",
+        "id": "ev_7757428801582571893",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "7:00am",
@@ -1710,7 +2154,7 @@
         ]
       },
       {
-        "id": "ev_4897096091028318437",
+        "id": "ev_8589848276787616396",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "7:00am",
@@ -1819,7 +2263,7 @@
         ]
       },
       {
-        "id": "ev_317689950679459866",
+        "id": "ev_1632695615068647499",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "7:00am",
@@ -1928,7 +2372,7 @@
         ]
       },
       {
-        "id": "ev_2203238228090530040",
+        "id": "ev_2254012923031243196",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "7:00am",
@@ -2037,7 +2481,7 @@
         ]
       },
       {
-        "id": "ev_2899493810421965975",
+        "id": "ev_4814462908898468045",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "7:30am",
@@ -2146,7 +2590,7 @@
         ]
       },
       {
-        "id": "ev_1955792397988344149",
+        "id": "ev_3738428438343982927",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "10:00am",
@@ -2255,7 +2699,7 @@
         ]
       },
       {
-        "id": "ev_8979014498929747629",
+        "id": "ev_2206759047133911873",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "10:00am",
@@ -2364,7 +2808,7 @@
         ]
       },
       {
-        "id": "ev_3064626785717932108",
+        "id": "ev_6087768044727204637",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "10:00am",
@@ -2473,7 +2917,7 @@
         ]
       },
       {
-        "id": "ev_4829627262549656351",
+        "id": "ev_8054146190156989734",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "12:00pm",
@@ -2575,7 +3019,7 @@
         ]
       },
       {
-        "id": "ev_4663287922724882591",
+        "id": "ev_8857734098548667277",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "1:15pm",
@@ -2684,7 +3128,7 @@
         ]
       },
       {
-        "id": "ev_1240201413562841453",
+        "id": "ev_4318528136896013366",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "1:15pm",
@@ -2793,7 +3237,7 @@
         ]
       },
       {
-        "id": "ev_4691408743059388539",
+        "id": "ev_1818215066417285918",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "1:30pm",
@@ -2902,7 +3346,7 @@
         ]
       },
       {
-        "id": "ev_2973232601870064158",
+        "id": "ev_7956432406011593476",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "1:30pm",
@@ -3011,7 +3455,7 @@
         ]
       },
       {
-        "id": "ev_7195499599172027980",
+        "id": "ev_150157125046233711",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "1:30pm",
@@ -3120,7 +3564,7 @@
         ]
       },
       {
-        "id": "ev_406856976674485169",
+        "id": "ev_8683047489886744284",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "1:30pm",
@@ -3229,7 +3673,7 @@
         ]
       },
       {
-        "id": "ev_613877156436153689",
+        "id": "ev_6491787485836321092",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "2:13pm",
@@ -3338,7 +3782,7 @@
         ]
       },
       {
-        "id": "ev_1916077709913959773",
+        "id": "ev_1061629813049073496",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "3:00pm",
@@ -3440,7 +3884,7 @@
         ]
       },
       {
-        "id": "ev_2233525290529125592",
+        "id": "ev_7452414460162186110",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "6:15pm",
@@ -3542,7 +3986,7 @@
         ]
       },
       {
-        "id": "ev_3689997462535147771",
+        "id": "ev_5908770863764415003",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "7:20pm",
@@ -3644,7 +4088,7 @@
         ]
       },
       {
-        "id": "ev_8157864521532888621",
+        "id": "ev_5206583979288859825",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "8:00pm",
@@ -3753,7 +4197,7 @@
         ]
       },
       {
-        "id": "ev_3235533872333478796",
+        "id": "ev_4833501192108776730",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "9:00pm",
@@ -3862,7 +4306,7 @@
         ]
       },
       {
-        "id": "ev_9154018910870684997",
+        "id": "ev_3574995174521263038",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "9:30pm",
@@ -3964,7 +4408,7 @@
         ]
       },
       {
-        "id": "ev_6333513457070013549",
+        "id": "ev_4505340358383022900",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "9:45pm",
@@ -4073,7 +4517,7 @@
         ]
       },
       {
-        "id": "ev_146588960398239483",
+        "id": "ev_513387916130851148",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "10:00pm",
@@ -4182,7 +4626,7 @@
         ]
       },
       {
-        "id": "ev_6124132324316777105",
+        "id": "ev_6242157442371223435",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "10:00pm",
@@ -4291,7 +4735,7 @@
         ]
       },
       {
-        "id": "ev_9025188591598377733",
+        "id": "ev_850345765347920729",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "11:50pm",
@@ -4400,7 +4844,7 @@
         ]
       },
       {
-        "id": "ev_4934543857123721304",
+        "id": "ev_6445481656192689244",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "11:50pm",
@@ -4509,7 +4953,7 @@
         ]
       },
       {
-        "id": "ev_3900552878342521172",
+        "id": "ev_8683773235410001624",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "12:02am",
@@ -4618,7 +5062,7 @@
         ]
       },
       {
-        "id": "ev_5359366526888385555",
+        "id": "ev_642879646737810462",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "12:30am",
@@ -4727,7 +5171,7 @@
         ]
       },
       {
-        "id": "ev_3553609589985705078",
+        "id": "ev_1752037881914800371",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "4:30am",
@@ -4836,7 +5280,7 @@
         ]
       },
       {
-        "id": "ev_3063393405341872544",
+        "id": "ev_6799792112552972059",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "7:00am",
@@ -4945,7 +5389,7 @@
         ]
       },
       {
-        "id": "ev_3771402546276276291",
+        "id": "ev_7286400838900039719",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "7:00am",
@@ -5054,7 +5498,7 @@
         ]
       },
       {
-        "id": "ev_3532586116223840176",
+        "id": "ev_5076808859083575645",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "7:00am",
@@ -5163,7 +5607,7 @@
         ]
       },
       {
-        "id": "ev_4917934083506590053",
+        "id": "ev_47215815404817432",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "7:00am",
@@ -5272,7 +5716,7 @@
         ]
       },
       {
-        "id": "ev_8999798053247333831",
+        "id": "ev_1230478786062202832",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "7:00am",
@@ -5381,7 +5825,7 @@
         ]
       },
       {
-        "id": "ev_6546146834109199555",
+        "id": "ev_4399972732105759602",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "8:15am",
@@ -5490,7 +5934,7 @@
         ]
       },
       {
-        "id": "ev_8737164775482498861",
+        "id": "ev_7640090906231277300",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "8:15am",
@@ -5599,7 +6043,7 @@
         ]
       },
       {
-        "id": "ev_629863857755329911",
+        "id": "ev_2968652210695847596",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "8:30am",
@@ -5708,7 +6152,7 @@
         ]
       },
       {
-        "id": "ev_4808617718286998621",
+        "id": "ev_2240900946793981064",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "8:30am",
@@ -5817,7 +6261,7 @@
         ]
       },
       {
-        "id": "ev_721477397923442345",
+        "id": "ev_7781642901857647343",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "9:00am",
@@ -5926,7 +6370,7 @@
         ]
       },
       {
-        "id": "ev_4536786099780784033",
+        "id": "ev_3605557424852657152",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "9:00am",
@@ -6035,7 +6479,7 @@
         ]
       },
       {
-        "id": "ev_7899658310575258369",
+        "id": "ev_4043747486529304428",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "9:30am",
@@ -6144,7 +6588,7 @@
         ]
       },
       {
-        "id": "ev_8149352782215612182",
+        "id": "ev_1150281563473151461",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "9:30am",
@@ -6253,7 +6697,7 @@
         ]
       },
       {
-        "id": "ev_8057728877483948578",
+        "id": "ev_7546285649370351949",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "9:30am",
@@ -6362,7 +6806,7 @@
         ]
       },
       {
-        "id": "ev_1492292107097116430",
+        "id": "ev_4125729234906229911",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "10:00am",
@@ -6471,7 +6915,7 @@
         ]
       },
       {
-        "id": "ev_7200458788059226803",
+        "id": "ev_5209365116948625047",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "10:00am",
@@ -6580,7 +7024,7 @@
         ]
       },
       {
-        "id": "ev_5899526127044401925",
+        "id": "ev_8038752121042400871",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "1:30pm",
@@ -6689,7 +7133,7 @@
         ]
       },
       {
-        "id": "ev_1606438821326302556",
+        "id": "ev_4235941247885119861",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "1:30pm",
@@ -6798,7 +7242,7 @@
         ]
       },
       {
-        "id": "ev_8800942214025725941",
+        "id": "ev_9099508107493074944",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "2:00pm",
@@ -6900,7 +7344,7 @@
         ]
       },
       {
-        "id": "ev_3345357539409118077",
+        "id": "ev_4080252477303229344",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "2:00pm",
@@ -7002,7 +7446,7 @@
         ]
       },
       {
-        "id": "ev_1117981552440515093",
+        "id": "ev_5185896331711295363",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "2:15pm",
@@ -7111,7 +7555,7 @@
         ]
       },
       {
-        "id": "ev_674242424199458951",
+        "id": "ev_2569396829217089393",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "2:15pm",
@@ -7220,21 +7664,28 @@
         ]
       },
       {
-        "id": "ev_8762580384173190003",
+        "id": "ev_7989134991383546037",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "2:45pm",
         "timestampUtc": "2026-12-16T14:45:00Z",
-        "isPassed": false,
+        "isPassed": true,
         "currency": "USD",
         "pillar": "GROWTH",
         "impact": "LOW",
         "title": "Flash Manufacturing PMI",
-        "actual": "",
+        "actual": "54.5",
         "forecast": "54.0",
         "previous": "54.5",
         "source": "Forex Factory Official Feed",
         "history": [
+          {
+            "date": "Wed, Dec 16, 2026",
+            "actual": "54.5",
+            "forecast": "54.0",
+            "previous": "54.5",
+            "surprise": "BEAT"
+          },
           {
             "date": "Nov 16, 2026",
             "actual": "54.5",
@@ -7322,21 +7773,28 @@
         ]
       },
       {
-        "id": "ev_302181116051711324",
+        "id": "ev_8193065637927907190",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "2:45pm",
         "timestampUtc": "2026-12-16T14:45:00Z",
-        "isPassed": false,
+        "isPassed": true,
         "currency": "USD",
         "pillar": "GROWTH",
         "impact": "LOW",
         "title": "Flash Services PMI",
-        "actual": "",
+        "actual": "54.7",
         "forecast": "54.5",
         "previous": "54.7",
         "source": "Forex Factory Official Feed",
         "history": [
+          {
+            "date": "Wed, Dec 16, 2026",
+            "actual": "54.7",
+            "forecast": "54.5",
+            "previous": "54.7",
+            "surprise": "BEAT"
+          },
           {
             "date": "Nov 16, 2026",
             "actual": "54.7",
@@ -7424,7 +7882,7 @@
         ]
       },
       {
-        "id": "ev_1891069862546961689",
+        "id": "ev_1161665483242655002",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "3:00pm",
@@ -7526,7 +7984,7 @@
         ]
       },
       {
-        "id": "ev_2211891062118504178",
+        "id": "ev_987105808346514996",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "3:00pm",
@@ -7628,7 +8086,7 @@
         ]
       },
       {
-        "id": "ev_4016274092681460430",
+        "id": "ev_3354456393310957719",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "3:30pm",
@@ -7730,7 +8188,7 @@
         ]
       },
       {
-        "id": "ev_6400656438829514517",
+        "id": "ev_2074550520035486100",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "9:45pm",
@@ -7832,7 +8290,7 @@
         ]
       },
       {
-        "id": "ev_5438108168331297474",
+        "id": "ev_5799523003308105533",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "12:00am",
@@ -7934,7 +8392,7 @@
         ]
       },
       {
-        "id": "ev_3361051176826834519",
+        "id": "ev_8443246578933982276",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "12:30am",
@@ -7945,7 +8403,7 @@
         "impact": "HIGH",
         "title": "Employment Change",
         "actual": "",
-        "forecast": "23.0K",
+        "forecast": "21.5K",
         "previous": "-43.5K",
         "source": "Forex Factory Official Feed",
         "history": [
@@ -8036,7 +8494,7 @@
         ]
       },
       {
-        "id": "ev_535090297749421014",
+        "id": "ev_8625875491831368301",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "12:30am",
@@ -8138,7 +8596,7 @@
         ]
       },
       {
-        "id": "ev_5563309460725979923",
+        "id": "ev_4578338343768990201",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "8:00am",
@@ -8240,7 +8698,7 @@
         ]
       },
       {
-        "id": "ev_8298137422890392953",
+        "id": "ev_7217303308848679334",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "9:00am",
@@ -8251,7 +8709,7 @@
         "impact": "LOW",
         "title": "German ifo Business Climate",
         "actual": "",
-        "forecast": "90.7",
+        "forecast": "90.9",
         "previous": "90.6",
         "source": "Forex Factory Official Feed",
         "history": [
@@ -8342,7 +8800,7 @@
         ]
       },
       {
-        "id": "ev_7434162782006522390",
+        "id": "ev_4528629142736964505",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "10:00am",
@@ -8444,7 +8902,7 @@
         ]
       },
       {
-        "id": "ev_1452438254308257512",
+        "id": "ev_317866051897405116",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "10:00am",
@@ -8546,7 +9004,7 @@
         ]
       },
       {
-        "id": "ev_3254905214273644531",
+        "id": "ev_3696098502575841976",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "11:15am",
@@ -8648,7 +9106,7 @@
         ]
       },
       {
-        "id": "ev_2175938042412817872",
+        "id": "ev_4748454466606468420",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "12:00pm",
@@ -8750,7 +9208,7 @@
         ]
       },
       {
-        "id": "ev_19709274900180391",
+        "id": "ev_4402462361446887666",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "12:00pm",
@@ -8852,7 +9310,7 @@
         ]
       },
       {
-        "id": "ev_3354925808127300941",
+        "id": "ev_3511825823400143970",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "12:00pm",
@@ -8954,7 +9412,7 @@
         ]
       },
       {
-        "id": "ev_525158496140258057",
+        "id": "ev_881545172031795206",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "12:00pm",
@@ -8971,7 +9429,7 @@
         "history": []
       },
       {
-        "id": "ev_2171536832953619579",
+        "id": "ev_1422387164659966131",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "1:15pm",
@@ -9073,7 +9531,7 @@
         ]
       },
       {
-        "id": "ev_3557513288309593982",
+        "id": "ev_4030755129996186964",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "1:15pm",
@@ -9175,7 +9633,7 @@
         ]
       },
       {
-        "id": "ev_4183179077472106329",
+        "id": "ev_2067621311369974482",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "1:30pm",
@@ -9277,7 +9735,7 @@
         ]
       },
       {
-        "id": "ev_1326150492051839884",
+        "id": "ev_475278359845487623",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "1:30pm",
@@ -9379,7 +9837,7 @@
         ]
       },
       {
-        "id": "ev_6632321122589139053",
+        "id": "ev_8254400118548806532",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "1:30pm",
@@ -9481,7 +9939,7 @@
         ]
       },
       {
-        "id": "ev_3466302200433358170",
+        "id": "ev_3738032099930366977",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "1:30pm",
@@ -9583,7 +10041,7 @@
         ]
       },
       {
-        "id": "ev_3357372714739469750",
+        "id": "ev_7327775828623929631",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "1:30pm",
@@ -9685,7 +10143,7 @@
         ]
       },
       {
-        "id": "ev_4109882642141625071",
+        "id": "ev_7267772162146169473",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "1:30pm",
@@ -9787,7 +10245,7 @@
         ]
       },
       {
-        "id": "ev_6140754549213353845",
+        "id": "ev_8756669287128216064",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "1:30pm",
@@ -9889,7 +10347,7 @@
         ]
       },
       {
-        "id": "ev_5116459255600234966",
+        "id": "ev_8483454436595254109",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "1:30pm",
@@ -9991,7 +10449,7 @@
         ]
       },
       {
-        "id": "ev_7287248599518234081",
+        "id": "ev_280619042620394860",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "1:30pm",
@@ -10093,7 +10551,7 @@
         ]
       },
       {
-        "id": "ev_1701680128179102361",
+        "id": "ev_3120673016729372694",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "1:45pm",
@@ -10195,7 +10653,7 @@
         ]
       },
       {
-        "id": "ev_6892343164090940540",
+        "id": "ev_295095525929266474",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "3:00pm",
@@ -10297,7 +10755,7 @@
         ]
       },
       {
-        "id": "ev_5878393670775196993",
+        "id": "ev_4820347145266404711",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "3:30pm",
@@ -10399,7 +10857,7 @@
         ]
       },
       {
-        "id": "ev_174004399510835325",
+        "id": "ev_7974941430540720436",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "7:00pm",
@@ -10501,7 +10959,7 @@
         ]
       },
       {
-        "id": "ev_6482687099534988128",
+        "id": "ev_7491385782124991140",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "9:45pm",
@@ -10603,7 +11061,7 @@
         ]
       },
       {
-        "id": "ev_6082579331405158325",
+        "id": "ev_5206244013858063311",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "9:45pm",
@@ -10705,7 +11163,7 @@
         ]
       },
       {
-        "id": "ev_1161892563881820262",
+        "id": "ev_932688010832539820",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "11:30pm",
@@ -10807,7 +11265,7 @@
         ]
       },
       {
-        "id": "ev_6576866062998904052",
+        "id": "ev_175079161151938920",
         "date": "2026-12-18",
         "dayLabel": "Fri, Dec 18, 2026",
         "time": "12:00am",
@@ -10909,7 +11367,7 @@
         ]
       },
       {
-        "id": "ev_1043900852587495907",
+        "id": "ev_6193370798177049378",
         "date": "2026-12-18",
         "dayLabel": "Fri, Dec 18, 2026",
         "time": "12:01am",
@@ -11011,7 +11469,7 @@
         ]
       },
       {
-        "id": "ev_2246104312328255594",
+        "id": "ev_514797235839359592",
         "date": "2026-12-18",
         "dayLabel": "Fri, Dec 18, 2026",
         "time": "3:30am",
@@ -11113,7 +11571,7 @@
         ]
       },
       {
-        "id": "ev_5305838076903707396",
+        "id": "ev_8277351606602253171",
         "date": "2026-12-18",
         "dayLabel": "Fri, Dec 18, 2026",
         "time": "3:30am",
@@ -11215,7 +11673,7 @@
         ]
       },
       {
-        "id": "ev_6530911839937964023",
+        "id": "ev_2867341558201811501",
         "date": "2026-12-18",
         "dayLabel": "Fri, Dec 18, 2026",
         "time": "6:30am",
@@ -11317,7 +11775,7 @@
         ]
       },
       {
-        "id": "ev_443945189270401202",
+        "id": "ev_9138559659324286261",
         "date": "2026-12-18",
         "dayLabel": "Fri, Dec 18, 2026",
         "time": "7:00am",
@@ -11419,7 +11877,7 @@
         ]
       },
       {
-        "id": "ev_6260034113330793333",
+        "id": "ev_746543785935198099",
         "date": "2026-12-18",
         "dayLabel": "Fri, Dec 18, 2026",
         "time": "7:00am",
@@ -11521,7 +11979,7 @@
         ]
       },
       {
-        "id": "ev_4393505271158893756",
+        "id": "ev_863933383135941539",
         "date": "2026-12-18",
         "dayLabel": "Fri, Dec 18, 2026",
         "time": "7:00am",
@@ -11623,7 +12081,7 @@
         ]
       },
       {
-        "id": "ev_3402044934753889659",
+        "id": "ev_5050874332734750709",
         "date": "2026-12-18",
         "dayLabel": "Fri, Dec 18, 2026",
         "time": "9:00am",
@@ -11725,7 +12183,7 @@
         ]
       },
       {
-        "id": "ev_6761826901770423675",
+        "id": "ev_6782008246338131965",
         "date": "2026-12-18",
         "dayLabel": "Fri, Dec 18, 2026",
         "time": "11:00am",
@@ -11827,7 +12285,7 @@
         ]
       },
       {
-        "id": "ev_1237955183817795751",
+        "id": "ev_6473115917903073170",
         "date": "2026-12-18",
         "dayLabel": "Fri, Dec 18, 2026",
         "time": "11:15am",
@@ -11929,7 +12387,7 @@
         ]
       },
       {
-        "id": "ev_5723820501307352650",
+        "id": "ev_7515091251948926999",
         "date": "2026-12-18",
         "dayLabel": "Fri, Dec 18, 2026",
         "time": "1:30pm",
@@ -12031,7 +12489,7 @@
         ]
       },
       {
-        "id": "ev_2378316885724182727",
+        "id": "ev_8871001150908935640",
         "date": "2026-12-18",
         "dayLabel": "Fri, Dec 18, 2026",
         "time": "1:30pm",
@@ -12133,7 +12591,7 @@
         ]
       },
       {
-        "id": "ev_4512888190404837989",
+        "id": "ev_3694514214428549855",
         "date": "2026-12-18",
         "dayLabel": "Fri, Dec 18, 2026",
         "time": "1:30pm",
@@ -12235,7 +12693,7 @@
         ]
       },
       {
-        "id": "ev_4074961987007298810",
+        "id": "ev_8028467870077546918",
         "date": "2026-12-18",
         "dayLabel": "Fri, Dec 18, 2026",
         "time": "2:00pm",
@@ -12337,7 +12795,7 @@
         ]
       },
       {
-        "id": "ev_6736736787201477002",
+        "id": "ev_7916227962696888783",
         "date": "2026-12-18",
         "dayLabel": "Fri, Dec 18, 2026",
         "time": "3:00pm",
@@ -12439,7 +12897,7 @@
         ]
       },
       {
-        "id": "ev_361865528567362689",
+        "id": "ev_9112014718937405530",
         "date": "2026-12-18",
         "dayLabel": "Fri, Dec 18, 2026",
         "time": "3:00pm",
@@ -12541,7 +12999,7 @@
         ]
       },
       {
-        "id": "ev_676940818295234282",
+        "id": "ev_9088305884456379116",
         "date": "2026-12-18",
         "dayLabel": "Fri, Dec 18, 2026",
         "time": "3:00pm",
@@ -12646,7 +13104,7 @@
     "scorecards": {
       "USD": [
         {
-          "id": "ev_2973232601870064158",
+          "id": "ev_7956432406011593476",
           "pillar": "INFLATION",
           "title": "Core PPI m/m",
           "impact": "HIGH",
@@ -12752,7 +13210,7 @@
           ]
         },
         {
-          "id": "ev_7195499599172027980",
+          "id": "ev_150157125046233711",
           "pillar": "INFLATION",
           "title": "PPI m/m",
           "impact": "HIGH",
@@ -12858,7 +13316,7 @@
           ]
         },
         {
-          "id": "ev_361865528567362689",
+          "id": "ev_9112014718937405530",
           "pillar": "INFLATION",
           "title": "Revised UoM Inflation Expectations",
           "impact": "MEDIUM",
@@ -12957,7 +13415,7 @@
           ]
         },
         {
-          "id": "ev_5116459255600234966",
+          "id": "ev_8483454436595254109",
           "pillar": "INFLATION",
           "title": "Import Prices m/m",
           "impact": "LOW",
@@ -13056,7 +13514,7 @@
           ]
         },
         {
-          "id": "ev_1240201413562841453",
+          "id": "ev_4318528136896013366",
           "pillar": "LABOR",
           "title": "ADP Weekly Employment Change",
           "impact": "LOW",
@@ -13162,7 +13620,7 @@
           ]
         },
         {
-          "id": "ev_7287248599518234081",
+          "id": "ev_280619042620394860",
           "pillar": "LABOR",
           "title": "Unemployment Claims",
           "impact": "LOW",
@@ -13261,7 +13719,7 @@
           ]
         },
         {
-          "id": "ev_5899526127044401925",
+          "id": "ev_8038752121042400871",
           "pillar": "GROWTH",
           "title": "Core Retail Sales m/m",
           "impact": "HIGH",
@@ -13367,7 +13825,7 @@
           ]
         },
         {
-          "id": "ev_1606438821326302556",
+          "id": "ev_4235941247885119861",
           "pillar": "GROWTH",
           "title": "Retail Sales m/m",
           "impact": "HIGH",
@@ -13473,7 +13931,7 @@
           ]
         },
         {
-          "id": "ev_3357372714739469750",
+          "id": "ev_7327775828623929631",
           "pillar": "GROWTH",
           "title": "Philly Fed Manufacturing Index",
           "impact": "MEDIUM",
@@ -13572,7 +14030,7 @@
           ]
         },
         {
-          "id": "ev_6736736787201477002",
+          "id": "ev_7916227962696888783",
           "pillar": "GROWTH",
           "title": "Revised UoM Consumer Sentiment",
           "impact": "MEDIUM",
@@ -13671,7 +14129,7 @@
           ]
         },
         {
-          "id": "ev_4109882642141625071",
+          "id": "ev_7267772162146169473",
           "pillar": "GROWTH",
           "title": "Building Permits",
           "impact": "LOW",
@@ -13770,7 +14228,7 @@
           ]
         },
         {
-          "id": "ev_4512888190404837989",
+          "id": "ev_3694514214428549855",
           "pillar": "GROWTH",
           "title": "Current Account",
           "impact": "LOW",
@@ -13869,7 +14327,7 @@
           ]
         },
         {
-          "id": "ev_406856976674485169",
+          "id": "ev_8683047489886744284",
           "pillar": "GROWTH",
           "title": "Empire State Manufacturing Index",
           "impact": "LOW",
@@ -13975,7 +14433,7 @@
           ]
         },
         {
-          "id": "ev_8762580384173190003",
+          "id": "ev_7989134991383546037",
           "pillar": "GROWTH",
           "title": "Flash Manufacturing PMI",
           "impact": "LOW",
@@ -13987,6 +14445,13 @@
           "status": "BEAT",
           "source": "Forex Factory Official Feed",
           "history": [
+            {
+              "date": "Wed, Dec 16, 2026",
+              "actual": "54.5",
+              "forecast": "54.0",
+              "previous": "54.5",
+              "surprise": "BEAT"
+            },
             {
               "date": "Nov 16, 2026",
               "actual": "54.5",
@@ -14074,18 +14539,25 @@
           ]
         },
         {
-          "id": "ev_302181116051711324",
+          "id": "ev_8193065637927907190",
           "pillar": "GROWTH",
           "title": "Flash Services PMI",
           "impact": "LOW",
           "lastReleaseDate": "Wed, Dec 16, 2026",
           "nextReleaseDate": "Wed, Dec 16, 2026",
           "actual": "54.7",
-          "forecast": "54.4",
+          "forecast": "54.5",
           "previous": "54.7",
           "status": "BEAT",
           "source": "Forex Factory Official Feed",
           "history": [
+            {
+              "date": "Wed, Dec 16, 2026",
+              "actual": "54.7",
+              "forecast": "54.5",
+              "previous": "54.7",
+              "surprise": "BEAT"
+            },
             {
               "date": "Nov 16, 2026",
               "actual": "54.7",
@@ -14173,7 +14645,7 @@
           ]
         },
         {
-          "id": "ev_6140754549213353845",
+          "id": "ev_8756669287128216064",
           "pillar": "GROWTH",
           "title": "Housing Starts",
           "impact": "LOW",
@@ -14272,7 +14744,7 @@
           ]
         },
         {
-          "id": "ev_674242424199458951",
+          "id": "ev_2569396829217089393",
           "pillar": "GROWTH",
           "title": "Industrial Production m/m",
           "impact": "LOW",
@@ -14378,7 +14850,7 @@
           ]
         },
         {
-          "id": "ev_2211891062118504178",
+          "id": "ev_987105808346514996",
           "pillar": "GROWTH",
           "title": "NAHB Housing Market Index",
           "impact": "LOW",
@@ -14477,7 +14949,7 @@
           ]
         },
         {
-          "id": "ev_6892343164090940540",
+          "id": "ev_295095525929266474",
           "pillar": "GROWTH",
           "title": "Pending Home Sales m/m",
           "impact": "LOW",
@@ -14576,7 +15048,7 @@
           ]
         },
         {
-          "id": "ev_9154018910870684997",
+          "id": "ev_3574995174521263038",
           "pillar": "CENTRAL BANK",
           "title": "API Weekly Statistical Bulletin",
           "impact": "LOW",
@@ -14675,7 +15147,7 @@
           ]
         },
         {
-          "id": "ev_1891069862546961689",
+          "id": "ev_1161665483242655002",
           "pillar": "CENTRAL BANK",
           "title": "Business Inventories m/m",
           "impact": "LOW",
@@ -14774,7 +15246,7 @@
           ]
         },
         {
-          "id": "ev_676940818295234282",
+          "id": "ev_9088305884456379116",
           "pillar": "CENTRAL BANK",
           "title": "CB Leading Index m/m",
           "impact": "LOW",
@@ -14873,7 +15345,7 @@
           ]
         },
         {
-          "id": "ev_1117981552440515093",
+          "id": "ev_5185896331711295363",
           "pillar": "CENTRAL BANK",
           "title": "Capacity Utilization Rate",
           "impact": "LOW",
@@ -14979,7 +15451,7 @@
           ]
         },
         {
-          "id": "ev_4016274092681460430",
+          "id": "ev_3354456393310957719",
           "pillar": "CENTRAL BANK",
           "title": "Crude Oil Inventories",
           "impact": "LOW",
@@ -15078,7 +15550,7 @@
           ]
         },
         {
-          "id": "ev_3345357539409118077",
+          "id": "ev_4080252477303229344",
           "pillar": "CENTRAL BANK",
           "title": "FOMC Member Bowman Speaks",
           "impact": "LOW",
@@ -15177,7 +15649,7 @@
           ]
         },
         {
-          "id": "ev_8534059422138537643",
+          "id": "ev_8502363822981134283",
           "pillar": "CENTRAL BANK",
           "title": "FOMC Member Musalem Speaks",
           "impact": "LOW",
@@ -15191,7 +15663,7 @@
           "history": []
         },
         {
-          "id": "ev_2233525290529125592",
+          "id": "ev_7452414460162186110",
           "pillar": "CENTRAL BANK",
           "title": "FOMC Member Williams Speaks",
           "impact": "LOW",
@@ -15290,7 +15762,7 @@
           ]
         },
         {
-          "id": "ev_5878393670775196993",
+          "id": "ev_4820347145266404711",
           "pillar": "CENTRAL BANK",
           "title": "Natural Gas Storage",
           "impact": "LOW",
@@ -15389,7 +15861,7 @@
           ]
         },
         {
-          "id": "ev_3235533872333478796",
+          "id": "ev_4833501192108776730",
           "pillar": "CENTRAL BANK",
           "title": "TIC Long-Term Purchases",
           "impact": "LOW",
@@ -15497,7 +15969,7 @@
       ],
       "EUR": [
         {
-          "id": "ev_1452438254308257512",
+          "id": "ev_317866051897405116",
           "pillar": "INFLATION",
           "title": "Final CPI y/y",
           "impact": "LOW",
@@ -15596,7 +16068,7 @@
           ]
         },
         {
-          "id": "ev_7434162782006522390",
+          "id": "ev_4528629142736964505",
           "pillar": "INFLATION",
           "title": "Final Core CPI y/y",
           "impact": "LOW",
@@ -15695,7 +16167,7 @@
           ]
         },
         {
-          "id": "ev_6260034113330793333",
+          "id": "ev_746543785935198099",
           "pillar": "INFLATION",
           "title": "German PPI m/m",
           "impact": "LOW",
@@ -15794,7 +16266,7 @@
           ]
         },
         {
-          "id": "ev_3877574688735954916",
+          "id": "ev_5246012264413840350",
           "pillar": "INFLATION",
           "title": "German WPI m/m",
           "impact": "LOW",
@@ -15900,7 +16372,7 @@
           ]
         },
         {
-          "id": "ev_6546146834109199555",
+          "id": "ev_4399972732105759602",
           "pillar": "GROWTH",
           "title": "French Flash Manufacturing PMI",
           "impact": "MEDIUM",
@@ -16006,7 +16478,7 @@
           ]
         },
         {
-          "id": "ev_8737164775482498861",
+          "id": "ev_7640090906231277300",
           "pillar": "GROWTH",
           "title": "French Flash Services PMI",
           "impact": "MEDIUM",
@@ -16112,7 +16584,7 @@
           ]
         },
         {
-          "id": "ev_629863857755329911",
+          "id": "ev_2968652210695847596",
           "pillar": "GROWTH",
           "title": "German Flash Manufacturing PMI",
           "impact": "MEDIUM",
@@ -16218,7 +16690,7 @@
           ]
         },
         {
-          "id": "ev_4808617718286998621",
+          "id": "ev_2240900946793981064",
           "pillar": "GROWTH",
           "title": "German Flash Services PMI",
           "impact": "MEDIUM",
@@ -16324,7 +16796,7 @@
           ]
         },
         {
-          "id": "ev_3402044934753889659",
+          "id": "ev_5050874332734750709",
           "pillar": "GROWTH",
           "title": "Current Account",
           "impact": "LOW",
@@ -16423,7 +16895,7 @@
           ]
         },
         {
-          "id": "ev_721477397923442345",
+          "id": "ev_7781642901857647343",
           "pillar": "GROWTH",
           "title": "Flash Manufacturing PMI",
           "impact": "LOW",
@@ -16529,7 +17001,7 @@
           ]
         },
         {
-          "id": "ev_4536786099780784033",
+          "id": "ev_3605557424852657152",
           "pillar": "GROWTH",
           "title": "Flash Services PMI",
           "impact": "LOW",
@@ -16635,7 +17107,7 @@
           ]
         },
         {
-          "id": "ev_8979014498929747629",
+          "id": "ev_2206759047133911873",
           "pillar": "GROWTH",
           "title": "German ZEW Economic Sentiment",
           "impact": "LOW",
@@ -16741,7 +17213,7 @@
           ]
         },
         {
-          "id": "ev_8298137422890392953",
+          "id": "ev_7217303308848679334",
           "pillar": "GROWTH",
           "title": "German ifo Business Climate",
           "impact": "LOW",
@@ -16840,7 +17312,7 @@
           ]
         },
         {
-          "id": "ev_1955792397988344149",
+          "id": "ev_3738428438343982927",
           "pillar": "GROWTH",
           "title": "Industrial Production m/m",
           "impact": "LOW",
@@ -16946,7 +17418,7 @@
           ]
         },
         {
-          "id": "ev_1492292107097116430",
+          "id": "ev_4125729234906229911",
           "pillar": "GROWTH",
           "title": "Italian Trade Balance",
           "impact": "LOW",
@@ -17052,7 +17524,7 @@
           ]
         },
         {
-          "id": "ev_7200458788059226803",
+          "id": "ev_5209365116948625047",
           "pillar": "GROWTH",
           "title": "Trade Balance",
           "impact": "LOW",
@@ -17158,7 +17630,7 @@
           ]
         },
         {
-          "id": "ev_3064626785717932108",
+          "id": "ev_6087768044727204637",
           "pillar": "GROWTH",
           "title": "ZEW Economic Sentiment",
           "impact": "LOW",
@@ -17264,7 +17736,7 @@
           ]
         },
         {
-          "id": "ev_1701680128179102361",
+          "id": "ev_3120673016729372694",
           "pillar": "CENTRAL BANK",
           "title": "ECB Press Conference",
           "impact": "HIGH",
@@ -17363,7 +17835,7 @@
           ]
         },
         {
-          "id": "ev_2171536832953619579",
+          "id": "ev_1422387164659966131",
           "pillar": "CENTRAL BANK",
           "title": "Main Refinancing Rate",
           "impact": "HIGH",
@@ -17462,7 +17934,7 @@
           ]
         },
         {
-          "id": "ev_3557513288309593982",
+          "id": "ev_4030755129996186964",
           "pillar": "CENTRAL BANK",
           "title": "Monetary Policy Statement",
           "impact": "HIGH",
@@ -17561,7 +18033,7 @@
           ]
         },
         {
-          "id": "ev_1237955183817795751",
+          "id": "ev_6473115917903073170",
           "pillar": "CENTRAL BANK",
           "title": "EU Economic Summit",
           "impact": "MEDIUM",
@@ -17660,7 +18132,7 @@
           ]
         },
         {
-          "id": "ev_4074961987007298810",
+          "id": "ev_8028467870077546918",
           "pillar": "CENTRAL BANK",
           "title": "Belgian NBB Business Climate",
           "impact": "LOW",
@@ -17759,7 +18231,7 @@
           ]
         },
         {
-          "id": "ev_443945189270401202",
+          "id": "ev_9138559659324286261",
           "pillar": "CENTRAL BANK",
           "title": "German GfK Consumer Climate",
           "impact": "LOW",
@@ -17860,7 +18332,7 @@
       ],
       "GBP": [
         {
-          "id": "ev_3063393405341872544",
+          "id": "ev_6799792112552972059",
           "pillar": "INFLATION",
           "title": "CPI y/y",
           "impact": "HIGH",
@@ -17966,7 +18438,7 @@
           ]
         },
         {
-          "id": "ev_525158496140258057",
+          "id": "ev_881545172031795206",
           "pillar": "INFLATION",
           "title": "BOE Inflation Letter",
           "impact": "LOW",
@@ -17980,7 +18452,7 @@
           "history": []
         },
         {
-          "id": "ev_3771402546276276291",
+          "id": "ev_7286400838900039719",
           "pillar": "INFLATION",
           "title": "Core CPI y/y",
           "impact": "LOW",
@@ -18086,7 +18558,7 @@
           ]
         },
         {
-          "id": "ev_3532586116223840176",
+          "id": "ev_5076808859083575645",
           "pillar": "INFLATION",
           "title": "PPI Input m/m",
           "impact": "LOW",
@@ -18192,7 +18664,7 @@
           ]
         },
         {
-          "id": "ev_4917934083506590053",
+          "id": "ev_47215815404817432",
           "pillar": "INFLATION",
           "title": "PPI Output m/m",
           "impact": "LOW",
@@ -18298,7 +18770,7 @@
           ]
         },
         {
-          "id": "ev_4944509985060443915",
+          "id": "ev_7757428801582571893",
           "pillar": "LABOR",
           "title": "Unemployment Rate",
           "impact": "HIGH",
@@ -18404,7 +18876,7 @@
           ]
         },
         {
-          "id": "ev_4897096091028318437",
+          "id": "ev_8589848276787616396",
           "pillar": "LABOR",
           "title": "Average Earnings Index 3m/y",
           "impact": "MEDIUM",
@@ -18510,7 +18982,7 @@
           ]
         },
         {
-          "id": "ev_317689950679459866",
+          "id": "ev_1632695615068647499",
           "pillar": "LABOR",
           "title": "Claimant Count Change",
           "impact": "LOW",
@@ -18616,7 +19088,7 @@
           ]
         },
         {
-          "id": "ev_2203238228090530040",
+          "id": "ev_2254012923031243196",
           "pillar": "LABOR",
           "title": "HMRC Payrolls Change",
           "impact": "LOW",
@@ -18722,7 +19194,7 @@
           ]
         },
         {
-          "id": "ev_7899658310575258369",
+          "id": "ev_4043747486529304428",
           "pillar": "GROWTH",
           "title": "Flash Manufacturing PMI",
           "impact": "MEDIUM",
@@ -18828,7 +19300,7 @@
           ]
         },
         {
-          "id": "ev_8149352782215612182",
+          "id": "ev_1150281563473151461",
           "pillar": "GROWTH",
           "title": "Flash Services PMI",
           "impact": "MEDIUM",
@@ -18934,7 +19406,7 @@
           ]
         },
         {
-          "id": "ev_4393505271158893756",
+          "id": "ev_863933383135941539",
           "pillar": "GROWTH",
           "title": "Retail Sales m/m",
           "impact": "MEDIUM",
@@ -19033,7 +19505,7 @@
           ]
         },
         {
-          "id": "ev_6761826901770423675",
+          "id": "ev_6782008246338131965",
           "pillar": "GROWTH",
           "title": "CBI Industrial Order Expectations",
           "impact": "LOW",
@@ -19132,7 +19604,7 @@
           ]
         },
         {
-          "id": "ev_1043900852587495907",
+          "id": "ev_6193370798177049378",
           "pillar": "GROWTH",
           "title": "GfK Consumer Confidence",
           "impact": "LOW",
@@ -19231,7 +19703,7 @@
           ]
         },
         {
-          "id": "ev_19709274900180391",
+          "id": "ev_4402462361446887666",
           "pillar": "CENTRAL BANK",
           "title": "MPC Official Bank Rate Votes",
           "impact": "HIGH",
@@ -19330,7 +19802,7 @@
           ]
         },
         {
-          "id": "ev_2175938042412817872",
+          "id": "ev_4748454466606468420",
           "pillar": "CENTRAL BANK",
           "title": "Monetary Policy Summary",
           "impact": "HIGH",
@@ -19429,7 +19901,7 @@
           ]
         },
         {
-          "id": "ev_3354925808127300941",
+          "id": "ev_3511825823400143970",
           "pillar": "CENTRAL BANK",
           "title": "Official Bank Rate",
           "impact": "HIGH",
@@ -19528,7 +20000,7 @@
           ]
         },
         {
-          "id": "ev_7248189018742166292",
+          "id": "ev_2511293753479888069",
           "pillar": "CENTRAL BANK",
           "title": "CB Leading Index m/m",
           "impact": "LOW",
@@ -19557,7 +20029,7 @@
           ]
         },
         {
-          "id": "ev_8057728877483948578",
+          "id": "ev_7546285649370351949",
           "pillar": "CENTRAL BANK",
           "title": "HPI y/y",
           "impact": "LOW",
@@ -19663,7 +20135,7 @@
           ]
         },
         {
-          "id": "ev_174004399510835325",
+          "id": "ev_7974941430540720436",
           "pillar": "CENTRAL BANK",
           "title": "MPC Member Mann Speaks",
           "impact": "LOW",
@@ -19762,7 +20234,7 @@
           ]
         },
         {
-          "id": "ev_8999798053247333831",
+          "id": "ev_1230478786062202832",
           "pillar": "CENTRAL BANK",
           "title": "RPI y/y",
           "impact": "LOW",
@@ -19868,7 +20340,7 @@
           ]
         },
         {
-          "id": "ev_6573282827015776127",
+          "id": "ev_5257034981604532665",
           "pillar": "CENTRAL BANK",
           "title": "Rightmove HPI m/m",
           "impact": "LOW",
@@ -19899,7 +20371,7 @@
       ],
       "JPY": [
         {
-          "id": "ev_1161892563881820262",
+          "id": "ev_932688010832539820",
           "pillar": "INFLATION",
           "title": "National Core CPI y/y",
           "impact": "LOW",
@@ -19998,7 +20470,7 @@
           ]
         },
         {
-          "id": "ev_9025188591598377733",
+          "id": "ev_850345765347920729",
           "pillar": "GROWTH",
           "title": "Core Machinery Orders m/m",
           "impact": "LOW",
@@ -20104,7 +20576,7 @@
           ]
         },
         {
-          "id": "ev_5359366526888385555",
+          "id": "ev_642879646737810462",
           "pillar": "GROWTH",
           "title": "Flash Manufacturing PMI",
           "impact": "LOW",
@@ -20210,7 +20682,7 @@
           ]
         },
         {
-          "id": "ev_3423650901284598399",
+          "id": "ev_7135980063050218798",
           "pillar": "GROWTH",
           "title": "Revised Industrial Production m/m",
           "impact": "LOW",
@@ -20239,7 +20711,7 @@
           ]
         },
         {
-          "id": "ev_7663823934445202847",
+          "id": "ev_7657123513865980329",
           "pillar": "GROWTH",
           "title": "Tankan Manufacturing Index",
           "impact": "LOW",
@@ -20268,7 +20740,7 @@
           ]
         },
         {
-          "id": "ev_7981667393080118873",
+          "id": "ev_3240021218446816374",
           "pillar": "GROWTH",
           "title": "Tankan Non-Manufacturing Index",
           "impact": "LOW",
@@ -20297,7 +20769,7 @@
           ]
         },
         {
-          "id": "ev_4934543857123721304",
+          "id": "ev_6445481656192689244",
           "pillar": "GROWTH",
           "title": "Trade Balance",
           "impact": "LOW",
@@ -20403,7 +20875,7 @@
           ]
         },
         {
-          "id": "ev_2246104312328255594",
+          "id": "ev_514797235839359592",
           "pillar": "CENTRAL BANK",
           "title": "BOJ Policy Rate",
           "impact": "HIGH",
@@ -20502,7 +20974,7 @@
           ]
         },
         {
-          "id": "ev_6530911839937964023",
+          "id": "ev_2867341558201811501",
           "pillar": "CENTRAL BANK",
           "title": "BOJ Press Conference",
           "impact": "HIGH",
@@ -20601,7 +21073,7 @@
           ]
         },
         {
-          "id": "ev_5305838076903707396",
+          "id": "ev_8277351606602253171",
           "pillar": "CENTRAL BANK",
           "title": "Monetary Policy Statement",
           "impact": "HIGH",
@@ -20700,7 +21172,7 @@
           ]
         },
         {
-          "id": "ev_3553609589985705078",
+          "id": "ev_1752037881914800371",
           "pillar": "CENTRAL BANK",
           "title": "Tertiary Industry Activity m/m",
           "impact": "LOW",
@@ -20808,7 +21280,7 @@
       ],
       "CHF": [
         {
-          "id": "ev_2899493810421965975",
+          "id": "ev_4814462908898468045",
           "pillar": "INFLATION",
           "title": "PPI m/m",
           "impact": "LOW",
@@ -20914,7 +21386,7 @@
           ]
         },
         {
-          "id": "ev_3378154033612806706",
+          "id": "ev_2263275552024108415",
           "pillar": "CENTRAL BANK",
           "title": "SECO Consumer Climate",
           "impact": "LOW",
@@ -21020,7 +21492,7 @@
           ]
         },
         {
-          "id": "ev_5563309460725979923",
+          "id": "ev_4578338343768990201",
           "pillar": "CENTRAL BANK",
           "title": "SECO Economic Forecasts",
           "impact": "LOW",
@@ -21119,7 +21591,7 @@
           ]
         },
         {
-          "id": "ev_8800942214025725941",
+          "id": "ev_9099508107493074944",
           "pillar": "CENTRAL BANK",
           "title": "SNB Quarterly Bulletin",
           "impact": "LOW",
@@ -21220,7 +21692,7 @@
       ],
       "AUD": [
         {
-          "id": "ev_5438108168331297474",
+          "id": "ev_5799523003308105533",
           "pillar": "INFLATION",
           "title": "MI Inflation Expectations",
           "impact": "LOW",
@@ -21319,7 +21791,7 @@
           ]
         },
         {
-          "id": "ev_3361051176826834519",
+          "id": "ev_8443246578933982276",
           "pillar": "LABOR",
           "title": "Employment Change",
           "impact": "HIGH",
@@ -21418,7 +21890,7 @@
           ]
         },
         {
-          "id": "ev_535090297749421014",
+          "id": "ev_8625875491831368301",
           "pillar": "LABOR",
           "title": "Unemployment Rate",
           "impact": "HIGH",
@@ -21517,7 +21989,7 @@
           ]
         },
         {
-          "id": "ev_146588960398239483",
+          "id": "ev_513387916130851148",
           "pillar": "GROWTH",
           "title": "Flash Manufacturing PMI",
           "impact": "LOW",
@@ -21623,7 +22095,7 @@
           ]
         },
         {
-          "id": "ev_6124132324316777105",
+          "id": "ev_6242157442371223435",
           "pillar": "GROWTH",
           "title": "Flash Services PMI",
           "impact": "LOW",
@@ -21729,7 +22201,7 @@
           ]
         },
         {
-          "id": "ev_7614858358467879101",
+          "id": "ev_7759579435457601124",
           "pillar": "GROWTH",
           "title": "Westpac Consumer Sentiment",
           "impact": "LOW",
@@ -21758,7 +22230,7 @@
           ]
         },
         {
-          "id": "ev_3900552878342521172",
+          "id": "ev_8683773235410001624",
           "pillar": "CENTRAL BANK",
           "title": "MI Leading Index m/m",
           "impact": "LOW",
@@ -21864,7 +22336,7 @@
           ]
         },
         {
-          "id": "ev_1629260021585423667",
+          "id": "ev_5971417979173402167",
           "pillar": "CENTRAL BANK",
           "title": "RBA Assist Gov Kent Speaks",
           "impact": "LOW",
@@ -21880,7 +22352,7 @@
       ],
       "NZD": [
         {
-          "id": "ev_613877156436153689",
+          "id": "ev_6491787485836321092",
           "pillar": "INFLATION",
           "title": "GDT Price Index",
           "impact": "LOW",
@@ -21986,7 +22458,7 @@
           ]
         },
         {
-          "id": "ev_6400656438829514517",
+          "id": "ev_2074550520035486100",
           "pillar": "GROWTH",
           "title": "GDP q/q",
           "impact": "HIGH",
@@ -22085,7 +22557,7 @@
           ]
         },
         {
-          "id": "ev_6576866062998904052",
+          "id": "ev_175079161151938920",
           "pillar": "GROWTH",
           "title": "ANZ Business Confidence",
           "impact": "LOW",
@@ -22184,7 +22656,7 @@
           ]
         },
         {
-          "id": "ev_5884565532127448597",
+          "id": "ev_2975076259837468286",
           "pillar": "GROWTH",
           "title": "BusinessNZ Services Index",
           "impact": "LOW",
@@ -22213,7 +22685,7 @@
           ]
         },
         {
-          "id": "ev_6333513457070013549",
+          "id": "ev_4505340358383022900",
           "pillar": "GROWTH",
           "title": "Current Account",
           "impact": "LOW",
@@ -22319,7 +22791,7 @@
           ]
         },
         {
-          "id": "ev_6082579331405158325",
+          "id": "ev_5206244013858063311",
           "pillar": "GROWTH",
           "title": "Trade Balance",
           "impact": "LOW",
@@ -22418,7 +22890,7 @@
           ]
         },
         {
-          "id": "ev_8157864521532888621",
+          "id": "ev_5206583979288859825",
           "pillar": "GROWTH",
           "title": "Westpac Consumer Sentiment",
           "impact": "LOW",
@@ -22524,7 +22996,7 @@
           ]
         },
         {
-          "id": "ev_6482687099534988128",
+          "id": "ev_7491385782124991140",
           "pillar": "CENTRAL BANK",
           "title": "FPI m/m",
           "impact": "LOW",
@@ -22625,7 +23097,7 @@
       ],
       "CAD": [
         {
-          "id": "ev_5475277994066393722",
+          "id": "ev_126033434156373339",
           "pillar": "INFLATION",
           "title": "CPI m/m",
           "impact": "HIGH",
@@ -22654,7 +23126,7 @@
           ]
         },
         {
-          "id": "ev_6617244173933270576",
+          "id": "ev_8978498634916401927",
           "pillar": "INFLATION",
           "title": "Median CPI y/y",
           "impact": "HIGH",
@@ -22683,7 +23155,7 @@
           ]
         },
         {
-          "id": "ev_91758182000100235",
+          "id": "ev_6507814233129310410",
           "pillar": "INFLATION",
           "title": "Trimmed CPI y/y",
           "impact": "HIGH",
@@ -22712,7 +23184,7 @@
           ]
         },
         {
-          "id": "ev_993963174288219585",
+          "id": "ev_1971182773651411458",
           "pillar": "INFLATION",
           "title": "Core CPI m/m",
           "impact": "LOW",
@@ -22741,7 +23213,7 @@
           ]
         },
         {
-          "id": "ev_1326150492051839884",
+          "id": "ev_475278359845487623",
           "pillar": "INFLATION",
           "title": "IPPI m/m",
           "impact": "LOW",
@@ -22840,7 +23312,7 @@
           ]
         },
         {
-          "id": "ev_5723820501307352650",
+          "id": "ev_7515091251948926999",
           "pillar": "GROWTH",
           "title": "Core Retail Sales m/m",
           "impact": "LOW",
@@ -22939,7 +23411,7 @@
           ]
         },
         {
-          "id": "ev_4663287922724882591",
+          "id": "ev_8857734098548667277",
           "pillar": "GROWTH",
           "title": "Housing Starts",
           "impact": "LOW",
@@ -23045,7 +23517,7 @@
           ]
         },
         {
-          "id": "ev_4122633052930130671",
+          "id": "ev_2494872922677072870",
           "pillar": "GROWTH",
           "title": "Manufacturing Sales m/m",
           "impact": "LOW",
@@ -23074,7 +23546,7 @@
           ]
         },
         {
-          "id": "ev_2378316885724182727",
+          "id": "ev_8871001150908935640",
           "pillar": "GROWTH",
           "title": "Retail Sales m/m",
           "impact": "LOW",
@@ -23173,7 +23645,7 @@
           ]
         },
         {
-          "id": "ev_4691408743059388539",
+          "id": "ev_1818215066417285918",
           "pillar": "GROWTH",
           "title": "Wholesale Sales m/m",
           "impact": "LOW",
@@ -23279,7 +23751,7 @@
           ]
         },
         {
-          "id": "ev_3689997462535147771",
+          "id": "ev_5908770863764415003",
           "pillar": "CENTRAL BANK",
           "title": "BOC Gov Macklem Speaks",
           "impact": "MEDIUM",
@@ -23378,7 +23850,7 @@
           ]
         },
         {
-          "id": "ev_4183179077472106329",
+          "id": "ev_2067621311369974482",
           "pillar": "CENTRAL BANK",
           "title": "Foreign Securities Purchases",
           "impact": "LOW",
@@ -23477,7 +23949,7 @@
           ]
         },
         {
-          "id": "ev_6632321122589139053",
+          "id": "ev_8254400118548806532",
           "pillar": "CENTRAL BANK",
           "title": "NHPI m/m",
           "impact": "LOW",
@@ -23576,7 +24048,7 @@
           ]
         },
         {
-          "id": "ev_3466302200433358170",
+          "id": "ev_3738032099930366977",
           "pillar": "CENTRAL BANK",
           "title": "RMPI m/m",
           "impact": "LOW",
