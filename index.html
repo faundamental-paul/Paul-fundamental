@@ -787,22 +787,6 @@
         reasons: Array.isArray(liveThesis?.reasons) && liveThesis.reasons.length ? liveThesis.reasons : base.reasons,
         flipRisk: liveThesis?.flipRisk || base.flipRisk
       };
-      if (!Array.isArray(merged.oisPricingSchedule) || !merged.oisPricingSchedule.length) {
-        const curRate = Number(merged.policy || 0).toFixed(2);
-        const isHawk = merged.bias === 'BULLISH';
-        const isDove = merged.bias === 'BEARISH';
-        merged.ois12mOutlook = merged.ois12mOutlook || `Rolling 12-Month OIS Rate Outlook for ${merged.bank} (${code}): Front-end OIS and STIR futures currently discount ${isDove ? '-75 to -100 bps of cumulative easing' : isHawk ? '-25 to -50 bps of gradual normalization' : '-50 bps of two-way adjustment'} over the next 12 months from the current ${curRate}% policy rate. As each scheduled meeting concludes, this rolling 12-month window automatically advances to the next forward meeting cycle every 15 minutes via Gemini + Google Search.`;
-        merged.oisPricingSchedule = [
-          { meeting: `${merged.nextMeeting || 'Upcoming M1'} (Next Meeting)`, impliedRate: `${curRate}%`, bpsPricedIn: '0 bps', hikeProb: isHawk ? '14%' : '2%', holdProb: isHawk ? '82%' : isDove ? '32%' : '86%', cutProb: isDove ? '66%' : '12%', impliedAction: isDove ? 'Cut -25 bps' : `Hold ${curRate}%`, marketRationale: `Front-end OIS swaps reflect ${merged.stance} guidance from ${merged.bank} ahead of the immediate policy decision.` },
-          { meeting: 'Meeting +2 (3M Horizon)', impliedRate: `${(Number(curRate) + (isDove ? -0.25 : 0)).toFixed(2)}%`, bpsPricedIn: isDove ? '-25 bps' : '0 bps', hikeProb: isHawk ? '18%' : '3%', holdProb: isHawk ? '70%' : isDove ? '28%' : '76%', cutProb: isDove ? '69%' : '21%', impliedAction: isDove ? '-25 bps Cumulative' : 'Hold Restrictive', marketRationale: 'Market pricing incorporates incoming quarterly CPI, services wage data, and updated central bank projections.' },
-          { meeting: 'Meeting +3 (4.5M Horizon)', impliedRate: `${(Number(curRate) + (isDove ? -0.50 : isHawk ? 0 : -0.25)).toFixed(2)}%`, bpsPricedIn: isDove ? '-50 bps' : isHawk ? '0 bps' : '-25 bps', hikeProb: isHawk ? '15%' : '4%', holdProb: isHawk ? '62%' : '35%', cutProb: isHawk ? '23%' : '61%', impliedAction: isHawk ? 'Data-Dependent Hold' : 'Gradual Easing', marketRationale: 'SOFR/ESTR/SONIA futures discount medium-term inflation convergence toward the 2.0% policy mandate.' },
-          { meeting: 'Meeting +4 (6M Horizon)', impliedRate: `${(Number(curRate) + (isDove ? -0.50 : -0.25)).toFixed(2)}%`, bpsPricedIn: isDove ? '-50 bps' : '-25 bps', hikeProb: isHawk ? '12%' : '5%', holdProb: isHawk ? '54%' : '38%', cutProb: isHawk ? '34%' : '57%', impliedAction: isHawk ? '-25 bps Priced' : 'Neutral Convergence', marketRationale: 'Mid-year OIS curve prices gradual normalization only if unemployment rises above central bank thresholds.' },
-          { meeting: 'Meeting +5 (7.5M Horizon)', impliedRate: `${(Number(curRate) + (isDove ? -0.75 : -0.25)).toFixed(2)}%`, bpsPricedIn: isDove ? '-75 bps' : '-25 bps', hikeProb: '8%', holdProb: '46%', cutProb: '46%', impliedAction: 'Two-Way Macro Risk', marketRationale: 'Cross-border yield differentials remain anchored by relative real 10Y sovereign carry.' },
-          { meeting: 'Meeting +6 (9M Horizon)', impliedRate: `${(Number(curRate) + (isDove ? -0.75 : -0.50)).toFixed(2)}%`, bpsPricedIn: isDove ? '-75 bps' : '-50 bps', hikeProb: '6%', holdProb: '41%', cutProb: '53%', impliedAction: 'Terminal Approach', marketRationale: 'Forward swaps reflect long-run neutral rate (R-star) estimates.' },
-          { meeting: 'Meeting +7 (10.5M Horizon)', impliedRate: `${(Number(curRate) + (isDove ? -1.00 : -0.50)).toFixed(2)}%`, bpsPricedIn: isDove ? '-100 bps' : '-50 bps', hikeProb: '5%', holdProb: '39%', cutProb: '56%', impliedAction: 'Terminal Plateau', marketRationale: 'Term premium and fiscal supply keep 10Y nominal yields elevated relative to front-end OIS.' },
-          { meeting: 'Meeting +8 (Rolling 12M)', impliedRate: `${(Number(curRate) + (isDove ? -1.00 : -0.50)).toFixed(2)}%`, bpsPricedIn: isDove ? '-100 bps' : '-50 bps', hikeProb: '5%', holdProb: '37%', cutProb: '58%', impliedAction: '12M Implied Terminal', marketRationale: 'Rolling 12-month OIS curve automatically rolls forward after every meeting and refreshes every 15 minutes.' }
-        ];
-      }
       if (merged.real10y === undefined) {
         merged.real10y = Number((Number(merged.y10 || 0) - Number(merged.cpi || 0)).toFixed(2));
       }
@@ -815,7 +799,14 @@
 
     function renderOisPricingTableHtml(code, p) {
       const rows = Array.isArray(p.oisPricingSchedule) ? p.oisPricingSchedule : [];
-      if (!rows.length) return '';
+      if (!rows.length) {
+        return `
+          <div class="bg-[#0a0f19] border border-amber-500/40 rounded-xl p-4 space-y-1.5 mono">
+            <div class="text-xs font-bold text-amber-300">ROLLING 12-MONTH OIS / RATE FUTURES PRICING & BPS OUTLOOK (${p.bank.toUpperCase()} • ${code})</div>
+            <p class="text-xs text-slate-300 font-sans">Awaiting live Gemini + Google Search sync in <code>feed.json</code>. Run <strong>Actions → Auto-Update GeoFX Terminal 24/7</strong> in GitHub with <code>GEMINI_API_KEY</code> configured to populate verified real-time OIS probabilities and cumulative bps priced in over the next 12 months.</p>
+          </div>
+        `;
+      }
       const lastRow = rows[rows.length - 1] || {};
       const total12mBps = lastRow.bpsPricedIn || '0 bps';
       return `
@@ -1498,39 +1489,13 @@
 
       document.getElementById('view-desk').innerHTML = `
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-          <div class="lg:col-span-6 bg-[#0e1420] border border-slate-800/90 rounded-lg p-4 space-y-3">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-              <span class="text-xs font-bold text-blue-400 mono">100% AUTOMATED SOVEREIGN BENCHMARKS & BIS REER (${code})</span>
-              <span class="px-2 py-0.5 rounded border text-[10px] font-bold mono ${biasBadge(p.bias)}">${p.bias} • ${p.stance}</span>
-            </div>
-            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mono">
-              <div class="bg-[#0a0f19] border border-slate-800 rounded p-3"><div class="text-[10px] text-slate-400">POLICY RATE (AUTO)</div><div class="text-sm font-bold text-white">${p.policy.toFixed(2)}%</div></div>
-              <div class="bg-[#0a0f19] border border-slate-800 rounded p-3"><div class="text-[10px] text-slate-400">10Y YIELD (OECD)</div><div class="text-sm font-bold text-blue-300">${p.y10.toFixed(2)}%</div></div>
-              <div class="bg-[#0a0f19] border border-slate-800 rounded p-3"><div class="text-[10px] text-slate-400">REAL 10Y YIELD</div><div class="text-sm font-bold ${p.real10y >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${p.real10y >= 0 ? '+' : ''}${p.real10y.toFixed(2)}%</div></div>
-              <div class="bg-[#0a0f19] border border-slate-800 rounded p-3"><div class="text-[10px] text-slate-400">BIS REER VALUE</div><div class="text-xs font-bold ${p.reerValuation === 'UNDERVALUED' ? 'text-emerald-400' : p.reerValuation === 'OVERVALUED' ? 'text-rose-400' : 'text-amber-300'}">${p.reerValuation} (${p.reerDeviationPct >= 0 ? '+' : ''}${p.reerDeviationPct}%)</div></div>
-              <div class="bg-[#0a0f19] border border-slate-800 rounded p-3"><div class="text-[10px] text-slate-400">CPI INFLATION (OECD)</div><div class="text-sm font-bold text-amber-300">${p.cpi.toFixed(1)}%</div></div>
-              <div class="bg-[#0a0f19] border border-slate-800 rounded p-3"><div class="text-[10px] text-slate-400">UNEMPLOYMENT (OECD)</div><div class="text-sm font-bold text-slate-200">${p.unemp.toFixed(1)}%</div></div>
-            </div>
-            <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3 space-y-2 mono">
-              <div class="flex items-center justify-between text-[10px]">
-                <span class="font-bold text-emerald-400">6-PILLAR SCORE BREAKDOWN (${code}: ${p.score}/100)</span>
-                <span class="text-slate-400">Releases: ${sb.beatsCount} Beats / ${sb.missesCount} Misses</span>
+          <div class="lg:col-span-12 bg-[#0e1420] border border-slate-800/90 rounded-lg p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold text-blue-400 mono">SPEECH HAWK-DOVE METER & CROSS-ASSET CORRELATIONS (${code})</span>
+                <span class="px-2 py-0.5 rounded border text-[10px] font-bold mono ${biasBadge(p.bias)}">${p.bias} • ${p.stance}</span>
               </div>
-              <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 text-[10px]">
-                <div class="p-1.5 rounded bg-[#0e1420] flex justify-between"><span class="text-slate-400">CB Policy (25%)</span><strong class="text-white">${sb.centralBankPolicy}</strong></div>
-                <div class="p-1.5 rounded bg-[#0e1420] flex justify-between"><span class="text-slate-400">10Y Carry (20%)</span><strong class="text-blue-300">${sb.yieldsAndCarry}</strong></div>
-                <div class="p-1.5 rounded bg-[#0e1420] flex justify-between"><span class="text-slate-400">Inflation (15%)</span><strong class="text-amber-300">${sb.inflationDynamics}</strong></div>
-                <div class="p-1.5 rounded bg-[#0e1420] flex justify-between"><span class="text-slate-400">Labor/Data (15%)</span><strong class="text-emerald-400">${sb.laborAndMacroReleases}</strong></div>
-                <div class="p-1.5 rounded bg-[#0e1420] flex justify-between"><span class="text-slate-400">CFTC COT (15%)</span><strong class="text-purple-300">${sb.cftcInstitutionalFlows}</strong></div>
-                <div class="p-1.5 rounded bg-[#0e1420] flex justify-between"><span class="text-slate-400">REER/VIX (10%)</span><strong class="text-slate-200">${sb.reerAndRiskRegime}</strong></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="lg:col-span-6 bg-[#0e1420] border border-slate-800/90 rounded-lg p-4 space-y-3">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-              <span class="text-xs font-bold text-blue-400 mono">SPEECH HAWK-DOVE METER & CORRELATIONS (${code})</span>
-              <span class="text-[10px] text-slate-400 mono">${p.bank}</span>
+              <span class="text-[10px] text-slate-400 mono">${p.bank} • Releases: ${sb.beatsCount} Beats / ${sb.missesCount} Misses</span>
             </div>
             <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3 space-y-2">
               <div class="flex flex-wrap items-center justify-between gap-2 mono">
