@@ -1164,90 +1164,90 @@
 
         <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3.5 text-xs space-y-1">
           <div class="text-[10px] font-bold text-blue-400 mono">INSTITUTIONAL MARKET IMPACT & ${ev.currency} DESK CONTEXT</div>
-          <p class="text-slate-300 leading-relaxed">
-            <strong class="text-emerald-400">Higher than Forecast (Beat):</strong> Hawkish / Bullish for <strong class="text-white">${ev.currency}</strong> (supports ${prof.bank} rate expectations & front-end yields).
-            <strong class="text-rose-400 ml-2">Lower than Forecast (Miss):</strong> Dovish / Bearish for <strong class="text-white">${ev.currency}</strong>.
-          </p>
-        </div>
+          <!-- STRUCTURED PER-CURRENCY ECONOMIC RELEASES TABLE (COMPACT SCROLLABLE CONTAINER SO DOSSIER BELOW IS IMMEDIATELY REACHABLE) -->
+          <div class="w-full bg-[#0e1420] border border-blue-500/35 rounded-lg p-3.5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
+              <div>
+                <div class="text-[11px] text-blue-400 font-bold mono">${code} ALL ECONOMIC RELEASES SCORECARD (${scorecardRows.length} INDICATORS)</div>
+                <h3 class="text-sm sm:text-base font-bold text-white mono">INFLATION • LABOR • GROWTH • CENTRAL BANK (COMPACT TABLE • CLICK ANY ROW FOR 12M HISTORY)</h3>
+              </div>
+              <div class="flex flex-wrap items-center gap-1 text-[11px] mono">
+                ${['ALL', 'INFLATION', 'LABOR', 'GROWTH', 'CENTRAL BANK'].map(pil => `
+                  <button data-desk-pil="${pil}" class="desk-pil-btn px-2 py-0.5 rounded border ${state.deskPillarFilter === pil ? 'bg-blue-600 text-white border-blue-400' : 'bg-[#0a0f19] text-slate-300 border-slate-800'}">${pil}</button>
+                `).join('')}
+              </div>
+            </div>
 
-        <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3.5 space-y-2 overflow-x-auto">
-          <div class="flex items-center justify-between">
-            <span class="text-[10px] font-bold text-emerald-400 mono">HISTORICAL & LIVE RELEASE RECORD (TRADINGVIEW LIVE + FRED 12M OFFICIAL)</span>
-            <span class="text-[10px] text-slate-400 mono">${hist.length} Verified Print(s)</span>
-          </div>
-          <table class="w-full text-left text-xs mono">
-            <thead class="text-slate-400 border-b border-slate-800">
-              <tr>
-                <th class="py-1.5 px-2">RELEASE DATE</th>
-                <th class="py-1.5 px-2">ACTUAL</th>
-                <th class="py-1.5 px-2">FORECAST</th>
-                <th class="py-1.5 px-2">PREVIOUS</th>
-                <th class="py-1.5 px-2">SURPRISE</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-800/70">
-              ${hist.map(h => {
-                const surp = computeRowStatus(h.actual, h.forecast, h.previous);
-                const actCls = surp === 'BEAT' ? 'text-emerald-400 font-bold' : surp === 'MISS' ? 'text-rose-400 font-bold' : 'text-slate-200';
-                const surpBadge = surp === 'BEAT'
-                  ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/40'
-                  : surp === 'MISS'
-                    ? 'bg-rose-500/15 text-rose-400 border-rose-500/40'
-                    : 'bg-slate-800 text-slate-300 border-slate-700';
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] mono">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-slate-400 mr-1">Impact Folder:</span>
+                ${['HIGH', 'MEDIUM', 'LOW'].map(imp => {
+                  const active = state.deskImpacts.includes(imp);
+                  const btnCls = active
+                    ? (imp === 'HIGH' ? 'bg-rose-600 text-white border-rose-400' : imp === 'MEDIUM' ? 'bg-amber-500 text-slate-950 border-amber-300 font-bold' : 'bg-yellow-300 text-slate-950 border-yellow-200 font-bold')
+                    : 'bg-[#0a0f19] text-slate-500 border-slate-800';
+                  return `<button data-desk-imp="${imp}" class="desk-imp-btn px-2 py-0.5 rounded border ${btnCls}">${active ? '✓ ' : ''}${imp}</button>`;
+                }).join('')}
+                <button id="desk-imp-all" class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">All 3</button>
+              </div>
+              <span class="text-slate-400">Scroll inside table • Full Dossier & AI Brief directly below</span>
+            </div>
+
+            <div class="max-h-[400px] overflow-y-auto pr-1 space-y-3">
+              ${pillarSections.map(sec => {
+                const rows = filteredScorecard.filter(r => (r.pillar || '').toUpperCase() === sec.key);
+                if (!rows.length) return '';
                 return `
-                  <tr>
-                    <td class="py-1.5 px-2 text-slate-300">${h.date}</td>
-                    <td class="py-1.5 px-2 ${actCls}">${h.actual}</td>
-                    <td class="py-1.5 px-2 text-slate-300">${h.forecast}</td>
-                    <td class="py-1.5 px-2 text-slate-400">${h.previous}</td>
-                    <td class="py-1.5 px-2"><span class="px-1.5 py-0.5 rounded border text-[10px] ${surpBadge}">${surp}</span></td>
-                  </tr>
+                  <div class="bg-[#0a0f19] border border-slate-800 rounded-lg overflow-hidden">
+                    <div class="px-3 py-1.5 bg-[#0c121e] border-b border-slate-800 flex items-center justify-between">
+                      <span class="px-2 py-0.5 rounded border text-[11px] font-bold mono ${sec.badgeCls}">${sec.title}</span>
+                      <span class="text-[10px] text-slate-400 mono">${rows.length} releases</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                      <table class="w-full text-left text-xs mono">
+                        <thead class="text-slate-400 border-b border-slate-800/80 bg-[#0b101b]">
+                          <tr>
+                            <th class="py-1.5 px-2.5">IMPACT</th>
+                            <th class="py-1.5 px-2.5">INDICATOR / RELEASE</th>
+                            <th class="py-1.5 px-2.5">ACTUAL</th>
+                            <th class="py-1.5 px-2.5">FORECAST</th>
+                            <th class="py-1.5 px-2.5">PREVIOUS</th>
+                            <th class="py-1.5 px-2.5">STATUS</th>
+                            <th class="py-1.5 px-2.5">DATE</th>
+                          </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-800/70">
+                          ${rows.map(r => {
+                            const st = computeRowStatus(r.actual, r.forecast, r.previous);
+                            const impCls = r.impact === 'HIGH'
+                              ? 'bg-rose-500 text-white'
+                              : r.impact === 'MEDIUM'
+                                ? 'bg-amber-500 text-slate-950'
+                                : 'bg-yellow-300/85 text-slate-950';
+                            const stBadge = st === 'BEAT'
+                              ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/40'
+                              : st === 'MISS'
+                                ? 'bg-rose-500/15 text-rose-400 border-rose-500/40'
+                                : 'bg-slate-800 text-slate-300 border-slate-700';
+                            const stLabel = st === 'BEAT' ? '▲ BEAT' : st === 'MISS' ? '▼ MISS' : st;
+                            return `
+                              <tr data-sc-title="${encodeURIComponent(r.title)}" class="desk-sc-row cursor-pointer hover:bg-slate-800/60 transition">
+                                <td class="py-1.5 px-2.5"><span class="inline-block px-1.5 py-0.5 rounded text-[10px] font-bold ${impCls}">${r.impact}</span></td>
+                                <td class="py-1.5 px-2.5 font-semibold text-white">${r.title} <span class="text-[10px] text-slate-500 font-normal">(${r.source || 'FRED'})</span></td>
+                                <td class="py-1.5 px-2.5 font-bold ${st === 'BEAT' ? 'text-emerald-400' : st === 'MISS' ? 'text-rose-400' : 'text-white'}">${r.actual}</td>
+                                <td class="py-1.5 px-2.5 text-slate-200">${r.forecast}</td>
+                                <td class="py-1.5 px-2.5 text-slate-400">${r.previous}</td>
+                                <td class="py-1.5 px-2.5"><span class="px-1.5 py-0.5 rounded border text-[10px] font-bold ${stBadge}">${stLabel}</span></td>
+                                <td class="py-1.5 px-2.5 text-slate-400 whitespace-nowrap">${r.lastReleaseDate}</td>
+                              </tr>
+                            `;
+                          }).join('')}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
                 `;
               }).join('')}
-            </tbody>
-          </table>
-        </div>
-      `;
-      document.getElementById('calendar-modal').classList.remove('hidden');
-    }
-
-    function renderCalendarView() {
-      const allEvents = getCalendarEvents();
-      const now = new Date();
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-      const maxDays = state.calRange === 'TODAY' ? 0 : state.calRange === '7D' ? 7 : 30;
-      const cutoff = new Date(today.getTime() + maxDays * 86400000);
-
-      // Once an event passes or has an actual release, it automatically archives into the Currency Scorecard and leaves the active upcoming calendar
-      const filtered = allEvents.filter(ev => {
-        const dt = new Date(`${ev.date}T00:00:00`);
-        const dateOk = dt >= today && dt <= cutoff;
-        const ccyOk = state.calSelectedCcys.length === 0 || state.calSelectedCcys.includes(ev.currency);
-        const pilOk = state.calPillarFilter === 'ALL' || (ev.pillar || '').toUpperCase() === state.calPillarFilter;
-        const impOk = state.calImpacts.includes((ev.impact || 'LOW').toUpperCase());
-        const evTs = ev.timestampUtc ? Date.parse(ev.timestampUtc) : NaN;
-        const isPassed = Boolean(ev.isPassed) || Boolean(ev.actual) || (!Number.isNaN(evTs) && evTs <= now.getTime());
-        return dateOk && ccyOk && pilOk && impOk && !isPassed;
-      });
-
-      const winLabel = `${today.toLocaleDateString('en-US', { month: 'short', day: '2-digit' })} → ${cutoff.toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' })}`;
-
-      document.getElementById('view-calendar').innerHTML = `
-        <div class="bg-[#0e1420] border border-slate-800/90 rounded-lg p-4 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
-            <div>
-              <div class="text-[11px] text-blue-400 font-bold mono">REAL-TIME TRADINGVIEW & FRED OFFICIAL G8 CALENDAR • RELEASED DATA AUTO-ARCHIVES INTO DESK SCORECARDS</div>
-              <h2 class="text-lg font-bold text-white mono">UPCOMING MACRO RELEASES (${winLabel}) • ${filtered.length} SCHEDULED EVENTS</h2>
-            </div>
-            <div class="flex flex-wrap items-center gap-1.5 text-[11px] mono">
-              ${[
-                { id: 'TODAY', lbl: 'TODAY' },
-                { id: '7D', lbl: 'NEXT 7 DAYS' },
-                { id: '30D', lbl: 'ALL FEED (30D)' }
-              ].map(r => `
-                <button data-cal-range="${r.id}" class="cal-range-btn px-2.5 py-1 rounded border ${state.calRange === r.id ? 'bg-blue-600 text-white border-blue-400' : 'bg-[#0a0f19] text-slate-300 border-slate-800'}">${r.lbl}</button>
-              `).join('')}
             </div>
           </div>
 
@@ -1857,13 +1857,13 @@
       });
 
       document.getElementById('view-allg8').innerHTML = `
-        <div class="bg-[#0e1420] border border-slate-800/90 rounded-lg p-4 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+        <div class="bg-[#0e1420] border border-slate-800/90 rounded-lg p-3.5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
             <div>
               <div class="text-[11px] text-blue-400 font-bold mono">REAL-TIME G8 INSTITUTIONAL NEWS & CENTRAL BANK WIRE</div>
-              <h2 class="text-lg font-bold text-white mono">ALL G8 MACRO HEADLINES (${stories.length} VERIFIED RELEASES)</h2>
+              <h2 class="text-base sm:text-lg font-bold text-white mono">ALL G8 MACRO HEADLINES (${stories.length} VERIFIED RELEASES • CLICK ANY CARD FOR FULL KEY TAKEAWAYS)</h2>
             </div>
-            <div class="flex flex-wrap items-center gap-1.5 text-[11px] mono">
+            <div class="flex flex-wrap items-center gap-1 text-[11px] mono">
               ${G8.map(c => {
                 const act = state.allG8SelectedCcys.includes(c);
                 return `<button data-g8-ccy="${c}" class="g8-wire-ccy px-2 py-0.5 rounded border ${act ? 'bg-blue-600 text-white border-blue-400' : 'bg-[#0a0f19] text-slate-400 border-slate-800'}">${c}</button>`;
@@ -1871,18 +1871,24 @@
               ${state.allG8SelectedCcys.length ? `<button id="clear-g8-wire" class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">All G8</button>` : ''}
             </div>
           </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5">
             ${stories.map((s, idx) => `
-              <article data-story-idx="${idx}" class="g8-story-card cursor-pointer bg-[#0a0f19] border border-slate-800 hover:border-blue-500/50 rounded-lg p-3.5 space-y-2 transition">
-                <div class="flex items-center justify-between gap-2 text-[10px] mono">
-                  <div class="flex items-center gap-1.5">
-                    <span class="px-2 py-0.5 rounded border font-bold ${biasBadge(s.dir)}">${s.currency} ${s.dir}</span>
-                    <span class="text-slate-400">${s.source}</span>
+              <article data-story-idx="${idx}" class="g8-story-card cursor-pointer bg-[#0a0f19] border border-slate-800 hover:border-blue-500/60 rounded-lg p-3 flex flex-col justify-between gap-2 transition">
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between gap-2 text-[10px] mono">
+                    <div class="flex items-center gap-1.5">
+                      <span class="px-1.5 py-0.5 rounded border font-bold ${biasBadge(s.dir)}">${s.currency} ${s.dir}</span>
+                      <span class="text-slate-400 truncate max-w-[130px]">${s.source}</span>
+                    </div>
+                    <span class="text-slate-500 shrink-0">${s.timeAgo}</span>
                   </div>
-                  <span class="text-slate-500">${s.timeAgo}</span>
+                  <h3 class="text-xs font-bold text-white leading-snug line-clamp-2">${s.title}</h3>
+                  <p class="text-[11px] text-slate-400 leading-relaxed line-clamp-2">${s.summaryEn}</p>
                 </div>
-                <h3 class="text-xs sm:text-sm font-bold text-white leading-snug">${s.title}</h3>
-                <p class="text-xs text-slate-300 leading-relaxed line-clamp-3">${s.summaryEn}</p>
+                <div class="flex items-center justify-between pt-1.5 border-t border-slate-800/70 text-[10px] mono">
+                  <span class="text-emerald-400 font-semibold">${(s.keyTakeaways || []).length} Key Takeaways Included</span>
+                  <span class="text-blue-400 font-bold">Read Full Brief ↗</span>
+                </div>
               </article>
             `).join('')}
           </div>
@@ -1910,6 +1916,16 @@
     function renderRiskView() {
       const ca = getCrossAsset();
       const isRiskOff = ca.regime === 'RISK-OFF';
+      const vixDriver = ca.vix >= 19.0
+        ? `CBOE VIX is elevated at ${ca.vix.toFixed(2)} (above the institutional 19.0 Risk-Off threshold), indicating heightened S&P 500 implied option hedging demand and institutional equity de-risking.`
+        : `CBOE VIX is compressed at ${ca.vix.toFixed(2)} (below the 19.0 Risk-Off threshold), signaling calm equity volatility and favorable conditions for systematic carry trades.`;
+      const creditDriver = ca.hySpreadBps >= 360
+        ? `US High-Yield corporate credit spreads have widened to ${ca.hySpreadBps} bps, reflecting tighter financial conditions and institutional preference for sovereign quality over corporate credit risk.`
+        : `US High-Yield corporate credit spreads sit at ${ca.hySpreadBps} bps, which combined with ${ca.vix >= 19.0 ? 'elevated VIX equity volatility' : 'benign credit conditions'} shapes cross-asset liquidity appetite.`;
+      const oilDriver = ca.wtiOil >= 78.0
+        ? `WTI Crude Oil at $${ca.wtiOil.toFixed(2)}/bbl acts as an inflationary energy tax on net commodity importers (EUR, JPY) while cushioning terms of trade for oil-exporting CAD.`
+        : `WTI Crude Oil at $${ca.wtiOil.toFixed(2)}/bbl keeps global energy input pressures contained, easing imported inflation drag across Europe and Japan.`;
+
       document.getElementById('view-risk').innerHTML = `
         <div class="bg-[#0e1420] border border-slate-800/90 rounded-lg p-4 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
@@ -1918,7 +1934,7 @@
               <h2 class="text-lg font-bold text-white mono">GLOBAL MACRO RISK REGIME: <span class="${isRiskOff ? 'text-rose-400' : 'text-emerald-400'}">${ca.regime}</span></h2>
             </div>
             <span class="px-3 py-1 rounded border text-xs font-bold mono ${isRiskOff ? 'bg-rose-500/15 text-rose-300 border-rose-500/40' : 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40'}">
-              VIX ${ca.vix.toFixed(2)} • Risk Score ${ca.riskSentimentScore}/100
+              VIX ${ca.vix.toFixed(2)} • Risk Sentiment ${ca.riskSentimentScore}/100 • Risk-Off Intensity ${ca.riskOffIntensity}/100
             </span>
           </div>
 
@@ -1926,31 +1942,51 @@
             <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3">
               <div class="text-[10px] text-slate-400">CBOE VIX INDEX (FRED)</div>
               <div class="text-base font-bold ${ca.vix >= 19 ? 'text-rose-400' : 'text-emerald-400'}">${ca.vix.toFixed(2)}</div>
+              <div class="text-[10px] text-slate-500 mt-0.5">Threshold: ≥ 19.0 = Risk-Off</div>
             </div>
             <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3">
               <div class="text-[10px] text-slate-400">WTI CRUDE OIL (FRED)</div>
               <div class="text-base font-bold text-amber-300">$${ca.wtiOil.toFixed(2)}</div>
+              <div class="text-[10px] text-slate-500 mt-0.5">Energy Terms-of-Trade Driver</div>
             </div>
             <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3">
               <div class="text-[10px] text-slate-400">US HY CREDIT SPREAD</div>
               <div class="text-base font-bold text-white">${ca.hySpreadBps} bps</div>
+              <div class="text-[10px] text-slate-500 mt-0.5">Threshold: ≥ 360 bps = Stress</div>
             </div>
             <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3">
               <div class="text-[10px] text-slate-400">GOLD SPOT BENCHMARK</div>
               <div class="text-base font-bold text-yellow-300">$${ca.goldSpot.toFixed(1)}</div>
+              <div class="text-[10px] text-slate-500 mt-0.5">Safe-Haven Monetary Hedge</div>
             </div>
           </div>
 
-          <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-4 space-y-2 text-xs sm:text-sm text-slate-200 leading-relaxed">
-            <div class="text-[10px] font-bold text-blue-400 mono">WHY THE MARKET IS IN ${ca.regime} & HOW G8 CURRENCIES ROTATE (FULL CROSS-ASSET BREAKDOWN)</div>
-            <p>
-              With CBOE VIX at <strong class="text-white">${ca.vix.toFixed(2)}</strong> (3M VIX benchmark at ${ca.vix3m.toFixed(2)}, term spread ${ca.vixTermSpread.toFixed(2)}) and US High-Yield corporate credit spreads at <strong class="text-white">${ca.hySpreadBps} bps</strong>, global cross-asset volatility is firmly positioned in a <strong class="${isRiskOff ? 'text-rose-400' : 'text-emerald-400'}">${ca.regime}</strong> regime (Risk-Off Intensity: <strong class="text-white">${ca.riskOffIntensity}/100</strong>).
-            </p>
-            <p>
-              ${isRiskOff
-                ? 'In a Risk-Off environment (VIX ≥ 19.0), institutional multi-asset desks reduce gross equity beta, widen credit risk premiums, and repatriate capital out of high-beta cyclical currencies (AUD, NZD, EUR) into safe-haven reserve currencies with positive real yields or large structural current account surpluses (USD, CHF). Simultaneously, WTI crude oil near $' + ca.wtiOil.toFixed(2) + ' penalizes net energy importers (EUR, JPY) while cushioning terms of trade for energy-linked exporters (CAD).'
-                : 'In a Risk-On environment (VIX < 19.0), compressed cross-asset volatility and tightening credit spreads encourage carry-seeking capital rotation into high-yielding and pro-cyclical currencies (AUD, GBP, CAD, USD) funded out of low-yielding defensive currencies (JPY, CHF, EUR).'}
-            </p>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 text-xs sm:text-sm text-slate-200 leading-relaxed">
+            <div class="lg:col-span-7 bg-[#0a0f19] border border-slate-800 rounded-lg p-4 space-y-3">
+              <div class="text-[10px] font-bold text-blue-400 mono">COMPLETE INSTITUTIONAL EXPLANATION: WHY WE ARE IN ${ca.regime}</div>
+              <p>
+                Global cross-asset markets are currently classified in a <strong class="${isRiskOff ? 'text-rose-400' : 'text-emerald-400'}">${ca.regime}</strong> regime (Risk Sentiment Score: <strong class="text-white">${ca.riskSentimentScore}/100</strong>, Risk-Off Intensity: <strong class="text-white">${ca.riskOffIntensity}/100</strong>) based on live St. Louis Fed (FRED) volatility, corporate credit, and commodity benchmarks.
+              </p>
+              <p>
+                ${isRiskOff
+                  ? 'When CBOE VIX trades at or above 19.0 (currently ' + ca.vix.toFixed(2) + ' vs 3-month VIX3M at ' + ca.vix3m.toFixed(2) + ', term spread ' + ca.vixTermSpread.toFixed(2) + '), institutional portfolio managers and systematic risk-parity funds reduce gross equity exposure, raise cash liquidity buffers, and unwind high-beta cyclical FX positions. Rather than chasing high-beta commodity currencies, global capital prioritizes sovereign balance-sheet safety, deep liquidity, and inflation-adjusted real yield protection.'
+                  : 'When CBOE VIX trades below 19.0 (currently ' + ca.vix.toFixed(2) + ' vs 3-month VIX3M at ' + ca.vix3m.toFixed(2) + ', term spread +' + Math.abs(ca.vixTermSpread).toFixed(2) + '), volatility term structure remains in healthy contango. Institutional macro desks and systematic carry funds deploy capital out of low-yielding funding currencies into higher-yielding pro-cyclical G8 currencies.'}
+              </p>
+              <p>
+                Furthermore, cross-asset interactions between energy prices (WTI Crude at <strong class="text-amber-300">$${ca.wtiOil.toFixed(2)}/bbl</strong>), precious metals (Gold at <strong class="text-yellow-300">$${ca.goldSpot.toFixed(1)}</strong>), and corporate credit spreads (<strong class="text-white">${ca.hySpreadBps} bps</strong>) reinforce sharp divergence between net commodity exporters, safe-haven reserve currencies, and energy-importing industrial blocs.
+              </p>
+            </div>
+
+            <div class="lg:col-span-5 bg-[#0a0f19] border border-slate-800 rounded-lg p-4 space-y-3">
+              <div class="text-[10px] font-bold text-emerald-400 mono">ALL QUANTITATIVE REASONS & G8 ROTATION PLAYBOOK</div>
+              <ul class="space-y-2.5 text-xs sm:text-sm text-slate-200">
+                <li><strong class="text-blue-400">1. Equity Volatility Signal (VIX ${ca.vix.toFixed(2)}):</strong> ${vixDriver}</li>
+                <li><strong class="text-blue-400">2. Corporate Credit Spreads (${ca.hySpreadBps} bps):</strong> ${creditDriver}</li>
+                <li><strong class="text-blue-400">3. Energy & Terms-of-Trade Channel ($${ca.wtiOil.toFixed(2)}):</strong> ${oilDriver}</li>
+                <li><strong class="text-emerald-400">4. Regime Beneficiaries (Long Candidates):</strong> ${isRiskOff ? 'USD (reserve liquidity + positive +1.28% real 10Y yield) and CHF (~8% GDP current account surplus + +0.66 VIX beta) attract systematic defensive inflows.' : 'AUD (4.85% cash rate), GBP (4.00% Bank Rate), CAD (+0.68 oil beta), and USD benefit from carry accumulation.'}</li>
+                <li><strong class="text-rose-400">5. Regime Underperformers (Short Candidates):</strong> ${isRiskOff ? 'AUD (-0.61 VIX beta), NZD (-0.65 VIX beta + 5.7% unemployment), and EUR (-222 bps 10Y spread + industrial stagnation) suffer institutional liquidation.' : 'JPY (1.25% BoJ rate, -0.68% real yield), CHF (0.00% SNB floor), and EUR (2.50% ECB rate) serve as primary funding shorts.'}</li>
+              </ul>
+            </div>
           </div>
         </div>
       `;
