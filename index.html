@@ -170,7 +170,7 @@
     function parseNumericVal(valStr) {
       if (valStr === null || valStr === undefined) return null;
       const s = String(valStr).trim().replace(/,/g, '');
-      if (!s || ['—', '-', 'Pending', 'N/A', 'Scheduled'].includes(s)) return null;
+      if (!s || ['—', '-', 'Pending', 'N/A', 'Scheduled', 'Awaiting Print'].includes(s)) return null;
       const m = s.match(/(-?\d+(?:\.\d+)?)/);
       if (!m) return null;
       let num = parseFloat(m[1]);
@@ -185,16 +185,15 @@
       const a = parseNumericVal(actualStr);
       const f = parseNumericVal(forecastStr);
       if (a !== null && f !== null) {
-        if (Math.abs(a - f) < 1e-9) return 'INLINE';
-        return a > f ? 'BEAT' : 'MISS';
+        if (a > f) return 'BEAT';
+        if (a < f) return 'MISS';
+        return 'INLINE';
       }
-      if (a !== null) {
-        const p = parseNumericVal(prevStr);
-        if (p !== null) {
-          if (Math.abs(a - p) < 1e-9) return 'INLINE';
-          return a > p ? 'BEAT' : 'MISS';
-        }
-        return 'RELEASED';
+      const p = parseNumericVal(prevStr);
+      if (a !== null && p !== null) {
+        if (a > p) return 'BEAT';
+        if (a < p) return 'MISS';
+        return 'INLINE';
       }
       return 'UPCOMING';
     }
