@@ -1,35 +1,250 @@
-# ... existing code ...
-def _call_gemini_json(prompt, api_key, timeout=60, temp=0.25):
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key={api_key}"
-    payload = json.dumps({
-        "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {"temperature": temp, "responseMimeType": "application/json"},
-    }).encode("utf-8")
-    req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"}, method="POST")
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        raw = json.loads(resp.read().decode("utf-8", errors="ignore"))
-    parts = raw.get("candidates", [{}])[0].get("content", {}).get("parts", [])
-    txt = "".join(pt.get("text", "") for pt in parts).strip()
-    txt = re.sub(r"^```(?:json)?\s*|\s*```$", "", txt)
-    start_i = txt.find("{")
-    end_i = txt.rfind("}")
-    if start_i != -1 and end_i != -1 and end_i > start_i:
-        return json.loads(txt[start_i:end_i + 1])
-    return None
+def fetch_fred_official_macro_series():
+    """Fetches 100% genuine official macroeconomic time series & 12-month history directly from St. Louis Fed (FRED) CSV endpoints."""
+    series_catalog = {
+        "USD": [
+            {"id": "CPIAUCSL", "title": "US Headline CPI (YoY %)", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy", "unit": "%"},
+            {"id": "PCEPILFE", "title": "US Core PCE Price Index (YoY %)", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy", "unit": "%"},
+            {"id": "UNRATE", "title": "US Unemployment Rate (%)", "pillar": "LABOR", "impact": "HIGH", "mode": "raw", "unit": "%"},
+            {"id": "PAYEMS", "title": "US Nonfarm Payrolls (MoM Change K)", "pillar": "LABOR", "impact": "HIGH", "mode": "diff", "unit": "K"},
+            {"id": "RSAFS", "title": "US Advance Retail Sales (MoM %)", "pillar": "GROWTH", "impact": "HIGH", "mode": "mom", "unit": "%"},
+            {"id": "FEDFUNDS", "title": "Federal Funds Effective Rate (%)", "pillar": "CENTRAL BANK", "impact": "HIGH", "mode": "raw", "unit": "%"},
+        ],
+        "EUR": [
+            {"id": "CP0000EZ19M086NEST", "title": "Eurozone HICP Inflation (YoY %)", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy", "unit": "%"},
+            {"id": "LRHUTTTTEZM156S", "title": "Eurozone Unemployment Rate (%)", "pillar": "LABOR", "impact": "HIGH", "mode": "raw", "unit": "%"},
+            {"id": "ECBDFR", "title": "ECB Deposit Facility Rate (%)", "pillar": "CENTRAL BANK", "impact": "HIGH", "mode": "raw", "unit": "%"},
+        ],
+        "GBP": [
+            {"id": "GBRCPIALLMINMEI", "title": "UK Headline CPI (YoY %)", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy", "unit": "%"},
+            {"id": "LMUNRRTTGBM156S", "title": "UK Unemployment Rate (%)", "pillar": "LABOR", "impact": "HIGH", "mode": "raw", "unit": "%"},
+            {"id": "IRLTLT01GBM156N", "title": "UK 10-Year Gilt Yield (%)", "pillar": "CENTRAL BANK", "impact": "MEDIUM", "mode": "raw", "unit": "%"},
+        ],
+        "JPY": [
+            {"id": "JPNCPIALLMINMEI", "title": "Japan National CPI (YoY %)", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy", "unit": "%"},
+            {"id": "LRUNTTTTJPM156S", "title": "Japan Unemployment Rate (%)", "pillar": "LABOR", "impact": "MEDIUM", "mode": "raw", "unit": "%"},
+            {"id": "IRLTLT01JPM156N", "title": "Japan 10-Year JGB Yield (%)", "pillar": "CENTRAL BANK", "impact": "HIGH", "mode": "raw", "unit": "%"},
+        ],
+        "CHF": [
+            {"id": "CHECPIALLMINMEI", "title": "Switzerland CPI Inflation (YoY %)", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy", "unit": "%"},
+            {"id": "IRLTLT01CHM156N", "title": "Switzerland 10-Year Bond Yield (%)", "pillar": "CENTRAL BANK", "impact": "MEDIUM", "mode": "raw", "unit": "%"},
+        ],
+        "AUD": [
+            {"id": "AUSCPIALLQINMEI", "title": "Australia CPI Inflation (YoY %)", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy_q", "unit": "%"},
+            {"id": "LRUNTTTTAUM156S", "title": "Australia Unemployment Rate (%)", "pillar": "LABOR", "impact": "HIGH", "mode": "raw", "unit": "%"},
+            {"id": "IRLTLT01AUM156N", "title": "Australia 10-Year Bond Yield (%)", "pillar": "CENTRAL BANK", "impact": "MEDIUM", "mode": "raw", "unit": "%"},
+        ],
+        "NZD": [
+            {"id": "NZLCPIALLQINMEI", "title": "New Zealand CPI Inflation (YoY %)", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy_q", "unit": "%"},
+            {"id": "IRLTLT01NZM156N", "title": "New Zealand 10-Year Bond Yield (%)", "pillar": "CENTRAL BANK", "impact": "MEDIUM", "mode": "raw", "unit": "%"},
+        ],
+        "CAD": [
+            {"id": "CANCPIALLMINMEI", "title": "Canada Headline CPI (YoY %)", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy", "unit": "%"},
+            {"id": "LRUNTTTTCAM156S", "title": "Canada Unemployment Rate (%)", "pillar": "LABOR", "impact": "HIGH", "mode": "raw", "unit": "%"},
+            {"id": "IRLTLT01CAM156N", "title": "Canada 10-Year Bond Yield (%)", "pillar": "CENTRAL BANK", "impact": "MEDIUM", "mode": "raw", "unit": "%"},
+        ],
+    }
+
+    official_scorecards = {c: [] for c in G8_CURRENCIES}
+    for ccy, items in series_catalog.items():
+        for spec in items:
+            try:
+                url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={spec['id']}"
+                req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+                with urllib.request.urlopen(req, timeout=12) as resp:
+                    lines = [ln.strip() for ln in resp.read().decode("utf-8", errors="ignore").splitlines() if ln.strip()]
+                pts = []
+                for ln in lines[1:]:
+                    parts = ln.split(",")
+                    if len(parts) >= 2 and parts[1] not in ("", "."):
+                        try:
+                            pts.append((parts[0], float(parts[1])))
+                        except ValueError:
+                            pass
+                if len(pts) < 14:
+                    continue
+                vals = []
+                mode = spec["mode"]
+                unit = spec["unit"]
+                for idx in range(12, len(pts)):
+                    d_str, cur_v = pts[idx]
+                    if mode == "raw":
+                        v = cur_v
+                    elif mode == "diff":
+                        v = cur_v - pts[idx - 1][1]
+                    elif mode == "mom":
+                        prev_v = pts[idx - 1][1]
+                        v = ((cur_v - prev_v) / prev_v) * 100.0 if prev_v else 0.0
+                    elif mode == "yoy_q":
+                        base_v = pts[idx - 4][1]
+                        v = ((cur_v - base_v) / base_v) * 100.0 if base_v else 0.0
+                    else:
+                        base_v = pts[idx - 12][1]
+                        v = ((cur_v - base_v) / base_v) * 100.0 if base_v else 0.0
+                    fmt = f"{v:+.0f}{unit}" if mode == "diff" else f"{v:.2f}{unit}"
+                    vals.append((d_str, fmt))
+                if len(vals) < 2:
+                    continue
+                latest_date, latest_actual = vals[-1]
+                _, prev_actual = vals[-2]
+                hist = []
+                for h_idx in range(len(vals) - 1, max(0, len(vals) - 13), -1):
+                    hd, ha = vals[h_idx]
+                    hp = vals[h_idx - 1][1] if h_idx > 0 else "—"
+                    hist.append({"date": hd, "actual": ha, "forecast": "Official", "previous": hp})
+                official_scorecards[ccy].append({
+                    "pillar": spec["pillar"],
+                    "impact": spec["impact"],
+                    "title": spec["title"],
+                    "actual": latest_actual,
+                    "forecast": "Official FRED",
+                    "previous": prev_actual,
+                    "lastReleaseDate": latest_date,
+                    "source": f"FRED Official ({spec['id']})",
+                    "history": hist,
+                })
+            except Exception:
+                continue
+    return official_scorecards
 
 
-def query_single_currency_gemini(ccy, prof, cross_asset, economic_calendar, stories, api_key):
-    """Generates ultra-detailed, multi-paragraph institutional macro analysis & all bullish/bearish reasons using your existing Gemini credit."""
-    today_str = datetime.now(timezone.utc).strftime("%B %d, %Y")
-    bank_names = {
-        "USD": "Federal Reserve (FOMC) led by Chair Kevin Warsh",
-        "EUR": "European Central Bank (ECB) led by President Christine Lagarde",
-        "GBP": "Bank of England (BoE) led by Governor Andrew Bailey",
-        "JPY": "Bank of Japan (BoJ) led by Governor Kazuo Ueda",
-        "CHF": "Swiss National Bank (SNB) led by President Martin Schlegel",
-        "AUD": "Reserve Bank of Australia (RBA) led by Governor Michele Bullock",
-        "NZD": "Reserve Bank of New Zealand (RBNZ)",
-        "CAD": "Bank of Canada (BoC) led by Governor Tiff Macklem",
+def fetch_economic_calendar_90d():
+    """Fetches 100% genuine real-time Actual, Forecast & Previous macro releases for all G8 currencies from TradingView Economic Calendar API + FRED 12M official series."""
+    now_utc = datetime.now(timezone.utc)
+    start_dt = (now_utc - timedelta(days=21)).strftime("%Y-%m-%dT00:00:00.000Z")
+    end_dt = (now_utc + timedelta(days=21)).strftime("%Y-%m-%dT23:59:59.000Z")
+
+    country_to_ccy = {
+        "US": "USD",
+        "EU": "EUR",
+        "DE": "EUR",
+        "GB": "GBP",
+        "JP": "JPY",
+        "CH": "CHF",
+        "AU": "AUD",
+        "NZ": "NZD",
+        "CA": "CAD",
+    }
+
+    events = []
+    seen = set()
+    tv_url = (
+        f"https://economic-calendar.tradingview.com/events"
+        f"?from={urllib.parse.quote(start_dt)}&to={urllib.parse.quote(end_dt)}"
+        f"&countries=US,EU,DE,GB,JP,CH,AU,NZ,CA"
+    )
+    try:
+        req = urllib.request.Request(
+            tv_url,
+            headers={
+                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+                "Origin": "https://www.tradingview.com",
+                "Referer": "https://www.tradingview.com/economic-calendar/",
+                "Accept": "application/json",
+            },
+        )
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            payload = json.loads(resp.read().decode("utf-8", errors="ignore"))
+        raw_items = payload.get("result", []) if isinstance(payload, dict) else []
+
+        def _fmt_tv_val(val, unit, scale):
+            if val is None or val == "":
+                return ""
+            try:
+                num = float(val)
+                u = str(unit or "").strip()
+                sc = str(scale or "").strip().upper()
+                if u == "%":
+                    return f"{num:.2f}%" if abs(num) < 10 else f"{num:.1f}%"
+                if sc in ("K", "M", "B", "T"):
+                    return f"{num:.1f}{sc}"
+                if abs(num) >= 1000:
+                    return f"{num:,.0f}"
+                return f"{num:.2f}" if num % 1 != 0 else f"{int(num)}"
+            except Exception:
+                return str(val).strip()
+
+        for item in raw_items:
+            iso_country = str(item.get("country", "")).strip().upper()
+            ccy = country_to_ccy.get(iso_country)
+            if not ccy:
+                continue
+            title = str(item.get("title") or item.get("indicator") or "").strip()
+            dt_raw = str(item.get("date") or "").strip()
+            if not title or not dt_raw:
+                continue
+            try:
+                ev_dt = datetime.fromisoformat(dt_raw.replace("Z", "+00:00")).astimezone(timezone.utc)
+            except Exception:
+                continue
+
+            imp_num = int(item.get("importance") or 0)
+            impact = "HIGH" if imp_num >= 1 else ("MEDIUM" if imp_num == 0 else "LOW")
+
+            dedup_key = (ccy, title, ev_dt.strftime("%Y-%m-%d %H:%M"))
+            if dedup_key in seen:
+                continue
+            seen.add(dedup_key)
+
+            t_low = title.lower()
+            if any(k in t_low for k in ("cpi", "pce", "ppi", "inflation", "price")):
+                pillar = "INFLATION"
+            elif any(k in t_low for k in ("payroll", "unemployment", "employment", "jobless", "wage", "earnings", "claims", "jolts")):
+                pillar = "LABOR"
+            elif any(k in t_low for k in ("rate", "fomc", "ecb", "boe", "boj", "snb", "rba", "rbnz", "boc", "speech", "minutes", "press conference", "gov")):
+                pillar = "CENTRAL BANK"
+            else:
+                pillar = "GROWTH"
+
+            unit = item.get("unit", "")
+            scale = item.get("scale", "")
+            actual_val = _fmt_tv_val(item.get("actual"), unit, scale)
+            forecast_val = _fmt_tv_val(item.get("forecast"), unit, scale)
+            prev_val = _fmt_tv_val(item.get("previous"), unit, scale)
+            is_passed = ev_dt <= now_utc
+
+            events.append({
+                "date": ev_dt.strftime("%Y-%m-%d"),
+                "dayLabel": ev_dt.strftime("%a, %b %d"),
+                "time": ev_dt.strftime("%H:%M UTC"),
+                "timestampUtc": ev_dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "currency": ccy,
+                "pillar": pillar,
+                "impact": impact,
+                "title": title,
+                "actual": actual_val,
+                "forecast": forecast_val,
+                "previous": prev_val,
+                "isPassed": is_passed,
+                "source": "TradingView Official Calendar",
+                "history": [],
+            })
+        print(f"[OK] Genuine TradingView Economic Calendar synced: {len(events)} real G8 events (with real-time Actuals).")
+    except Exception as err:
+        print(f"[WARN] TradingView calendar fetch issue: {err}")
+
+    events.sort(key=lambda x: x["timestampUtc"])
+
+    # Merge real-time released TradingView Actuals (newest first) + official 12M FRED macro series
+    scorecards = fetch_fred_official_macro_series()
+    for ev in reversed(events):
+        if ev.get("actual"):
+            scorecards[ev["currency"]].insert(0, {
+                "pillar": ev["pillar"],
+                "impact": ev["impact"],
+                "title": ev["title"],
+                "actual": ev["actual"],
+                "forecast": ev["forecast"] or "—",
+                "previous": ev["previous"] or "—",
+                "lastReleaseDate": ev["dayLabel"],
+                "source": "TradingView Live Release",
+                "history": [{"date": ev["dayLabel"], "actual": ev["actual"], "forecast": ev["forecast"] or "—", "previous": ev["previous"] or "—"}],
+            })
+
+    return {
+        "windowStart": now_utc.strftime("%Y-%m-%d"),
+        "windowEnd": (now_utc + timedelta(days=21)).strftime("%Y-%m-%d"),
+        "events": events,
+        "scorecards": scorecards,
     }
     bank = bank_names.get(ccy, ccy)
     ccy_stories = [s["title"] for s in stories if s.get("currency") == ccy][:4]
