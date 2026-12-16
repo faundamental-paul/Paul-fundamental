@@ -102,7 +102,7 @@ def fetch_free_frankfurter_fx_rates():
 
 
 def fetch_live_news_wire():
-    """Fetches real-time G8 central bank & macro headlines from Google News RSS (free)."""
+    """Fetches real-time G8 central bank & macro headlines from Google News RSS (free) with rich institutional takeaways."""
     queries = {
         "USD": "Federal Reserve FOMC interest rates inflation USD",
         "EUR": "ECB European Central Bank Lagarde Eurozone inflation EUR",
@@ -122,7 +122,7 @@ def fetch_live_news_wire():
             with urllib.request.urlopen(req, timeout=10) as resp:
                 xml_bytes = resp.read()
             root = ET.fromstring(xml_bytes)
-            for item in root.findall(".//item")[:3]:
+            for item in root.findall(".//item")[:4]:
                 title = (item.findtext("title") or "").strip()
                 if not title or title in seen_titles:
                     continue
@@ -131,9 +131,32 @@ def fetch_live_news_wire():
                 pub_date = (item.findtext("pubDate") or "").strip()
                 source_el = item.find("source")
                 source_name = (source_el.text if source_el is not None and source_el.text else "Macro Wire").strip()
+                raw_desc = (item.findtext("description") or "").strip()
+                clean_desc = ""
+                if raw_desc:
+                    import re
+                    clean_desc = re.sub(r"<[^>]+>", " ", raw_desc)
+                    clean_desc = re.sub(r"\s+", " ", clean_desc).strip()
+
                 t_low = title.lower()
-                is_bearish = any(w in t_low for w in ("cut", "dovish", "slump", "drop", "fall", "weak", "contraction", "slowdown", "recession"))
+                is_bearish = any(w in t_low for w in ("cut", "dovish", "slump", "drop", "fall", "weak", "contraction", "slowdown", "recession", "disinflation", "miss"))
                 direction = "BEARISH" if is_bearish else "BULLISH"
+                stance_word = "dovish easing / downside growth pressure" if is_bearish else "hawkish policy discipline / upside yield support"
+
+                summary_en = (
+                    f"Institutional Macro Desk Summary ({ccy} • {direction}): {title} (reported via {source_name}). "
+                    f"{(clean_desc + ' ') if clean_desc and clean_desc.lower() not in title.lower() else ''}"
+                    f"This development directly influences front-end OIS rate pricing, sovereign 2Y–10Y yield spreads, and cross-border institutional capital allocation for {ccy}, reinforcing a {stance_word} bias across G8 FX crosses."
+                )
+
+                takeaways = [
+                    f"Core Release & Headline ({source_name}): {title}.",
+                    f"Macro & Inflation Transmission: Signals {stance_word} for {ccy}, shifting institutional expectations around upcoming central bank policy meetings and terminal rate pricing.",
+                    f"Fixed-Income & Yield Curve Impact: Reprices {ccy} 2-year front-end rate expectations and 10-year sovereign yield differentials against opposing G8 peers.",
+                    f"CFTC Positioning & Liquidity Context: Prompts leveraged hedge funds and real-money asset managers to adjust net {ccy} exposure in line with the broader G8 strength ladder.",
+                    f"Desk Execution Playbook ({ccy} {direction}): Favor pairing {ccy} ({direction}) against opposing G8 currencies on the strength ladder while monitoring upcoming high-impact calendar prints."
+                ]
+
                 stories.append({
                     "title": title,
                     "source": source_name,
@@ -143,12 +166,14 @@ def fetch_live_news_wire():
                     "impact": "HIGH",
                     "publishedAt": pub_date,
                     "currencyImpacts": [{"code": ccy, "dir": direction}],
-                    "summaryEn": f"Live institutional wire release for {ccy} via {source_name}: {title}.",
+                    "summaryEn": summary_en,
+                    "keyTakeaways": takeaways,
+                    "fullArticleText": clean_desc or summary_en,
                     "url": link,
                 })
         except Exception:
             continue
-    print(f"[OK] Live G8 macro news wire synced: {len(stories)} headlines.")
+    print(f"[OK] Live G8 macro news wire synced: {len(stories)} headlines with rich takeaways.")
     return stories
 
 
@@ -512,21 +537,21 @@ def query_single_currency_gemini(ccy, prof, cross_asset, economic_calendar, stor
         f"Today is {today_str}. You are a Senior Institutional FX Macro Strategist writing an exhaustive, deeply analytical institutional dossier for {ccy} ({bank}). "
         f"Live Macro Inputs: Fundamental Score={prof.get('score')}/100 ({prof.get('bias')}), Policy Rate={prof.get('policy')}%, 10Y Yield={prof.get('y10')}%, Real 10Y Yield={prof.get('real10y')}%, CPI={prof.get('cpi')}%, Unemployment={prof.get('unemp')}%, BIS REER={prof.get('reerValuation')} ({prof.get('reerDeviationPct')}%), Global Regime={cross_asset.get('regime')} (VIX={cross_asset.get('vix')}, WTI Oil=${cross_asset.get('wtiOil')}, US HY Spread={cross_asset.get('hySpreadBps')} bps). "
         f"Recent Releases: {sc_summary or 'Standard G8 release schedule'}. Live Headlines: {' | '.join(ccy_stories) or 'Central bank policy divergence'}. "
-        "CRITICAL: Do NOT invent any fake OIS probability table. Focus 100% on deep, comprehensive, multi-paragraph fundamental reasoning explaining EVERY single reason why this currency is strong, weak, or neutral. "
+        "CRITICAL: Do NOT invent any fake OIS probability table. Write exceptionally thorough, deeply detailed institutional prose explaining EVERY single fundamental, monetary, yield-curve, inflation, labor, geopolitical, commodity, CFTC positioning, and cross-asset reason. "
         "Return ONLY valid JSON with these exact keys:\n"
         "- 'headline': sharp institutional headline (1 sentence)\n"
-        "- 'summary': 3 rich, detailed paragraphs separated by \\n\\n (14-18 sentences total) explaining ALL reasons why {ccy} is {prof.get('bias')}: central bank reaction function, upcoming meetings, real yield spreads, inflation dynamics, labor market, geopolitics, energy/commodity terms of trade, CFTC positioning, and VIX risk regime.\n"
-        "- 'theRead': 3 rich paragraphs separated by \\n\\n (14-18 sentences total) giving a complete deconstruction of the latest central bank policy statement, press conference tone, balance sheet guidance, and Governor/Chair remarks.\n"
-        "- 'whatChanged': 5-6 sentences detailing exact wording shifts and forward guidance changes compared to the previous policy meeting.\n"
-        "- 'rateTriggerGuidance': 5-6 sentences specifying exact quantitative triggers for a HIKE, HOLD, and CUT.\n"
-        "- 'committeeDynamics': 4-5 sentences analyzing internal voting splits, hawks vs doves on the committee, and consensus trajectory.\n"
-        "- 'hawkDoveUpdate': object with 'score' (number -10 to +10), 'label' (string), 'rationale' (4-5 sentences explaining the exact score), and 'latestSpeeches' (array of 4 detailed recent central bank communication takeaways).\n"
-        "- 'readabilityBrief': object with 'whatCentralBankIsDoing', 'whyItMovesCurrency', 'howDesksTradeIt' — EACH 5-6 detailed sentences.\n"
-        "- 'views': object with 'inflation', 'growth', 'labour', 'risk' — EACH 5-6 detailed sentences analyzing underlying sub-components, geopolitical linkages, yield transmission, and FX impact.\n"
-        "- 'reasons': array of 8 comprehensive, multi-sentence bullet points enumerating EVERY single fundamental, monetary, yield, geopolitical, positioning, and cross-asset reason supporting the {ccy} thesis.\n"
-        "- 'flipRisk': 5-6 sentences detailing exact macro, data, central bank, and geopolitical invalidation triggers that would reverse this thesis."
+        "- 'summary': 4 rich, deeply detailed paragraphs separated by \\n\\n (20-26 sentences total) explaining ALL reasons why {ccy} is {prof.get('bias')}: (1) Central bank reaction function, policy rate trajectory & upcoming meetings; (2) Nominal & inflation-adjusted real 10Y sovereign yield spreads vs G8 peers; (3) Inflation sub-components, wage pass-through & labor market tightness; (4) Geopolitical linkages, energy/commodity terms of trade, CFTC institutional positioning & VIX risk regime.\n"
+        "- 'theRead': 3 rich paragraphs separated by \\n\\n (15-20 sentences total) giving a complete deconstruction of the latest central bank policy statement, press conference tone, balance sheet guidance, and Governor/Chair remarks.\n"
+        "- 'whatChanged': 6-7 sentences detailing exact wording shifts and forward guidance changes compared to the previous policy meeting.\n"
+        "- 'rateTriggerGuidance': 6-7 sentences specifying exact quantitative triggers for a HIKE, HOLD, and CUT.\n"
+        "- 'committeeDynamics': 5-6 sentences analyzing internal voting splits, hawks vs doves on the committee, and consensus trajectory.\n"
+        "- 'hawkDoveUpdate': object with 'score' (number -10 to +10), 'label' (string), 'rationale' (5-6 sentences explaining the exact score), and 'latestSpeeches' (array of 4 detailed recent central bank communication takeaways).\n"
+        "- 'readabilityBrief': object with 'whatCentralBankIsDoing', 'whyItMovesCurrency', 'howDesksTradeIt' — EACH 6-7 detailed sentences.\n"
+        "- 'views': object with 'inflation', 'growth', 'labour', 'risk' — EACH 6-7 detailed sentences analyzing underlying sub-components, geopolitical linkages, yield transmission, and FX impact.\n"
+        "- 'reasons': array of 10 comprehensive, multi-sentence bullet points enumerating EVERY single fundamental, monetary, yield, geopolitical, positioning, and cross-asset reason supporting the {ccy} thesis.\n"
+        "- 'flipRisk': 6-7 sentences detailing exact macro, data, central bank, and geopolitical invalidation triggers that would reverse this thesis."
     )
-    return _call_gemini_json(prompt, api_key, timeout=65, temp=0.25)
+    return _call_gemini_json(prompt, api_key, timeout=75, temp=0.25)
 
 
 def generate_deep_g8_theses_with_ai(profiles, cross_asset, economic_calendar, stories, existing_theses, last_ai_search_at):
@@ -541,7 +566,7 @@ def generate_deep_g8_theses_with_ai(profiles, cross_asset, economic_calendar, st
 
     for ccy in G8_CURRENCIES:
         prev_entry = theses_out.get(ccy)
-        if isinstance(prev_entry, dict) and len(prev_entry.get("summary", "")) > 450 and len(prev_entry.get("reasons") or []) >= 6:
+        if isinstance(prev_entry, dict) and len(prev_entry.get("summary", "")) > 900 and len(prev_entry.get("reasons") or []) >= 8:
             cached_ts = prev_entry.get("_updatedAt", "")
             if cached_ts:
                 try:
