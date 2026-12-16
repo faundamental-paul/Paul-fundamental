@@ -2,7 +2,7 @@ name: Auto-Update GeoFX Terminal 24/7
 
 on:
   schedule:
-    - cron: '*/15 * * * *'
+    - cron: '*/30 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -22,7 +22,6 @@ jobs:
 
       - name: Run autonomous macro & AI engine
         env:
-          EODHD_API_KEY: ${{ secrets.EODHD_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python updater.py
 
