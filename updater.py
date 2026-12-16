@@ -596,8 +596,8 @@ def enrich_top_stories_with_ai(stories, models):
             continue
         prompt = (
             "You are a senior institutional FX macro strategist at a Tier-1 global macro hedge fund. Return ONLY valid JSON with keys: "
-            "'briefSummary' (5-6 rich, deeply analytical institutional sentences explaining everything that happened in the release, exact data points, policy nuances, bond yield implications, and FX transmission) and "
-            "'keyTakeaways' (array of 5-6 long, thorough, multi-sentence bullet strings extracting every important fact, number, central bank speaker nuance, yield curve impact, and actionable FX trading takeaway from the article). "
+            "'briefSummary' (6-8 rich, deeply analytical institutional sentences explaining everything that happened in the release, exact data points, policy nuances, geopolitical context, bond yield implications, and FX transmission) and "
+            "'keyTakeaways' (array of 6-7 long, thorough, multi-sentence bullet strings extracting every important fact, number, central bank speaker nuance, yield curve impact, geopolitical angle, and actionable FX trading takeaway from the article). "
             f"Currency: {s['currency']} ({s['dir']}). Headline: {s['title']}. Article text: {article_body[:3200]}"
         )
         payload = json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode("utf-8")
@@ -618,13 +618,15 @@ def enrich_top_stories_with_ai(stories, models):
 
 
 def generate_deep_g8_theses_with_ai(profiles, cross_asset, economic_calendar, stories, models):
-    """Query Gemini AI with LIVE Google Search Grounding every 15 minutes to verify real-time OIS rate pricing for the next central bank meeting, latest press conference remarks, and full multi-paragraph institutional dossiers for all G8 currencies."""
+    """Query Gemini AI with LIVE Google Search Grounding every 15 minutes to verify real-time OIS rate pricing for the next central bank meetings, current central bank Chair/Governor, latest press conference remarks, and full multi-paragraph institutional dossiers for all G8 currencies."""
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if not api_key or not models:
+    if not api_key:
+        print("[WARN] GEMINI_API_KEY is missing in GitHub Secrets! AI live search skipped.")
+        return {}
+    if not models:
         return {}
 
-    model = models[0]
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+    today_str = datetime.now(timezone.utc).strftime("%B %d, %Y")
     theses_out = {}
 
     for ccy in G8_CURRENCIES:
@@ -636,52 +638,78 @@ def generate_deep_g8_theses_with_ai(profiles, cross_asset, economic_calendar, st
             for r in sc_rows
         )
         prompt = (
-            "You are Chief G8 FX Macro Strategist with live Google Search access. Search the web right now for the latest real-time OIS / interest rate futures market pricing for the NEXT central bank meeting of "
-            f"{p.get('bank', ccy)} ({ccy}) (exact probability % of hike, hold, or cut), plus the latest policy statement and governor press conference remarks. "
-            "Do NOT guess or invent OIS probabilities—state only verified current market pricing found via Google Search! "
-            "Return ONLY valid JSON with keys: "
+            f"Today's exact date is {today_str}. You are Chief G8 FX Macro Strategist with live Google Search access. "
+            f"Search Google right now for: (1) who is the CURRENT Chair/Governor of {p.get('bank', ccy)} ({ccy}) as of {today_str} (for example, Kevin Warsh is Fed Chair since May 2026, NOT Jerome Powell), "
+            "(2) the exact current interest rate / OIS / futures market pricing probabilities (% chance of Hike, Hold, or Cut) for the NEXT central bank meeting AND the next 3-6 months of meetings, and "
+            "(3) the latest official policy statement, press conference remarks, and speeches from the past 2 weeks. "
+            "Do NOT guess or invent OIS probabilities or outdated officials—use ONLY verified live facts found via Google Search today! "
+            "Return ONLY a valid raw JSON object (no markdown fences) with these exact keys: "
+            "'currentGovernor' (string: full name & title of current Chair/Governor), "
+            "'nextMeetingDate' (string: exact date of next scheduled policy meeting), "
+            "'ois12mOutlook' (string: 4-5 sentence institutional summary of the rolling 12-month rate path, total cumulative BPS priced in over the next 12 months, terminal rate pricing, and key macro catalysts that could shift the curve), "
+            "'oisPricingSchedule' (array of 8 objects covering ALL upcoming scheduled policy meetings over the rolling NEXT 12 MONTHS starting from the next unheld meeting—if a meeting just passed, exclude it and include the next forward meeting 12 months out—each with: 'meeting' e.g. 'Jan 2027 FOMC', 'impliedRate' e.g. '4.13%', 'bpsPricedIn' cumulative bps change from current rate e.g. '0 bps' or '-25 bps' or '+25 bps', 'hikeProb' e.g. '12%', 'holdProb' e.g. '84%', 'cutProb' e.g. '4%', 'impliedAction' e.g. 'Hold 4.00%-4.25%', 'marketRationale' 2 sentences explaining why OIS/futures price those exact odds and bps), "
             "'headline' (compelling institutional headline), "
-            "'summary' (two rich, comprehensive paragraphs, 10-12 sentences total, synthesizing monetary policy, live OIS pricing, real yields, growth, labor, CFTC positioning, and cross-asset regime), "
-            "'theRead' (three detailed paragraphs, 12-15 sentences total, thoroughly deconstructing everything that happened at the latest central bank policy meeting and press conference, exact governor remarks, inflation/labor debates, balance sheet policy, and forward guidance), "
-            "'whatChanged' (two detailed paragraphs, 6-8 sentences, explaining exact textual and guidance redline shifts vs the prior policy statement and projection revisions), "
-            "'rateTriggerGuidance' (detailed paragraph, 5-7 sentences, specifying exact numerical thresholds for HIKE, HOLD, and CUT), "
-            "'committeeDynamics' (detailed paragraph, 4-5 sentences, detailing hawk vs dove faction splits, dissents, and voting consensus), "
-            "'readabilityBrief' (object with keys 'whatCentralBankIsDoing', 'whyItMovesCurrency', 'howDesksTradeIt' — EACH key MUST be an exhaustive, deeply insightful 6-8 sentence institutional analysis incorporating live verified OIS pricing for the next meeting, exact yield/FX transmission, and concrete multi-horizon desk trading strategy), "
-            "'views' (object with keys 'inflation', 'growth', 'labour', 'risk' — EACH key MUST be a comprehensive 6-8 sentence institutional paragraph analyzing data components, yield impact, and FX implications), "
-            "'reasons' (array of 6 detailed multi-sentence institutional bullet points), "
-            "'flipRisk' (detailed 4-5 sentence paragraph on exact macro triggers that would invalidate the thesis). "
+            "'summary' (three rich paragraphs, 14-18 sentences total, synthesizing EVERY single driver behind why the currency is bullish/bearish/neutral: upcoming central bank meetings, rolling 12M OIS bps pricing, recent macroeconomic releases, geopolitical developments, central bank speeches, real yields, growth, labor, CFTC positioning, and cross-asset regime), "
+            "'theRead' (four detailed paragraphs, 18-22 sentences total, thoroughly deconstructing everything that happened at the latest central bank policy meeting and press conference, exact current Chair/Governor remarks, Q&A nuances, inflation/labor debates, balance sheet policy, and forward guidance), "
+            "'whatChanged' (two detailed paragraphs, 8-10 sentences, explaining exact textual and guidance redline shifts vs the prior policy statement and projection revisions), "
+            "'rateTriggerGuidance' (detailed paragraph, 6-8 sentences, specifying exact numerical thresholds for HIKE, HOLD, and CUT), "
+            "'committeeDynamics' (detailed paragraph, 5-6 sentences, detailing hawk vs dove faction splits, dissents, and voting consensus), "
+            "'hawkDoveUpdate' (object with 'score' number from -10 to +10, 'label' string, 'rationale' 5-6 sentence explanation citing current Chair/Governor, and 'latestSpeeches' array of 4 real recent remarks), "
+            "'readabilityBrief' (object with keys 'whatCentralBankIsDoing', 'whyItMovesCurrency', 'howDesksTradeIt' — EACH key MUST be an exhaustive 7-9 sentence institutional analysis incorporating live verified OIS probabilities and cumulative bps priced in over 12 months, exact yield/FX transmission, and concrete multi-horizon desk trading strategy), "
+            "'views' (object with keys 'inflation', 'growth', 'labour', 'risk' — EACH key MUST be a comprehensive 7-9 sentence institutional paragraph analyzing data components, geopolitical effects, yield impact, and FX implications), "
+            "'reasons' (array of 8 detailed multi-sentence institutional bullet points listing EVERY reason why this currency is strong or weak—covering policy rate, 12M OIS bps pricing, nominal & real 10Y yields, inflation, labor, GDP/PMIs, geopolitics, CFTC COT, BIS REER, and VIX regime), "
+            "'flipRisk' (detailed 5-6 sentence paragraph on exact macro and geopolitical triggers that would invalidate the thesis). "
             f"Currency: {ccy} ({p.get('bank', ccy)}). Score: {p.get('score')}/100 ({p.get('bias')}, {p.get('stance')}). "
             f"Policy Rate: {p.get('policy')}%, 10Y Yield: {p.get('y10')}%, CPI: {p.get('cpi')}%, Real 10Y: {p.get('real10y')}%, Unemployment: {p.get('unemp')}%, REER: {p.get('reerValuation')} ({p.get('reerDeviationPct')}%). "
             f"VIX: {cross_asset.get('vix')} ({cross_asset.get('regime')}). Recent Data: {sc_summary}. Headlines: {' | '.join(ccy_stories)}"
         )
-        payload = json.dumps({
-            "contents": [{"parts": [{"text": prompt}]}],
-            "tools": [{"google_search": {}}],
-        }).encode("utf-8")
-        try:
-            req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"}, method="POST")
-            with urllib.request.urlopen(req, timeout=28) as resp:
-                raw = json.loads(resp.read().decode("utf-8", errors="ignore"))
-            parts = raw["candidates"][0]["content"]["parts"]
-            txt = "".join(pt.get("text", "") for pt in parts)
-            txt = re.sub(r"^```json\s*|\s*```$", "", txt.strip())
-            parsed = json.loads(txt)
-            if isinstance(parsed, dict) and parsed.get("summary"):
-                theses_out[ccy] = parsed
-                if isinstance(parsed.get("theRead"), str):
-                    profiles[ccy]["theRead"] = parsed["theRead"].strip()
-                if isinstance(parsed.get("whatChanged"), str):
-                    profiles[ccy]["whatChanged"] = parsed["whatChanged"].strip()
-                if isinstance(parsed.get("rateTriggerGuidance"), str):
-                    profiles[ccy]["rateTriggerGuidance"] = parsed["rateTriggerGuidance"].strip()
-                if isinstance(parsed.get("committeeDynamics"), str):
-                    profiles[ccy]["committeeDynamics"] = parsed["committeeDynamics"].strip()
-                if isinstance(parsed.get("readabilityBrief"), dict):
-                    profiles[ccy]["readabilityBrief"] = parsed["readabilityBrief"]
-                if isinstance(parsed.get("views"), dict):
-                    profiles[ccy]["views"] = {**profiles[ccy].get("views", {}), **parsed["views"]}
-        except Exception:
-            pass
+
+        parsed = None
+        for model in models:
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+            payload = json.dumps({
+                "contents": [{"parts": [{"text": prompt}]}],
+                "tools": [{"google_search": {}}],
+            }).encode("utf-8")
+            try:
+                req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"}, method="POST")
+                with urllib.request.urlopen(req, timeout=35) as resp:
+                    raw = json.loads(resp.read().decode("utf-8", errors="ignore"))
+                parts = raw["candidates"][0]["content"]["parts"]
+                txt = "".join(pt.get("text", "") for pt in parts).strip()
+                txt = re.sub(r"^```(?:json)?\s*|\s*```$", "", txt)
+                start_i = txt.find("{")
+                end_i = txt.rfind("}")
+                if start_i != -1 and end_i != -1 and end_i > start_i:
+                    parsed = json.loads(txt[start_i:end_i + 1])
+                    if isinstance(parsed, dict) and parsed.get("summary"):
+                        print(f"[AI OK] {ccy} live Google Search & OIS pricing updated via {model} (Governor: {parsed.get('currentGovernor', 'N/A')}).")
+                        break
+            except Exception as err:
+                print(f"[AI WARN] {ccy} via {model} failed: {err}")
+
+        if isinstance(parsed, dict) and parsed.get("summary"):
+            theses_out[ccy] = parsed
+            if isinstance(parsed.get("nextMeetingDate"), str) and parsed["nextMeetingDate"].strip():
+                profiles[ccy]["nextMeeting"] = parsed["nextMeetingDate"].strip()
+            if isinstance(parsed.get("ois12mOutlook"), str) and parsed["ois12mOutlook"].strip():
+                profiles[ccy]["ois12mOutlook"] = parsed["ois12mOutlook"].strip()
+            if isinstance(parsed.get("oisPricingSchedule"), list):
+                profiles[ccy]["oisPricingSchedule"] = parsed["oisPricingSchedule"]
+            if isinstance(parsed.get("theRead"), str):
+                profiles[ccy]["theRead"] = parsed["theRead"].strip()
+            if isinstance(parsed.get("whatChanged"), str):
+                profiles[ccy]["whatChanged"] = parsed["whatChanged"].strip()
+            if isinstance(parsed.get("rateTriggerGuidance"), str):
+                profiles[ccy]["rateTriggerGuidance"] = parsed["rateTriggerGuidance"].strip()
+            if isinstance(parsed.get("committeeDynamics"), str):
+                profiles[ccy]["committeeDynamics"] = parsed["committeeDynamics"].strip()
+            if isinstance(parsed.get("hawkDoveUpdate"), dict):
+                profiles[ccy]["hawkDove"] = {**profiles[ccy].get("hawkDove", {}), **parsed["hawkDoveUpdate"]}
+            if isinstance(parsed.get("readabilityBrief"), dict):
+                profiles[ccy]["readabilityBrief"] = parsed["readabilityBrief"]
+            if isinstance(parsed.get("views"), dict):
+                profiles[ccy]["views"] = {**profiles[ccy].get("views", {}), **parsed["views"]}
     return theses_out
 
 
