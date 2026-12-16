@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T08:01:32Z",
+  "updatedAt": "2026-12-16T08:16:02Z",
   "crossAsset": {
     "regime": "RISK-OFF",
     "vix": 20.4,
@@ -129,52 +129,132 @@
   },
   "profiles": {
     "USD": {
-      "score": 77,
+      "score": 75,
       "bias": "BULLISH",
       "conviction": "High Conviction",
-      "real10y": 1.28
+      "real10y": 1.28,
+      "scoreBreakdown": {
+        "centralBankPolicy": 87,
+        "yieldsAndCarry": 84,
+        "inflationDynamics": 66,
+        "laborAndMacroReleases": 51,
+        "cftcInstitutionalFlows": 77,
+        "reerAndRiskRegime": 70,
+        "beatsCount": 10,
+        "missesCount": 12
+      }
     },
     "EUR": {
-      "score": 20,
-      "bias": "BEARISH",
-      "conviction": "High Conviction",
-      "real10y": -0.96
-    },
-    "GBP": {
-      "score": 68,
-      "bias": "BULLISH",
-      "conviction": "Moderate Conviction",
-      "real10y": 1.05
-    },
-    "JPY": {
       "score": 36,
       "bias": "BEARISH",
       "conviction": "Moderate Conviction",
-      "real10y": -0.68
+      "real10y": -0.96,
+      "scoreBreakdown": {
+        "centralBankPolicy": 29,
+        "yieldsAndCarry": 32,
+        "inflationDynamics": 67,
+        "laborAndMacroReleases": 25,
+        "cftcInstitutionalFlows": 34,
+        "reerAndRiskRegime": 33,
+        "beatsCount": 6,
+        "missesCount": 10
+      }
+    },
+    "GBP": {
+      "score": 69,
+      "bias": "BULLISH",
+      "conviction": "Moderate Conviction",
+      "real10y": 1.05,
+      "scoreBreakdown": {
+        "centralBankPolicy": 80,
+        "yieldsAndCarry": 78,
+        "inflationDynamics": 66,
+        "laborAndMacroReleases": 53,
+        "cftcInstitutionalFlows": 71,
+        "reerAndRiskRegime": 53,
+        "beatsCount": 8,
+        "missesCount": 8
+      }
+    },
+    "JPY": {
+      "score": 41,
+      "bias": "NEUTRAL",
+      "conviction": "Moderate Conviction",
+      "real10y": -0.68,
+      "scoreBreakdown": {
+        "centralBankPolicy": 28,
+        "yieldsAndCarry": 26,
+        "inflationDynamics": 50,
+        "laborAndMacroReleases": 60,
+        "cftcInstitutionalFlows": 44,
+        "reerAndRiskRegime": 56,
+        "beatsCount": 2,
+        "missesCount": 5
+      }
     },
     "CHF": {
       "score": 44,
       "bias": "NEUTRAL",
       "conviction": "Low Conviction",
-      "real10y": -0.88
+      "real10y": -0.88,
+      "scoreBreakdown": {
+        "centralBankPolicy": 25,
+        "yieldsAndCarry": 14,
+        "inflationDynamics": 54,
+        "laborAndMacroReleases": 68,
+        "cftcInstitutionalFlows": 66,
+        "reerAndRiskRegime": 69,
+        "beatsCount": 1,
+        "missesCount": 1
+      }
     },
     "AUD": {
-      "score": 47,
-      "bias": "NEUTRAL",
-      "conviction": "Low Conviction",
-      "real10y": -0.12
+      "score": 62,
+      "bias": "BULLISH",
+      "conviction": "Moderate Conviction",
+      "real10y": -0.12,
+      "scoreBreakdown": {
+        "centralBankPolicy": 82,
+        "yieldsAndCarry": 63,
+        "inflationDynamics": 80,
+        "laborAndMacroReleases": 47,
+        "cftcInstitutionalFlows": 41,
+        "reerAndRiskRegime": 33,
+        "beatsCount": 0,
+        "missesCount": 1
+      }
     },
     "NZD": {
-      "score": 46,
+      "score": 49,
       "bias": "NEUTRAL",
       "conviction": "Low Conviction",
-      "real10y": 0.85
+      "real10y": 0.85,
+      "scoreBreakdown": {
+        "centralBankPolicy": 38,
+        "yieldsAndCarry": 74,
+        "inflationDynamics": 67,
+        "laborAndMacroReleases": 41,
+        "cftcInstitutionalFlows": 34,
+        "reerAndRiskRegime": 37,
+        "beatsCount": 1,
+        "missesCount": 2
+      }
     },
     "CAD": {
-      "score": 51,
+      "score": 53,
       "bias": "NEUTRAL",
       "conviction": "Low Conviction",
-      "real10y": 0.38
+      "real10y": 0.38,
+      "scoreBreakdown": {
+        "centralBankPolicy": 59,
+        "yieldsAndCarry": 58,
+        "inflationDynamics": 60,
+        "laborAndMacroReleases": 49,
+        "cftcInstitutionalFlows": 30,
+        "reerAndRiskRegime": 59,
+        "beatsCount": 7,
+        "missesCount": 4
+      }
     }
   },
   "theses": {},
@@ -255,8 +335,8 @@
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQaGtxdFc5Z2EzT2ZqUlhJQXM2alBIaFVxS0lZbVMwQ2l0aVE5eFdlVmVEal8xTVRGR2R0RkI3dUNFN1htekptY0NCM1FvYUxiWUd6U3lYQ25pbG9nWnA2YmZ2eXY2eVdIVnl5QlBPS1AzaXJXWXdLeE5IekFmNjVpUUFjWUdpa1FYTU5sd3ZuMmRZUXdnaTRKb3VvdFZFdkVhN19VbXhKOFBXckwteFY3b1p6Yw?oc=5"
     },
     {
-      "title": "EBC Live Trader Cup Indonesia Kicks Off Amid NFP and FOMC Season - EBC Financial Group",
-      "source": "EBC Financial Group",
+      "title": "Why The Federal Reserve Might Hike Rates After The July CPI Report (NASDAQ:TLT) - Seeking Alpha",
+      "source": "Seeking Alpha",
       "category": "CENTRAL BANKS",
       "currency": "USD",
       "dir": "BULLISH",
@@ -267,17 +347,17 @@
           "dir": "BULLISH"
         }
       ],
-      "publishedAt": "Mon, 28 Sep 2026 07:00:00 GMT",
-      "summaryEn": "Comprehensive institutional macro report regarding USD (EBC Financial Group): EBC Live Trader Cup Indonesia Kicks Off Amid NFP and FOMC Season - EBC Financial Group. Institutional wire coverage from EBC Financial Group highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across USD currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings. This development carries direct implications for USD front-end rate expectations, cross-border fixed-income flows, and institutional FX positioning across G8 crosses.",
+      "publishedAt": "Fri, 07 Aug 2026 07:00:00 GMT",
+      "summaryEn": "Comprehensive institutional macro report regarding USD (Seeking Alpha): Why The Federal Reserve Might Hike Rates After The July CPI Report (NASDAQ:TLT) - Seeking Alpha. Institutional wire coverage from Seeking Alpha highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across USD currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings. This development carries direct implications for USD front-end rate expectations, cross-border fixed-income flows, and institutional FX positioning across G8 crosses.",
       "fullArticleText": "",
       "keyTakeaways": [
-        "Primary Release & Institutional Headline (EBC Financial Group): EBC Live Trader Cup Indonesia Kicks Off Amid NFP and FOMC Season - EBC Financial Group.",
-        "Detailed Fact Pattern & Full Release Context: Institutional wire coverage from EBC Financial Group highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across USD currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings.",
+        "Primary Release & Institutional Headline (Seeking Alpha): Why The Federal Reserve Might Hike Rates After The July CPI Report (NASDAQ:TLT) - Seeking Alpha.",
+        "Detailed Fact Pattern & Full Release Context: Institutional wire coverage from Seeking Alpha highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across USD currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings.",
         "Monetary Policy & Yield Curve Transmission (USD BULLISH): Directly shapes front-end OIS swap pricing, 2Y–10Y sovereign yield spreads, and real inflation-adjusted carry attractiveness for USD.",
         "Cross-Asset & Capital Flow Mechanics: Institutional asset managers and macro hedge funds use this catalyst to calibrate gross exposure and relative-value spreads between USD and opposing G8 currencies.",
         "Desk Execution & Invalidation Playbook: Favor pairing USD (BULLISH) against divergent G8 peers on the fundamental strength ladder while monitoring upcoming CPI, labor, and central bank speaker remarks for confirmation."
       ],
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOOUtLT0F5ME43S1Zzd29nNFA5b0otbjNNQ09uQ1JnYkFoSkRVVE5TNEVtWEowcDNPWkZSRWFPVDdsRUJjRjV6MlIwNmtxdnp6OW8wblNLcXlKcWdqdS1FYV9lSjBjb2VtZm0tMnpuSXJsOWk5QWhXVnZfRlhheW5LQjdCZUxLZ3VhSFliQWd2V01rYzdm?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOVmFDSXlCc2N5ZTlzTUgxRUNEbnVlMUdkQXRvdWJZTnE2WnZPV0pTM1VmeXRIZmRjbGhOUXkteE13Uno0ME5wUzhxRldHR3JOZUNFWXlvbUhqd0JCdERoa2pfV0ctM3RsUnl2S3FhcUhHWkx5V1R6bUVyZjBOcm1kN2dGTXgzMWxteDhzWlU4S3dOSWJHZTJPY1BtbUVDUXVsdGNFb3FRRlNnYVU?oc=5"
     },
     {
       "title": "Eurozone Economic Calendar - EUbusiness.com",
@@ -355,8 +435,8 @@
       "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNM0FnLVBhTU9kLVVQNjlqOXlQcHFhdXVtbl9abkNWb1NNRjRCdG1PMWlBaVlTbHgybGhqWE1TMkV3NHk4OTVPekVpQkhsQzJGOTJrbGJpSmxyRlFscEl3dFNVYk9FalBLN2FXSGstZ0JmemxnVU9HbW1SZzVpT2ZSVHlSc0JpYkkzN0hIV2V0VnBEQk1mdENNSEFLY1VQTXlSampQX2pmRGo2ZTNV?oc=5"
     },
     {
-      "title": "Eurozone Inflation Climbs Further, Paving Way for ECB Rate Hike - WSJ",
-      "source": "WSJ",
+      "title": "Robust manufacturing PMI to boost USD? - JD Supra",
+      "source": "JD Supra",
       "category": "CENTRAL BANKS",
       "currency": "EUR",
       "dir": "BULLISH",
@@ -367,17 +447,42 @@
           "dir": "BULLISH"
         }
       ],
-      "publishedAt": "Tue, 02 Jun 2026 07:00:00 GMT",
-      "summaryEn": "Comprehensive institutional macro report regarding EUR (WSJ): Eurozone Inflation Climbs Further, Paving Way for ECB Rate Hike - WSJ. Institutional wire coverage from WSJ highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across EUR currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings. This development carries direct implications for EUR front-end rate expectations, cross-border fixed-income flows, and institutional FX positioning across G8 crosses.",
+      "publishedAt": "Fri, 16 Oct 2026 07:00:00 GMT",
+      "summaryEn": "Comprehensive institutional macro report regarding EUR (JD Supra): Robust manufacturing PMI to boost USD? - JD Supra. Institutional wire coverage from JD Supra highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across EUR currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings. This development carries direct implications for EUR front-end rate expectations, cross-border fixed-income flows, and institutional FX positioning across G8 crosses.",
       "fullArticleText": "",
       "keyTakeaways": [
-        "Primary Release & Institutional Headline (WSJ): Eurozone Inflation Climbs Further, Paving Way for ECB Rate Hike - WSJ.",
-        "Detailed Fact Pattern & Full Release Context: Institutional wire coverage from WSJ highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across EUR currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings.",
+        "Primary Release & Institutional Headline (JD Supra): Robust manufacturing PMI to boost USD? - JD Supra.",
+        "Detailed Fact Pattern & Full Release Context: Institutional wire coverage from JD Supra highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across EUR currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings.",
         "Monetary Policy & Yield Curve Transmission (EUR BULLISH): Directly shapes front-end OIS swap pricing, 2Y–10Y sovereign yield spreads, and real inflation-adjusted carry attractiveness for EUR.",
         "Cross-Asset & Capital Flow Mechanics: Institutional asset managers and macro hedge funds use this catalyst to calibrate gross exposure and relative-value spreads between EUR and opposing G8 currencies.",
         "Desk Execution & Invalidation Playbook: Favor pairing EUR (BULLISH) against divergent G8 peers on the fundamental strength ladder while monitoring upcoming CPI, labor, and central bank speaker remarks for confirmation."
       ],
-      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNTFdJYkdRRGJPS0dHTFU2RjlTdTkzVzlwaFFLQVkxUUttQ0hFY2JqZHFiSlBVczFVY1pBVHBWUEI1TzEzczNBY1NYem1yTW12OUpaaUhPOGhWYXdfRnNON1JGN29lb3AzekZPajc0dlhoQWowU09FNVpoZFZ1bk8walRlTld3M2xIZm40TENLNGxKaFVpWENqY3RB?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOVHRFNzNZQUUyeWUtOXpETkRlV3d5M1Y5b1JBLWJJcUttdW5mUHJRYmVoQkUxUG5jVTJQYm9DMlF3cXZBUUVlOWFFQVBZcmVOVnVNTmZsNHpVd1g2QkF2V1F1RWhfM2N2eTZvbmhrWjFUV09RTWZmZmlnUjVBbmF1TkpSUURMMzQ?oc=5"
+    },
+    {
+      "title": "UK inflation holds at 3.6% in November ahead of BoE rate decision - The Economic Times",
+      "source": "The Economic Times",
+      "category": "CENTRAL BANKS",
+      "currency": "GBP",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "currencyImpacts": [
+        {
+          "code": "GBP",
+          "dir": "BULLISH"
+        }
+      ],
+      "publishedAt": "Wed, 16 Dec 2026 08:00:55 GMT",
+      "summaryEn": "Comprehensive institutional macro report regarding GBP (The Economic Times): UK inflation holds at 3.6% in November ahead of BoE rate decision - The Economic Times. Institutional wire coverage from The Economic Times highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across GBP currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings. This development carries direct implications for GBP front-end rate expectations, cross-border fixed-income flows, and institutional FX positioning across G8 crosses.",
+      "fullArticleText": "",
+      "keyTakeaways": [
+        "Primary Release & Institutional Headline (The Economic Times): UK inflation holds at 3.6% in November ahead of BoE rate decision - The Economic Times.",
+        "Detailed Fact Pattern & Full Release Context: Institutional wire coverage from The Economic Times highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across GBP currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings.",
+        "Monetary Policy & Yield Curve Transmission (GBP BULLISH): Directly shapes front-end OIS swap pricing, 2Y–10Y sovereign yield spreads, and real inflation-adjusted carry attractiveness for GBP.",
+        "Cross-Asset & Capital Flow Mechanics: Institutional asset managers and macro hedge funds use this catalyst to calibrate gross exposure and relative-value spreads between GBP and opposing G8 currencies.",
+        "Desk Execution & Invalidation Playbook: Favor pairing GBP (BULLISH) against divergent G8 peers on the fundamental strength ladder while monitoring upcoming CPI, labor, and central bank speaker remarks for confirmation."
+      ],
+      "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQX3phYnFFSlJYREJWdXNQdGhUME85WF9TR0xkcUxjb3NpdnZCVkp2YUk1S1pCajBlZjNpN0FydlJZdEJ1YkhKOV9UOUxlY1ZabnBNRFRBZXNXYVNuVzJoZ2daRGhCTzVPOFR5M3JNTXM4eWdkN3k2QklvOXQ4cDRCaXN1RFhaZDNSM0liSWxaNHloa19weWljcUxBdl9kNk01azhoNlNpbGdGLUFLdE1saGlrQTNMTF9xQ1hmU1VGa2d4bzhiaTBkMDM3UU1YdFRKNUJPWUtoUWtWSExOSHV3eXV5RzhWcHhiYVHSAe8BQVVfeXFMTnlkWGEwU3NHbUJlTzV5U0xQUjIxbnoyR0tpQzRXRUVfb0stVk5LYlRfaS0wb3FvSmJ2REZMLV9hNDFqN21MaE1fWmdPZkhXX1lYcFBDQWJETFc4cTdjdDRwc3k5ZmR0U3N1a1psY25rVlNfeUd1OXJyS2xsNWh1Z2lmZk4yVnlGUHdGT3VoTUZ2ZWFqVS1XbXp0RzJkLVl3WkNpU3RnM0R6SnJhdmtiTDR2SFVLdFNQeDVKNDA0YmlTdWNfVjM3cG10RmxXSFJFT0hkNjBibW1sYWN1SGN3NDZCMEtuWWVySzhwaVNQVlU?oc=5"
     },
     {
       "title": "A Pre-Christmas UK Rate Hike Comes Into Focus for Economists - Bloomberg",
@@ -405,8 +510,8 @@
       "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNSklqbml0RXVLNzN5X0JpNF9fbWpjeWVTaksxRjBoM1lIaFFVYmJtS1pWU0JQbTFyYXFlRzhqS3I4LWxwbDBMeDNkcEY2OXI5TEQ0dVNWTVl4OERBN2h5YkxaOFZIOU9uVmhKTjI0NmRJd3A3dDdDSVBja0tiMUpVQTFVNW1TWExRMkNJN3d4WnJFN05EZWJ5NW1feV9sYjRtY3FUTDhoN1dWMHhkUmJmWUxR?oc=5"
     },
     {
-      "title": "Why the Bank of England might not be as hawkish as you think - ING Think",
-      "source": "ING Think",
+      "title": "Why the Bank of England might not be as hawkish as you think - ing think",
+      "source": "ing think",
       "category": "CENTRAL BANKS",
       "currency": "GBP",
       "dir": "BULLISH",
@@ -418,11 +523,11 @@
         }
       ],
       "publishedAt": "Fri, 11 Sep 2026 07:00:00 GMT",
-      "summaryEn": "Comprehensive institutional macro report regarding GBP (ING Think): Why the Bank of England might not be as hawkish as you think - ING Think. Institutional wire coverage from ING Think highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across GBP currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings. This development carries direct implications for GBP front-end rate expectations, cross-border fixed-income flows, and institutional FX positioning across G8 crosses.",
+      "summaryEn": "Comprehensive institutional macro report regarding GBP (ing think): Why the Bank of England might not be as hawkish as you think - ing think. Institutional wire coverage from ing think highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across GBP currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings. This development carries direct implications for GBP front-end rate expectations, cross-border fixed-income flows, and institutional FX positioning across G8 crosses.",
       "fullArticleText": "",
       "keyTakeaways": [
-        "Primary Release & Institutional Headline (ING Think): Why the Bank of England might not be as hawkish as you think - ING Think.",
-        "Detailed Fact Pattern & Full Release Context: Institutional wire coverage from ING Think highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across GBP currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings.",
+        "Primary Release & Institutional Headline (ing think): Why the Bank of England might not be as hawkish as you think - ing think.",
+        "Detailed Fact Pattern & Full Release Context: Institutional wire coverage from ing think highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across GBP currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings.",
         "Monetary Policy & Yield Curve Transmission (GBP BULLISH): Directly shapes front-end OIS swap pricing, 2Y–10Y sovereign yield spreads, and real inflation-adjusted carry attractiveness for GBP.",
         "Cross-Asset & Capital Flow Mechanics: Institutional asset managers and macro hedge funds use this catalyst to calibrate gross exposure and relative-value spreads between GBP and opposing G8 currencies.",
         "Desk Execution & Invalidation Playbook: Favor pairing GBP (BULLISH) against divergent G8 peers on the fundamental strength ladder while monitoring upcoming CPI, labor, and central bank speaker remarks for confirmation."
@@ -453,31 +558,6 @@
         "Desk Execution & Invalidation Playbook: Favor pairing GBP (BULLISH) against divergent G8 peers on the fundamental strength ladder while monitoring upcoming CPI, labor, and central bank speaker remarks for confirmation."
       ],
       "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5hRGgyZF9JclE5RkQtZ3RHUElTWkpwRWlUYlVMWmhrSEpwODFuOWMtT0tzeC1NNGs3eFJkTi1CalpjTXlRbTl3aEtVdXFmdk1HclBYZ2xvMldkQjl0TFVKNmZuQmhtYzVqMmVWZGJnV3RRdHQ3cmc?oc=5"
-    },
-    {
-      "title": "UK inflation to overshoot Bank of England target for next 4 years, think-tank forecasts - The Business Times",
-      "source": "The Business Times",
-      "category": "CENTRAL BANKS",
-      "currency": "GBP",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "currencyImpacts": [
-        {
-          "code": "GBP",
-          "dir": "BULLISH"
-        }
-      ],
-      "publishedAt": "Wed, 11 Nov 2026 08:00:00 GMT",
-      "summaryEn": "Comprehensive institutional macro report regarding GBP (The Business Times): UK inflation to overshoot Bank of England target for next 4 years, think-tank forecasts - The Business Times. Institutional wire coverage from The Business Times highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across GBP currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings. This development carries direct implications for GBP front-end rate expectations, cross-border fixed-income flows, and institutional FX positioning across G8 crosses.",
-      "fullArticleText": "",
-      "keyTakeaways": [
-        "Primary Release & Institutional Headline (The Business Times): UK inflation to overshoot Bank of England target for next 4 years, think-tank forecasts - The Business Times.",
-        "Detailed Fact Pattern & Full Release Context: Institutional wire coverage from The Business Times highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across GBP currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings.",
-        "Monetary Policy & Yield Curve Transmission (GBP BULLISH): Directly shapes front-end OIS swap pricing, 2Y–10Y sovereign yield spreads, and real inflation-adjusted carry attractiveness for GBP.",
-        "Cross-Asset & Capital Flow Mechanics: Institutional asset managers and macro hedge funds use this catalyst to calibrate gross exposure and relative-value spreads between GBP and opposing G8 currencies.",
-        "Desk Execution & Invalidation Playbook: Favor pairing GBP (BULLISH) against divergent G8 peers on the fundamental strength ladder while monitoring upcoming CPI, labor, and central bank speaker remarks for confirmation."
-      ],
-      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPanVuNTZ1d0RlSmVvcmtmc05XMWZXMWM5X3hiQXJPLVo1WU9DNTlsRlpfRXJ3UjJuNzNFekwxUjhyUnF2OGNpVUxuMV83SjZKcTVsSTNKbTBwSUpyZlFLQXhpQW5mbDVVeklRV2EtVl9RLXh2TGd2c1VDX0pOeFpuRThoTUNfbXBnaUVzOGJWUGNXek5lN3g1X1c1MDBHdE9kUG04U2ZuQU0zeV9oZ2M0c05UYTBmd21DQXljS1hERk8?oc=5"
     },
     {
       "title": "Bank of Japan set to hike rates to 31-year high, signal more to come - Reuters",
@@ -580,31 +660,6 @@
       "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOQzJfa3FnT2N1WkNrNVZrSGxiejFGb2p5bVdtM2FIbFZaYzhFdEtOb0FUbUM3OTZtUVVfdUc5dFlHX2JCQXJ2bDVFNnFtNzNjTGs1UXJyV0FKTVhHOGVGck9Cc2tMd2x2cUJNSWtZUFV3a1VYRE9nTTBONkRnajBpcUk0dkxyUkpaTmcw?oc=5"
     },
     {
-      "title": "Swiss National Bank chairman says bank's policy has been effective - Reuters",
-      "source": "Reuters",
-      "category": "CENTRAL BANKS",
-      "currency": "CHF",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "currencyImpacts": [
-        {
-          "code": "CHF",
-          "dir": "BULLISH"
-        }
-      ],
-      "publishedAt": "Thu, 05 Nov 2026 08:00:00 GMT",
-      "summaryEn": "Comprehensive institutional macro report regarding CHF (Reuters): Swiss National Bank chairman says bank's policy has been effective - Reuters. Institutional wire coverage from Reuters highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across CHF currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings. This development carries direct implications for CHF front-end rate expectations, cross-border fixed-income flows, and institutional FX positioning across G8 crosses.",
-      "fullArticleText": "",
-      "keyTakeaways": [
-        "Primary Release & Institutional Headline (Reuters): Swiss National Bank chairman says bank's policy has been effective - Reuters.",
-        "Detailed Fact Pattern & Full Release Context: Institutional wire coverage from Reuters highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across CHF currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings.",
-        "Monetary Policy & Yield Curve Transmission (CHF BULLISH): Directly shapes front-end OIS swap pricing, 2Y–10Y sovereign yield spreads, and real inflation-adjusted carry attractiveness for CHF.",
-        "Cross-Asset & Capital Flow Mechanics: Institutional asset managers and macro hedge funds use this catalyst to calibrate gross exposure and relative-value spreads between CHF and opposing G8 currencies.",
-        "Desk Execution & Invalidation Playbook: Favor pairing CHF (BULLISH) against divergent G8 peers on the fundamental strength ladder while monitoring upcoming CPI, labor, and central bank speaker remarks for confirmation."
-      ],
-      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNTzhHVWlQdlowZFpWMkpMN0NYUlhnc1Jpb0c3aDZQSUg3ajlBMXBEdjlTdm5qdDA2cEJFc3dUc3dZNVpjM1o4bVJZQUFSRUxnLWh3bGlOVXZsa0xRaFVEWE9JTjlraWVfbUNXNE9qZDBFdmctekl3aWUwSmQxV1ZESkdhZVpHTkhVUmVlSjh0UFBxaDJ4VDBfRlNCUEttS1I2dFJCRFNudS1UZG1hOXVvNzhxZTF4cW5qVVE?oc=5"
-    },
-    {
       "title": "Swiss National Bank's Schlegel: Ready to take policy action to ensure price stability - FXStreet",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
@@ -628,6 +683,31 @@
         "Desk Execution & Invalidation Playbook: Favor pairing CHF (BULLISH) against divergent G8 peers on the fundamental strength ladder while monitoring upcoming CPI, labor, and central bank speaker remarks for confirmation."
       ],
       "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNcFB5OWM0MzBVMnhubWlXVFVweXJXTDFSdm55NzFUaDBPTWh2SHZ3SHlSb1h1MzlSZHU1Tk95VnI0U25ubHVlYk12aWVldGEwNW9Ca055TFg2al8xQktBUUhUY0xlLTdnWWliYzhHZEdCdWZZbVBEQUZLTHl5c2Jib1lNVS01Y0lhYlhZMGRmb1VKOEkwN0FBbzJXbUtzNmpsWkgwZXJ5YnBsUThrcWh0Vmo4dGtiRzdmQUhYYUlRVUk0Y0pN?oc=5"
+    },
+    {
+      "title": "Swiss National Bank chairman says bank's policy has been effective - Reuters",
+      "source": "Reuters",
+      "category": "CENTRAL BANKS",
+      "currency": "CHF",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "currencyImpacts": [
+        {
+          "code": "CHF",
+          "dir": "BULLISH"
+        }
+      ],
+      "publishedAt": "Thu, 05 Nov 2026 08:00:00 GMT",
+      "summaryEn": "Comprehensive institutional macro report regarding CHF (Reuters): Swiss National Bank chairman says bank's policy has been effective - Reuters. Institutional wire coverage from Reuters highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across CHF currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings. This development carries direct implications for CHF front-end rate expectations, cross-border fixed-income flows, and institutional FX positioning across G8 crosses.",
+      "fullArticleText": "",
+      "keyTakeaways": [
+        "Primary Release & Institutional Headline (Reuters): Swiss National Bank chairman says bank's policy has been effective - Reuters.",
+        "Detailed Fact Pattern & Full Release Context: Institutional wire coverage from Reuters highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across CHF currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings.",
+        "Monetary Policy & Yield Curve Transmission (CHF BULLISH): Directly shapes front-end OIS swap pricing, 2Y–10Y sovereign yield spreads, and real inflation-adjusted carry attractiveness for CHF.",
+        "Cross-Asset & Capital Flow Mechanics: Institutional asset managers and macro hedge funds use this catalyst to calibrate gross exposure and relative-value spreads between CHF and opposing G8 currencies.",
+        "Desk Execution & Invalidation Playbook: Favor pairing CHF (BULLISH) against divergent G8 peers on the fundamental strength ladder while monitoring upcoming CPI, labor, and central bank speaker remarks for confirmation."
+      ],
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNTzhHVWlQdlowZFpWMkpMN0NYUlhnc1Jpb0c3aDZQSUg3ajlBMXBEdjlTdm5qdDA2cEJFc3dUc3dZNVpjM1o4bVJZQUFSRUxnLWh3bGlOVXZsa0xRaFVEWE9JTjlraWVfbUNXNE9qZDBFdmctekl3aWUwSmQxV1ZESkdhZVpHTkhVUmVlSjh0UFBxaDJ4VDBfRlNCUEttS1I2dFJCRFNudS1UZG1hOXVvNzhxZTF4cW5qVVE?oc=5"
     },
     {
       "title": "Swiss National Bank preview: Inflation offers no case for a rate hike - ING Think",
@@ -655,8 +735,8 @@
       "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQdlgxTk44NUFEdGQxNUJkajZtYVVtMW16NUJkWldlRDFVdWhPekFjYkFHbi1SS1EtX1VVaEhRcDl1eG9LaGNsd0FLdXk4dThxZDBIcjc4ZHZNUG9ObWxuQ25TUWRFRFlCQUwxSkc2V2xVOTA4WW94SzZnWUFMTXo5V0Rad2RabXlhYkY5WFJQbzdWLUNqLTVmSjJuemZVU3ZJdHc?oc=5"
     },
     {
-      "title": "SNB Ends War Footing Over Franc Strength as Rate Kept at Zero - Bloomberg",
-      "source": "Bloomberg",
+      "title": "The SNB goes it alone by keeping rates at zero, but steps up its vigilance on inflation - Le Temps",
+      "source": "Le Temps",
       "category": "CENTRAL BANKS",
       "currency": "CHF",
       "dir": "BULLISH",
@@ -667,17 +747,17 @@
           "dir": "BULLISH"
         }
       ],
-      "publishedAt": "Thu, 24 Sep 2026 07:00:00 GMT",
-      "summaryEn": "Comprehensive institutional macro report regarding CHF (Bloomberg): SNB Ends War Footing Over Franc Strength as Rate Kept at Zero - Bloomberg. Institutional wire coverage from Bloomberg highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across CHF currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings. This development carries direct implications for CHF front-end rate expectations, cross-border fixed-income flows, and institutional FX positioning across G8 crosses.",
+      "publishedAt": "Fri, 11 Dec 2026 08:25:00 GMT",
+      "summaryEn": "Comprehensive institutional macro report regarding CHF (Le Temps): The SNB goes it alone by keeping rates at zero, but steps up its vigilance on inflation - Le Temps. Institutional wire coverage from Le Temps highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across CHF currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings. This development carries direct implications for CHF front-end rate expectations, cross-border fixed-income flows, and institutional FX positioning across G8 crosses.",
       "fullArticleText": "",
       "keyTakeaways": [
-        "Primary Release & Institutional Headline (Bloomberg): SNB Ends War Footing Over Franc Strength as Rate Kept at Zero - Bloomberg.",
-        "Detailed Fact Pattern & Full Release Context: Institutional wire coverage from Bloomberg highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across CHF currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings.",
+        "Primary Release & Institutional Headline (Le Temps): The SNB goes it alone by keeping rates at zero, but steps up its vigilance on inflation - Le Temps.",
+        "Detailed Fact Pattern & Full Release Context: Institutional wire coverage from Le Temps highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across CHF currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings.",
         "Monetary Policy & Yield Curve Transmission (CHF BULLISH): Directly shapes front-end OIS swap pricing, 2Y–10Y sovereign yield spreads, and real inflation-adjusted carry attractiveness for CHF.",
         "Cross-Asset & Capital Flow Mechanics: Institutional asset managers and macro hedge funds use this catalyst to calibrate gross exposure and relative-value spreads between CHF and opposing G8 currencies.",
         "Desk Execution & Invalidation Playbook: Favor pairing CHF (BULLISH) against divergent G8 peers on the fundamental strength ladder while monitoring upcoming CPI, labor, and central bank speaker remarks for confirmation."
       ],
-      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQSW1sX1FvWWswdXBsbG5YRGVDM09DcHpoMTlOekxLaTlkX1d0aURnOERPTWhrZ0JmZ3JtQVAtWWIzQWtnQzRpSFlzSkdXM2xwTlFxYXpnbVZVTHdUeU9oOFU1MTFiWjJoTmVUMkNCZ3prSjNQQnJEUWxIejRZVFc0RElHbkV2RVUyZXJwTUJJeWpDV3FTVTZXbHFNeG9SaDRfRjV2QWo1X3FsaWJ2aG1WaHNB?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNNnNQU1RlR09ld2xLa2IxOVJPdnFRMzR5UGdDUjZsTEU3dkxDeFJ3R1RzYmlGbEktUTNoamZrNE5sTWVYdTc1RVJGZnVMcVJ3T1djTFhycl9vVWhkazVrMjBGU3BZeF94TGhGNXpaWWRzQkpBNW42NzFVY3FEQWFYYVo2bnE1RHVqWmdCak10bkkxZy1ldUVGbEczTExTYW1FZVgwVks2anc3WTkzWXZXSE9NdDZoLXlESU1ZV08tbWEyRVhpcDNv?oc=5"
     },
     {
       "title": "RBA holds steady as it faces a tricky balancing act between jobs and inflation - The Conversation",
@@ -780,104 +860,104 @@
       "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOaFQxeEt5VlNFd0RIMGZoU3NlblZ5REg3SVZvbUFkUWQxX1lLZXAxYnk4Z3l4Vm95YTlTTG1WZWt2MjkxVEZhakRkV21EejJVeEJKM0dIVUN3ZUMyQ0l5MTNyYTJ6ZGVOcW9tYWNxcDkwc2p3c2xmVDR1azk4R3dObmE5ZE9KRHpjYnNlUUMzcmtYNW1wam9RTDRVbmRrZWRSM0JwazhPb0Njak5aMXRyNV8zc1hiRTE1UzJWZ2xNd2lFMGJmdjlCbkxPMDdFYi1XN0dRUEFKaXJ0Zw?oc=5"
     },
     {
-      "title": "Our financial education videos - Reserve Bank of New Zealand",
-      "source": "Reserve Bank of New Zealand",
+      "title": "Bank of Canada keeps 2% inflation target but adjusts what to track - BNN Bloomberg",
+      "source": "BNN Bloomberg",
       "category": "CENTRAL BANKS",
-      "currency": "NZD",
+      "currency": "CAD",
       "dir": "BULLISH",
       "impact": "HIGH",
       "currencyImpacts": [
         {
-          "code": "NZD",
+          "code": "CAD",
           "dir": "BULLISH"
         }
       ],
-      "publishedAt": "Wed, 10 Jun 2026 07:00:00 GMT",
-      "summaryEn": "Comprehensive institutional macro report regarding NZD (Reserve Bank of New Zealand): Our financial education videos - Reserve Bank of New Zealand. Institutional wire coverage from Reserve Bank of New Zealand highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across NZD currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings. This development carries direct implications for NZD front-end rate expectations, cross-border fixed-income flows, and institutional FX positioning across G8 crosses.",
+      "publishedAt": "Tue, 24 Nov 2026 08:00:00 GMT",
+      "summaryEn": "Comprehensive institutional macro report regarding CAD (BNN Bloomberg): Bank of Canada keeps 2% inflation target but adjusts what to track - BNN Bloomberg. Institutional wire coverage from BNN Bloomberg highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across CAD currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings. This development carries direct implications for CAD front-end rate expectations, cross-border fixed-income flows, and institutional FX positioning across G8 crosses.",
       "fullArticleText": "",
       "keyTakeaways": [
-        "Primary Release & Institutional Headline (Reserve Bank of New Zealand): Our financial education videos - Reserve Bank of New Zealand.",
-        "Detailed Fact Pattern & Full Release Context: Institutional wire coverage from Reserve Bank of New Zealand highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across NZD currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings.",
-        "Monetary Policy & Yield Curve Transmission (NZD BULLISH): Directly shapes front-end OIS swap pricing, 2Y–10Y sovereign yield spreads, and real inflation-adjusted carry attractiveness for NZD.",
-        "Cross-Asset & Capital Flow Mechanics: Institutional asset managers and macro hedge funds use this catalyst to calibrate gross exposure and relative-value spreads between NZD and opposing G8 currencies.",
-        "Desk Execution & Invalidation Playbook: Favor pairing NZD (BULLISH) against divergent G8 peers on the fundamental strength ladder while monitoring upcoming CPI, labor, and central bank speaker remarks for confirmation."
+        "Primary Release & Institutional Headline (BNN Bloomberg): Bank of Canada keeps 2% inflation target but adjusts what to track - BNN Bloomberg.",
+        "Detailed Fact Pattern & Full Release Context: Institutional wire coverage from BNN Bloomberg highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across CAD currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings.",
+        "Monetary Policy & Yield Curve Transmission (CAD BULLISH): Directly shapes front-end OIS swap pricing, 2Y–10Y sovereign yield spreads, and real inflation-adjusted carry attractiveness for CAD.",
+        "Cross-Asset & Capital Flow Mechanics: Institutional asset managers and macro hedge funds use this catalyst to calibrate gross exposure and relative-value spreads between CAD and opposing G8 currencies.",
+        "Desk Execution & Invalidation Playbook: Favor pairing CAD (BULLISH) against divergent G8 peers on the fundamental strength ladder while monitoring upcoming CPI, labor, and central bank speaker remarks for confirmation."
       ],
-      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1jUkVJLVFSWVhIV2ZLUlVYV3ZDelN4X0Z1a3dpU2dlREp1Q2kxU0c2bk5ablZsankyU0EwNmRIQ2I2V1ZVaE9RX3FUWHJEbjhXVzZFQnpOYjZqaE9TVGZwdGVGODZFTGprZjUzYTkzT0RhWkU?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQTEphb3RfRzU3bDlGa3RGekpDZnRTSG9aYTNyM2w3RjZDU3VKelJIZ3BjbnA5dFFKcW5ueFpsNWJuSkVELWs5a2FuMkFjQ2F3aWJva2hnR25KZFZkYW1yTDN6OFo4WTRzdXdqQ3hoNUFYVEY5MVdWbDFQTGtYZ1p5MkVSVThlbnh6bHZvVXpJaTVmRkhDN2tYNlJGOGNYM004MUtkWm41UlBDVE1FRVhGbDg5Znp6c2RPVjVoYjZ1SHp4UHdrUHNuM1RUUkhGeVJOV0praA?oc=5"
     },
     {
-      "title": "New Zealand delivers record rate hike, flags 2023 recession - Reuters",
-      "source": "Reuters",
+      "title": "Canadian Dollar draws support from BoC rate hike bets, jobs data in focus - FXStreet",
+      "source": "FXStreet",
       "category": "CENTRAL BANKS",
-      "currency": "NZD",
+      "currency": "CAD",
       "dir": "BULLISH",
       "impact": "HIGH",
       "currencyImpacts": [
         {
-          "code": "NZD",
+          "code": "CAD",
           "dir": "BULLISH"
         }
       ],
-      "publishedAt": "Tue, 22 Nov 2022 08:00:00 GMT",
-      "summaryEn": "Comprehensive institutional macro report regarding NZD (Reuters): New Zealand delivers record rate hike, flags 2023 recession - Reuters. Institutional wire coverage from Reuters highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across NZD currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings. This development carries direct implications for NZD front-end rate expectations, cross-border fixed-income flows, and institutional FX positioning across G8 crosses.",
+      "publishedAt": "Fri, 27 Nov 2026 08:00:00 GMT",
+      "summaryEn": "Comprehensive institutional macro report regarding CAD (FXStreet): Canadian Dollar draws support from BoC rate hike bets, jobs data in focus - FXStreet. Institutional wire coverage from FXStreet highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across CAD currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings. This development carries direct implications for CAD front-end rate expectations, cross-border fixed-income flows, and institutional FX positioning across G8 crosses.",
       "fullArticleText": "",
       "keyTakeaways": [
-        "Primary Release & Institutional Headline (Reuters): New Zealand delivers record rate hike, flags 2023 recession - Reuters.",
-        "Detailed Fact Pattern & Full Release Context: Institutional wire coverage from Reuters highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across NZD currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings.",
-        "Monetary Policy & Yield Curve Transmission (NZD BULLISH): Directly shapes front-end OIS swap pricing, 2Y–10Y sovereign yield spreads, and real inflation-adjusted carry attractiveness for NZD.",
-        "Cross-Asset & Capital Flow Mechanics: Institutional asset managers and macro hedge funds use this catalyst to calibrate gross exposure and relative-value spreads between NZD and opposing G8 currencies.",
-        "Desk Execution & Invalidation Playbook: Favor pairing NZD (BULLISH) against divergent G8 peers on the fundamental strength ladder while monitoring upcoming CPI, labor, and central bank speaker remarks for confirmation."
+        "Primary Release & Institutional Headline (FXStreet): Canadian Dollar draws support from BoC rate hike bets, jobs data in focus - FXStreet.",
+        "Detailed Fact Pattern & Full Release Context: Institutional wire coverage from FXStreet highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across CAD currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings.",
+        "Monetary Policy & Yield Curve Transmission (CAD BULLISH): Directly shapes front-end OIS swap pricing, 2Y–10Y sovereign yield spreads, and real inflation-adjusted carry attractiveness for CAD.",
+        "Cross-Asset & Capital Flow Mechanics: Institutional asset managers and macro hedge funds use this catalyst to calibrate gross exposure and relative-value spreads between CAD and opposing G8 currencies.",
+        "Desk Execution & Invalidation Playbook: Favor pairing CAD (BULLISH) against divergent G8 peers on the fundamental strength ladder while monitoring upcoming CPI, labor, and central bank speaker remarks for confirmation."
       ],
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOYlNyTnM1RzNCVHE5ekhaNmY1WUhUODdoS3NoOUxkZ0hnZWtFNWpsMU4wa0c4aGVlVTBVVGdUaXdXVmQxd1NUNHdOTzh5V25jNDNRQldkVXFUVzVzSGIxYWg5U0JiU0RCZWc3ODA2VGM5UENMWE9wWkFSeGpHbkxWMDVycGxoYVhNWURLY19PVTMzVWxEMnZzOHVZZ2stQU5rTEJMcGJXOVFxWklmaDR0UDdqZVNwbnNnZ0swTA?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNbjRWQUZvX2RMQWFiQjJVODA4aVVKZ0tCSjFmcnBFNjgtNzBCRXdFeDVUNUFCTFhOVXVzS2xObkdMYlRld29BR0JGUHpqclM4bWtSdUZBTXIybkpmNW5sRlB5RGJFMXUzREk0eGZkLVBwRjFVMUp1RDVtRzhvdzAySkUxbXFaTzI1eUFCNlNJTXFUenowOGxaY3k0NlhPZnZhYkhOVlN2ZlBxTTlLUWRxMUpDVFpsUQ?oc=5"
     },
     {
-      "title": "Orr Says RBNZ Still Needs to Truly Anchor Inflation Expectations - Bloomberg.com",
-      "source": "Bloomberg.com",
+      "title": "Canadian Dollar trades cautiously against US Dollar ahead of US-Canada employment data | FXStreet - شبكة تواصل الإخبارية",
+      "source": "شبكة تواصل الإخبارية",
       "category": "CENTRAL BANKS",
-      "currency": "NZD",
+      "currency": "CAD",
       "dir": "BULLISH",
       "impact": "HIGH",
       "currencyImpacts": [
         {
-          "code": "NZD",
+          "code": "CAD",
           "dir": "BULLISH"
         }
       ],
-      "publishedAt": "Thu, 15 Feb 2024 08:00:00 GMT",
-      "summaryEn": "Comprehensive institutional macro report regarding NZD (Bloomberg.com): Orr Says RBNZ Still Needs to Truly Anchor Inflation Expectations - Bloomberg.com. Institutional wire coverage from Bloomberg.com highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across NZD currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings. This development carries direct implications for NZD front-end rate expectations, cross-border fixed-income flows, and institutional FX positioning across G8 crosses.",
+      "publishedAt": "Fri, 04 Dec 2026 03:32:19 GMT",
+      "summaryEn": "Comprehensive institutional macro report regarding CAD (شبكة تواصل الإخبارية): Canadian Dollar trades cautiously against US Dollar ahead of US-Canada employment data | FXStreet - شبكة تواصل الإخبارية. Institutional wire coverage from شبكة تواصل الإخبارية highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across CAD currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings. This development carries direct implications for CAD front-end rate expectations, cross-border fixed-income flows, and institutional FX positioning across G8 crosses.",
       "fullArticleText": "",
       "keyTakeaways": [
-        "Primary Release & Institutional Headline (Bloomberg.com): Orr Says RBNZ Still Needs to Truly Anchor Inflation Expectations - Bloomberg.com.",
-        "Detailed Fact Pattern & Full Release Context: Institutional wire coverage from Bloomberg.com highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across NZD currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings.",
-        "Monetary Policy & Yield Curve Transmission (NZD BULLISH): Directly shapes front-end OIS swap pricing, 2Y–10Y sovereign yield spreads, and real inflation-adjusted carry attractiveness for NZD.",
-        "Cross-Asset & Capital Flow Mechanics: Institutional asset managers and macro hedge funds use this catalyst to calibrate gross exposure and relative-value spreads between NZD and opposing G8 currencies.",
-        "Desk Execution & Invalidation Playbook: Favor pairing NZD (BULLISH) against divergent G8 peers on the fundamental strength ladder while monitoring upcoming CPI, labor, and central bank speaker remarks for confirmation."
+        "Primary Release & Institutional Headline (شبكة تواصل الإخبارية): Canadian Dollar trades cautiously against US Dollar ahead of US-Canada employment data | FXStreet - شبكة تواصل الإخبارية.",
+        "Detailed Fact Pattern & Full Release Context: Institutional wire coverage from شبكة تواصل الإخبارية highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across CAD currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings.",
+        "Monetary Policy & Yield Curve Transmission (CAD BULLISH): Directly shapes front-end OIS swap pricing, 2Y–10Y sovereign yield spreads, and real inflation-adjusted carry attractiveness for CAD.",
+        "Cross-Asset & Capital Flow Mechanics: Institutional asset managers and macro hedge funds use this catalyst to calibrate gross exposure and relative-value spreads between CAD and opposing G8 currencies.",
+        "Desk Execution & Invalidation Playbook: Favor pairing CAD (BULLISH) against divergent G8 peers on the fundamental strength ladder while monitoring upcoming CPI, labor, and central bank speaker remarks for confirmation."
       ],
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNLVhmNGtZNnNEeFdINTNQRWg3UGtZdHYtd3E0UGZyWWFsU2pMV1JLMWdET3hGV0p6c3FjUVRWRl9fRlhtd3h1Y0RNaGFYVmU4bFN3NkdtQUlDX1NtVkJqY3RIUWVqTFVaNE91M3dpdjhYTDdST1c4eFB2azR6RXFvSnEyUHBva2xFYTJNVjBVamxDVUotWURQUkJZWkVYanBNMlFhbVNrY3MxaDlQQ24xckpQTVI2QQ?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFB5bmd3Yl9BZDJjNmRVVkExQ3ZTR1g3WTlWVzltdXhlbUVTRldWajFDeFhmUURTNWRTZVY4Z0xUYkNLb3cwal80bTMzRUlxVmFIN3Vn?oc=5"
     },
     {
-      "title": "Is NZ's inflation dragon back? Why today's OCR decision matters - 1News",
-      "source": "1News",
+      "title": "Canadian Dollar flattens against US Dollar ahead of ADP Employment Change data - tmgm.com",
+      "source": "tmgm.com",
       "category": "CENTRAL BANKS",
-      "currency": "NZD",
+      "currency": "CAD",
       "dir": "BULLISH",
       "impact": "HIGH",
       "currencyImpacts": [
         {
-          "code": "NZD",
+          "code": "CAD",
           "dir": "BULLISH"
         }
       ],
-      "publishedAt": "Wed, 18 Feb 2026 08:00:00 GMT",
-      "summaryEn": "Comprehensive institutional macro report regarding NZD (1News): Is NZ's inflation dragon back? Why today's OCR decision matters - 1News. Institutional wire coverage from 1News highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across NZD currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings. This development carries direct implications for NZD front-end rate expectations, cross-border fixed-income flows, and institutional FX positioning across G8 crosses.",
+      "publishedAt": "Wed, 02 Dec 2026 08:00:00 GMT",
+      "summaryEn": "Comprehensive institutional macro report regarding CAD (tmgm.com): Canadian Dollar flattens against US Dollar ahead of ADP Employment Change data - tmgm.com. Institutional wire coverage from tmgm.com highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across CAD currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings. This development carries direct implications for CAD front-end rate expectations, cross-border fixed-income flows, and institutional FX positioning across G8 crosses.",
       "fullArticleText": "",
       "keyTakeaways": [
-        "Primary Release & Institutional Headline (1News): Is NZ's inflation dragon back? Why today's OCR decision matters - 1News.",
-        "Detailed Fact Pattern & Full Release Context: Institutional wire coverage from 1News highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across NZD currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings.",
-        "Monetary Policy & Yield Curve Transmission (NZD BULLISH): Directly shapes front-end OIS swap pricing, 2Y–10Y sovereign yield spreads, and real inflation-adjusted carry attractiveness for NZD.",
-        "Cross-Asset & Capital Flow Mechanics: Institutional asset managers and macro hedge funds use this catalyst to calibrate gross exposure and relative-value spreads between NZD and opposing G8 currencies.",
-        "Desk Execution & Invalidation Playbook: Favor pairing NZD (BULLISH) against divergent G8 peers on the fundamental strength ladder while monitoring upcoming CPI, labor, and central bank speaker remarks for confirmation."
+        "Primary Release & Institutional Headline (tmgm.com): Canadian Dollar flattens against US Dollar ahead of ADP Employment Change data - tmgm.com.",
+        "Detailed Fact Pattern & Full Release Context: Institutional wire coverage from tmgm.com highlights shifting monetary policy expectations, front-end OIS rate repricing, and sovereign yield curve adjustments across CAD currency pairs. Market participants are closely evaluating how incoming inflation, wage growth, and real activity releases alter the central bank reaction function over the next two policy meetings.",
+        "Monetary Policy & Yield Curve Transmission (CAD BULLISH): Directly shapes front-end OIS swap pricing, 2Y–10Y sovereign yield spreads, and real inflation-adjusted carry attractiveness for CAD.",
+        "Cross-Asset & Capital Flow Mechanics: Institutional asset managers and macro hedge funds use this catalyst to calibrate gross exposure and relative-value spreads between CAD and opposing G8 currencies.",
+        "Desk Execution & Invalidation Playbook: Favor pairing CAD (BULLISH) against divergent G8 peers on the fundamental strength ladder while monitoring upcoming CPI, labor, and central bank speaker remarks for confirmation."
       ],
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxONkk3dFFIdVdCbUs2TkxMVUlWMUl2Mnhrb3IzR0tweXZFV0t6VXdsb3hCT3dIUExLblZYeGNoUFNnVE1jdGJrUGZobk9zRG5remo0SVJmUjlTLVRQR21WeWNVbVVSWEgxT0JLa2tyM3Z1YlJFemJram8wWGMzWlYyMm1vRzloNE9jTUVZMEdlLXRrTmM1U05xdURjUWY?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQVnFhMDhoTTlnU1RiUGR1dG90MFRybmlrNnhCbWp1R3F1Zk93VnQ3QXB2eFJiWnlnZm1acmxYamlyMzQ0ZjEzWi0zVGp4QTdyT0R4WFktRFBBUEE1OTRWVmhoY0tmbXlfbTktUTBOdmtaYUJlSThnN0l2WkRONURIMmJzdG15ZVlVcDZPYklPVjRnblI4T2tzdDVJdjJlNjNUU045YUZGeVNTN29GZzhuaUJfNm45aFB4WmF2ZWFsY2ZSX1Q1NmgyUUc3WVBpdEFHWi1fM3JRRUpBbURR?oc=5"
     }
   ],
   "economicCalendar": {
@@ -885,7 +965,7 @@
     "windowEnd": "2027-01-15",
     "events": [
       {
-        "id": "ev_3402824882300399298",
+        "id": "ev_1042612905569366534",
         "date": "2026-12-13",
         "dayLabel": "Sun, Dec 13, 2026",
         "time": "9:30pm",
@@ -895,11 +975,18 @@
         "pillar": "GROWTH",
         "impact": "LOW",
         "title": "BusinessNZ Services Index",
-        "actual": "",
+        "actual": "51.7",
         "forecast": "",
         "previous": "51.7",
         "source": "Forex Factory Official Feed",
         "history": [
+          {
+            "date": "Sun, Dec 13, 2026",
+            "actual": "51.7",
+            "forecast": "—",
+            "previous": "51.7",
+            "surprise": "INLINE"
+          },
           {
             "date": "Prior Official Release",
             "actual": "51.7",
@@ -910,7 +997,7 @@
         ]
       },
       {
-        "id": "ev_1923232485787217748",
+        "id": "ev_8922837313560341206",
         "date": "2026-12-13",
         "dayLabel": "Sun, Dec 13, 2026",
         "time": "11:50pm",
@@ -920,11 +1007,18 @@
         "pillar": "GROWTH",
         "impact": "LOW",
         "title": "Tankan Manufacturing Index",
-        "actual": "",
+        "actual": "24",
         "forecast": "26",
         "previous": "24",
         "source": "Forex Factory Official Feed",
         "history": [
+          {
+            "date": "Sun, Dec 13, 2026",
+            "actual": "24",
+            "forecast": "26",
+            "previous": "24",
+            "surprise": "MISS"
+          },
           {
             "date": "Prior Official Release",
             "actual": "24",
@@ -935,7 +1029,7 @@
         ]
       },
       {
-        "id": "ev_2609831603157966326",
+        "id": "ev_5456629306541264771",
         "date": "2026-12-13",
         "dayLabel": "Sun, Dec 13, 2026",
         "time": "11:50pm",
@@ -945,11 +1039,18 @@
         "pillar": "GROWTH",
         "impact": "LOW",
         "title": "Tankan Non-Manufacturing Index",
-        "actual": "",
+        "actual": "35",
         "forecast": "35",
         "previous": "35",
         "source": "Forex Factory Official Feed",
         "history": [
+          {
+            "date": "Sun, Dec 13, 2026",
+            "actual": "35",
+            "forecast": "35",
+            "previous": "35",
+            "surprise": "INLINE"
+          },
           {
             "date": "Prior Official Release",
             "actual": "35",
@@ -960,7 +1061,7 @@
         ]
       },
       {
-        "id": "ev_5457478726852117903",
+        "id": "ev_3536420302510293133",
         "date": "2026-12-14",
         "dayLabel": "Mon, Dec 14, 2026",
         "time": "12:01am",
@@ -970,11 +1071,18 @@
         "pillar": "CENTRAL BANK",
         "impact": "LOW",
         "title": "Rightmove HPI m/m",
-        "actual": "",
+        "actual": "-1.8%",
         "forecast": "",
         "previous": "-1.8%",
         "source": "Forex Factory Official Feed",
         "history": [
+          {
+            "date": "Mon, Dec 14, 2026",
+            "actual": "-1.8%",
+            "forecast": "—",
+            "previous": "-1.8%",
+            "surprise": "INLINE"
+          },
           {
             "date": "Prior Official Release",
             "actual": "-1.8%",
@@ -985,7 +1093,7 @@
         ]
       },
       {
-        "id": "ev_6728295479494450792",
+        "id": "ev_3237389937174537697",
         "date": "2026-12-14",
         "dayLabel": "Mon, Dec 14, 2026",
         "time": "4:30am",
@@ -995,11 +1103,18 @@
         "pillar": "GROWTH",
         "impact": "LOW",
         "title": "Revised Industrial Production m/m",
-        "actual": "",
+        "actual": "-1.6%",
         "forecast": "-1.6%",
         "previous": "-1.6%",
         "source": "Forex Factory Official Feed",
         "history": [
+          {
+            "date": "Mon, Dec 14, 2026",
+            "actual": "-1.6%",
+            "forecast": "-1.6%",
+            "previous": "-1.6%",
+            "surprise": "INLINE"
+          },
           {
             "date": "Prior Official Release",
             "actual": "-1.6%",
@@ -1010,7 +1125,7 @@
         ]
       },
       {
-        "id": "ev_8007317796841528783",
+        "id": "ev_4964725858202357380",
         "date": "2026-12-14",
         "dayLabel": "Mon, Dec 14, 2026",
         "time": "8:00am",
@@ -1020,11 +1135,18 @@
         "pillar": "CENTRAL BANK",
         "impact": "LOW",
         "title": "SECO Consumer Climate",
-        "actual": "",
+        "actual": "-45",
         "forecast": "-40",
         "previous": "-45",
         "source": "Forex Factory Official Feed",
         "history": [
+          {
+            "date": "Mon, Dec 14, 2026",
+            "actual": "-45",
+            "forecast": "-40",
+            "previous": "-45",
+            "surprise": "MISS"
+          },
           {
             "date": "Jan 31, 2027",
             "actual": "-36.0",
@@ -1112,7 +1234,7 @@
         ]
       },
       {
-        "id": "ev_463747289410796428",
+        "id": "ev_4265728448301187508",
         "date": "2026-12-14",
         "dayLabel": "Mon, Dec 14, 2026",
         "time": "1:30pm",
@@ -1122,11 +1244,18 @@
         "pillar": "INFLATION",
         "impact": "HIGH",
         "title": "CPI m/m",
-        "actual": "",
+        "actual": "0.2%",
         "forecast": "-0.4%",
         "previous": "0.2%",
         "source": "Forex Factory Official Feed",
         "history": [
+          {
+            "date": "Mon, Dec 14, 2026",
+            "actual": "0.2%",
+            "forecast": "-0.4%",
+            "previous": "0.2%",
+            "surprise": "BEAT"
+          },
           {
             "date": "Prior Official Release",
             "actual": "0.2%",
@@ -1137,7 +1266,7 @@
         ]
       },
       {
-        "id": "ev_5047035476710889069",
+        "id": "ev_5873641845067085080",
         "date": "2026-12-14",
         "dayLabel": "Mon, Dec 14, 2026",
         "time": "1:30pm",
@@ -1147,11 +1276,18 @@
         "pillar": "INFLATION",
         "impact": "HIGH",
         "title": "Median CPI y/y",
-        "actual": "",
+        "actual": "2.0%",
         "forecast": "2.1%",
         "previous": "2.0%",
         "source": "Forex Factory Official Feed",
         "history": [
+          {
+            "date": "Mon, Dec 14, 2026",
+            "actual": "2.0%",
+            "forecast": "2.1%",
+            "previous": "2.0%",
+            "surprise": "MISS"
+          },
           {
             "date": "Prior Official Release",
             "actual": "2.0%",
@@ -1162,7 +1298,7 @@
         ]
       },
       {
-        "id": "ev_1884289860282805714",
+        "id": "ev_4904818151317849118",
         "date": "2026-12-14",
         "dayLabel": "Mon, Dec 14, 2026",
         "time": "1:30pm",
@@ -1172,11 +1308,18 @@
         "pillar": "INFLATION",
         "impact": "HIGH",
         "title": "Trimmed CPI y/y",
-        "actual": "",
+        "actual": "1.8%",
         "forecast": "1.9%",
         "previous": "1.8%",
         "source": "Forex Factory Official Feed",
         "history": [
+          {
+            "date": "Mon, Dec 14, 2026",
+            "actual": "1.8%",
+            "forecast": "1.9%",
+            "previous": "1.8%",
+            "surprise": "MISS"
+          },
           {
             "date": "Prior Official Release",
             "actual": "1.8%",
@@ -1187,7 +1330,7 @@
         ]
       },
       {
-        "id": "ev_1269462499746868133",
+        "id": "ev_768316138468097933",
         "date": "2026-12-14",
         "dayLabel": "Mon, Dec 14, 2026",
         "time": "1:30pm",
@@ -1197,11 +1340,18 @@
         "pillar": "INFLATION",
         "impact": "LOW",
         "title": "Core CPI m/m",
-        "actual": "",
+        "actual": "0.4%",
         "forecast": "",
         "previous": "0.4%",
         "source": "Forex Factory Official Feed",
         "history": [
+          {
+            "date": "Mon, Dec 14, 2026",
+            "actual": "0.4%",
+            "forecast": "—",
+            "previous": "0.4%",
+            "surprise": "INLINE"
+          },
           {
             "date": "Prior Official Release",
             "actual": "0.4%",
@@ -1212,7 +1362,7 @@
         ]
       },
       {
-        "id": "ev_1418055529938112957",
+        "id": "ev_640075714693100194",
         "date": "2026-12-14",
         "dayLabel": "Mon, Dec 14, 2026",
         "time": "1:30pm",
@@ -1222,11 +1372,18 @@
         "pillar": "GROWTH",
         "impact": "LOW",
         "title": "Manufacturing Sales m/m",
-        "actual": "",
+        "actual": "0.0%",
         "forecast": "2.0%",
         "previous": "0.0%",
         "source": "Forex Factory Official Feed",
         "history": [
+          {
+            "date": "Mon, Dec 14, 2026",
+            "actual": "0.0%",
+            "forecast": "2.0%",
+            "previous": "0.0%",
+            "surprise": "MISS"
+          },
           {
             "date": "Prior Official Release",
             "actual": "0.0%",
@@ -1237,7 +1394,7 @@
         ]
       },
       {
-        "id": "ev_1957251261600102192",
+        "id": "ev_5808153636202171988",
         "date": "2026-12-14",
         "dayLabel": "Mon, Dec 14, 2026",
         "time": "1:30pm",
@@ -1254,7 +1411,7 @@
         "history": []
       },
       {
-        "id": "ev_599300260697227883",
+        "id": "ev_3120431268404348104",
         "date": "2026-12-14",
         "dayLabel": "Mon, Dec 14, 2026",
         "time": "2:30pm",
@@ -1264,11 +1421,18 @@
         "pillar": "CENTRAL BANK",
         "impact": "LOW",
         "title": "CB Leading Index m/m",
-        "actual": "",
+        "actual": "-0.1%",
         "forecast": "",
         "previous": "-0.1%",
         "source": "Forex Factory Official Feed",
         "history": [
+          {
+            "date": "Mon, Dec 14, 2026",
+            "actual": "-0.1%",
+            "forecast": "—",
+            "previous": "-0.1%",
+            "surprise": "INLINE"
+          },
           {
             "date": "Prior Official Release",
             "actual": "-0.1%",
@@ -1279,7 +1443,7 @@
         ]
       },
       {
-        "id": "ev_2555551297864619757",
+        "id": "ev_3576654861571672468",
         "date": "2026-12-14",
         "dayLabel": "Mon, Dec 14, 2026",
         "time": "10:30pm",
@@ -1296,7 +1460,7 @@
         "history": []
       },
       {
-        "id": "ev_6352502000822486623",
+        "id": "ev_7021738456831594361",
         "date": "2026-12-14",
         "dayLabel": "Mon, Dec 14, 2026",
         "time": "11:30pm",
@@ -1306,11 +1470,18 @@
         "pillar": "GROWTH",
         "impact": "LOW",
         "title": "Westpac Consumer Sentiment",
-        "actual": "",
+        "actual": "-2.7%",
         "forecast": "",
         "previous": "-2.7%",
         "source": "Forex Factory Official Feed",
         "history": [
+          {
+            "date": "Mon, Dec 14, 2026",
+            "actual": "-2.7%",
+            "forecast": "—",
+            "previous": "-2.7%",
+            "surprise": "INLINE"
+          },
           {
             "date": "Prior Official Release",
             "actual": "-2.7%",
@@ -1321,7 +1492,7 @@
         ]
       },
       {
-        "id": "ev_9114427737580847679",
+        "id": "ev_1243073630637191615",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "7:00am",
@@ -1331,11 +1502,18 @@
         "pillar": "INFLATION",
         "impact": "LOW",
         "title": "German WPI m/m",
-        "actual": "",
+        "actual": "0.4%",
         "forecast": "0.5%",
         "previous": "0.4%",
         "source": "Forex Factory Official Feed",
         "history": [
+          {
+            "date": "Tue, Dec 15, 2026",
+            "actual": "0.4%",
+            "forecast": "0.5%",
+            "previous": "0.4%",
+            "surprise": "MISS"
+          },
           {
             "date": "Nov 15, 2026",
             "actual": "0.40%",
@@ -1423,7 +1601,7 @@
         ]
       },
       {
-        "id": "ev_4741640663482030202",
+        "id": "ev_5710456280350174917",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "7:00am",
@@ -1433,11 +1611,18 @@
         "pillar": "LABOR",
         "impact": "HIGH",
         "title": "Unemployment Rate",
-        "actual": "",
+        "actual": "4.6%",
         "forecast": "4.6%",
         "previous": "4.6%",
         "source": "Forex Factory Official Feed",
         "history": [
+          {
+            "date": "Tue, Dec 15, 2026",
+            "actual": "4.6%",
+            "forecast": "4.6%",
+            "previous": "4.6%",
+            "surprise": "INLINE"
+          },
           {
             "date": "Nov 15, 2026",
             "actual": "4.60%",
@@ -1525,7 +1710,7 @@
         ]
       },
       {
-        "id": "ev_6462440515267105067",
+        "id": "ev_4427592965806432584",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "7:00am",
@@ -1535,11 +1720,18 @@
         "pillar": "LABOR",
         "impact": "MEDIUM",
         "title": "Average Earnings Index 3m/y",
-        "actual": "",
+        "actual": "3.6%",
         "forecast": "3.4%",
         "previous": "3.6%",
         "source": "Forex Factory Official Feed",
         "history": [
+          {
+            "date": "Tue, Dec 15, 2026",
+            "actual": "3.6%",
+            "forecast": "3.4%",
+            "previous": "3.6%",
+            "surprise": "BEAT"
+          },
           {
             "date": "Jan 17, 2027",
             "actual": "4.80%",
@@ -1627,7 +1819,7 @@
         ]
       },
       {
-        "id": "ev_591164413911619247",
+        "id": "ev_7815225428884862262",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "7:00am",
@@ -1637,11 +1829,18 @@
         "pillar": "LABOR",
         "impact": "LOW",
         "title": "Claimant Count Change",
-        "actual": "",
+        "actual": "33.2K",
         "forecast": "25.3K",
         "previous": "33.2K",
         "source": "Forex Factory Official Feed",
         "history": [
+          {
+            "date": "Tue, Dec 15, 2026",
+            "actual": "33.2K",
+            "forecast": "25.3K",
+            "previous": "33.2K",
+            "surprise": "BEAT"
+          },
           {
             "date": "Jan 17, 2027",
             "actual": "21K",
@@ -1729,7 +1928,7 @@
         ]
       },
       {
-        "id": "ev_1880451301997885254",
+        "id": "ev_5233827105862802784",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "7:00am",
@@ -1739,11 +1938,18 @@
         "pillar": "LABOR",
         "impact": "LOW",
         "title": "HMRC Payrolls Change",
-        "actual": "",
+        "actual": "-34K",
         "forecast": "-10K",
         "previous": "-34K",
         "source": "Forex Factory Official Feed",
         "history": [
+          {
+            "date": "Tue, Dec 15, 2026",
+            "actual": "-34K",
+            "forecast": "-10K",
+            "previous": "-34K",
+            "surprise": "MISS"
+          },
           {
             "date": "Nov 15, 2026",
             "actual": "-34K",
@@ -1831,7 +2037,7 @@
         ]
       },
       {
-        "id": "ev_7540595524338050212",
+        "id": "ev_7666915786165541199",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "7:30am",
@@ -1841,11 +2047,18 @@
         "pillar": "INFLATION",
         "impact": "LOW",
         "title": "PPI m/m",
-        "actual": "",
+        "actual": "0.9%",
         "forecast": "0.4%",
         "previous": "0.9%",
         "source": "Forex Factory Official Feed",
         "history": [
+          {
+            "date": "Tue, Dec 15, 2026",
+            "actual": "0.9%",
+            "forecast": "0.4%",
+            "previous": "0.9%",
+            "surprise": "BEAT"
+          },
           {
             "date": "Nov 15, 2026",
             "actual": "0.90%",
@@ -1933,7 +2146,7 @@
         ]
       },
       {
-        "id": "ev_5800039411597772074",
+        "id": "ev_3416076938714030384",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "10:00am",
@@ -1943,11 +2156,18 @@
         "pillar": "GROWTH",
         "impact": "LOW",
         "title": "Industrial Production m/m",
-        "actual": "",
+        "actual": "0.2%",
         "forecast": "-0.1%",
         "previous": "0.2%",
         "source": "Forex Factory Official Feed",
         "history": [
+          {
+            "date": "Tue, Dec 15, 2026",
+            "actual": "0.2%",
+            "forecast": "-0.1%",
+            "previous": "0.2%",
+            "surprise": "BEAT"
+          },
           {
             "date": "Nov 15, 2026",
             "actual": "0.20%",
@@ -2035,7 +2255,7 @@
         ]
       },
       {
-        "id": "ev_487367998011498945",
+        "id": "ev_5761590741711256768",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "10:00am",
@@ -2045,11 +2265,18 @@
         "pillar": "GROWTH",
         "impact": "LOW",
         "title": "German ZEW Economic Sentiment",
-        "actual": "",
+        "actual": "35.6",
         "forecast": "31.5",
         "previous": "35.6",
         "source": "Forex Factory Official Feed",
         "history": [
+          {
+            "date": "Tue, Dec 15, 2026",
+            "actual": "35.6",
+            "forecast": "31.5",
+            "previous": "35.6",
+            "surprise": "BEAT"
+          },
           {
             "date": "Jan 17, 2027",
             "actual": "13.2",
@@ -2137,7 +2364,7 @@
         ]
       },
       {
-        "id": "ev_9004998298520601003",
+        "id": "ev_6937534258624781641",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "10:00am",
@@ -2147,11 +2374,18 @@
         "pillar": "GROWTH",
         "impact": "LOW",
         "title": "ZEW Economic Sentiment",
-        "actual": "",
+        "actual": "26.5",
         "forecast": "23.3",
         "previous": "26.5",
         "source": "Forex Factory Official Feed",
         "history": [
+          {
+            "date": "Tue, Dec 15, 2026",
+            "actual": "26.5",
+            "forecast": "23.3",
+            "previous": "26.5",
+            "surprise": "BEAT"
+          },
           {
             "date": "Nov 15, 2026",
             "actual": "26.5",
@@ -2239,7 +2473,7 @@
         ]
       },
       {
-        "id": "ev_2851361875199177089",
+        "id": "ev_6415245544345229032",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "12:00pm",
@@ -2341,7 +2575,7 @@
         ]
       },
       {
-        "id": "ev_3567086322354061603",
+        "id": "ev_6213585618782214395",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "1:15pm",
@@ -2351,11 +2585,18 @@
         "pillar": "GROWTH",
         "impact": "LOW",
         "title": "Housing Starts",
-        "actual": "",
+        "actual": "245K",
         "forecast": "248K",
         "previous": "245K",
         "source": "Forex Factory Official Feed",
         "history": [
+          {
+            "date": "Tue, Dec 15, 2026",
+            "actual": "245K",
+            "forecast": "248K",
+            "previous": "245K",
+            "surprise": "MISS"
+          },
           {
             "date": "Nov 15, 2026",
             "actual": "245K",
@@ -2443,7 +2684,7 @@
         ]
       },
       {
-        "id": "ev_19338138417504530",
+        "id": "ev_8778293570094330188",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "1:15pm",
@@ -2453,11 +2694,18 @@
         "pillar": "LABOR",
         "impact": "LOW",
         "title": "ADP Weekly Employment Change",
-        "actual": "",
+        "actual": "9.0K",
         "forecast": "",
         "previous": "9.0K",
         "source": "Forex Factory Official Feed",
         "history": [
+          {
+            "date": "Tue, Dec 15, 2026",
+            "actual": "9.0K",
+            "forecast": "—",
+            "previous": "9.0K",
+            "surprise": "INLINE"
+          },
           {
             "date": "Nov 15, 2026",
             "actual": "9.00K",
@@ -2545,7 +2793,7 @@
         ]
       },
       {
-        "id": "ev_458322808845605473",
+        "id": "ev_7191971392006600356",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "1:30pm",
@@ -2555,11 +2803,18 @@
         "pillar": "GROWTH",
         "impact": "LOW",
         "title": "Wholesale Sales m/m",
-        "actual": "",
+        "actual": "0.7%",
         "forecast": "-1.7%",
         "previous": "0.7%",
         "source": "Forex Factory Official Feed",
         "history": [
+          {
+            "date": "Tue, Dec 15, 2026",
+            "actual": "0.7%",
+            "forecast": "-1.7%",
+            "previous": "0.7%",
+            "surprise": "BEAT"
+          },
           {
             "date": "Nov 15, 2026",
             "actual": "0.70%",
@@ -2647,7 +2902,7 @@
         ]
       },
       {
-        "id": "ev_3224936806030858418",
+        "id": "ev_718406410685059262",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "1:30pm",
@@ -2657,11 +2912,18 @@
         "pillar": "INFLATION",
         "impact": "HIGH",
         "title": "Core PPI m/m",
-        "actual": "",
+        "actual": "0.3%",
         "forecast": "0.2%",
         "previous": "0.3%",
         "source": "Forex Factory Official Feed",
         "history": [
+          {
+            "date": "Tue, Dec 15, 2026",
+            "actual": "0.3%",
+            "forecast": "0.2%",
+            "previous": "0.3%",
+            "surprise": "BEAT"
+          },
           {
             "date": "Nov 15, 2026",
             "actual": "0.30%",
@@ -2749,7 +3011,7 @@
         ]
       },
       {
-        "id": "ev_8518432182449881269",
+        "id": "ev_355806742495127924",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "1:30pm",
@@ -2759,11 +3021,18 @@
         "pillar": "INFLATION",
         "impact": "HIGH",
         "title": "PPI m/m",
-        "actual": "",
+        "actual": "0.3%",
         "forecast": "-0.1%",
         "previous": "0.3%",
         "source": "Forex Factory Official Feed",
         "history": [
+          {
+            "date": "Tue, Dec 15, 2026",
+            "actual": "0.3%",
+            "forecast": "-0.1%",
+            "previous": "0.3%",
+            "surprise": "BEAT"
+          },
           {
             "date": "Nov 15, 2026",
             "actual": "0.30%",
@@ -2851,7 +3120,7 @@
         ]
       },
       {
-        "id": "ev_2404361493053182632",
+        "id": "ev_8912518753243781041",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "1:30pm",
@@ -2861,11 +3130,18 @@
         "pillar": "GROWTH",
         "impact": "LOW",
         "title": "Empire State Manufacturing Index",
-        "actual": "",
+        "actual": "7.8",
         "forecast": "10.4",
         "previous": "7.8",
         "source": "Forex Factory Official Feed",
         "history": [
+          {
+            "date": "Tue, Dec 15, 2026",
+            "actual": "7.8",
+            "forecast": "10.4",
+            "previous": "7.8",
+            "surprise": "MISS"
+          },
           {
             "date": "Nov 15, 2026",
             "actual": "7.8",
@@ -2953,7 +3229,7 @@
         ]
       },
       {
-        "id": "ev_1890632827574664518",
+        "id": "ev_6417793707295595963",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "2:13pm",
@@ -2963,11 +3239,18 @@
         "pillar": "INFLATION",
         "impact": "LOW",
         "title": "GDT Price Index",
-        "actual": "",
+        "actual": "-3.6%",
         "forecast": "",
         "previous": "-3.6%",
         "source": "Forex Factory Official Feed",
         "history": [
+          {
+            "date": "Tue, Dec 15, 2026",
+            "actual": "-3.6%",
+            "forecast": "—",
+            "previous": "-3.6%",
+            "surprise": "INLINE"
+          },
           {
             "date": "Nov 15, 2026",
             "actual": "-3.60%",
@@ -3055,7 +3338,7 @@
         ]
       },
       {
-        "id": "ev_4999661847919787485",
+        "id": "ev_625589147489579082",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "3:00pm",
@@ -3157,7 +3440,7 @@
         ]
       },
       {
-        "id": "ev_220548816666881235",
+        "id": "ev_8969487624415590069",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "6:15pm",
@@ -3259,7 +3542,7 @@
         ]
       },
       {
-        "id": "ev_8696434532928506813",
+        "id": "ev_6147637889226298560",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "7:20pm",
@@ -3361,7 +3644,7 @@
         ]
       },
       {
-        "id": "ev_6628176408016425779",
+        "id": "ev_2658132802423762777",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "8:00pm",
@@ -3371,11 +3654,18 @@
         "pillar": "GROWTH",
         "impact": "LOW",
         "title": "Westpac Consumer Sentiment",
-        "actual": "",
+        "actual": "89.5",
         "forecast": "",
         "previous": "89.5",
         "source": "Forex Factory Official Feed",
         "history": [
+          {
+            "date": "Tue, Dec 15, 2026",
+            "actual": "89.5",
+            "forecast": "—",
+            "previous": "89.5",
+            "surprise": "INLINE"
+          },
           {
             "date": "Nov 15, 2026",
             "actual": "89.5",
@@ -3463,7 +3753,7 @@
         ]
       },
       {
-        "id": "ev_1434040431141686653",
+        "id": "ev_6249096194480371706",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "9:00pm",
@@ -3473,11 +3763,18 @@
         "pillar": "CENTRAL BANK",
         "impact": "LOW",
         "title": "TIC Long-Term Purchases",
-        "actual": "",
+        "actual": "155.3B",
         "forecast": "164.2B",
         "previous": "155.3B",
         "source": "Forex Factory Official Feed",
         "history": [
+          {
+            "date": "Tue, Dec 15, 2026",
+            "actual": "155.3B",
+            "forecast": "164.2B",
+            "previous": "155.3B",
+            "surprise": "MISS"
+          },
           {
             "date": "Nov 15, 2026",
             "actual": "155.30B",
@@ -3565,7 +3862,7 @@
         ]
       },
       {
-        "id": "ev_7900098794450039537",
+        "id": "ev_1935787138113633198",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "9:30pm",
@@ -3667,7 +3964,7 @@
         ]
       },
       {
-        "id": "ev_6917130960168095934",
+        "id": "ev_8032438738764920662",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "9:45pm",
@@ -3677,11 +3974,18 @@
         "pillar": "GROWTH",
         "impact": "LOW",
         "title": "Current Account",
-        "actual": "",
+        "actual": "-1.67B",
         "forecast": "-9.14B",
         "previous": "-1.67B",
         "source": "Forex Factory Official Feed",
         "history": [
+          {
+            "date": "Tue, Dec 15, 2026",
+            "actual": "-1.67B",
+            "forecast": "-9.14B",
+            "previous": "-1.67B",
+            "surprise": "BEAT"
+          },
           {
             "date": "Nov 15, 2026",
             "actual": "-1.67B",
@@ -3769,7 +4073,7 @@
         ]
       },
       {
-        "id": "ev_6873201247442678247",
+        "id": "ev_3053829384185704160",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "10:00pm",
@@ -3779,11 +4083,18 @@
         "pillar": "GROWTH",
         "impact": "LOW",
         "title": "Flash Manufacturing PMI",
-        "actual": "",
+        "actual": "48.7",
         "forecast": "",
         "previous": "48.7",
         "source": "Forex Factory Official Feed",
         "history": [
+          {
+            "date": "Tue, Dec 15, 2026",
+            "actual": "48.7",
+            "forecast": "—",
+            "previous": "48.7",
+            "surprise": "INLINE"
+          },
           {
             "date": "Nov 15, 2026",
             "actual": "48.7",
@@ -3871,7 +4182,7 @@
         ]
       },
       {
-        "id": "ev_781386168374975925",
+        "id": "ev_1215381121312205769",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "10:00pm",
@@ -3881,11 +4192,18 @@
         "pillar": "GROWTH",
         "impact": "LOW",
         "title": "Flash Services PMI",
-        "actual": "",
+        "actual": "46.2",
         "forecast": "",
         "previous": "46.2",
         "source": "Forex Factory Official Feed",
         "history": [
+          {
+            "date": "Tue, Dec 15, 2026",
+            "actual": "46.2",
+            "forecast": "—",
+            "previous": "46.2",
+            "surprise": "INLINE"
+          },
           {
             "date": "Nov 15, 2026",
             "actual": "46.2",
@@ -3973,7 +4291,7 @@
         ]
       },
       {
-        "id": "ev_4941167470069017720",
+        "id": "ev_2790259691621997475",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "11:50pm",
@@ -3983,11 +4301,18 @@
         "pillar": "GROWTH",
         "impact": "LOW",
         "title": "Core Machinery Orders m/m",
-        "actual": "",
+        "actual": "-0.3%",
         "forecast": "1.6%",
         "previous": "-0.3%",
         "source": "Forex Factory Official Feed",
         "history": [
+          {
+            "date": "Tue, Dec 15, 2026",
+            "actual": "-0.3%",
+            "forecast": "1.6%",
+            "previous": "-0.3%",
+            "surprise": "MISS"
+          },
           {
             "date": "Nov 15, 2026",
             "actual": "-0.30%",
@@ -4075,7 +4400,7 @@
         ]
       },
       {
-        "id": "ev_8317493779003200243",
+        "id": "ev_8273150788519743254",
         "date": "2026-12-15",
         "dayLabel": "Tue, Dec 15, 2026",
         "time": "11:50pm",
@@ -4085,11 +4410,18 @@
         "pillar": "GROWTH",
         "impact": "LOW",
         "title": "Trade Balance",
-        "actual": "",
+        "actual": "-0.77T",
         "forecast": "-0.78T",
         "previous": "-0.77T",
         "source": "Forex Factory Official Feed",
         "history": [
+          {
+            "date": "Tue, Dec 15, 2026",
+            "actual": "-0.77T",
+            "forecast": "-0.78T",
+            "previous": "-0.77T",
+            "surprise": "BEAT"
+          },
           {
             "date": "Nov 15, 2026",
             "actual": "-0.77T",
@@ -4177,7 +4509,7 @@
         ]
       },
       {
-        "id": "ev_8903494017912975584",
+        "id": "ev_8337026411581669057",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "12:02am",
@@ -4187,11 +4519,18 @@
         "pillar": "CENTRAL BANK",
         "impact": "LOW",
         "title": "MI Leading Index m/m",
-        "actual": "",
+        "actual": "0.0%",
         "forecast": "",
         "previous": "0.0%",
         "source": "Forex Factory Official Feed",
         "history": [
+          {
+            "date": "Wed, Dec 16, 2026",
+            "actual": "0.0%",
+            "forecast": "—",
+            "previous": "0.0%",
+            "surprise": "INLINE"
+          },
           {
             "date": "Nov 15, 2026",
             "actual": "0.00%",
@@ -4279,7 +4618,7 @@
         ]
       },
       {
-        "id": "ev_1623108481927886367",
+        "id": "ev_8078041575020531051",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "12:30am",
@@ -4289,11 +4628,18 @@
         "pillar": "GROWTH",
         "impact": "LOW",
         "title": "Flash Manufacturing PMI",
-        "actual": "",
+        "actual": "53.7",
         "forecast": "53.5",
         "previous": "53.7",
         "source": "Forex Factory Official Feed",
         "history": [
+          {
+            "date": "Wed, Dec 16, 2026",
+            "actual": "53.7",
+            "forecast": "53.5",
+            "previous": "53.7",
+            "surprise": "BEAT"
+          },
           {
             "date": "Nov 16, 2026",
             "actual": "53.7",
@@ -4381,7 +4727,7 @@
         ]
       },
       {
-        "id": "ev_6586939448146695919",
+        "id": "ev_8954004198912180525",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "4:30am",
@@ -4391,11 +4737,18 @@
         "pillar": "CENTRAL BANK",
         "impact": "LOW",
         "title": "Tertiary Industry Activity m/m",
-        "actual": "",
+        "actual": "-0.5%",
         "forecast": "0.7%",
         "previous": "-0.5%",
         "source": "Forex Factory Official Feed",
         "history": [
+          {
+            "date": "Wed, Dec 16, 2026",
+            "actual": "-0.5%",
+            "forecast": "0.7%",
+            "previous": "-0.5%",
+            "surprise": "MISS"
+          },
           {
             "date": "Nov 16, 2026",
             "actual": "-0.50%",
@@ -4483,7 +4836,7 @@
         ]
       },
       {
-        "id": "ev_2394722216736740178",
+        "id": "ev_3566263152602427964",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "7:00am",
@@ -4493,11 +4846,18 @@
         "pillar": "INFLATION",
         "impact": "HIGH",
         "title": "CPI y/y",
-        "actual": "",
+        "actual": "3.6%",
         "forecast": "3.7%",
         "previous": "3.6%",
         "source": "Forex Factory Official Feed",
         "history": [
+          {
+            "date": "Wed, Dec 16, 2026",
+            "actual": "3.6%",
+            "forecast": "3.7%",
+            "previous": "3.6%",
+            "surprise": "MISS"
+          },
           {
             "date": "Nov 16, 2026",
             "actual": "3.60%",
@@ -4585,7 +4945,7 @@
         ]
       },
       {
-        "id": "ev_6318340964349101710",
+        "id": "ev_7462865694075161688",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "7:00am",
@@ -4595,11 +4955,18 @@
         "pillar": "INFLATION",
         "impact": "LOW",
         "title": "Core CPI y/y",
-        "actual": "",
+        "actual": "2.8%",
         "forecast": "2.9%",
         "previous": "2.8%",
         "source": "Forex Factory Official Feed",
         "history": [
+          {
+            "date": "Wed, Dec 16, 2026",
+            "actual": "2.8%",
+            "forecast": "2.9%",
+            "previous": "2.8%",
+            "surprise": "MISS"
+          },
           {
             "date": "Nov 16, 2026",
             "actual": "2.80%",
@@ -4687,7 +5054,7 @@
         ]
       },
       {
-        "id": "ev_7246277689922643176",
+        "id": "ev_4629796188905039129",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "7:00am",
@@ -4697,11 +5064,18 @@
         "pillar": "INFLATION",
         "impact": "LOW",
         "title": "PPI Input m/m",
-        "actual": "",
+        "actual": "2.2%",
         "forecast": "-0.5%",
         "previous": "2.2%",
         "source": "Forex Factory Official Feed",
         "history": [
+          {
+            "date": "Wed, Dec 16, 2026",
+            "actual": "2.2%",
+            "forecast": "-0.5%",
+            "previous": "2.2%",
+            "surprise": "BEAT"
+          },
           {
             "date": "Nov 16, 2026",
             "actual": "2.20%",
@@ -4789,7 +5163,7 @@
         ]
       },
       {
-        "id": "ev_2138501628510008135",
+        "id": "ev_8754167772397939403",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "7:00am",
@@ -4799,11 +5173,18 @@
         "pillar": "INFLATION",
         "impact": "LOW",
         "title": "PPI Output m/m",
-        "actual": "",
+        "actual": "0.4%",
         "forecast": "-0.1%",
         "previous": "0.4%",
         "source": "Forex Factory Official Feed",
         "history": [
+          {
+            "date": "Wed, Dec 16, 2026",
+            "actual": "0.4%",
+            "forecast": "-0.1%",
+            "previous": "0.4%",
+            "surprise": "BEAT"
+          },
           {
             "date": "Nov 16, 2026",
             "actual": "0.40%",
@@ -4891,7 +5272,7 @@
         ]
       },
       {
-        "id": "ev_1191902588721155771",
+        "id": "ev_5849196378243131595",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "7:00am",
@@ -4901,11 +5282,18 @@
         "pillar": "CENTRAL BANK",
         "impact": "LOW",
         "title": "RPI y/y",
-        "actual": "",
+        "actual": "4.2%",
         "forecast": "4.5%",
         "previous": "4.2%",
         "source": "Forex Factory Official Feed",
         "history": [
+          {
+            "date": "Wed, Dec 16, 2026",
+            "actual": "4.2%",
+            "forecast": "4.5%",
+            "previous": "4.2%",
+            "surprise": "MISS"
+          },
           {
             "date": "Nov 16, 2026",
             "actual": "4.20%",
@@ -4993,21 +5381,28 @@
         ]
       },
       {
-        "id": "ev_5935631763067821842",
+        "id": "ev_402102054863627464",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "8:15am",
         "timestampUtc": "2026-12-16T08:15:00Z",
-        "isPassed": false,
+        "isPassed": true,
         "currency": "EUR",
         "pillar": "GROWTH",
         "impact": "MEDIUM",
         "title": "French Flash Manufacturing PMI",
-        "actual": "",
+        "actual": "47.9",
         "forecast": "47.9",
         "previous": "47.9",
         "source": "Forex Factory Official Feed",
         "history": [
+          {
+            "date": "Wed, Dec 16, 2026",
+            "actual": "47.9",
+            "forecast": "47.9",
+            "previous": "47.9",
+            "surprise": "INLINE"
+          },
           {
             "date": "Nov 16, 2026",
             "actual": "47.9",
@@ -5095,21 +5490,28 @@
         ]
       },
       {
-        "id": "ev_2002847617841436447",
+        "id": "ev_4661055095906731466",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "8:15am",
         "timestampUtc": "2026-12-16T08:15:00Z",
-        "isPassed": false,
+        "isPassed": true,
         "currency": "EUR",
         "pillar": "GROWTH",
         "impact": "MEDIUM",
         "title": "French Flash Services PMI",
-        "actual": "",
+        "actual": "46.6",
         "forecast": "48.1",
         "previous": "46.6",
         "source": "Forex Factory Official Feed",
         "history": [
+          {
+            "date": "Wed, Dec 16, 2026",
+            "actual": "46.6",
+            "forecast": "48.1",
+            "previous": "46.6",
+            "surprise": "MISS"
+          },
           {
             "date": "Nov 16, 2026",
             "actual": "46.6",
@@ -5197,7 +5599,7 @@
         ]
       },
       {
-        "id": "ev_6064868582330339453",
+        "id": "ev_7238060125842710530",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "8:30am",
@@ -5299,7 +5701,7 @@
         ]
       },
       {
-        "id": "ev_4193831295911750682",
+        "id": "ev_8031412147270355938",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "8:30am",
@@ -5401,7 +5803,7 @@
         ]
       },
       {
-        "id": "ev_4786934161867515703",
+        "id": "ev_3004291748318810749",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "9:00am",
@@ -5503,7 +5905,7 @@
         ]
       },
       {
-        "id": "ev_4043632463445593434",
+        "id": "ev_5240769668834440772",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "9:00am",
@@ -5605,7 +6007,7 @@
         ]
       },
       {
-        "id": "ev_8236208080072215424",
+        "id": "ev_7463419948761644209",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "9:30am",
@@ -5707,7 +6109,7 @@
         ]
       },
       {
-        "id": "ev_9133216822459823005",
+        "id": "ev_1905810898280025666",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "9:30am",
@@ -5809,7 +6211,7 @@
         ]
       },
       {
-        "id": "ev_7967925476746526344",
+        "id": "ev_3566056736634398031",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "9:30am",
@@ -5911,7 +6313,7 @@
         ]
       },
       {
-        "id": "ev_2880912075248831340",
+        "id": "ev_6008242516306095945",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "10:00am",
@@ -6013,7 +6415,7 @@
         ]
       },
       {
-        "id": "ev_5153589308150660805",
+        "id": "ev_2337135999366216650",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "10:00am",
@@ -6115,7 +6517,7 @@
         ]
       },
       {
-        "id": "ev_7059190002468653182",
+        "id": "ev_2000675735280838919",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "1:30pm",
@@ -6217,7 +6619,7 @@
         ]
       },
       {
-        "id": "ev_4928113509432988982",
+        "id": "ev_2703828455940334562",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "1:30pm",
@@ -6319,7 +6721,7 @@
         ]
       },
       {
-        "id": "ev_7195007824655574587",
+        "id": "ev_4798653150828355647",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "2:00pm",
@@ -6421,7 +6823,7 @@
         ]
       },
       {
-        "id": "ev_4469277717206242131",
+        "id": "ev_4461296923175981039",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "2:00pm",
@@ -6523,7 +6925,7 @@
         ]
       },
       {
-        "id": "ev_4118109398752390750",
+        "id": "ev_580891234024546469",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "2:15pm",
@@ -6625,7 +7027,7 @@
         ]
       },
       {
-        "id": "ev_3008508019607712375",
+        "id": "ev_2163461403500383456",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "2:15pm",
@@ -6727,7 +7129,7 @@
         ]
       },
       {
-        "id": "ev_4853349708992083434",
+        "id": "ev_8919720410080533339",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "2:45pm",
@@ -6829,7 +7231,7 @@
         ]
       },
       {
-        "id": "ev_3202950859441080446",
+        "id": "ev_3679691822255758029",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "2:45pm",
@@ -6931,7 +7333,7 @@
         ]
       },
       {
-        "id": "ev_1965033023909581747",
+        "id": "ev_8059828913657931799",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "3:00pm",
@@ -7033,7 +7435,7 @@
         ]
       },
       {
-        "id": "ev_7301937369095185577",
+        "id": "ev_2372165583345023894",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "3:00pm",
@@ -7135,7 +7537,7 @@
         ]
       },
       {
-        "id": "ev_5132094409240717003",
+        "id": "ev_7107524377240081438",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "3:30pm",
@@ -7237,7 +7639,7 @@
         ]
       },
       {
-        "id": "ev_6782639387404050808",
+        "id": "ev_7563183355921917413",
         "date": "2026-12-16",
         "dayLabel": "Wed, Dec 16, 2026",
         "time": "9:45pm",
@@ -7339,7 +7741,7 @@
         ]
       },
       {
-        "id": "ev_265599123607882432",
+        "id": "ev_7158765334626020846",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "12:00am",
@@ -7441,7 +7843,7 @@
         ]
       },
       {
-        "id": "ev_6931517420385114450",
+        "id": "ev_2248068806084050740",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "12:30am",
@@ -7543,7 +7945,7 @@
         ]
       },
       {
-        "id": "ev_8526364667328816488",
+        "id": "ev_1130984398864069873",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "12:30am",
@@ -7645,7 +8047,7 @@
         ]
       },
       {
-        "id": "ev_9058831995632727054",
+        "id": "ev_5084788316783083401",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "8:00am",
@@ -7747,7 +8149,7 @@
         ]
       },
       {
-        "id": "ev_564848952692433367",
+        "id": "ev_388836814293314905",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "9:00am",
@@ -7849,7 +8251,7 @@
         ]
       },
       {
-        "id": "ev_1965196060925931614",
+        "id": "ev_4424037245388505252",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "10:00am",
@@ -7951,7 +8353,7 @@
         ]
       },
       {
-        "id": "ev_6836380049554020266",
+        "id": "ev_230096895114451332",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "10:00am",
@@ -8053,7 +8455,7 @@
         ]
       },
       {
-        "id": "ev_6765163078505911083",
+        "id": "ev_2964198261144721576",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "11:15am",
@@ -8155,7 +8557,7 @@
         ]
       },
       {
-        "id": "ev_6836545966760350165",
+        "id": "ev_1816437149475583582",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "12:00pm",
@@ -8257,7 +8659,7 @@
         ]
       },
       {
-        "id": "ev_7071040789516508650",
+        "id": "ev_1510320974230584690",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "12:00pm",
@@ -8359,7 +8761,7 @@
         ]
       },
       {
-        "id": "ev_3647290957894534766",
+        "id": "ev_3914665333192939035",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "12:00pm",
@@ -8461,7 +8863,7 @@
         ]
       },
       {
-        "id": "ev_5502819121434140850",
+        "id": "ev_1351596714048239600",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "12:00pm",
@@ -8478,7 +8880,7 @@
         "history": []
       },
       {
-        "id": "ev_8312127129573057217",
+        "id": "ev_2657591032213828317",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "1:15pm",
@@ -8580,7 +8982,7 @@
         ]
       },
       {
-        "id": "ev_5698101262897976585",
+        "id": "ev_878914830793924477",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "1:15pm",
@@ -8682,7 +9084,7 @@
         ]
       },
       {
-        "id": "ev_8798886040875239423",
+        "id": "ev_5916317251417769753",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "1:30pm",
@@ -8784,7 +9186,7 @@
         ]
       },
       {
-        "id": "ev_5266330696318518098",
+        "id": "ev_5817438763032914071",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "1:30pm",
@@ -8886,7 +9288,7 @@
         ]
       },
       {
-        "id": "ev_3062581575656248144",
+        "id": "ev_8860944274918170039",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "1:30pm",
@@ -8988,7 +9390,7 @@
         ]
       },
       {
-        "id": "ev_4554369557992514773",
+        "id": "ev_7639281080318315867",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "1:30pm",
@@ -9090,7 +9492,7 @@
         ]
       },
       {
-        "id": "ev_33327540574098901",
+        "id": "ev_8788947444840853321",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "1:30pm",
@@ -9192,7 +9594,7 @@
         ]
       },
       {
-        "id": "ev_534613089314527755",
+        "id": "ev_6584225563417780833",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "1:30pm",
@@ -9294,7 +9696,7 @@
         ]
       },
       {
-        "id": "ev_417931414426580812",
+        "id": "ev_6926723514848755434",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "1:30pm",
@@ -9396,7 +9798,7 @@
         ]
       },
       {
-        "id": "ev_9186439668476901760",
+        "id": "ev_4900005706376098979",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "1:30pm",
@@ -9498,7 +9900,7 @@
         ]
       },
       {
-        "id": "ev_8893948937276138508",
+        "id": "ev_8745720779100089353",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "1:30pm",
@@ -9600,7 +10002,7 @@
         ]
       },
       {
-        "id": "ev_6916264956000385197",
+        "id": "ev_1217794342588742238",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "1:45pm",
@@ -9702,7 +10104,7 @@
         ]
       },
       {
-        "id": "ev_6847603014120535394",
+        "id": "ev_1541614519541789247",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "3:00pm",
@@ -9804,7 +10206,7 @@
         ]
       },
       {
-        "id": "ev_5505265941129084891",
+        "id": "ev_4999865377748220144",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "3:30pm",
@@ -9906,7 +10308,7 @@
         ]
       },
       {
-        "id": "ev_5919709391808732005",
+        "id": "ev_3828058746473092671",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "7:00pm",
@@ -10008,7 +10410,7 @@
         ]
       },
       {
-        "id": "ev_8591356512529634527",
+        "id": "ev_5536220103993441294",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "9:45pm",
@@ -10110,7 +10512,7 @@
         ]
       },
       {
-        "id": "ev_4688232634024155229",
+        "id": "ev_3422272769183271765",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "9:45pm",
@@ -10212,7 +10614,7 @@
         ]
       },
       {
-        "id": "ev_2764752311064776597",
+        "id": "ev_3011148596713141295",
         "date": "2026-12-17",
         "dayLabel": "Thu, Dec 17, 2026",
         "time": "11:30pm",
@@ -10314,7 +10716,7 @@
         ]
       },
       {
-        "id": "ev_3159299175174457589",
+        "id": "ev_2720145384933889539",
         "date": "2026-12-18",
         "dayLabel": "Fri, Dec 18, 2026",
         "time": "12:00am",
@@ -10416,7 +10818,7 @@
         ]
       },
       {
-        "id": "ev_1568579341240277395",
+        "id": "ev_7524566020991823387",
         "date": "2026-12-18",
         "dayLabel": "Fri, Dec 18, 2026",
         "time": "12:01am",
@@ -10518,7 +10920,7 @@
         ]
       },
       {
-        "id": "ev_3965835814761115167",
+        "id": "ev_553305801911473423",
         "date": "2026-12-18",
         "dayLabel": "Fri, Dec 18, 2026",
         "time": "3:30am",
@@ -10620,7 +11022,7 @@
         ]
       },
       {
-        "id": "ev_7356015690924872886",
+        "id": "ev_9032231704667132918",
         "date": "2026-12-18",
         "dayLabel": "Fri, Dec 18, 2026",
         "time": "3:30am",
@@ -10722,7 +11124,7 @@
         ]
       },
       {
-        "id": "ev_3959084597629756814",
+        "id": "ev_601755371908412045",
         "date": "2026-12-18",
         "dayLabel": "Fri, Dec 18, 2026",
         "time": "6:30am",
@@ -10824,7 +11226,7 @@
         ]
       },
       {
-        "id": "ev_4970587034115796745",
+        "id": "ev_6207627240703565588",
         "date": "2026-12-18",
         "dayLabel": "Fri, Dec 18, 2026",
         "time": "7:00am",
@@ -10926,7 +11328,7 @@
         ]
       },
       {
-        "id": "ev_3938904699148644724",
+        "id": "ev_2622571614683516844",
         "date": "2026-12-18",
         "dayLabel": "Fri, Dec 18, 2026",
         "time": "7:00am",
@@ -11028,7 +11430,7 @@
         ]
       },
       {
-        "id": "ev_7690331915138170722",
+        "id": "ev_7259142816333882349",
         "date": "2026-12-18",
         "dayLabel": "Fri, Dec 18, 2026",
         "time": "7:00am",
@@ -11130,7 +11532,7 @@
         ]
       },
       {
-        "id": "ev_2821247444053904360",
+        "id": "ev_7501003363047560106",
         "date": "2026-12-18",
         "dayLabel": "Fri, Dec 18, 2026",
         "time": "9:00am",
@@ -11232,7 +11634,7 @@
         ]
       },
       {
-        "id": "ev_1230305475235229604",
+        "id": "ev_1446621723490751753",
         "date": "2026-12-18",
         "dayLabel": "Fri, Dec 18, 2026",
         "time": "11:00am",
@@ -11334,7 +11736,7 @@
         ]
       },
       {
-        "id": "ev_6460860066881621094",
+        "id": "ev_2220959232441730596",
         "date": "2026-12-18",
         "dayLabel": "Fri, Dec 18, 2026",
         "time": "11:15am",
@@ -11436,7 +11838,7 @@
         ]
       },
       {
-        "id": "ev_412588140770046359",
+        "id": "ev_1952469415983219852",
         "date": "2026-12-18",
         "dayLabel": "Fri, Dec 18, 2026",
         "time": "1:30pm",
@@ -11538,7 +11940,7 @@
         ]
       },
       {
-        "id": "ev_3209967852514664809",
+        "id": "ev_7941200673681078299",
         "date": "2026-12-18",
         "dayLabel": "Fri, Dec 18, 2026",
         "time": "1:30pm",
@@ -11640,7 +12042,7 @@
         ]
       },
       {
-        "id": "ev_4016396508295623462",
+        "id": "ev_9188184265061343609",
         "date": "2026-12-18",
         "dayLabel": "Fri, Dec 18, 2026",
         "time": "1:30pm",
@@ -11742,7 +12144,7 @@
         ]
       },
       {
-        "id": "ev_2828085636716265657",
+        "id": "ev_5733903014507349233",
         "date": "2026-12-18",
         "dayLabel": "Fri, Dec 18, 2026",
         "time": "2:00pm",
@@ -11844,7 +12246,7 @@
         ]
       },
       {
-        "id": "ev_8643832071970133519",
+        "id": "ev_1807692796233294231",
         "date": "2026-12-18",
         "dayLabel": "Fri, Dec 18, 2026",
         "time": "3:00pm",
@@ -11946,7 +12348,7 @@
         ]
       },
       {
-        "id": "ev_2145814637073133812",
+        "id": "ev_2646397395233593886",
         "date": "2026-12-18",
         "dayLabel": "Fri, Dec 18, 2026",
         "time": "3:00pm",
@@ -12048,7 +12450,7 @@
         ]
       },
       {
-        "id": "ev_7923108843901069642",
+        "id": "ev_997630526026744548",
         "date": "2026-12-18",
         "dayLabel": "Fri, Dec 18, 2026",
         "time": "3:00pm",
@@ -12153,7 +12555,7 @@
     "scorecards": {
       "USD": [
         {
-          "id": "ev_3224936806030858418",
+          "id": "ev_718406410685059262",
           "pillar": "INFLATION",
           "title": "Core PPI m/m",
           "impact": "HIGH",
@@ -12166,6 +12568,13 @@
           "source": "Forex Factory Official Feed",
           "history": [
             {
+              "date": "Tue, Dec 15, 2026",
+              "actual": "0.3%",
+              "forecast": "0.2%",
+              "previous": "0.3%",
+              "surprise": "BEAT"
+            },
+            {
               "date": "Nov 15, 2026",
               "actual": "0.30%",
               "forecast": "0.20%",
@@ -12252,7 +12661,7 @@
           ]
         },
         {
-          "id": "ev_8518432182449881269",
+          "id": "ev_355806742495127924",
           "pillar": "INFLATION",
           "title": "PPI m/m",
           "impact": "HIGH",
@@ -12265,6 +12674,13 @@
           "source": "Forex Factory Official Feed",
           "history": [
             {
+              "date": "Tue, Dec 15, 2026",
+              "actual": "0.3%",
+              "forecast": "-0.1%",
+              "previous": "0.3%",
+              "surprise": "BEAT"
+            },
+            {
               "date": "Nov 15, 2026",
               "actual": "0.30%",
               "forecast": "0.20%",
@@ -12351,7 +12767,7 @@
           ]
         },
         {
-          "id": "ev_2145814637073133812",
+          "id": "ev_2646397395233593886",
           "pillar": "INFLATION",
           "title": "Revised UoM Inflation Expectations",
           "impact": "MEDIUM",
@@ -12450,7 +12866,7 @@
           ]
         },
         {
-          "id": "ev_9186439668476901760",
+          "id": "ev_4900005706376098979",
           "pillar": "INFLATION",
           "title": "Import Prices m/m",
           "impact": "LOW",
@@ -12549,7 +12965,7 @@
           ]
         },
         {
-          "id": "ev_19338138417504530",
+          "id": "ev_8778293570094330188",
           "pillar": "LABOR",
           "title": "ADP Weekly Employment Change",
           "impact": "LOW",
@@ -12561,6 +12977,13 @@
           "status": "INLINE",
           "source": "Forex Factory Official Feed",
           "history": [
+            {
+              "date": "Tue, Dec 15, 2026",
+              "actual": "9.0K",
+              "forecast": "—",
+              "previous": "9.0K",
+              "surprise": "INLINE"
+            },
             {
               "date": "Nov 15, 2026",
               "actual": "9.00K",
@@ -12648,7 +13071,7 @@
           ]
         },
         {
-          "id": "ev_8893948937276138508",
+          "id": "ev_8745720779100089353",
           "pillar": "LABOR",
           "title": "Unemployment Claims",
           "impact": "LOW",
@@ -12747,7 +13170,7 @@
           ]
         },
         {
-          "id": "ev_7059190002468653182",
+          "id": "ev_2000675735280838919",
           "pillar": "GROWTH",
           "title": "Core Retail Sales m/m",
           "impact": "HIGH",
@@ -12846,7 +13269,7 @@
           ]
         },
         {
-          "id": "ev_4928113509432988982",
+          "id": "ev_2703828455940334562",
           "pillar": "GROWTH",
           "title": "Retail Sales m/m",
           "impact": "HIGH",
@@ -12945,7 +13368,7 @@
           ]
         },
         {
-          "id": "ev_33327540574098901",
+          "id": "ev_8788947444840853321",
           "pillar": "GROWTH",
           "title": "Philly Fed Manufacturing Index",
           "impact": "MEDIUM",
@@ -13044,7 +13467,7 @@
           ]
         },
         {
-          "id": "ev_8643832071970133519",
+          "id": "ev_1807692796233294231",
           "pillar": "GROWTH",
           "title": "Revised UoM Consumer Sentiment",
           "impact": "MEDIUM",
@@ -13143,7 +13566,7 @@
           ]
         },
         {
-          "id": "ev_534613089314527755",
+          "id": "ev_6584225563417780833",
           "pillar": "GROWTH",
           "title": "Building Permits",
           "impact": "LOW",
@@ -13242,7 +13665,7 @@
           ]
         },
         {
-          "id": "ev_4016396508295623462",
+          "id": "ev_9188184265061343609",
           "pillar": "GROWTH",
           "title": "Current Account",
           "impact": "LOW",
@@ -13341,7 +13764,7 @@
           ]
         },
         {
-          "id": "ev_2404361493053182632",
+          "id": "ev_8912518753243781041",
           "pillar": "GROWTH",
           "title": "Empire State Manufacturing Index",
           "impact": "LOW",
@@ -13353,6 +13776,13 @@
           "status": "MISS",
           "source": "Forex Factory Official Feed",
           "history": [
+            {
+              "date": "Tue, Dec 15, 2026",
+              "actual": "7.8",
+              "forecast": "10.4",
+              "previous": "7.8",
+              "surprise": "MISS"
+            },
             {
               "date": "Nov 15, 2026",
               "actual": "7.8",
@@ -13440,7 +13870,7 @@
           ]
         },
         {
-          "id": "ev_4853349708992083434",
+          "id": "ev_8919720410080533339",
           "pillar": "GROWTH",
           "title": "Flash Manufacturing PMI",
           "impact": "LOW",
@@ -13539,7 +13969,7 @@
           ]
         },
         {
-          "id": "ev_3202950859441080446",
+          "id": "ev_3679691822255758029",
           "pillar": "GROWTH",
           "title": "Flash Services PMI",
           "impact": "LOW",
@@ -13638,7 +14068,7 @@
           ]
         },
         {
-          "id": "ev_417931414426580812",
+          "id": "ev_6926723514848755434",
           "pillar": "GROWTH",
           "title": "Housing Starts",
           "impact": "LOW",
@@ -13737,7 +14167,7 @@
           ]
         },
         {
-          "id": "ev_3008508019607712375",
+          "id": "ev_2163461403500383456",
           "pillar": "GROWTH",
           "title": "Industrial Production m/m",
           "impact": "LOW",
@@ -13836,7 +14266,7 @@
           ]
         },
         {
-          "id": "ev_7301937369095185577",
+          "id": "ev_2372165583345023894",
           "pillar": "GROWTH",
           "title": "NAHB Housing Market Index",
           "impact": "LOW",
@@ -13935,7 +14365,7 @@
           ]
         },
         {
-          "id": "ev_6847603014120535394",
+          "id": "ev_1541614519541789247",
           "pillar": "GROWTH",
           "title": "Pending Home Sales m/m",
           "impact": "LOW",
@@ -14034,7 +14464,7 @@
           ]
         },
         {
-          "id": "ev_7900098794450039537",
+          "id": "ev_1935787138113633198",
           "pillar": "CENTRAL BANK",
           "title": "API Weekly Statistical Bulletin",
           "impact": "LOW",
@@ -14133,7 +14563,7 @@
           ]
         },
         {
-          "id": "ev_1965033023909581747",
+          "id": "ev_8059828913657931799",
           "pillar": "CENTRAL BANK",
           "title": "Business Inventories m/m",
           "impact": "LOW",
@@ -14232,7 +14662,7 @@
           ]
         },
         {
-          "id": "ev_7923108843901069642",
+          "id": "ev_997630526026744548",
           "pillar": "CENTRAL BANK",
           "title": "CB Leading Index m/m",
           "impact": "LOW",
@@ -14331,7 +14761,7 @@
           ]
         },
         {
-          "id": "ev_4118109398752390750",
+          "id": "ev_580891234024546469",
           "pillar": "CENTRAL BANK",
           "title": "Capacity Utilization Rate",
           "impact": "LOW",
@@ -14430,7 +14860,7 @@
           ]
         },
         {
-          "id": "ev_5132094409240717003",
+          "id": "ev_7107524377240081438",
           "pillar": "CENTRAL BANK",
           "title": "Crude Oil Inventories",
           "impact": "LOW",
@@ -14529,7 +14959,7 @@
           ]
         },
         {
-          "id": "ev_4469277717206242131",
+          "id": "ev_4461296923175981039",
           "pillar": "CENTRAL BANK",
           "title": "FOMC Member Bowman Speaks",
           "impact": "LOW",
@@ -14628,7 +15058,7 @@
           ]
         },
         {
-          "id": "ev_1957251261600102192",
+          "id": "ev_5808153636202171988",
           "pillar": "CENTRAL BANK",
           "title": "FOMC Member Musalem Speaks",
           "impact": "LOW",
@@ -14642,7 +15072,7 @@
           "history": []
         },
         {
-          "id": "ev_220548816666881235",
+          "id": "ev_8969487624415590069",
           "pillar": "CENTRAL BANK",
           "title": "FOMC Member Williams Speaks",
           "impact": "LOW",
@@ -14741,7 +15171,7 @@
           ]
         },
         {
-          "id": "ev_5505265941129084891",
+          "id": "ev_4999865377748220144",
           "pillar": "CENTRAL BANK",
           "title": "Natural Gas Storage",
           "impact": "LOW",
@@ -14840,7 +15270,7 @@
           ]
         },
         {
-          "id": "ev_1434040431141686653",
+          "id": "ev_6249096194480371706",
           "pillar": "CENTRAL BANK",
           "title": "TIC Long-Term Purchases",
           "impact": "LOW",
@@ -14852,6 +15282,13 @@
           "status": "MISS",
           "source": "Forex Factory Official Feed",
           "history": [
+            {
+              "date": "Tue, Dec 15, 2026",
+              "actual": "155.3B",
+              "forecast": "164.2B",
+              "previous": "155.3B",
+              "surprise": "MISS"
+            },
             {
               "date": "Nov 15, 2026",
               "actual": "155.30B",
@@ -14941,7 +15378,7 @@
       ],
       "EUR": [
         {
-          "id": "ev_6836380049554020266",
+          "id": "ev_230096895114451332",
           "pillar": "INFLATION",
           "title": "Final CPI y/y",
           "impact": "LOW",
@@ -15040,7 +15477,7 @@
           ]
         },
         {
-          "id": "ev_1965196060925931614",
+          "id": "ev_4424037245388505252",
           "pillar": "INFLATION",
           "title": "Final Core CPI y/y",
           "impact": "LOW",
@@ -15139,7 +15576,7 @@
           ]
         },
         {
-          "id": "ev_3938904699148644724",
+          "id": "ev_2622571614683516844",
           "pillar": "INFLATION",
           "title": "German PPI m/m",
           "impact": "LOW",
@@ -15238,7 +15675,7 @@
           ]
         },
         {
-          "id": "ev_9114427737580847679",
+          "id": "ev_1243073630637191615",
           "pillar": "INFLATION",
           "title": "German WPI m/m",
           "impact": "LOW",
@@ -15250,6 +15687,13 @@
           "status": "MISS",
           "source": "Forex Factory Official Feed",
           "history": [
+            {
+              "date": "Tue, Dec 15, 2026",
+              "actual": "0.4%",
+              "forecast": "0.5%",
+              "previous": "0.4%",
+              "surprise": "MISS"
+            },
             {
               "date": "Nov 15, 2026",
               "actual": "0.40%",
@@ -15337,7 +15781,7 @@
           ]
         },
         {
-          "id": "ev_5935631763067821842",
+          "id": "ev_402102054863627464",
           "pillar": "GROWTH",
           "title": "French Flash Manufacturing PMI",
           "impact": "MEDIUM",
@@ -15349,6 +15793,13 @@
           "status": "INLINE",
           "source": "Forex Factory Official Feed",
           "history": [
+            {
+              "date": "Wed, Dec 16, 2026",
+              "actual": "47.9",
+              "forecast": "47.9",
+              "previous": "47.9",
+              "surprise": "INLINE"
+            },
             {
               "date": "Nov 16, 2026",
               "actual": "47.9",
@@ -15436,7 +15887,7 @@
           ]
         },
         {
-          "id": "ev_2002847617841436447",
+          "id": "ev_4661055095906731466",
           "pillar": "GROWTH",
           "title": "French Flash Services PMI",
           "impact": "MEDIUM",
@@ -15448,6 +15899,13 @@
           "status": "MISS",
           "source": "Forex Factory Official Feed",
           "history": [
+            {
+              "date": "Wed, Dec 16, 2026",
+              "actual": "46.6",
+              "forecast": "48.1",
+              "previous": "46.6",
+              "surprise": "MISS"
+            },
             {
               "date": "Nov 16, 2026",
               "actual": "46.6",
@@ -15535,7 +15993,7 @@
           ]
         },
         {
-          "id": "ev_6064868582330339453",
+          "id": "ev_7238060125842710530",
           "pillar": "GROWTH",
           "title": "German Flash Manufacturing PMI",
           "impact": "MEDIUM",
@@ -15634,7 +16092,7 @@
           ]
         },
         {
-          "id": "ev_4193831295911750682",
+          "id": "ev_8031412147270355938",
           "pillar": "GROWTH",
           "title": "German Flash Services PMI",
           "impact": "MEDIUM",
@@ -15733,7 +16191,7 @@
           ]
         },
         {
-          "id": "ev_2821247444053904360",
+          "id": "ev_7501003363047560106",
           "pillar": "GROWTH",
           "title": "Current Account",
           "impact": "LOW",
@@ -15832,7 +16290,7 @@
           ]
         },
         {
-          "id": "ev_4786934161867515703",
+          "id": "ev_3004291748318810749",
           "pillar": "GROWTH",
           "title": "Flash Manufacturing PMI",
           "impact": "LOW",
@@ -15931,7 +16389,7 @@
           ]
         },
         {
-          "id": "ev_4043632463445593434",
+          "id": "ev_5240769668834440772",
           "pillar": "GROWTH",
           "title": "Flash Services PMI",
           "impact": "LOW",
@@ -16030,7 +16488,7 @@
           ]
         },
         {
-          "id": "ev_487367998011498945",
+          "id": "ev_5761590741711256768",
           "pillar": "GROWTH",
           "title": "German ZEW Economic Sentiment",
           "impact": "LOW",
@@ -16042,6 +16500,13 @@
           "status": "BEAT",
           "source": "Forex Factory Official Feed",
           "history": [
+            {
+              "date": "Tue, Dec 15, 2026",
+              "actual": "35.6",
+              "forecast": "31.5",
+              "previous": "35.6",
+              "surprise": "BEAT"
+            },
             {
               "date": "Jan 17, 2027",
               "actual": "13.2",
@@ -16129,7 +16594,7 @@
           ]
         },
         {
-          "id": "ev_564848952692433367",
+          "id": "ev_388836814293314905",
           "pillar": "GROWTH",
           "title": "German ifo Business Climate",
           "impact": "LOW",
@@ -16228,7 +16693,7 @@
           ]
         },
         {
-          "id": "ev_5800039411597772074",
+          "id": "ev_3416076938714030384",
           "pillar": "GROWTH",
           "title": "Industrial Production m/m",
           "impact": "LOW",
@@ -16240,6 +16705,13 @@
           "status": "BEAT",
           "source": "Forex Factory Official Feed",
           "history": [
+            {
+              "date": "Tue, Dec 15, 2026",
+              "actual": "0.2%",
+              "forecast": "-0.1%",
+              "previous": "0.2%",
+              "surprise": "BEAT"
+            },
             {
               "date": "Nov 15, 2026",
               "actual": "0.20%",
@@ -16327,7 +16799,7 @@
           ]
         },
         {
-          "id": "ev_2880912075248831340",
+          "id": "ev_6008242516306095945",
           "pillar": "GROWTH",
           "title": "Italian Trade Balance",
           "impact": "LOW",
@@ -16426,7 +16898,7 @@
           ]
         },
         {
-          "id": "ev_5153589308150660805",
+          "id": "ev_2337135999366216650",
           "pillar": "GROWTH",
           "title": "Trade Balance",
           "impact": "LOW",
@@ -16525,7 +16997,7 @@
           ]
         },
         {
-          "id": "ev_9004998298520601003",
+          "id": "ev_6937534258624781641",
           "pillar": "GROWTH",
           "title": "ZEW Economic Sentiment",
           "impact": "LOW",
@@ -16537,6 +17009,13 @@
           "status": "BEAT",
           "source": "Forex Factory Official Feed",
           "history": [
+            {
+              "date": "Tue, Dec 15, 2026",
+              "actual": "26.5",
+              "forecast": "23.3",
+              "previous": "26.5",
+              "surprise": "BEAT"
+            },
             {
               "date": "Nov 15, 2026",
               "actual": "26.5",
@@ -16624,7 +17103,7 @@
           ]
         },
         {
-          "id": "ev_6916264956000385197",
+          "id": "ev_1217794342588742238",
           "pillar": "CENTRAL BANK",
           "title": "ECB Press Conference",
           "impact": "HIGH",
@@ -16723,7 +17202,7 @@
           ]
         },
         {
-          "id": "ev_8312127129573057217",
+          "id": "ev_2657591032213828317",
           "pillar": "CENTRAL BANK",
           "title": "Main Refinancing Rate",
           "impact": "HIGH",
@@ -16822,7 +17301,7 @@
           ]
         },
         {
-          "id": "ev_5698101262897976585",
+          "id": "ev_878914830793924477",
           "pillar": "CENTRAL BANK",
           "title": "Monetary Policy Statement",
           "impact": "HIGH",
@@ -16921,7 +17400,7 @@
           ]
         },
         {
-          "id": "ev_6460860066881621094",
+          "id": "ev_2220959232441730596",
           "pillar": "CENTRAL BANK",
           "title": "EU Economic Summit",
           "impact": "MEDIUM",
@@ -17020,7 +17499,7 @@
           ]
         },
         {
-          "id": "ev_2828085636716265657",
+          "id": "ev_5733903014507349233",
           "pillar": "CENTRAL BANK",
           "title": "Belgian NBB Business Climate",
           "impact": "LOW",
@@ -17119,7 +17598,7 @@
           ]
         },
         {
-          "id": "ev_4970587034115796745",
+          "id": "ev_6207627240703565588",
           "pillar": "CENTRAL BANK",
           "title": "German GfK Consumer Climate",
           "impact": "LOW",
@@ -17220,7 +17699,7 @@
       ],
       "GBP": [
         {
-          "id": "ev_2394722216736740178",
+          "id": "ev_3566263152602427964",
           "pillar": "INFLATION",
           "title": "CPI y/y",
           "impact": "HIGH",
@@ -17232,6 +17711,13 @@
           "status": "MISS",
           "source": "Forex Factory Official Feed",
           "history": [
+            {
+              "date": "Wed, Dec 16, 2026",
+              "actual": "3.6%",
+              "forecast": "3.7%",
+              "previous": "3.6%",
+              "surprise": "MISS"
+            },
             {
               "date": "Nov 16, 2026",
               "actual": "3.60%",
@@ -17319,7 +17805,7 @@
           ]
         },
         {
-          "id": "ev_5502819121434140850",
+          "id": "ev_1351596714048239600",
           "pillar": "INFLATION",
           "title": "BOE Inflation Letter",
           "impact": "LOW",
@@ -17333,7 +17819,7 @@
           "history": []
         },
         {
-          "id": "ev_6318340964349101710",
+          "id": "ev_7462865694075161688",
           "pillar": "INFLATION",
           "title": "Core CPI y/y",
           "impact": "LOW",
@@ -17345,6 +17831,13 @@
           "status": "MISS",
           "source": "Forex Factory Official Feed",
           "history": [
+            {
+              "date": "Wed, Dec 16, 2026",
+              "actual": "2.8%",
+              "forecast": "2.9%",
+              "previous": "2.8%",
+              "surprise": "MISS"
+            },
             {
               "date": "Nov 16, 2026",
               "actual": "2.80%",
@@ -17432,7 +17925,7 @@
           ]
         },
         {
-          "id": "ev_7246277689922643176",
+          "id": "ev_4629796188905039129",
           "pillar": "INFLATION",
           "title": "PPI Input m/m",
           "impact": "LOW",
@@ -17444,6 +17937,13 @@
           "status": "BEAT",
           "source": "Forex Factory Official Feed",
           "history": [
+            {
+              "date": "Wed, Dec 16, 2026",
+              "actual": "2.2%",
+              "forecast": "-0.5%",
+              "previous": "2.2%",
+              "surprise": "BEAT"
+            },
             {
               "date": "Nov 16, 2026",
               "actual": "2.20%",
@@ -17531,7 +18031,7 @@
           ]
         },
         {
-          "id": "ev_2138501628510008135",
+          "id": "ev_8754167772397939403",
           "pillar": "INFLATION",
           "title": "PPI Output m/m",
           "impact": "LOW",
@@ -17543,6 +18043,13 @@
           "status": "BEAT",
           "source": "Forex Factory Official Feed",
           "history": [
+            {
+              "date": "Wed, Dec 16, 2026",
+              "actual": "0.4%",
+              "forecast": "-0.1%",
+              "previous": "0.4%",
+              "surprise": "BEAT"
+            },
             {
               "date": "Nov 16, 2026",
               "actual": "0.40%",
@@ -17630,7 +18137,7 @@
           ]
         },
         {
-          "id": "ev_4741640663482030202",
+          "id": "ev_5710456280350174917",
           "pillar": "LABOR",
           "title": "Unemployment Rate",
           "impact": "HIGH",
@@ -17642,6 +18149,13 @@
           "status": "INLINE",
           "source": "Forex Factory Official Feed",
           "history": [
+            {
+              "date": "Tue, Dec 15, 2026",
+              "actual": "4.6%",
+              "forecast": "4.6%",
+              "previous": "4.6%",
+              "surprise": "INLINE"
+            },
             {
               "date": "Nov 15, 2026",
               "actual": "4.60%",
@@ -17729,7 +18243,7 @@
           ]
         },
         {
-          "id": "ev_6462440515267105067",
+          "id": "ev_4427592965806432584",
           "pillar": "LABOR",
           "title": "Average Earnings Index 3m/y",
           "impact": "MEDIUM",
@@ -17741,6 +18255,13 @@
           "status": "BEAT",
           "source": "Forex Factory Official Feed",
           "history": [
+            {
+              "date": "Tue, Dec 15, 2026",
+              "actual": "3.6%",
+              "forecast": "3.4%",
+              "previous": "3.6%",
+              "surprise": "BEAT"
+            },
             {
               "date": "Jan 17, 2027",
               "actual": "4.80%",
@@ -17828,7 +18349,7 @@
           ]
         },
         {
-          "id": "ev_591164413911619247",
+          "id": "ev_7815225428884862262",
           "pillar": "LABOR",
           "title": "Claimant Count Change",
           "impact": "LOW",
@@ -17840,6 +18361,13 @@
           "status": "BEAT",
           "source": "Forex Factory Official Feed",
           "history": [
+            {
+              "date": "Tue, Dec 15, 2026",
+              "actual": "33.2K",
+              "forecast": "25.3K",
+              "previous": "33.2K",
+              "surprise": "BEAT"
+            },
             {
               "date": "Jan 17, 2027",
               "actual": "21K",
@@ -17927,7 +18455,7 @@
           ]
         },
         {
-          "id": "ev_1880451301997885254",
+          "id": "ev_5233827105862802784",
           "pillar": "LABOR",
           "title": "HMRC Payrolls Change",
           "impact": "LOW",
@@ -17939,6 +18467,13 @@
           "status": "MISS",
           "source": "Forex Factory Official Feed",
           "history": [
+            {
+              "date": "Tue, Dec 15, 2026",
+              "actual": "-34K",
+              "forecast": "-10K",
+              "previous": "-34K",
+              "surprise": "MISS"
+            },
             {
               "date": "Nov 15, 2026",
               "actual": "-34K",
@@ -18026,7 +18561,7 @@
           ]
         },
         {
-          "id": "ev_8236208080072215424",
+          "id": "ev_7463419948761644209",
           "pillar": "GROWTH",
           "title": "Flash Manufacturing PMI",
           "impact": "MEDIUM",
@@ -18125,7 +18660,7 @@
           ]
         },
         {
-          "id": "ev_9133216822459823005",
+          "id": "ev_1905810898280025666",
           "pillar": "GROWTH",
           "title": "Flash Services PMI",
           "impact": "MEDIUM",
@@ -18224,7 +18759,7 @@
           ]
         },
         {
-          "id": "ev_7690331915138170722",
+          "id": "ev_7259142816333882349",
           "pillar": "GROWTH",
           "title": "Retail Sales m/m",
           "impact": "MEDIUM",
@@ -18323,7 +18858,7 @@
           ]
         },
         {
-          "id": "ev_1230305475235229604",
+          "id": "ev_1446621723490751753",
           "pillar": "GROWTH",
           "title": "CBI Industrial Order Expectations",
           "impact": "LOW",
@@ -18422,7 +18957,7 @@
           ]
         },
         {
-          "id": "ev_1568579341240277395",
+          "id": "ev_7524566020991823387",
           "pillar": "GROWTH",
           "title": "GfK Consumer Confidence",
           "impact": "LOW",
@@ -18521,7 +19056,7 @@
           ]
         },
         {
-          "id": "ev_7071040789516508650",
+          "id": "ev_1510320974230584690",
           "pillar": "CENTRAL BANK",
           "title": "MPC Official Bank Rate Votes",
           "impact": "HIGH",
@@ -18620,7 +19155,7 @@
           ]
         },
         {
-          "id": "ev_6836545966760350165",
+          "id": "ev_1816437149475583582",
           "pillar": "CENTRAL BANK",
           "title": "Monetary Policy Summary",
           "impact": "HIGH",
@@ -18719,7 +19254,7 @@
           ]
         },
         {
-          "id": "ev_3647290957894534766",
+          "id": "ev_3914665333192939035",
           "pillar": "CENTRAL BANK",
           "title": "Official Bank Rate",
           "impact": "HIGH",
@@ -18818,7 +19353,7 @@
           ]
         },
         {
-          "id": "ev_599300260697227883",
+          "id": "ev_3120431268404348104",
           "pillar": "CENTRAL BANK",
           "title": "CB Leading Index m/m",
           "impact": "LOW",
@@ -18831,6 +19366,13 @@
           "source": "Forex Factory Official Feed",
           "history": [
             {
+              "date": "Mon, Dec 14, 2026",
+              "actual": "-0.1%",
+              "forecast": "—",
+              "previous": "-0.1%",
+              "surprise": "INLINE"
+            },
+            {
               "date": "Prior Official Release",
               "actual": "-0.1%",
               "forecast": "—",
@@ -18840,7 +19382,7 @@
           ]
         },
         {
-          "id": "ev_7967925476746526344",
+          "id": "ev_3566056736634398031",
           "pillar": "CENTRAL BANK",
           "title": "HPI y/y",
           "impact": "LOW",
@@ -18939,7 +19481,7 @@
           ]
         },
         {
-          "id": "ev_5919709391808732005",
+          "id": "ev_3828058746473092671",
           "pillar": "CENTRAL BANK",
           "title": "MPC Member Mann Speaks",
           "impact": "LOW",
@@ -19038,7 +19580,7 @@
           ]
         },
         {
-          "id": "ev_1191902588721155771",
+          "id": "ev_5849196378243131595",
           "pillar": "CENTRAL BANK",
           "title": "RPI y/y",
           "impact": "LOW",
@@ -19050,6 +19592,13 @@
           "status": "MISS",
           "source": "Forex Factory Official Feed",
           "history": [
+            {
+              "date": "Wed, Dec 16, 2026",
+              "actual": "4.2%",
+              "forecast": "4.5%",
+              "previous": "4.2%",
+              "surprise": "MISS"
+            },
             {
               "date": "Nov 16, 2026",
               "actual": "4.20%",
@@ -19137,7 +19686,7 @@
           ]
         },
         {
-          "id": "ev_5457478726852117903",
+          "id": "ev_3536420302510293133",
           "pillar": "CENTRAL BANK",
           "title": "Rightmove HPI m/m",
           "impact": "LOW",
@@ -19150,6 +19699,13 @@
           "source": "Forex Factory Official Feed",
           "history": [
             {
+              "date": "Mon, Dec 14, 2026",
+              "actual": "-1.8%",
+              "forecast": "—",
+              "previous": "-1.8%",
+              "surprise": "INLINE"
+            },
+            {
               "date": "Prior Official Release",
               "actual": "-1.8%",
               "forecast": "—",
@@ -19161,7 +19717,7 @@
       ],
       "JPY": [
         {
-          "id": "ev_2764752311064776597",
+          "id": "ev_3011148596713141295",
           "pillar": "INFLATION",
           "title": "National Core CPI y/y",
           "impact": "LOW",
@@ -19260,7 +19816,7 @@
           ]
         },
         {
-          "id": "ev_4941167470069017720",
+          "id": "ev_2790259691621997475",
           "pillar": "GROWTH",
           "title": "Core Machinery Orders m/m",
           "impact": "LOW",
@@ -19272,6 +19828,13 @@
           "status": "MISS",
           "source": "Forex Factory Official Feed",
           "history": [
+            {
+              "date": "Tue, Dec 15, 2026",
+              "actual": "-0.3%",
+              "forecast": "1.6%",
+              "previous": "-0.3%",
+              "surprise": "MISS"
+            },
             {
               "date": "Nov 15, 2026",
               "actual": "-0.30%",
@@ -19359,7 +19922,7 @@
           ]
         },
         {
-          "id": "ev_1623108481927886367",
+          "id": "ev_8078041575020531051",
           "pillar": "GROWTH",
           "title": "Flash Manufacturing PMI",
           "impact": "LOW",
@@ -19371,6 +19934,13 @@
           "status": "BEAT",
           "source": "Forex Factory Official Feed",
           "history": [
+            {
+              "date": "Wed, Dec 16, 2026",
+              "actual": "53.7",
+              "forecast": "53.5",
+              "previous": "53.7",
+              "surprise": "BEAT"
+            },
             {
               "date": "Nov 16, 2026",
               "actual": "53.7",
@@ -19458,7 +20028,7 @@
           ]
         },
         {
-          "id": "ev_6728295479494450792",
+          "id": "ev_3237389937174537697",
           "pillar": "GROWTH",
           "title": "Revised Industrial Production m/m",
           "impact": "LOW",
@@ -19471,6 +20041,13 @@
           "source": "Forex Factory Official Feed",
           "history": [
             {
+              "date": "Mon, Dec 14, 2026",
+              "actual": "-1.6%",
+              "forecast": "-1.6%",
+              "previous": "-1.6%",
+              "surprise": "INLINE"
+            },
+            {
               "date": "Prior Official Release",
               "actual": "-1.6%",
               "forecast": "—",
@@ -19480,7 +20057,7 @@
           ]
         },
         {
-          "id": "ev_1923232485787217748",
+          "id": "ev_8922837313560341206",
           "pillar": "GROWTH",
           "title": "Tankan Manufacturing Index",
           "impact": "LOW",
@@ -19493,6 +20070,13 @@
           "source": "Forex Factory Official Feed",
           "history": [
             {
+              "date": "Sun, Dec 13, 2026",
+              "actual": "24",
+              "forecast": "26",
+              "previous": "24",
+              "surprise": "MISS"
+            },
+            {
               "date": "Prior Official Release",
               "actual": "24",
               "forecast": "—",
@@ -19502,7 +20086,7 @@
           ]
         },
         {
-          "id": "ev_2609831603157966326",
+          "id": "ev_5456629306541264771",
           "pillar": "GROWTH",
           "title": "Tankan Non-Manufacturing Index",
           "impact": "LOW",
@@ -19515,6 +20099,13 @@
           "source": "Forex Factory Official Feed",
           "history": [
             {
+              "date": "Sun, Dec 13, 2026",
+              "actual": "35",
+              "forecast": "35",
+              "previous": "35",
+              "surprise": "INLINE"
+            },
+            {
               "date": "Prior Official Release",
               "actual": "35",
               "forecast": "—",
@@ -19524,7 +20115,7 @@
           ]
         },
         {
-          "id": "ev_8317493779003200243",
+          "id": "ev_8273150788519743254",
           "pillar": "GROWTH",
           "title": "Trade Balance",
           "impact": "LOW",
@@ -19536,6 +20127,13 @@
           "status": "BEAT",
           "source": "Forex Factory Official Feed",
           "history": [
+            {
+              "date": "Tue, Dec 15, 2026",
+              "actual": "-0.77T",
+              "forecast": "-0.78T",
+              "previous": "-0.77T",
+              "surprise": "BEAT"
+            },
             {
               "date": "Nov 15, 2026",
               "actual": "-0.77T",
@@ -19623,7 +20221,7 @@
           ]
         },
         {
-          "id": "ev_3965835814761115167",
+          "id": "ev_553305801911473423",
           "pillar": "CENTRAL BANK",
           "title": "BOJ Policy Rate",
           "impact": "HIGH",
@@ -19722,7 +20320,7 @@
           ]
         },
         {
-          "id": "ev_3959084597629756814",
+          "id": "ev_601755371908412045",
           "pillar": "CENTRAL BANK",
           "title": "BOJ Press Conference",
           "impact": "HIGH",
@@ -19821,7 +20419,7 @@
           ]
         },
         {
-          "id": "ev_7356015690924872886",
+          "id": "ev_9032231704667132918",
           "pillar": "CENTRAL BANK",
           "title": "Monetary Policy Statement",
           "impact": "HIGH",
@@ -19920,7 +20518,7 @@
           ]
         },
         {
-          "id": "ev_6586939448146695919",
+          "id": "ev_8954004198912180525",
           "pillar": "CENTRAL BANK",
           "title": "Tertiary Industry Activity m/m",
           "impact": "LOW",
@@ -19932,6 +20530,13 @@
           "status": "MISS",
           "source": "Forex Factory Official Feed",
           "history": [
+            {
+              "date": "Wed, Dec 16, 2026",
+              "actual": "-0.5%",
+              "forecast": "0.7%",
+              "previous": "-0.5%",
+              "surprise": "MISS"
+            },
             {
               "date": "Nov 16, 2026",
               "actual": "-0.50%",
@@ -20021,7 +20626,7 @@
       ],
       "CHF": [
         {
-          "id": "ev_7540595524338050212",
+          "id": "ev_7666915786165541199",
           "pillar": "INFLATION",
           "title": "PPI m/m",
           "impact": "LOW",
@@ -20033,6 +20638,13 @@
           "status": "BEAT",
           "source": "Forex Factory Official Feed",
           "history": [
+            {
+              "date": "Tue, Dec 15, 2026",
+              "actual": "0.9%",
+              "forecast": "0.4%",
+              "previous": "0.9%",
+              "surprise": "BEAT"
+            },
             {
               "date": "Nov 15, 2026",
               "actual": "0.90%",
@@ -20120,7 +20732,7 @@
           ]
         },
         {
-          "id": "ev_8007317796841528783",
+          "id": "ev_4964725858202357380",
           "pillar": "CENTRAL BANK",
           "title": "SECO Consumer Climate",
           "impact": "LOW",
@@ -20132,6 +20744,13 @@
           "status": "MISS",
           "source": "Forex Factory Official Feed",
           "history": [
+            {
+              "date": "Mon, Dec 14, 2026",
+              "actual": "-45",
+              "forecast": "-40",
+              "previous": "-45",
+              "surprise": "MISS"
+            },
             {
               "date": "Jan 31, 2027",
               "actual": "-36.0",
@@ -20219,7 +20838,7 @@
           ]
         },
         {
-          "id": "ev_9058831995632727054",
+          "id": "ev_5084788316783083401",
           "pillar": "CENTRAL BANK",
           "title": "SECO Economic Forecasts",
           "impact": "LOW",
@@ -20318,7 +20937,7 @@
           ]
         },
         {
-          "id": "ev_7195007824655574587",
+          "id": "ev_4798653150828355647",
           "pillar": "CENTRAL BANK",
           "title": "SNB Quarterly Bulletin",
           "impact": "LOW",
@@ -20419,7 +21038,7 @@
       ],
       "AUD": [
         {
-          "id": "ev_265599123607882432",
+          "id": "ev_7158765334626020846",
           "pillar": "INFLATION",
           "title": "MI Inflation Expectations",
           "impact": "LOW",
@@ -20518,7 +21137,7 @@
           ]
         },
         {
-          "id": "ev_6931517420385114450",
+          "id": "ev_2248068806084050740",
           "pillar": "LABOR",
           "title": "Employment Change",
           "impact": "HIGH",
@@ -20617,7 +21236,7 @@
           ]
         },
         {
-          "id": "ev_8526364667328816488",
+          "id": "ev_1130984398864069873",
           "pillar": "LABOR",
           "title": "Unemployment Rate",
           "impact": "HIGH",
@@ -20716,7 +21335,7 @@
           ]
         },
         {
-          "id": "ev_6873201247442678247",
+          "id": "ev_3053829384185704160",
           "pillar": "GROWTH",
           "title": "Flash Manufacturing PMI",
           "impact": "LOW",
@@ -20728,6 +21347,13 @@
           "status": "INLINE",
           "source": "Forex Factory Official Feed",
           "history": [
+            {
+              "date": "Tue, Dec 15, 2026",
+              "actual": "48.7",
+              "forecast": "—",
+              "previous": "48.7",
+              "surprise": "INLINE"
+            },
             {
               "date": "Nov 15, 2026",
               "actual": "48.7",
@@ -20815,7 +21441,7 @@
           ]
         },
         {
-          "id": "ev_781386168374975925",
+          "id": "ev_1215381121312205769",
           "pillar": "GROWTH",
           "title": "Flash Services PMI",
           "impact": "LOW",
@@ -20827,6 +21453,13 @@
           "status": "INLINE",
           "source": "Forex Factory Official Feed",
           "history": [
+            {
+              "date": "Tue, Dec 15, 2026",
+              "actual": "46.2",
+              "forecast": "—",
+              "previous": "46.2",
+              "surprise": "INLINE"
+            },
             {
               "date": "Nov 15, 2026",
               "actual": "46.2",
@@ -20914,7 +21547,7 @@
           ]
         },
         {
-          "id": "ev_6352502000822486623",
+          "id": "ev_7021738456831594361",
           "pillar": "GROWTH",
           "title": "Westpac Consumer Sentiment",
           "impact": "LOW",
@@ -20927,6 +21560,13 @@
           "source": "Forex Factory Official Feed",
           "history": [
             {
+              "date": "Mon, Dec 14, 2026",
+              "actual": "-2.7%",
+              "forecast": "—",
+              "previous": "-2.7%",
+              "surprise": "INLINE"
+            },
+            {
               "date": "Prior Official Release",
               "actual": "-2.7%",
               "forecast": "—",
@@ -20936,11 +21576,11 @@
           ]
         },
         {
-          "id": "ev_8903494017912975584",
+          "id": "ev_8337026411581669057",
           "pillar": "CENTRAL BANK",
           "title": "MI Leading Index m/m",
           "impact": "LOW",
-          "lastReleaseDate": "Tue, Dec 15, 2026",
+          "lastReleaseDate": "Wed, Dec 16, 2026",
           "nextReleaseDate": "Wed, Dec 16, 2026",
           "actual": "0.0%",
           "forecast": "—",
@@ -20948,6 +21588,13 @@
           "status": "INLINE",
           "source": "Forex Factory Official Feed",
           "history": [
+            {
+              "date": "Wed, Dec 16, 2026",
+              "actual": "0.0%",
+              "forecast": "—",
+              "previous": "0.0%",
+              "surprise": "INLINE"
+            },
             {
               "date": "Nov 15, 2026",
               "actual": "0.00%",
@@ -21035,7 +21682,7 @@
           ]
         },
         {
-          "id": "ev_2555551297864619757",
+          "id": "ev_3576654861571672468",
           "pillar": "CENTRAL BANK",
           "title": "RBA Assist Gov Kent Speaks",
           "impact": "LOW",
@@ -21051,7 +21698,7 @@
       ],
       "NZD": [
         {
-          "id": "ev_1890632827574664518",
+          "id": "ev_6417793707295595963",
           "pillar": "INFLATION",
           "title": "GDT Price Index",
           "impact": "LOW",
@@ -21063,6 +21710,13 @@
           "status": "INLINE",
           "source": "Forex Factory Official Feed",
           "history": [
+            {
+              "date": "Tue, Dec 15, 2026",
+              "actual": "-3.6%",
+              "forecast": "—",
+              "previous": "-3.6%",
+              "surprise": "INLINE"
+            },
             {
               "date": "Nov 15, 2026",
               "actual": "-3.60%",
@@ -21150,7 +21804,7 @@
           ]
         },
         {
-          "id": "ev_6782639387404050808",
+          "id": "ev_7563183355921917413",
           "pillar": "GROWTH",
           "title": "GDP q/q",
           "impact": "HIGH",
@@ -21249,7 +21903,7 @@
           ]
         },
         {
-          "id": "ev_3159299175174457589",
+          "id": "ev_2720145384933889539",
           "pillar": "GROWTH",
           "title": "ANZ Business Confidence",
           "impact": "LOW",
@@ -21348,7 +22002,7 @@
           ]
         },
         {
-          "id": "ev_3402824882300399298",
+          "id": "ev_1042612905569366534",
           "pillar": "GROWTH",
           "title": "BusinessNZ Services Index",
           "impact": "LOW",
@@ -21361,6 +22015,13 @@
           "source": "Forex Factory Official Feed",
           "history": [
             {
+              "date": "Sun, Dec 13, 2026",
+              "actual": "51.7",
+              "forecast": "—",
+              "previous": "51.7",
+              "surprise": "INLINE"
+            },
+            {
               "date": "Prior Official Release",
               "actual": "51.7",
               "forecast": "—",
@@ -21370,7 +22031,7 @@
           ]
         },
         {
-          "id": "ev_6917130960168095934",
+          "id": "ev_8032438738764920662",
           "pillar": "GROWTH",
           "title": "Current Account",
           "impact": "LOW",
@@ -21382,6 +22043,13 @@
           "status": "BEAT",
           "source": "Forex Factory Official Feed",
           "history": [
+            {
+              "date": "Tue, Dec 15, 2026",
+              "actual": "-1.67B",
+              "forecast": "-9.14B",
+              "previous": "-1.67B",
+              "surprise": "BEAT"
+            },
             {
               "date": "Nov 15, 2026",
               "actual": "-1.67B",
@@ -21469,7 +22137,7 @@
           ]
         },
         {
-          "id": "ev_4688232634024155229",
+          "id": "ev_3422272769183271765",
           "pillar": "GROWTH",
           "title": "Trade Balance",
           "impact": "LOW",
@@ -21568,7 +22236,7 @@
           ]
         },
         {
-          "id": "ev_6628176408016425779",
+          "id": "ev_2658132802423762777",
           "pillar": "GROWTH",
           "title": "Westpac Consumer Sentiment",
           "impact": "LOW",
@@ -21580,6 +22248,13 @@
           "status": "INLINE",
           "source": "Forex Factory Official Feed",
           "history": [
+            {
+              "date": "Tue, Dec 15, 2026",
+              "actual": "89.5",
+              "forecast": "—",
+              "previous": "89.5",
+              "surprise": "INLINE"
+            },
             {
               "date": "Nov 15, 2026",
               "actual": "89.5",
@@ -21667,7 +22342,7 @@
           ]
         },
         {
-          "id": "ev_8591356512529634527",
+          "id": "ev_5536220103993441294",
           "pillar": "CENTRAL BANK",
           "title": "FPI m/m",
           "impact": "LOW",
@@ -21768,7 +22443,7 @@
       ],
       "CAD": [
         {
-          "id": "ev_463747289410796428",
+          "id": "ev_4265728448301187508",
           "pillar": "INFLATION",
           "title": "CPI m/m",
           "impact": "HIGH",
@@ -21781,6 +22456,13 @@
           "source": "Forex Factory Official Feed",
           "history": [
             {
+              "date": "Mon, Dec 14, 2026",
+              "actual": "0.2%",
+              "forecast": "-0.4%",
+              "previous": "0.2%",
+              "surprise": "BEAT"
+            },
+            {
               "date": "Prior Official Release",
               "actual": "0.2%",
               "forecast": "—",
@@ -21790,7 +22472,7 @@
           ]
         },
         {
-          "id": "ev_5047035476710889069",
+          "id": "ev_5873641845067085080",
           "pillar": "INFLATION",
           "title": "Median CPI y/y",
           "impact": "HIGH",
@@ -21803,6 +22485,13 @@
           "source": "Forex Factory Official Feed",
           "history": [
             {
+              "date": "Mon, Dec 14, 2026",
+              "actual": "2.0%",
+              "forecast": "2.1%",
+              "previous": "2.0%",
+              "surprise": "MISS"
+            },
+            {
               "date": "Prior Official Release",
               "actual": "2.0%",
               "forecast": "—",
@@ -21812,7 +22501,7 @@
           ]
         },
         {
-          "id": "ev_1884289860282805714",
+          "id": "ev_4904818151317849118",
           "pillar": "INFLATION",
           "title": "Trimmed CPI y/y",
           "impact": "HIGH",
@@ -21825,6 +22514,13 @@
           "source": "Forex Factory Official Feed",
           "history": [
             {
+              "date": "Mon, Dec 14, 2026",
+              "actual": "1.8%",
+              "forecast": "1.9%",
+              "previous": "1.8%",
+              "surprise": "MISS"
+            },
+            {
               "date": "Prior Official Release",
               "actual": "1.8%",
               "forecast": "—",
@@ -21834,7 +22530,7 @@
           ]
         },
         {
-          "id": "ev_1269462499746868133",
+          "id": "ev_768316138468097933",
           "pillar": "INFLATION",
           "title": "Core CPI m/m",
           "impact": "LOW",
@@ -21847,6 +22543,13 @@
           "source": "Forex Factory Official Feed",
           "history": [
             {
+              "date": "Mon, Dec 14, 2026",
+              "actual": "0.4%",
+              "forecast": "—",
+              "previous": "0.4%",
+              "surprise": "INLINE"
+            },
+            {
               "date": "Prior Official Release",
               "actual": "0.4%",
               "forecast": "—",
@@ -21856,7 +22559,7 @@
           ]
         },
         {
-          "id": "ev_5266330696318518098",
+          "id": "ev_5817438763032914071",
           "pillar": "INFLATION",
           "title": "IPPI m/m",
           "impact": "LOW",
@@ -21955,7 +22658,7 @@
           ]
         },
         {
-          "id": "ev_412588140770046359",
+          "id": "ev_1952469415983219852",
           "pillar": "GROWTH",
           "title": "Core Retail Sales m/m",
           "impact": "LOW",
@@ -22054,7 +22757,7 @@
           ]
         },
         {
-          "id": "ev_3567086322354061603",
+          "id": "ev_6213585618782214395",
           "pillar": "GROWTH",
           "title": "Housing Starts",
           "impact": "LOW",
@@ -22066,6 +22769,13 @@
           "status": "MISS",
           "source": "Forex Factory Official Feed",
           "history": [
+            {
+              "date": "Tue, Dec 15, 2026",
+              "actual": "245K",
+              "forecast": "248K",
+              "previous": "245K",
+              "surprise": "MISS"
+            },
             {
               "date": "Nov 15, 2026",
               "actual": "245K",
@@ -22153,7 +22863,7 @@
           ]
         },
         {
-          "id": "ev_1418055529938112957",
+          "id": "ev_640075714693100194",
           "pillar": "GROWTH",
           "title": "Manufacturing Sales m/m",
           "impact": "LOW",
@@ -22166,6 +22876,13 @@
           "source": "Forex Factory Official Feed",
           "history": [
             {
+              "date": "Mon, Dec 14, 2026",
+              "actual": "0.0%",
+              "forecast": "2.0%",
+              "previous": "0.0%",
+              "surprise": "MISS"
+            },
+            {
               "date": "Prior Official Release",
               "actual": "0.0%",
               "forecast": "—",
@@ -22175,7 +22892,7 @@
           ]
         },
         {
-          "id": "ev_3209967852514664809",
+          "id": "ev_7941200673681078299",
           "pillar": "GROWTH",
           "title": "Retail Sales m/m",
           "impact": "LOW",
@@ -22274,7 +22991,7 @@
           ]
         },
         {
-          "id": "ev_458322808845605473",
+          "id": "ev_7191971392006600356",
           "pillar": "GROWTH",
           "title": "Wholesale Sales m/m",
           "impact": "LOW",
@@ -22286,6 +23003,13 @@
           "status": "BEAT",
           "source": "Forex Factory Official Feed",
           "history": [
+            {
+              "date": "Tue, Dec 15, 2026",
+              "actual": "0.7%",
+              "forecast": "-1.7%",
+              "previous": "0.7%",
+              "surprise": "BEAT"
+            },
             {
               "date": "Nov 15, 2026",
               "actual": "0.70%",
@@ -22373,7 +23097,7 @@
           ]
         },
         {
-          "id": "ev_8696434532928506813",
+          "id": "ev_6147637889226298560",
           "pillar": "CENTRAL BANK",
           "title": "BOC Gov Macklem Speaks",
           "impact": "MEDIUM",
@@ -22472,7 +23196,7 @@
           ]
         },
         {
-          "id": "ev_8798886040875239423",
+          "id": "ev_5916317251417769753",
           "pillar": "CENTRAL BANK",
           "title": "Foreign Securities Purchases",
           "impact": "LOW",
@@ -22571,7 +23295,7 @@
           ]
         },
         {
-          "id": "ev_3062581575656248144",
+          "id": "ev_8860944274918170039",
           "pillar": "CENTRAL BANK",
           "title": "NHPI m/m",
           "impact": "LOW",
@@ -22670,7 +23394,7 @@
           ]
         },
         {
-          "id": "ev_4554369557992514773",
+          "id": "ev_7639281080318315867",
           "pillar": "CENTRAL BANK",
           "title": "RMPI m/m",
           "impact": "LOW",
