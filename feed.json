@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-16T21:10:46Z",
-  "lastAiSearchAt": "2026-12-16T21:10:46Z",
+  "updatedAt": "2026-12-16T21:38:07Z",
+  "lastAiSearchAt": "2026-12-16T21:38:07Z",
   "crossAsset": {
     "regime": "RISK-OFF",
     "vix": 20.4,
@@ -131,7 +131,7 @@
   "profiles": {
     "USD": {
       "bank": "Federal Reserve (FOMC)",
-      "score": 85,
+      "score": 92,
       "bias": "BULLISH",
       "stance": "Hawkish Hold",
       "policy": 5.75,
@@ -143,14 +143,14 @@
       "reerDeviationPct": 1.4,
       "conviction": "High Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 89,
-        "yieldsAndCarry": 85,
-        "inflationDynamics": 82,
-        "laborAndMacroReleases": 87,
-        "cftcInstitutionalFlows": 81,
-        "reerAndRiskRegime": 86,
-        "beatsCount": 2,
-        "missesCount": 3
+        "centralBankPolicy": 96,
+        "yieldsAndCarry": 76,
+        "inflationDynamics": 90,
+        "laborAndMacroReleases": 70,
+        "cftcInstitutionalFlows": 50,
+        "reerAndRiskRegime": 68,
+        "beatsCount": 10,
+        "missesCount": 6
       },
       "nextMeeting": "January 27, 2027",
       "ois12mOutlook": "The OIS market is pricing a strictly hawkish trajectory over the next 12 months as the 'Warsh Fed' prioritizes price stability over slowing labor indicators. Markets have fully baked in 50 basis points of cumulative hikes by July 2027 to combat the resurgence in import-led inflation. The overnight index swap curve shows a terminal rate expectation of 6.25% by late 2027, a significant upward shift from the previous quarter's expectations. Traders are currently assigning a 65% probability to a 25bps hike at the January meeting, followed by a sustained hold to gauge the impact of higher yields on the real economy.",
@@ -260,7 +260,7 @@
     },
     "EUR": {
       "bank": "European Central Bank (ECB)",
-      "score": 27,
+      "score": 30,
       "bias": "BEARISH",
       "stance": "Dovish Easing",
       "policy": 3.25,
@@ -272,14 +272,14 @@
       "reerDeviationPct": -0.5,
       "conviction": "Moderate Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 31,
+        "centralBankPolicy": 26,
         "yieldsAndCarry": 27,
-        "inflationDynamics": 24,
-        "laborAndMacroReleases": 29,
-        "cftcInstitutionalFlows": 23,
-        "reerAndRiskRegime": 28,
-        "beatsCount": 1,
-        "missesCount": 2
+        "inflationDynamics": 28,
+        "laborAndMacroReleases": 50,
+        "cftcInstitutionalFlows": 50,
+        "reerAndRiskRegime": 26,
+        "beatsCount": 3,
+        "missesCount": 3
       },
       "nextMeeting": "2027-01-21",
       "ois12mOutlook": "The OIS market is pricing in a cautious easing cycle with approximately 75 to 100 basis points of cumulative cuts over the next 12 months. Short-term pricing reflects a high probability of a hold in January followed by a 25bps cut in March as growth concerns outweigh the recent inflation stickiness. The curve suggests the ECB will prioritize stabilizing the economy as PMIs remain in contractionary territory. By late 2027, markets expect the terminal rate to settle near 2.25% if the current slowdown persists. Overall sentiment remains cautious with a dovish tilt in the medium term despite the headline CPI overshoot.",
@@ -408,13 +408,13 @@
       "conviction": "High Conviction",
       "scoreBreakdown": {
         "centralBankPolicy": 67,
-        "yieldsAndCarry": 63,
-        "inflationDynamics": 60,
-        "laborAndMacroReleases": 65,
-        "cftcInstitutionalFlows": 59,
-        "reerAndRiskRegime": 64,
+        "yieldsAndCarry": 74,
+        "inflationDynamics": 61,
+        "laborAndMacroReleases": 30,
+        "cftcInstitutionalFlows": 50,
+        "reerAndRiskRegime": 50,
         "beatsCount": 0,
-        "missesCount": 1
+        "missesCount": 4
       },
       "nextMeeting": "December 17, 2026",
       "ois12mOutlook": "The Bank of England is expected to maintain a hawkish stance through the first half of 2027, with SONIA OIS markets pricing in a high probability of a 25 bps hike in December 2026. Market pricing suggests the Bank Rate will peak near 4.50%–4.60% by mid-2027 as the MPC battles persistent services inflation and a resilient labor market. However, the 12-month outlook indicates a plateau in rates by late 2027, with markets beginning to price in a potential pause or slight easing as the cumulative impact of restrictive policy and a hawkish Federal Reserve under Chair Kevin Warsh weigh on global growth momentum.",
@@ -550,7 +550,7 @@
     },
     "JPY": {
       "bank": "Bank of Japan (BoJ)",
-      "score": 27,
+      "score": 32,
       "bias": "BEARISH",
       "stance": "Ultra-Gradual",
       "policy": 0.5,
@@ -562,14 +562,14 @@
       "reerDeviationPct": -11.4,
       "conviction": "Low Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 31,
-        "yieldsAndCarry": 27,
-        "inflationDynamics": 24,
-        "laborAndMacroReleases": 29,
-        "cftcInstitutionalFlows": 23,
-        "reerAndRiskRegime": 28,
-        "beatsCount": 1,
-        "missesCount": 0
+        "centralBankPolicy": 38,
+        "yieldsAndCarry": 33,
+        "inflationDynamics": 30,
+        "laborAndMacroReleases": 55,
+        "cftcInstitutionalFlows": 50,
+        "reerAndRiskRegime": 44,
+        "beatsCount": 5,
+        "missesCount": 4
       },
       "nextMeeting": "January 22, 2027",
       "ois12mOutlook": "The OIS market is pricing a steady tightening cycle for the Bank of Japan through 2027 as the bank attempts to defend the Yen against a hawkish Kevin Warsh-led Federal Reserve. Markets currently reflect a cumulative 50 basis points of tightening over the next 12 months, bringing the terminal rate toward 1.00% by year-end. Pricing suggests a front-loaded path with a high probability of a follow-up move in Q1 2027 to stabilize the carry trade. Investors remain cautious as the BoJ balances domestic demand weakness against the inflationary pressures of a breached 160 USD/JPY level.",
@@ -679,7 +679,7 @@
     },
     "CHF": {
       "bank": "Swiss National Bank (SNB)",
-      "score": 79,
+      "score": 77,
       "bias": "BULLISH",
       "stance": "Defensive Floor",
       "policy": 0.0,
@@ -691,12 +691,12 @@
       "reerDeviationPct": 1.8,
       "conviction": "Low Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 83,
-        "yieldsAndCarry": 79,
-        "inflationDynamics": 76,
-        "laborAndMacroReleases": 81,
-        "cftcInstitutionalFlows": 75,
-        "reerAndRiskRegime": 80,
+        "centralBankPolicy": 80,
+        "yieldsAndCarry": 32,
+        "inflationDynamics": 75,
+        "laborAndMacroReleases": 55,
+        "cftcInstitutionalFlows": 50,
+        "reerAndRiskRegime": 68,
         "beatsCount": 1,
         "missesCount": 0
       },
@@ -808,7 +808,7 @@
     },
     "AUD": {
       "bank": "Reserve Bank of Australia (RBA)",
-      "score": 46,
+      "score": 53,
       "bias": "NEUTRAL",
       "stance": "Cautious Hold",
       "policy": 4.6,
@@ -820,14 +820,14 @@
       "reerDeviationPct": -0.8,
       "conviction": "Moderate Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 50,
-        "yieldsAndCarry": 46,
-        "inflationDynamics": 43,
-        "laborAndMacroReleases": 48,
-        "cftcInstitutionalFlows": 42,
-        "reerAndRiskRegime": 47,
-        "beatsCount": 0,
-        "missesCount": 0
+        "centralBankPolicy": 58,
+        "yieldsAndCarry": 70,
+        "inflationDynamics": 51,
+        "laborAndMacroReleases": 65,
+        "cftcInstitutionalFlows": 50,
+        "reerAndRiskRegime": 32,
+        "beatsCount": 4,
+        "missesCount": 1
       },
       "nextMeeting": "February 2, 2027",
       "ois12mOutlook": "The 12-month OIS outlook for the AUD reflects a market in transition, shifting from a 'higher for longer' regime toward a defensive easing cycle starting in mid-2027. Currently, the curve prices in approximately -50 basis points of cumulative cuts over the next year, though the front end remains remarkably stubborn due to the 5.3% inflation expectations print. Markets expect the RBA to maintain the 4.60% cash rate through the first quarter of 2027 to ensure price stability before the deteriorating labor market forces a pivot. By December 2027, the terminal rate is expected to sit near 4.10% as the RBA aligns with the global easing trend led by Kevin Warsh’s Federal Reserve. The path remains volatile, with traders closely monitoring if the current economic contraction in services leads to a faster-than-anticipated easing cycle.",
@@ -935,7 +935,7 @@
     },
     "NZD": {
       "bank": "Reserve Bank of New Zealand (RBNZ)",
-      "score": 32,
+      "score": 34,
       "bias": "BEARISH",
       "stance": "Dovish Easing",
       "policy": 3.0,
@@ -947,12 +947,12 @@
       "reerDeviationPct": -3.5,
       "conviction": "Low Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 36,
-        "yieldsAndCarry": 32,
-        "inflationDynamics": 29,
-        "laborAndMacroReleases": 34,
-        "cftcInstitutionalFlows": 28,
-        "reerAndRiskRegime": 33,
+        "centralBankPolicy": 40,
+        "yieldsAndCarry": 65,
+        "inflationDynamics": 32,
+        "laborAndMacroReleases": 50,
+        "cftcInstitutionalFlows": 50,
+        "reerAndRiskRegime": 32,
         "beatsCount": 0,
         "missesCount": 0
       },
@@ -998,7 +998,7 @@
     },
     "CAD": {
       "bank": "Bank of Canada (BoC)",
-      "score": 53,
+      "score": 54,
       "bias": "NEUTRAL",
       "stance": "Neutral Hold",
       "policy": 4.25,
@@ -1010,14 +1010,14 @@
       "reerDeviationPct": -3.2,
       "conviction": "Moderate Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 57,
-        "yieldsAndCarry": 53,
-        "inflationDynamics": 50,
-        "laborAndMacroReleases": 55,
-        "cftcInstitutionalFlows": 49,
-        "reerAndRiskRegime": 54,
-        "beatsCount": 1,
-        "missesCount": 2
+        "centralBankPolicy": 58,
+        "yieldsAndCarry": 77,
+        "inflationDynamics": 52,
+        "laborAndMacroReleases": 25,
+        "cftcInstitutionalFlows": 50,
+        "reerAndRiskRegime": 62,
+        "beatsCount": 2,
+        "missesCount": 7
       },
       "nextMeeting": "January 20, 2027",
       "ois12mOutlook": "Markets are currently pricing a hawkish trajectory for the Bank of Canada with a cumulative 50 basis points of tightening expected over the next 12 months. The OIS curve shifted upward following the 0.2% month-over-month CPI print and the 0.3% increase in IPPI, signaling persistent producer-level inflation. Short-term swaps indicate a 60% probability of a 25bps hike at the January meeting, as the BoC aims to stay synchronized with the Warsh-led Federal Reserve. Investors are paying a premium for CAD exposure due to the widening yield spread relative to the EUR and JPY. Overall, the OIS market reflects a 'higher for longer' regime with no cuts priced in until late 2027.",
@@ -1501,29 +1501,6 @@
       "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE04NXZfLTlEU3FzVzdkbWlVVmNQUm5EMUV0WW0tY2VCeW9pUTMxZ1RfUkQ3cThhLXBteEpzZ3ZwVkpQZUFValZ0ZWdIVmJZWGhleDRiRzRTUElZYWpDRmpwZHZJNlhXWGxSTmlrR2JBUGdzdVE0UHBuOHNMSS3SAYIBQVVfeXFMTU55VnZRaDUwSzFPWXZRMUY0NVdzRmNjRi1iUEEyNlJJNU96NXNQcG1SZDZNRVV5X01ObTlTWElYcTRaQ3dLVGpSSXgtRXNlQTFfTDFCbTdYUThLU3Rhd2tLUXdRamhoM08xaUp1ZVdsbk9tV2cxNU1BV0I5aElLME94UQ?oc=5"
     },
     {
-      "title": "Dollar scales new highs on hawkish Fed projections, fresh US data",
-      "source": "Reuters",
-      "category": "CENTRAL BANKS",
-      "currency": "USD",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "Wed, 16 Dec 2026 15:55:13 GMT",
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Dollar scales new highs on hawkish Fed projections, fresh US data (reported by Reuters). Dollar scales new highs on hawkish Fed projections, fresh US data Reuters Traders are assessing how this development shifts the immediate USD policy outlook and sovereign yield pricing.",
-      "keyTakeaways": [
-        "Core Headline & Source (Reuters): Dollar scales new highs on hawkish Fed projections, fresh US data.",
-        "Article Details: Dollar scales new highs on hawkish Fed projections, fresh US data Reuters.",
-        "Direct USD Currency Impact (BULLISH): The reported facts lean BULLISH for USD by shifting near-term rate expectations and capital flows."
-      ],
-      "fullArticleText": "Dollar scales new highs on hawkish Fed projections, fresh US data Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOc0QtWUEzQjI4WHdwRTVKTjliQjVQTktKeTdCbEZmeFlOY3JuVHZGcm56X2ptaThqX08tb2VRRVpjUlVHSEJuSnM4dlV5Q1Brc3ExRUFBRVZ4NGVEQ1JZM2dKNnpQUjdHYWVzWVhSaWxpaGFJNmZUMkhLQjhBTFF6cTlpY0xxNU14OGgxRHVSdDg3alN2a1o3N1ZyZU85ZWJvWlRr?oc=5"
-    },
-    {
       "title": "PPI: Hotter-than-expected wholesale inflation keeps Fed rate hike in play for January",
       "source": "Yahoo Finance",
       "category": "CENTRAL BANKS",
@@ -1570,6 +1547,29 @@
       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQLWFYWERTdVhNaUJNMk5HWkE0VjRhRjhPVjdheE5SdEJqQUtJcE5iWFJpMF9BWFpxYWhCZ0E0YXp6RllaUGZMMDhuQS1UZDJ3c0tnMlpuUnB4MXM4ekJKMURjRV81SUxHNVFJZWo4X3g0Y2tLN1NONllxR3RfeTNjRlhBSlpkZVdjN1I1bHlkWEVIVEVEY1RvRE9xSEFkd0llTjhlVkJ3a3VqTzdVT0FMT25ubmdUQQ?oc=5"
     },
     {
+      "title": "United States Dollar Index gains as hot core inflation reinforces Fed rate hike bets",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "USD",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "Wed, 16 Dec 2026 02:25:46 GMT",
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "United States Dollar Index gains as hot core inflation reinforces Fed rate hike bets (reported by FXStreet). United States Dollar Index gains as hot core inflation reinforces Fed rate hike bets FXStreet Traders are assessing how this development shifts the immediate USD policy outlook and sovereign yield pricing.",
+      "keyTakeaways": [
+        "Core Headline & Source (FXStreet): United States Dollar Index gains as hot core inflation reinforces Fed rate hike bets.",
+        "Article Details: United States Dollar Index gains as hot core inflation reinforces Fed rate hike bets FXStreet.",
+        "Direct USD Currency Impact (BULLISH): The reported facts lean BULLISH for USD by shifting near-term rate expectations and capital flows."
+      ],
+      "fullArticleText": "United States Dollar Index gains as hot core inflation reinforces Fed rate hike bets FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQWTJIOE9EOElRcmlqOTJ4b2UtM21KaHNId0tMblgtb21rM3Z0V2dSY1RXNVc1LTEwSFl3LTBEMUhqMlZRa2dQcldIRzVGbmNQaVRTVTZJVXVLZlRlY0VIY3NETW1tVFZPdzdHN2l3am4yMDNIT2VtelpISm1GSHFfQ1FtZ2JjTEZUcDUyTUNDYm9YZzQwdWtEODk0ZzVzSWluTUV6M3BvWTNtTG1ORGYtcFNpRkJiWE9EODJFcVM1cHVpSzB3alE?oc=5"
+    },
+    {
       "title": "Gold falls on firm dollar as sticky inflation keeps interest rates in focus",
       "source": "Kitco",
       "category": "CENTRAL BANKS",
@@ -1591,29 +1591,6 @@
       ],
       "fullArticleText": "Gold falls on firm dollar as sticky inflation keeps interest rates in focus Kitco",
       "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPbXhhZmhnVC1qNkU2M1dORW5sYkNINjI2dnVGV0RhQUxaaHZpei13R21lMzZOUU53dE51dTBPV2pEZWdKMkxKSGFKZkZPQzFNMzBxb2huSHZmS01zRGdZWk9wb2ZsMG9TMUxJZHZNTW83RlFTLWF3dTVHMXdSZnRJTEZSRTU0YUd3TDlCWmwwWGpqN3cyQmRtSXZqbDl3Tm9xaWlFaHl5dWxyMWlnNnY1V0tVS2xmRHRf?oc=5"
-    },
-    {
-      "title": "ECB presents new euro banknotes",
-      "source": "DW.com",
-      "category": "CENTRAL BANKS",
-      "currency": "EUR",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "Mon, 14 Dec 2026 19:30:48 GMT",
-      "currencyImpacts": [
-        {
-          "code": "EUR",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "ECB presents new euro banknotes (reported by DW.com). ECB presents new euro banknotes DW.com Traders are assessing how this development shifts the immediate EUR policy outlook and sovereign yield pricing.",
-      "keyTakeaways": [
-        "Core Headline & Source (DW.com): ECB presents new euro banknotes.",
-        "Article Details: ECB presents new euro banknotes DW.com.",
-        "Direct EUR Currency Impact (BULLISH): The reported facts lean BULLISH for EUR by shifting near-term rate expectations and capital flows."
-      ],
-      "fullArticleText": "ECB presents new euro banknotes DW.com",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5GekF6QkpfNnJ0bHFCM0lsMklNckhYMzh1TFJuZ3R5Y0N2RF8yM1ZmRDlWUlNzbTlIenpIaV9fS21xcTRzeG0wWkxjWXRLX01UdDNBb3BCSjN4R01DdFUzekhhZkU2UFQ2YjRjWlFpcUFOd9IBckFVX3lxTE9Cb2VBbTJRZUlQX0ZWZ0dsZTA3RXlRTVRnX3BDNkY1alBEZDhlUmU4SlZKZjVJelAxaUswdlhqUG1jVHRBY2FjdHVma0d1YUdTTXhaaVZmUmMxc05oTWpXcUhRYmwzWENEYWItR2pLblFjdw?oc=5"
     },
     {
       "title": "Lagarde’s last ECB rate hike, according to ‘Milton Friedman’",
@@ -1639,27 +1616,27 @@
       "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNdzY4aXJtOFJTRnpOV3BrVGY2VFF1TmREdUQ2UGdMUDdybHpnTzJ4enVfcG1UVTZ4WWcyZHkzY3NQWEtOand4VndnTHBIYnZDQndPVERtQ3gtTDAwUHo1Z3dQQUhxaVRiaV82T0RYZndxR1ExbW5ZUFo1eF9PRENmXw?oc=5"
     },
     {
-      "title": "Euro drops as hawkish Fed outlook supports US Dollar",
-      "source": "FXStreet",
+      "title": "ECB presents new euro banknotes",
+      "source": "DW.com",
       "category": "CENTRAL BANKS",
       "currency": "EUR",
-      "dir": "BEARISH",
+      "dir": "BULLISH",
       "impact": "HIGH",
-      "publishedAt": "Wed, 16 Dec 2026 01:06:21 GMT",
+      "publishedAt": "Mon, 14 Dec 2026 19:30:48 GMT",
       "currencyImpacts": [
         {
           "code": "EUR",
-          "dir": "BEARISH"
+          "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Euro drops as hawkish Fed outlook supports US Dollar (reported by FXStreet). Euro drops as hawkish Fed outlook supports US Dollar FXStreet Traders are assessing how this development shifts the immediate EUR policy outlook and sovereign yield pricing.",
+      "summaryEn": "ECB presents new euro banknotes (reported by DW.com). ECB presents new euro banknotes DW.com Traders are assessing how this development shifts the immediate EUR policy outlook and sovereign yield pricing.",
       "keyTakeaways": [
-        "Core Headline & Source (FXStreet): Euro drops as hawkish Fed outlook supports US Dollar.",
-        "Article Details: Euro drops as hawkish Fed outlook supports US Dollar FXStreet.",
-        "Direct EUR Currency Impact (BEARISH): The reported facts lean BEARISH for EUR by shifting near-term rate expectations and capital flows."
+        "Core Headline & Source (DW.com): ECB presents new euro banknotes.",
+        "Article Details: ECB presents new euro banknotes DW.com.",
+        "Direct EUR Currency Impact (BULLISH): The reported facts lean BULLISH for EUR by shifting near-term rate expectations and capital flows."
       ],
-      "fullArticleText": "Euro drops as hawkish Fed outlook supports US Dollar FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOU1A0TXZGZHAzNzlnOENjeGxsWHpMQllEOUxHS3N4TmdXVUgwUXFGRWFVVzQ4aTJkQWNrc21Gczg0TW13NGRGWnY4ZjNaRXMyR1BMbnhINVBZVDBMclNZcWdZYkFaNHgwTUpBTlU5MWpOc0sydm9adHNtbldTZkFtTEpLTUVGc3A1TzQ2b2s1RzlsclZHT3dNd2ZUUQ?oc=5"
+      "fullArticleText": "ECB presents new euro banknotes DW.com",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5GekF6QkpfNnJ0bHFCM0lsMklNckhYMzh1TFJuZ3R5Y0N2RF8yM1ZmRDlWUlNzbTlIenpIaV9fS21xcTRzeG0wWkxjWXRLX01UdDNBb3BCSjN4R01DdFUzekhhZkU2UFQ2YjRjWlFpcUFOd9IBckFVX3lxTE9Cb2VBbTJRZUlQX0ZWZ0dsZTA3RXlRTVRnX3BDNkY1alBEZDhlUmU4SlZKZjVJelAxaUswdlhqUG1jVHRBY2FjdHVma0d1YUdTTXhaaVZmUmMxc05oTWpXcUhRYmwzWENEYWItR2pLblFjdw?oc=5"
     },
     {
       "title": "Pretty fly: Birds beat cultural icons for new euro banknotes",
@@ -1706,6 +1683,29 @@
       ],
       "fullArticleText": "Europe Assembles a New Team to Steer Its Economy The New York Times",
       "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOcldadmZ3enZsMDN0X3N2VXJsUnhGSjR6N1VHek1HU0kzdmhFanM2cExXa3lxZ2pvUFhULTlaZFlQQ2c3Nzc2RWtmdVA0SWt6RndQckRRRHg3ZW9iYlBwODdGeHd1OXNGbmwzQ2lxaGh5ZnA2VThsbW5nLUtocnRsaA?oc=5"
+    },
+    {
+      "title": "What to Expect From November’s Eurozone Inflation Data",
+      "source": "Morningstar",
+      "category": "CENTRAL BANKS",
+      "currency": "EUR",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "Thu, 26 Nov 2026 08:00:00 GMT",
+      "currencyImpacts": [
+        {
+          "code": "EUR",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "What to Expect From November’s Eurozone Inflation Data (reported by Morningstar). What to Expect From November’s Eurozone Inflation Data Morningstar Traders are assessing how this development shifts the immediate EUR policy outlook and sovereign yield pricing.",
+      "keyTakeaways": [
+        "Core Headline & Source (Morningstar): What to Expect From November’s Eurozone Inflation Data.",
+        "Article Details: What to Expect From November’s Eurozone Inflation Data Morningstar.",
+        "Direct EUR Currency Impact (BULLISH): The reported facts lean BULLISH for EUR by shifting near-term rate expectations and capital flows."
+      ],
+      "fullArticleText": "What to Expect From November’s Eurozone Inflation Data Morningstar",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNZEh0Zi1nNTJBUmNpSkpQdkdnMGRLVEZvRXFNaXp2WTZKNWxHRDd4MHpxd2ZpeGhBVUJydUg2bXY5eEFDblV5WlB5ZzY4QnQ5R21ZZERDOFlNUlRoMnJlLTBuQlZfRVk3eVFWVldEYjVWTHhxUXM1TGF2OFlBTWVqd281Mms0YWVrR3c1bk1KY1VWU1kx?oc=5"
     },
     {
       "title": "UK inflation sticks at 3.6% ahead of expected BoE rate hike",
@@ -1823,6 +1823,29 @@
       "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQUkY3SHh4MFlWOE9sdmR1b1dPU1dCS1lVYXYxOFRDN3Q1eTFfMTNFSU9ETGRaWnlublhJTEZKMVZxN0w2MjdRMDZMaUxiTFU1ZloxbHlQRnROYzNfUmIwcXRMbHNzX29hUFI2akpwanpJQmtuSnh2NWpISjYyMVRjSThDWHotaHE4QlZ2Xy1jaGdQTmxOcnl3?oc=5"
     },
     {
+      "title": "BOJ Set to Cap Year With Most Rate Hikes in 37 Years: Day Guide",
+      "source": "Bloomberg",
+      "category": "CENTRAL BANKS",
+      "currency": "JPY",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "Wed, 16 Dec 2026 21:00:00 GMT",
+      "currencyImpacts": [
+        {
+          "code": "JPY",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "BOJ Set to Cap Year With Most Rate Hikes in 37 Years: Day Guide (reported by Bloomberg). BOJ Set to Cap Year With Most Rate Hikes in 37 Years: Day Guide Bloomberg Traders are assessing how this development shifts the immediate JPY policy outlook and sovereign yield pricing.",
+      "keyTakeaways": [
+        "Core Headline & Source (Bloomberg): BOJ Set to Cap Year With Most Rate Hikes in 37 Years: Day Guide.",
+        "Article Details: BOJ Set to Cap Year With Most Rate Hikes in 37 Years: Day Guide Bloomberg.",
+        "Direct JPY Currency Impact (BULLISH): The reported facts lean BULLISH for JPY by shifting near-term rate expectations and capital flows."
+      ],
+      "fullArticleText": "BOJ Set to Cap Year With Most Rate Hikes in 37 Years: Day Guide Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPT005Vkt2Y2plbG8zbHl5MWFmVWNxQTRELTFNeGxMc0tRdHBScjZoRWVxYWdMNlV2OUVQRFp2UFA0VXZtZEJ5czQxdXZLRmJnSkRhRXRtVi1IVFp1azUtMmo5UHpIQ0RKNm5jZG1WUDFyZnplTVBfd1B3RkhacTlxY1hPdDJtREk1ZHBXbXRkRDlKS19qcXowWUE4T3YyV2tyZWI4QmJ3ZzdDV3VtcFVpRkxOOA?oc=5"
+    },
+    {
       "title": "Bank of Japan set to hike rates to 31-year high, signal more to come",
       "source": "Reuters",
       "category": "CENTRAL BANKS",
@@ -1913,144 +1936,6 @@
       ],
       "fullArticleText": "Why higher rates are not luring Japanese money home Nikkei Asia",
       "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOQzJfa3FnT2N1WkNrNVZrSGxiejFGb2p5bVdtM2FIbFZaYzhFdEtOb0FUbUM3OTZtUVVfdUc5dFlHX2JCQXJ2bDVFNnFtNzNjTGs1UXJyV0FKTVhHOGVGck9Cc2tMd2x2cUJNSWtZUFV3a1VYRE9nTTBONkRnajBpcUk0dkxyUkpaTmcw?oc=5"
-    },
-    {
-      "title": "Bank of Japan set to take rates to 31-year high",
-      "source": "The Japan Times",
-      "category": "CENTRAL BANKS",
-      "currency": "JPY",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "Wed, 16 Dec 2026 04:56:00 GMT",
-      "currencyImpacts": [
-        {
-          "code": "JPY",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Bank of Japan set to take rates to 31-year high (reported by The Japan Times). Bank of Japan set to take rates to 31-year high The Japan Times Traders are assessing how this development shifts the immediate JPY policy outlook and sovereign yield pricing.",
-      "keyTakeaways": [
-        "Core Headline & Source (The Japan Times): Bank of Japan set to take rates to 31-year high.",
-        "Article Details: Bank of Japan set to take rates to 31-year high The Japan Times.",
-        "Direct JPY Currency Impact (BULLISH): The reported facts lean BULLISH for JPY by shifting near-term rate expectations and capital flows."
-      ],
-      "fullArticleText": "Bank of Japan set to take rates to 31-year high The Japan Times",
-      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNRng3M0h0UGpMU01Hc3lIMko5OVN1ZGlQVE1WZmRhV3FvUGhINmxGTUQwam9vWGRmNGpqSTRCUVozYVY2WVphbllPbS1hTHFCVGdoZ2gzNU1MX1hmeUs0UFhiQ2h5QVpyTEpSSXMzaWVnMlN6UTdVbTl4M3Bfc0I1ZU8wNVJCMXZD?oc=5"
-    },
-    {
-      "title": "Swiss National Bank's Schlegel: Ready to take policy action to ensure price stability",
-      "source": "FXStreet",
-      "category": "CENTRAL BANKS",
-      "currency": "CHF",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "Thu, 10 Dec 2026 09:09:01 GMT",
-      "currencyImpacts": [
-        {
-          "code": "CHF",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Swiss National Bank's Schlegel: Ready to take policy action to ensure price stability (reported by FXStreet). Swiss National Bank's Schlegel: Ready to take policy action to ensure price stability FXStreet Traders are assessing how this development shifts the immediate CHF policy outlook and sovereign yield pricing.",
-      "keyTakeaways": [
-        "Core Headline & Source (FXStreet): Swiss National Bank's Schlegel: Ready to take policy action to ensure price stability.",
-        "Article Details: Swiss National Bank's Schlegel: Ready to take policy action to ensure price stability FXStreet.",
-        "Direct CHF Currency Impact (BULLISH): The reported facts lean BULLISH for CHF by shifting near-term rate expectations and capital flows."
-      ],
-      "fullArticleText": "Swiss National Bank's Schlegel: Ready to take policy action to ensure price stability FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNcFB5OWM0MzBVMnhubWlXVFVweXJXTDFSdm55NzFUaDBPTWh2SHZ3SHlSb1h1MzlSZHU1Tk95VnI0U25ubHVlYk12aWVldGEwNW9Ca055TFg2al8xQktBUUhUY0xlLTdnWWliYzhHZEdCdWZZbVBEQUZLTHl5c2Jib1lNVS01Y0lhYlhZMGRmb1VKOEkwN0FBbzJXbUtzNmpsWkgwZXJ5YnBsUThrcWh0Vmo4dGtiRzdmQUhYYUlRVUk0Y0pN?oc=5"
-    },
-    {
-      "title": "Swiss National Bank's Schlegel: Ready to take policy action to ensure price stability.",
-      "source": "Mitrade",
-      "category": "CENTRAL BANKS",
-      "currency": "CHF",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "Thu, 10 Dec 2026 09:46:14 GMT",
-      "currencyImpacts": [
-        {
-          "code": "CHF",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Swiss National Bank's Schlegel: Ready to take policy action to ensure price stability. (reported by Mitrade). Swiss National Bank's Schlegel: Ready to take policy action to ensure price stability. Mitrade Traders are assessing how this development shifts the immediate CHF policy outlook and sovereign yield pricing.",
-      "keyTakeaways": [
-        "Core Headline & Source (Mitrade): Swiss National Bank's Schlegel: Ready to take policy action to ensure price stability..",
-        "Article Details: Swiss National Bank's Schlegel: Ready to take policy action to ensure price stability. Mitrade.",
-        "Direct CHF Currency Impact (BULLISH): The reported facts lean BULLISH for CHF by shifting near-term rate expectations and capital flows."
-      ],
-      "fullArticleText": "Swiss National Bank's Schlegel: Ready to take policy action to ensure price stability. Mitrade",
-      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOTzk3NzFNZmJneUtPZ3JFeVZpR0RPS2p5eTRXMFgtVGkzUm9pTWdic0JrZm14emtZLWxRZFhOVUZGMGZVS2hDRXlFQ1UzWmwydWtXR0lXOFdGa2VocjFsdGlhYjRTTGdRNnBWRnBWcVRTaHBZZ0dhUzJWNFBpeG9tOXBZNA?oc=5"
-    },
-    {
-      "title": "Swiss National Bank preview: Inflation offers no case for a rate hike",
-      "source": "ING Think",
-      "category": "CENTRAL BANKS",
-      "currency": "CHF",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "Fri, 04 Dec 2026 08:00:00 GMT",
-      "currencyImpacts": [
-        {
-          "code": "CHF",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Swiss National Bank preview: Inflation offers no case for a rate hike (reported by ING Think). Swiss National Bank preview: Inflation offers no case for a rate hike ING Think Traders are assessing how this development shifts the immediate CHF policy outlook and sovereign yield pricing.",
-      "keyTakeaways": [
-        "Core Headline & Source (ING Think): Swiss National Bank preview: Inflation offers no case for a rate hike.",
-        "Article Details: Swiss National Bank preview: Inflation offers no case for a rate hike ING Think.",
-        "Direct CHF Currency Impact (BULLISH): The reported facts lean BULLISH for CHF by shifting near-term rate expectations and capital flows."
-      ],
-      "fullArticleText": "Swiss National Bank preview: Inflation offers no case for a rate hike ING Think",
-      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQdlgxTk44NUFEdGQxNUJkajZtYVVtMW16NUJkWldlRDFVdWhPekFjYkFHbi1SS1EtX1VVaEhRcDl1eG9LaGNsd0FLdXk4dThxZDBIcjc4ZHZNUG9ObWxuQ25TUWRFRFlCQUwxSkc2V2xVOTA4WW94SzZnWUFMTXo5V0Rad2RabXlhYkY5WFJQbzdWLUNqLTVmSjJuemZVU3ZJdHc?oc=5"
-    },
-    {
-      "title": "Swiss National Bank chairman says Middle East conflict will hit economy",
-      "source": "Reuters",
-      "category": "CENTRAL BANKS",
-      "currency": "CHF",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "Fri, 24 Apr 2026 07:00:00 GMT",
-      "currencyImpacts": [
-        {
-          "code": "CHF",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Swiss National Bank chairman says Middle East conflict will hit economy (reported by Reuters). Swiss National Bank chairman says Middle East conflict will hit economy Reuters Traders are assessing how this development shifts the immediate CHF policy outlook and sovereign yield pricing.",
-      "keyTakeaways": [
-        "Core Headline & Source (Reuters): Swiss National Bank chairman says Middle East conflict will hit economy.",
-        "Article Details: Swiss National Bank chairman says Middle East conflict will hit economy Reuters.",
-        "Direct CHF Currency Impact (BULLISH): The reported facts lean BULLISH for CHF by shifting near-term rate expectations and capital flows."
-      ],
-      "fullArticleText": "Swiss National Bank chairman says Middle East conflict will hit economy Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQU1ltOUgzY3BYT1RoS3lwQ2ZFRHZRVS04ZWYzeExMX05GZ0lRUXJETmhVaG5VVWhDa2xxd3ltMUZmSzAxcTNjV2cyeFh2aHpkOVpkNHFRMEZWeHN6cXNJMTExU0lFZnNneWhuUnJGUTVDZHhFSG02T3h1b25mSEd0cW51RXBFaVQ3Q1pKNDBmSzR6dmJ2WWVCV2FZMmRYSW9jdzFkajY5bHJGRUlBRnIxX3pEMmpieXRyUHlwSDZFNWpNUQ?oc=5"
-    },
-    {
-      "title": "Swiss central bank readies for FX intervention if safe haven franc strengthens",
-      "source": "CNBC",
-      "category": "CENTRAL BANKS",
-      "currency": "CHF",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "Thu, 18 Jun 2026 07:00:00 GMT",
-      "currencyImpacts": [
-        {
-          "code": "CHF",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Swiss central bank readies for FX intervention if safe haven franc strengthens (reported by CNBC). Swiss central bank readies for FX intervention if safe haven franc strengthens CNBC Traders are assessing how this development shifts the immediate CHF policy outlook and sovereign yield pricing.",
-      "keyTakeaways": [
-        "Core Headline & Source (CNBC): Swiss central bank readies for FX intervention if safe haven franc strengthens.",
-        "Article Details: Swiss central bank readies for FX intervention if safe haven franc strengthens CNBC.",
-        "Direct CHF Currency Impact (BULLISH): The reported facts lean BULLISH for CHF by shifting near-term rate expectations and capital flows."
-      ],
-      "fullArticleText": "Swiss central bank readies for FX intervention if safe haven franc strengthens CNBC",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNU3V0bDVsOUQzcmpzUXk2bkJnNC0tcEp4TE0tZWVyMGthamFjWmZnc1k4bUhQSVVSVW9Wa2xBdXRKajFXM0lnamZsMTFpZkZDeDd6YXk1Z3hRRWZUMXRkUWp1c1JLTWsxamtRNktWODFFX2VSMTM2dFQzR193dnFWT3d2blhLQm50WjFxbXdBdThhTFZpel9STVhEM1hjV0XSAaQBQVVfeXFMT1ZoYVBBYVNOVHhtUFVXdEtpaDF4ZmNZYXU2OUdONjd0QTdRSXhvMzlaeF9EOGN0S2VGUE1kcUFrcm9RYVk3Nm50d3AxUjY3aklidkhtSDZXYk1TRXp1dHdXY0NRdXR1dk8wR2k1RjR5N0tBME85TTkyQWtFdjdGUmJ2dmZWQldGbV9Za3VhN0ZuY0t3eXZiYm1xZ3hpSERZQi16cnU?oc=5"
     },
     {
       "title": "Australian Dollar recovers as RBA doubts over adequacy of policy restrictiveness",
@@ -2168,119 +2053,27 @@
       "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPWk1qd3pfRlhDWUNXQ2ZsVGxwUEFablN1V25GcldwY2xNdElaaXh1RkZ2WFM0QkZnbWo5bzhFS21jbVgxQ1kxeGE2VlkwU3pIbjhmQ09nMHV1eWplV2RXc3VMYTdZcVJzSVkxazR5d1FIaGlMSERHeDBHVFJLTHgwMzlVdzhRSFFUa3hneWRONVM5NkJDeGxyQ3FId3hVeHVRTERVanRvSDh0Zw?oc=5"
     },
     {
-      "title": "NZ’s economy set to outpace Australia, raising new interest rate questions",
-      "source": "mpamag.com",
+      "title": "Bank of Canada Chief Urges Cash Holdings Amid Cyber Attack Risks",
+      "source": "Bloomberg",
       "category": "CENTRAL BANKS",
-      "currency": "NZD",
+      "currency": "CAD",
       "dir": "BULLISH",
       "impact": "HIGH",
-      "publishedAt": "Wed, 16 Dec 2026 18:01:38 GMT",
+      "publishedAt": "Tue, 15 Dec 2026 20:59:07 GMT",
       "currencyImpacts": [
         {
-          "code": "NZD",
+          "code": "CAD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "NZ’s economy set to outpace Australia, raising new interest rate questions (reported by mpamag.com). NZ’s economy set to outpace Australia, raising new interest rate questions mpamag.com Traders are assessing how this development shifts the immediate NZD policy outlook and sovereign yield pricing.",
+      "summaryEn": "Bank of Canada Chief Urges Cash Holdings Amid Cyber Attack Risks (reported by Bloomberg). Bank of Canada Chief Urges Cash Holdings Amid Cyber Attack Risks Bloomberg Traders are assessing how this development shifts the immediate CAD policy outlook and sovereign yield pricing.",
       "keyTakeaways": [
-        "Core Headline & Source (mpamag.com): NZ’s economy set to outpace Australia, raising new interest rate questions.",
-        "Article Details: NZ’s economy set to outpace Australia, raising new interest rate questions mpamag.com.",
-        "Direct NZD Currency Impact (BULLISH): The reported facts lean BULLISH for NZD by shifting near-term rate expectations and capital flows."
+        "Core Headline & Source (Bloomberg): Bank of Canada Chief Urges Cash Holdings Amid Cyber Attack Risks.",
+        "Article Details: Bank of Canada Chief Urges Cash Holdings Amid Cyber Attack Risks Bloomberg.",
+        "Direct CAD Currency Impact (BULLISH): The reported facts lean BULLISH for CAD by shifting near-term rate expectations and capital flows."
       ],
-      "fullArticleText": "NZ’s economy set to outpace Australia, raising new interest rate questions mpamag.com",
-      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPLVRETTFDczhpZHMxUVhxQjRSVi0tRjZzTTBCc2xLektPRFc0U3A2enh2WUVwSXdDX2xHM1FUaUNRWl9IdklPZlFGMGR3aFk5UWh5ZHNDTnVZMjhtZkZ6VE9SMHY0Uzd3QWxGQkY5WGUxaUtnYXdvNXU1dUJyVUx4OElWemJ4VTVjNWswWEQ5V1ZTSjlMalMtM3QtX29KX29uRk56bC1rbTFkdXlENVN1ZVNUclhlUU5LOEE?oc=5"
-    },
-    {
-      "title": "New Zealand central bank raises cash rate, flags steeper hiking path",
-      "source": "Reuters",
-      "category": "CENTRAL BANKS",
-      "currency": "NZD",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "Wed, 09 Dec 2026 01:24:00 GMT",
-      "currencyImpacts": [
-        {
-          "code": "NZD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "New Zealand central bank raises cash rate, flags steeper hiking path (reported by Reuters). New Zealand central bank raises cash rate, flags steeper hiking path Reuters Traders are assessing how this development shifts the immediate NZD policy outlook and sovereign yield pricing.",
-      "keyTakeaways": [
-        "Core Headline & Source (Reuters): New Zealand central bank raises cash rate, flags steeper hiking path.",
-        "Article Details: New Zealand central bank raises cash rate, flags steeper hiking path Reuters.",
-        "Direct NZD Currency Impact (BULLISH): The reported facts lean BULLISH for NZD by shifting near-term rate expectations and capital flows."
-      ],
-      "fullArticleText": "New Zealand central bank raises cash rate, flags steeper hiking path Reuters",
-      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQb1NvOXBYbGl4SWpwVkxsQ1JBVTNEVDZydWJDcUhvLXRzWXhZNEZYUmZJTE1XTmJ5VEtzckZXczVrMGJIYTB0UERibWZEWHVNdDh4RW96dVZQV2ExUXJQejVldUxJMmNHQXZCQ0VQeUFXOHk5cE5MNXhOS2xLVnJSUDZnek9GR2hBbjFMWGtWcTJ0cnJjd1g4Q25yM3owR29CYm8xZUxlWkxQdDdnWjJ3R2FTTV9vcnR1MDRGNl9JV09vQzlhNklaNnFfdkRySG84?oc=5"
-    },
-    {
-      "title": "Monetary Policy Statement December 2026",
-      "source": "Reserve Bank of New Zealand",
-      "category": "CENTRAL BANKS",
-      "currency": "NZD",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "Wed, 09 Dec 2026 01:05:12 GMT",
-      "currencyImpacts": [
-        {
-          "code": "NZD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Monetary Policy Statement December 2026 (reported by Reserve Bank of New Zealand). Monetary Policy Statement December 2026 Reserve Bank of New Zealand Traders are assessing how this development shifts the immediate NZD policy outlook and sovereign yield pricing.",
-      "keyTakeaways": [
-        "Core Headline & Source (Reserve Bank of New Zealand): Monetary Policy Statement December 2026.",
-        "Article Details: Monetary Policy Statement December 2026 Reserve Bank of New Zealand.",
-        "Direct NZD Currency Impact (BULLISH): The reported facts lean BULLISH for NZD by shifting near-term rate expectations and capital flows."
-      ],
-      "fullArticleText": "Monetary Policy Statement December 2026 Reserve Bank of New Zealand",
-      "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPbkJpcndXY1duZFdpMlRmUW9PSkdnV29sMG4xbkNQMnlQSEJNWktodlpZT0hwNW5KX2w0TXc2U1piaG5Ickh4am9nako4RXJJeEpaRVBqck9yWjVvUk5aV3oxd1ZRSmNEYlRYQkxfbHNqejV3eURYM2tmZWtFYmhoRU04dHlOWGNlM0F0NkJUYmNmTGxSQlRPWjkzSVF2UmdIdUNzTkZPbHJlYjhoNUMxYWVKRDU1bzAxRGJyUVdRS2F2M2Z2VTZWOC0wdVd6UGdlalBsU0dDWmVMdTUyVmF5dWJ3?oc=5"
-    },
-    {
-      "title": "Banks lift floating mortgage rates after Reserve Bank hike to 3% | NZ Adviser",
-      "source": "mpamag.com",
-      "category": "CENTRAL BANKS",
-      "currency": "NZD",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "Tue, 15 Dec 2026 05:24:38 GMT",
-      "currencyImpacts": [
-        {
-          "code": "NZD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Banks lift floating mortgage rates after Reserve Bank hike to 3% | NZ Adviser (reported by mpamag.com). Banks lift floating mortgage rates after Reserve Bank hike to 3% | NZ Adviser mpamag.com Traders are assessing how this development shifts the immediate NZD policy outlook and sovereign yield pricing.",
-      "keyTakeaways": [
-        "Core Headline & Source (mpamag.com): Banks lift floating mortgage rates after Reserve Bank hike to 3% | NZ Adviser.",
-        "Article Details: Banks lift floating mortgage rates after Reserve Bank hike to 3% | NZ Adviser mpamag.com.",
-        "Direct NZD Currency Impact (BULLISH): The reported facts lean BULLISH for NZD by shifting near-term rate expectations and capital flows."
-      ],
-      "fullArticleText": "Banks lift floating mortgage rates after Reserve Bank hike to 3% | NZ Adviser mpamag.com",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQRlNDVktMWXctZk5ER21rT19RQ0pFRlZSLVpfN1UyeU43RXdnVnprZzhVaDRPeTBvNzd6NGEtUHQ1bUl0b3NtV29wYW1MYlhtLTVhejdndzNmLXl4NGY1alMzN0lBbHRXUG41ZHdNUng5TWk0cFp1VXF2WF96VUNDNk1DdUUxNXVTSkpDVjc0RkFVVXVDLUVHMzJpMkY2REZ1MDY5UDlqdGNOUV9Kd1E?oc=5"
-    },
-    {
-      "title": "New Zealand Dollar rallies after RBNZ's 25 bps rate hike as USD bulls await Fed decision",
-      "source": "FXStreet",
-      "category": "CENTRAL BANKS",
-      "currency": "NZD",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "Wed, 09 Dec 2026 01:15:00 GMT",
-      "currencyImpacts": [
-        {
-          "code": "NZD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "New Zealand Dollar rallies after RBNZ's 25 bps rate hike as USD bulls await Fed decision (reported by FXStreet). New Zealand Dollar rallies after RBNZ's 25 bps rate hike as USD bulls await Fed decision FXStreet Traders are assessing how this development shifts the immediate NZD policy outlook and sovereign yield pricing.",
-      "keyTakeaways": [
-        "Core Headline & Source (FXStreet): New Zealand Dollar rallies after RBNZ's 25 bps rate hike as USD bulls await Fed decision.",
-        "Article Details: New Zealand Dollar rallies after RBNZ's 25 bps rate hike as USD bulls await Fed decision FXStreet.",
-        "Direct NZD Currency Impact (BULLISH): The reported facts lean BULLISH for NZD by shifting near-term rate expectations and capital flows."
-      ],
-      "fullArticleText": "New Zealand Dollar rallies after RBNZ's 25 bps rate hike as USD bulls await Fed decision FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNREhBSW1icjd6Si15M0FOblY0QzlMMzkweFNLTUJQd1dzVHJrWU5MSGsweEFfaG5reHBSWjVFR3pxQ25WRkRYdEVLQWk0cHpJR004cS1UeVlUSVRWRG5LcUViN2NqUWJObmxRcS15Tm50ZnVrSFhYVmtXZi16RjN4VEFxcjVFR2xNQjlJaGRXYXl0Nm9TUkJHaGVOLVl1V09DZFo3dzRwWWowYkExNUNYT3Z6RkN2QzktZ2MyNFhXRTBtd1dnLUxwYVNn?oc=5"
+      "fullArticleText": "Bank of Canada Chief Urges Cash Holdings Amid Cyber Attack Risks Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOYUZ2NmNGMFRHWEk3TlBoQmdJWGFrd0Q0d2xsMG5hNlV5QzFoWmVxQ3dFVDV4aGk1WC1oZDJHNnN6NUc4NTdqOHBGb0lNbHhySHhvaFJkSGhuenNBSEhZR3NyaXRHZWlYSF9pUTBQV0hBQ0t5OXI4d2xYTmVaY3I2T0RYZ3Z0TkJWTDNTUHhSbl9IR3hKeC1Jdm9YTDZnWGp2S2htbjMyeXhnYkV0a1pnWnYtOHJrQQ?oc=5"
     },
     {
       "title": "BoC's Macklem: Economy has been more resilient than expected",
@@ -2352,50 +2145,27 @@
       "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQa0hPWHlvOWVGQmp6V1F2dXN5dW9NM1VVNjFZellfTTZRZERGMlBvc2dlUHh5Q2tkTUpLelJlWXVYVVNtbjVHekt5c0V6aW1waS1jWEJ2SllEOW9yLThKOXRIYVRkYXlQOFpPX3Q3UlNrdG80VWxTR1ctbHN5ZmR4eEhwVVY3MVZQdEsya2hiZ1RMeUg4aGRHbTJjZ2EtQ0VnMG5uTjgxanJSMnlvU2tr?oc=5"
     },
     {
-      "title": "Canadian Dollar Falls Despite Bank Of Canada Rate Hike To 2.75%",
-      "source": "Exchange Rates UK",
-      "category": "CENTRAL BANKS",
-      "currency": "CAD",
-      "dir": "BEARISH",
-      "impact": "HIGH",
-      "publishedAt": "Wed, 09 Dec 2026 22:45:00 GMT",
-      "currencyImpacts": [
-        {
-          "code": "CAD",
-          "dir": "BEARISH"
-        }
-      ],
-      "summaryEn": "Canadian Dollar Falls Despite Bank Of Canada Rate Hike To 2.75% (reported by Exchange Rates UK). Canadian Dollar Falls Despite Bank Of Canada Rate Hike To 2.75% Exchange Rates UK Traders are assessing how this development shifts the immediate CAD policy outlook and sovereign yield pricing.",
-      "keyTakeaways": [
-        "Core Headline & Source (Exchange Rates UK): Canadian Dollar Falls Despite Bank Of Canada Rate Hike To 2.75%.",
-        "Article Details: Canadian Dollar Falls Despite Bank Of Canada Rate Hike To 2.75% Exchange Rates UK.",
-        "Direct CAD Currency Impact (BEARISH): The reported facts lean BEARISH for CAD by shifting near-term rate expectations and capital flows."
-      ],
-      "fullArticleText": "Canadian Dollar Falls Despite Bank Of Canada Rate Hike To 2.75% Exchange Rates UK",
-      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQSEhXa1BMR0tGYWRWbnBVeGVXdWZCM0dlcERvQXNpaHZ5UU1QZmljRTMzcjAwVVl0X19KZEJmdDRqUm5HRXFwLUVleERTTTd0SUtYeHY2a1VVYWJSZzB4WW5sZ1FVTldKWlk0V3B5MFoxOW9IZ3NyR3R1THg3U3Q2OV9KQV9rTTVxSzVoU01pVjZyZ1I1a0JiYjV3d3VnUzFwdHVJQkhRM083c2I4VkFMRVRReTQ5TUtaUHA5WVVuVQ?oc=5"
-    },
-    {
-      "title": "FX news: Loonie jumps as Macklem stays hawkish",
-      "source": "BNN Bloomberg",
+      "title": "Canadian Dollar probes 21-month lows ahead of US PPI and BoC’s Macklem",
+      "source": "www.tmgm.com",
       "category": "CENTRAL BANKS",
       "currency": "CAD",
       "dir": "BULLISH",
       "impact": "HIGH",
-      "publishedAt": "Wed, 25 Nov 2026 08:00:00 GMT",
+      "publishedAt": "Tue, 15 Dec 2026 13:36:03 GMT",
       "currencyImpacts": [
         {
           "code": "CAD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "FX news: Loonie jumps as Macklem stays hawkish (reported by BNN Bloomberg). FX news: Loonie jumps as Macklem stays hawkish BNN Bloomberg Traders are assessing how this development shifts the immediate CAD policy outlook and sovereign yield pricing.",
+      "summaryEn": "Canadian Dollar probes 21-month lows ahead of US PPI and BoC’s Macklem (reported by www.tmgm.com). Canadian Dollar probes 21-month lows ahead of US PPI and BoC’s Macklem www.tmgm.com Traders are assessing how this development shifts the immediate CAD policy outlook and sovereign yield pricing.",
       "keyTakeaways": [
-        "Core Headline & Source (BNN Bloomberg): FX news: Loonie jumps as Macklem stays hawkish.",
-        "Article Details: FX news: Loonie jumps as Macklem stays hawkish BNN Bloomberg.",
+        "Core Headline & Source (www.tmgm.com): Canadian Dollar probes 21-month lows ahead of US PPI and BoC’s Macklem.",
+        "Article Details: Canadian Dollar probes 21-month lows ahead of US PPI and BoC’s Macklem www.tmgm.com.",
         "Direct CAD Currency Impact (BULLISH): The reported facts lean BULLISH for CAD by shifting near-term rate expectations and capital flows."
       ],
-      "fullArticleText": "FX news: Loonie jumps as Macklem stays hawkish BNN Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQWmxfdEdoX1kwcXdlQklJeXhCRTVFTFVkd0lJcUdZcGFNLWU4b1lTRld3Q3h2a1gwTU1TNXhNU2E4TC1ibm5ZdG5IdmpRRmZQenpGVEFnUnY0SFdwaXI3QmdBNkQ3a2FpTkdTVE1QTlBRcHdXeDZuQVJUaEZEM3FfUXpYWnBTSVRtMndvazNaVjhULWlDcDJFc2poUm5yRnJjbU1BR3NnSFhlTkpiUC1xbHVvaUZlVS1pRDZkR0RQNy1wNjB4VTNiaFhWc2VJNEM4QVM3Rw?oc=5"
+      "fullArticleText": "Canadian Dollar probes 21-month lows ahead of US PPI and BoC’s Macklem www.tmgm.com",
+      "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPNkZSamVBU3c0RjM0VWFuV1paNnd0UHBNcFdiN0JUcEY1UmRfRHdVMUxVSFpOdmlDY2NxUmpaNk5qLVNpTENWVHhRWXpKU1JmbWQxQm1rcHFKQWxEa3Zselhzek5femNXbU5ua0RFSlJjZlhkNmxIUVlVV3lxMElxa2l1aGpHZGo3M1JKQUI1R3NBOUEtVUdKc2dzb1d5SEI5TFl6MV9ERTFZbFM0NFVGQmdhNDdKRzdJZnF6ZlJ1Ym1sMUY0N0k0dko0TC1yazloVGc?oc=5"
     }
   ],
   "economicCalendar": {
@@ -26583,7 +26353,7 @@
           "pillar": "INFLATION",
           "impact": "HIGH",
           "isMain": true,
-          "title": "Core PCE Price Index (MoM & YoY)",
+          "title": "Core PCE Price Index MoM",
           "actual": "340.73",
           "forecast": "—",
           "previous": "339.90",
@@ -26645,88 +26415,14 @@
           "pillar": "INFLATION",
           "impact": "HIGH",
           "isMain": true,
-          "title": "Headline CPI & Core CPI (MoM & YoY)",
-          "actual": "0.30%",
+          "title": "Core PCE Price Index YoY",
+          "actual": "340.73",
           "forecast": "—",
-          "previous": "0.30%",
+          "previous": "339.90",
           "lastReleaseDate": "Thu, Dec 10",
-          "nextReleaseDate": "Scheduled",
-          "source": "TradingView Live + 10M History",
-          "history": [
-            {
-              "date": "Thu, Dec 10",
-              "actual": "0.30%",
-              "forecast": "—",
-              "previous": "0.30%"
-            },
-            {
-              "date": "Thu, Dec 10",
-              "actual": "337.20",
-              "forecast": "—",
-              "previous": "337.48"
-            },
-            {
-              "date": "Thu, Dec 10",
-              "actual": "336.04",
-              "forecast": "335.95",
-              "previous": "337.51"
-            },
-            {
-              "date": "Thu, Dec 10",
-              "actual": "328.90",
-              "forecast": "—",
-              "previous": "331.15"
-            }
-          ]
-        },
-        {
-          "pillar": "INFLATION",
-          "impact": "HIGH",
-          "isMain": true,
-          "title": "Producer Price Index (PPI & Core PPI MoM)",
-          "actual": "159.73",
-          "forecast": "—",
-          "previous": "160.25",
-          "lastReleaseDate": "Tue, Dec 15",
           "nextReleaseDate": "Wed, Dec 23",
           "source": "TradingView Live + 10M History",
           "history": [
-            {
-              "date": "Tue, Dec 15",
-              "actual": "159.73",
-              "forecast": "—",
-              "previous": "160.25"
-            },
-            {
-              "date": "Tue, Dec 15",
-              "actual": "201.28",
-              "forecast": "—",
-              "previous": "201.15"
-            },
-            {
-              "date": "Tue, Dec 15",
-              "actual": "4.90%",
-              "forecast": "—",
-              "previous": "4.80%"
-            },
-            {
-              "date": "Tue, Dec 15",
-              "actual": "0.40%",
-              "forecast": "0.20%",
-              "previous": "0.00%"
-            },
-            {
-              "date": "Tue, Dec 15",
-              "actual": "5.70%",
-              "forecast": "5.90%",
-              "previous": "6.30%"
-            },
-            {
-              "date": "Tue, Dec 15",
-              "actual": "-0.10%",
-              "forecast": "-0.20%",
-              "previous": "0.10%"
-            },
             {
               "date": "Thu, Dec 10",
               "actual": "340.73",
@@ -26735,9 +26431,33 @@
             },
             {
               "date": "Wed, Nov 25",
+              "actual": "3.00%",
+              "forecast": "—",
+              "previous": "3.70%"
+            },
+            {
+              "date": "Wed, Nov 25",
+              "actual": "2.40%",
+              "forecast": "—",
+              "previous": "3.40%"
+            },
+            {
+              "date": "Wed, Nov 25",
+              "actual": "2.10%",
+              "forecast": "2.20%",
+              "previous": "5.30%"
+            },
+            {
+              "date": "Wed, Nov 25",
               "actual": "2.50%",
               "forecast": "2.50%",
               "previous": "3.60%"
+            },
+            {
+              "date": "Wed, Nov 25",
+              "actual": "3.80%",
+              "forecast": "3.80%",
+              "previous": "3.70%"
             },
             {
               "date": "Wed, Nov 25",
@@ -26750,6 +26470,97 @@
               "actual": "3.30%",
               "forecast": "3.20%",
               "previous": "3.10%"
+            }
+          ]
+        },
+        {
+          "pillar": "INFLATION",
+          "impact": "HIGH",
+          "isMain": true,
+          "title": "Headline CPI MoM",
+          "actual": "Awaiting Print",
+          "forecast": "—",
+          "previous": "—",
+          "lastReleaseDate": "Next Calendar Window",
+          "nextReleaseDate": "Upcoming Cycle",
+          "source": "MAIN Watchlist",
+          "history": []
+        },
+        {
+          "pillar": "INFLATION",
+          "impact": "HIGH",
+          "isMain": true,
+          "title": "Headline CPI YoY",
+          "actual": "Awaiting Print",
+          "forecast": "—",
+          "previous": "—",
+          "lastReleaseDate": "Next Calendar Window",
+          "nextReleaseDate": "Upcoming Cycle",
+          "source": "MAIN Watchlist",
+          "history": []
+        },
+        {
+          "pillar": "INFLATION",
+          "impact": "HIGH",
+          "isMain": true,
+          "title": "Core CPI MoM",
+          "actual": "Awaiting Print",
+          "forecast": "—",
+          "previous": "—",
+          "lastReleaseDate": "Next Calendar Window",
+          "nextReleaseDate": "Upcoming Cycle",
+          "source": "MAIN Watchlist",
+          "history": []
+        },
+        {
+          "pillar": "INFLATION",
+          "impact": "HIGH",
+          "isMain": true,
+          "title": "Core CPI YoY",
+          "actual": "Awaiting Print",
+          "forecast": "—",
+          "previous": "—",
+          "lastReleaseDate": "Next Calendar Window",
+          "nextReleaseDate": "Upcoming Cycle",
+          "source": "MAIN Watchlist",
+          "history": []
+        },
+        {
+          "pillar": "INFLATION",
+          "impact": "HIGH",
+          "isMain": true,
+          "title": "Producer Price Index (PPI) MoM",
+          "actual": "Awaiting Print",
+          "forecast": "—",
+          "previous": "—",
+          "lastReleaseDate": "Next Calendar Window",
+          "nextReleaseDate": "Upcoming Cycle",
+          "source": "MAIN Watchlist",
+          "history": []
+        },
+        {
+          "pillar": "INFLATION",
+          "impact": "HIGH",
+          "isMain": true,
+          "title": "Core PPI MoM",
+          "actual": "0.40%",
+          "forecast": "0.20%",
+          "previous": "0.00%",
+          "lastReleaseDate": "Tue, Dec 15",
+          "nextReleaseDate": "Upcoming Cycle",
+          "source": "TradingView Live + 10M History",
+          "history": [
+            {
+              "date": "Tue, Dec 15",
+              "actual": "0.40%",
+              "forecast": "0.20%",
+              "previous": "0.00%"
+            },
+            {
+              "date": "Tue, Dec 15",
+              "actual": "4.90%",
+              "forecast": "5.10%",
+              "previous": "4.70%"
             }
           ]
         },
@@ -26817,16 +26628,92 @@
         },
         {
           "pillar": "INFLATION",
+          "impact": "HIGH",
+          "isMain": true,
+          "title": "University of Michigan 1Y Inflation Expectations",
+          "actual": "58.80",
+          "forecast": "—",
+          "previous": "50.90",
+          "lastReleaseDate": "Fri, Dec 04",
+          "nextReleaseDate": "Fri, Dec 18",
+          "source": "TradingView Live + 10M History",
+          "history": [
+            {
+              "date": "Fri, Dec 04",
+              "actual": "58.80",
+              "forecast": "—",
+              "previous": "50.90"
+            },
+            {
+              "date": "Fri, Dec 04",
+              "actual": "3.20%",
+              "forecast": "—",
+              "previous": "3.40%"
+            },
+            {
+              "date": "Fri, Dec 04",
+              "actual": "3.50%",
+              "forecast": "—",
+              "previous": "4.30%"
+            }
+          ]
+        },
+        {
+          "pillar": "INFLATION",
           "impact": "MEDIUM",
           "isMain": true,
-          "title": "Employment Cost Index (ECI QoQ)",
-          "actual": "Scheduled",
-          "forecast": "Upcoming",
+          "title": "Employment Cost Index (ECI) QoQ",
+          "actual": "Awaiting Print",
+          "forecast": "—",
           "previous": "—",
-          "lastReleaseDate": "Next Release",
-          "nextReleaseDate": "Scheduled",
+          "lastReleaseDate": "Next Calendar Window",
+          "nextReleaseDate": "Upcoming Cycle",
           "source": "MAIN Watchlist",
           "history": []
+        },
+        {
+          "pillar": "INFLATION",
+          "impact": "MEDIUM",
+          "isMain": true,
+          "title": "ISM Manufacturing Prices Paid",
+          "actual": "68.50",
+          "forecast": "—",
+          "previous": "73",
+          "lastReleaseDate": "Thu, Dec 03",
+          "nextReleaseDate": "Thu, Dec 17",
+          "source": "TradingView Live + 10M History",
+          "history": [
+            {
+              "date": "Thu, Dec 03",
+              "actual": "68.50",
+              "forecast": "—",
+              "previous": "73"
+            },
+            {
+              "date": "Tue, Dec 01",
+              "actual": "55.40",
+              "forecast": "55",
+              "previous": "55.50"
+            },
+            {
+              "date": "Tue, Dec 01",
+              "actual": "70.20",
+              "forecast": "72",
+              "previous": "75.20"
+            },
+            {
+              "date": "Tue, Dec 01",
+              "actual": "56.90",
+              "forecast": "—",
+              "previous": "55.50"
+            },
+            {
+              "date": "Tue, Dec 01",
+              "actual": "54.20",
+              "forecast": "52.50",
+              "previous": "52.40"
+            }
+          ]
         },
         {
           "pillar": "LABOR",
@@ -26837,7 +26724,7 @@
           "forecast": "86.0K",
           "previous": "141.0K",
           "lastReleaseDate": "Fri, Dec 04",
-          "nextReleaseDate": "Scheduled",
+          "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
             {
@@ -26857,7 +26744,7 @@
           "forecast": "4.10%",
           "previous": "4.10%",
           "lastReleaseDate": "Fri, Dec 04",
-          "nextReleaseDate": "Scheduled",
+          "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
             {
@@ -26878,12 +26765,44 @@
           "pillar": "LABOR",
           "impact": "HIGH",
           "isMain": true,
-          "title": "Average Hourly Earnings (MoM & YoY)",
+          "title": "Average Hourly Earnings MoM",
           "actual": "0.30%",
           "forecast": "—",
           "previous": "0.00%",
           "lastReleaseDate": "Thu, Dec 10",
-          "nextReleaseDate": "Scheduled",
+          "nextReleaseDate": "Upcoming Cycle",
+          "source": "TradingView Live + 10M History",
+          "history": [
+            {
+              "date": "Thu, Dec 10",
+              "actual": "0.30%",
+              "forecast": "—",
+              "previous": "0.00%"
+            },
+            {
+              "date": "Fri, Dec 04",
+              "actual": "3.00%",
+              "forecast": "3.00%",
+              "previous": "3.20%"
+            },
+            {
+              "date": "Fri, Dec 04",
+              "actual": "0.20%",
+              "forecast": "0.30%",
+              "previous": "0.40%"
+            }
+          ]
+        },
+        {
+          "pillar": "LABOR",
+          "impact": "HIGH",
+          "isMain": true,
+          "title": "Average Hourly Earnings YoY",
+          "actual": "0.30%",
+          "forecast": "—",
+          "previous": "0.00%",
+          "lastReleaseDate": "Thu, Dec 10",
+          "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
             {
@@ -26936,7 +26855,113 @@
           "pillar": "LABOR",
           "impact": "MEDIUM",
           "isMain": true,
-          "title": "Weekly Initial & Continuing Jobless Claims",
+          "title": "ADP Nonfarm Employment Change",
+          "actual": "1,250",
+          "forecast": "—",
+          "previous": "12,000",
+          "lastReleaseDate": "Tue, Dec 15",
+          "nextReleaseDate": "Tue, Dec 22",
+          "source": "TradingView Live + 10M History",
+          "history": [
+            {
+              "date": "Tue, Dec 15",
+              "actual": "1,250",
+              "forecast": "—",
+              "previous": "12,000"
+            },
+            {
+              "date": "Tue, Dec 08",
+              "actual": "12,000",
+              "forecast": "—",
+              "previous": "16,500"
+            },
+            {
+              "date": "Tue, Dec 08",
+              "actual": "16,500",
+              "forecast": "—",
+              "previous": "21,000"
+            },
+            {
+              "date": "Wed, Dec 02",
+              "actual": "76.0K",
+              "forecast": "80.0K",
+              "previous": "67.0K"
+            }
+          ]
+        },
+        {
+          "pillar": "LABOR",
+          "impact": "MEDIUM",
+          "isMain": true,
+          "title": "Initial Jobless Claims",
+          "actual": "1661.0K",
+          "forecast": "1715.0K",
+          "previous": "1712.0K",
+          "lastReleaseDate": "Thu, Dec 10",
+          "nextReleaseDate": "Thu, Dec 17",
+          "source": "TradingView Live + 10M History",
+          "history": [
+            {
+              "date": "Thu, Dec 10",
+              "actual": "1661.0K",
+              "forecast": "1715.0K",
+              "previous": "1712.0K"
+            },
+            {
+              "date": "Thu, Dec 10",
+              "actual": "193.0K",
+              "forecast": "191.0K",
+              "previous": "181.0K"
+            },
+            {
+              "date": "Thu, Dec 10",
+              "actual": "191.8K",
+              "forecast": "—",
+              "previous": "194.0K"
+            },
+            {
+              "date": "Thu, Dec 03",
+              "actual": "1712.0K",
+              "forecast": "1720.0K",
+              "previous": "1686.0K"
+            },
+            {
+              "date": "Thu, Dec 03",
+              "actual": "181.0K",
+              "forecast": "195.0K",
+              "previous": "191.0K"
+            },
+            {
+              "date": "Thu, Dec 03",
+              "actual": "194.0K",
+              "forecast": "—",
+              "previous": "196.5K"
+            },
+            {
+              "date": "Wed, Nov 25",
+              "actual": "1686.0K",
+              "forecast": "1721.0K",
+              "previous": "1792.0K"
+            },
+            {
+              "date": "Wed, Nov 25",
+              "actual": "191.0K",
+              "forecast": "200.0K",
+              "previous": "202.0K"
+            },
+            {
+              "date": "Wed, Nov 25",
+              "actual": "196.5K",
+              "forecast": "—",
+              "previous": "197.5K"
+            }
+          ]
+        },
+        {
+          "pillar": "LABOR",
+          "impact": "MEDIUM",
+          "isMain": true,
+          "title": "Continuing Jobless Claims",
           "actual": "1661.0K",
           "forecast": "1715.0K",
           "previous": "1712.0K",
@@ -27004,7 +27029,7 @@
           "pillar": "GROWTH",
           "impact": "HIGH",
           "isMain": true,
-          "title": "Advance / Preliminary / Final GDP (QoQ)",
+          "title": "Advance GDP QoQ",
           "actual": "2.60%",
           "forecast": "1.90%",
           "previous": "2.20%",
@@ -27036,20 +27061,78 @@
           "pillar": "GROWTH",
           "impact": "HIGH",
           "isMain": true,
-          "title": "Advance Retail Sales & Core Retail Sales (MoM)",
-          "actual": "0.60%",
-          "forecast": "—",
-          "previous": "0.70%",
-          "lastReleaseDate": "Wed, Dec 16",
-          "nextReleaseDate": "Thu, Dec 17",
+          "title": "Preliminary GDP QoQ",
+          "actual": "2.60%",
+          "forecast": "1.90%",
+          "previous": "2.20%",
+          "lastReleaseDate": "Wed, Nov 25",
+          "nextReleaseDate": "Wed, Dec 23",
           "source": "TradingView Live + 10M History",
           "history": [
             {
-              "date": "Wed, Dec 16",
-              "actual": "0.60%",
-              "forecast": "—",
-              "previous": "0.70%"
+              "date": "Wed, Nov 25",
+              "actual": "2.60%",
+              "forecast": "1.90%",
+              "previous": "2.20%"
             },
+            {
+              "date": "Wed, Nov 25",
+              "actual": "4.30%",
+              "forecast": "3.50%",
+              "previous": "1.50%"
+            },
+            {
+              "date": "Wed, Nov 25",
+              "actual": "1.80%",
+              "forecast": "2.30%",
+              "previous": "6.40%"
+            }
+          ]
+        },
+        {
+          "pillar": "GROWTH",
+          "impact": "HIGH",
+          "isMain": true,
+          "title": "Final GDP QoQ",
+          "actual": "2.60%",
+          "forecast": "1.90%",
+          "previous": "2.20%",
+          "lastReleaseDate": "Wed, Nov 25",
+          "nextReleaseDate": "Wed, Dec 23",
+          "source": "TradingView Live + 10M History",
+          "history": [
+            {
+              "date": "Wed, Nov 25",
+              "actual": "2.60%",
+              "forecast": "1.90%",
+              "previous": "2.20%"
+            },
+            {
+              "date": "Wed, Nov 25",
+              "actual": "4.30%",
+              "forecast": "3.50%",
+              "previous": "1.50%"
+            },
+            {
+              "date": "Wed, Nov 25",
+              "actual": "1.80%",
+              "forecast": "2.30%",
+              "previous": "6.40%"
+            }
+          ]
+        },
+        {
+          "pillar": "GROWTH",
+          "impact": "HIGH",
+          "isMain": true,
+          "title": "Advance Retail Sales MoM",
+          "actual": "6.25%",
+          "forecast": "—",
+          "previous": "6.89%",
+          "lastReleaseDate": "Wed, Dec 16",
+          "nextReleaseDate": "Upcoming Cycle",
+          "source": "TradingView Live + 10M History",
+          "history": [
             {
               "date": "Wed, Dec 16",
               "actual": "6.25%",
@@ -27067,42 +27150,38 @@
               "actual": "0.00%",
               "forecast": "0.00%",
               "previous": "0.30%"
+            }
+          ]
+        },
+        {
+          "pillar": "GROWTH",
+          "impact": "HIGH",
+          "isMain": true,
+          "title": "Core Retail Sales MoM",
+          "actual": "6.25%",
+          "forecast": "—",
+          "previous": "6.89%",
+          "lastReleaseDate": "Wed, Dec 16",
+          "nextReleaseDate": "Upcoming Cycle",
+          "source": "TradingView Live + 10M History",
+          "history": [
+            {
+              "date": "Wed, Dec 16",
+              "actual": "6.25%",
+              "forecast": "—",
+              "previous": "6.89%"
             },
             {
-              "date": "Thu, Dec 10",
-              "actual": "412.5K",
+              "date": "Wed, Dec 16",
+              "actual": "0.70%",
               "forecast": "—",
-              "previous": "861.9K"
+              "previous": "0.40%"
             },
             {
-              "date": "Thu, Dec 10",
-              "actual": "412.2K",
-              "forecast": "—",
-              "previous": "843.7K"
-            },
-            {
-              "date": "Thu, Dec 10",
-              "actual": "399.9K",
-              "forecast": "—",
-              "previous": "836.2K"
-            },
-            {
-              "date": "Thu, Dec 10",
-              "actual": "12.6K",
-              "forecast": "—",
-              "previous": "25.7K"
-            },
-            {
-              "date": "Thu, Dec 10",
-              "actual": "535.0K",
-              "forecast": "—",
-              "previous": "236.0K"
-            },
-            {
-              "date": "Thu, Dec 10",
-              "actual": "526.3K",
-              "forecast": "—",
-              "previous": "234.4K"
+              "date": "Wed, Dec 16",
+              "actual": "0.00%",
+              "forecast": "0.00%",
+              "previous": "0.30%"
             }
           ]
         },
@@ -27204,20 +27283,14 @@
           "pillar": "GROWTH",
           "impact": "MEDIUM",
           "isMain": true,
-          "title": "Durable Goods Orders & Core Durable Goods (MoM)",
-          "actual": "-149.7B",
+          "title": "Durable Goods Orders MoM",
+          "actual": "1.20%",
           "forecast": "—",
-          "previous": "-135.1B",
-          "lastReleaseDate": "Tue, Dec 08",
+          "previous": "0.90%",
+          "lastReleaseDate": "Thu, Dec 03",
           "nextReleaseDate": "Wed, Dec 23",
           "source": "TradingView Live + 10M History",
           "history": [
-            {
-              "date": "Tue, Dec 08",
-              "actual": "-149.7B",
-              "forecast": "—",
-              "previous": "-135.1B"
-            },
             {
               "date": "Thu, Dec 03",
               "actual": "1.20%",
@@ -27241,12 +27314,6 @@
               "actual": "0.40%",
               "forecast": "—",
               "previous": "2.40%"
-            },
-            {
-              "date": "Fri, Nov 27",
-              "actual": "-149.5B",
-              "forecast": "-133.0B",
-              "previous": "-134.9B"
             },
             {
               "date": "Wed, Nov 25",
@@ -27275,15 +27342,103 @@
           ]
         },
         {
-          "pillar": "CENTRAL BANK",
-          "impact": "HIGH",
+          "pillar": "GROWTH",
+          "impact": "MEDIUM",
           "isMain": true,
-          "title": "FOMC Federal Funds Rate Decision & Statement",
-          "actual": "Scheduled",
-          "forecast": "Upcoming",
-          "previous": "—",
-          "lastReleaseDate": "Next Release",
-          "nextReleaseDate": "Scheduled",
+          "title": "Core Durable Goods Orders MoM",
+          "actual": "1.20%",
+          "forecast": "—",
+          "previous": "0.90%",
+          "lastReleaseDate": "Thu, Dec 03",
+          "nextReleaseDate": "Wed, Dec 23",
+          "source": "TradingView Live + 10M History",
+          "history": [
+            {
+              "date": "Thu, Dec 03",
+              "actual": "1.20%",
+              "forecast": "—",
+              "previous": "0.90%"
+            },
+            {
+              "date": "Thu, Dec 03",
+              "actual": "0.20%",
+              "forecast": "—",
+              "previous": "2.00%"
+            },
+            {
+              "date": "Thu, Dec 03",
+              "actual": "0.50%",
+              "forecast": "—",
+              "previous": "0.50%"
+            },
+            {
+              "date": "Thu, Dec 03",
+              "actual": "0.40%",
+              "forecast": "—",
+              "previous": "2.40%"
+            },
+            {
+              "date": "Wed, Nov 25",
+              "actual": "1.20%",
+              "forecast": "0.70%",
+              "previous": "0.50%"
+            },
+            {
+              "date": "Wed, Nov 25",
+              "actual": "0.50%",
+              "forecast": "0.50%",
+              "previous": "0.50%"
+            },
+            {
+              "date": "Wed, Nov 25",
+              "actual": "0.20%",
+              "forecast": "0.60%",
+              "previous": "1.80%"
+            },
+            {
+              "date": "Wed, Nov 25",
+              "actual": "0.40%",
+              "forecast": "—",
+              "previous": "2.20%"
+            }
+          ]
+        },
+        {
+          "pillar": "GROWTH",
+          "impact": "MEDIUM",
+          "isMain": true,
+          "title": "Industrial Production MoM",
+          "actual": "1.84%",
+          "forecast": "—",
+          "previous": "1.83%",
+          "lastReleaseDate": "Wed, Dec 16",
+          "nextReleaseDate": "Upcoming Cycle",
+          "source": "TradingView Live + 10M History",
+          "history": [
+            {
+              "date": "Wed, Dec 16",
+              "actual": "1.84%",
+              "forecast": "—",
+              "previous": "1.83%"
+            },
+            {
+              "date": "Wed, Dec 16",
+              "actual": "-0.10%",
+              "forecast": "0.10%",
+              "previous": "-0.40%"
+            }
+          ]
+        },
+        {
+          "pillar": "GROWTH",
+          "impact": "MEDIUM",
+          "isMain": true,
+          "title": "CB Consumer Confidence",
+          "actual": "Awaiting Print",
+          "forecast": "98.20",
+          "previous": "103.30",
+          "lastReleaseDate": "Tue, Dec 22",
+          "nextReleaseDate": "Tue, Dec 22",
           "source": "MAIN Watchlist",
           "history": []
         },
@@ -27291,12 +27446,25 @@
           "pillar": "CENTRAL BANK",
           "impact": "HIGH",
           "isMain": true,
-          "title": "FOMC Summary of Economic Projections (Dot Plot)",
-          "actual": "Scheduled",
-          "forecast": "Upcoming",
+          "title": "FOMC Federal Funds Rate Decision",
+          "actual": "Awaiting Print",
+          "forecast": "—",
           "previous": "—",
-          "lastReleaseDate": "Next Release",
-          "nextReleaseDate": "Scheduled",
+          "lastReleaseDate": "Next Calendar Window",
+          "nextReleaseDate": "Upcoming Cycle",
+          "source": "MAIN Watchlist",
+          "history": []
+        },
+        {
+          "pillar": "CENTRAL BANK",
+          "impact": "HIGH",
+          "isMain": true,
+          "title": "FOMC Dot Plot Projections",
+          "actual": "Awaiting Print",
+          "forecast": "—",
+          "previous": "—",
+          "lastReleaseDate": "Next Calendar Window",
+          "nextReleaseDate": "Upcoming Cycle",
           "source": "MAIN Watchlist",
           "history": []
         },
@@ -27305,11 +27473,11 @@
           "impact": "MEDIUM",
           "isMain": true,
           "title": "FOMC Meeting Minutes",
-          "actual": "Scheduled",
-          "forecast": "Upcoming",
+          "actual": "Awaiting Print",
+          "forecast": "—",
           "previous": "—",
-          "lastReleaseDate": "Next Release",
-          "nextReleaseDate": "Scheduled",
+          "lastReleaseDate": "Next Calendar Window",
+          "nextReleaseDate": "Upcoming Cycle",
           "source": "MAIN Watchlist",
           "history": []
         }
@@ -27319,12 +27487,12 @@
           "pillar": "INFLATION",
           "impact": "HIGH",
           "isMain": true,
-          "title": "Eurozone Flash & Final HICP Core & Headline CPI",
-          "actual": "Scheduled",
-          "forecast": "Upcoming",
+          "title": "Eurozone Flash HICP Headline CPI YoY",
+          "actual": "Awaiting Print",
+          "forecast": "—",
           "previous": "—",
-          "lastReleaseDate": "Next Release",
-          "nextReleaseDate": "Scheduled",
+          "lastReleaseDate": "Next Calendar Window",
+          "nextReleaseDate": "Upcoming Cycle",
           "source": "MAIN Watchlist",
           "history": []
         },
@@ -27332,12 +27500,51 @@
           "pillar": "INFLATION",
           "impact": "HIGH",
           "isMain": true,
-          "title": "German Preliminary & Final CPI (MoM & YoY)",
-          "actual": "Scheduled",
-          "forecast": "Upcoming",
+          "title": "Eurozone Final HICP Headline CPI YoY",
+          "actual": "Awaiting Print",
+          "forecast": "—",
           "previous": "—",
-          "lastReleaseDate": "Next Release",
-          "nextReleaseDate": "Scheduled",
+          "lastReleaseDate": "Next Calendar Window",
+          "nextReleaseDate": "Upcoming Cycle",
+          "source": "MAIN Watchlist",
+          "history": []
+        },
+        {
+          "pillar": "INFLATION",
+          "impact": "HIGH",
+          "isMain": true,
+          "title": "Eurozone Core HICP CPI YoY",
+          "actual": "Awaiting Print",
+          "forecast": "—",
+          "previous": "—",
+          "lastReleaseDate": "Next Calendar Window",
+          "nextReleaseDate": "Upcoming Cycle",
+          "source": "MAIN Watchlist",
+          "history": []
+        },
+        {
+          "pillar": "INFLATION",
+          "impact": "HIGH",
+          "isMain": true,
+          "title": "German Preliminary CPI MoM",
+          "actual": "Awaiting Print",
+          "forecast": "—",
+          "previous": "—",
+          "lastReleaseDate": "Next Calendar Window",
+          "nextReleaseDate": "Upcoming Cycle",
+          "source": "MAIN Watchlist",
+          "history": []
+        },
+        {
+          "pillar": "INFLATION",
+          "impact": "HIGH",
+          "isMain": true,
+          "title": "German Preliminary CPI YoY",
+          "actual": "Awaiting Print",
+          "forecast": "—",
+          "previous": "—",
+          "lastReleaseDate": "Next Calendar Window",
+          "nextReleaseDate": "Upcoming Cycle",
           "source": "MAIN Watchlist",
           "history": []
         },
@@ -27345,12 +27552,25 @@
           "pillar": "INFLATION",
           "impact": "MEDIUM",
           "isMain": true,
-          "title": "Eurozone Producer Price Index (PPI MoM & YoY)",
-          "actual": "Scheduled",
-          "forecast": "Upcoming",
+          "title": "Eurozone Producer Price Index (PPI) MoM",
+          "actual": "Awaiting Print",
+          "forecast": "—",
           "previous": "—",
-          "lastReleaseDate": "Next Release",
-          "nextReleaseDate": "Scheduled",
+          "lastReleaseDate": "Next Calendar Window",
+          "nextReleaseDate": "Upcoming Cycle",
+          "source": "MAIN Watchlist",
+          "history": []
+        },
+        {
+          "pillar": "INFLATION",
+          "impact": "MEDIUM",
+          "isMain": true,
+          "title": "Eurozone Producer Price Index (PPI) YoY",
+          "actual": "Awaiting Print",
+          "forecast": "—",
+          "previous": "—",
+          "lastReleaseDate": "Next Calendar Window",
+          "nextReleaseDate": "Upcoming Cycle",
           "source": "MAIN Watchlist",
           "history": []
         },
@@ -27358,7 +27578,7 @@
           "pillar": "LABOR",
           "impact": "HIGH",
           "isMain": true,
-          "title": "German Unemployment Change & Rate",
+          "title": "German Unemployment Change",
           "actual": "9.0K",
           "forecast": "4.0K",
           "previous": "4.0K",
@@ -27376,14 +27596,14 @@
         },
         {
           "pillar": "LABOR",
-          "impact": "MEDIUM",
+          "impact": "HIGH",
           "isMain": true,
-          "title": "Eurozone Unemployment Rate",
-          "actual": "Scheduled",
-          "forecast": "Upcoming",
+          "title": "German Unemployment Rate",
+          "actual": "Awaiting Print",
+          "forecast": "—",
           "previous": "—",
-          "lastReleaseDate": "Next Release",
-          "nextReleaseDate": "Scheduled",
+          "lastReleaseDate": "Next Calendar Window",
+          "nextReleaseDate": "Upcoming Cycle",
           "source": "MAIN Watchlist",
           "history": []
         },
@@ -27391,9 +27611,22 @@
           "pillar": "LABOR",
           "impact": "MEDIUM",
           "isMain": true,
-          "title": "Eurozone Negotiated Wage Growth (QoQ)",
-          "actual": "Scheduled",
-          "forecast": "Upcoming",
+          "title": "Eurozone Unemployment Rate",
+          "actual": "Awaiting Print",
+          "forecast": "—",
+          "previous": "—",
+          "lastReleaseDate": "Next Calendar Window",
+          "nextReleaseDate": "Upcoming Cycle",
+          "source": "MAIN Watchlist",
+          "history": []
+        },
+        {
+          "pillar": "LABOR",
+          "impact": "MEDIUM",
+          "isMain": true,
+          "title": "Eurozone Negotiated Wage Growth QoQ",
+          "actual": "Awaiting Print",
+          "forecast": "—",
           "previous": "3.00%",
           "lastReleaseDate": "Thu, Dec 17",
           "nextReleaseDate": "Thu, Dec 17",
@@ -27404,12 +27637,38 @@
           "pillar": "GROWTH",
           "impact": "HIGH",
           "isMain": true,
-          "title": "HCOB Eurozone & German Flash Manufacturing & Services PMIs",
-          "actual": "Scheduled",
-          "forecast": "Upcoming",
+          "title": "HCOB Eurozone Flash Manufacturing PMI",
+          "actual": "Awaiting Print",
+          "forecast": "—",
           "previous": "—",
-          "lastReleaseDate": "Next Release",
-          "nextReleaseDate": "Scheduled",
+          "lastReleaseDate": "Mon, Jan 04",
+          "nextReleaseDate": "Mon, Jan 04",
+          "source": "MAIN Watchlist",
+          "history": []
+        },
+        {
+          "pillar": "GROWTH",
+          "impact": "HIGH",
+          "isMain": true,
+          "title": "HCOB Eurozone Flash Services PMI",
+          "actual": "Awaiting Print",
+          "forecast": "—",
+          "previous": "—",
+          "lastReleaseDate": "Wed, Jan 06",
+          "nextReleaseDate": "Wed, Jan 06",
+          "source": "MAIN Watchlist",
+          "history": []
+        },
+        {
+          "pillar": "GROWTH",
+          "impact": "HIGH",
+          "isMain": true,
+          "title": "HCOB German Flash Manufacturing PMI",
+          "actual": "Awaiting Print",
+          "forecast": "—",
+          "previous": "—",
+          "lastReleaseDate": "Mon, Jan 04",
+          "nextReleaseDate": "Mon, Jan 04",
           "source": "MAIN Watchlist",
           "history": []
         },
@@ -27418,7 +27677,7 @@
           "impact": "HIGH",
           "isMain": true,
           "title": "German IFO Business Climate",
-          "actual": "Scheduled",
+          "actual": "Awaiting Print",
           "forecast": "90.70",
           "previous": "90.60",
           "lastReleaseDate": "Thu, Dec 17",
@@ -27430,12 +27689,25 @@
           "pillar": "GROWTH",
           "impact": "HIGH",
           "isMain": true,
-          "title": "Eurozone Flash GDP (QoQ & YoY)",
-          "actual": "Scheduled",
-          "forecast": "Upcoming",
+          "title": "Eurozone Flash GDP QoQ",
+          "actual": "Awaiting Print",
+          "forecast": "—",
           "previous": "—",
-          "lastReleaseDate": "Next Release",
-          "nextReleaseDate": "Scheduled",
+          "lastReleaseDate": "Next Calendar Window",
+          "nextReleaseDate": "Upcoming Cycle",
+          "source": "MAIN Watchlist",
+          "history": []
+        },
+        {
+          "pillar": "GROWTH",
+          "impact": "HIGH",
+          "isMain": true,
+          "title": "Eurozone Flash GDP YoY",
+          "actual": "Awaiting Print",
+          "forecast": "—",
+          "previous": "—",
+          "lastReleaseDate": "Next Calendar Window",
+          "nextReleaseDate": "Upcoming Cycle",
           "source": "MAIN Watchlist",
           "history": []
         },
@@ -27448,7 +27720,7 @@
           "forecast": "30.80",
           "previous": "35.60",
           "lastReleaseDate": "Tue, Dec 15",
-          "nextReleaseDate": "Scheduled",
+          "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
             {
@@ -27469,12 +27741,12 @@
           "pillar": "GROWTH",
           "impact": "MEDIUM",
           "isMain": true,
-          "title": "Eurozone & German Retail Sales (MoM)",
+          "title": "Eurozone Retail Sales MoM",
           "actual": "0.10%",
           "forecast": "0.40%",
           "previous": "0.20%",
           "lastReleaseDate": "Fri, Dec 04",
-          "nextReleaseDate": "Scheduled",
+          "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
             {
@@ -27504,11 +27776,49 @@
           ]
         },
         {
+          "pillar": "GROWTH",
+          "impact": "MEDIUM",
+          "isMain": true,
+          "title": "German Industrial Production MoM",
+          "actual": "-0.20%",
+          "forecast": "-1.20%",
+          "previous": "-1.50%",
+          "lastReleaseDate": "Tue, Dec 15",
+          "nextReleaseDate": "Upcoming Cycle",
+          "source": "TradingView Live + 10M History",
+          "history": [
+            {
+              "date": "Tue, Dec 15",
+              "actual": "-0.20%",
+              "forecast": "-1.20%",
+              "previous": "-1.50%"
+            },
+            {
+              "date": "Tue, Dec 15",
+              "actual": "0.20%",
+              "forecast": "-0.10%",
+              "previous": "0.30%"
+            },
+            {
+              "date": "Tue, Dec 08",
+              "actual": "-2.29%",
+              "forecast": "—",
+              "previous": "1.10%"
+            },
+            {
+              "date": "Tue, Dec 08",
+              "actual": "-2.80%",
+              "forecast": "-0.10%",
+              "previous": "1.20%"
+            }
+          ]
+        },
+        {
           "pillar": "CENTRAL BANK",
           "impact": "HIGH",
           "isMain": true,
-          "title": "ECB Deposit Facility & Main Refinancing Rate Decisions",
-          "actual": "Scheduled",
+          "title": "ECB Deposit Facility Rate Decision",
+          "actual": "Awaiting Print",
           "forecast": "2.75%",
           "previous": "—",
           "lastReleaseDate": "Thu, Dec 17",
@@ -27520,12 +27830,12 @@
           "pillar": "CENTRAL BANK",
           "impact": "HIGH",
           "isMain": true,
-          "title": "ECB President Press Conference & Staff Projections",
-          "actual": "Scheduled",
-          "forecast": "Upcoming",
+          "title": "ECB Main Refinancing Rate Decision",
+          "actual": "Awaiting Print",
+          "forecast": "2.90%",
           "previous": "—",
-          "lastReleaseDate": "Next Release",
-          "nextReleaseDate": "Scheduled",
+          "lastReleaseDate": "Thu, Dec 17",
+          "nextReleaseDate": "Thu, Dec 17",
           "source": "MAIN Watchlist",
           "history": []
         },
@@ -27533,12 +27843,12 @@
           "pillar": "CENTRAL BANK",
           "impact": "MEDIUM",
           "isMain": true,
-          "title": "ECB Monetary Policy Meeting Accounts (Minutes)",
-          "actual": "Scheduled",
-          "forecast": "Upcoming",
+          "title": "ECB Monetary Policy Meeting Accounts",
+          "actual": "Awaiting Print",
+          "forecast": "—",
           "previous": "—",
-          "lastReleaseDate": "Next Release",
-          "nextReleaseDate": "Scheduled",
+          "lastReleaseDate": "Next Calendar Window",
+          "nextReleaseDate": "Upcoming Cycle",
           "source": "MAIN Watchlist",
           "history": []
         }
@@ -27548,12 +27858,38 @@
           "pillar": "INFLATION",
           "impact": "HIGH",
           "isMain": true,
-          "title": "UK Headline CPI, Core CPI & Services CPI (YoY)",
-          "actual": "Scheduled",
-          "forecast": "Upcoming",
+          "title": "UK Headline CPI YoY",
+          "actual": "Awaiting Print",
+          "forecast": "—",
           "previous": "—",
-          "lastReleaseDate": "Next Release",
-          "nextReleaseDate": "Scheduled",
+          "lastReleaseDate": "Next Calendar Window",
+          "nextReleaseDate": "Upcoming Cycle",
+          "source": "MAIN Watchlist",
+          "history": []
+        },
+        {
+          "pillar": "INFLATION",
+          "impact": "HIGH",
+          "isMain": true,
+          "title": "UK Core CPI YoY",
+          "actual": "Awaiting Print",
+          "forecast": "—",
+          "previous": "—",
+          "lastReleaseDate": "Next Calendar Window",
+          "nextReleaseDate": "Upcoming Cycle",
+          "source": "MAIN Watchlist",
+          "history": []
+        },
+        {
+          "pillar": "INFLATION",
+          "impact": "HIGH",
+          "isMain": true,
+          "title": "UK Services CPI YoY",
+          "actual": "Awaiting Print",
+          "forecast": "—",
+          "previous": "—",
+          "lastReleaseDate": "Next Calendar Window",
+          "nextReleaseDate": "Upcoming Cycle",
           "source": "MAIN Watchlist",
           "history": []
         },
@@ -27561,12 +27897,12 @@
           "pillar": "INFLATION",
           "impact": "MEDIUM",
           "isMain": true,
-          "title": "UK Producer Price Index (PPI Input & Output)",
+          "title": "UK PPI Output MoM",
           "actual": "5.00%",
           "forecast": "—",
           "previous": "5.10%",
           "lastReleaseDate": "Wed, Dec 16",
-          "nextReleaseDate": "Scheduled",
+          "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
             {
@@ -27583,18 +27919,6 @@
             },
             {
               "date": "Wed, Dec 16",
-              "actual": "-0.50%",
-              "forecast": "—",
-              "previous": "2.40%"
-            },
-            {
-              "date": "Wed, Dec 16",
-              "actual": "10.0%",
-              "forecast": "—",
-              "previous": "11.0%"
-            },
-            {
-              "date": "Wed, Dec 16",
               "actual": "3.10%",
               "forecast": "—",
               "previous": "2.90%"
@@ -27608,15 +27932,41 @@
           ]
         },
         {
+          "pillar": "INFLATION",
+          "impact": "MEDIUM",
+          "isMain": true,
+          "title": "UK PPI Input MoM",
+          "actual": "-0.50%",
+          "forecast": "—",
+          "previous": "2.40%",
+          "lastReleaseDate": "Wed, Dec 16",
+          "nextReleaseDate": "Upcoming Cycle",
+          "source": "TradingView Live + 10M History",
+          "history": [
+            {
+              "date": "Wed, Dec 16",
+              "actual": "-0.50%",
+              "forecast": "—",
+              "previous": "2.40%"
+            },
+            {
+              "date": "Wed, Dec 16",
+              "actual": "10.0%",
+              "forecast": "—",
+              "previous": "11.0%"
+            }
+          ]
+        },
+        {
           "pillar": "LABOR",
           "impact": "HIGH",
           "isMain": true,
-          "title": "Average Earnings Index (3m/YoY, ex-Bonus)",
+          "title": "Average Earnings Index 3M/YoY",
           "actual": "3.40%",
           "forecast": "3.40%",
           "previous": "3.60%",
           "lastReleaseDate": "Tue, Dec 15",
-          "nextReleaseDate": "Scheduled",
+          "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
             {
@@ -27637,12 +27987,38 @@
           "pillar": "LABOR",
           "impact": "HIGH",
           "isMain": true,
-          "title": "Claimant Count Change & ILO Unemployment Rate",
+          "title": "Average Earnings ex-Bonus 3M/YoY",
+          "actual": "3.40%",
+          "forecast": "3.40%",
+          "previous": "3.60%",
+          "lastReleaseDate": "Tue, Dec 15",
+          "nextReleaseDate": "Upcoming Cycle",
+          "source": "TradingView Live + 10M History",
+          "history": [
+            {
+              "date": "Tue, Dec 15",
+              "actual": "3.40%",
+              "forecast": "3.40%",
+              "previous": "3.60%"
+            },
+            {
+              "date": "Tue, Dec 15",
+              "actual": "3.30%",
+              "forecast": "3.40%",
+              "previous": "3.70%"
+            }
+          ]
+        },
+        {
+          "pillar": "LABOR",
+          "impact": "HIGH",
+          "isMain": true,
+          "title": "Claimant Count Change",
           "actual": "16.5K",
           "forecast": "—",
           "previous": "-0.3K",
           "lastReleaseDate": "Tue, Dec 15",
-          "nextReleaseDate": "Scheduled",
+          "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
             {
@@ -27654,10 +28030,23 @@
           ]
         },
         {
+          "pillar": "LABOR",
+          "impact": "HIGH",
+          "isMain": true,
+          "title": "UK ILO Unemployment Rate",
+          "actual": "Awaiting Print",
+          "forecast": "—",
+          "previous": "—",
+          "lastReleaseDate": "Next Calendar Window",
+          "nextReleaseDate": "Upcoming Cycle",
+          "source": "MAIN Watchlist",
+          "history": []
+        },
+        {
           "pillar": "GROWTH",
           "impact": "HIGH",
           "isMain": true,
-          "title": "UK Monthly GDP (MoM) & Quarterly GDP (QoQ)",
+          "title": "UK GDP MoM",
           "actual": "2.20%",
           "forecast": "2.40%",
           "previous": "2.10%",
@@ -27689,9 +28078,41 @@
           "pillar": "GROWTH",
           "impact": "HIGH",
           "isMain": true,
-          "title": "S&P Global UK Flash Manufacturing & Services PMIs",
-          "actual": "Scheduled",
-          "forecast": "Upcoming",
+          "title": "UK GDP QoQ",
+          "actual": "2.20%",
+          "forecast": "2.40%",
+          "previous": "2.10%",
+          "lastReleaseDate": "Fri, Dec 11",
+          "nextReleaseDate": "Tue, Dec 22",
+          "source": "TradingView Live + 10M History",
+          "history": [
+            {
+              "date": "Fri, Dec 11",
+              "actual": "2.20%",
+              "forecast": "2.40%",
+              "previous": "2.10%"
+            },
+            {
+              "date": "Fri, Dec 11",
+              "actual": "0.00%",
+              "forecast": "0.10%",
+              "previous": "0.20%"
+            },
+            {
+              "date": "Fri, Dec 11",
+              "actual": "0.60%",
+              "forecast": "0.60%",
+              "previous": "0.70%"
+            }
+          ]
+        },
+        {
+          "pillar": "GROWTH",
+          "impact": "HIGH",
+          "isMain": true,
+          "title": "S&P Global UK Flash Manufacturing PMI",
+          "actual": "Awaiting Print",
+          "forecast": "—",
           "previous": "—",
           "lastReleaseDate": "Mon, Jan 04",
           "nextReleaseDate": "Mon, Jan 04",
@@ -27702,7 +28123,40 @@
           "pillar": "GROWTH",
           "impact": "HIGH",
           "isMain": true,
-          "title": "UK Retail Sales (MoM & YoY)",
+          "title": "S&P Global UK Flash Services PMI",
+          "actual": "Awaiting Print",
+          "forecast": "—",
+          "previous": "—",
+          "lastReleaseDate": "Mon, Jan 04",
+          "nextReleaseDate": "Mon, Jan 04",
+          "source": "MAIN Watchlist",
+          "history": []
+        },
+        {
+          "pillar": "GROWTH",
+          "impact": "HIGH",
+          "isMain": true,
+          "title": "UK Retail Sales MoM",
+          "actual": "0.20%",
+          "forecast": "—",
+          "previous": "1.10%",
+          "lastReleaseDate": "Tue, Dec 08",
+          "nextReleaseDate": "Fri, Dec 18",
+          "source": "TradingView Live + 10M History",
+          "history": [
+            {
+              "date": "Tue, Dec 08",
+              "actual": "0.20%",
+              "forecast": "—",
+              "previous": "1.10%"
+            }
+          ]
+        },
+        {
+          "pillar": "GROWTH",
+          "impact": "HIGH",
+          "isMain": true,
+          "title": "UK Retail Sales YoY",
           "actual": "0.20%",
           "forecast": "—",
           "previous": "1.10%",
@@ -27722,12 +28176,12 @@
           "pillar": "CENTRAL BANK",
           "impact": "HIGH",
           "isMain": true,
-          "title": "BoE Official Bank Rate Decision & MPC Vote Split",
-          "actual": "Scheduled",
-          "forecast": "0",
-          "previous": "0",
-          "lastReleaseDate": "Thu, Dec 17",
-          "nextReleaseDate": "Thu, Dec 17",
+          "title": "BoE Official Bank Rate Decision",
+          "actual": "Awaiting Print",
+          "forecast": "—",
+          "previous": "—",
+          "lastReleaseDate": "Next Calendar Window",
+          "nextReleaseDate": "Upcoming Cycle",
           "source": "MAIN Watchlist",
           "history": []
         },
@@ -27735,12 +28189,12 @@
           "pillar": "CENTRAL BANK",
           "impact": "HIGH",
           "isMain": true,
-          "title": "BoE Monetary Policy Report (MPR) & Governor Press Conf",
-          "actual": "Scheduled",
-          "forecast": "Upcoming",
-          "previous": "—",
-          "lastReleaseDate": "Next Release",
-          "nextReleaseDate": "Scheduled",
+          "title": "MPC Official Bank Rate Vote Split",
+          "actual": "Awaiting Print",
+          "forecast": "0",
+          "previous": "0",
+          "lastReleaseDate": "Thu, Dec 17",
+          "nextReleaseDate": "Thu, Dec 17",
           "source": "MAIN Watchlist",
           "history": []
         }
@@ -27750,7 +28204,7 @@
           "pillar": "INFLATION",
           "impact": "HIGH",
           "isMain": true,
-          "title": "Tokyo Core CPI (YoY)",
+          "title": "Tokyo Core CPI YoY",
           "actual": "2.50%",
           "forecast": "—",
           "previous": "2.60%",
@@ -27794,9 +28248,29 @@
           "pillar": "INFLATION",
           "impact": "HIGH",
           "isMain": true,
-          "title": "National Core CPI & Core-Core CPI (YoY)",
-          "actual": "2.50%",
-          "forecast": "—",
+          "title": "National Core CPI YoY",
+          "actual": "2.90%",
+          "forecast": "3.00%",
+          "previous": "2.60%",
+          "lastReleaseDate": "Thu, Nov 26",
+          "nextReleaseDate": "Thu, Dec 24",
+          "source": "TradingView Live + 10M History",
+          "history": [
+            {
+              "date": "Thu, Nov 26",
+              "actual": "2.90%",
+              "forecast": "3.00%",
+              "previous": "2.60%"
+            }
+          ]
+        },
+        {
+          "pillar": "INFLATION",
+          "impact": "HIGH",
+          "isMain": true,
+          "title": "National Core-Core CPI YoY",
+          "actual": "2.90%",
+          "forecast": "3.00%",
           "previous": "2.60%",
           "lastReleaseDate": "Thu, Nov 26",
           "nextReleaseDate": "Thu, Dec 17",
@@ -27804,33 +28278,9 @@
           "history": [
             {
               "date": "Thu, Nov 26",
-              "actual": "2.50%",
-              "forecast": "—",
-              "previous": "2.60%"
-            },
-            {
-              "date": "Thu, Nov 26",
-              "actual": "2.80%",
-              "forecast": "—",
-              "previous": "2.70%"
-            },
-            {
-              "date": "Thu, Nov 26",
               "actual": "2.90%",
               "forecast": "3.00%",
               "previous": "2.60%"
-            },
-            {
-              "date": "Thu, Nov 26",
-              "actual": "2.30%",
-              "forecast": "—",
-              "previous": "2.40%"
-            },
-            {
-              "date": "Thu, Nov 26",
-              "actual": "0.00%",
-              "forecast": "—",
-              "previous": "0.60%"
             }
           ]
         },
@@ -27838,12 +28288,12 @@
           "pillar": "INFLATION",
           "impact": "MEDIUM",
           "isMain": true,
-          "title": "Corporate Goods Price Index / PPI (YoY)",
-          "actual": "Scheduled",
-          "forecast": "Upcoming",
+          "title": "Japan Corporate Goods Price Index (PPI) YoY",
+          "actual": "Awaiting Print",
+          "forecast": "—",
           "previous": "—",
-          "lastReleaseDate": "Next Release",
-          "nextReleaseDate": "Scheduled",
+          "lastReleaseDate": "Next Calendar Window",
+          "nextReleaseDate": "Upcoming Cycle",
           "source": "MAIN Watchlist",
           "history": []
         },
@@ -27851,12 +28301,12 @@
           "pillar": "LABOR",
           "impact": "HIGH",
           "isMain": true,
-          "title": "Rengo Spring Shunto Wage Negotiation Tallies",
-          "actual": "Scheduled",
-          "forecast": "Upcoming",
+          "title": "Rengo Spring Shunto Wage Negotiation Tally",
+          "actual": "Awaiting Print",
+          "forecast": "—",
           "previous": "—",
-          "lastReleaseDate": "Next Release",
-          "nextReleaseDate": "Scheduled",
+          "lastReleaseDate": "Next Calendar Window",
+          "nextReleaseDate": "Upcoming Cycle",
           "source": "MAIN Watchlist",
           "history": []
         },
@@ -27864,7 +28314,7 @@
           "pillar": "LABOR",
           "impact": "HIGH",
           "isMain": true,
-          "title": "Labor Cash Earnings (YoY)",
+          "title": "Japan Labor Cash Earnings YoY",
           "actual": "3.60%",
           "forecast": "—",
           "previous": "4.40%",
@@ -27884,19 +28334,68 @@
           "pillar": "LABOR",
           "impact": "MEDIUM",
           "isMain": true,
-          "title": "Japan Unemployment Rate & Jobs-to-Applicants Ratio",
-          "actual": "1.19",
-          "forecast": "1.19",
-          "previous": "1.19",
-          "lastReleaseDate": "Mon, Nov 30",
-          "nextReleaseDate": "Thu, Dec 24",
+          "title": "Japan Unemployment Rate",
+          "actual": "Awaiting Print",
+          "forecast": "—",
+          "previous": "—",
+          "lastReleaseDate": "Next Calendar Window",
+          "nextReleaseDate": "Upcoming Cycle",
+          "source": "MAIN Watchlist",
+          "history": []
+        },
+        {
+          "pillar": "GROWTH",
+          "impact": "HIGH",
+          "isMain": true,
+          "title": "BoJ Tankan Large Manufacturers Index",
+          "actual": "18",
+          "forecast": "15",
+          "previous": "14",
+          "lastReleaseDate": "Sun, Dec 13",
+          "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
             {
-              "date": "Mon, Nov 30",
-              "actual": "1.19",
-              "forecast": "1.19",
-              "previous": "1.19"
+              "date": "Sun, Dec 13",
+              "actual": "18",
+              "forecast": "15",
+              "previous": "14"
+            },
+            {
+              "date": "Sun, Dec 13",
+              "actual": "17",
+              "forecast": "14",
+              "previous": "15"
+            },
+            {
+              "date": "Sun, Dec 13",
+              "actual": "11.4%",
+              "forecast": "11.5%",
+              "previous": "11.3%"
+            },
+            {
+              "date": "Sun, Dec 13",
+              "actual": "23",
+              "forecast": "23",
+              "previous": "21"
+            },
+            {
+              "date": "Sun, Dec 13",
+              "actual": "36",
+              "forecast": "35",
+              "previous": "35"
+            },
+            {
+              "date": "Sun, Dec 13",
+              "actual": "27",
+              "forecast": "26",
+              "previous": "24"
+            },
+            {
+              "date": "Tue, Dec 08",
+              "actual": "35",
+              "forecast": "—",
+              "previous": "35"
             }
           ]
         },
@@ -27904,12 +28403,12 @@
           "pillar": "GROWTH",
           "impact": "HIGH",
           "isMain": true,
-          "title": "BoJ Tankan Large Manufacturers & Non-Manufacturers Index",
+          "title": "BoJ Tankan Large Non-Manufacturers Index",
           "actual": "11",
           "forecast": "9",
           "previous": "10",
           "lastReleaseDate": "Sun, Dec 13",
-          "nextReleaseDate": "Scheduled",
+          "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
             {
@@ -27972,12 +28471,25 @@
           "pillar": "GROWTH",
           "impact": "HIGH",
           "isMain": true,
-          "title": "Japan Preliminary & Revised GDP (QoQ)",
+          "title": "Japan Preliminary GDP QoQ",
+          "actual": "Awaiting Print",
+          "forecast": "—",
+          "previous": "—",
+          "lastReleaseDate": "Next Calendar Window",
+          "nextReleaseDate": "Upcoming Cycle",
+          "source": "MAIN Watchlist",
+          "history": []
+        },
+        {
+          "pillar": "GROWTH",
+          "impact": "HIGH",
+          "isMain": true,
+          "title": "Japan Revised GDP QoQ",
           "actual": "-0.20%",
           "forecast": "—",
           "previous": "-0.40%",
           "lastReleaseDate": "Mon, Dec 07",
-          "nextReleaseDate": "Scheduled",
+          "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
             {
@@ -27998,7 +28510,33 @@
           "pillar": "GROWTH",
           "impact": "MEDIUM",
           "isMain": true,
-          "title": "Japan Retail Sales (YoY) & Industrial Production (MoM)",
+          "title": "Japan Retail Sales YoY",
+          "actual": "3.70%",
+          "forecast": "2.70%",
+          "previous": "2.40%",
+          "lastReleaseDate": "Sun, Nov 29",
+          "nextReleaseDate": "Sun, Dec 27",
+          "source": "TradingView Live + 10M History",
+          "history": [
+            {
+              "date": "Sun, Nov 29",
+              "actual": "3.70%",
+              "forecast": "2.70%",
+              "previous": "2.40%"
+            },
+            {
+              "date": "Sun, Nov 29",
+              "actual": "2.40%",
+              "forecast": "—",
+              "previous": "2.10%"
+            }
+          ]
+        },
+        {
+          "pillar": "GROWTH",
+          "impact": "MEDIUM",
+          "isMain": true,
+          "title": "Japan Industrial Production MoM",
           "actual": "0.80%",
           "forecast": "—",
           "previous": "2.90%",
@@ -28032,18 +28570,6 @@
             },
             {
               "date": "Sun, Nov 29",
-              "actual": "3.70%",
-              "forecast": "2.70%",
-              "previous": "2.40%"
-            },
-            {
-              "date": "Sun, Nov 29",
-              "actual": "2.40%",
-              "forecast": "—",
-              "previous": "2.10%"
-            },
-            {
-              "date": "Sun, Nov 29",
               "actual": "-1.10%",
               "forecast": "—",
               "previous": "0.80%"
@@ -28060,25 +28586,12 @@
           "pillar": "CENTRAL BANK",
           "impact": "HIGH",
           "isMain": true,
-          "title": "BoJ Overnight Call Rate Decision & Policy Statement",
-          "actual": "Scheduled",
-          "forecast": "Upcoming",
+          "title": "BoJ Overnight Call Rate Decision",
+          "actual": "Awaiting Print",
+          "forecast": "—",
           "previous": "—",
-          "lastReleaseDate": "Next Release",
-          "nextReleaseDate": "Scheduled",
-          "source": "MAIN Watchlist",
-          "history": []
-        },
-        {
-          "pillar": "CENTRAL BANK",
-          "impact": "HIGH",
-          "isMain": true,
-          "title": "BoJ Quarterly Outlook Report & Governor Press Conf",
-          "actual": "Scheduled",
-          "forecast": "Upcoming",
-          "previous": "—",
-          "lastReleaseDate": "Next Release",
-          "nextReleaseDate": "Scheduled",
+          "lastReleaseDate": "Next Calendar Window",
+          "nextReleaseDate": "Upcoming Cycle",
           "source": "MAIN Watchlist",
           "history": []
         },
@@ -28086,12 +28599,12 @@
           "pillar": "CENTRAL BANK",
           "impact": "MEDIUM",
           "isMain": true,
-          "title": "BoJ Summary of Opinions & MoF FX Warnings",
-          "actual": "Scheduled",
-          "forecast": "Upcoming",
+          "title": "BoJ Summary of Opinions",
+          "actual": "Awaiting Print",
+          "forecast": "—",
           "previous": "—",
-          "lastReleaseDate": "Next Release",
-          "nextReleaseDate": "Scheduled",
+          "lastReleaseDate": "Next Calendar Window",
+          "nextReleaseDate": "Upcoming Cycle",
           "source": "MAIN Watchlist",
           "history": []
         }
@@ -28101,32 +28614,51 @@
           "pillar": "INFLATION",
           "impact": "HIGH",
           "isMain": true,
-          "title": "Swiss Headline CPI & Core CPI (MoM & YoY)",
-          "actual": "101.40",
+          "title": "Swiss Headline CPI MoM",
+          "actual": "Awaiting Print",
           "forecast": "—",
-          "previous": "101.70",
-          "lastReleaseDate": "Wed, Dec 02",
-          "nextReleaseDate": "Tue, Jan 05",
-          "source": "TradingView Live + 10M History",
-          "history": [
-            {
-              "date": "Wed, Dec 02",
-              "actual": "101.40",
-              "forecast": "—",
-              "previous": "101.70"
-            }
-          ]
+          "previous": "—",
+          "lastReleaseDate": "Next Calendar Window",
+          "nextReleaseDate": "Upcoming Cycle",
+          "source": "MAIN Watchlist",
+          "history": []
+        },
+        {
+          "pillar": "INFLATION",
+          "impact": "HIGH",
+          "isMain": true,
+          "title": "Swiss Headline CPI YoY",
+          "actual": "Awaiting Print",
+          "forecast": "—",
+          "previous": "—",
+          "lastReleaseDate": "Next Calendar Window",
+          "nextReleaseDate": "Upcoming Cycle",
+          "source": "MAIN Watchlist",
+          "history": []
+        },
+        {
+          "pillar": "INFLATION",
+          "impact": "HIGH",
+          "isMain": true,
+          "title": "Swiss Core CPI YoY",
+          "actual": "Awaiting Print",
+          "forecast": "—",
+          "previous": "—",
+          "lastReleaseDate": "Next Calendar Window",
+          "nextReleaseDate": "Upcoming Cycle",
+          "source": "MAIN Watchlist",
+          "history": []
         },
         {
           "pillar": "INFLATION",
           "impact": "MEDIUM",
           "isMain": true,
-          "title": "Swiss Producer & Import Prices (PPI)",
+          "title": "Swiss Producer & Import Prices MoM",
           "actual": "1.80%",
           "forecast": "—",
           "previous": "0.90%",
           "lastReleaseDate": "Tue, Dec 15",
-          "nextReleaseDate": "Scheduled",
+          "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
             {
@@ -28147,12 +28679,12 @@
           "pillar": "LABOR",
           "impact": "MEDIUM",
           "isMain": true,
-          "title": "Swiss Unemployment Rate (SA)",
-          "actual": "Scheduled",
-          "forecast": "Upcoming",
+          "title": "Swiss Unemployment Rate",
+          "actual": "Awaiting Print",
+          "forecast": "—",
           "previous": "—",
-          "lastReleaseDate": "Next Release",
-          "nextReleaseDate": "Scheduled",
+          "lastReleaseDate": "Next Calendar Window",
+          "nextReleaseDate": "Upcoming Cycle",
           "source": "MAIN Watchlist",
           "history": []
         },
@@ -28160,12 +28692,25 @@
           "pillar": "GROWTH",
           "impact": "HIGH",
           "isMain": true,
-          "title": "Swiss GDP (QoQ & YoY)",
-          "actual": "Scheduled",
-          "forecast": "Upcoming",
+          "title": "Swiss GDP QoQ",
+          "actual": "Awaiting Print",
+          "forecast": "—",
           "previous": "—",
-          "lastReleaseDate": "Next Release",
-          "nextReleaseDate": "Scheduled",
+          "lastReleaseDate": "Next Calendar Window",
+          "nextReleaseDate": "Upcoming Cycle",
+          "source": "MAIN Watchlist",
+          "history": []
+        },
+        {
+          "pillar": "GROWTH",
+          "impact": "HIGH",
+          "isMain": true,
+          "title": "Swiss GDP YoY",
+          "actual": "Awaiting Print",
+          "forecast": "—",
+          "previous": "—",
+          "lastReleaseDate": "Next Calendar Window",
+          "nextReleaseDate": "Upcoming Cycle",
           "source": "MAIN Watchlist",
           "history": []
         },
@@ -28174,11 +28719,11 @@
           "impact": "HIGH",
           "isMain": true,
           "title": "KOF Economic Barometer",
-          "actual": "Scheduled",
-          "forecast": "Upcoming",
+          "actual": "Awaiting Print",
+          "forecast": "—",
           "previous": "—",
-          "lastReleaseDate": "Next Release",
-          "nextReleaseDate": "Scheduled",
+          "lastReleaseDate": "Next Calendar Window",
+          "nextReleaseDate": "Upcoming Cycle",
           "source": "MAIN Watchlist",
           "history": []
         },
@@ -28186,7 +28731,7 @@
           "pillar": "GROWTH",
           "impact": "MEDIUM",
           "isMain": true,
-          "title": "procure.ch Manufacturing & Services PMIs",
+          "title": "procure.ch Manufacturing PMI",
           "actual": "56.70",
           "forecast": "56.60",
           "previous": "56.70",
@@ -28206,12 +28751,12 @@
           "pillar": "CENTRAL BANK",
           "impact": "HIGH",
           "isMain": true,
-          "title": "SNB Policy Rate Decision & Monetary Policy Assessment",
+          "title": "SNB Policy Rate Decision",
           "actual": "0.00%",
           "forecast": "0.00%",
           "previous": "0.00%",
           "lastReleaseDate": "Thu, Dec 10",
-          "nextReleaseDate": "Scheduled",
+          "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
             {
@@ -28227,11 +28772,11 @@
           "impact": "MEDIUM",
           "isMain": true,
           "title": "SNB Sight Deposits Weekly Data",
-          "actual": "Scheduled",
-          "forecast": "Upcoming",
+          "actual": "Awaiting Print",
+          "forecast": "—",
           "previous": "—",
-          "lastReleaseDate": "Next Release",
-          "nextReleaseDate": "Scheduled",
+          "lastReleaseDate": "Next Calendar Window",
+          "nextReleaseDate": "Upcoming Cycle",
           "source": "MAIN Watchlist",
           "history": []
         }
@@ -28241,26 +28786,40 @@
           "pillar": "INFLATION",
           "impact": "HIGH",
           "isMain": true,
-          "title": "Australia Quarterly CPI & Trimmed Mean CPI",
-          "actual": "3.40%",
+          "title": "Australia Quarterly CPI QoQ",
+          "actual": "Awaiting Print",
           "forecast": "—",
-          "previous": "3.40%",
+          "previous": "103.64",
+          "lastReleaseDate": "Wed, Jan 06",
+          "nextReleaseDate": "Wed, Jan 06",
+          "source": "MAIN Watchlist",
+          "history": []
+        },
+        {
+          "pillar": "INFLATION",
+          "impact": "HIGH",
+          "isMain": true,
+          "title": "Australia Quarterly CPI YoY",
+          "actual": "Awaiting Print",
+          "forecast": "—",
+          "previous": "103.64",
+          "lastReleaseDate": "Wed, Jan 06",
+          "nextReleaseDate": "Wed, Jan 06",
+          "source": "MAIN Watchlist",
+          "history": []
+        },
+        {
+          "pillar": "INFLATION",
+          "impact": "HIGH",
+          "isMain": true,
+          "title": "Australia Trimmed Mean CPI QoQ",
+          "actual": "3.80%",
+          "forecast": "3.60%",
+          "previous": "3.60%",
           "lastReleaseDate": "Wed, Nov 25",
           "nextReleaseDate": "Wed, Jan 06",
           "source": "TradingView Live + 10M History",
           "history": [
-            {
-              "date": "Wed, Nov 25",
-              "actual": "3.40%",
-              "forecast": "—",
-              "previous": "3.40%"
-            },
-            {
-              "date": "Wed, Nov 25",
-              "actual": "0.30%",
-              "forecast": "—",
-              "previous": "0.20%"
-            },
             {
               "date": "Wed, Nov 25",
               "actual": "3.80%",
@@ -28272,12 +28831,6 @@
               "actual": "0.50%",
               "forecast": "0.30%",
               "previous": "0.30%"
-            },
-            {
-              "date": "Wed, Nov 25",
-              "actual": "104.91",
-              "forecast": "—",
-              "previous": "104.34"
             }
           ]
         },
@@ -28285,9 +28838,35 @@
           "pillar": "INFLATION",
           "impact": "HIGH",
           "isMain": true,
-          "title": "Australia Monthly CPI Indicator (YoY)",
-          "actual": "Scheduled",
-          "forecast": "Upcoming",
+          "title": "Australia Trimmed Mean CPI YoY",
+          "actual": "3.80%",
+          "forecast": "3.60%",
+          "previous": "3.60%",
+          "lastReleaseDate": "Wed, Nov 25",
+          "nextReleaseDate": "Wed, Jan 06",
+          "source": "TradingView Live + 10M History",
+          "history": [
+            {
+              "date": "Wed, Nov 25",
+              "actual": "3.80%",
+              "forecast": "3.60%",
+              "previous": "3.60%"
+            },
+            {
+              "date": "Wed, Nov 25",
+              "actual": "0.50%",
+              "forecast": "0.30%",
+              "previous": "0.30%"
+            }
+          ]
+        },
+        {
+          "pillar": "INFLATION",
+          "impact": "HIGH",
+          "isMain": true,
+          "title": "Australia Monthly CPI Indicator YoY",
+          "actual": "Awaiting Print",
+          "forecast": "—",
           "previous": "1.00%",
           "lastReleaseDate": "Wed, Jan 06",
           "nextReleaseDate": "Wed, Jan 06",
@@ -28298,12 +28877,12 @@
           "pillar": "INFLATION",
           "impact": "MEDIUM",
           "isMain": true,
-          "title": "Australia Wage Price Index (QoQ & YoY)",
-          "actual": "Scheduled",
-          "forecast": "Upcoming",
+          "title": "Australia Wage Price Index QoQ",
+          "actual": "Awaiting Print",
+          "forecast": "—",
           "previous": "—",
-          "lastReleaseDate": "Next Release",
-          "nextReleaseDate": "Scheduled",
+          "lastReleaseDate": "Next Calendar Window",
+          "nextReleaseDate": "Upcoming Cycle",
           "source": "MAIN Watchlist",
           "history": []
         },
@@ -28311,8 +28890,8 @@
           "pillar": "LABOR",
           "impact": "HIGH",
           "isMain": true,
-          "title": "Australia Employment Change & Unemployment Rate",
-          "actual": "Scheduled",
+          "title": "Australia Employment Change",
+          "actual": "Awaiting Print",
           "forecast": "25.0K",
           "previous": "-43.5K",
           "lastReleaseDate": "Thu, Dec 17",
@@ -28322,14 +28901,27 @@
         },
         {
           "pillar": "LABOR",
+          "impact": "HIGH",
+          "isMain": true,
+          "title": "Australia Unemployment Rate",
+          "actual": "Awaiting Print",
+          "forecast": "—",
+          "previous": "—",
+          "lastReleaseDate": "Next Calendar Window",
+          "nextReleaseDate": "Upcoming Cycle",
+          "source": "MAIN Watchlist",
+          "history": []
+        },
+        {
+          "pillar": "LABOR",
           "impact": "MEDIUM",
           "isMain": true,
-          "title": "NAB Business Confidence & Conditions",
+          "title": "NAB Business Confidence",
           "actual": "-19",
           "forecast": "—",
           "previous": "-15",
           "lastReleaseDate": "Tue, Dec 08",
-          "nextReleaseDate": "Scheduled",
+          "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
             {
@@ -28350,12 +28942,12 @@
           "pillar": "GROWTH",
           "impact": "HIGH",
           "isMain": true,
-          "title": "Australian GDP (QoQ & YoY)",
-          "actual": "Scheduled",
-          "forecast": "Upcoming",
+          "title": "Australian GDP QoQ",
+          "actual": "Awaiting Print",
+          "forecast": "—",
           "previous": "—",
-          "lastReleaseDate": "Next Release",
-          "nextReleaseDate": "Scheduled",
+          "lastReleaseDate": "Next Calendar Window",
+          "nextReleaseDate": "Upcoming Cycle",
           "source": "MAIN Watchlist",
           "history": []
         },
@@ -28363,32 +28955,38 @@
           "pillar": "GROWTH",
           "impact": "HIGH",
           "isMain": true,
-          "title": "Australia Retail Sales / Household Spending Indicator",
-          "actual": "0.10%",
+          "title": "Australian GDP YoY",
+          "actual": "Awaiting Print",
           "forecast": "—",
-          "previous": "0.50%",
-          "lastReleaseDate": "Mon, Nov 30",
-          "nextReleaseDate": "Scheduled",
-          "source": "TradingView Live + 10M History",
-          "history": [
-            {
-              "date": "Mon, Nov 30",
-              "actual": "0.10%",
-              "forecast": "—",
-              "previous": "0.50%"
-            }
-          ]
+          "previous": "—",
+          "lastReleaseDate": "Next Calendar Window",
+          "nextReleaseDate": "Upcoming Cycle",
+          "source": "MAIN Watchlist",
+          "history": []
+        },
+        {
+          "pillar": "GROWTH",
+          "impact": "HIGH",
+          "isMain": true,
+          "title": "Australia Retail Sales MoM",
+          "actual": "Awaiting Print",
+          "forecast": "—",
+          "previous": "—",
+          "lastReleaseDate": "Next Calendar Window",
+          "nextReleaseDate": "Upcoming Cycle",
+          "source": "MAIN Watchlist",
+          "history": []
         },
         {
           "pillar": "GROWTH",
           "impact": "MEDIUM",
           "isMain": true,
-          "title": "Australia Trade Balance & Judo Bank Flash PMIs",
+          "title": "Australia Trade Balance",
           "actual": "1.5B",
           "forecast": "1.6B",
           "previous": "2.8B",
           "lastReleaseDate": "Thu, Dec 03",
-          "nextReleaseDate": "Scheduled",
+          "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
             {
@@ -28403,12 +29001,12 @@
           "pillar": "CENTRAL BANK",
           "impact": "HIGH",
           "isMain": true,
-          "title": "RBA Official Cash Rate Decision & Policy Statement",
+          "title": "RBA Official Cash Rate Decision",
           "actual": "4.85%",
           "forecast": "4.85%",
           "previous": "4.85%",
           "lastReleaseDate": "Tue, Dec 08",
-          "nextReleaseDate": "Scheduled",
+          "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
             {
@@ -28421,27 +29019,14 @@
         },
         {
           "pillar": "CENTRAL BANK",
-          "impact": "HIGH",
-          "isMain": true,
-          "title": "RBA Statement on Monetary Policy (SoMP)",
-          "actual": "Scheduled",
-          "forecast": "Upcoming",
-          "previous": "—",
-          "lastReleaseDate": "Next Release",
-          "nextReleaseDate": "Scheduled",
-          "source": "MAIN Watchlist",
-          "history": []
-        },
-        {
-          "pillar": "CENTRAL BANK",
           "impact": "MEDIUM",
           "isMain": true,
           "title": "RBA Monetary Policy Meeting Minutes",
-          "actual": "Scheduled",
-          "forecast": "Upcoming",
+          "actual": "Awaiting Print",
+          "forecast": "—",
           "previous": "—",
-          "lastReleaseDate": "Next Release",
-          "nextReleaseDate": "Scheduled",
+          "lastReleaseDate": "Next Calendar Window",
+          "nextReleaseDate": "Upcoming Cycle",
           "source": "MAIN Watchlist",
           "history": []
         }
@@ -28451,9 +29036,9 @@
           "pillar": "INFLATION",
           "impact": "HIGH",
           "isMain": true,
-          "title": "New Zealand Quarterly CPI & Non-Tradables CPI",
-          "actual": "Scheduled",
-          "forecast": "Upcoming",
+          "title": "New Zealand Quarterly CPI QoQ",
+          "actual": "Awaiting Print",
+          "forecast": "—",
           "previous": "—",
           "lastReleaseDate": "Mon, Jan 04",
           "nextReleaseDate": "Mon, Jan 04",
@@ -28464,12 +29049,38 @@
           "pillar": "INFLATION",
           "impact": "HIGH",
           "isMain": true,
-          "title": "RBNZ 2-Year Inflation Expectations (QoQ)",
-          "actual": "Scheduled",
-          "forecast": "Upcoming",
+          "title": "New Zealand Quarterly CPI YoY",
+          "actual": "Awaiting Print",
+          "forecast": "—",
           "previous": "—",
-          "lastReleaseDate": "Next Release",
-          "nextReleaseDate": "Scheduled",
+          "lastReleaseDate": "Mon, Jan 04",
+          "nextReleaseDate": "Mon, Jan 04",
+          "source": "MAIN Watchlist",
+          "history": []
+        },
+        {
+          "pillar": "INFLATION",
+          "impact": "HIGH",
+          "isMain": true,
+          "title": "New Zealand Non-Tradables CPI QoQ",
+          "actual": "Awaiting Print",
+          "forecast": "—",
+          "previous": "—",
+          "lastReleaseDate": "Mon, Jan 04",
+          "nextReleaseDate": "Mon, Jan 04",
+          "source": "MAIN Watchlist",
+          "history": []
+        },
+        {
+          "pillar": "INFLATION",
+          "impact": "HIGH",
+          "isMain": true,
+          "title": "RBNZ 2-Year Inflation Expectations QoQ",
+          "actual": "Awaiting Print",
+          "forecast": "—",
+          "previous": "—",
+          "lastReleaseDate": "Next Calendar Window",
+          "nextReleaseDate": "Upcoming Cycle",
           "source": "MAIN Watchlist",
           "history": []
         },
@@ -28477,9 +29088,9 @@
           "pillar": "LABOR",
           "impact": "HIGH",
           "isMain": true,
-          "title": "New Zealand Quarterly Employment Change & Unemployment Rate",
-          "actual": "Scheduled",
-          "forecast": "Upcoming",
+          "title": "New Zealand Quarterly Employment Change QoQ",
+          "actual": "Awaiting Print",
+          "forecast": "—",
           "previous": "—",
           "lastReleaseDate": "Mon, Jan 04",
           "nextReleaseDate": "Mon, Jan 04",
@@ -28490,9 +29101,22 @@
           "pillar": "LABOR",
           "impact": "HIGH",
           "isMain": true,
-          "title": "New Zealand Labor Cost Index / Wage Growth (QoQ)",
-          "actual": "Scheduled",
-          "forecast": "Upcoming",
+          "title": "New Zealand Unemployment Rate",
+          "actual": "Awaiting Print",
+          "forecast": "—",
+          "previous": "—",
+          "lastReleaseDate": "Mon, Jan 04",
+          "nextReleaseDate": "Mon, Jan 04",
+          "source": "MAIN Watchlist",
+          "history": []
+        },
+        {
+          "pillar": "LABOR",
+          "impact": "HIGH",
+          "isMain": true,
+          "title": "New Zealand Labor Cost Index QoQ",
+          "actual": "Awaiting Print",
+          "forecast": "—",
           "previous": "—",
           "lastReleaseDate": "Mon, Jan 04",
           "nextReleaseDate": "Mon, Jan 04",
@@ -28503,9 +29127,22 @@
           "pillar": "GROWTH",
           "impact": "HIGH",
           "isMain": true,
-          "title": "New Zealand Quarterly GDP (QoQ & YoY)",
-          "actual": "Scheduled",
-          "forecast": "Upcoming",
+          "title": "New Zealand Quarterly GDP QoQ",
+          "actual": "Awaiting Print",
+          "forecast": "—",
+          "previous": "—",
+          "lastReleaseDate": "Mon, Jan 04",
+          "nextReleaseDate": "Mon, Jan 04",
+          "source": "MAIN Watchlist",
+          "history": []
+        },
+        {
+          "pillar": "GROWTH",
+          "impact": "HIGH",
+          "isMain": true,
+          "title": "New Zealand Quarterly GDP YoY",
+          "actual": "Awaiting Print",
+          "forecast": "—",
           "previous": "—",
           "lastReleaseDate": "Mon, Jan 04",
           "nextReleaseDate": "Mon, Jan 04",
@@ -28554,7 +29191,7 @@
           "pillar": "GROWTH",
           "impact": "MEDIUM",
           "isMain": true,
-          "title": "ANZ Business Confidence & Retail Sales (QoQ)",
+          "title": "ANZ Business Confidence",
           "actual": "57",
           "forecast": "—",
           "previous": "52.50",
@@ -28574,12 +29211,12 @@
           "pillar": "CENTRAL BANK",
           "impact": "HIGH",
           "isMain": true,
-          "title": "RBNZ Official Cash Rate (OCR) Decision & OCR Track",
+          "title": "RBNZ Official Cash Rate (OCR) Decision",
           "actual": "3.00%",
           "forecast": "3.00%",
           "previous": "2.75%",
           "lastReleaseDate": "Wed, Dec 09",
-          "nextReleaseDate": "Scheduled",
+          "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
             {
@@ -28595,11 +29232,11 @@
           "impact": "MEDIUM",
           "isMain": true,
           "title": "RBNZ Monetary Policy Review",
-          "actual": "Scheduled",
-          "forecast": "Upcoming",
+          "actual": "Awaiting Print",
+          "forecast": "—",
           "previous": "—",
-          "lastReleaseDate": "Next Release",
-          "nextReleaseDate": "Scheduled",
+          "lastReleaseDate": "Next Calendar Window",
+          "nextReleaseDate": "Upcoming Cycle",
           "source": "MAIN Watchlist",
           "history": []
         }
@@ -28609,12 +29246,38 @@
           "pillar": "INFLATION",
           "impact": "HIGH",
           "isMain": true,
-          "title": "Canadian Headline CPI, CPI-Trim & CPI-Median",
+          "title": "Canadian Headline CPI MoM",
+          "actual": "Awaiting Print",
+          "forecast": "—",
+          "previous": "—",
+          "lastReleaseDate": "Next Calendar Window",
+          "nextReleaseDate": "Upcoming Cycle",
+          "source": "MAIN Watchlist",
+          "history": []
+        },
+        {
+          "pillar": "INFLATION",
+          "impact": "HIGH",
+          "isMain": true,
+          "title": "Canadian Headline CPI YoY",
+          "actual": "Awaiting Print",
+          "forecast": "—",
+          "previous": "—",
+          "lastReleaseDate": "Next Calendar Window",
+          "nextReleaseDate": "Upcoming Cycle",
+          "source": "MAIN Watchlist",
+          "history": []
+        },
+        {
+          "pillar": "INFLATION",
+          "impact": "HIGH",
+          "isMain": true,
+          "title": "Canadian CPI-Trim YoY",
           "actual": "1.70%",
           "forecast": "1.90%",
           "previous": "1.80%",
           "lastReleaseDate": "Mon, Dec 14",
-          "nextReleaseDate": "Scheduled",
+          "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
             {
@@ -28622,7 +29285,21 @@
               "actual": "1.70%",
               "forecast": "1.90%",
               "previous": "1.80%"
-            },
+            }
+          ]
+        },
+        {
+          "pillar": "INFLATION",
+          "impact": "HIGH",
+          "isMain": true,
+          "title": "Canadian CPI-Median YoY",
+          "actual": "2.00%",
+          "forecast": "2.10%",
+          "previous": "2.00%",
+          "lastReleaseDate": "Mon, Dec 14",
+          "nextReleaseDate": "Upcoming Cycle",
+          "source": "TradingView Live + 10M History",
+          "history": [
             {
               "date": "Mon, Dec 14",
               "actual": "2.00%",
@@ -28635,9 +29312,9 @@
           "pillar": "INFLATION",
           "impact": "MEDIUM",
           "isMain": true,
-          "title": "BoC Business Outlook Survey (BOS) Inflation Expectations",
-          "actual": "Scheduled",
-          "forecast": "Upcoming",
+          "title": "BoC Business Outlook Survey Inflation Expectations",
+          "actual": "Awaiting Print",
+          "forecast": "—",
           "previous": "—",
           "lastReleaseDate": "Mon, Jan 04",
           "nextReleaseDate": "Mon, Jan 04",
@@ -28648,26 +29325,14 @@
           "pillar": "LABOR",
           "impact": "HIGH",
           "isMain": true,
-          "title": "Canadian Employment Change, Unemployment Rate & Hourly Wages",
-          "actual": "2.30%",
-          "forecast": "—",
-          "previous": "2.00%",
+          "title": "Canadian Employment Change",
+          "actual": "23.9K",
+          "forecast": "20.0K",
+          "previous": "-4.7K",
           "lastReleaseDate": "Fri, Dec 04",
-          "nextReleaseDate": "Scheduled",
+          "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
-            {
-              "date": "Fri, Dec 04",
-              "actual": "2.30%",
-              "forecast": "—",
-              "previous": "2.00%"
-            },
-            {
-              "date": "Fri, Dec 04",
-              "actual": "6.40%",
-              "forecast": "6.60%",
-              "previous": "6.70%"
-            },
             {
               "date": "Fri, Dec 04",
               "actual": "23.9K",
@@ -28677,41 +29342,50 @@
           ]
         },
         {
+          "pillar": "LABOR",
+          "impact": "HIGH",
+          "isMain": true,
+          "title": "Canadian Unemployment Rate",
+          "actual": "Awaiting Print",
+          "forecast": "—",
+          "previous": "—",
+          "lastReleaseDate": "Next Calendar Window",
+          "nextReleaseDate": "Upcoming Cycle",
+          "source": "MAIN Watchlist",
+          "history": []
+        },
+        {
+          "pillar": "LABOR",
+          "impact": "HIGH",
+          "isMain": true,
+          "title": "Canadian Average Hourly Wages YoY",
+          "actual": "2.30%",
+          "forecast": "—",
+          "previous": "2.00%",
+          "lastReleaseDate": "Fri, Dec 04",
+          "nextReleaseDate": "Upcoming Cycle",
+          "source": "TradingView Live + 10M History",
+          "history": [
+            {
+              "date": "Fri, Dec 04",
+              "actual": "2.30%",
+              "forecast": "—",
+              "previous": "2.00%"
+            }
+          ]
+        },
+        {
           "pillar": "GROWTH",
           "impact": "HIGH",
           "isMain": true,
-          "title": "Canadian Monthly GDP (MoM) & Quarterly GDP (QoQ)",
-          "actual": "1.62%",
-          "forecast": "—",
-          "previous": "1.40%",
+          "title": "Canadian Monthly GDP MoM",
+          "actual": "-0.30%",
+          "forecast": "-0.10%",
+          "previous": "0.00%",
           "lastReleaseDate": "Mon, Nov 30",
           "nextReleaseDate": "Wed, Dec 23",
           "source": "TradingView Live + 10M History",
           "history": [
-            {
-              "date": "Mon, Nov 30",
-              "actual": "1.62%",
-              "forecast": "—",
-              "previous": "1.40%"
-            },
-            {
-              "date": "Mon, Nov 30",
-              "actual": "0.50%",
-              "forecast": "—",
-              "previous": "1.00%"
-            },
-            {
-              "date": "Mon, Nov 30",
-              "actual": "-0.10%",
-              "forecast": "—",
-              "previous": "2.60%"
-            },
-            {
-              "date": "Mon, Nov 30",
-              "actual": "2.20%",
-              "forecast": "1.50%",
-              "previous": "4.10%"
-            },
             {
               "date": "Mon, Nov 30",
               "actual": "-0.30%",
@@ -28724,33 +29398,40 @@
           "pillar": "GROWTH",
           "impact": "HIGH",
           "isMain": true,
-          "title": "Canada Retail Sales & Core Retail Sales (MoM)",
-          "actual": "-0.80%",
-          "forecast": "-1.80%",
+          "title": "Canadian Quarterly GDP QoQ",
+          "actual": "Awaiting Print",
+          "forecast": "—",
+          "previous": "—",
+          "lastReleaseDate": "Next Calendar Window",
+          "nextReleaseDate": "Upcoming Cycle",
+          "source": "MAIN Watchlist",
+          "history": []
+        },
+        {
+          "pillar": "GROWTH",
+          "impact": "HIGH",
+          "isMain": true,
+          "title": "Canada Retail Sales MoM",
+          "actual": "Awaiting Print",
+          "forecast": "-1.50%",
           "previous": "0.80%",
-          "lastReleaseDate": "Tue, Dec 15",
+          "lastReleaseDate": "Fri, Dec 18",
           "nextReleaseDate": "Fri, Dec 18",
-          "source": "TradingView Live + 10M History",
-          "history": [
-            {
-              "date": "Tue, Dec 15",
-              "actual": "-0.80%",
-              "forecast": "-1.80%",
-              "previous": "0.80%"
-            },
-            {
-              "date": "Mon, Dec 14",
-              "actual": "165.9K",
-              "forecast": "—",
-              "previous": "180.5K"
-            },
-            {
-              "date": "Mon, Dec 14",
-              "actual": "2.00%",
-              "forecast": "2.30%",
-              "previous": "0.00%"
-            }
-          ]
+          "source": "MAIN Watchlist",
+          "history": []
+        },
+        {
+          "pillar": "GROWTH",
+          "impact": "HIGH",
+          "isMain": true,
+          "title": "Canada Core Retail Sales MoM",
+          "actual": "Awaiting Print",
+          "forecast": "-1.50%",
+          "previous": "0.80%",
+          "lastReleaseDate": "Fri, Dec 18",
+          "nextReleaseDate": "Fri, Dec 18",
+          "source": "MAIN Watchlist",
+          "history": []
         },
         {
           "pillar": "GROWTH",
@@ -28761,7 +29442,7 @@
           "forecast": "—",
           "previous": "58.30",
           "lastReleaseDate": "Fri, Dec 04",
-          "nextReleaseDate": "Scheduled",
+          "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
             {
@@ -28782,20 +29463,14 @@
           "pillar": "GROWTH",
           "impact": "MEDIUM",
           "isMain": true,
-          "title": "Canada Merchandise Trade Balance & Manufacturing Sales",
-          "actual": "2.00%",
-          "forecast": "2.30%",
-          "previous": "0.00%",
-          "lastReleaseDate": "Mon, Dec 14",
-          "nextReleaseDate": "Scheduled",
+          "title": "Canada Merchandise Trade Balance",
+          "actual": "4.5B",
+          "forecast": "5.0B",
+          "previous": "5.7B",
+          "lastReleaseDate": "Tue, Dec 08",
+          "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
-            {
-              "date": "Mon, Dec 14",
-              "actual": "2.00%",
-              "forecast": "2.30%",
-              "previous": "0.00%"
-            },
             {
               "date": "Tue, Dec 08",
               "actual": "4.5B",
@@ -28808,25 +29483,12 @@
           "pillar": "CENTRAL BANK",
           "impact": "HIGH",
           "isMain": true,
-          "title": "Bank of Canada Overnight Rate Decision & Statement",
-          "actual": "Scheduled",
-          "forecast": "Upcoming",
+          "title": "Bank of Canada Overnight Rate Decision",
+          "actual": "Awaiting Print",
+          "forecast": "—",
           "previous": "—",
-          "lastReleaseDate": "Next Release",
-          "nextReleaseDate": "Scheduled",
-          "source": "MAIN Watchlist",
-          "history": []
-        },
-        {
-          "pillar": "CENTRAL BANK",
-          "impact": "HIGH",
-          "isMain": true,
-          "title": "BoC Monetary Policy Report (MPR)",
-          "actual": "Scheduled",
-          "forecast": "Upcoming",
-          "previous": "—",
-          "lastReleaseDate": "Next Release",
-          "nextReleaseDate": "Scheduled",
+          "lastReleaseDate": "Next Calendar Window",
+          "nextReleaseDate": "Upcoming Cycle",
           "source": "MAIN Watchlist",
           "history": []
         },
@@ -28834,12 +29496,12 @@
           "pillar": "CENTRAL BANK",
           "impact": "MEDIUM",
           "isMain": true,
-          "title": "BoC Summary of Deliberations (Minutes)",
-          "actual": "Scheduled",
-          "forecast": "Upcoming",
+          "title": "BoC Summary of Deliberations",
+          "actual": "Awaiting Print",
+          "forecast": "—",
           "previous": "—",
-          "lastReleaseDate": "Next Release",
-          "nextReleaseDate": "Scheduled",
+          "lastReleaseDate": "Next Calendar Window",
+          "nextReleaseDate": "Upcoming Cycle",
           "source": "MAIN Watchlist",
           "history": []
         }
