@@ -854,10 +854,9 @@
         });
       }
       if (!bullets.length) {
-        bullets.push(`Primary Headline (${source}): ${title}.`);
-        if (fullRaw) bullets.push(`Full Release Context: ${fullRaw.slice(0, 420)}`);
-        bullets.push(`Monetary Policy & Yield Curve Transmission (${primaryCcy} ${dir}): Directly shapes front-end OIS rate expectations and sovereign yield spreads for ${primaryCcy}.`);
-        bullets.push(`Desk Execution Playbook: Pair ${primaryCcy} (${dir}) against opposing G8 currencies on the strength ladder.`);
+        bullets.push(`Article Headline (${source}): ${title}.`);
+        if (fullRaw) bullets.push(`What Happened: ${fullRaw.slice(0, 480)}`);
+        bullets.push(`Currency Impact: ${primaryCcy} (${dir}).`);
       }
       return bullets.slice(0, 6);
     }
@@ -979,17 +978,58 @@
       const weak = isBuy ? q : b;
       const gate = evaluateInstitutionalGatekeeper(baseCode, quoteCode);
       const fxInfo = state.liveData?.fxRates?.[`${baseCode}/${quoteCode}`];
+      const bCot = b.cot || { netContracts: 0, percentile52w: 50, signal: 'NEUTRAL' };
+      const qCot = q.cot || { netContracts: 0, percentile52w: 50, signal: 'NEUTRAL' };
+      const strongCot = isBuy ? bCot : qCot;
+      const weakCot = isBuy ? qCot : bCot;
 
       document.getElementById('pair-modal-title').textContent =
         `${baseCode}/${quoteCode} — ${isBuy ? `BUY ${baseCode}/${quoteCode}` : `SELL ${baseCode}/${quoteCode}`} (${strongCode} vs ${weakCode})`;
       document.getElementById('pair-modal-body').innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-2 bg-[#0a0f19] border border-slate-800 rounded-lg p-3 mono text-xs">
           <span>Spot: <strong class="text-white">${fxInfo ? fxInfo.spot : 'Live ECB'}</strong></span>
-          <span>Score Spread: <strong class="text-emerald-400">+${Math.abs(diff)} pts</strong></span>
+          <span>Score Spread: <strong class="text-emerald-400">+${Math.abs(diff)} pts (${strongCode} ${strong.score} vs ${weakCode} ${weak.score})</strong></span>
           <span class="px-2 py-0.5 rounded border font-bold ${gate.verdictBadge}">${gate.verdict} (${gate.passed}/${gate.total})</span>
         </div>
+
+        <div class="bg-[#0a0f19] border border-blue-500/30 rounded-lg p-4 space-y-2.5 text-xs sm:text-sm">
+          <div class="text-[10px] font-bold text-blue-400 mono">COMPLETE INSTITUTIONAL ANALYSIS: WHY ${strongCode} IS STRONGER THAN ${weakCode} (${isBuy ? `BUY ${baseCode}/${quoteCode}` : `SELL ${baseCode}/${quoteCode}`})</div>
+          <p class="text-slate-100 leading-relaxed">
+            <strong class="text-emerald-400">${strongCode} (${strong.bank}, Score ${strong.score}/100)</strong> holds a decisive <strong class="text-white">+${Math.abs(diff)}-point fundamental advantage</strong> over <strong class="text-rose-400">${weakCode} (${weak.bank}, Score ${weak.score}/100)</strong>. While ${strongCode} operates under a <strong class="text-white">${strong.stance}</strong> policy framework (${strong.policy.toFixed(2)}% policy rate, ${strong.voteSplit}), ${weakCode} is constrained by a <strong class="text-white">${weak.stance}</strong> stance (${weak.policy.toFixed(2)}% policy rate, ${weak.voteSplit}).
+          </p>
+          <p class="text-slate-200 leading-relaxed">
+            <strong class="text-amber-300">What ${strongCode} Has in Plus (Core Advantages Over ${weakCode}):</strong> ${strongCode} delivers a <strong class="text-emerald-400">${gate.policySpreadBps >= 0 ? '+' : ''}${gate.policySpreadBps} bps</strong> central bank policy rate differential, a <strong class="text-emerald-400">${gate.nomSpreadBps >= 0 ? '+' : ''}${gate.nomSpreadBps} bps</strong> 10-year sovereign bond yield spread (${strong.y10.toFixed(2)}% vs ${weak.y10.toFixed(2)}%), and a <strong class="text-emerald-400">${gate.realSpreadBps >= 0 ? '+' : ''}${gate.realSpreadBps} bps</strong> inflation-adjusted real 10Y yield advantage (${strong.real10y >= 0 ? '+' : ''}${strong.real10y.toFixed(2)}% vs ${weak.real10y >= 0 ? '+' : ''}${weak.real10y.toFixed(2)}%). On the macroeconomic front, ${strongCode} maintains an unemployment rate of <strong class="text-white">${strong.unemp.toFixed(1)}%</strong> compared to <strong class="text-white">${weak.unemp.toFixed(1)}%</strong> in ${weakCode}, while CFTC institutional positioning stands at <strong class="text-white">${Number(strongCot.netContracts) >= 0 ? '+' : ''}${Number(strongCot.netContracts).toLocaleString()}</strong> net contracts (${strongCot.percentile52w}th pct) vs <strong class="text-white">${Number(weakCot.netContracts) >= 0 ? '+' : ''}${Number(weakCot.netContracts).toLocaleString()}</strong> (${weakCot.percentile52w}th pct) for ${weakCode}.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div class="bg-[#0a0f19] border border-emerald-500/30 rounded-lg p-3.5 space-y-2">
+            <div class="font-bold text-emerald-400 mono">LONG ${strongCode}: ADVANTAGES & DISADVANTAGES</div>
+            <div class="space-y-1 text-slate-200">
+              <div class="text-[10px] font-bold text-emerald-300 mono">ADVANTAGES (WHAT IS IN PLUS):</div>
+              ${(strong.reasons || []).slice(0, 5).map(r => `<div>• ${r}</div>`).join('')}
+            </div>
+            <div class="pt-2 border-t border-slate-800 space-y-1 text-slate-300">
+              <div class="text-[10px] font-bold text-rose-400 mono">DISADVANTAGES / RISKS TO MONITOR:</div>
+              <div>• ${strong.flipRisk}</div>
+            </div>
+          </div>
+
+          <div class="bg-[#0a0f19] border border-rose-500/30 rounded-lg p-3.5 space-y-2">
+            <div class="font-bold text-rose-400 mono">SHORT ${weakCode}: WEAKNESSES & RISKS</div>
+            <div class="space-y-1 text-slate-200">
+              <div class="text-[10px] font-bold text-rose-300 mono">STRUCTURAL DISADVANTAGES (WHY IT UNDERPERFORMS):</div>
+              ${(weak.reasons || []).slice(0, 5).map(r => `<div>• ${r}</div>`).join('')}
+            </div>
+            <div class="pt-2 border-t border-slate-800 space-y-1 text-slate-300">
+              <div class="text-[10px] font-bold text-amber-300 mono">SHORT-SQUEEZE / REVERSAL RISK:</div>
+              <div>• ${weak.flipRisk}</div>
+            </div>
+          </div>
+        </div>
+
         <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3.5 space-y-2">
-          <div class="text-[10px] font-bold text-blue-400 mono">INSTITUTIONAL GATEKEEPER 10-POINT CHECKLIST</div>
+          <div class="text-[10px] font-bold text-blue-400 mono">INSTITUTIONAL GATEKEEPER 10-POINT CHECKLIST (${gate.passed}/${gate.total} PASSED)</div>
           <div class="space-y-1.5 text-xs">
             ${gate.checks.map(c => `
               <div class="flex items-center justify-between gap-2 border-b border-slate-800/60 pb-1">
@@ -997,22 +1037,6 @@
                 <span class="mono text-[11px] ${c.pass ? 'text-emerald-400' : 'text-amber-300'}">${c.detail}</span>
               </div>
             `).join('')}
-          </div>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-          <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3.5 space-y-2">
-            <div class="font-bold text-emerald-400 mono">LONG LEG: ${strongCode} (${strong.score}/100 • ${strong.stance})</div>
-            <p class="text-slate-200 leading-relaxed">${strong.thesisSummary}</p>
-            <ul class="space-y-1 text-slate-300">
-              ${(strong.reasons || []).map(r => `<li>• ${r}</li>`).join('')}
-            </ul>
-          </div>
-          <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3.5 space-y-2">
-            <div class="font-bold text-rose-400 mono">SHORT LEG: ${weakCode} (${weak.score}/100 • ${weak.stance})</div>
-            <p class="text-slate-200 leading-relaxed">${weak.thesisSummary}</p>
-            <ul class="space-y-1 text-slate-300">
-              ${(weak.reasons || []).map(r => `<li>• ${r}</li>`).join('')}
-            </ul>
           </div>
         </div>
       `;
@@ -1162,97 +1186,76 @@
           </div>
         </div>
 
-        <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3.5 text-xs space-y-1">
+        <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3.5 text-xs space-y-1.5">
           <div class="text-[10px] font-bold text-blue-400 mono">INSTITUTIONAL MARKET IMPACT & ${ev.currency} DESK CONTEXT</div>
-          <!-- STRUCTURED PER-CURRENCY ECONOMIC RELEASES TABLE (COMPACT SCROLLABLE CONTAINER SO DOSSIER BELOW IS IMMEDIATELY REACHABLE) -->
-          <div class="w-full bg-[#0e1420] border border-blue-500/35 rounded-lg p-3.5 space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
-              <div>
-                <div class="text-[11px] text-blue-400 font-bold mono">${code} ALL ECONOMIC RELEASES SCORECARD (${scorecardRows.length} INDICATORS)</div>
-                <h3 class="text-sm sm:text-base font-bold text-white mono">INFLATION • LABOR • GROWTH • CENTRAL BANK (COMPACT TABLE • CLICK ANY ROW FOR 12M HISTORY)</h3>
-              </div>
-              <div class="flex flex-wrap items-center gap-1 text-[11px] mono">
-                ${['ALL', 'INFLATION', 'LABOR', 'GROWTH', 'CENTRAL BANK'].map(pil => `
-                  <button data-desk-pil="${pil}" class="desk-pil-btn px-2 py-0.5 rounded border ${state.deskPillarFilter === pil ? 'bg-blue-600 text-white border-blue-400' : 'bg-[#0a0f19] text-slate-300 border-slate-800'}">${pil}</button>
-                `).join('')}
-              </div>
-            </div>
+          <p class="text-slate-200 leading-relaxed">
+            This <strong class="text-white">${ev.impact}-impact</strong> ${ev.pillar || 'macro'} release directly shapes <strong class="text-blue-300">${prof.bank}</strong> rate expectations (${prof.policy.toFixed(2)}% policy rate, ${prof.stance}). A stronger-than-consensus print reinforces ${ev.currency} upside via front-end yield repricing, while a downside miss weakens ${ev.currency} against higher-yielding G8 peers.
+          </p>
+        </div>
 
-            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] mono">
-              <div class="flex flex-wrap items-center gap-1.5">
-                <span class="text-slate-400 mr-1">Impact Folder:</span>
-                ${['HIGH', 'MEDIUM', 'LOW'].map(imp => {
-                  const active = state.deskImpacts.includes(imp);
-                  const btnCls = active
-                    ? (imp === 'HIGH' ? 'bg-rose-600 text-white border-rose-400' : imp === 'MEDIUM' ? 'bg-amber-500 text-slate-950 border-amber-300 font-bold' : 'bg-yellow-300 text-slate-950 border-yellow-200 font-bold')
-                    : 'bg-[#0a0f19] text-slate-500 border-slate-800';
-                  return `<button data-desk-imp="${imp}" class="desk-imp-btn px-2 py-0.5 rounded border ${btnCls}">${active ? '✓ ' : ''}${imp}</button>`;
-                }).join('')}
-                <button id="desk-imp-all" class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">All 3</button>
-              </div>
-              <span class="text-slate-400">Scroll inside table • Full Dossier & AI Brief directly below</span>
+        <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3.5 space-y-2">
+          <div class="text-[10px] font-bold text-emerald-400 mono">OFFICIAL 12-MONTH HISTORICAL RELEASE LOG (${hist.length} PRINTS)</div>
+          ${hist.length ? `
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs mono">
+                <thead class="text-slate-400 border-b border-slate-800">
+                  <tr>
+                    <th class="py-1.5 px-2">RELEASE DATE</th>
+                    <th class="py-1.5 px-2">ACTUAL</th>
+                    <th class="py-1.5 px-2">FORECAST</th>
+                    <th class="py-1.5 px-2">PREVIOUS</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-800/70">
+                  ${hist.map(h => `
+                    <tr>
+                      <td class="py-1.5 px-2 text-slate-300">${h.date}</td>
+                      <td class="py-1.5 px-2 font-bold text-white">${h.actual}</td>
+                      <td class="py-1.5 px-2 text-slate-400">${h.forecast || '—'}</td>
+                      <td class="py-1.5 px-2 text-slate-400">${h.previous || '—'}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
             </div>
+          ` : `<p class="text-xs text-slate-400">Historical log populates automatically once official prints are recorded.</p>`}
+        </div>
+      `;
+      document.getElementById('calendar-modal').classList.remove('hidden');
+    }
 
-            <div class="max-h-[400px] overflow-y-auto pr-1 space-y-3">
-              ${pillarSections.map(sec => {
-                const rows = filteredScorecard.filter(r => (r.pillar || '').toUpperCase() === sec.key);
-                if (!rows.length) return '';
-                return `
-                  <div class="bg-[#0a0f19] border border-slate-800 rounded-lg overflow-hidden">
-                    <div class="px-3 py-1.5 bg-[#0c121e] border-b border-slate-800 flex items-center justify-between">
-                      <span class="px-2 py-0.5 rounded border text-[11px] font-bold mono ${sec.badgeCls}">${sec.title}</span>
-                      <span class="text-[10px] text-slate-400 mono">${rows.length} releases</span>
-                    </div>
-                    <div class="overflow-x-auto">
-                      <table class="w-full text-left text-xs mono">
-                        <thead class="text-slate-400 border-b border-slate-800/80 bg-[#0b101b]">
-                          <tr>
-                            <th class="py-1.5 px-2.5">IMPACT</th>
-                            <th class="py-1.5 px-2.5">INDICATOR / RELEASE</th>
-                            <th class="py-1.5 px-2.5">ACTUAL</th>
-                            <th class="py-1.5 px-2.5">FORECAST</th>
-                            <th class="py-1.5 px-2.5">PREVIOUS</th>
-                            <th class="py-1.5 px-2.5">STATUS</th>
-                            <th class="py-1.5 px-2.5">DATE</th>
-                          </tr>
-                        </thead>
-                        <tbody class="divide-y divide-slate-800/70">
-                          ${rows.map(r => {
-                            const st = computeRowStatus(r.actual, r.forecast, r.previous);
-                            const impCls = r.impact === 'HIGH'
-                              ? 'bg-rose-500 text-white'
-                              : r.impact === 'MEDIUM'
-                                ? 'bg-amber-500 text-slate-950'
-                                : 'bg-yellow-300/85 text-slate-950';
-                            const stBadge = st === 'BEAT'
-                              ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/40'
-                              : st === 'MISS'
-                                ? 'bg-rose-500/15 text-rose-400 border-rose-500/40'
-                                : 'bg-slate-800 text-slate-300 border-slate-700';
-                            const stLabel = st === 'BEAT' ? '▲ BEAT' : st === 'MISS' ? '▼ MISS' : st;
-                            return `
-                              <tr data-sc-title="${encodeURIComponent(r.title)}" class="desk-sc-row cursor-pointer hover:bg-slate-800/60 transition">
-                                <td class="py-1.5 px-2.5"><span class="inline-block px-1.5 py-0.5 rounded text-[10px] font-bold ${impCls}">${r.impact}</span></td>
-                                <td class="py-1.5 px-2.5 font-semibold text-white">${r.title} <span class="text-[10px] text-slate-500 font-normal">(${r.source || 'FRED'})</span></td>
-                                <td class="py-1.5 px-2.5 font-bold ${st === 'BEAT' ? 'text-emerald-400' : st === 'MISS' ? 'text-rose-400' : 'text-white'}">${r.actual}</td>
-                                <td class="py-1.5 px-2.5 text-slate-200">${r.forecast}</td>
-                                <td class="py-1.5 px-2.5 text-slate-400">${r.previous}</td>
-                                <td class="py-1.5 px-2.5"><span class="px-1.5 py-0.5 rounded border text-[10px] font-bold ${stBadge}">${stLabel}</span></td>
-                                <td class="py-1.5 px-2.5 text-slate-400 whitespace-nowrap">${r.lastReleaseDate}</td>
-                              </tr>
-                            `;
-                          }).join('')}
-                        </tbody>
-                      </table>
-                    </div>
-                  </div>
-                `;
-              }).join('')}
+    function renderCalendarView() {
+      const allEvents = getCalendarEvents();
+      const nowMs = Date.now();
+      const rangeDays = state.calRange === '7D' ? 7 : state.calRange === '14D' ? 14 : 30;
+      const maxMs = nowMs + rangeDays * 24 * 3600 * 1000;
+
+      const filtered = allEvents.filter(ev => {
+        const ts = Date.parse(ev.timestampUtc || '');
+        const inWindow = Number.isNaN(ts) ? true : (ts >= nowMs - 12 * 3600 * 1000 && ts <= maxMs);
+        const ccyOk = state.calSelectedCcys.length === 0 || state.calSelectedCcys.includes(ev.currency);
+        const pilOk = state.calPillarFilter === 'ALL'
+          || (state.calPillarFilter === 'MAIN' ? Boolean(ev.isMain) : (ev.pillar || '').toUpperCase() === state.calPillarFilter);
+        const impOk = state.calImpacts.includes((ev.impact || 'LOW').toUpperCase());
+        return inWindow && ccyOk && pilOk && impOk;
+      });
+
+      document.getElementById('view-calendar').innerHTML = `
+        <div class="bg-[#0e1420] border border-slate-800/90 rounded-lg p-4 space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+            <div>
+              <div class="text-[11px] text-blue-400 font-bold mono">GENUINE G8 ECONOMIC CALENDAR (TRADINGVIEW OFFICIAL FEED • LOCAL TIMEZONE)</div>
+              <h2 class="text-base sm:text-lg font-bold text-white mono">UPCOMING & LIVE MACRO RELEASES (${filtered.length} EVENTS)</h2>
+            </div>
+            <div class="flex items-center gap-1.5 text-[11px] mono">
+              ${['7D', '14D', '30D'].map(rng => `
+                <button data-cal-range="${rng}" class="cal-range-btn px-2.5 py-1 rounded border ${state.calRange === rng ? 'bg-blue-600 text-white border-blue-400' : 'bg-[#0a0f19] text-slate-300 border-slate-800'}">${rng}</button>
+              `).join('')}
             </div>
           </div>
 
           <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] mono">
-            <div class="flex flex-wrap items-center gap-1.5">
+            <div class="flex flex-wrap items-center gap-1">
               <span class="text-slate-400 mr-1">Currency:</span>
               ${G8.map(c => {
                 const act = state.calSelectedCcys.includes(c);
@@ -1260,57 +1263,60 @@
               }).join('')}
               ${state.calSelectedCcys.length ? `<button id="clear-cal-ccy" class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">All G8</button>` : ''}
             </div>
-            <div class="flex flex-wrap items-center gap-1.5">
-              <span class="text-slate-400 mr-1">Pillar:</span>
-              ${['ALL', 'INFLATION', 'LABOR', 'GROWTH', 'CENTRAL BANK'].map(pil => `
-                <button data-cal-pil="${pil}" class="cal-pil-btn px-2 py-0.5 rounded border ${state.calPillarFilter === pil ? 'bg-emerald-600 text-white border-emerald-400' : 'bg-[#0a0f19] text-slate-400 border-slate-800'}">${pil}</button>
+            <div class="flex flex-wrap items-center gap-1">
+              <span class="text-slate-400 mr-1">Category:</span>
+              ${['ALL', 'MAIN', 'INFLATION', 'LABOR', 'GROWTH', 'CENTRAL BANK'].map(pil => `
+                <button data-cal-pil="${pil}" class="cal-pil-btn px-2 py-0.5 rounded border ${state.calPillarFilter === pil ? 'bg-emerald-600 text-white border-emerald-400 font-bold' : 'bg-[#0a0f19] text-slate-400 border-slate-800'}">${pil}</button>
               `).join('')}
             </div>
-            <div class="flex flex-wrap items-center gap-1.5">
-              <span class="text-slate-400 mr-1">Impact (Multi-Select):</span>
+            <div class="flex flex-wrap items-center gap-1">
+              <span class="text-slate-400 mr-1">Impact:</span>
               ${['HIGH', 'MEDIUM', 'LOW'].map(imp => {
                 const active = state.calImpacts.includes(imp);
                 const btnCls = active
                   ? (imp === 'HIGH' ? 'bg-rose-600 text-white border-rose-400' : imp === 'MEDIUM' ? 'bg-amber-500 text-slate-950 border-amber-300 font-bold' : 'bg-yellow-300 text-slate-950 border-yellow-200 font-bold')
                   : 'bg-[#0a0f19] text-slate-500 border-slate-800';
-                return `<button data-cal-imp="${imp}" class="cal-imp-btn px-2.5 py-0.5 rounded border ${btnCls}">${active ? '✓ ' : ''}${imp}</button>`;
+                return `<button data-cal-imp="${imp}" class="cal-imp-btn px-2 py-0.5 rounded border ${btnCls}">${active ? '✓ ' : ''}${imp}</button>`;
               }).join('')}
               <button id="cal-imp-all" class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">All 3</button>
             </div>
           </div>
 
-          <div class="bg-[#0a0f19] border border-slate-800 rounded-xl overflow-x-auto">
+          <div class="bg-[#0a0f19] border border-slate-800 rounded-xl overflow-x-auto max-h-[620px] overflow-y-auto">
             <table class="w-full text-left text-xs mono">
-              <thead class="text-slate-400 border-b border-slate-800 bg-[#0c121e]">
+              <thead class="text-slate-400 border-b border-slate-800 bg-[#0c121e] sticky top-0 z-10">
                 <tr>
                   <th class="py-2.5 px-3">DATE & LOCAL TIME</th>
                   <th class="py-2.5 px-2">CCY</th>
+                  <th class="py-2.5 px-2">PILLAR</th>
                   <th class="py-2.5 px-2">IMPACT</th>
-                  <th class="py-2.5 px-3">UPCOMING EVENT (CLICK FOR 12M HISTORY)</th>
+                  <th class="py-2.5 px-3">EVENT (CLICK FOR DETAILS)</th>
+                  <th class="py-2.5 px-2.5">ACTUAL</th>
                   <th class="py-2.5 px-2.5">FORECAST</th>
                   <th class="py-2.5 px-2.5">PREVIOUS</th>
-                  <th class="py-2.5 px-2.5">HISTORY</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-slate-800/70">
-                ${filtered.map((ev, idx) => {
+                ${filtered.length ? filtered.map((ev, idx) => {
                   const folderColor = ev.impact === 'HIGH'
                     ? 'bg-rose-500 text-white'
                     : ev.impact === 'MEDIUM'
                       ? 'bg-amber-500 text-slate-950'
                       : 'bg-yellow-300/80 text-slate-950';
+                  const st = computeRowStatus(ev.actual, ev.forecast, ev.previous);
                   return `
                     <tr data-cal-idx="${idx}" class="cal-ev-row cursor-pointer hover:bg-slate-800/60 transition">
                       <td class="py-2 px-3 text-slate-300 whitespace-nowrap"><span class="text-white font-semibold">${ev.dayLabel}</span> • ${formatEventLocalTime(ev)}</td>
                       <td class="py-2 px-2 font-bold text-blue-300">${ev.currency}</td>
+                      <td class="py-2 px-2 text-[10px] text-slate-400">${ev.pillar || 'MACRO'}</td>
                       <td class="py-2 px-2"><span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold ${folderColor}">${ev.impact}</span></td>
                       <td class="py-2 px-3 font-semibold text-white">${ev.title}</td>
+                      <td class="py-2 px-2.5 font-bold ${st === 'BEAT' ? 'text-emerald-400' : st === 'MISS' ? 'text-rose-400' : 'text-white'}">${ev.actual || '—'}</td>
                       <td class="py-2 px-2.5 text-slate-200">${ev.forecast || '—'}</td>
                       <td class="py-2 px-2.5 text-slate-400">${ev.previous || '—'}</td>
-                      <td class="py-2 px-2.5 text-blue-400 underline">12M History ↗</td>
                     </tr>
                   `;
-                }).join('')}
+                }).join('') : `<tr><td colspan="8" class="py-6 text-center text-slate-400">No events match current filter. Click "All 3" or "ALL" to view all G8 releases.</td></tr>`}
               </tbody>
             </table>
           </div>
@@ -1364,7 +1370,8 @@
       const p = getProfile(code);
       const scorecardRows = getCurrencyScorecard(code);
       const filteredScorecard = scorecardRows.filter(r => {
-        const pilOk = state.deskPillarFilter === 'ALL' || (r.pillar || '').toUpperCase() === state.deskPillarFilter;
+        const pilOk = state.deskPillarFilter === 'ALL'
+          || (state.deskPillarFilter === 'MAIN' ? r.isMain !== false : (r.pillar || '').toUpperCase() === state.deskPillarFilter);
         const impOk = state.deskImpacts.includes((r.impact || 'LOW').toUpperCase());
         return pilOk && impOk;
       });
@@ -1458,57 +1465,56 @@
           </div>
         </div>
 
-        <!-- STRUCTURED PER-CURRENCY ECONOMIC RELEASES TABLE (HIGH, MEDIUM & LOW MULTI-SELECT) -->
-        <div class="w-full bg-[#0e1420] border border-blue-500/35 rounded-lg p-4 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+        <!-- STRUCTURED PER-CURRENCY ECONOMIC RELEASES TABLE WITH MAIN CURATED BOX -->
+        <div class="w-full bg-[#0e1420] border border-blue-500/35 rounded-lg p-3.5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
             <div>
-              <div class="text-[11px] text-blue-400 font-bold mono">${code} ALL ECONOMIC RELEASES SCORECARD (${scorecardRows.length} INDICATORS)</div>
-              <h3 class="text-base sm:text-lg font-bold text-white mono">STRUCTURED BY PILLAR: INFLATION • LABOR • GROWTH • CENTRAL BANK (AUTO-UPDATED ON EVERY RELEASE)</h3>
+              <div class="text-[11px] text-blue-400 font-bold mono">${code} ECONOMIC RELEASES SCORECARD (${scorecardRows.length} INDICATORS • AUTO-UPDATED ON RELEASE)</div>
+              <h3 class="text-sm sm:text-base font-bold text-white mono">MAIN • INFLATION • LABOR • GROWTH • CENTRAL BANK (CLICK ANY ROW FOR 12M HISTORY)</h3>
             </div>
-            <div class="flex flex-wrap items-center gap-1.5 text-[11px] mono">
-              ${['ALL', 'INFLATION', 'LABOR', 'GROWTH', 'CENTRAL BANK'].map(pil => `
-                <button data-desk-pil="${pil}" class="desk-pil-btn px-2.5 py-1 rounded border ${state.deskPillarFilter === pil ? 'bg-blue-600 text-white border-blue-400' : 'bg-[#0a0f19] text-slate-300 border-slate-800'}">${pil}</button>
+            <div class="flex flex-wrap items-center gap-1 text-[11px] mono">
+              ${['MAIN', 'ALL', 'INFLATION', 'LABOR', 'GROWTH', 'CENTRAL BANK'].map(pil => `
+                <button data-desk-pil="${pil}" class="desk-pil-btn px-2.5 py-0.5 rounded border ${state.deskPillarFilter === pil ? (pil === 'MAIN' ? 'bg-emerald-600 text-white border-emerald-400 font-bold' : 'bg-blue-600 text-white border-blue-400 font-bold') : 'bg-[#0a0f19] text-slate-300 border-slate-800'}">${pil === 'MAIN' ? '★ MAIN' : pil}</button>
               `).join('')}
             </div>
           </div>
 
           <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] mono">
             <div class="flex flex-wrap items-center gap-1.5">
-              <span class="text-slate-400 mr-1">Impact Folder (Multi-Select):</span>
+              <span class="text-slate-400 mr-1">Impact Folder:</span>
               ${['HIGH', 'MEDIUM', 'LOW'].map(imp => {
                 const active = state.deskImpacts.includes(imp);
                 const btnCls = active
                   ? (imp === 'HIGH' ? 'bg-rose-600 text-white border-rose-400' : imp === 'MEDIUM' ? 'bg-amber-500 text-slate-950 border-amber-300 font-bold' : 'bg-yellow-300 text-slate-950 border-yellow-200 font-bold')
                   : 'bg-[#0a0f19] text-slate-500 border-slate-800';
-                return `<button data-desk-imp="${imp}" class="desk-imp-btn px-2.5 py-0.5 rounded border ${btnCls}">${active ? '✓ ' : ''}${imp}</button>`;
+                return `<button data-desk-imp="${imp}" class="desk-imp-btn px-2 py-0.5 rounded border ${btnCls}">${active ? '✓ ' : ''}${imp}</button>`;
               }).join('')}
               <button id="desk-imp-all" class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">All 3</button>
             </div>
-            <span class="text-slate-400">Click any indicator row to inspect full 12-month release history</span>
+            <span class="text-slate-400">Compact scrollable table • CFTC COT & Full Dossier directly below</span>
           </div>
 
-          <div class="space-y-4">
+          <div class="max-h-[400px] overflow-y-auto pr-1 space-y-3">
             ${pillarSections.map(sec => {
               const rows = filteredScorecard.filter(r => (r.pillar || '').toUpperCase() === sec.key);
               if (!rows.length) return '';
               return `
-                <div class="bg-[#0a0f19] border border-slate-800 rounded-xl overflow-hidden">
-                  <div class="px-3.5 py-2.5 bg-[#0c121e] border-b border-slate-800 flex items-center justify-between">
-                    <span class="px-2.5 py-0.5 rounded border text-xs font-bold mono ${sec.badgeCls}">${sec.title}</span>
-                    <span class="text-[11px] text-slate-400 mono">${rows.length} releases tracked</span>
+                <div class="bg-[#0a0f19] border border-slate-800 rounded-lg overflow-hidden">
+                  <div class="px-3 py-1.5 bg-[#0c121e] border-b border-slate-800 flex items-center justify-between">
+                    <span class="px-2 py-0.5 rounded border text-[11px] font-bold mono ${sec.badgeCls}">${sec.title}</span>
+                    <span class="text-[10px] text-slate-400 mono">${rows.length} indicators</span>
                   </div>
                   <div class="overflow-x-auto">
                     <table class="w-full text-left text-xs mono">
                       <thead class="text-slate-400 border-b border-slate-800/80 bg-[#0b101b]">
                         <tr>
-                          <th class="py-2 px-3">IMPACT</th>
-                          <th class="py-2 px-3">INDICATOR / RELEASE</th>
-                          <th class="py-2 px-3">LATEST ACTUAL</th>
-                          <th class="py-2 px-3">FORECAST</th>
-                          <th class="py-2 px-3">PREVIOUS</th>
-                          <th class="py-2 px-3">VS FORECAST</th>
-                          <th class="py-2 px-3">LAST RELEASE</th>
-                          <th class="py-2 px-3">HISTORY</th>
+                          <th class="py-1.5 px-2.5">IMPACT</th>
+                          <th class="py-1.5 px-2.5">INDICATOR / RELEASE</th>
+                          <th class="py-1.5 px-2.5">ACTUAL</th>
+                          <th class="py-1.5 px-2.5">FORECAST</th>
+                          <th class="py-1.5 px-2.5">PREVIOUS</th>
+                          <th class="py-1.5 px-2.5">STATUS</th>
+                          <th class="py-1.5 px-2.5">DATE</th>
                         </tr>
                       </thead>
                       <tbody class="divide-y divide-slate-800/70">
@@ -1524,23 +1530,16 @@
                             : st === 'MISS'
                               ? 'bg-rose-500/15 text-rose-400 border-rose-500/40'
                               : 'bg-slate-800 text-slate-300 border-slate-700';
-                          const stLabel = st === 'BEAT'
-                            ? '▲ BEAT (> FCST)'
-                            : st === 'MISS'
-                              ? '▼ MISS (< FCST)'
-                              : st === 'INLINE'
-                                ? '• INLINE (= FCST)'
-                                : st;
+                          const stLabel = st === 'BEAT' ? '▲ BEAT' : st === 'MISS' ? '▼ MISS' : st;
                           return `
                             <tr data-sc-title="${encodeURIComponent(r.title)}" class="desk-sc-row cursor-pointer hover:bg-slate-800/60 transition">
-                              <td class="py-2 px-3"><span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold ${impCls}">${r.impact}</span></td>
-                              <td class="py-2 px-3 font-semibold text-white">${r.title} <span class="block text-[10px] text-slate-500 font-normal">${r.source || 'FRED Official'}</span></td>
-                              <td class="py-2 px-3 font-bold ${st === 'BEAT' ? 'text-emerald-400' : st === 'MISS' ? 'text-rose-400' : 'text-white'}">${r.actual}</td>
-                              <td class="py-2 px-3 text-slate-200">${r.forecast}</td>
-                              <td class="py-2 px-3 text-slate-400">${r.previous}</td>
-                              <td class="py-2 px-3"><span class="px-2 py-0.5 rounded border text-[10px] font-bold ${stBadge}">${stLabel}</span></td>
-                              <td class="py-2 px-3 text-slate-400 whitespace-nowrap">${r.lastReleaseDate}</td>
-                              <td class="py-2 px-3 text-blue-400 underline whitespace-nowrap">12M History ↗</td>
+                              <td class="py-1.5 px-2.5"><span class="inline-block px-1.5 py-0.5 rounded text-[10px] font-bold ${impCls}">${r.impact}</span></td>
+                              <td class="py-1.5 px-2.5 font-semibold text-white">${r.title} <span class="text-[10px] text-slate-500 font-normal">(${r.source || 'Official'})</span></td>
+                              <td class="py-1.5 px-2.5 font-bold ${st === 'BEAT' ? 'text-emerald-400' : st === 'MISS' ? 'text-rose-400' : 'text-white'}">${r.actual}</td>
+                              <td class="py-1.5 px-2.5 text-slate-200">${r.forecast}</td>
+                              <td class="py-1.5 px-2.5 text-slate-400">${r.previous}</td>
+                              <td class="py-1.5 px-2.5"><span class="px-1.5 py-0.5 rounded border text-[10px] font-bold ${stBadge}">${stLabel}</span></td>
+                              <td class="py-1.5 px-2.5 text-slate-400 whitespace-nowrap">${r.lastReleaseDate}</td>
                             </tr>
                           `;
                         }).join('')}
@@ -1613,12 +1612,12 @@
           </div>
         </div>
 
-        <!-- AI PLAIN-ENGLISH READABILITY BRIEF (LIVE GEMINI + GOOGLE SEARCH GROUNDING) -->
+        <!-- AI PLAIN-ENGLISH READABILITY BRIEF -->
         <div class="w-full bg-[#0e1420] border border-emerald-500/35 rounded-lg p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
             <div>
-              <span class="text-xs font-bold text-emerald-400 mono">AI READABILITY BRIEF • LIVE GEMINI SEARCH & INSTITUTIONAL TRANSLATION (${code})</span>
-              <span class="block text-[10px] text-slate-400 mono">Auto-Refreshed Every 15m via Gemini + Google Search Grounding: Policy Action, FX Transmission & Desk Execution Playbook</span>
+              <span class="text-xs font-bold text-emerald-400 mono">AI READABILITY BRIEF • INSTITUTIONAL TRANSLATION (${code})</span>
+              <span class="block text-[10px] text-slate-400 mono">Policy Action, FX Transmission & Desk Execution Playbook</span>
             </div>
             <span class="px-2.5 py-0.5 rounded border text-[10px] font-bold mono ${biasBadge(p.bias)}">${code} • ${p.bias} (${p.score}/100)</span>
           </div>
@@ -1999,49 +1998,104 @@
         const diff = bp.score - qp.score;
         const gate = evaluateInstitutionalGatekeeper(b, q);
         const fxInfo = state.liveData?.fxRates?.[`${b}/${q}`];
-        return { base: b, quote: q, diff, absDiff: Math.abs(diff), isBuy: diff >= 0, gate, fxInfo };
-      }).sort((a, b) => b.absDiff - a.absDiff).slice(0, 10);
+        return { base: b, quote: q, bp, qp, diff, absDiff: Math.abs(diff), isBuy: diff >= 0, gate, fxInfo };
+      }).sort((a, b) => b.absDiff - a.absDiff);
 
       document.getElementById('view-trade').innerHTML = `
         <div class="bg-[#0e1420] border border-slate-800/90 rounded-lg p-4 space-y-4">
           <div class="border-b border-slate-800 pb-3">
-            <div class="text-[11px] text-blue-400 font-bold mono">TOP INSTITUTIONAL G8 DIVERGENCE PAIRS (6-PILLAR & GATEKEEPER RANKED)</div>
-            <h2 class="text-lg font-bold text-white mono">HIGHEST CONVICTION FX PAIRS TO TRADE — FULL FUNDAMENTAL RATIONALE</h2>
+            <div class="text-[11px] text-blue-400 font-bold mono">COMPLETE 28-PAIR G8 INSTITUTIONAL MATRIX (CLICK ANY PAIR FOR FULL ANALYSIS, ADVANTAGES & 10-POINT CHECKLIST)</div>
+            <h2 class="text-lg font-bold text-white mono">ALL 28 G8 CURRENCY PAIRS — RANKED BY FUNDAMENTAL DIVERGENCE</h2>
           </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-            ${setups.map(s => {
-              const strongCode = s.isBuy ? s.base : s.quote;
-              const weakCode = s.isBuy ? s.quote : s.base;
-              const strongProf = getProfile(strongCode);
-              const weakProf = getProfile(weakCode);
-              return `
-                <div data-tr-b="${s.base}" data-tr-q="${s.quote}" class="trade-pair-card cursor-pointer bg-[#0a0f19] border border-slate-800 hover:border-blue-500/50 rounded-lg p-4 space-y-2.5 transition">
-                  <div class="flex items-center justify-between mono text-xs">
-                    <span class="font-bold text-white text-sm">${s.base}/${s.quote} ${s.fxInfo ? `@ ${s.fxInfo.spot}` : ''}</span>
-                    <span class="px-2 py-0.5 rounded border font-bold ${s.isBuy ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/40' : 'bg-rose-500/15 text-rose-400 border-rose-500/40'}">
-                      ${s.isBuy ? `BUY ${s.base}/${s.quote}` : `SELL ${s.base}/${s.quote}`} (+${s.absDiff} pts)
-                    </span>
-                  </div>
-                  <div class="flex items-center justify-between text-[11px] mono text-slate-400">
-                    <span>Long <strong class="text-emerald-400">${strongCode}</strong> (${strongProf.score}) vs Short <strong class="text-rose-400">${weakCode}</strong> (${weakProf.score})</span>
-                    <span class="px-1.5 py-0.5 rounded border ${s.gate.verdictBadge}">${s.gate.passed}/${s.gate.total} Checks</span>
-                  </div>
-                  <p class="text-xs text-slate-200 font-semibold leading-relaxed">${strongProf.thesisHeadline}</p>
-                  <div class="text-xs text-slate-300 space-y-1 border-t border-slate-800/80 pt-2">
-                    <div><strong class="text-emerald-400">Why Long ${strongCode}:</strong> ${(strongProf.reasons || [])[0] || strongProf.thesisSummary}</div>
-                    <div><strong class="text-rose-400">Why Short ${weakCode}:</strong> ${(weakProf.reasons || [])[0] || weakProf.thesisSummary}</div>
-                    <div class="text-[11px] text-blue-300 mono pt-1">Rate & Real Yield Edge: ${s.gate.policySpreadBps >= 0 ? '+' : ''}${s.gate.policySpreadBps} bps Policy | ${s.gate.nomSpreadBps >= 0 ? '+' : ''}${s.gate.nomSpreadBps} bps 10Y | ${s.gate.realSpreadBps >= 0 ? '+' : ''}${s.gate.realSpreadBps} bps Real 10Y</div>
-                  </div>
-                </div>
-              `;
-            }).join('')}
+          <div class="bg-[#0a0f19] border border-slate-800 rounded-xl overflow-x-auto">
+            <table class="w-full text-left text-xs mono">
+              <thead class="text-slate-400 border-b border-slate-800 bg-[#0c121e]">
+                <tr>
+                  <th class="py-2.5 px-3">RANK</th>
+                  <th class="py-2.5 px-3">PAIR</th>
+                  <th class="py-2.5 px-3">SPOT</th>
+                  <th class="py-2.5 px-3">DIRECTION</th>
+                  <th class="py-2.5 px-3">STRONGER vs WEAKER</th>
+                  <th class="py-2.5 px-3">SCORE SPREAD</th>
+                  <th class="py-2.5 px-3">10Y YIELD SPREAD</th>
+                  <th class="py-2.5 px-3">GATEKEEPER</th>
+                  <th class="py-2.5 px-3">FULL ANALYSIS</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800/70">
+                ${setups.map((s, idx) => {
+                  const strongCode = s.isBuy ? s.base : s.quote;
+                  const weakCode = s.isBuy ? s.quote : s.base;
+                  const strongProf = s.isBuy ? s.bp : s.qp;
+                  const weakProf = s.isBuy ? s.qp : s.bp;
+                  return `
+                    <tr data-tr-b="${s.base}" data-tr-q="${s.quote}" class="trade-pair-row cursor-pointer hover:bg-slate-800/60 transition">
+                      <td class="py-2.5 px-3 text-slate-400">#${idx + 1}</td>
+                      <td class="py-2.5 px-3 font-bold text-white">${s.base}/${s.quote}</td>
+                      <td class="py-2.5 px-3 text-slate-200">${s.fxInfo ? s.fxInfo.spot : 'Live ECB'}</td>
+                      <td class="py-2.5 px-3">
+                        <span class="px-2 py-0.5 rounded border text-[10px] font-bold ${s.isBuy ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/40' : 'bg-rose-500/15 text-rose-400 border-rose-500/40'}">
+                          ${s.isBuy ? `BUY ${s.base}/${s.quote}` : `SELL ${s.base}/${s.quote}`}
+                        </span>
+                      </td>
+                      <td class="py-2.5 px-3">
+                        <span class="text-emerald-400 font-bold">${strongCode} (${strongProf.score})</span>
+                        <span class="text-slate-500"> vs </span>
+                        <span class="text-rose-400 font-bold">${weakCode} (${weakProf.score})</span>
+                      </td>
+                      <td class="py-2.5 px-3 font-bold text-emerald-400">+${s.absDiff} pts</td>
+                      <td class="py-2.5 px-3 text-blue-300">${s.gate.nomSpreadBps >= 0 ? '+' : ''}${s.gate.nomSpreadBps} bps</td>
+                      <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded border text-[10px] font-bold ${s.gate.verdictBadge}">${s.gate.passed}/${s.gate.total} Checks</span></td>
+                      <td class="py-2.5 px-3 text-blue-400 underline whitespace-nowrap">Why ${strongCode} > ${weakCode} ↗</td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
           </div>
         </div>
       `;
 
-      document.querySelectorAll('.trade-pair-card').forEach(card => {
-        card.addEventListener('click', () => openPairCaseModal(card.dataset.trB, card.dataset.trQ));
+      document.querySelectorAll('.trade-pair-row').forEach(row => {
+        row.addEventListener('click', () => openPairCaseModal(row.dataset.trB, row.dataset.trQ));
       });
+    }
+
+    function renderBottomAnalysisAndWire() {
+      const container = document.getElementById('bottom-analysis-wire');
+      if (!container) return;
+      if (state.activeTab !== 'desk' || state.selected.length !== 1) {
+        container.innerHTML = '';
+        return;
+      }
+      const code = state.selected[0] || 'USD';
+      const p = getProfile(code);
+
+      container.innerHTML = `
+        <div class="lg:col-span-12 bg-[#0e1420] border border-slate-800/90 rounded-lg p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
+            <div>
+              <span class="text-xs font-bold text-blue-400 mono">FULL INSTITUTIONAL FUNDAMENTAL DOSSIER (${code} • ${p.bank})</span>
+              <span class="block text-[10px] text-slate-400 mono">Complete Macro, Monetary Policy, Yield Spread, Geopolitical & Positioning Breakdown</span>
+            </div>
+            <span class="px-2.5 py-0.5 rounded border text-[10px] font-bold mono ${biasBadge(p.bias)}">${p.bias} • ${p.score}/100</span>
+          </div>
+          <h3 class="text-base sm:text-lg font-bold text-white">${p.thesisHeadline}</h3>
+          <div class="space-y-3 text-xs sm:text-sm text-slate-200 leading-relaxed">
+            ${String(p.thesisSummary || '').split(/\n\n+/).map(para => `<p>${para}</p>`).join('')}
+          </div>
+          <div class="pt-3 border-t border-slate-800 space-y-2">
+            <div class="text-[10px] font-bold text-emerald-400 mono">ALL FUNDAMENTAL, MONETARY, GEOPOLITICAL & POSITIONING REASONS (${code})</div>
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-200">
+              ${(p.reasons || []).map((r, i) => `<li><strong class="text-emerald-400">${i + 1}.</strong> ${r}</li>`).join('')}
+            </ul>
+          </div>
+          <div class="pt-3 border-t border-slate-800 text-xs sm:text-sm">
+            <span class="text-[10px] font-bold text-rose-400 mono block mb-1">THESIS INVALIDATION / FLIP RISK</span>
+            <p class="text-slate-300">${p.flipRisk}</p>
+          </div>
+        </div>
+      `;
     }
 
     function renderBottomAnalysisAndWire() {
