@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-17T15:36:34Z",
-  "lastAiSearchAt": "2026-12-17T15:36:34Z",
+  "updatedAt": "2026-12-17T15:47:51Z",
+  "lastAiSearchAt": "2026-12-17T15:47:51Z",
   "crossAsset": {
     "regime": "RISK-OFF",
     "vix": 20.4,
@@ -149,7 +149,7 @@
         "laborAndMacroReleases": 85,
         "cftcInstitutionalFlows": 50,
         "reerAndRiskRegime": 68,
-        "beatsCount": 15,
+        "beatsCount": 14,
         "missesCount": 7
       },
       "nextMeeting": "January 27, 2027",
@@ -291,7 +291,7 @@
     },
     "EUR": {
       "bank": "European Central Bank (ECB)",
-      "score": 34,
+      "score": 35,
       "bias": "BEARISH",
       "stance": "Dovish Easing",
       "policy": 3.25,
@@ -303,14 +303,14 @@
       "reerDeviationPct": -0.5,
       "conviction": "Moderate Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 30,
+        "centralBankPolicy": 31,
         "yieldsAndCarry": 27,
-        "inflationDynamics": 32,
-        "laborAndMacroReleases": 60,
+        "inflationDynamics": 33,
+        "laborAndMacroReleases": 65,
         "cftcInstitutionalFlows": 50,
         "reerAndRiskRegime": 26,
-        "beatsCount": 9,
-        "missesCount": 7
+        "beatsCount": 11,
+        "missesCount": 8
       },
       "nextMeeting": "2027-01-21",
       "ois12mOutlook": "The OIS market is pricing in a cautious easing cycle with approximately 75 to 100 basis points of cumulative cuts over the next 12 months. Short-term pricing reflects a high probability of a hold in January followed by a 25bps cut in March as growth concerns outweigh the recent inflation stickiness. The curve suggests the ECB will prioritize stabilizing the economy as PMIs remain in contractionary territory. By late 2027, markets expect the terminal rate to settle near 2.25% if the current slowdown persists. Overall sentiment remains cautious with a dovish tilt in the medium term despite the headline CPI overshoot.",
@@ -463,7 +463,7 @@
         "laborAndMacroReleases": 85,
         "cftcInstitutionalFlows": 50,
         "reerAndRiskRegime": 50,
-        "beatsCount": 16,
+        "beatsCount": 17,
         "missesCount": 6
       },
       "nextMeeting": "December 17, 2026",
@@ -619,7 +619,7 @@
     },
     "JPY": {
       "bank": "Bank of Japan (BoJ)",
-      "score": 27,
+      "score": 30,
       "bias": "BEARISH",
       "stance": "Ultra-Gradual",
       "policy": 0.5,
@@ -631,13 +631,13 @@
       "reerDeviationPct": -11.4,
       "conviction": "Low Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 33,
+        "centralBankPolicy": 36,
         "yieldsAndCarry": 33,
-        "inflationDynamics": 25,
-        "laborAndMacroReleases": 40,
+        "inflationDynamics": 28,
+        "laborAndMacroReleases": 45,
         "cftcInstitutionalFlows": 50,
         "reerAndRiskRegime": 44,
-        "beatsCount": 0,
+        "beatsCount": 1,
         "missesCount": 2
       },
       "nextMeeting": "January 22, 2027",
@@ -1093,7 +1093,7 @@
     },
     "NZD": {
       "bank": "Reserve Bank of New Zealand (RBNZ)",
-      "score": 37,
+      "score": 38,
       "bias": "BEARISH",
       "stance": "Dovish Easing",
       "policy": 3.0,
@@ -1105,13 +1105,13 @@
       "reerDeviationPct": -3.5,
       "conviction": "Low Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 43,
+        "centralBankPolicy": 44,
         "yieldsAndCarry": 65,
-        "inflationDynamics": 35,
-        "laborAndMacroReleases": 50,
+        "inflationDynamics": 36,
+        "laborAndMacroReleases": 55,
         "cftcInstitutionalFlows": 50,
         "reerAndRiskRegime": 32,
-        "beatsCount": 6,
+        "beatsCount": 7,
         "missesCount": 6
       },
       "thesisHeadline": "RBNZ Delivers Hawkish 25bps Hike to 3.0% Amidst Persistent Non-Tradable Inflation, Countering Deteriorating Labor Market Conditions and Global Risk-Off Headwinds.",
@@ -1183,7 +1183,7 @@
     },
     "CAD": {
       "bank": "Bank of Canada (BoC)",
-      "score": 56,
+      "score": 57,
       "bias": "NEUTRAL",
       "stance": "Neutral Hold",
       "policy": 4.25,
@@ -1195,13 +1195,13 @@
       "reerDeviationPct": -3.2,
       "conviction": "Moderate Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 55,
+        "centralBankPolicy": 56,
         "yieldsAndCarry": 77,
-        "inflationDynamics": 54,
-        "laborAndMacroReleases": 35,
+        "inflationDynamics": 55,
+        "laborAndMacroReleases": 40,
         "cftcInstitutionalFlows": 50,
         "reerAndRiskRegime": 62,
-        "beatsCount": 1,
+        "beatsCount": 2,
         "missesCount": 4
       },
       "nextMeeting": "January 20, 2027",
@@ -1892,6 +1892,29 @@
   },
   "stories": [
     {
+      "title": "Canadian Dollar's 2027 recovery could come later and smaller than banks expect",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "CHF",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-17T15:39:18Z",
+      "currencyImpacts": [
+        {
+          "code": "CHF",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Canadian Dollar's 2027 recovery could come later and smaller than banks expect. Canadian Dollar's 2027 recovery could come later and smaller than banks expect FXStreet Market participants are evaluating the implications for the CHF interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Headline Development (FXStreet): Canadian Dollar's 2027 recovery could come later and smaller than banks expect.",
+        "Policy & Yield Channel (CHF): Directly influences market pricing for the CHF central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (CHF • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 CHF crosses."
+      ],
+      "fullArticleText": "Canadian Dollar's 2027 recovery could come later and smaller than banks expect FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNcm5lUjZhay1XSXdLR2RsWGtGLVpjWEVOQ0JUWXppZ0ljNmYxeGRTUVpKNlhENWY4NktuYnR6aEpTSm14d0J2Zno3OXF3alotWU9naFhySVJZNjJmRExSWmJsMjFDU1lqOURodlFtWlZNWEJHZlAtMXQ0Z21BWGVrMHpoV2JndmFudWdTS0FqTmtrcF9aRlI5Q25UNkNCZmh1ZU81cmFtWlJnbFo3ejZNTVBWcDdzaUxSUVdsZ2lZMA?oc=5"
+    },
+    {
       "title": "Japanese Yen gains against Euro on rising bond yields despite ECB rate hike",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
@@ -1939,7 +1962,7 @@
     },
     {
       "title": "ECB Hikes for Third Time to Combat Iran-War Boost to Inflation",
-      "source": "Bloomberg.com",
+      "source": "Bloomberg",
       "category": "GEOPOLITICS",
       "currency": "EUR",
       "dir": "BULLISH",
@@ -1951,14 +1974,37 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "ECB Hikes for Third Time to Combat Iran-War Boost to Inflation. ECB Hikes for Third Time to Combat Iran-War Boost to Inflation Bloomberg.com Market participants are evaluating the implications for the EUR interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "ECB Hikes for Third Time to Combat Iran-War Boost to Inflation. ECB Hikes for Third Time to Combat Iran-War Boost to Inflation Bloomberg Market participants are evaluating the implications for the EUR interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
-        "Headline Development (Bloomberg.com): ECB Hikes for Third Time to Combat Iran-War Boost to Inflation.",
+        "Headline Development (Bloomberg): ECB Hikes for Third Time to Combat Iran-War Boost to Inflation.",
         "Policy & Yield Channel (EUR): Directly influences market pricing for the EUR central bank rate path and front-end sovereign bond yields.",
         "FX Positioning (EUR • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 EUR crosses."
       ],
-      "fullArticleText": "ECB Hikes for Third Time to Combat Iran-War Boost to Inflation Bloomberg.com",
+      "fullArticleText": "ECB Hikes for Third Time to Combat Iran-War Boost to Inflation Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNZkhzc3hvWEUtQ3RKNWRCR1ZvTERGQU1ta1NyNm9rcHBDN3lpYnlaQWo4Zk5GajhjTS13TndVcDFSOGFjZ1lYMUpZQkE3ZXJla1V3dGx1RC1aUzVrSjFIczRuazhPZ09HSWdfdTBHcU9IaGE0Q0o1emk3cDFQRE5ORmR5TmpJRzhPZ2tqTVhXSVpQNXVydHozS0MteEg2MTQ1SmkzZjZ4cmMxVmZzMlNjdzlIQQ?oc=5"
+    },
+    {
+      "title": "Lagarde comments at ECB press conference",
+      "source": "Reuters",
+      "category": "CENTRAL BANKS",
+      "currency": "EUR",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "2026-12-17T14:25:23Z",
+      "currencyImpacts": [
+        {
+          "code": "EUR",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Lagarde comments at ECB press conference. Lagarde comments at ECB press conference Reuters Market participants are evaluating the implications for the EUR interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Headline Development (Reuters): Lagarde comments at ECB press conference.",
+        "Policy & Yield Channel (EUR): Directly influences market pricing for the EUR central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (EUR • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 EUR crosses."
+      ],
+      "fullArticleText": "Lagarde comments at ECB press conference Reuters",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPWUNTZzRCSUxEQnA1WVZtMlNSMnZuU2xPaDNWanZBYmRQWHVReHQwRC0zbHA5NWhkQ3lEUnVFODBXbm9wY2hJcVhQVmhWS242bHV4THV5MTI2S3JhUG5vVU5KZ3h4eENNSlZaaEJUWU5YN1hjV1U4TjNkcGNJbndfUDJRMm5OUDYwX0ZscW1felRFQQ?oc=5"
     },
     {
       "title": "Chicago Fed's Goolsbee warns AI is posing 'dangerous' inflation threat",
@@ -2007,27 +2053,27 @@
       "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPaFRHS2JJc3pjUzRVYmg3c2FJMEhLd3Rfa1hmSFhRNEFfSnlpMFpyWWJKbEZVWFZzaHppeXF4ZDFDX2lrV2VyMkJnMV9mU19KeXpEZ0dlZlhiVnlHT3QxRk1vVDNqckRhYnhmMGswSFBFLXVNdGJkX2JBTmEwVkJ2eDNkOGstSmx4SU45MVM4YV9WZDN2b2ItQ1l2d3BQSWM?oc=5"
     },
     {
-      "title": "Lagarde comments at ECB press conference",
-      "source": "Reuters",
-      "category": "CENTRAL BANKS",
+      "title": "Lagarde speech: Exchange rate one of factors adding to inflation pressures",
+      "source": "FXStreet",
+      "category": "INFLATION",
       "currency": "EUR",
       "dir": "BULLISH",
       "impact": "HIGH",
-      "publishedAt": "2026-12-17T14:10:13Z",
+      "publishedAt": "2026-12-17T14:16:32Z",
       "currencyImpacts": [
         {
           "code": "EUR",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Lagarde comments at ECB press conference. Lagarde comments at ECB press conference Reuters Market participants are evaluating the implications for the EUR interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "Lagarde speech: Exchange rate one of factors adding to inflation pressures. Lagarde speech: Exchange rate one of factors adding to inflation pressures FXStreet Market participants are evaluating the implications for the EUR interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
-        "Headline Development (Reuters): Lagarde comments at ECB press conference.",
+        "Headline Development (FXStreet): Lagarde speech: Exchange rate one of factors adding to inflation pressures.",
         "Policy & Yield Channel (EUR): Directly influences market pricing for the EUR central bank rate path and front-end sovereign bond yields.",
         "FX Positioning (EUR • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 EUR crosses."
       ],
-      "fullArticleText": "Lagarde comments at ECB press conference Reuters",
-      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPWUNTZzRCSUxEQnA1WVZtMlNSMnZuU2xPaDNWanZBYmRQWHVReHQwRC0zbHA5NWhkQ3lEUnVFODBXbm9wY2hJcVhQVmhWS242bHV4THV5MTI2S3JhUG5vVU5KZ3h4eENNSlZaaEJUWU5YN1hjV1U4TjNkcGNJbndfUDJRMm5OUDYwX0ZscW1felRFQQ?oc=5"
+      "fullArticleText": "Lagarde speech: Exchange rate one of factors adding to inflation pressures FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQMGtlT3BDd2l3eVJxcWpNeGM4TVpQVWlhVjNpc1hjWDRfQmg2WXJ6Z1hZNXRKMkpPYkFPakVDNXNIOFpkcWpWS3ptRVNWZnQtdmZNdEdjNTZLU3hGTmk5Skd2R2xTTTNJdUZsc3prejBiMTU5NzQyTTdLNFdpcS1NVnF4TURSenB5OHptMHFQTnVnWHJSU0owYkhnZjJZV1I1Nnk4T21ybURzSzdvc1lSdUtMS2E3NU0?oc=5"
     },
     {
       "title": "Lagarde speech: Should stick to a measured approach",
@@ -2097,29 +2143,6 @@
       ],
       "fullArticleText": "Euro shows little reaction to ECB rate hike, softer US Dollar lends support FXStreet",
       "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQUHVoNlY4SnRVSHBuaWExc0NveGh3emx5VzNpX0JrRF9oQV9lNzlfSGZHX0hIYWthS1Fyb3A5dDg5WllYaHlYN3RkR0dYUnZpenRhcVlaM1Bwb3d1Vko5VDZJd01DQXl0UERZbjlaaTItZjkxbUxTVUtKaU1oOVJ6Z1YwLTA5SlRuWGJYQzE1OTJlTi1BcWFJdFc0ZDA2SlQzbjVNUUhzWEVSaGptN2tEdE4yUkY3aTdn?oc=5"
-    },
-    {
-      "title": "UK Gilts Pare Drop After BOE Surprises Market With Rates on Hold",
-      "source": "Bloomberg",
-      "category": "CENTRAL BANKS",
-      "currency": "EUR",
-      "dir": "BEARISH",
-      "impact": "HIGH",
-      "publishedAt": "2026-12-17T13:49:33Z",
-      "currencyImpacts": [
-        {
-          "code": "EUR",
-          "dir": "BEARISH"
-        }
-      ],
-      "summaryEn": "UK Gilts Pare Drop After BOE Surprises Market With Rates on Hold. UK Gilts Pare Drop After BOE Surprises Market With Rates on Hold Bloomberg Market participants are evaluating the implications for the EUR interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
-      "keyTakeaways": [
-        "Headline Development (Bloomberg): UK Gilts Pare Drop After BOE Surprises Market With Rates on Hold.",
-        "Policy & Yield Channel (EUR): Directly influences market pricing for the EUR central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (EUR • BEARISH): Shifts institutional capital flows and short-term directional bias across major G8 EUR crosses."
-      ],
-      "fullArticleText": "UK Gilts Pare Drop After BOE Surprises Market With Rates on Hold Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNRzljY01icmhTbmk3ZktRSXdlbE5VaWxaV2FwQzU0MDVqSHBfdzU2ejZoQnZLd1B1bFI3bEpScjZ5SDFLc01uTjhhXzc0cGRIdThiazI5MTh3enhZcVhWMm9TV2NuQjJFYmlHVTZqOHgyc1hibGVCaTB3NFJuUU1PYTdoVGFqU1dtcEdJTC1lMDRFSjEwMkRHUHQxaWtySVJtMHB1WTBreHFCb1NSQ2t6OVBHRWhCZ24tV1hpY2ZGN3VVZw?oc=5"
     },
     {
       "title": "VIEW ECB raises rates for third time this year",
@@ -2192,7 +2215,7 @@
     },
     {
       "title": "Bitcoin Faces a Familiar Foe as Playing It Safe Pays Nearly 5%",
-      "source": "Bloomberg.com",
+      "source": "Bloomberg",
       "category": "CENTRAL BANKS",
       "currency": "USD",
       "dir": "BULLISH",
@@ -2204,13 +2227,13 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Bitcoin Faces a Familiar Foe as Playing It Safe Pays Nearly 5%. Bitcoin Faces a Familiar Foe as Playing It Safe Pays Nearly 5% Bloomberg.com Market participants are evaluating the implications for the USD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "Bitcoin Faces a Familiar Foe as Playing It Safe Pays Nearly 5%. Bitcoin Faces a Familiar Foe as Playing It Safe Pays Nearly 5% Bloomberg Market participants are evaluating the implications for the USD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
-        "Headline Development (Bloomberg.com): Bitcoin Faces a Familiar Foe as Playing It Safe Pays Nearly 5%.",
+        "Headline Development (Bloomberg): Bitcoin Faces a Familiar Foe as Playing It Safe Pays Nearly 5%.",
         "Policy & Yield Channel (USD): Directly influences market pricing for the USD central bank rate path and front-end sovereign bond yields.",
         "FX Positioning (USD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 USD crosses."
       ],
-      "fullArticleText": "Bitcoin Faces a Familiar Foe as Playing It Safe Pays Nearly 5% Bloomberg.com",
+      "fullArticleText": "Bitcoin Faces a Familiar Foe as Playing It Safe Pays Nearly 5% Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQbHNEWTVaUVY5Mk5qZERPdDhPVXVXalN4NWNTem5odGVkVFJ5MXBtVVMxdS1PQmdUb2JjZ0l0cHQwR3pCV281TkdoejhnMGlPVnNsYlNFc2hXay12QnNnQmR4Qy1BVWNaTE5SVTZFSUJ6ZFN2aEIwT2xOakZUbmlJN09YU1NtZXZUNlR4Ml80V3Y0azZ4SnQ0NHlDLXNibHFhSWk4dnJKU1pDR3A5U2VkT3BB?oc=5"
     },
     {
@@ -2401,21 +2424,21 @@
       "title": "Euro climbs against British Pound after surprise BoE hold, ECB decision looms",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
-      "currency": "NZD",
+      "currency": "EUR",
       "dir": "BULLISH",
       "impact": "HIGH",
       "publishedAt": "2026-12-17T12:34:45Z",
       "currencyImpacts": [
         {
-          "code": "NZD",
+          "code": "EUR",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Euro climbs against British Pound after surprise BoE hold, ECB decision looms. Euro climbs against British Pound after surprise BoE hold, ECB decision looms FXStreet Market participants are evaluating the implications for the NZD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "Euro climbs against British Pound after surprise BoE hold, ECB decision looms. Euro climbs against British Pound after surprise BoE hold, ECB decision looms FXStreet Market participants are evaluating the implications for the EUR interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "Headline Development (FXStreet): Euro climbs against British Pound after surprise BoE hold, ECB decision looms.",
-        "Policy & Yield Channel (NZD): Directly influences market pricing for the NZD central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (NZD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 NZD crosses."
+        "Policy & Yield Channel (EUR): Directly influences market pricing for the EUR central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (EUR • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 EUR crosses."
       ],
       "fullArticleText": "Euro climbs against British Pound after surprise BoE hold, ECB decision looms FXStreet",
       "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOUWlGei0xMFdUdjh6RXdlWjBKalNBQWhLQmtNanFrSUdLblBwMHVGLXFfZmZDYVRYMzNfakZZVkh1b29LdF9KcVlhQ1NtMy1rSkFkX2Q5NFhqSVlzUlAzWVJwU0lUVnF5cWJzdENZMmlNUlppRTAwRGt0V2I2Z2VBUzNBdE9CMFM2UmNwQVFydFMwRXc2VUsxZUVTT0cyR2hHazl4OV95T1p2OUpLeU9MZDRuQklJZ0ZDU3Jv?oc=5"
@@ -2674,29 +2697,6 @@
       "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNbGVXb0VYbm9NejRFdkpmZ3BJN0pIU2JOcmtISS1xZVQtRkdMUmtBU2QzTWQtbjRHS3J3U25tNTc5Yk1yNXF4SVE3c1BzMjNVck9jTjBzTTE2LWJQYVA4RU9hbXZxMzE4YnlqYW9pS2FaUWJ5X3p6dUFQV1VFbkNEYmRMMGx3cjlUZ09xTUZzSUlfS3RKMmFNQWlvT080bmRBLWRzS1RZNVFuUQ?oc=5"
     },
     {
-      "title": "EXCLUSIVE: Canada's WestJet to cut flights, citing fuel costs and government loans to rivals",
-      "source": "Reuters",
-      "category": "CENTRAL BANKS",
-      "currency": "EUR",
-      "dir": "BEARISH",
-      "impact": "MEDIUM",
-      "publishedAt": "2026-12-17T11:11:48Z",
-      "currencyImpacts": [
-        {
-          "code": "EUR",
-          "dir": "BEARISH"
-        }
-      ],
-      "summaryEn": "EXCLUSIVE: Canada's WestJet to cut flights, citing fuel costs and government loans to rivals. EXCLUSIVE: Canada's WestJet to cut flights, citing fuel costs and government loans to rivals Reuters Market participants are evaluating the implications for the EUR interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
-      "keyTakeaways": [
-        "Headline Development (Reuters): EXCLUSIVE: Canada's WestJet to cut flights, citing fuel costs and government loans to rivals.",
-        "Policy & Yield Channel (EUR): Directly influences market pricing for the EUR central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (EUR • BEARISH): Shifts institutional capital flows and short-term directional bias across major G8 EUR crosses."
-      ],
-      "fullArticleText": "EXCLUSIVE: Canada's WestJet to cut flights, citing fuel costs and government loans to rivals Reuters",
-      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNWFN3cE85bXc4dXFxdVFZeFF0bmxFbTdOTEJrNHZUZHJSQjJROFpKWERuazMwVnhCRVNHcDZ3ODNVTzJnUG5LdlRsWXVqaE5waGVsOTduUjlTdHc4M0pZWXphQzJqRHFWek5SWnNDc3hKSUdMQ2lXV3hCd05mbklueU5UQmRnQzlZcUFIV1d3VmxyY0dObWtMWWVtSzFjQVFxNmNZVmF6aFZXWUlPUWRGNkEyVnJTYkFEZDRYRWNZbndzdXJsZlk4bmxXOTg?oc=5"
-    },
-    {
       "title": "Nvidia finds Wall Street financing for Anthropic as OpenAI struggles to extend its overdraft",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
@@ -2723,47 +2723,24 @@
       "title": "Japanese Yen returns below 162.00 as markets brace for another BoJ rate hike",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
-      "currency": "NZD",
+      "currency": "JPY",
       "dir": "BULLISH",
       "impact": "HIGH",
       "publishedAt": "2026-12-17T10:28:43Z",
       "currencyImpacts": [
         {
-          "code": "NZD",
+          "code": "JPY",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Japanese Yen returns below 162.00 as markets brace for another BoJ rate hike. Japanese Yen returns below 162.00 as markets brace for another BoJ rate hike FXStreet Market participants are evaluating the implications for the NZD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "Japanese Yen returns below 162.00 as markets brace for another BoJ rate hike. Japanese Yen returns below 162.00 as markets brace for another BoJ rate hike FXStreet Market participants are evaluating the implications for the JPY interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "Headline Development (FXStreet): Japanese Yen returns below 162.00 as markets brace for another BoJ rate hike.",
-        "Policy & Yield Channel (NZD): Directly influences market pricing for the NZD central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (NZD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 NZD crosses."
+        "Policy & Yield Channel (JPY): Directly influences market pricing for the JPY central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (JPY • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 JPY crosses."
       ],
       "fullArticleText": "Japanese Yen returns below 162.00 as markets brace for another BoJ rate hike FXStreet",
       "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQMFh5ajJBb1JSTkQyYXVMZkJncXlkeTJwcGNyRWZOeVItWXdVLUNLQWJNYmFBUnJYeVI1d1FidjZMc0xfTm9sVUZmRFhfTWlfdWcyZDR2d0ZTNWtvUFNVVE8wQnUxOTNoazV0Wk1pWFZtaUxfX1Etemd4YlozVXpWRTV0TWpqWTVaaWZlWlJNNEg5VlRmUGRNNmdtWVhqSFpTZkZIU0ZfNmNRbmdiSW5ORDZTQ2dnNUtJYlE?oc=5"
-    },
-    {
-      "title": "Swiss Government Lifts Inflation Forecast After SNB Warning",
-      "source": "Bloomberg",
-      "category": "GEOPOLITICS",
-      "currency": "EUR",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "2026-12-17T10:22:23Z",
-      "currencyImpacts": [
-        {
-          "code": "EUR",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Swiss Government Lifts Inflation Forecast After SNB Warning. Swiss Government Lifts Inflation Forecast After SNB Warning Bloomberg Market participants are evaluating the implications for the EUR interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
-      "keyTakeaways": [
-        "Headline Development (Bloomberg): Swiss Government Lifts Inflation Forecast After SNB Warning.",
-        "Policy & Yield Channel (EUR): Directly influences market pricing for the EUR central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (EUR • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 EUR crosses."
-      ],
-      "fullArticleText": "Swiss Government Lifts Inflation Forecast After SNB Warning Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPemQ4eWdjeWZBeE55MWtiUTJtZmlyV3JSVXk0ejZXTEJxX09CM05FWlhSOXlJVnRtSHRfRjFBUHN3dGZkQmF3Ql8waC01Q3FkVEQtR05sWVBtWTQwR01DSHdwTU4zQWlTRnNIc0tLdkRFYl9pRk9ZdWNYb1NRYktBMUgyblNUT3kwb3hKb3BDVURoTThaQTdYYXFTX1VXbXltMzVLVXRuSWxjYzY3YTZN?oc=5"
     },
     {
       "title": "Taiwan Defies Stock Selloff With First Rate Hike Since 2024",
@@ -2789,31 +2766,8 @@
       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPbkN2ZllMcXpZX0JJeEtsVGRrYlpoS0pIU0FHaXg4b1J1YmNnVWlxb0VyUG9UN0hHVU81NEYySVBxMGZvWXRiZzRzM3h0X2JvQlY5MHA3QXJSUDFoQkRtaEs4dm9QSG00Nng4N2FBUlc1VUdscm4yMGVUeEJBZjhxbUlzTEc1M2VuX0xyX0dqaVZmYkhLbjZUTThKVF8zUXdVaXZxUDJlcWRad05wXzVIMnBWdXhWUQ?oc=5"
     },
     {
-      "title": "Treasuries Extend Slide as Stock Rebound Saps Haven Demand",
-      "source": "Bloomberg.com",
-      "category": "CENTRAL BANKS",
-      "currency": "EUR",
-      "dir": "BULLISH",
-      "impact": "MEDIUM",
-      "publishedAt": "2026-12-17T10:10:45Z",
-      "currencyImpacts": [
-        {
-          "code": "EUR",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Treasuries Extend Slide as Stock Rebound Saps Haven Demand. Treasuries Extend Slide as Stock Rebound Saps Haven Demand Bloomberg.com Market participants are evaluating the implications for the EUR interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
-      "keyTakeaways": [
-        "Headline Development (Bloomberg.com): Treasuries Extend Slide as Stock Rebound Saps Haven Demand.",
-        "Policy & Yield Channel (EUR): Directly influences market pricing for the EUR central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (EUR • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 EUR crosses."
-      ],
-      "fullArticleText": "Treasuries Extend Slide as Stock Rebound Saps Haven Demand Bloomberg.com",
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNYXhKWS1GaEltZDBKa3lRS1dSc0xOeEVjVm5pVXRwNll5dXdVbms1Z0dpMjRPWlBDTXBLWDU5bTR6dExGTFB3ZXp4NGVzdzZYblFRR0oxZnVmbkpmOWdyOW1hbHl0YTE4S0d5X1RIVHBJWEdCUTJqcXdZdnhSaGpOSW9NaVRpVWNsNVZ2SWdvOHctVGlCNXJ5VnVIXy0tb2J6bXZrbzRCZw?oc=5"
-    },
-    {
       "title": "Gold Edges Higher on Dip-Buying After Falling on Dollar Strength",
-      "source": "Bloomberg.com",
+      "source": "Bloomberg",
       "category": "CENTRAL BANKS",
       "currency": "USD",
       "dir": "BEARISH",
@@ -2825,13 +2779,13 @@
           "dir": "BEARISH"
         }
       ],
-      "summaryEn": "Gold Edges Higher on Dip-Buying After Falling on Dollar Strength. Gold Edges Higher on Dip-Buying After Falling on Dollar Strength Bloomberg.com Market participants are evaluating the implications for the USD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "Gold Edges Higher on Dip-Buying After Falling on Dollar Strength. Gold Edges Higher on Dip-Buying After Falling on Dollar Strength Bloomberg Market participants are evaluating the implications for the USD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
-        "Headline Development (Bloomberg.com): Gold Edges Higher on Dip-Buying After Falling on Dollar Strength.",
+        "Headline Development (Bloomberg): Gold Edges Higher on Dip-Buying After Falling on Dollar Strength.",
         "Policy & Yield Channel (USD): Directly influences market pricing for the USD central bank rate path and front-end sovereign bond yields.",
         "FX Positioning (USD • BEARISH): Shifts institutional capital flows and short-term directional bias across major G8 USD crosses."
       ],
-      "fullArticleText": "Gold Edges Higher on Dip-Buying After Falling on Dollar Strength Bloomberg.com",
+      "fullArticleText": "Gold Edges Higher on Dip-Buying After Falling on Dollar Strength Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPdzZzR0tpS0JSSkk0cmpDR3Qwc0lFS09IWENhS2FNLUxvVzhiRXo2WDhvdU9sRVZQbjNXZ2lTYTlXRnNsenBxWTIxTm5rMFNYcFRVbjA2eFVjdmsxRzdrdDVnb3VUX0ZaMUQ4SGtYQ0lsNThZT3JDeS13bWxOZElSbFIwNnBhRmRJdUowbzkzcV8xS0hod2hiS0NHWmVwdklUMk9IQ21yVy1JR29ZYkZza3JSNUlBUQ?oc=5"
     },
     {
@@ -3112,7 +3066,7 @@
     },
     {
       "title": "Philippines Hikes Key Rate Anew as Inflation Trumps Weak Growth",
-      "source": "Bloomberg.com",
+      "source": "Bloomberg",
       "category": "INFLATION",
       "currency": "EUR",
       "dir": "BEARISH",
@@ -3124,13 +3078,13 @@
           "dir": "BEARISH"
         }
       ],
-      "summaryEn": "Philippines Hikes Key Rate Anew as Inflation Trumps Weak Growth. Philippines Hikes Key Rate Anew as Inflation Trumps Weak Growth Bloomberg.com Market participants are evaluating the implications for the EUR interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "Philippines Hikes Key Rate Anew as Inflation Trumps Weak Growth. Philippines Hikes Key Rate Anew as Inflation Trumps Weak Growth Bloomberg Market participants are evaluating the implications for the EUR interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
-        "Headline Development (Bloomberg.com): Philippines Hikes Key Rate Anew as Inflation Trumps Weak Growth.",
+        "Headline Development (Bloomberg): Philippines Hikes Key Rate Anew as Inflation Trumps Weak Growth.",
         "Policy & Yield Channel (EUR): Directly influences market pricing for the EUR central bank rate path and front-end sovereign bond yields.",
         "FX Positioning (EUR • BEARISH): Shifts institutional capital flows and short-term directional bias across major G8 EUR crosses."
       ],
-      "fullArticleText": "Philippines Hikes Key Rate Anew as Inflation Trumps Weak Growth Bloomberg.com",
+      "fullArticleText": "Philippines Hikes Key Rate Anew as Inflation Trumps Weak Growth Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPM3NhSGhLOXVkTENBNjM0eU9nUmR1RkFka0ZXNlh5UzhQZlJtZ3MtTVVrckkyNnFYcGstU2twLTN3OFhCLXEtU1BmblJHMWZUTjB1OTB4a0pqVUhkRWkzU0pVdUM4OUdmRjBRT0ktNWU2YjFjOEJkeWVSdWszZUhjNTVUWW5SLW9WVkxQbDEwMDlfWElETm9IMjN3X2s5eVRyU1cybDhWNm4xZTVwU250ZE4yeHIxUmtIZ1hn?oc=5"
     },
     {
@@ -3180,6 +3134,29 @@
       "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPWmRrVnJwNklTVV9lN1Y0SXAwd2VxQzBEUTlURkZBVG1YVzlRMVJDalZxWHJPRFZnX1Y0RkVGMjhUVE9ZTVdDbG9CaVo3Yy1Ya2w4d1hLdzdkX0VRM3hHZmNRQlo2T3ZkdVZvOEFxOFZpQV9QQ0RVXzRyT0NkeFZDb1hpbjRyeWFwLXpDeGtwUEs0OFJVdVg3ZDlPVGlmb2s5dlQ2S1hlOGs5elNTMjAyUl9fRG0zV0NUbXVFalJwWQ?oc=5"
     },
     {
+      "title": "SpaceX says Musk can gift shares to children after lock-up waiver",
+      "source": "Reuters",
+      "category": "CENTRAL BANKS",
+      "currency": "EUR",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-17T07:33:57Z",
+      "currencyImpacts": [
+        {
+          "code": "EUR",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "SpaceX says Musk can gift shares to children after lock-up waiver. SpaceX says Musk can gift shares to children after lock-up waiver Reuters Market participants are evaluating the implications for the EUR interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Headline Development (Reuters): SpaceX says Musk can gift shares to children after lock-up waiver.",
+        "Policy & Yield Channel (EUR): Directly influences market pricing for the EUR central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (EUR • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 EUR crosses."
+      ],
+      "fullArticleText": "SpaceX says Musk can gift shares to children after lock-up waiver Reuters",
+      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPejg5NmpQWE16LUo4NmVqaHMwa1hKM21vRXVJUFBMUW44Wk1rZHQ5anFXdTRRYnBvQVZobnNRRjZ0bUNxNG1nUm1uMnYtS1lRbHVHbkxRNUg4RldZSzY0QWlqVUM2b0hfc2p6ZHprWG42RGlwNUpnQUpyLVczdmM3TGRiV24zYUJMdmVTS1ZoY1N6clBXQVczb3ozSko4SjV2VGdqSnRJWnFWOFRleGRFcXZ6WGotWXJqVlZiMnM5YXdJT0RhR2lqbXlqQU1wQQ?oc=5"
+    },
+    {
       "title": "Forex Today: Investors gear up for ECB and BoE interest rate decisions",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
@@ -3201,6 +3178,52 @@
       ],
       "fullArticleText": "Forex Today: Investors gear up for ECB and BoE interest rate decisions FXStreet",
       "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPWThzY2Z3U253dVZEYVVmeXRJMXUtR0dTZW5SZlZuYWdjdngtOEEzRjUtcWpKUFFNdkZxeVhSdzhfRzY3VXJrZkpwbzAzZlhhUEhyWHNCQzlYLXVzYlBHQTBlS2xyTjJLaXk3djM1VkN1LUxNeEhhNUktY1RSM05TSWNYRnkyLTM2X2VweGE3VjJPdHN1VWJsUU5OZmlERkxSWk5Iaks0RHFTV091cTJmdU93?oc=5"
+    },
+    {
+      "title": "BoJ rate hike preview and its impact on Bitcoin",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "JPY",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "2026-12-17T07:18:13Z",
+      "currencyImpacts": [
+        {
+          "code": "JPY",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "BoJ rate hike preview and its impact on Bitcoin. BoJ rate hike preview and its impact on Bitcoin FXStreet Market participants are evaluating the implications for the JPY interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Headline Development (FXStreet): BoJ rate hike preview and its impact on Bitcoin.",
+        "Policy & Yield Channel (JPY): Directly influences market pricing for the JPY central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (JPY • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 JPY crosses."
+      ],
+      "fullArticleText": "BoJ rate hike preview and its impact on Bitcoin FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNV3VDcHM4ZEdOMHVHWHRhTFp4VW5aenhhZXRhM1R3MVFMYmxDRndnaFRadzM4dEJja2ktMHRiZEo4ak1FekV2N1dwNDRqQnRKZlV1TjNnOHJ0R1ppdkVQN2NkTzRKbDNqbjNfWjlZVkI0M01Nb015dDh0SmdYYlUxakhUZWVZYzVTakN5eHRvMjBNbmw0SUxCY1ZR?oc=5"
+    },
+    {
+      "title": "Micron earnings put AI memory demand and pricing in focus",
+      "source": "FXStreet",
+      "category": "LABOR",
+      "currency": "CHF",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-17T07:13:53Z",
+      "currencyImpacts": [
+        {
+          "code": "CHF",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Micron earnings put AI memory demand and pricing in focus. Micron earnings put AI memory demand and pricing in focus FXStreet Market participants are evaluating the implications for the CHF interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Headline Development (FXStreet): Micron earnings put AI memory demand and pricing in focus.",
+        "Policy & Yield Channel (CHF): Directly influences market pricing for the CHF central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (CHF • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 CHF crosses."
+      ],
+      "fullArticleText": "Micron earnings put AI memory demand and pricing in focus FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPMnFqTWxxNWhmaTZrNzBvR1QxT3BxR1htMFZNNmg5QUY1T0V1NTFiWjdQTTcwSllFX0VxaVpJRjJrUE5PVlowVEtvd0xoeUxEaC1mTEluUlNyc2VtNlNLalZoMlZvcDg0Z29KSzdLaDhOZHFTcS1DUkhhWi1tcTlEeFhxUU9vSUVKdWdrMXN0N0lMc1ZzdHZLN2ZaLWVxZkJCcHc?oc=5"
     },
     {
       "title": "Santa rally in doubt, BoE and ECB take centre stage",
@@ -3364,7 +3387,7 @@
       "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQWWRtX3hQUlZxZE40SjlWb3hwanZPNWJXNEtLZ3ZseXVEOGhvYXpfVEc0TGp4RXl0S0Z6S0xDemdOSDEzaV9XVjJDOHN2VGNFR3hRVFY3endGb3hCMGZ6RWNsQkRiU0tCSEs1Qm5yZjRZTHJ3ZFAyQzB3MjRKRWZadFVkNmt4WlpRSXM5TmxVbGUycEJpRFh1SC11dXBmRVVXN1MxMUxn?oc=5"
     },
     {
-      "title": "Gold rebounds from two-week low as markets assess Fed rate outlook",
+      "title": "Gold gains as dollar softens; Fed rate concerns linger",
       "source": "CNBC",
       "category": "CENTRAL BANKS",
       "currency": "USD",
@@ -3377,13 +3400,13 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Gold rebounds from two-week low as markets assess Fed rate outlook. Gold rebounds from two-week low as markets assess Fed rate outlook CNBC Market participants are evaluating the implications for the USD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "Gold gains as dollar softens; Fed rate concerns linger. Gold gains as dollar softens; Fed rate concerns linger CNBC Market participants are evaluating the implications for the USD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
-        "Headline Development (CNBC): Gold rebounds from two-week low as markets assess Fed rate outlook.",
+        "Headline Development (CNBC): Gold gains as dollar softens; Fed rate concerns linger.",
         "Policy & Yield Channel (USD): Directly influences market pricing for the USD central bank rate path and front-end sovereign bond yields.",
         "FX Positioning (USD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 USD crosses."
       ],
-      "fullArticleText": "Gold rebounds from two-week low as markets assess Fed rate outlook CNBC",
+      "fullArticleText": "Gold gains as dollar softens; Fed rate concerns linger CNBC",
       "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNeFJzN21lZzdiMzk5NExSWVRnMm11OS1vVUM2c2hXZUtjcDV3VER3c3pjWlYtZzE1d2FLWkhGRERlX2s2ejJieDZFcEtQTklsUDlVZGhYcmJORnlDc3lxVU16OHJqRHF0V0ZheVUtVXhYekh2RGozSWJLZ0lJcjFGY3Nn0gGHAUFVX3lxTFBYWUFXbUdJaXlyV3p6WWtvM0xvRkthR3c3a1JEMnVsZXVXN3plbnRqQjlLcmZkbDdIUi0tVzBkeDlqbFJVNTRJTWRFYkhfeE1NZVVYeFA3TVBDV0lCQnhSTVhhTDM5MnN5cGRJb0M5LUdIcDJjRUFZdDdscDIwTFpJUEMtcDVRRQ?oc=5"
     },
     {
@@ -3551,21 +3574,21 @@
       "title": "Japanese Yen strengthens as intervention fears persist ahead of BoJ rate decision",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
-      "currency": "NZD",
+      "currency": "JPY",
       "dir": "BULLISH",
       "impact": "HIGH",
       "publishedAt": "2026-12-17T02:49:25Z",
       "currencyImpacts": [
         {
-          "code": "NZD",
+          "code": "JPY",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Japanese Yen strengthens as intervention fears persist ahead of BoJ rate decision. Japanese Yen strengthens as intervention fears persist ahead of BoJ rate decision FXStreet Market participants are evaluating the implications for the NZD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "Japanese Yen strengthens as intervention fears persist ahead of BoJ rate decision. Japanese Yen strengthens as intervention fears persist ahead of BoJ rate decision FXStreet Market participants are evaluating the implications for the JPY interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "Headline Development (FXStreet): Japanese Yen strengthens as intervention fears persist ahead of BoJ rate decision.",
-        "Policy & Yield Channel (NZD): Directly influences market pricing for the NZD central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (NZD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 NZD crosses."
+        "Policy & Yield Channel (JPY): Directly influences market pricing for the JPY central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (JPY • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 JPY crosses."
       ],
       "fullArticleText": "Japanese Yen strengthens as intervention fears persist ahead of BoJ rate decision FXStreet",
       "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNWEc3NnhuVlpLMmJQSk5PQXJFLWhZRjhKTWNxYUJXMW13MjllVVplY0J3X3k3UmtqeXU0ekxqY2JlX09ZRlU0S3htcmdYUUM1dTdjREFxWm4xVmoxOFl6dDJ2S2pPTWRSZGdFUnlYSmc3UzhDcHk4MG9LdkZoOVlIYlpFOEtsNlBiODZjR1FaTjNJYUtnNG9adWJER2pQd2V5ZWliSGRVWWhnWE1vMDc3c25BUWQ4bDVrYTU1N0szOGZzdw?oc=5"
@@ -3753,6 +3776,29 @@
       ],
       "fullArticleText": "Australian Dollar moves away from June 2025 lows after jobs data; lacks follow-through FXStreet",
       "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPdjItNGptSkJmWmtMOGJmLXR2bFNER3FsTkFNeVcyMm1fZWRhV3pYZHBsR0pDVG9MS3plc05PeTJDcFVHNHFzcFlXMnNTSG1pWjN3RGNTR0JnTk1kVm56UEJBdjhtVlRZd3ZoYTAxWEtSeWtOVlpZbnF4RnpzWlktcXo2Y253QmVJcGd3REdKQXk4ZlZYZU56THlWNFBmRmxVaWNXOU5fSUVQdElVSzJ3R2l2MG5xU05lWkZQbUIxV3RrQi13NUc0?oc=5"
+    },
+    {
+      "title": "US stocks rally, powered by tech shares",
+      "source": "Reuters",
+      "category": "CENTRAL BANKS",
+      "currency": "USD",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-17T00:14:49Z",
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "US stocks rally, powered by tech shares. US stocks rally, powered by tech shares Reuters Market participants are evaluating the implications for the USD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Headline Development (Reuters): US stocks rally, powered by tech shares.",
+        "Policy & Yield Channel (USD): Directly influences market pricing for the USD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (USD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 USD crosses."
+      ],
+      "fullArticleText": "US stocks rally, powered by tech shares Reuters",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxObWJZSE1KUmZuVF9nclFsaDZkZHFESThiVjg5VXBseHIyVmVSTlFUd1ZSRHZ1V0RZaTYzRzFyYldxMEJiX1NjZE9RRXk3SFY3YmE4MUwtSGZfdVk5TmYxaG1qQ0VFNEJ4Y3FjMDlNNnRGNExFT1pFQWRqYkR1dGJZVVBMUl9ja3NyOVBvTy1IYVUzdVlFLVd0aA?oc=5"
     },
     {
       "title": "New Zealand Dollar falls to 17-year low near 0.5300 after weaker GDP data",
@@ -4146,29 +4192,6 @@
       "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOc0QtWUEzQjI4WHdwRTVKTjliQjVQTktKeTdCbEZmeFlOY3JuVHZGcm56X2ptaThqX08tb2VRRVpjUlVHSEJuSnM4dlV5Q1Brc3ExRUFBRVZ4NGVEQ1JZM2dKNnpQUjdHYWVzWVhSaWxpaGFJNmZUMkhLQjhBTFF6cTlpY0xxNU14OGgxRHVSdDg3alN2a1o3N1ZyZU85ZWJvWlRr?oc=5"
     },
     {
-      "title": "Lower gasoline prices curb US retail sales, but consumer spending remains resilient",
-      "source": "Reuters",
-      "category": "INFLATION",
-      "currency": "USD",
-      "dir": "BULLISH",
-      "impact": "MEDIUM",
-      "publishedAt": "2026-12-16T20:22:45Z",
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Lower gasoline prices curb US retail sales, but consumer spending remains resilient. Lower gasoline prices curb US retail sales, but consumer spending remains resilient Reuters Market participants are evaluating the implications for the USD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
-      "keyTakeaways": [
-        "Headline Development (Reuters): Lower gasoline prices curb US retail sales, but consumer spending remains resilient.",
-        "Policy & Yield Channel (USD): Directly influences market pricing for the USD central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (USD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 USD crosses."
-      ],
-      "fullArticleText": "Lower gasoline prices curb US retail sales, but consumer spending remains resilient Reuters",
-      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOQUV1UlhjSkVJem13WHpjY0JNY1VhR2RqaUw3RmNYT1lwVDRrSlpSaDNCV3k4c1ZwUVo4elhxaUN3eHh0azdDZnh4dFBicGY5Y0RlU3Jua1dVRl9xLTgwWXNBazBWUzBBWGZqWFk3ejVBMHB6am9BcWJwYXVHY29GS0lJVmNJZ3FEcVhCSjQyZjJCdw?oc=5"
-    },
-    {
       "title": "Indonesia central bank surprises with rate hike to defend 'too cheap' rupiah",
       "source": "Reuters",
       "category": "CENTRAL BANKS",
@@ -4420,29 +4443,6 @@
       ],
       "fullArticleText": "Chile Central Bank Raises Rates, Then Forecasts GDP Contraction Bloomberg.com",
       "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNZ1lveWJ2VnhwMTBNYkRPVW9PSUdIX215WUxhRy1takIwUElYUnBQTEo1UVdkcUdqZ1hmMU9OdURMOXFObzhLTTBNbllBX2pHdTBSU2VhZmFoSl9YZzdqMnQzUTdvRTRhT05qbGdOYUh0c2NxY05KbjF5MWZqbDBKRVZvQl96Y2JtYURoTzNEbzhaZWk1bGFpWEx6YkJETDBvbmFUNVRfeVZIS19jU0VZ?oc=5"
-    },
-    {
-      "title": "The US Housing Recession Takes Hold Amid High Mortgage Rates and Uncertainty",
-      "source": "Bloomberg.com",
-      "category": "GROWTH",
-      "currency": "EUR",
-      "dir": "BEARISH",
-      "impact": "HIGH",
-      "publishedAt": "2026-12-16T15:31:09Z",
-      "currencyImpacts": [
-        {
-          "code": "EUR",
-          "dir": "BEARISH"
-        }
-      ],
-      "summaryEn": "The US Housing Recession Takes Hold Amid High Mortgage Rates and Uncertainty. The US Housing Recession Takes Hold Amid High Mortgage Rates and Uncertainty Bloomberg.com Market participants are evaluating the implications for the EUR interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
-      "keyTakeaways": [
-        "Headline Development (Bloomberg.com): The US Housing Recession Takes Hold Amid High Mortgage Rates and Uncertainty.",
-        "Policy & Yield Channel (EUR): Directly influences market pricing for the EUR central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (EUR • BEARISH): Shifts institutional capital flows and short-term directional bias across major G8 EUR crosses."
-      ],
-      "fullArticleText": "The US Housing Recession Takes Hold Amid High Mortgage Rates and Uncertainty Bloomberg.com",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPVWNPaktYNGZWNlVLaFRDN3pUc0xkMkRqUkdTdko5Vm5uRm5zV3ViQnY0bW0tcUdqdjJNQkk3TzZNalhIQXVNS0ZtRjV2TlpCLWNXbnBPYm0wZ0N4V3NtYWVmR0xzZXJCVEM4clNhZlh6SV9CcXhDYXFUMW5zczRab3FyS3IzT0hIWTNvLUhhVFU2QlN5amVzWmxKTHQ5YW9YSGVJckt1ZEhOZjZjRFQzRmFvcU0yZw?oc=5"
     },
     {
       "title": "Gold slips below $3,650 as hawkish Fed outlook fuels US Dollar rally",
@@ -4860,7 +4860,7 @@
     },
     {
       "title": "Stock Gains Are Evaporating as Concerns Mount on Economic Growth",
-      "source": "Bloomberg.com",
+      "source": "Bloomberg",
       "category": "GROWTH",
       "currency": "EUR",
       "dir": "BULLISH",
@@ -4872,37 +4872,14 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Stock Gains Are Evaporating as Concerns Mount on Economic Growth. Stock Gains Are Evaporating as Concerns Mount on Economic Growth Bloomberg.com Market participants are evaluating the implications for the EUR interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "Stock Gains Are Evaporating as Concerns Mount on Economic Growth. Stock Gains Are Evaporating as Concerns Mount on Economic Growth Bloomberg Market participants are evaluating the implications for the EUR interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
-        "Headline Development (Bloomberg.com): Stock Gains Are Evaporating as Concerns Mount on Economic Growth.",
+        "Headline Development (Bloomberg): Stock Gains Are Evaporating as Concerns Mount on Economic Growth.",
         "Policy & Yield Channel (EUR): Directly influences market pricing for the EUR central bank rate path and front-end sovereign bond yields.",
         "FX Positioning (EUR • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 EUR crosses."
       ],
-      "fullArticleText": "Stock Gains Are Evaporating as Concerns Mount on Economic Growth Bloomberg.com",
+      "fullArticleText": "Stock Gains Are Evaporating as Concerns Mount on Economic Growth Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNdEdhZHJZbXdkWnBHQVhxYmtxdk1vLWdVWm1NMzhQdkNsZmFiMHN3ZUlxTmtkVWJvbDE2LVJYbzJ4QzZKbUVuTzFic19IT1dQNE0tb28zVWk4YUZYMTJxTHFxZ29CbTdTY2ZxbHp3X0tKT05LOFFncHpZeHptbDJJMGwwZ2Q1aDM2NWEtNy1vUl9adnVJMV85U1RQVUxZYndPRGNPQkdyZGJMaTROdUYzWEk0RHdZZDFmd1E?oc=5"
-    },
-    {
-      "title": "US stocks rally, powered by tech shares",
-      "source": "Reuters",
-      "category": "CENTRAL BANKS",
-      "currency": "USD",
-      "dir": "BULLISH",
-      "impact": "MEDIUM",
-      "publishedAt": "2026-12-16T11:03:00Z",
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "US stocks rally, powered by tech shares. US stocks rally, powered by tech shares Reuters Market participants are evaluating the implications for the USD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
-      "keyTakeaways": [
-        "Headline Development (Reuters): US stocks rally, powered by tech shares.",
-        "Policy & Yield Channel (USD): Directly influences market pricing for the USD central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (USD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 USD crosses."
-      ],
-      "fullArticleText": "US stocks rally, powered by tech shares Reuters",
-      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxObWJZSE1KUmZuVF9nclFsaDZkZHFESThiVjg5VXBseHIyVmVSTlFUd1ZSRHZ1V0RZaTYzRzFyYldxMEJiX1NjZE9RRXk3SFY3YmE4MUwtSGZfdVk5TmYxaG1qQ0VFNEJ4Y3FjMDlNNnRGNExFT1pFQWRqYkR1dGJZVVBMUl9ja3NyOVBvTy1IYVUzdVlFLVd0aA?oc=5"
     },
     {
       "title": "Pound tests fresh 20-month lows after soft business activity data",
@@ -4949,6 +4926,29 @@
       ],
       "fullArticleText": "PMIs disappoint FXStreet",
       "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE85VEZxWjhUMzJTcm82UnhnelNad1lGNmxXNVVvNkdJaWlrYnJQcGZVeVVvV1ZUZGU5MTlSRXlZQ2kwMG5LblNreFlMdGdwQl92c09pX1BVcUE1Rl9FQlJwcGxOUk8tNkJOTlEwMUJJMA?oc=5"
+    },
+    {
+      "title": "Affluent Cash Maxxers Chase Savings-Account Rates Instead of Stocks",
+      "source": "Bloomberg",
+      "category": "CENTRAL BANKS",
+      "currency": "USD",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "2026-12-16T10:30:10Z",
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Affluent Cash Maxxers Chase Savings-Account Rates Instead of Stocks. Affluent Cash Maxxers Chase Savings-Account Rates Instead of Stocks Bloomberg Market participants are evaluating the implications for the USD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Headline Development (Bloomberg): Affluent Cash Maxxers Chase Savings-Account Rates Instead of Stocks.",
+        "Policy & Yield Channel (USD): Directly influences market pricing for the USD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (USD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 USD crosses."
+      ],
+      "fullArticleText": "Affluent Cash Maxxers Chase Savings-Account Rates Instead of Stocks Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQT0E0MlZTN1hUMDVHYXdtdmJXemtaREdxMDBvRXo0a01yWHloX3ZIclNZUVNpdDFya3Fwa1V6X2VKZGFlbzktQlhqeXl1YU5pbXlMTDM2SzFINXBqcjhZTTlpY1p5VFM1cmplVXRzM1VtWkV0M2g0VW4wY0RuTWZyQ1YyVTJ1VkxFcXZQQlNOUTRMY3ZzZFF2cUZWSHptTHZDZGllTXZnNFh3X2RBZVdvVkdmOTU3c1lGQTkwNWxR?oc=5"
     },
     {
       "title": "Euro: Hawkish ECB could trigger recovery against US Dollar - ABN AMRO",
@@ -5411,29 +5411,6 @@
       "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNdkJkZkZPRTZTMnZKdXB2TGtLRUMxZ01meHEycElxdC12RTFRT3Yxb0IybHZZZ0wtQW8tUnhyNVY5RWNRY1R4ak9nOUFvSFRDalZJbEVfQkZXVFRuVEFtbFhWTXBHVjh3aXlaME5pXzVjYldYOEhfRnEtXzU5enAwbHBDMGJ0bXFidlEycFBOOVdXV29zdl93YUJsRTJOUi1IemI3dWNuUUtzMGs3a2dzSQ?oc=5"
     },
     {
-      "title": "Gold price in India: Rates on December 16",
-      "source": "FXStreet",
-      "category": "CENTRAL BANKS",
-      "currency": "EUR",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "2026-12-16T04:35:12Z",
-      "currencyImpacts": [
-        {
-          "code": "EUR",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Gold price in India: Rates on December 16. Gold price in India: Rates on December 16 FXStreet Market participants are evaluating the implications for the EUR interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
-      "keyTakeaways": [
-        "Headline Development (FXStreet): Gold price in India: Rates on December 16.",
-        "Policy & Yield Channel (EUR): Directly influences market pricing for the EUR central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (EUR • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 EUR crosses."
-      ],
-      "fullArticleText": "Gold price in India: Rates on December 16 FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOZDVMWWpocmpFVHRnZGJZTGsyMF82dmtleGI0RW11V19MTkdFSDBpdmk5V0xFanpkbUh0cmJ3MkxLSi1pcUJ6blc0ZnhlS0tXdS13aS1xNTV1amNkX1BRU1RuZ3RDQ1JjRGFNR0hWU1lMdDA5YUxjNDRQZVkxNF9oMmZvQ1kyVERoanlxYmtUb01SRDBoaWRWQUlVMS1FSXhUSTVMX1hn?oc=5"
-    },
-    {
       "title": "WTI rises above $76.00 as Strait of Hormuz flows improve, Gulf producers cut prices",
       "source": "FXStreet",
       "category": "INFLATION",
@@ -5846,6 +5823,29 @@
       ],
       "fullArticleText": "Gold rebounds above $3,700 despite Fed hike bets FXStreet",
       "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNWEhzbFFjdmJaZmVjaFJjdldIS1hpcjBTbllfdFhubHFXTHR5WGhhYVlyTTZvMWFoUUlLMnJGX0g2R0NuWmhzcjJTTWZXVElkSklfSHBMYm9FMlY4US13ZV9lT01QWlZEUW1ieUZMb3l5Xzg0VFJMbjd5czlaNmVwMzRDdW1tdU8xVDkxd2FQU3M4NmFl?oc=5"
+    },
+    {
+      "title": "Japanese Yen weakens again as Tokyo repeats its promise to act",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "JPY",
+      "dir": "BEARISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-15T23:06:53Z",
+      "currencyImpacts": [
+        {
+          "code": "JPY",
+          "dir": "BEARISH"
+        }
+      ],
+      "summaryEn": "Japanese Yen weakens again as Tokyo repeats its promise to act. Japanese Yen weakens again as Tokyo repeats its promise to act FXStreet Market participants are evaluating the implications for the JPY interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Headline Development (FXStreet): Japanese Yen weakens again as Tokyo repeats its promise to act.",
+        "Policy & Yield Channel (JPY): Directly influences market pricing for the JPY central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (JPY • BEARISH): Shifts institutional capital flows and short-term directional bias across major G8 JPY crosses."
+      ],
+      "fullArticleText": "Japanese Yen weakens again as Tokyo repeats its promise to act FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNZFB0VG13Rm54SHRGYjhkTUJnWUlwYTVlZy1lc3ZIRjR5TnZnOEZscjhKRjI1UTFoVW5kVHNUajUwa3dFNDYtcTFpZ2o2bDRxUkcwdzRBbE5rY3FzS1V2dEQ3ZzhoZ01TWVhOSWhpZTBLMGl2blZlWUlKZ0hhQ1JlVFJlc3BLbjZxYVdveUJRMWc1MkFXVHJrOWtELXU1Nmh5TUg4RDlsZ2I?oc=5"
     },
     {
       "title": "Pound sets a new low on doubtful pay data ahead of the BoE",
@@ -7001,21 +7001,21 @@
       "title": "Federal Reserve: Two more hikes expected despite equity selloff - TD Securities",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
-      "currency": "CHF",
+      "currency": "EUR",
       "dir": "BULLISH",
       "impact": "MEDIUM",
       "publishedAt": "2026-12-15T09:17:26Z",
       "currencyImpacts": [
         {
-          "code": "CHF",
+          "code": "EUR",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Federal Reserve: Two more hikes expected despite equity selloff - TD Securities. Federal Reserve: Two more hikes expected despite equity selloff - TD Securities FXStreet Market participants are evaluating the implications for the CHF interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "Federal Reserve: Two more hikes expected despite equity selloff - TD Securities. Federal Reserve: Two more hikes expected despite equity selloff - TD Securities FXStreet Market participants are evaluating the implications for the EUR interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "Headline Development (FXStreet): Federal Reserve: Two more hikes expected despite equity selloff - TD Securities.",
-        "Policy & Yield Channel (CHF): Directly influences market pricing for the CHF central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (CHF • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 CHF crosses."
+        "Policy & Yield Channel (EUR): Directly influences market pricing for the EUR central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (EUR • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 EUR crosses."
       ],
       "fullArticleText": "Federal Reserve: Two more hikes expected despite equity selloff - TD Securities FXStreet",
       "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNUnkyeTdyVWNhcUhKWUYwQ3pvMjVvUUVab1lEU18tSEhhakE2MTlLcDlNbFpwV3NZbEMxRlhOU3lxU3BCRm1Gckd5amsxNnhUNUc3dXcyNEZYY2xzTExpZlI5OGdJZjdoaGNTM2w4WWtRcUZMaWc4NEF3d096WVNCQm1sVlpsUXVoRC1TSE9pMVNaRi1vTGVaZll3VWtjX0hUaHFUQTdVSWhHR1ZJVkUtakZnSnpWYUhYYWlJ?oc=5"
@@ -7228,8 +7228,31 @@
       "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOaWhMLWVGTGFEU09zUlAySjYzUkpiSHpEY2dVLXVRRHN6Y18xVjVRZFdHZU9XU1hEOU1EQXREX3pybWh0Zk1ON0F3WVVEc0I5TVExTVMxUG5XVDFLempZcVlJS1FpNnYwc1RhSDNQNDhvRV9aMFl1MW4zbHpnNUZIUHBMOXI1aWJEcWZXaFlvajBPNl9NYV8yNE1rUDVxZXZhek9CRTNLNUpmeEtiSWZlWmNUc3VzV1Jub2VQV2Y1WjM1dzl4bUNN?oc=5"
     },
     {
+      "title": "India, US agree to trade deal, targeting $500 billion in trade by 2030",
+      "source": "Reuters",
+      "category": "CENTRAL BANKS",
+      "currency": "EUR",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-15T07:55:47Z",
+      "currencyImpacts": [
+        {
+          "code": "EUR",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "India, US agree to trade deal, targeting $500 billion in trade by 2030. India, US agree to trade deal, targeting $500 billion in trade by 2030 Reuters Market participants are evaluating the implications for the EUR interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Headline Development (Reuters): India, US agree to trade deal, targeting $500 billion in trade by 2030.",
+        "Policy & Yield Channel (EUR): Directly influences market pricing for the EUR central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (EUR • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 EUR crosses."
+      ],
+      "fullArticleText": "India, US agree to trade deal, targeting $500 billion in trade by 2030 Reuters",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOeGZUZmYwbWU2MHpGWC1MWFdpNmtMUkMxV09tNlZjV0FTeFVXZUhDWHZtWmJPZFpEb21yQWg4Rm5VVkdzMnY4ZHVXUUgyQXZHdFRBNEd3VzdzZUhUU0twR0tOMF9Pc1dpUmRIZHZKTEdHY1FVZUNFWFdVdUJoSGI3cmkxUy04NlFnRU9KVEtnMkw3dUFpUUZoMWhPVXZ6WVJZWFY5aVBvdkUxeHpQ?oc=5"
+    },
+    {
       "title": "Copper Falls to One-Year Low on AI Spending Doubts and Fed Hikes",
-      "source": "Bloomberg.com",
+      "source": "Bloomberg",
       "category": "CENTRAL BANKS",
       "currency": "USD",
       "dir": "BEARISH",
@@ -7241,13 +7264,13 @@
           "dir": "BEARISH"
         }
       ],
-      "summaryEn": "Copper Falls to One-Year Low on AI Spending Doubts and Fed Hikes. Copper Falls to One-Year Low on AI Spending Doubts and Fed Hikes Bloomberg.com Market participants are evaluating the implications for the USD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "Copper Falls to One-Year Low on AI Spending Doubts and Fed Hikes. Copper Falls to One-Year Low on AI Spending Doubts and Fed Hikes Bloomberg Market participants are evaluating the implications for the USD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
-        "Headline Development (Bloomberg.com): Copper Falls to One-Year Low on AI Spending Doubts and Fed Hikes.",
+        "Headline Development (Bloomberg): Copper Falls to One-Year Low on AI Spending Doubts and Fed Hikes.",
         "Policy & Yield Channel (USD): Directly influences market pricing for the USD central bank rate path and front-end sovereign bond yields.",
         "FX Positioning (USD • BEARISH): Shifts institutional capital flows and short-term directional bias across major G8 USD crosses."
       ],
-      "fullArticleText": "Copper Falls to One-Year Low on AI Spending Doubts and Fed Hikes Bloomberg.com",
+      "fullArticleText": "Copper Falls to One-Year Low on AI Spending Doubts and Fed Hikes Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNVVJUOHBlZ0QzTi1IVXVfaktod05WUjdSRng2ZEtvek8waUNQUi1lQzl5bHg0OTlNMlRZdDJfODJvZWtERHl5Q0J4Y3R0ck9sR09Gcy1WdWNGQUFxWTlBTVJRWjNsSFJOQmVoRmlNRGhGb1pfeXJWSnlCMEJWaTZDYkJ1S0llT29wTEpHczA3LTNIUEpuVzdoTlgyMnVXWmdqc0ZkTGhZQmI2S0JPd3BnUw?oc=5"
     },
     {
@@ -7321,7 +7344,7 @@
     },
     {
       "title": "State Street Explores Joint Ventures With UBS, Report Says",
-      "source": "Bloomberg.com",
+      "source": "Bloomberg",
       "category": "CENTRAL BANKS",
       "currency": "EUR",
       "dir": "BULLISH",
@@ -7333,13 +7356,13 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "State Street Explores Joint Ventures With UBS, Report Says. State Street Explores Joint Ventures With UBS, Report Says Bloomberg.com Market participants are evaluating the implications for the EUR interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "State Street Explores Joint Ventures With UBS, Report Says. State Street Explores Joint Ventures With UBS, Report Says Bloomberg Market participants are evaluating the implications for the EUR interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
-        "Headline Development (Bloomberg.com): State Street Explores Joint Ventures With UBS, Report Says.",
+        "Headline Development (Bloomberg): State Street Explores Joint Ventures With UBS, Report Says.",
         "Policy & Yield Channel (EUR): Directly influences market pricing for the EUR central bank rate path and front-end sovereign bond yields.",
         "FX Positioning (EUR • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 EUR crosses."
       ],
-      "fullArticleText": "State Street Explores Joint Ventures With UBS, Report Says Bloomberg.com",
+      "fullArticleText": "State Street Explores Joint Ventures With UBS, Report Says Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPMUo5NzZROVU3UXFLeG5NMWlwRVBTamdPcUhzM2o5Tk5ybV9RbGU5R1VNcnVWc093bDhfc0tvVWpPRUc3VTRjbDNDWXFQZmN4NFJBSUJSSlBnQ3RQM0p0T1lwdzhQSDZxOTdJUlR5cnRkOGl2a2ZfT2ZhaGttVWlfYmM5OC1lZU05TDNWV1ZZMV9xLWliYzJ1ZzJHUk9OWFM5MkgtWmZ4aXpuN2M?oc=5"
     },
     {
@@ -7504,6 +7527,29 @@
       "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQMGZiOXEyMG5qR2FpRC1tbHEyNFd5LVBLamY5WEdGNzdGV0RBa3pncFVDVkZrUEpKQ040RGhNaFNzSklCVTlySVhlVmdYbmhrNzgxSndtVW9zTDZwVjcwQTVTbWJjUTRyWW1xdXZ3a0Nla1FfSWdZdEJNVW1SUjBxZ1c0b0JPRHhoaW9ZLTlHVVVZV1pFSEZqeXJZcGZuckxuT29VNEoxRXNfeUh1M2k4OXhpUFk?oc=5"
     },
     {
+      "title": "EUR/JPY Price Forecast: Declines below 174.00 as bearish bias persists below 100-day SMA",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "JPY",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-15T05:15:07Z",
+      "currencyImpacts": [
+        {
+          "code": "JPY",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "EUR/JPY Price Forecast: Declines below 174.00 as bearish bias persists below 100-day SMA. EUR/JPY Price Forecast: Declines below 174.00 as bearish bias persists below 100-day SMA FXStreet Market participants are evaluating the implications for the JPY interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Headline Development (FXStreet): EUR/JPY Price Forecast: Declines below 174.00 as bearish bias persists below 100-day SMA.",
+        "Policy & Yield Channel (JPY): Directly influences market pricing for the JPY central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (JPY • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 JPY crosses."
+      ],
+      "fullArticleText": "EUR/JPY Price Forecast: Declines below 174.00 as bearish bias persists below 100-day SMA FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPRGZ1QWdhamNfQ0F5OE9SZGloenJCUnNxUFI2MFVHczM2bE5MSU1IcXNaSEdwTU5xZmppUDhkaGhhM2NpS1A1dmFzYlpRak1aR1A2MGIxSzBhZ0kyakwyc1gzUXgwS1EwZTZ3cUhuVFVLbldJeVBLTnRLXzNYVVdNa3o3X2YyT3BwcVZzM0g4dk52ZklMUUloT0xjYkdrNi1qZjh6dzdKaGptT0dmZFpBSi1BRmpJNDlMZXJ4MGtaX2Nxc0xEa29aYg?oc=5"
+    },
+    {
       "title": "Canadian Dollar remains near 21-month lows against US Dollar despite rising oil prices",
       "source": "FXStreet",
       "category": "GEOPOLITICS",
@@ -7645,21 +7691,21 @@
       "title": "Japanese Yen softens ahead of US PPI data, intervention risks grow",
       "source": "FXStreet",
       "category": "INFLATION",
-      "currency": "CAD",
+      "currency": "JPY",
       "dir": "BULLISH",
       "impact": "MEDIUM",
       "publishedAt": "2026-12-15T02:32:46Z",
       "currencyImpacts": [
         {
-          "code": "CAD",
+          "code": "JPY",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Japanese Yen softens ahead of US PPI data, intervention risks grow. Japanese Yen softens ahead of US PPI data, intervention risks grow FXStreet Market participants are evaluating the implications for the CAD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "Japanese Yen softens ahead of US PPI data, intervention risks grow. Japanese Yen softens ahead of US PPI data, intervention risks grow FXStreet Market participants are evaluating the implications for the JPY interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "Headline Development (FXStreet): Japanese Yen softens ahead of US PPI data, intervention risks grow.",
-        "Policy & Yield Channel (CAD): Directly influences market pricing for the CAD central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (CAD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 CAD crosses."
+        "Policy & Yield Channel (JPY): Directly influences market pricing for the JPY central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (JPY • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 JPY crosses."
       ],
       "fullArticleText": "Japanese Yen softens ahead of US PPI data, intervention risks grow FXStreet",
       "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNbW9LXzd1QmxtYTVwaEdfaUl2LW1jWTdlR3RUdVFfQm1Bb1R2ckhwQzJpWDI0TDRyTHdBZ01LVVdoR1JvTG16TnBfSFlCQmIydDZndk5NTG8xd2VIVWhxWUptdHB0ejR2azdpLXhiTnJTVWlCMnMtcEs1RTUxOU5aSXgxSWVETURoVDBraW9TUzFZcU11NENYTUk5aTlqdmhxaW5iU2kwMV9TcGI3?oc=5"
@@ -7944,21 +7990,21 @@
       "title": "The Japanese Yen is at a five-month low and Tokyo has noticed",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
-      "currency": "CAD",
+      "currency": "JPY",
       "dir": "BULLISH",
       "impact": "MEDIUM",
       "publishedAt": "2026-12-14T22:45:00Z",
       "currencyImpacts": [
         {
-          "code": "CAD",
+          "code": "JPY",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "The Japanese Yen is at a five-month low and Tokyo has noticed. The Japanese Yen is at a five-month low and Tokyo has noticed FXStreet Market participants are evaluating the implications for the CAD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "The Japanese Yen is at a five-month low and Tokyo has noticed. The Japanese Yen is at a five-month low and Tokyo has noticed FXStreet Market participants are evaluating the implications for the JPY interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "Headline Development (FXStreet): The Japanese Yen is at a five-month low and Tokyo has noticed.",
-        "Policy & Yield Channel (CAD): Directly influences market pricing for the CAD central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (CAD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 CAD crosses."
+        "Policy & Yield Channel (JPY): Directly influences market pricing for the JPY central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (JPY • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 JPY crosses."
       ],
       "fullArticleText": "The Japanese Yen is at a five-month low and Tokyo has noticed FXStreet",
       "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNLTV4MFNkcll3aU9KTjVWZXE3R1NKdGc2ZXVlOUZFbkNCelRZN3NnZU5KRHdla0FtTE1yc0FWZDNoZUJyUUVfZW8zLUFZMTF6N2VBN1NKY2VUa1ZuN0Q5cE5oUzVyOVdBSmo1N05DTGtTQTd4aUpSNGZfVzBJWnBTZU5Rdm90UGNkQ1ZQaG9HUEUycVIxVWFwSTE2RW9HS25fRFBWSGlJSQ?oc=5"
@@ -8401,31 +8447,8 @@
       "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQWWJaTzg4cDZ2akJMYTEwQm9pVVVGb21iaXBYQ2dtUDF0RWR3RzNKcWQzQmoxcnR4UVRIS1pPcHVNeTItbnN2c1BLZnMtQ0Q3bUVMZjM3akM2LWJjb3RNT0l4dEFDWWZvSVZpYWFHZVUzT1ZVbmlDNXdVOVR2c2tjeGVYLS1BeHZUTWxrYWprcHlOOFZMT3dHOXloYXE4OFdkNkxF?oc=5"
     },
     {
-      "title": "French regulator fines conservative channel CNews over Ukraine war coverage",
-      "source": "Reuters",
-      "category": "GEOPOLITICS",
-      "currency": "EUR",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "2026-12-14T17:45:46Z",
-      "currencyImpacts": [
-        {
-          "code": "EUR",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "French regulator fines conservative channel CNews over Ukraine war coverage. French regulator fines conservative channel CNews over Ukraine war coverage Reuters Market participants are evaluating the implications for the EUR interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
-      "keyTakeaways": [
-        "Headline Development (Reuters): French regulator fines conservative channel CNews over Ukraine war coverage.",
-        "Policy & Yield Channel (EUR): Directly influences market pricing for the EUR central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (EUR • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 EUR crosses."
-      ],
-      "fullArticleText": "French regulator fines conservative channel CNews over Ukraine war coverage Reuters",
-      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPUVBueEN6SjlNRG4wcldXVFBwTVR5bURPSVV3cGhHQVowbnhuTXlfZU5TRHhYajIweDBRRF9nOER1ZUNxVlBucDZIbTUyekxiUzJPNkhpcF9IVWYxSjE2OExqc1R0M2dxbUF0c0IxQ25udnZGZzhmal9yc0ZrS2tyblBwUWJNOUpoRmlMS0U4WDFhY0gybldvUzlUM01XaDdLMDVrRkdfdE1HQ2p4aFF5QWRIaFQxVUF0dWhDdE9YazFhTDN2R3B2bWxlVXZkZkU?oc=5"
-    },
-    {
       "title": "ECB Picks Bird-and-River Design for New Euro-Area Banknotes",
-      "source": "Bloomberg.com",
+      "source": "Bloomberg",
       "category": "CENTRAL BANKS",
       "currency": "EUR",
       "dir": "BULLISH",
@@ -8437,14 +8460,37 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "ECB Picks Bird-and-River Design for New Euro-Area Banknotes. ECB Picks Bird-and-River Design for New Euro-Area Banknotes Bloomberg.com Market participants are evaluating the implications for the EUR interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "ECB Picks Bird-and-River Design for New Euro-Area Banknotes. ECB Picks Bird-and-River Design for New Euro-Area Banknotes Bloomberg Market participants are evaluating the implications for the EUR interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
-        "Headline Development (Bloomberg.com): ECB Picks Bird-and-River Design for New Euro-Area Banknotes.",
+        "Headline Development (Bloomberg): ECB Picks Bird-and-River Design for New Euro-Area Banknotes.",
         "Policy & Yield Channel (EUR): Directly influences market pricing for the EUR central bank rate path and front-end sovereign bond yields.",
         "FX Positioning (EUR • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 EUR crosses."
       ],
-      "fullArticleText": "ECB Picks Bird-and-River Design for New Euro-Area Banknotes Bloomberg.com",
+      "fullArticleText": "ECB Picks Bird-and-River Design for New Euro-Area Banknotes Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQaTBVWGFKWGN0X0ZzckVJUk15VXd0UkprX1BNT1JheldwakU2Sm9KUzU2RjkxVExReHhCSy1XMGdHekc4MmtzbXQxWlpqb1ZRSGpOYktVdkk5dkNlUEZYaEljbHREMU95Y0V0SnRRTUx6N1h1SWlzMHBqdW5LMUE0NDlCbHdrU0szLURVUkl4QWZUdkx5aWVGRlh5Sl9wMU0wVXluYll1dUZ2Nk51ZEww?oc=5"
+    },
+    {
+      "title": "Gold remains under pressure as US Dollar hits fresh 21-month high",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "EUR",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-14T16:00:11Z",
+      "currencyImpacts": [
+        {
+          "code": "EUR",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Gold remains under pressure as US Dollar hits fresh 21-month high. Gold remains under pressure as US Dollar hits fresh 21-month high FXStreet Market participants are evaluating the implications for the EUR interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Headline Development (FXStreet): Gold remains under pressure as US Dollar hits fresh 21-month high.",
+        "Policy & Yield Channel (EUR): Directly influences market pricing for the EUR central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (EUR • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 EUR crosses."
+      ],
+      "fullArticleText": "Gold remains under pressure as US Dollar hits fresh 21-month high FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQM1hNZVZtMVRDUVdGZ1A3QmN5LTNTdktMc0dEc2dQQlZ0TUlSb2YtT2RVemxSa3VZVEdzQzBjUmc2dFhiQ0FRR2dlc3BlSE5LTzNhR245UHFwXy0wbldfZVlrV05lOS1HbXZBSHFGZzdERWFrSHFwZW9rUFdURTAxSXdiVGMtS1R2N1NYOWFNUklaSE5oNUUxWUZFRkNvejJlbFdMX1ZCOGZNalp0N0J2S2tWZWFTY2NV?oc=5"
     },
     {
       "title": "Canadian Dollar Faces Further Weakness After Cooling Inflation",
@@ -9022,6 +9068,29 @@
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPRmRsQ1NzYXVEdFJXcVBIZjFRZXZuWGlLY0JiaGhpWHVSZUlWb0hUTy10WGEwTGx5RUxSeXJRQzRLbTNlLS00WkE4MGQ2bFFRczhBT3ZlblVoYjZxbmpXcGlsTjZ2ckdiMkdBYU1MUElMbS0xRFd3clVCUWE2OUNMbFNRQzdXUVZ4cVJhSTRtdTZ6dWVveFRpS0VwSVg1RTNmUkpTMEpNYVE3NUd6UUZpNGl6dw?oc=5"
     },
     {
+      "title": "GBP/USD Price Forecast: Slides to fresh eight-month low below 1.2900",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "CAD",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-14T11:35:03Z",
+      "currencyImpacts": [
+        {
+          "code": "CAD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "GBP/USD Price Forecast: Slides to fresh eight-month low below 1.2900. GBP/USD Price Forecast: Slides to fresh eight-month low below 1.2900 FXStreet Market participants are evaluating the implications for the CAD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Headline Development (FXStreet): GBP/USD Price Forecast: Slides to fresh eight-month low below 1.2900.",
+        "Policy & Yield Channel (CAD): Directly influences market pricing for the CAD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (CAD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 CAD crosses."
+      ],
+      "fullArticleText": "GBP/USD Price Forecast: Slides to fresh eight-month low below 1.2900 FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQaHQ0czFpdkhVNmUyekxydFE3ZFV3LWhsQVNVUlFiRklsMDZDaFd2MDE1WW5iV042TUdQX01SRFJHZzJyMzd2dDZKcjlJZjRtR0Q1U2lpS20zeEgza3VIVE4tbFdhYlg3dm1IM2taaUFKWmxuLThObHY3SmluN2d5aWEyRjBDZEJpMVBEWmhTdjFObE4wTGhyZ0VsMmFiZ1FMSHVpRHRCVUZEc0pzVkE?oc=5"
+    },
+    {
       "title": "Pound Sterling Price News and Forecast: GBP/USD slides to fresh eight-month low below 1.2900",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
@@ -9094,24 +9163,47 @@
       "title": "Fed resumes bill purchases as more central banks prepare to hike",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
-      "currency": "CHF",
+      "currency": "JPY",
       "dir": "BULLISH",
       "impact": "MEDIUM",
       "publishedAt": "2026-12-14T10:35:44Z",
       "currencyImpacts": [
         {
-          "code": "CHF",
+          "code": "JPY",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Fed resumes bill purchases as more central banks prepare to hike. Fed resumes bill purchases as more central banks prepare to hike FXStreet Market participants are evaluating the implications for the CHF interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "Fed resumes bill purchases as more central banks prepare to hike. Fed resumes bill purchases as more central banks prepare to hike FXStreet Market participants are evaluating the implications for the JPY interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "Headline Development (FXStreet): Fed resumes bill purchases as more central banks prepare to hike.",
-        "Policy & Yield Channel (CHF): Directly influences market pricing for the CHF central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (CHF • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 CHF crosses."
+        "Policy & Yield Channel (JPY): Directly influences market pricing for the JPY central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (JPY • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 JPY crosses."
       ],
       "fullArticleText": "Fed resumes bill purchases as more central banks prepare to hike FXStreet",
       "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNTGVsWmpYYUdWeFZHenRTWE9odmMwbVJqT2NabERJZlVxSVpZU0xOUlFKbGFWbmlhd2FCamZQN3o2T25NcXEtUERxQVpqZFR4VnhHRU5vWUozd0xhUkhMVGx3LVFxZXFjeGxxUk1OWG9fZFJaU0dxNHlHd3J0Q0FyWTBmTVhKQVU0Q21KX29yUnJSNmduVElhZjV0cm14UW42aUwzQXhwMmM3ekFUMWl0Vg?oc=5"
+    },
+    {
+      "title": "Euro approaches 20-month lows near 1.0750 with a ECB rate hike priced in",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "EUR",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "2026-12-14T09:42:57Z",
+      "currencyImpacts": [
+        {
+          "code": "EUR",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Euro approaches 20-month lows near 1.0750 with a ECB rate hike priced in. Euro approaches 20-month lows near 1.0750 with a ECB rate hike priced in FXStreet Market participants are evaluating the implications for the EUR interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Headline Development (FXStreet): Euro approaches 20-month lows near 1.0750 with a ECB rate hike priced in.",
+        "Policy & Yield Channel (EUR): Directly influences market pricing for the EUR central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (EUR • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 EUR crosses."
+      ],
+      "fullArticleText": "Euro approaches 20-month lows near 1.0750 with a ECB rate hike priced in FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNMWVBMjluYXI2ZmV0T2g0M2xKcXhhUU1LczJ5WVhocUJHeE85SENZWFRUNHAwMFM4Z3ZudldwbGhOdEhyM1g0OFFSS2NPUm5IVHlTQXAyVU95cWxobnVIN2FsbENGZmpXSkVsaDBqYTFzQWtsN09DUVdKQnptV2o5TDhfRkpLMV9kUU9HdFd3TjJ4SHNIb2xpZm5pTVQxX3haLTZZSzUzb25MY05UZUI2NlBmWHM?oc=5"
     },
     {
       "title": "Treasury yields slide as equities fall again to start the week",
@@ -9600,21 +9692,21 @@
       "title": "EUR/JPY Price Forecast: Gains ground above 174.00, but stays bearish below 100-day SMA",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
-      "currency": "NZD",
+      "currency": "JPY",
       "dir": "BULLISH",
       "impact": "MEDIUM",
       "publishedAt": "2026-12-14T04:33:09Z",
       "currencyImpacts": [
         {
-          "code": "NZD",
+          "code": "JPY",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "EUR/JPY Price Forecast: Gains ground above 174.00, but stays bearish below 100-day SMA. EUR/JPY Price Forecast: Gains ground above 174.00, but stays bearish below 100-day SMA FXStreet Market participants are evaluating the implications for the NZD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "EUR/JPY Price Forecast: Gains ground above 174.00, but stays bearish below 100-day SMA. EUR/JPY Price Forecast: Gains ground above 174.00, but stays bearish below 100-day SMA FXStreet Market participants are evaluating the implications for the JPY interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "Headline Development (FXStreet): EUR/JPY Price Forecast: Gains ground above 174.00, but stays bearish below 100-day SMA.",
-        "Policy & Yield Channel (NZD): Directly influences market pricing for the NZD central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (NZD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 NZD crosses."
+        "Policy & Yield Channel (JPY): Directly influences market pricing for the JPY central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (JPY • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 JPY crosses."
       ],
       "fullArticleText": "EUR/JPY Price Forecast: Gains ground above 174.00, but stays bearish below 100-day SMA FXStreet",
       "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOaXNxZTZqbGtsNEpITGVXdWx6b3VfVFNmU1h3MHA3NU9ld194MHFKRGlCeEQzTGR0djdKaEJWWFdhdXJobGpBRWpMSC1GNEJxMkZYU0picjRIUGRDX0M2RW85LXBYUmRnRnlDYTZaSm1CTzN3UmVtc3Z2MXBzTXVjMUJibHN5eFFWbjZWUExwU3ZqbmpxM3hpbmtxa2JUSFk0ZGJfbFZSd1YyR3FLTUJSdjA1NDdEaHdtNDZtWUc5anFEcnFf?oc=5"
@@ -44056,14 +44148,32 @@
           "pillar": "INFLATION",
           "impact": "HIGH",
           "isMain": true,
-          "title": "Core PPI MoM",
-          "actual": "0.80%",
-          "forecast": "0.30%",
-          "previous": "0.20%",
+          "title": "Producer Price Index (PPI) MoM",
+          "actual": "159.78",
+          "forecast": "—",
+          "previous": "157.66",
           "lastReleaseDate": "Thu, Oct 15",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
+            {
+              "date": "Thu, Oct 15",
+              "actual": "159.78",
+              "forecast": "—",
+              "previous": "157.66"
+            },
+            {
+              "date": "Thu, Oct 15",
+              "actual": "200.47",
+              "forecast": "—",
+              "previous": "199.85"
+            },
+            {
+              "date": "Thu, Oct 15",
+              "actual": "5.10%",
+              "forecast": "—",
+              "previous": "4.80%"
+            },
             {
               "date": "Thu, Oct 15",
               "actual": "0.80%",
@@ -44072,21 +44182,113 @@
             },
             {
               "date": "Thu, Oct 15",
-              "actual": "5.10%",
-              "forecast": "4.40%",
-              "previous": "4.70%"
+              "actual": "6.30%",
+              "forecast": "5.30%",
+              "previous": "5.50%"
             },
             {
-              "date": "Thu, Sep 10",
-              "actual": "0.20%",
-              "forecast": "0.30%",
+              "date": "Thu, Oct 15",
+              "actual": "1.40%",
+              "forecast": "0.50%",
+              "previous": "0.40%"
+            },
+            {
+              "date": "Thu, Oct 15",
+              "actual": "0.50%",
+              "forecast": "—",
               "previous": "0.30%"
             },
             {
               "date": "Thu, Sep 10",
-              "actual": "4.70%",
-              "forecast": "4.60%",
-              "previous": "4.40%"
+              "actual": "157.41",
+              "forecast": "—",
+              "previous": "156.78"
+            },
+            {
+              "date": "Thu, Sep 10",
+              "actual": "199.85",
+              "forecast": "—",
+              "previous": "199.12"
+            },
+            {
+              "date": "Thu, Sep 10",
+              "actual": "4.80%",
+              "forecast": "—",
+              "previous": "4.80%"
+            }
+          ]
+        },
+        {
+          "pillar": "INFLATION",
+          "impact": "HIGH",
+          "isMain": true,
+          "title": "Core PPI MoM",
+          "actual": "159.78",
+          "forecast": "—",
+          "previous": "157.66",
+          "lastReleaseDate": "Thu, Oct 15",
+          "nextReleaseDate": "Upcoming Cycle",
+          "source": "TradingView Live + 10M History",
+          "history": [
+            {
+              "date": "Thu, Oct 15",
+              "actual": "159.78",
+              "forecast": "—",
+              "previous": "157.66"
+            },
+            {
+              "date": "Thu, Oct 15",
+              "actual": "200.47",
+              "forecast": "—",
+              "previous": "199.85"
+            },
+            {
+              "date": "Thu, Oct 15",
+              "actual": "5.10%",
+              "forecast": "—",
+              "previous": "4.80%"
+            },
+            {
+              "date": "Thu, Oct 15",
+              "actual": "0.80%",
+              "forecast": "0.30%",
+              "previous": "0.20%"
+            },
+            {
+              "date": "Thu, Oct 15",
+              "actual": "6.30%",
+              "forecast": "5.30%",
+              "previous": "5.50%"
+            },
+            {
+              "date": "Thu, Oct 15",
+              "actual": "1.40%",
+              "forecast": "0.50%",
+              "previous": "0.40%"
+            },
+            {
+              "date": "Thu, Oct 15",
+              "actual": "0.50%",
+              "forecast": "—",
+              "previous": "0.30%"
+            },
+            {
+              "date": "Thu, Sep 10",
+              "actual": "157.41",
+              "forecast": "—",
+              "previous": "156.78"
+            },
+            {
+              "date": "Thu, Sep 10",
+              "actual": "199.85",
+              "forecast": "—",
+              "previous": "199.12"
+            },
+            {
+              "date": "Thu, Sep 10",
+              "actual": "4.80%",
+              "forecast": "—",
+              "previous": "4.80%"
             }
           ]
         },
@@ -44893,19 +45095,13 @@
           "impact": "HIGH",
           "isMain": true,
           "title": "Advance Retail Sales MoM",
-          "actual": "6.56%",
+          "actual": "0.60%",
           "forecast": "—",
-          "previous": "5.72%",
+          "previous": "1.40%",
           "lastReleaseDate": "Thu, Oct 15",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
-            {
-              "date": "Thu, Oct 15",
-              "actual": "6.56%",
-              "forecast": "—",
-              "previous": "5.72%"
-            },
             {
               "date": "Thu, Oct 15",
               "actual": "0.60%",
@@ -44923,74 +45119,6 @@
               "actual": "1.10%",
               "forecast": "0.50%",
               "previous": "1.60%"
-            },
-            {
-              "date": "Wed, Sep 16",
-              "actual": "5.72%",
-              "forecast": "—",
-              "previous": "4.53%"
-            },
-            {
-              "date": "Wed, Sep 16",
-              "actual": "1.40%",
-              "forecast": "—",
-              "previous": "-0.10%"
-            },
-            {
-              "date": "Wed, Sep 16",
-              "actual": "1.50%",
-              "forecast": "0.80%",
-              "previous": "-0.40%"
-            },
-            {
-              "date": "Wed, Sep 16",
-              "actual": "1.60%",
-              "forecast": "0.50%",
-              "previous": "-0.10%"
-            }
-          ]
-        },
-        {
-          "pillar": "GROWTH",
-          "impact": "HIGH",
-          "isMain": true,
-          "title": "Core Retail Sales MoM",
-          "actual": "6.56%",
-          "forecast": "—",
-          "previous": "5.72%",
-          "lastReleaseDate": "Thu, Oct 15",
-          "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
-          "history": [
-            {
-              "date": "Thu, Oct 15",
-              "actual": "6.56%",
-              "forecast": "—",
-              "previous": "5.72%"
-            },
-            {
-              "date": "Thu, Oct 15",
-              "actual": "0.60%",
-              "forecast": "—",
-              "previous": "1.40%"
-            },
-            {
-              "date": "Thu, Oct 15",
-              "actual": "0.80%",
-              "forecast": "0.30%",
-              "previous": "1.50%"
-            },
-            {
-              "date": "Thu, Oct 15",
-              "actual": "1.10%",
-              "forecast": "0.50%",
-              "previous": "1.60%"
-            },
-            {
-              "date": "Wed, Sep 16",
-              "actual": "5.72%",
-              "forecast": "—",
-              "previous": "4.53%"
             },
             {
               "date": "Wed, Sep 16",
@@ -45069,19 +45197,13 @@
           "impact": "MEDIUM",
           "isMain": true,
           "title": "Durable Goods Orders MoM",
-          "actual": "0.90%",
+          "actual": "2.00%",
           "forecast": "—",
-          "previous": "1.50%",
+          "previous": "0.10%",
           "lastReleaseDate": "Tue, Nov 03",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
-            {
-              "date": "Tue, Nov 03",
-              "actual": "0.90%",
-              "forecast": "—",
-              "previous": "1.50%"
-            },
             {
               "date": "Tue, Nov 03",
               "actual": "2.00%",
@@ -45103,8 +45225,8 @@
             {
               "date": "Tue, Oct 27",
               "actual": "0.50%",
-              "forecast": "0.70%",
-              "previous": "1.60%"
+              "forecast": "0.60%",
+              "previous": "0.30%"
             },
             {
               "date": "Tue, Oct 27",
@@ -45120,12 +45242,6 @@
             },
             {
               "date": "Fri, Oct 02",
-              "actual": "1.50%",
-              "forecast": "—",
-              "previous": "0.60%"
-            },
-            {
-              "date": "Fri, Oct 02",
               "actual": "0.10%",
               "forecast": "—",
               "previous": "0.90%"
@@ -45135,6 +45251,18 @@
               "actual": "0.30%",
               "forecast": "—",
               "previous": "0.70%"
+            },
+            {
+              "date": "Fri, Sep 25",
+              "actual": "0.30%",
+              "forecast": "0.60%",
+              "previous": "0.40%"
+            },
+            {
+              "date": "Fri, Sep 25",
+              "actual": "0.00%",
+              "forecast": "-0.40%",
+              "previous": "1.10%"
             }
           ]
         },
@@ -45143,19 +45271,13 @@
           "impact": "MEDIUM",
           "isMain": true,
           "title": "Core Durable Goods Orders MoM",
-          "actual": "0.90%",
+          "actual": "2.00%",
           "forecast": "—",
-          "previous": "1.50%",
+          "previous": "0.10%",
           "lastReleaseDate": "Tue, Nov 03",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
-            {
-              "date": "Tue, Nov 03",
-              "actual": "0.90%",
-              "forecast": "—",
-              "previous": "1.50%"
-            },
             {
               "date": "Tue, Nov 03",
               "actual": "2.00%",
@@ -45177,8 +45299,8 @@
             {
               "date": "Tue, Oct 27",
               "actual": "0.50%",
-              "forecast": "0.70%",
-              "previous": "1.60%"
+              "forecast": "0.60%",
+              "previous": "0.30%"
             },
             {
               "date": "Tue, Oct 27",
@@ -45194,12 +45316,6 @@
             },
             {
               "date": "Fri, Oct 02",
-              "actual": "1.50%",
-              "forecast": "—",
-              "previous": "0.60%"
-            },
-            {
-              "date": "Fri, Oct 02",
               "actual": "0.10%",
               "forecast": "—",
               "previous": "0.90%"
@@ -45209,6 +45325,18 @@
               "actual": "0.30%",
               "forecast": "—",
               "previous": "0.70%"
+            },
+            {
+              "date": "Fri, Sep 25",
+              "actual": "0.30%",
+              "forecast": "0.60%",
+              "previous": "0.40%"
+            },
+            {
+              "date": "Fri, Sep 25",
+              "actual": "0.00%",
+              "forecast": "-0.40%",
+              "previous": "1.10%"
             }
           ]
         },
@@ -45273,6 +45401,88 @@
               "actual": "84.20",
               "forecast": "89.20",
               "previous": "88.60"
+            }
+          ]
+        },
+        {
+          "pillar": "GROWTH",
+          "impact": "MEDIUM",
+          "isMain": true,
+          "title": "Building Permits",
+          "actual": "-0.40%",
+          "forecast": "—",
+          "previous": "-2.10%",
+          "lastReleaseDate": "Tue, Oct 27",
+          "nextReleaseDate": "Upcoming Cycle",
+          "source": "TradingView Live + 10M History",
+          "history": [
+            {
+              "date": "Tue, Oct 27",
+              "actual": "-0.40%",
+              "forecast": "—",
+              "previous": "-2.10%"
+            },
+            {
+              "date": "Tue, Oct 27",
+              "actual": "1.4M",
+              "forecast": "—",
+              "previous": "1.4M"
+            },
+            {
+              "date": "Tue, Oct 20",
+              "actual": "-0.20%",
+              "forecast": "—",
+              "previous": "-2.70%"
+            },
+            {
+              "date": "Tue, Oct 20",
+              "actual": "1.4M",
+              "forecast": "1.4M",
+              "previous": "1.4M"
+            },
+            {
+              "date": "Thu, Sep 24",
+              "actual": "-2.10%",
+              "forecast": "—",
+              "previous": "4.30%"
+            },
+            {
+              "date": "Thu, Sep 24",
+              "actual": "1.4M",
+              "forecast": "—",
+              "previous": "1.4M"
+            },
+            {
+              "date": "Thu, Sep 17",
+              "actual": "-2.70%",
+              "forecast": "—",
+              "previous": "5.00%"
+            },
+            {
+              "date": "Thu, Sep 17",
+              "actual": "1.4M",
+              "forecast": "1.4M",
+              "previous": "1.4M"
+            }
+          ]
+        },
+        {
+          "pillar": "GROWTH",
+          "impact": "MEDIUM",
+          "isMain": true,
+          "title": "Current Account",
+          "actual": "-246.0B",
+          "forecast": "-255.0B",
+          "previous": "-212.6B",
+          "lastReleaseDate": "Thu, Sep 24",
+          "nextReleaseDate": "Upcoming Cycle",
+          "source": "TradingView Live + 10M History",
+          "history": [
+            {
+              "date": "Thu, Sep 24",
+              "actual": "-246.0B",
+              "forecast": "-255.0B",
+              "previous": "-212.6B"
             }
           ]
         }
@@ -45613,6 +45823,106 @@
           ]
         },
         {
+          "pillar": "INFLATION",
+          "impact": "MEDIUM",
+          "isMain": true,
+          "title": "Eurozone Producer Price Index (PPI) MoM",
+          "actual": "6.70%",
+          "forecast": "6.20%",
+          "previous": "4.60%",
+          "lastReleaseDate": "Tue, Oct 20",
+          "nextReleaseDate": "Upcoming Cycle",
+          "source": "TradingView Live + 10M History",
+          "history": [
+            {
+              "date": "Tue, Oct 20",
+              "actual": "6.70%",
+              "forecast": "6.20%",
+              "previous": "4.60%"
+            },
+            {
+              "date": "Tue, Oct 20",
+              "actual": "1.90%",
+              "forecast": "1.50%",
+              "previous": "1.10%"
+            },
+            {
+              "date": "Mon, Oct 05",
+              "actual": "8.30%",
+              "forecast": "8.10%",
+              "previous": "5.90%"
+            },
+            {
+              "date": "Mon, Oct 05",
+              "actual": "1.90%",
+              "forecast": "1.90%",
+              "previous": "1.70%"
+            },
+            {
+              "date": "Fri, Sep 18",
+              "actual": "4.60%",
+              "forecast": "4.10%",
+              "previous": "3.00%"
+            },
+            {
+              "date": "Fri, Sep 18",
+              "actual": "1.10%",
+              "forecast": "0.40%",
+              "previous": "1.10%"
+            }
+          ]
+        },
+        {
+          "pillar": "INFLATION",
+          "impact": "MEDIUM",
+          "isMain": true,
+          "title": "Eurozone Producer Price Index (PPI) YoY",
+          "actual": "6.70%",
+          "forecast": "6.20%",
+          "previous": "4.60%",
+          "lastReleaseDate": "Tue, Oct 20",
+          "nextReleaseDate": "Upcoming Cycle",
+          "source": "TradingView Live + 10M History",
+          "history": [
+            {
+              "date": "Tue, Oct 20",
+              "actual": "6.70%",
+              "forecast": "6.20%",
+              "previous": "4.60%"
+            },
+            {
+              "date": "Tue, Oct 20",
+              "actual": "1.90%",
+              "forecast": "1.50%",
+              "previous": "1.10%"
+            },
+            {
+              "date": "Mon, Oct 05",
+              "actual": "8.30%",
+              "forecast": "8.10%",
+              "previous": "5.90%"
+            },
+            {
+              "date": "Mon, Oct 05",
+              "actual": "1.90%",
+              "forecast": "1.90%",
+              "previous": "1.70%"
+            },
+            {
+              "date": "Fri, Sep 18",
+              "actual": "4.60%",
+              "forecast": "4.10%",
+              "previous": "3.00%"
+            },
+            {
+              "date": "Fri, Sep 18",
+              "actual": "1.10%",
+              "forecast": "0.40%",
+              "previous": "1.10%"
+            }
+          ]
+        },
+        {
           "pillar": "LABOR",
           "impact": "HIGH",
           "isMain": true,
@@ -45753,10 +46063,34 @@
               "previous": "89.90"
             },
             {
+              "date": "Mon, Oct 26",
+              "actual": "91.50",
+              "forecast": "90",
+              "previous": "90.30"
+            },
+            {
+              "date": "Mon, Oct 26",
+              "actual": "88.80",
+              "forecast": "89.90",
+              "previous": "89.50"
+            },
+            {
               "date": "Thu, Sep 24",
               "actual": "89.90",
               "forecast": "89",
               "previous": "88.70"
+            },
+            {
+              "date": "Thu, Sep 24",
+              "actual": "90.30",
+              "forecast": "89.30",
+              "previous": "88.90"
+            },
+            {
+              "date": "Thu, Sep 24",
+              "actual": "89.50",
+              "forecast": "89",
+              "previous": "88.50"
             }
           ]
         },
@@ -45829,19 +46163,13 @@
           "impact": "HIGH",
           "isMain": true,
           "title": "German ZEW Economic Sentiment",
-          "actual": "96.50",
-          "forecast": "97.50",
-          "previous": "97.20",
-          "lastReleaseDate": "Thu, Oct 29",
+          "actual": "28.10",
+          "forecast": "30",
+          "previous": "34.70",
+          "lastReleaseDate": "Tue, Oct 20",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
-            {
-              "date": "Thu, Oct 29",
-              "actual": "96.50",
-              "forecast": "97.50",
-              "previous": "97.20"
-            },
             {
               "date": "Tue, Oct 20",
               "actual": "28.10",
@@ -45849,16 +46177,22 @@
               "previous": "34.70"
             },
             {
-              "date": "Tue, Sep 29",
-              "actual": "97.20",
-              "forecast": "99",
-              "previous": "98"
+              "date": "Tue, Oct 20",
+              "actual": "-35.90",
+              "forecast": "-45",
+              "previous": "-47.10"
             },
             {
               "date": "Tue, Sep 15",
               "actual": "34.70",
               "forecast": "40",
               "previous": "34.20"
+            },
+            {
+              "date": "Tue, Sep 15",
+              "actual": "-47.10",
+              "forecast": "-52.10",
+              "previous": "-61.10"
             }
           ]
         },
@@ -45867,19 +46201,13 @@
           "impact": "MEDIUM",
           "isMain": true,
           "title": "Eurozone Retail Sales MoM",
-          "actual": "-2.00%",
-          "forecast": "—",
-          "previous": "-0.30%",
+          "actual": "-1.80%",
+          "forecast": "0.40%",
+          "previous": "1.30%",
           "lastReleaseDate": "Mon, Nov 02",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
-            {
-              "date": "Mon, Nov 02",
-              "actual": "-2.00%",
-              "forecast": "—",
-              "previous": "-0.30%"
-            },
             {
               "date": "Mon, Nov 02",
               "actual": "-1.80%",
@@ -45888,21 +46216,9 @@
             },
             {
               "date": "Tue, Oct 06",
-              "actual": "1.40%",
-              "forecast": "1.00%",
-              "previous": "0.40%"
-            },
-            {
-              "date": "Tue, Oct 06",
               "actual": "0.40%",
               "forecast": "0.20%",
               "previous": "-0.70%"
-            },
-            {
-              "date": "Wed, Sep 30",
-              "actual": "-0.30%",
-              "forecast": "0.10%",
-              "previous": "-1.90%"
             },
             {
               "date": "Wed, Sep 30",
@@ -45957,6 +46273,56 @@
           ]
         },
         {
+          "pillar": "GROWTH",
+          "impact": "MEDIUM",
+          "isMain": true,
+          "title": "Eurozone Current Account",
+          "actual": "8.7B",
+          "forecast": "—",
+          "previous": "26.7B",
+          "lastReleaseDate": "Tue, Oct 20",
+          "nextReleaseDate": "Upcoming Cycle",
+          "source": "TradingView Live + 10M History",
+          "history": [
+            {
+              "date": "Tue, Oct 20",
+              "actual": "8.7B",
+              "forecast": "—",
+              "previous": "26.7B"
+            },
+            {
+              "date": "Tue, Oct 20",
+              "actual": "7.7B",
+              "forecast": "—",
+              "previous": "35.5B"
+            },
+            {
+              "date": "Tue, Oct 13",
+              "actual": "11.2B",
+              "forecast": "—",
+              "previous": "21.8B"
+            },
+            {
+              "date": "Fri, Sep 18",
+              "actual": "26.7B",
+              "forecast": "—",
+              "previous": "28.7B"
+            },
+            {
+              "date": "Fri, Sep 18",
+              "actual": "35.5B",
+              "forecast": "—",
+              "previous": "39.3B"
+            },
+            {
+              "date": "Fri, Sep 11",
+              "actual": "21.8B",
+              "forecast": "—",
+              "previous": "18.9B"
+            }
+          ]
+        },
+        {
           "pillar": "CENTRAL BANK",
           "impact": "HIGH",
           "isMain": true,
@@ -45975,22 +46341,10 @@
               "previous": "2.65%"
             },
             {
-              "date": "Thu, Oct 29",
-              "actual": "2.50%",
-              "forecast": "2.50%",
-              "previous": "2.50%"
-            },
-            {
               "date": "Thu, Sep 10",
               "actual": "2.65%",
               "forecast": "2.65%",
               "previous": "2.40%"
-            },
-            {
-              "date": "Thu, Sep 10",
-              "actual": "2.50%",
-              "forecast": "2.50%",
-              "previous": "2.25%"
             }
           ]
         },
@@ -46126,6 +46480,18 @@
             },
             {
               "date": "Wed, Oct 21",
+              "actual": "1.70%",
+              "forecast": "1.60%",
+              "previous": "0.50%"
+            },
+            {
+              "date": "Wed, Oct 21",
+              "actual": "8.30%",
+              "forecast": "7.20%",
+              "previous": "6.50%"
+            },
+            {
+              "date": "Wed, Oct 21",
               "actual": "2.90%",
               "forecast": "—",
               "previous": "2.90%"
@@ -46150,15 +46516,15 @@
             },
             {
               "date": "Wed, Sep 16",
-              "actual": "2.90%",
-              "forecast": "—",
-              "previous": "2.80%"
+              "actual": "0.50%",
+              "forecast": "0.40%",
+              "previous": "-0.40%"
             },
             {
               "date": "Wed, Sep 16",
-              "actual": "0.30%",
-              "forecast": "—",
-              "previous": "0.60%"
+              "actual": "6.50%",
+              "forecast": "5.40%",
+              "previous": "6.00%"
             }
           ]
         },
@@ -46167,13 +46533,25 @@
           "impact": "MEDIUM",
           "isMain": true,
           "title": "UK PPI Input MoM",
-          "actual": "1.70%",
-          "forecast": "1.60%",
-          "previous": "0.50%",
+          "actual": "4.70%",
+          "forecast": "4.30%",
+          "previous": "4.00%",
           "lastReleaseDate": "Wed, Oct 21",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
+            {
+              "date": "Wed, Oct 21",
+              "actual": "4.70%",
+              "forecast": "4.30%",
+              "previous": "4.00%"
+            },
+            {
+              "date": "Wed, Oct 21",
+              "actual": "0.80%",
+              "forecast": "0.70%",
+              "previous": "0.80%"
+            },
             {
               "date": "Wed, Oct 21",
               "actual": "1.70%",
@@ -46185,6 +46563,30 @@
               "actual": "8.30%",
               "forecast": "7.20%",
               "previous": "6.50%"
+            },
+            {
+              "date": "Wed, Oct 21",
+              "actual": "2.90%",
+              "forecast": "—",
+              "previous": "2.90%"
+            },
+            {
+              "date": "Wed, Oct 21",
+              "actual": "0.10%",
+              "forecast": "—",
+              "previous": "0.30%"
+            },
+            {
+              "date": "Wed, Sep 16",
+              "actual": "4.00%",
+              "forecast": "3.30%",
+              "previous": "3.30%"
+            },
+            {
+              "date": "Wed, Sep 16",
+              "actual": "0.80%",
+              "forecast": "0.60%",
+              "previous": "0.40%"
             },
             {
               "date": "Wed, Sep 16",
@@ -46427,19 +46829,13 @@
           "impact": "HIGH",
           "isMain": true,
           "title": "UK Retail Sales MoM",
-          "actual": "0.40%",
-          "forecast": "1.50%",
-          "previous": "2.70%",
+          "actual": "-0.90%",
+          "forecast": "-0.10%",
+          "previous": "1.00%",
           "lastReleaseDate": "Fri, Oct 23",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
-            {
-              "date": "Fri, Oct 23",
-              "actual": "0.40%",
-              "forecast": "1.50%",
-              "previous": "2.70%"
-            },
             {
               "date": "Fri, Oct 23",
               "actual": "-0.90%",
@@ -46453,28 +46849,10 @@
               "previous": "0.80%"
             },
             {
-              "date": "Mon, Oct 12",
-              "actual": "1.00%",
-              "forecast": "—",
-              "previous": "0.50%"
-            },
-            {
-              "date": "Fri, Sep 18",
-              "actual": "2.70%",
-              "forecast": "1.90%",
-              "previous": "1.30%"
-            },
-            {
               "date": "Fri, Sep 18",
               "actual": "1.00%",
               "forecast": "-0.20%",
               "previous": "-0.70%"
-            },
-            {
-              "date": "Fri, Sep 18",
-              "actual": "2.60%",
-              "forecast": "1.90%",
-              "previous": "0.80%"
             },
             {
               "date": "Fri, Sep 18",
@@ -46503,18 +46881,6 @@
               "previous": "2.70%"
             },
             {
-              "date": "Fri, Oct 23",
-              "actual": "-0.90%",
-              "forecast": "-0.10%",
-              "previous": "1.00%"
-            },
-            {
-              "date": "Fri, Oct 23",
-              "actual": "-0.60%",
-              "forecast": "-0.10%",
-              "previous": "0.80%"
-            },
-            {
               "date": "Mon, Oct 12",
               "actual": "1.00%",
               "forecast": "—",
@@ -46528,21 +46894,29 @@
             },
             {
               "date": "Fri, Sep 18",
-              "actual": "1.00%",
-              "forecast": "-0.20%",
-              "previous": "-0.70%"
-            },
-            {
-              "date": "Fri, Sep 18",
               "actual": "2.60%",
               "forecast": "1.90%",
               "previous": "0.80%"
-            },
+            }
+          ]
+        },
+        {
+          "pillar": "GROWTH",
+          "impact": "MEDIUM",
+          "isMain": true,
+          "title": "UK Current Account",
+          "actual": "-19.9B",
+          "forecast": "-24.7B",
+          "previous": "-21.1B",
+          "lastReleaseDate": "Wed, Sep 30",
+          "nextReleaseDate": "Upcoming Cycle",
+          "source": "TradingView Live + 10M History",
+          "history": [
             {
-              "date": "Fri, Sep 18",
-              "actual": "0.80%",
-              "forecast": "-0.20%",
-              "previous": "-0.40%"
+              "date": "Wed, Sep 30",
+              "actual": "-19.9B",
+              "forecast": "-24.7B",
+              "previous": "-21.1B"
             }
           ]
         },
@@ -46695,6 +47069,56 @@
           ]
         },
         {
+          "pillar": "INFLATION",
+          "impact": "MEDIUM",
+          "isMain": true,
+          "title": "Japan Corporate Goods Price Index (PPI) YoY",
+          "actual": "3.80%",
+          "forecast": "—",
+          "previous": "3.50%",
+          "lastReleaseDate": "Mon, Oct 26",
+          "nextReleaseDate": "Upcoming Cycle",
+          "source": "TradingView Live + 10M History",
+          "history": [
+            {
+              "date": "Mon, Oct 26",
+              "actual": "3.80%",
+              "forecast": "—",
+              "previous": "3.50%"
+            },
+            {
+              "date": "Mon, Oct 12",
+              "actual": "6.90%",
+              "forecast": "7.60%",
+              "previous": "7.70%"
+            },
+            {
+              "date": "Mon, Oct 12",
+              "actual": "-0.20%",
+              "forecast": "0.50%",
+              "previous": "-0.20%"
+            },
+            {
+              "date": "Sun, Sep 27",
+              "actual": "3.50%",
+              "forecast": "—",
+              "previous": "3.70%"
+            },
+            {
+              "date": "Thu, Sep 10",
+              "actual": "7.70%",
+              "forecast": "7.40%",
+              "previous": "7.70%"
+            },
+            {
+              "date": "Thu, Sep 10",
+              "actual": "-0.20%",
+              "forecast": "0.00%",
+              "previous": "0.40%"
+            }
+          ]
+        },
+        {
           "pillar": "LABOR",
           "impact": "HIGH",
           "isMain": true,
@@ -46745,75 +47169,19 @@
           "impact": "HIGH",
           "isMain": true,
           "title": "BoJ Tankan Large Manufacturers Index",
-          "actual": "23",
+          "actual": "22",
           "forecast": "—",
-          "previous": "29",
+          "previous": "21",
           "lastReleaseDate": "Tue, Oct 06",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
             {
               "date": "Tue, Oct 06",
-              "actual": "23",
+              "actual": "22",
               "forecast": "—",
-              "previous": "29"
+              "previous": "21"
             },
-            {
-              "date": "Wed, Sep 30",
-              "actual": "14",
-              "forecast": "11",
-              "previous": "9"
-            },
-            {
-              "date": "Wed, Sep 30",
-              "actual": "15",
-              "forecast": "15",
-              "previous": "15"
-            },
-            {
-              "date": "Wed, Sep 30",
-              "actual": "11.3%",
-              "forecast": "12.3%",
-              "previous": "11.5%"
-            },
-            {
-              "date": "Wed, Sep 30",
-              "actual": "21",
-              "forecast": "22",
-              "previous": "17"
-            },
-            {
-              "date": "Wed, Sep 30",
-              "actual": "35",
-              "forecast": "36",
-              "previous": "37"
-            },
-            {
-              "date": "Wed, Sep 30",
-              "actual": "24",
-              "forecast": "25",
-              "previous": "22"
-            },
-            {
-              "date": "Tue, Sep 08",
-              "actual": "29",
-              "forecast": "—",
-              "previous": "28"
-            }
-          ]
-        },
-        {
-          "pillar": "GROWTH",
-          "impact": "HIGH",
-          "isMain": true,
-          "title": "BoJ Tankan Large Non-Manufacturers Index",
-          "actual": "23",
-          "forecast": "—",
-          "previous": "29",
-          "lastReleaseDate": "Tue, Oct 06",
-          "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
-          "history": [
             {
               "date": "Tue, Oct 06",
               "actual": "23",
@@ -46825,6 +47193,18 @@
               "actual": "10",
               "forecast": "9",
               "previous": "8"
+            },
+            {
+              "date": "Wed, Sep 30",
+              "actual": "-4.70%",
+              "forecast": "-4.90%",
+              "previous": "-8.30%"
+            },
+            {
+              "date": "Wed, Sep 30",
+              "actual": "12",
+              "forecast": "7",
+              "previous": "2"
             },
             {
               "date": "Wed, Sep 30",
@@ -46855,24 +47235,80 @@
               "actual": "21",
               "forecast": "22",
               "previous": "17"
-            },
+            }
+          ]
+        },
+        {
+          "pillar": "GROWTH",
+          "impact": "HIGH",
+          "isMain": true,
+          "title": "BoJ Tankan Large Non-Manufacturers Index",
+          "actual": "22",
+          "forecast": "—",
+          "previous": "21",
+          "lastReleaseDate": "Tue, Oct 06",
+          "nextReleaseDate": "Upcoming Cycle",
+          "source": "TradingView Live + 10M History",
+          "history": [
             {
-              "date": "Wed, Sep 30",
-              "actual": "35",
-              "forecast": "36",
-              "previous": "37"
-            },
-            {
-              "date": "Wed, Sep 30",
-              "actual": "24",
-              "forecast": "25",
-              "previous": "22"
-            },
-            {
-              "date": "Tue, Sep 08",
-              "actual": "29",
+              "date": "Tue, Oct 06",
+              "actual": "22",
               "forecast": "—",
+              "previous": "21"
+            },
+            {
+              "date": "Tue, Oct 06",
+              "actual": "23",
+              "forecast": "—",
+              "previous": "29"
+            },
+            {
+              "date": "Wed, Sep 30",
+              "actual": "10",
+              "forecast": "9",
+              "previous": "8"
+            },
+            {
+              "date": "Wed, Sep 30",
+              "actual": "-4.70%",
+              "forecast": "-4.90%",
+              "previous": "-8.30%"
+            },
+            {
+              "date": "Wed, Sep 30",
+              "actual": "12",
+              "forecast": "7",
+              "previous": "2"
+            },
+            {
+              "date": "Wed, Sep 30",
+              "actual": "14",
+              "forecast": "11",
+              "previous": "9"
+            },
+            {
+              "date": "Wed, Sep 30",
+              "actual": "15",
+              "forecast": "15",
+              "previous": "15"
+            },
+            {
+              "date": "Wed, Sep 30",
+              "actual": "11.3%",
+              "forecast": "12.3%",
+              "previous": "11.5%"
+            },
+            {
+              "date": "Wed, Sep 30",
+              "actual": "30",
+              "forecast": "30",
               "previous": "28"
+            },
+            {
+              "date": "Wed, Sep 30",
+              "actual": "21",
+              "forecast": "22",
+              "previous": "17"
             }
           ]
         },
@@ -46895,22 +47331,10 @@
               "previous": "2.90%"
             },
             {
-              "date": "Thu, Oct 29",
-              "actual": "2.10%",
-              "forecast": "—",
-              "previous": "1.30%"
-            },
-            {
               "date": "Tue, Sep 29",
               "actual": "2.90%",
               "forecast": "3.30%",
               "previous": "3.70%"
-            },
-            {
-              "date": "Tue, Sep 29",
-              "actual": "1.30%",
-              "forecast": "—",
-              "previous": "1.80%"
             }
           ]
         },
@@ -46985,6 +47409,38 @@
               "actual": "3.20%",
               "forecast": "—",
               "previous": "6.40%"
+            }
+          ]
+        },
+        {
+          "pillar": "GROWTH",
+          "impact": "MEDIUM",
+          "isMain": true,
+          "title": "Japan Current Account",
+          "actual": "3993.1B",
+          "forecast": "3194.6B",
+          "previous": "2919.9B",
+          "lastReleaseDate": "Wed, Oct 07",
+          "nextReleaseDate": "Upcoming Cycle",
+          "source": "TradingView Live + 10M History",
+          "history": [
+            {
+              "date": "Wed, Oct 07",
+              "actual": "3993.1B",
+              "forecast": "3194.6B",
+              "previous": "2919.9B"
+            },
+            {
+              "date": "Wed, Oct 07",
+              "actual": "-687.7B",
+              "forecast": "—",
+              "previous": "-399.9B"
+            },
+            {
+              "date": "Wed, Oct 07",
+              "actual": "2910.5B",
+              "forecast": "—",
+              "previous": "2454.2B"
             }
           ]
         }
@@ -47531,22 +47987,10 @@
               "previous": "-10"
             },
             {
-              "date": "Tue, Oct 13",
-              "actual": "-1",
-              "forecast": "—",
-              "previous": "-1"
-            },
-            {
               "date": "Tue, Sep 08",
               "actual": "-10",
               "forecast": "—",
               "previous": "-8"
-            },
-            {
-              "date": "Tue, Sep 08",
-              "actual": "-1",
-              "forecast": "—",
-              "previous": "4"
             }
           ]
         },
@@ -47554,25 +47998,25 @@
           "pillar": "GROWTH",
           "impact": "MEDIUM",
           "isMain": true,
-          "title": "Australia Trade Balance",
-          "actual": "2.8B",
-          "forecast": "0.8B",
-          "previous": "0.1B",
-          "lastReleaseDate": "Thu, Nov 05",
+          "title": "Australia Building Permits MoM",
+          "actual": "3.40%",
+          "forecast": "2.50%",
+          "previous": "-5.90%",
+          "lastReleaseDate": "Mon, Nov 02",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
             {
-              "date": "Thu, Nov 05",
-              "actual": "2.8B",
-              "forecast": "0.8B",
-              "previous": "0.1B"
+              "date": "Mon, Nov 02",
+              "actual": "3.40%",
+              "forecast": "2.50%",
+              "previous": "-5.90%"
             },
             {
-              "date": "Thu, Oct 01",
-              "actual": "0.1B",
-              "forecast": "2.0B",
-              "previous": "1.5B"
+              "date": "Wed, Sep 30",
+              "actual": "-5.90%",
+              "forecast": "-2.00%",
+              "previous": "-1.90%"
             }
           ]
         },
@@ -47807,6 +48251,64 @@
               "actual": "51.90",
               "forecast": "—",
               "previous": "53.70"
+            }
+          ]
+        },
+        {
+          "pillar": "GROWTH",
+          "impact": "MEDIUM",
+          "isMain": true,
+          "title": "New Zealand Building Permits MoM",
+          "actual": "-8.00%",
+          "forecast": "—",
+          "previous": "5.40%",
+          "lastReleaseDate": "Mon, Nov 02",
+          "nextReleaseDate": "Upcoming Cycle",
+          "source": "TradingView Live + 10M History",
+          "history": [
+            {
+              "date": "Mon, Nov 02",
+              "actual": "-8.00%",
+              "forecast": "—",
+              "previous": "5.40%"
+            },
+            {
+              "date": "Wed, Sep 30",
+              "actual": "5.40%",
+              "forecast": "—",
+              "previous": "-4.80%"
+            }
+          ]
+        },
+        {
+          "pillar": "GROWTH",
+          "impact": "MEDIUM",
+          "isMain": true,
+          "title": "New Zealand Current Account",
+          "actual": "-14.6B",
+          "forecast": "-17.5B",
+          "previous": "-13.7B",
+          "lastReleaseDate": "Tue, Sep 15",
+          "nextReleaseDate": "Upcoming Cycle",
+          "source": "TradingView Live + 10M History",
+          "history": [
+            {
+              "date": "Tue, Sep 15",
+              "actual": "-14.6B",
+              "forecast": "-17.5B",
+              "previous": "-13.7B"
+            },
+            {
+              "date": "Tue, Sep 15",
+              "actual": "-3.20%",
+              "forecast": "-3.90%",
+              "previous": "-3.10%"
+            },
+            {
+              "date": "Tue, Sep 15",
+              "actual": "-1.7B",
+              "forecast": "-2.6B",
+              "previous": "-1.1B"
             }
           ]
         },
@@ -48183,68 +48685,18 @@
           "impact": "HIGH",
           "isMain": true,
           "title": "Canada Retail Sales MoM",
-          "actual": "5.35%",
-          "forecast": "—",
-          "previous": "5.06%",
+          "actual": "1.40%",
+          "forecast": "1.00%",
+          "previous": "-0.90%",
           "lastReleaseDate": "Fri, Oct 23",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
             {
               "date": "Fri, Oct 23",
-              "actual": "5.35%",
-              "forecast": "—",
-              "previous": "5.06%"
-            },
-            {
-              "date": "Fri, Oct 23",
               "actual": "1.40%",
               "forecast": "1.00%",
               "previous": "-0.90%"
-            },
-            {
-              "date": "Thu, Sep 24",
-              "actual": "5.10%",
-              "forecast": "—",
-              "previous": "5.20%"
-            },
-            {
-              "date": "Thu, Sep 24",
-              "actual": "-0.90%",
-              "forecast": "-0.50%",
-              "previous": "0.60%"
-            }
-          ]
-        },
-        {
-          "pillar": "GROWTH",
-          "impact": "HIGH",
-          "isMain": true,
-          "title": "Canada Core Retail Sales MoM",
-          "actual": "5.35%",
-          "forecast": "—",
-          "previous": "5.06%",
-          "lastReleaseDate": "Fri, Oct 23",
-          "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
-          "history": [
-            {
-              "date": "Fri, Oct 23",
-              "actual": "5.35%",
-              "forecast": "—",
-              "previous": "5.06%"
-            },
-            {
-              "date": "Fri, Oct 23",
-              "actual": "1.40%",
-              "forecast": "1.00%",
-              "previous": "-0.90%"
-            },
-            {
-              "date": "Thu, Sep 24",
-              "actual": "5.10%",
-              "forecast": "—",
-              "previous": "5.20%"
             },
             {
               "date": "Thu, Sep 24",
@@ -48284,25 +48736,25 @@
           "pillar": "GROWTH",
           "impact": "MEDIUM",
           "isMain": true,
-          "title": "Canada Merchandise Trade Balance",
-          "actual": "5.7B",
-          "forecast": "4.1B",
-          "previous": "4.8B",
-          "lastReleaseDate": "Wed, Nov 04",
+          "title": "Canada Building Permits MoM",
+          "actual": "8.30%",
+          "forecast": "—",
+          "previous": "-15.8%",
+          "lastReleaseDate": "Wed, Oct 14",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
             {
-              "date": "Wed, Nov 04",
-              "actual": "5.7B",
-              "forecast": "4.1B",
-              "previous": "4.8B"
+              "date": "Wed, Oct 14",
+              "actual": "8.30%",
+              "forecast": "—",
+              "previous": "-15.8%"
             },
             {
-              "date": "Tue, Oct 06",
-              "actual": "4.8B",
-              "forecast": "1.6B",
-              "previous": "0.6B"
+              "date": "Wed, Sep 16",
+              "actual": "-15.8%",
+              "forecast": "-6.40%",
+              "previous": "-3.60%"
             }
           ]
         }
