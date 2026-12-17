@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-17T12:07:55Z",
-  "lastAiSearchAt": "2026-12-17T12:07:55Z",
+  "updatedAt": "2026-12-17T12:38:04Z",
+  "lastAiSearchAt": "2026-12-17T12:38:04Z",
   "crossAsset": {
     "regime": "RISK-OFF",
     "vix": 20.4,
@@ -131,7 +131,7 @@
   "profiles": {
     "USD": {
       "bank": "Federal Reserve (FOMC)",
-      "score": 79,
+      "score": 81,
       "bias": "BULLISH",
       "stance": "Hawkish Hold",
       "policy": 5.75,
@@ -143,9 +143,9 @@
       "reerDeviationPct": 1.4,
       "conviction": "High Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 87,
+        "centralBankPolicy": 89,
         "yieldsAndCarry": 76,
-        "inflationDynamics": 77,
+        "inflationDynamics": 79,
         "laborAndMacroReleases": 15,
         "cftcInstitutionalFlows": 50,
         "reerAndRiskRegime": 68,
@@ -779,7 +779,7 @@
     },
     "CHF": {
       "bank": "Swiss National Bank (SNB)",
-      "score": 87,
+      "score": 84,
       "bias": "BULLISH",
       "stance": "Defensive Floor",
       "policy": 0.0,
@@ -791,9 +791,9 @@
       "reerDeviationPct": 1.8,
       "conviction": "Low Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 91,
+        "centralBankPolicy": 88,
         "yieldsAndCarry": 32,
-        "inflationDynamics": 85,
+        "inflationDynamics": 82,
         "laborAndMacroReleases": 85,
         "cftcInstitutionalFlows": 50,
         "reerAndRiskRegime": 68,
@@ -1892,27 +1892,142 @@
   },
   "stories": [
     {
-      "title": "ECB to hike interest rates again as investors look ahead to 2027",
+      "title": "Fed's Bowman closely watching inflation for clues on next interest rate move",
       "source": "Reuters",
+      "category": "CENTRAL BANKS",
+      "currency": "USD",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "Wed, 16 Dec 2026 16:06:43 GMT",
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Fed's Bowman closely watching inflation for clues on next interest rate move (reported by Reuters). Fed's Bowman closely watching inflation for clues on next interest rate move Reuters Market participants are evaluating the full implications of this report for the USD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Core Headline & Source (Reuters): Fed's Bowman closely watching inflation for clues on next interest rate move.",
+        "Full Report Context: Fed's Bowman closely watching inflation for clues on next interest rate move Reuters.",
+        "Direct USD Currency Impact (BULLISH): The details across the full report lean BULLISH for USD by shifting near-term monetary policy expectations and institutional capital flows."
+      ],
+      "fullArticleText": "Fed's Bowman closely watching inflation for clues on next interest rate move Reuters",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOc3BLRV9PT2NXMXNkQW5hNEJiYmVjQzQ0bHhLU20yNHVfaFBXSzAwOTQ0bXZmM3RqSi1VNGN1RU5EeUhrOGs4STMzRUNMTnVzN1FZcXJuTnNhOWZueEZBeDJrV2ctMGo1UGhiM2x3R1dLdnRZTHphd0l3SDVBLTRGYlFGTGpVYVRxdmJDMWszR04zMEljWUdUTE9DV09kMlFfaUJnZzB2cVFmZjZXNjRRTA?oc=5"
+    },
+    {
+      "title": "PPI: Hotter-than-expected wholesale inflation keeps Fed rate hike in play for January",
+      "source": "Yahoo Finance",
+      "category": "CENTRAL BANKS",
+      "currency": "USD",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "Tue, 15 Dec 2026 15:29:42 GMT",
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "PPI: Hotter-than-expected wholesale inflation keeps Fed rate hike in play for January (reported by Yahoo Finance). PPI: Hotter-than-expected wholesale inflation keeps Fed rate hike in play for January Yahoo Finance Market participants are evaluating the full implications of this report for the USD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Core Headline & Source (Yahoo Finance): PPI: Hotter-than-expected wholesale inflation keeps Fed rate hike in play for January.",
+        "Full Report Context: PPI: Hotter-than-expected wholesale inflation keeps Fed rate hike in play for January Yahoo Finance.",
+        "Direct USD Currency Impact (BULLISH): The details across the full report lean BULLISH for USD by shifting near-term monetary policy expectations and institutional capital flows."
+      ],
+      "fullArticleText": "PPI: Hotter-than-expected wholesale inflation keeps Fed rate hike in play for January Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPeDlZUDczVVhOZTE3MTFmSmIwNTlhVkwxVExKbS1qWDFCVnBHUnFqVFFTX3l3WnNBQkNSQ2UycEZqclktOC1pTmNjRjZJeV9udktpeFB6TTZEaDFVWnVySUxnZTliOTFFd2N4cEx3bXk5WFJEZGpzaEgwUjkzcU00TmVBd2h2UGZfRXJGNjg5UkdFSkEyNkZfMHpST3hrUUJnYTFqMUNPUDBPREtsejZ1Y0piOGhxMkJZT0RFa2lsdV9KcTJtWFR5RjlYUGVtT0pMSTkxRTNCYWJFMy1YM2tueGp3?oc=5"
+    },
+    {
+      "title": "Gold falls on firm dollar as sticky inflation keeps interest rates in focus",
+      "source": "Kitco",
+      "category": "CENTRAL BANKS",
+      "currency": "USD",
+      "dir": "BEARISH",
+      "impact": "HIGH",
+      "publishedAt": "Wed, 16 Dec 2026 13:19:38 GMT",
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BEARISH"
+        }
+      ],
+      "summaryEn": "Gold falls on firm dollar as sticky inflation keeps interest rates in focus (reported by Kitco). Gold falls on firm dollar as sticky inflation keeps interest rates in focus Kitco Market participants are evaluating the full implications of this report for the USD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Core Headline & Source (Kitco): Gold falls on firm dollar as sticky inflation keeps interest rates in focus.",
+        "Full Report Context: Gold falls on firm dollar as sticky inflation keeps interest rates in focus Kitco.",
+        "Direct USD Currency Impact (BEARISH): The details across the full report lean BEARISH for USD by shifting near-term monetary policy expectations and institutional capital flows."
+      ],
+      "fullArticleText": "Gold falls on firm dollar as sticky inflation keeps interest rates in focus Kitco",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPbXhhZmhnVC1qNkU2M1dORW5sYkNINjI2dnVGV0RhQUxaaHZpei13R21lMzZOUU53dE51dTBPV2pEZWdKMkxKSGFKZkZPQzFNMzBxb2huSHZmS01zRGdZWk9wb2ZsMG9TMUxJZHZNTW83RlFTLWF3dTVHMXdSZnRJTEZSRTU0YUd3TDlCWmwwWGpqN3cyQmRtSXZqbDl3Tm9xaWlFaHl5dWxyMWlnNnY1V0tVS2xmRHRf?oc=5"
+    },
+    {
+      "title": "United States Dollar Index pulls back after reaching fresh 21-month highs",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "USD",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "Thu, 17 Dec 2026 02:36:16 GMT",
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "United States Dollar Index pulls back after reaching fresh 21-month highs (reported by FXStreet). United States Dollar Index pulls back after reaching fresh 21-month highs FXStreet Market participants are evaluating the full implications of this report for the USD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Core Headline & Source (FXStreet): United States Dollar Index pulls back after reaching fresh 21-month highs.",
+        "Full Report Context: United States Dollar Index pulls back after reaching fresh 21-month highs FXStreet.",
+        "Direct USD Currency Impact (BULLISH): The details across the full report lean BULLISH for USD by shifting near-term monetary policy expectations and institutional capital flows."
+      ],
+      "fullArticleText": "United States Dollar Index pulls back after reaching fresh 21-month highs FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxONFU0am9WbTIzSlFub0RtSmpQQjkxNHBlblpmTXlwc29xYWlPTWFfQTlFbHpUMGdndVJvMm44WUVRVjh6MS1rV1RKWHdsUnctTEpvMDZsLVF3Q2dMN1BMbVFMU0p2Nk1XTl9tTXdJQ0VSYnF4a1o2WmZVc0N3V3lqOFpUdXN6b1RRSEo0SEJmTlFZX0xsS1hicElaaEJ4c2VnWHpoN3VQRHMyeGdZVms4Q1J6aW1ZYU0?oc=5"
+    },
+    {
+      "title": "New York Fed President Williams points to more rate hikes, cites AI's impact",
+      "source": "CNBC",
+      "category": "CENTRAL BANKS",
+      "currency": "USD",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "Tue, 15 Dec 2026 18:15:05 GMT",
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "New York Fed President Williams points to more rate hikes, cites AI's impact (reported by CNBC). New York Fed President Williams points to more rate hikes, cites AI's impact CNBC Market participants are evaluating the full implications of this report for the USD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Core Headline & Source (CNBC): New York Fed President Williams points to more rate hikes, cites AI's impact.",
+        "Full Report Context: New York Fed President Williams points to more rate hikes, cites AI's impact CNBC.",
+        "Direct USD Currency Impact (BULLISH): The details across the full report lean BULLISH for USD by shifting near-term monetary policy expectations and institutional capital flows."
+      ],
+      "fullArticleText": "New York Fed President Williams points to more rate hikes, cites AI's impact CNBC",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE04NXZfLTlEU3FzVzdkbWlVVmNQUm5EMUV0WW0tY2VCeW9pUTMxZ1RfUkQ3cThhLXBteEpzZ3ZwVkpQZUFValZ0ZWdIVmJZWGhleDRiRzRTUElZYWpDRmpwZHZJNlhXWGxSTmlrR2JBUGdzdVE0UHBuOHNMSS3SAYIBQVVfeXFMTU55VnZRaDUwSzFPWXZRMUY0NVdzRmNjRi1iUEEyNlJJNU96NXNQcG1SZDZNRVV5X01ObTlTWElYcTRaQ3dLVGpSSXgtRXNlQTFfTDFCbTdYUThLU3Rhd2tLUXdRamhoM08xaUp1ZVdsbk9tV2cxNU1BV0I5aElLME94UQ?oc=5"
+    },
+    {
+      "title": "Why Women at the Top of Europe’s Central Bank Are a Rare Sight",
+      "source": "The New York Times",
       "category": "CENTRAL BANKS",
       "currency": "EUR",
       "dir": "BULLISH",
       "impact": "HIGH",
-      "publishedAt": "Thu, 17 Dec 2026 07:44:12 GMT",
+      "publishedAt": "Thu, 17 Dec 2026 10:02:20 GMT",
       "currencyImpacts": [
         {
           "code": "EUR",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "ECB to hike interest rates again as investors look ahead to 2027 (reported by Reuters). ECB to hike interest rates again as investors look ahead to 2027 Reuters Market participants are evaluating the full implications of this report for the EUR interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "Why Women at the Top of Europe’s Central Bank Are a Rare Sight (reported by The New York Times). Why Women at the Top of Europe’s Central Bank Are a Rare Sight The New York Times Market participants are evaluating the full implications of this report for the EUR interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
-        "Core Headline & Source (Reuters): ECB to hike interest rates again as investors look ahead to 2027.",
-        "Full Report Context: ECB to hike interest rates again as investors look ahead to 2027 Reuters.",
+        "Core Headline & Source (The New York Times): Why Women at the Top of Europe’s Central Bank Are a Rare Sight.",
+        "Full Report Context: Why Women at the Top of Europe’s Central Bank Are a Rare Sight The New York Times.",
         "Direct EUR Currency Impact (BULLISH): The details across the full report lean BULLISH for EUR by shifting near-term monetary policy expectations and institutional capital flows."
       ],
-      "fullArticleText": "ECB to hike interest rates again as investors look ahead to 2027 Reuters",
-      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNQlhiMFJJand6dEROZ0YwbHpMa3NkdGlkU29wQ180N2o4Y1JCM0d6QUJfbzdvU1d2dmlDZ09jRms0ZjdpdWtOcGU1WlBmN2Q2NWJjZzdZOF9oMzRHNi1lZVJDTWFuX1d3NzE2SHFVaXEzV2libUstVTY1V18xXzZPdTlZSWpNb01pd1lzWm1PWUN4X1lsUkE?oc=5"
+      "fullArticleText": "Why Women at the Top of Europe’s Central Bank Are a Rare Sight The New York Times",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQUjRocEJudHFkbHlQZTZMbDQ4ZUZrLW9NeXB4RThhMEpGSWJobXBSbkZWVURNMVA5MnNPb1ljUUd5ek5iT1JnM0Z5YUN4czBscy0tYUNhVV9nWl8wcVprVENzdlhPZ0U0UEJkdVBrdlpGdkJ6NGpFeFZNQUxCWkVlWGlwd2NFdjZaYmFn?oc=5"
     },
     {
       "title": "EU appoints Spainard de Cos new head of European Central Bank",
@@ -1961,29 +2076,6 @@
       "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQMmtJdXNEenRiR3dEdWR1UEdOWUVWdWloQ0NWbEMxcnExT0piMTBCYXhkT2VJSjIzUW9qbHIzeDgyZ1hwaHBVVm5qTncxVV9fR2hxWWNqMU5vbDU0cmFDUGs3SlBJSnFLUGpja3RYM2lCbUxidVhSV2loY0VjeVZrNHM2RGJMemtKbHVhb25jUzg0MFAwaUplU3pR?oc=5"
     },
     {
-      "title": "Why Women at the Top of Europe’s Central Bank Are a Rare Sight",
-      "source": "The New York Times",
-      "category": "CENTRAL BANKS",
-      "currency": "EUR",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "Thu, 17 Dec 2026 10:02:20 GMT",
-      "currencyImpacts": [
-        {
-          "code": "EUR",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Why Women at the Top of Europe’s Central Bank Are a Rare Sight (reported by The New York Times). Why Women at the Top of Europe’s Central Bank Are a Rare Sight The New York Times Market participants are evaluating the full implications of this report for the EUR interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
-      "keyTakeaways": [
-        "Core Headline & Source (The New York Times): Why Women at the Top of Europe’s Central Bank Are a Rare Sight.",
-        "Full Report Context: Why Women at the Top of Europe’s Central Bank Are a Rare Sight The New York Times.",
-        "Direct EUR Currency Impact (BULLISH): The details across the full report lean BULLISH for EUR by shifting near-term monetary policy expectations and institutional capital flows."
-      ],
-      "fullArticleText": "Why Women at the Top of Europe’s Central Bank Are a Rare Sight The New York Times",
-      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQUjRocEJudHFkbHlQZTZMbDQ4ZUZrLW9NeXB4RThhMEpGSWJobXBSbkZWVURNMVA5MnNPb1ljUUd5ek5iT1JnM0Z5YUN4czBscy0tYUNhVV9nWl8wcVprVENzdlhPZ0U0UEJkdVBrdlpGdkJ6NGpFeFZNQUxCWkVlWGlwd2NFdjZaYmFn?oc=5"
-    },
-    {
       "title": "Lagarde’s last ECB rate hike, according to ‘Milton Friedman’",
       "source": "POLITICO.eu",
       "category": "CENTRAL BANKS",
@@ -2005,6 +2097,52 @@
       ],
       "fullArticleText": "Lagarde’s last ECB rate hike, according to ‘Milton Friedman’ POLITICO.eu",
       "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNdzY4aXJtOFJTRnpOV3BrVGY2VFF1TmREdUQ2UGdMUDdybHpnTzJ4enVfcG1UVTZ4WWcyZHkzY3NQWEtOand4VndnTHBIYnZDQndPVERtQ3gtTDAwUHo1Z3dQQUhxaVRiaV82T0RYZndxR1ExbW5ZUFo1eF9PRENmXw?oc=5"
+    },
+    {
+      "title": "Europe names its next central bank chief",
+      "source": "Axios",
+      "category": "CENTRAL BANKS",
+      "currency": "EUR",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "Wed, 16 Dec 2026 23:34:06 GMT",
+      "currencyImpacts": [
+        {
+          "code": "EUR",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Europe names its next central bank chief (reported by Axios). Europe names its next central bank chief Axios Market participants are evaluating the full implications of this report for the EUR interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Core Headline & Source (Axios): Europe names its next central bank chief.",
+        "Full Report Context: Europe names its next central bank chief Axios.",
+        "Direct EUR Currency Impact (BULLISH): The details across the full report lean BULLISH for EUR by shifting near-term monetary policy expectations and institutional capital flows."
+      ],
+      "fullArticleText": "Europe names its next central bank chief Axios",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5tQmR6aUdGUWlwNUh4cXdVM2J0eGMyY1BQZF9NUG1nd01idlRiMHRXb2Z4anZuNGo2OHFxWjZaQzdSU0FLTDNsVnRjUWxBWGlTNllTWTJ6Z1ZGd1Ixd2hqdGNxRThHN1J2VzFjdy1PMHNCTkljOXJaeGxDNA?oc=5"
+    },
+    {
+      "title": "Will the BoE keep the door open to further interest rate hikes in 2027?",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "GBP",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "Thu, 17 Dec 2026 11:00:00 GMT",
+      "currencyImpacts": [
+        {
+          "code": "GBP",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Will the BoE keep the door open to further interest rate hikes in 2027? (reported by FXStreet). Will the BoE keep the door open to further interest rate hikes in 2027? FXStreet Market participants are evaluating the full implications of this report for the GBP interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Core Headline & Source (FXStreet): Will the BoE keep the door open to further interest rate hikes in 2027?.",
+        "Full Report Context: Will the BoE keep the door open to further interest rate hikes in 2027? FXStreet.",
+        "Direct GBP Currency Impact (BULLISH): The details across the full report lean BULLISH for GBP by shifting near-term monetary policy expectations and institutional capital flows."
+      ],
+      "fullArticleText": "Will the BoE keep the door open to further interest rate hikes in 2027? FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNU3dFT3J1cGhnajBaUU1uU3BJOHc2RjBHYkhCZElQVlhRckpmZE95bHZNX1dhMU5oUWZpOE56azZqQkFmczdiVlg0UzVwMVlCOXIzaXJKS1ZPRVNnVDJuWk82Q0doVE1Ld2QyZ1g0N0VITEYzR1g0SmtvbnBpYUpZUEg5YXVJRUdSWFBYQ214N2RJSGJBTzlNYVlWMW0zY0RySndhOC1lZFREYjVZMkNYN2pWZnlMbHM?oc=5"
     },
     {
       "title": "UK inflation sticks at 3.6% ahead of expected BoE rate hike",
@@ -2099,29 +2237,6 @@
       "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOcVVVN2VyQ3BlOW9zU3QtNTFhdWxoVXRsZXpFQ0FUS0lUSUNQWU1qTzhRQ0lGcERSV3AtYnRsNWMtemFzemtob1otaGV1OW1EX09GQnZrV3J1WmxrTjFaQmdwR1FWcmFtUk9wOTVIbTBmYThHeVV0TWtaRHFPVkl3MnZIV2VETWxmY3FqTlN5WkdPUVQ5X1JGSnBrTkxFeVhEZjBPOFB6NUs?oc=5"
     },
     {
-      "title": "British Pound holds gains near 1.3050 as BoE rate hike bets grow",
-      "source": "FXStreet",
-      "category": "CENTRAL BANKS",
-      "currency": "GBP",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "Tue, 01 Dec 2026 08:00:00 GMT",
-      "currencyImpacts": [
-        {
-          "code": "GBP",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "British Pound holds gains near 1.3050 as BoE rate hike bets grow (reported by FXStreet). British Pound holds gains near 1.3050 as BoE rate hike bets grow FXStreet Market participants are evaluating the full implications of this report for the GBP interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
-      "keyTakeaways": [
-        "Core Headline & Source (FXStreet): British Pound holds gains near 1.3050 as BoE rate hike bets grow.",
-        "Full Report Context: British Pound holds gains near 1.3050 as BoE rate hike bets grow FXStreet.",
-        "Direct GBP Currency Impact (BULLISH): The details across the full report lean BULLISH for GBP by shifting near-term monetary policy expectations and institutional capital flows."
-      ],
-      "fullArticleText": "British Pound holds gains near 1.3050 as BoE rate hike bets grow FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNeGlOcXduZ0ozcXRtd2xTQXBkWGRzOU5Yb0o3SUVaWFd5QVNzSVFnNVVMcms5ZkE1dkZjSjVOeFZpQTBjdU51Q1A4cUJ3S3FmMmExdWNlaWx1VF94VTZveGhHQWFXVDNUb3phYXF0X3VHdjJTc0QxZXRJaENOUExsWldWblN3RGwwSHVrQ25fanpoYXdCZFZBVURJN241N0dIc0FBTWpOMlgzUQ?oc=5"
-    },
-    {
       "title": "Japan's yen intervention dilemma: When to act, and will it work?",
       "source": "Reuters",
       "category": "CENTRAL BANKS",
@@ -2145,27 +2260,27 @@
       "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOc19tOGVVZTlkOEtpOW1CSjBramliNUdqV3k5UTRpTTkwbVUtQnBJNFc2XzJGa3VvMnJmOHRPVzlFSDhGSzNMbUdrQzg1MXVibmZiUXUwbHMtb2RuSEZwdEthcFExeHB1R0s5SFllOFN1NDlOUUwyOHh2YzR2SWszLTU0SGVjZEtqNkZzWmtmbGVic1lQeF9UOVBTdFJrS1E?oc=5"
     },
     {
-      "title": "BOJ Set to Cap Year With Most Rate Hikes in 37 Years: Day Guide",
-      "source": "Bloomberg.com",
+      "title": "Japan’s yen continues slide, nearing low that triggered intervention",
+      "source": "Al Jazeera",
       "category": "CENTRAL BANKS",
       "currency": "JPY",
       "dir": "BULLISH",
       "impact": "HIGH",
-      "publishedAt": "Wed, 16 Dec 2026 21:00:00 GMT",
+      "publishedAt": "Wed, 16 Dec 2026 09:46:50 GMT",
       "currencyImpacts": [
         {
           "code": "JPY",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "BOJ Set to Cap Year With Most Rate Hikes in 37 Years: Day Guide (reported by Bloomberg.com). BOJ Set to Cap Year With Most Rate Hikes in 37 Years: Day Guide Bloomberg.com Market participants are evaluating the full implications of this report for the JPY interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "Japan’s yen continues slide, nearing low that triggered intervention (reported by Al Jazeera). Japan’s yen continues slide, nearing low that triggered intervention Al Jazeera Market participants are evaluating the full implications of this report for the JPY interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
-        "Core Headline & Source (Bloomberg.com): BOJ Set to Cap Year With Most Rate Hikes in 37 Years: Day Guide.",
-        "Full Report Context: BOJ Set to Cap Year With Most Rate Hikes in 37 Years: Day Guide Bloomberg.com.",
+        "Core Headline & Source (Al Jazeera): Japan’s yen continues slide, nearing low that triggered intervention.",
+        "Full Report Context: Japan’s yen continues slide, nearing low that triggered intervention Al Jazeera.",
         "Direct JPY Currency Impact (BULLISH): The details across the full report lean BULLISH for JPY by shifting near-term monetary policy expectations and institutional capital flows."
       ],
-      "fullArticleText": "BOJ Set to Cap Year With Most Rate Hikes in 37 Years: Day Guide Bloomberg.com",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPT005Vkt2Y2plbG8zbHl5MWFmVWNxQTRELTFNeGxMc0tRdHBScjZoRWVxYWdMNlV2OUVQRFp2UFA0VXZtZEJ5czQxdXZLRmJnSkRhRXRtVi1IVFp1azUtMmo5UHpIQ0RKNm5jZG1WUDFyZnplTVBfd1B3RkhacTlxY1hPdDJtREk1ZHBXbXRkRDlKS19qcXowWUE4T3YyV2tyZWI4QmJ3ZzdDV3VtcFVpRkxOOA?oc=5"
+      "fullArticleText": "Japan’s yen continues slide, nearing low that triggered intervention Al Jazeera",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNUW4zZTRDNmF0UkpHSXFDSVVMU3YyU0hTRUw1NkN6N3lpN2ticllkZHdaWkVzaGU4a0t1eEVQUC0tNVc1S0tOOGlSWVhJUnpMSVJUckhJSy1sVTVwWEFoV0hHY1ljV1dCQTRHa3pseXhoQUl0UEl4Wkx6U3JKckpuSUZ5SGRDOWxrRjNkS0JHNkx1RzV1X3E3b3J2dG9lMDB3RU5NOG0tdjRqY3JqNGtsbdIBtgFBVV95cUxQbVA4U29wR3l2THlFcU9zY0RiLWRtdWpTVWZUMDk2NXZ6NDhtOFpkQUpqVW51dXdjQjFCbGY5MmJ5VjVWQUljTmtRRENzaFRWSDhqYVdUZnRWSXRieUtWNDg1NGl6bkRCOUlfZGhEcHV5R0RtMWk2M25CR2Q5bGJvejl1b21CUGNkRFJkNlo3enI4MWZzS2hiMlB5c1U2MjdtRXE4cUQyN2tHbE5NUWJNMlpZSkU0UQ?oc=5"
     },
     {
       "title": "Bank of Japan set to hike rates to 31-year high, signal more to come",
@@ -2214,142 +2329,27 @@
       "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPaTRhSGxfNjhKOHZ1TXlBdXdkbVAxdHd6RDVfV1dldWQ1ci1DZGVTUW9tV0txSlR0c054eGVJWWZ2dlhYZzUyUlg2ZE9mVHp4Wm12OTZGY0pDSDJKRlBZOEM4X0RLQVBZTWhobm1XcTAxWHRsaUdtYnlKZjFmZVN5LVBBdWc3M0JKVXZNZHlFVG5PVkdQbWpwVUN0ZDJKUmc4aWFKWUk0N2xrSHlzYkstQV9CSWJGWUtRNmpSQkpCcw?oc=5"
     },
     {
-      "title": "Japan’s yen continues slide, nearing low that triggered intervention",
-      "source": "Al Jazeera",
+      "title": "Bank of Japan set to take rates to 31-year high",
+      "source": "The Japan Times",
       "category": "CENTRAL BANKS",
       "currency": "JPY",
       "dir": "BULLISH",
       "impact": "HIGH",
-      "publishedAt": "Wed, 16 Dec 2026 09:46:50 GMT",
+      "publishedAt": "Wed, 16 Dec 2026 04:56:00 GMT",
       "currencyImpacts": [
         {
           "code": "JPY",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Japan’s yen continues slide, nearing low that triggered intervention (reported by Al Jazeera). Japan’s yen continues slide, nearing low that triggered intervention Al Jazeera Market participants are evaluating the full implications of this report for the JPY interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "Bank of Japan set to take rates to 31-year high (reported by The Japan Times). Bank of Japan set to take rates to 31-year high The Japan Times Market participants are evaluating the full implications of this report for the JPY interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
-        "Core Headline & Source (Al Jazeera): Japan’s yen continues slide, nearing low that triggered intervention.",
-        "Full Report Context: Japan’s yen continues slide, nearing low that triggered intervention Al Jazeera.",
+        "Core Headline & Source (The Japan Times): Bank of Japan set to take rates to 31-year high.",
+        "Full Report Context: Bank of Japan set to take rates to 31-year high The Japan Times.",
         "Direct JPY Currency Impact (BULLISH): The details across the full report lean BULLISH for JPY by shifting near-term monetary policy expectations and institutional capital flows."
       ],
-      "fullArticleText": "Japan’s yen continues slide, nearing low that triggered intervention Al Jazeera",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNUW4zZTRDNmF0UkpHSXFDSVVMU3YyU0hTRUw1NkN6N3lpN2ticllkZHdaWkVzaGU4a0t1eEVQUC0tNVc1S0tOOGlSWVhJUnpMSVJUckhJSy1sVTVwWEFoV0hHY1ljV1dCQTRHa3pseXhoQUl0UEl4Wkx6U3JKckpuSUZ5SGRDOWxrRjNkS0JHNkx1RzV1X3E3b3J2dG9lMDB3RU5NOG0tdjRqY3JqNGtsbdIBtgFBVV95cUxQbVA4U29wR3l2THlFcU9zY0RiLWRtdWpTVWZUMDk2NXZ6NDhtOFpkQUpqVW51dXdjQjFCbGY5MmJ5VjVWQUljTmtRRENzaFRWSDhqYVdUZnRWSXRieUtWNDg1NGl6bkRCOUlfZGhEcHV5R0RtMWk2M25CR2Q5bGJvejl1b21CUGNkRFJkNlo3enI4MWZzS2hiMlB5c1U2MjdtRXE4cUQyN2tHbE5NUWJNMlpZSkU0UQ?oc=5"
-    },
-    {
-      "title": "Swiss National Bank's Schlegel: Ready to take policy action to ensure price stability",
-      "source": "FXStreet",
-      "category": "CENTRAL BANKS",
-      "currency": "CHF",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "Thu, 10 Dec 2026 09:09:01 GMT",
-      "currencyImpacts": [
-        {
-          "code": "CHF",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Swiss National Bank's Schlegel: Ready to take policy action to ensure price stability (reported by FXStreet). Swiss National Bank's Schlegel: Ready to take policy action to ensure price stability FXStreet Market participants are evaluating the full implications of this report for the CHF interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
-      "keyTakeaways": [
-        "Core Headline & Source (FXStreet): Swiss National Bank's Schlegel: Ready to take policy action to ensure price stability.",
-        "Full Report Context: Swiss National Bank's Schlegel: Ready to take policy action to ensure price stability FXStreet.",
-        "Direct CHF Currency Impact (BULLISH): The details across the full report lean BULLISH for CHF by shifting near-term monetary policy expectations and institutional capital flows."
-      ],
-      "fullArticleText": "Swiss National Bank's Schlegel: Ready to take policy action to ensure price stability FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNcFB5OWM0MzBVMnhubWlXVFVweXJXTDFSdm55NzFUaDBPTWh2SHZ3SHlSb1h1MzlSZHU1Tk95VnI0U25ubHVlYk12aWVldGEwNW9Ca055TFg2al8xQktBUUhUY0xlLTdnWWliYzhHZEdCdWZZbVBEQUZLTHl5c2Jib1lNVS01Y0lhYlhZMGRmb1VKOEkwN0FBbzJXbUtzNmpsWkgwZXJ5YnBsUThrcWh0Vmo4dGtiRzdmQUhYYUlRVUk0Y0pN?oc=5"
-    },
-    {
-      "title": "SNB Ends War Footing Over Franc Strength as Rate Kept at Zero",
-      "source": "Bloomberg",
-      "category": "CENTRAL BANKS",
-      "currency": "CHF",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "Thu, 24 Sep 2026 07:00:00 GMT",
-      "currencyImpacts": [
-        {
-          "code": "CHF",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "SNB Ends War Footing Over Franc Strength as Rate Kept at Zero (reported by Bloomberg). SNB Ends War Footing Over Franc Strength as Rate Kept at Zero Bloomberg Market participants are evaluating the full implications of this report for the CHF interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
-      "keyTakeaways": [
-        "Core Headline & Source (Bloomberg): SNB Ends War Footing Over Franc Strength as Rate Kept at Zero.",
-        "Full Report Context: SNB Ends War Footing Over Franc Strength as Rate Kept at Zero Bloomberg.",
-        "Direct CHF Currency Impact (BULLISH): The details across the full report lean BULLISH for CHF by shifting near-term monetary policy expectations and institutional capital flows."
-      ],
-      "fullArticleText": "SNB Ends War Footing Over Franc Strength as Rate Kept at Zero Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQSW1sX1FvWWswdXBsbG5YRGVDM09DcHpoMTlOekxLaTlkX1d0aURnOERPTWhrZ0JmZ3JtQVAtWWIzQWtnQzRpSFlzSkdXM2xwTlFxYXpnbVZVTHdUeU9oOFU1MTFiWjJoTmVUMkNCZ3prSjNQQnJEUWxIejRZVFc0RElHbkV2RVUyZXJwTUJJeWpDV3FTVTZXbHFNeG9SaDRfRjV2QWo1X3FsaWJ2aG1WaHNB?oc=5"
-    },
-    {
-      "title": "Swiss National Bank preview: Inflation offers no case for a rate hike",
-      "source": "ING Think",
-      "category": "CENTRAL BANKS",
-      "currency": "CHF",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "Fri, 04 Dec 2026 08:00:00 GMT",
-      "currencyImpacts": [
-        {
-          "code": "CHF",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Swiss National Bank preview: Inflation offers no case for a rate hike (reported by ING Think). Swiss National Bank preview: Inflation offers no case for a rate hike ING Think Market participants are evaluating the full implications of this report for the CHF interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
-      "keyTakeaways": [
-        "Core Headline & Source (ING Think): Swiss National Bank preview: Inflation offers no case for a rate hike.",
-        "Full Report Context: Swiss National Bank preview: Inflation offers no case for a rate hike ING Think.",
-        "Direct CHF Currency Impact (BULLISH): The details across the full report lean BULLISH for CHF by shifting near-term monetary policy expectations and institutional capital flows."
-      ],
-      "fullArticleText": "Swiss National Bank preview: Inflation offers no case for a rate hike ING Think",
-      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQdlgxTk44NUFEdGQxNUJkajZtYVVtMW16NUJkWldlRDFVdWhPekFjYkFHbi1SS1EtX1VVaEhRcDl1eG9LaGNsd0FLdXk4dThxZDBIcjc4ZHZNUG9ObWxuQ25TUWRFRFlCQUwxSkc2V2xVOTA4WW94SzZnWUFMTXo5V0Rad2RabXlhYkY5WFJQbzdWLUNqLTVmSjJuemZVU3ZJdHc?oc=5"
-    },
-    {
-      "title": "Swiss central bank readies for FX intervention if safe haven franc strengthens",
-      "source": "CNBC",
-      "category": "CENTRAL BANKS",
-      "currency": "CHF",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "Thu, 18 Jun 2026 07:00:00 GMT",
-      "currencyImpacts": [
-        {
-          "code": "CHF",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Swiss central bank readies for FX intervention if safe haven franc strengthens (reported by CNBC). Swiss central bank readies for FX intervention if safe haven franc strengthens CNBC Market participants are evaluating the full implications of this report for the CHF interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
-      "keyTakeaways": [
-        "Core Headline & Source (CNBC): Swiss central bank readies for FX intervention if safe haven franc strengthens.",
-        "Full Report Context: Swiss central bank readies for FX intervention if safe haven franc strengthens CNBC.",
-        "Direct CHF Currency Impact (BULLISH): The details across the full report lean BULLISH for CHF by shifting near-term monetary policy expectations and institutional capital flows."
-      ],
-      "fullArticleText": "Swiss central bank readies for FX intervention if safe haven franc strengthens CNBC",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNU3V0bDVsOUQzcmpzUXk2bkJnNC0tcEp4TE0tZWVyMGthamFjWmZnc1k4bUhQSVVSVW9Wa2xBdXRKajFXM0lnamZsMTFpZkZDeDd6YXk1Z3hRRWZUMXRkUWp1c1JLTWsxamtRNktWODFFX2VSMTM2dFQzR193dnFWT3d2blhLQm50WjFxbXdBdThhTFZpel9STVhEM1hjV0XSAaQBQVVfeXFMT1ZoYVBBYVNOVHhtUFVXdEtpaDF4ZmNZYXU2OUdONjd0QTdRSXhvMzlaeF9EOGN0S2VGUE1kcUFrcm9RYVk3Nm50d3AxUjY3aklidkhtSDZXYk1TRXp1dHdXY0NRdXR1dk8wR2k1RjR5N0tBME85TTkyQWtFdjdGUmJ2dmZWQldGbV9Za3VhN0ZuY0t3eXZiYm1xZ3hpSERZQi16cnU?oc=5"
-    },
-    {
-      "title": "Swiss National Bank's Schlegel: Ready to take policy action to ensure price stability.",
-      "source": "Mitrade",
-      "category": "CENTRAL BANKS",
-      "currency": "CHF",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "Thu, 10 Dec 2026 09:46:14 GMT",
-      "currencyImpacts": [
-        {
-          "code": "CHF",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Swiss National Bank's Schlegel: Ready to take policy action to ensure price stability. (reported by Mitrade). Swiss National Bank's Schlegel: Ready to take policy action to ensure price stability. Mitrade Market participants are evaluating the full implications of this report for the CHF interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
-      "keyTakeaways": [
-        "Core Headline & Source (Mitrade): Swiss National Bank's Schlegel: Ready to take policy action to ensure price stability..",
-        "Full Report Context: Swiss National Bank's Schlegel: Ready to take policy action to ensure price stability. Mitrade.",
-        "Direct CHF Currency Impact (BULLISH): The details across the full report lean BULLISH for CHF by shifting near-term monetary policy expectations and institutional capital flows."
-      ],
-      "fullArticleText": "Swiss National Bank's Schlegel: Ready to take policy action to ensure price stability. Mitrade",
-      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOTzk3NzFNZmJneUtPZ3JFeVZpR0RPS2p5eTRXMFgtVGkzUm9pTWdic0JrZm14emtZLWxRZFhOVUZGMGZVS2hDRXlFQ1UzWmwydWtXR0lXOFdGa2VocjFsdGlhYjRTTGdRNnBWRnBWcVRTaHBZZ0dhUzJWNFBpeG9tOXBZNA?oc=5"
+      "fullArticleText": "Bank of Japan set to take rates to 31-year high The Japan Times",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNRng3M0h0UGpMU01Hc3lIMko5OVN1ZGlQVE1WZmRhV3FvUGhINmxGTUQwam9vWGRmNGpqSTRCUVozYVY2WVphbllPbS1hTHFCVGdoZ2gzNU1MX1hmeUs0UFhiQ2h5QVpyTEpSSXMzaWVnMlN6UTdVbTl4M3Bfc0I1ZU8wNVJCMXZD?oc=5"
     },
     {
       "title": "Australian Dollar recovers as RBA doubts over adequacy of policy restrictiveness",
