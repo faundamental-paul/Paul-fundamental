@@ -255,6 +255,7 @@ def fetch_cross_asset_regime():
 
     regime = "RISK-OFF" if (vix >= 19.0 or hy_bps >= 360 or vix_term_spread < 0) else "RISK-ON"
 
+    # Weighted Risk-On score (0–100): VIX level + HY credit spreads + VIX term structure (Contango vs Backwardation)
     vix_component = max(0.0, min(100.0, 100.0 - (vix - 12.0) * 4.5))
     hy_component = max(0.0, min(100.0, 100.0 - (hy_bps - 260) * 0.45))
     term_bonus = 8.0 if vix_term_spread >= 1.5 else (0.0 if vix_term_spread >= 0 else -14.0)
@@ -322,7 +323,7 @@ def fetch_free_frankfurter_fx_rates():
 
 
 def fetch_live_news_wire():
-    """Fetches fresh (<= 5 days) English-only G8 headlines strictly from Tier-1 financial sources."""
+    """Fetches fresh (<= 5 days) English-only G8 headlines strictly from Tier-1 financial sources (Reuters, Bloomberg, Financial Times, WSJ, CNBC, MarketWatch, FXStreet)."""
     now_utc = datetime.now(timezone.utc)
     cutoff_dt = now_utc - timedelta(days=5)
 
@@ -534,8 +535,6 @@ def fetch_fred_official_macro_series():
             {"id": "AUSCPIALLQINMEI", "title": "Australia Quarterly CPI QoQ", "pillar": "INFLATION", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
             {"id": "AUSCPIALLQINMEI", "title": "Australia Quarterly CPI YoY", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy_q", "unit": "%", "isMain": True},
             {"id": "LRUNTTTTAUM156S", "title": "Australia Unemployment Rate", "pillar": "LABOR", "impact": "HIGH", "mode": "raw", "unit": "%", "isMain": True},
-            {"id": "NGDPRSAXDCAAUQ", "title": "Australian GDP QoQ", "pillar": "GROWTH", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
-            {"id": "NGDPRSAXDCAAUQ", "title": "Australian GDP YoY", "pillar": "GROWTH", "impact": "HIGH", "mode": "yoy_q", "unit": "%", "isMain": True},
         ],
         "NZD": [
             {"id": "NZLCPIALLQINMEI", "title": "New Zealand Quarterly CPI QoQ", "pillar": "INFLATION", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
@@ -647,15 +646,16 @@ def _is_main_indicator(ccy, title):
 
 
 def fetch_economic_calendar_90d(existing_scorecards=None):
-    """Fetches real-time Actual, Forecast & Previous macro releases from TradingView Economic Calendar + FRED 10-print official series + persistent feed.json memory."""
+    """Fetches real-time Actual, Forecast & Previous macro releases from EODHD Economic Events API (primary, 365d lookback so every tile shows its latest real print) + TradingView fallback + FRED 10-print official series + persistent feed.json memory."""
     now_utc = datetime.now(timezone.utc)
     start_dt = (now_utc - timedelta(days=365)).strftime("%Y-%m-%dT00:00:00.000Z")
     end_dt = (now_utc + timedelta(days=35)).strftime("%Y-%m-%dT23:59:59.000Z")
+    start_ymd = (now_utc - timedelta(days=365)).strftime("%Y-%m-%d")
+    end_ymd = (now_utc + timedelta(days=35)).strftime("%Y-%m-%d")
 
     country_to_ccy = {
-        "US": "USD", "EU": "EUR", "DE": "EUR", "EMU": "EUR",
-        "GB": "GBP", "JP": "JPY", "CH": "CHF", "AU": "AUD",
-        "NZ": "NZD", "CA": "CAD",
+        "US": "USD", "EU": "EUR", "DE": "EUR", "GB": "GBP",
+        "JP": "JPY", "CH": "CHF", "AU": "AUD", "NZ": "NZD", "CA": "CAD",
     }
 
     events = []
@@ -663,321 +663,266 @@ def fetch_economic_calendar_90d(existing_scorecards=None):
 
     def _classify_pillar(title):
         t_low = title.lower()
-        if any(k in t_low for k in ("cpi", "pce", "ppi", "inflation", "price")):
+        if any(k in t_low for k in ("cpi", "pce", "ppi", "inflation", "price", "expectations")):
             return "INFLATION"
-        if any(k in t_low for k in ("payroll", "unemployment", "employment", "jobless", "wage", "earnings", "claims", "jolts")):
+        if any(k in t_low for k in ("payroll", "nfp", "unemployment", "employment", "jobless", "wage", "earnings", "claims", "jolts", "adp", "claimant", "jobs/applications", "labour cost")):
             return "LABOR"
-        if any(k in t_low for k in ("rate", "fomc", "ecb", "boe", "boj", "snb", "rba", "rbnz", "boc", "speech", "minutes", "press conference", "gov")):
+        if any(k in t_low for k in ("rate decision", "interest rate", "fomc", "ecb", "boe", "boj", "snb", "rba", "rbnz", "boc", "speech", "minutes", "press conference", "gov ", "monetary policy")):
             return "CENTRAL BANK"
         return "GROWTH"
 
-    def _fmt_tv_val(val, unit, scale):
+    def _fmt_eodhd_val(val):
         if val is None or val == "":
             return ""
         try:
             num = float(val)
-            u = str(unit or "").strip()
-            sc = str(scale or "").strip().upper()
-            if u == "%":
-                return f"{num:.2f}%" if abs(num) < 10 else f"{num:.1f}%"
-            if sc in ("K", "M", "B", "T"):
-                return f"{num:.1f}{sc}"
             if abs(num) >= 1000:
                 return f"{num:,.0f}"
             return f"{num:.2f}" if num % 1 != 0 else f"{int(num)}"
         except Exception:
             return str(val).strip()
 
-    tv_url = (
-        f"https://economic-calendar.tradingview.com/events"
-        f"?from={urllib.parse.quote(start_dt)}&to={urllib.parse.quote(end_dt)}"
-        f"&countries=US,EU,DE,GB,JP,CH,AU,NZ,CA"
-    )
-    try:
-        req = urllib.request.Request(
-            tv_url,
-            headers={
-                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
-                "Origin": "https://www.tradingview.com",
-                "Referer": "https://www.tradingview.com/economic-calendar/",
-                "Accept": "application/json",
-            },
-        )
-        with urllib.request.urlopen(req, timeout=15) as resp:
-            payload = json.loads(resp.read().decode("utf-8", errors="ignore"))
-        raw_items = payload.get("result", []) if isinstance(payload, dict) else []
-
-        for item in raw_items:
-            iso_country = str(item.get("country", "")).strip().upper()
-            ccy = country_to_ccy.get(iso_country)
-            if not ccy:
-                continue
-            title = str(item.get("title") or item.get("indicator") or "").strip()
-            dt_raw = str(item.get("date") or "").strip()
-            if not title or not dt_raw:
-                continue
+    # 1) PRIMARY: EODHD Official Economic Events API (requires EODHD_API_KEY secret)
+    eodhd_key = os.environ.get("EODHD_API_KEY", "").strip()
+    if eodhd_key:
+        for iso_country in ("US", "EU", "DE", "GB", "JP", "CH", "AU", "NZ", "CA"):
+            ccy = country_to_ccy[iso_country]
+            eodhd_url = (
+                f"https://eodhd.com/api/economic-events"
+                f"?api_token={urllib.parse.quote(eodhd_key)}"
+                f"&from={start_ymd}&to={end_ymd}"
+                f"&country={iso_country}&limit=1000&fmt=json"
+            )
             try:
-                ev_dt = datetime.fromisoformat(dt_raw.replace("Z", "+00:00")).astimezone(timezone.utc)
-            except Exception:
-                continue
+                req = urllib.request.Request(eodhd_url, headers={"User-Agent": "Mozilla/5.0"})
+                with urllib.request.urlopen(req, timeout=15) as resp:
+                    raw_list = json.loads(resp.read().decode("utf-8", errors="ignore"))
+                if not isinstance(raw_list, list):
+                    continue
+                for item in raw_list:
+                    title = str(item.get("event") or item.get("type") or "").strip()
+                    dt_raw = str(item.get("date") or "").strip()
+                    if not title or not dt_raw:
+                        continue
+                    try:
+                        ev_dt = datetime.fromisoformat(dt_raw.replace("Z", "+00:00").replace(" ", "T"))
+                        if ev_dt.tzinfo is None:
+                            ev_dt = ev_dt.replace(tzinfo=timezone.utc)
+                        else:
+                            ev_dt = ev_dt.astimezone(timezone.utc)
+                    except Exception:
+                        continue
 
-            imp_num = int(item.get("importance") or 0)
-            impact = "HIGH" if imp_num >= 1 else ("MEDIUM" if imp_num == 0 else "LOW")
+                    dedup_key = (ccy, title, ev_dt.strftime("%Y-%m-%d %H:%M"))
+                    if dedup_key in seen:
+                        continue
+                    seen.add(dedup_key)
 
-            dedup_key = (ccy, title, ev_dt.strftime("%Y-%m-%d %H:%M"))
-            if dedup_key in seen:
-                continue
-            seen.add(dedup_key)
+                    comp = str(item.get("comparison") or "").lower()
+                    actual_val = _fmt_eodhd_val(item.get("actual"))
+                    forecast_val = _fmt_eodhd_val(item.get("estimate"))
+                    prev_val = _fmt_eodhd_val(item.get("previous"))
+                    impact = "HIGH" if _is_main_indicator(ccy, title) else "MEDIUM"
+                    if "change" in comp or "rate" in title.lower() or "cpi" in title.lower() or "gdp" in title.lower():
+                        if actual_val and "%" not in actual_val and any(k in title.lower() for k in ("rate", "cpi", "pce", "ppi", "inflation", "gdp", "sales", "earnings", "wage")):
+                            actual_val = f"{actual_val}%"
+                        if forecast_val and "%" not in forecast_val and any(k in title.lower() for k in ("rate", "cpi", "pce", "ppi", "inflation", "gdp", "sales", "earnings", "wage")):
+                            forecast_val = f"{forecast_val}%"
+                        if prev_val and "%" not in prev_val and any(k in title.lower() for k in ("rate", "cpi", "pce", "ppi", "inflation", "gdp", "sales", "earnings", "wage")):
+                            prev_val = f"{prev_val}%"
 
-            unit = item.get("unit", "")
-            scale = item.get("scale", "")
-            actual_val = _fmt_tv_val(item.get("actual"), unit, scale)
-            forecast_val = _fmt_tv_val(item.get("forecast"), unit, scale)
-            prev_val = _fmt_tv_val(item.get("previous"), unit, scale)
-            is_passed = ev_dt <= now_utc
+                    events.append({
+                        "date": ev_dt.strftime("%Y-%m-%d"),
+                        "dayLabel": ev_dt.strftime("%a, %b %d"),
+                        "time": ev_dt.strftime("%H:%M UTC"),
+                        "timestampUtc": ev_dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                        "currency": ccy,
+                        "pillar": _classify_pillar(title),
+                        "impact": impact,
+                        "isMain": _is_main_indicator(ccy, title),
+                        "title": title,
+                        "actual": actual_val,
+                        "forecast": forecast_val,
+                        "previous": prev_val,
+                        "isPassed": ev_dt <= now_utc,
+                        "source": "EODHD Official Economic Events",
+                        "history": [],
+                    })
+            except Exception as err:
+                print(f"[WARN] EODHD fetch issue for {iso_country}: {err}")
+        print(f"[OK] EODHD Economic Events synced: {len(events)} real G8 events.")
 
-            events.append({
-                "date": ev_dt.strftime("%Y-%m-%d"),
-                "dayLabel": ev_dt.strftime("%a, %b %d"),
-                "time": ev_dt.strftime("%H:%M UTC"),
-                "timestampUtc": ev_dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
-                "currency": ccy,
-                "pillar": _classify_pillar(title),
-                "impact": impact,
-                "isMain": impact in ("HIGH", "MEDIUM") and _is_main_indicator(ccy, title),
-                "title": title,
-                "actual": actual_val,
-                "forecast": forecast_val,
-                "previous": prev_val,
-                "isPassed": is_passed,
-                "source": "TradingView Official Calendar",
-                "history": [],
-            })
-        print(f"[OK] TradingView Economic Calendar synced: {len(events)} real G8 events.")
-    except Exception as err:
-        print(f"[WARN] TradingView calendar fetch issue: {err}")
+    # 2) FALLBACK: TradingView Economic Calendar API (runs only if EODHD returned 0 events)
+    if not events:
+        tv_url = (
+            f"https://economic-calendar.tradingview.com/events"
+            f"?from={urllib.parse.quote(start_dt)}&to={urllib.parse.quote(end_dt)}"
+            f"&countries=US,EU,DE,GB,JP,CH,AU,NZ,CA"
+        )
+        try:
+            req = urllib.request.Request(
+                tv_url,
+                headers={
+                    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+                    "Origin": "https://www.tradingview.com",
+                    "Referer": "https://www.tradingview.com/economic-calendar/",
+                    "Accept": "application/json",
+                },
+            )
+            with urllib.request.urlopen(req, timeout=12) as resp:
+                payload = json.loads(resp.read().decode("utf-8", errors="ignore"))
+            raw_items = payload.get("result", []) if isinstance(payload, dict) else []
+
+            def _fmt_tv_val(val, unit, scale):
+                if val is None or val == "":
+                    return ""
+                try:
+                    num = float(val)
+                    u = str(unit or "").strip()
+                    sc = str(scale or "").strip().upper()
+                    if u == "%":
+                        return f"{num:.2f}%" if abs(num) < 10 else f"{num:.1f}%"
+                    if sc in ("K", "M", "B", "T"):
+                        return f"{num:.1f}{sc}"
+                    if abs(num) >= 1000:
+                        return f"{num:,.0f}"
+                    return f"{num:.2f}" if num % 1 != 0 else f"{int(num)}"
+                except Exception:
+                    return str(val).strip()
+
+            for item in raw_items:
+                iso_country = str(item.get("country", "")).strip().upper()
+                ccy = country_to_ccy.get(iso_country)
+                if not ccy:
+                    continue
+                title = str(item.get("title") or item.get("indicator") or "").strip()
+                dt_raw = str(item.get("date") or "").strip()
+                if not title or not dt_raw:
+                    continue
+                try:
+                    ev_dt = datetime.fromisoformat(dt_raw.replace("Z", "+00:00")).astimezone(timezone.utc)
+                except Exception:
+                    continue
+
+                imp_num = int(item.get("importance") or 0)
+                impact = "HIGH" if imp_num >= 1 else ("MEDIUM" if imp_num == 0 else "LOW")
+
+                dedup_key = (ccy, title, ev_dt.strftime("%Y-%m-%d %H:%M"))
+                if dedup_key in seen:
+                    continue
+                seen.add(dedup_key)
+
+                unit = item.get("unit", "")
+                scale = item.get("scale", "")
+                actual_val = _fmt_tv_val(item.get("actual"), unit, scale)
+                forecast_val = _fmt_tv_val(item.get("forecast"), unit, scale)
+                prev_val = _fmt_tv_val(item.get("previous"), unit, scale)
+                is_passed = ev_dt <= now_utc
+
+                events.append({
+                    "date": ev_dt.strftime("%Y-%m-%d"),
+                    "dayLabel": ev_dt.strftime("%a, %b %d"),
+                    "time": ev_dt.strftime("%H:%M UTC"),
+                    "timestampUtc": ev_dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                    "currency": ccy,
+                    "pillar": _classify_pillar(title),
+                    "impact": impact,
+                    "isMain": impact in ("HIGH", "MEDIUM") and _is_main_indicator(ccy, title),
+                    "title": title,
+                    "actual": actual_val,
+                    "forecast": forecast_val,
+                    "previous": prev_val,
+                    "isPassed": is_passed,
+                    "source": "TradingView Official Calendar",
+                    "history": [],
+                })
+            print(f"[OK] TradingView Economic Calendar synced: {len(events)} real G8 events.")
+        except Exception as err:
+            print(f"[WARN] TradingView calendar fetch issue: {err}")
 
     events.sort(key=lambda x: x["timestampUtc"])
     fred_series = fetch_fred_official_macro_series()
     scorecards = {c: [] for c in G8_CURRENCIES}
 
-    for ccy, curated_list in MAIN_CURATED_INDICATORS.items():
+    for ccy in G8_CURRENCIES:
         fred_rows = fred_series.get(ccy, [])
         prev_rows = (existing_scorecards or {}).get(ccy, [])
+        # Toate evenimentele reale cu ACTUAL din TradingView (cele mai noi primele)
         ccy_tv_released = [ev for ev in reversed(events) if ev["currency"] == ccy and ev.get("actual")]
-        ccy_tv_any_with_vals = [
-            ev for ev in reversed(events)
-            if ev["currency"] == ccy and (ev.get("actual") or ev.get("previous") or ev.get("forecast"))
-        ]
         ccy_tv_upcoming = [ev for ev in events if ev["currency"] == ccy and not ev.get("actual") and not ev.get("isPassed")]
 
-        for pil, imp, c_title in curated_list:
-            c_low = c_title.lower()
-            exact_fred = next((fr for fr in fred_rows if fr["title"].lower() == c_low), None)
-            prev_cached = next(
-                (
-                    pr for pr in prev_rows
-                    if pr.get("title", "").lower() == c_low
-                    and pr.get("actual") not in ("", "—", "Pending", "Scheduled", None)
-                ),
-                None,
-            )
-
-            def _matches_title(candidate_title):
-                cand_low = candidate_title.lower()
-                if "sight deposits" in c_low or "sight deposit" in c_low:
-                    return "sight deposit" in cand_low or "deposits" in cand_low
-                if "current account" in c_low:
-                    return "current account" in cand_low
-                if "wage price" in c_low:
-                    return "wage price" in cand_low or ("wage" in cand_low and "price" in cand_low)
-                if "cash earnings" in c_low or "average earnings" in c_low:
-                    return "cash earnings" in cand_low or "average earnings" in cand_low or "earnings" in cand_low
-                if "unemployment rate" in c_low:
-                    return "unemployment rate" in cand_low or "unemployment" in cand_low
-                if "nonfarm payroll" in c_low:
-                    return "non farm" in cand_low or "nonfarm" in cand_low or "payroll" in cand_low
-                if "initial jobless" in c_low:
-                    return "initial jobless" in cand_low
-                if "kof" in c_low:
-                    return "kof" in cand_low
-                if "manufacturing pmi" in c_low:
-                    return "manufacturing pmi" in cand_low or ("pmi" in cand_low and "manufacturing" in cand_low)
-                if "services pmi" in c_low:
-                    return "services pmi" in cand_low or ("pmi" in cand_low and ("services" in cand_low or "service" in cand_low))
-                if "cpi" in c_low and "mom" in c_low:
-                    is_core_want = "core" in c_low
-                    is_core_cand = "core" in cand_low
-                    return ("cpi" in cand_low or "inflation rate" in cand_low or "hicp" in cand_low) and "mom" in cand_low and (is_core_want == is_core_cand)
-                if "cpi" in c_low and "yoy" in c_low:
-                    is_core_want = "core" in c_low
-                    is_core_cand = "core" in cand_low
-                    return ("cpi" in cand_low or "inflation rate" in cand_low or "hicp" in cand_low) and "yoy" in cand_low and (is_core_want == is_core_cand)
-                if "services cpi" in c_low:
-                    return "services" in cand_low and ("cpi" in cand_low or "inflation" in cand_low)
-                if "pce" in c_low and "mom" in c_low:
-                    return "pce" in cand_low and "mom" in cand_low
-                if "pce" in c_low and "yoy" in c_low:
-                    return "pce" in cand_low and "yoy" in cand_low
-                if "gdp" in c_low and "qoq" in c_low:
-                    return "gdp" in cand_low and ("qoq" in cand_low or "quarter" in cand_low or "growth rate" in cand_low or "gdp" == cand_low.strip())
-                if "gdp" in c_low and "yoy" in c_low:
-                    return "gdp" in cand_low and ("yoy" in cand_low or "annual" in cand_low or "year" in cand_low or "growth rate" in cand_low)
-                if "building permits" in c_low:
-                    return "building permits" in cand_low or "permits" in cand_low
-                if "business confidence" in c_low:
-                    return "business confidence" in cand_low or "confidence" in cand_low
-                if "wage price index" in c_low:
-                    return "wage price" in cand_low
-                if "retail sales" in c_low and "mom" in c_low:
-                    is_core = "core" in c_low
-                    return "retail sales" in cand_low and (("core" in cand_low) == is_core) and ("yoy" not in cand_low)
-                if "retail sales" in c_low and "yoy" in c_low:
-                    return "retail sales" in cand_low and "yoy" in cand_low
-                if "industrial production" in c_low:
-                    return "industrial production" in cand_low or "production" in cand_low
-                if "durable goods" in c_low:
-                    return "durable goods" in cand_low
-                if "trade balance" in c_low:
-                    return "trade balance" in cand_low or "balance of trade" in cand_low
-                if "consumer confidence" in c_low or "consumer climate" in c_low:
-                    return "consumer confidence" in cand_low or "consumer climate" in cand_low
-                if "ifo" in c_low:
-                    return "ifo" in cand_low
-                if "zew" in c_low:
-                    return "zew" in cand_low
-                if "tankan" in c_low:
-                    return "tankan" in cand_low
-                if "claimant count" in c_low:
-                    return "claimant count" in cand_low
-                if "jolts" in c_low:
-                    return "jolts" in cand_low
-                if "adp" in c_low:
-                    return "adp" in cand_low
-                if "ppi" in c_low:
-                    return "ppi" in cand_low or "producer price" in cand_low
-                if "ivey" in c_low:
-                    return "ivey" in cand_low
-                if "gdt" in c_low or "dairy" in c_low:
-                    return "gdt" in cand_low or "dairy" in cand_low
-                if "minutes" in c_low or "accounts" in c_low or "deliberations" in c_low:
-                    return "minutes" in cand_low or "accounts" in cand_low or "deliberations" in cand_low
-                if "rate decision" in c_low:
-                    return (
-                        "interest rate decision" in cand_low
-                        or "rate decision" in cand_low
-                        or "cash rate" in cand_low
-                        or "overnight rate" in cand_low
-                        or "bank rate" in cand_low
-                        or "policy rate" in cand_low
-                    )
-                c_tokens = [
-                    w for w in re.split(r"[^a-z0-9]+", c_low)
-                    if len(w) >= 3
-                    and w not in ("mom", "yoy", "qoq", "index", "rate", "flash", "final", "advance", "preliminary", "global", "cips", "hcob")
-                ]
-                hits = sum(1 for tok in c_tokens if tok in cand_low)
-                return hits >= min(2, max(1, len(c_tokens)))
-
-            matching_tv = [ev for ev in ccy_tv_released if _matches_title(ev["title"])]
-
-            if not matching_tv:
-                for kw in ("gdp", "cpi", "hicp", "pce", "ppi", "pmi", "unemployment", "payroll", "retail sales", "current account", "earnings", "wage", "rate"):
-                    if kw in c_low:
-                        matching_tv = [ev for ev in ccy_tv_released if kw in ev["title"].lower()]
-                        break
-
-            matching_fallback_tv = [ev for ev in ccy_tv_any_with_vals if _matches_title(ev["title"])]
-            matching_next = next((ev for ev in ccy_tv_upcoming if _matches_title(ev["title"])), None)
-
-            rolling_history = []
-            for ev in matching_tv:
-                entry = {
-                    "date": ev["dayLabel"],
-                    "actual": ev["actual"],
-                    "forecast": ev["forecast"] or "—",
-                    "previous": ev["previous"] or "—",
+        grouped_by_title = {}
+        for ev in ccy_tv_released:
+            if ev["pillar"] == "CENTRAL BANK":
+                continue
+            imp = (ev.get("impact") or "LOW").upper()
+            if imp not in ("HIGH", "MEDIUM"):
+                continue
+            raw_title = (ev.get("title") or "").strip()
+            if not raw_title:
+                continue
+            # Grupăm după titlul curățat ca să adunăm istoricul 10-Hist pentru același indicator
+            key = re.sub(r"\s+", " ", raw_title.lower()).strip()
+            if key not in grouped_by_title:
+                grouped_by_title[key] = {
+                    "latest": ev,
+                    "history": [],
                 }
-                if not any(h["date"] == entry["date"] and h["actual"] == entry["actual"] for h in rolling_history):
-                    rolling_history.append(entry)
-            if exact_fred:
-                for fh in exact_fred.get("history", []):
-                    if not any(h["date"] == fh["date"] for h in rolling_history):
-                        rolling_history.append(fh)
-            rolling_history = rolling_history[:10]
+            entry = {
+                "date": ev["dayLabel"],
+                "actual": ev["actual"],
+                "forecast": ev["forecast"] or "—",
+                "previous": ev["previous"] or "—",
+            }
+            if not any(h["date"] == entry["date"] and h["actual"] == entry["actual"] for h in grouped_by_title[key]["history"]):
+                grouped_by_title[key]["history"].append(entry)
 
-            if exact_fred:
-                scorecards[ccy].append({
-                    "pillar": pil,
-                    "impact": imp,
-                    "isMain": True,
-                    "title": c_title,
-                    "actual": exact_fred["actual"],
-                    "forecast": exact_fred["forecast"],
-                    "previous": exact_fred["previous"],
-                    "lastReleaseDate": exact_fred["lastReleaseDate"],
-                    "nextReleaseDate": matching_next["dayLabel"] if matching_next else "Upcoming Cycle",
-                    "source": exact_fred["source"],
-                    "history": rolling_history,
-                })
-            elif matching_tv:
-                latest_ev = matching_tv[0]
-                scorecards[ccy].append({
-                    "pillar": pil,
-                    "impact": imp,
-                    "isMain": True,
-                    "title": c_title,
-                    "actual": latest_ev["actual"],
-                    "forecast": latest_ev["forecast"] or "—",
-                    "previous": latest_ev["previous"] or "—",
-                    "lastReleaseDate": latest_ev["dayLabel"],
-                    "nextReleaseDate": matching_next["dayLabel"] if matching_next else "Upcoming Cycle",
-                    "source": f"TradingView ({latest_ev['title']})",
-                    "history": rolling_history,
-                })
-            elif prev_cached:
-                scorecards[ccy].append({
-                    "pillar": pil,
-                    "impact": imp,
-                    "isMain": True,
-                    "title": c_title,
-                    "actual": prev_cached.get("actual", "Pending"),
-                    "forecast": prev_cached.get("forecast", "—"),
-                    "previous": prev_cached.get("previous", "—"),
-                    "lastReleaseDate": prev_cached.get("lastReleaseDate", "Cached Print"),
-                    "nextReleaseDate": matching_next["dayLabel"] if matching_next else prev_cached.get("nextReleaseDate", "Upcoming Cycle"),
-                    "source": prev_cached.get("source", "Persistent feed.json"),
-                    "history": rolling_history or prev_cached.get("history", []),
-                })
-            elif matching_fallback_tv:
-                fb_ev = matching_fallback_tv[0]
-                scorecards[ccy].append({
-                    "pillar": pil,
-                    "impact": imp,
-                    "isMain": True,
-                    "title": c_title,
-                    "actual": fb_ev.get("actual") or fb_ev.get("previous") or "Scheduled",
-                    "forecast": fb_ev.get("forecast") or "—",
-                    "previous": fb_ev.get("previous") or "—",
-                    "lastReleaseDate": fb_ev["dayLabel"],
-                    "nextReleaseDate": matching_next["dayLabel"] if matching_next else "Upcoming Cycle",
-                    "source": f"TradingView ({fb_ev['title']})",
-                    "history": rolling_history,
-                })
-            else:
-                scorecards[ccy].append({
-                    "pillar": pil,
-                    "impact": imp,
-                    "isMain": True,
-                    "title": c_title,
-                    "actual": "Pending",
-                    "forecast": matching_next.get("forecast") or "—" if matching_next else "—",
-                    "previous": matching_next.get("previous") or "—" if matching_next else "—",
-                    "lastReleaseDate": f"Next: {matching_next['dayLabel']}" if matching_next else "No print in feed",
-                    "nextReleaseDate": matching_next["dayLabel"] if matching_next else "Upcoming Cycle",
-                    "source": "TradingView / FRED",
-                    "history": rolling_history,
-                })
+        # Adăugăm toți indicatorii reali HIGH & MEDIUM găsiți (zero Pending / zero "—")
+        seen_keys = set()
+        for key, bundle in grouped_by_title.items():
+            latest_ev = bundle["latest"]
+            title_low = latest_ev["title"].lower()
+            next_ev = next((u for u in ccy_tv_upcoming if u["title"].lower() == title_low), None)
+            scorecards[ccy].append({
+                "pillar": latest_ev["pillar"],
+                "impact": latest_ev["impact"],
+                "isMain": True,
+                "title": latest_ev["title"],
+                "actual": latest_ev["actual"],
+                "forecast": latest_ev["forecast"] or "—",
+                "previous": latest_ev["previous"] or "—",
+                "lastReleaseDate": latest_ev["dayLabel"],
+                "nextReleaseDate": next_ev["dayLabel"] if next_ev else "Upcoming Cycle",
+                "source": "TradingView Live + 10M History",
+                "history": bundle["history"][:10],
+            })
+            seen_keys.add(key)
+
+        # Bonus: adăugăm și seriile oficiale FRED DOAR dacă sunt proaspete (>= 2025-01-01) și nu sunt deja în listă
+        for fr in fred_rows:
+            if fr["pillar"] == "CENTRAL BANK":
+                continue
+            if fr.get("lastReleaseDate", "") < "2025-01-01":
+                continue
+            fk = re.sub(r"\s+", " ", fr["title"].lower()).strip()
+            if fk in seen_keys:
+                continue
+            scorecards[ccy].append({
+                "pillar": fr["pillar"],
+                "impact": fr["impact"],
+                "isMain": True,
+                "title": fr["title"],
+                "actual": fr["actual"],
+                "forecast": fr["forecast"],
+                "previous": fr["previous"],
+                "lastReleaseDate": fr["lastReleaseDate"],
+                "nextReleaseDate": "Upcoming Cycle",
+                "source": fr["source"],
+                "history": fr.get("history", [])[:10],
+            })
+
+        # Sortăm: HIGH primele, apoi MEDIUM
+        scorecards[ccy].sort(key=lambda r: (0 if r["impact"] == "HIGH" else 1, r["pillar"], r["title"]))
 
     return {
         "windowStart": now_utc.strftime("%Y-%m-%d"),
