@@ -45,6 +45,8 @@ MAIN_CURATED_INDICATORS = {
         ("GROWTH", "MEDIUM", "Core Durable Goods Orders MoM"),
         ("GROWTH", "MEDIUM", "Industrial Production MoM"),
         ("GROWTH", "MEDIUM", "CB Consumer Confidence"),
+        ("GROWTH", "MEDIUM", "Building Permits"),
+        ("GROWTH", "MEDIUM", "Current Account"),
         ("CENTRAL BANK", "HIGH", "FOMC Federal Funds Rate Decision"),
         ("CENTRAL BANK", "HIGH", "FOMC Dot Plot Projections"),
         ("CENTRAL BANK", "MEDIUM", "FOMC Meeting Minutes"),
@@ -70,6 +72,7 @@ MAIN_CURATED_INDICATORS = {
         ("GROWTH", "HIGH", "German ZEW Economic Sentiment"),
         ("GROWTH", "MEDIUM", "Eurozone Retail Sales MoM"),
         ("GROWTH", "MEDIUM", "German Industrial Production MoM"),
+        ("GROWTH", "MEDIUM", "Eurozone Current Account"),
         ("CENTRAL BANK", "HIGH", "ECB Deposit Facility Rate Decision"),
         ("CENTRAL BANK", "HIGH", "ECB Main Refinancing Rate Decision"),
         ("CENTRAL BANK", "MEDIUM", "ECB Monetary Policy Meeting Accounts"),
@@ -90,6 +93,7 @@ MAIN_CURATED_INDICATORS = {
         ("GROWTH", "HIGH", "S&P Global UK Flash Services PMI"),
         ("GROWTH", "HIGH", "UK Retail Sales MoM"),
         ("GROWTH", "HIGH", "UK Retail Sales YoY"),
+        ("GROWTH", "MEDIUM", "UK Current Account"),
         ("CENTRAL BANK", "HIGH", "BoE Official Bank Rate Decision"),
         ("CENTRAL BANK", "HIGH", "MPC Official Bank Rate Vote Split"),
     ],
@@ -107,6 +111,7 @@ MAIN_CURATED_INDICATORS = {
         ("GROWTH", "HIGH", "Japan Revised GDP QoQ"),
         ("GROWTH", "MEDIUM", "Japan Retail Sales YoY"),
         ("GROWTH", "MEDIUM", "Japan Industrial Production MoM"),
+        ("GROWTH", "MEDIUM", "Japan Current Account"),
         ("CENTRAL BANK", "HIGH", "BoJ Overnight Call Rate Decision"),
         ("CENTRAL BANK", "MEDIUM", "BoJ Summary of Opinions"),
     ],
@@ -120,6 +125,7 @@ MAIN_CURATED_INDICATORS = {
         ("GROWTH", "HIGH", "Swiss GDP YoY"),
         ("GROWTH", "HIGH", "KOF Economic Barometer"),
         ("GROWTH", "MEDIUM", "procure.ch Manufacturing PMI"),
+        ("GROWTH", "MEDIUM", "Swiss Current Account"),
         ("CENTRAL BANK", "HIGH", "SNB Policy Rate Decision"),
         ("CENTRAL BANK", "MEDIUM", "SNB Sight Deposits Weekly Data"),
     ],
@@ -137,6 +143,8 @@ MAIN_CURATED_INDICATORS = {
         ("GROWTH", "HIGH", "Australian GDP YoY"),
         ("GROWTH", "HIGH", "Australia Retail Sales MoM"),
         ("GROWTH", "MEDIUM", "Australia Trade Balance"),
+        ("GROWTH", "MEDIUM", "Australia Building Permits MoM"),
+        ("GROWTH", "MEDIUM", "Australia Current Account"),
         ("CENTRAL BANK", "HIGH", "RBA Official Cash Rate Decision"),
         ("CENTRAL BANK", "MEDIUM", "RBA Monetary Policy Meeting Minutes"),
     ],
@@ -152,6 +160,8 @@ MAIN_CURATED_INDICATORS = {
         ("GROWTH", "HIGH", "New Zealand Quarterly GDP YoY"),
         ("GROWTH", "HIGH", "Global Dairy Trade (GDT) Price Index"),
         ("GROWTH", "MEDIUM", "ANZ Business Confidence"),
+        ("GROWTH", "MEDIUM", "New Zealand Building Permits MoM"),
+        ("GROWTH", "MEDIUM", "New Zealand Current Account"),
         ("CENTRAL BANK", "HIGH", "RBNZ Official Cash Rate (OCR) Decision"),
         ("CENTRAL BANK", "MEDIUM", "RBNZ Monetary Policy Review"),
     ],
@@ -170,6 +180,8 @@ MAIN_CURATED_INDICATORS = {
         ("GROWTH", "HIGH", "Canada Core Retail Sales MoM"),
         ("GROWTH", "HIGH", "Ivey PMI"),
         ("GROWTH", "MEDIUM", "Canada Merchandise Trade Balance"),
+        ("GROWTH", "MEDIUM", "Canada Building Permits MoM"),
+        ("GROWTH", "MEDIUM", "Canada Current Account"),
         ("CENTRAL BANK", "HIGH", "Bank of Canada Overnight Rate Decision"),
         ("CENTRAL BANK", "MEDIUM", "BoC Summary of Deliberations"),
     ],
@@ -762,10 +774,51 @@ def fetch_economic_calendar_90d():
                     return "gdp" in cand_low and ("qoq" in cand_low or "growth rate" in cand_low)
                 if "gdp" in c_low and "yoy" in c_low:
                     return "gdp" in cand_low and "yoy" in cand_low
+                if "building permits" in c_low:
+                    return "building permits" in cand_low
+                if "current account" in c_low:
+                    return "current account" in cand_low
+                if "business confidence" in c_low:
+                    return "business confidence" in cand_low
                 if "wage price index" in c_low:
                     return "wage price" in cand_low
                 if "average earnings" in c_low:
                     return "average earnings" in cand_low
+                if "retail sales" in c_low and "mom" in c_low:
+                    is_core = "core" in c_low
+                    return "retail sales" in cand_low and "mom" in cand_low and (("core" in cand_low) == is_core)
+                if "retail sales" in c_low and "yoy" in c_low:
+                    return "retail sales" in cand_low and "yoy" in cand_low
+                if "industrial production" in c_low:
+                    return "industrial production" in cand_low
+                if "durable goods" in c_low:
+                    return "durable goods" in cand_low
+                if "trade balance" in c_low:
+                    return "trade balance" in cand_low
+                if "consumer confidence" in c_low or "consumer climate" in c_low:
+                    return "consumer confidence" in cand_low or "consumer climate" in cand_low
+                if "ifo" in c_low:
+                    return "ifo" in cand_low
+                if "zew" in c_low:
+                    return "zew" in cand_low
+                if "tankan" in c_low:
+                    return "tankan" in cand_low
+                if "claimant count" in c_low:
+                    return "claimant count" in cand_low
+                if "jolts" in c_low:
+                    return "jolts" in cand_low
+                if "adp" in c_low:
+                    return "adp" in cand_low
+                if "ppi" in c_low:
+                    return "ppi" in cand_low or "producer price" in cand_low
+                if "ivey" in c_low:
+                    return "ivey" in cand_low
+                if "gdt" in c_low or "dairy" in c_low:
+                    return "gdt" in cand_low or "dairy" in cand_low
+                if "minutes" in c_low or "accounts" in c_low or "deliberations" in c_low:
+                    return "minutes" in cand_low or "accounts" in cand_low or "deliberations" in cand_low
+                if "rate decision" in c_low:
+                    return "interest rate decision" in cand_low or "rate decision" in cand_low or "cash rate" in cand_low
                 c_tokens = [w for w in re.split(r"[^a-z0-9]+", c_low) if len(w) >= 3 and w not in ("mom", "yoy", "qoq", "index", "rate", "flash", "final", "advance", "preliminary", "global", "cips")]
                 hits = sum(1 for tok in c_tokens if tok in cand_low)
                 return hits >= min(2, max(1, len(c_tokens)))
