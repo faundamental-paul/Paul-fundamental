@@ -768,6 +768,8 @@ def fetch_economic_calendar_90d(existing_scorecards=None):
             c_low = c_title.lower()
             exact_fred = next((fr for fr in fred_rows if fr["title"].lower() == c_low), None)
             prev_cached = next((pr for pr in prev_rows if pr.get("title", "").lower() == c_low and pr.get("actual") not in ("", "—", "Scheduled", None)), None)
+
+            def _matches_title(candidate_title):
                 cand_low = candidate_title.lower()
                 if "unemployment rate" in c_low:
                     return "unemployment rate" in cand_low
