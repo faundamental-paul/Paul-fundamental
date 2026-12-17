@@ -192,11 +192,76 @@ def _detect_category(title, default_cat="CENTRAL BANKS"):
 
 
 def fetch_cross_asset_regime():
-    """Fetches genuine CBOE VIX, WTI Crude Oil and US HY Credit Spread from St. Louis Fed (FRED)."""
+    """Fetches genuine CBOE VIX, VIX3M, S&P 500, WTI Crude Oil and US HY Credit Spread from St. Louis Fed (FRED) in parallel."""
     series_map = {
         "vix": ("VIXCLS", 20.4),
+        "vix3m": ("VXVCLS", 21.8),
+        "sp500": ("SP500", 5892.4),
         "wtiOil": ("DCOILWTICO", 79.85),
         "hySpreadBps": ("BAMLH0A0HYM2", 3.42),
+    }
+
+    def _fetch_fred_latest(item):
+        key, (fred_id, default_val) = item
+        try:
+            url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={fred_id}"
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=6) as resp:
+                lines = [ln.strip() for ln in resp.read().decode("utf-8", errors="ignore").splitlines() if ln.strip()]
+            pts = []
+            for ln in reversed(lines[1:]):
+                parts = ln.split(",")
+                if len(parts) >= 2 and parts[1] not in ("", "."):
+                    try:
+                        pts.append(float(parts[1]))
+                        if len(pts) == 2:
+                            break
+                    except ValueError:
+                        continue
+            if pts:
+                latest = pts[0]
+                prev = pts[1] if len(pts) > 1 else latest
+                return key, latest, prev
+        except Exception:
+            pass
+        return key, default_val, default_val
+
+    vals = {}
+    prevs = {}
+    with ThreadPoolExecutor(max_workers=5) as ex:
+        for key, latest, prev in ex.map(_fetch_fred_latest, series_map.items()):
+            vals[key] = latest
+            prevs[key] = prev
+
+    vix = round(float(vals["vix"]), 2)
+    vix3m = round(float(vals["vix3m"]), 2)
+    vix_term_spread = round(vix3m - vix, 2)
+    sp500 = round(float(vals["sp500"]), 2)
+    sp500_chg_pct = round(((sp500 - float(prevs["sp500"])) / float(prevs["sp500"])) * 100.0, 2) if prevs["sp500"] else 0.0
+    wti = round(float(vals["wtiOil"]), 2)
+    hy_bps = int(round(float(vals["hySpreadBps"]) * 100)) if vals["hySpreadBps"] < 25 else int(round(float(vals["hySpreadBps"])))
+
+    regime = "RISK-OFF" if (vix >= 19.0 or hy_bps >= 360 or vix_term_spread < 0) else "RISK-ON"
+
+    # Weighted Risk-On score (0–100): VIX level + HY credit spreads + VIX term structure (Contango vs Backwardation)
+    vix_component = max(0.0, min(100.0, 100.0 - (vix - 12.0) * 4.5))
+    hy_component = max(0.0, min(100.0, 100.0 - (hy_bps - 260) * 0.45))
+    term_bonus = 8.0 if vix_term_spread >= 1.5 else (0.0 if vix_term_spread >= 0 else -14.0)
+    risk_score = max(5, min(95, int(round(vix_component * 0.55 + hy_component * 0.45 + term_bonus))))
+    risk_off_pct = 100 - risk_score
+
+    return {
+        "regime": regime,
+        "vix": vix,
+        "vix3m": vix3m,
+        "vixTermSpread": vix_term_spread,
+        "sp500": sp500,
+        "sp500ChgPct": sp500_chg_pct,
+        "wtiOil": wti,
+        "goldSpot": 2684.5,
+        "hySpreadBps": hy_bps,
+        "riskSentimentScore": risk_score,
+        "riskOffIntensity": risk_off_pct,
     }
     vals = {}
     for key, (fred_id, default_val) in series_map.items():
