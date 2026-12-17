@@ -886,7 +886,7 @@ def fetch_economic_calendar_90d(existing_scorecards=None):
                 if "gdp" in c_low and "qoq" in c_low:
                     return "gdp" in cand_low and ("qoq" in cand_low or "growth rate" in cand_low)
                 if "gdp" in c_low and "yoy" in c_low:
-                    return "gdp" in cand_low and "yoy" in cand_low
+                    return "gdp" in cand_low and ("yoy" in cand_low or "annual" in cand_low or "growth rate" in cand_low)
                 if "building permits" in c_low:
                     return "building permits" in cand_low
                 if "current account" in c_low:
@@ -899,7 +899,7 @@ def fetch_economic_calendar_90d(existing_scorecards=None):
                     return "average earnings" in cand_low
                 if "retail sales" in c_low and "mom" in c_low:
                     is_core = "core" in c_low
-                    return "retail sales" in cand_low and "mom" in cand_low and (("core" in cand_low) == is_core)
+                    return "retail sales" in cand_low and (("core" in cand_low) == is_core) and ("yoy" not in cand_low)
                 if "retail sales" in c_low and "yoy" in c_low:
                     return "retail sales" in cand_low and "yoy" in cand_low
                 if "industrial production" in c_low:
@@ -907,7 +907,7 @@ def fetch_economic_calendar_90d(existing_scorecards=None):
                 if "durable goods" in c_low:
                     return "durable goods" in cand_low
                 if "trade balance" in c_low:
-                    return "trade balance" in cand_low
+                    return "trade balance" in cand_low or "balance of trade" in cand_low
                 if "consumer confidence" in c_low or "consumer climate" in c_low:
                     return "consumer confidence" in cand_low or "consumer climate" in cand_low
                 if "ifo" in c_low:
