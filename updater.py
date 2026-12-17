@@ -638,92 +638,116 @@ def fetch_fred_official_macro_series():
 
 def _is_main_indicator(ccy, title):
     t = (title or "").lower()
-    if any(
-        cb in t
-        for cb in (
-            "rate decision",
-            "interest rate",
-            "fomc",
-            "ecb deposit",
-            "ecb main",
-            "boe official",
-            "mpc vote",
-            "boj overnight",
-            "summary of opinions",
-            "snb policy",
-            "sight deposits",
-            "rba official",
-            "rba meeting minutes",
-            "monetary policy minutes",
-            "monetary policy review",
-            "rbnz ocr",
-            "official cash rate",
-            "bank of canada overnight",
-            "summary of deliberations",
-            "dot plot",
-            "press conference",
-            "speech",
-        )
-    ):
+    # 1. Exclude central bank decisions/speeches & noisy non-core releases
+    noise = (
+        "rate decision", "interest rate", "fomc", "ecb deposit", "ecb main",
+        "boe official", "mpc vote", "boj overnight", "summary of opinions",
+        "snb policy", "sight deposits", "rba official", "rba meeting minutes",
+        "monetary policy minutes", "monetary policy review", "rbnz ocr",
+        "official cash rate", "bank of canada overnight", "summary of deliberations",
+        "dot plot", "press conference", "speech", "auction", "bill", "bond",
+        "note", "redbook", "mba", "mortgage", "rig count", "baker hughes",
+        "eia", "api ", "natural gas", "crude oil", "gasoline", "distillate",
+        "dallas fed", "richmond fed", "kansas city", "philly fed", "empire state",
+        "chicago pmi", "nfib", "challenger", "jolts quits", "wholesale",
+        "business inventories", "pending home", "existing home", "new home",
+        "construction spending", "factory orders ex", "core pce prices qoq",
+        "gdp price index", "gdp sales", "real consumer spending",
+        "import prices", "export prices", "unit labour", "productivity",
+        "continuing jobless", "4-week average", "budget", "treasury",
+        "tic net", "foreign bond", "cftc", "consumer credit", "auto sales",
+        "car registrations", "house price", "halifax", "nationwide",
+        "rightmove", "cbi distributive", "brc ", "gfk ", "ecofin", "eurogroup",
+    )
+    if any(n in t for n in noise):
         return False
 
-    common = (
-        "cpi", "pce", "ppi", "inflation", "unemployment", "employment",
-        "gdp", "retail", "balance of trade", "trade balance",
-        "current account", "consumer confidence", "business confidence",
-        "industrial production", "building permits", "housing starts",
-        "pmi", "wage", "earnings", "sentiment", "spending",
-    )
-    if any(k in t for k in common):
-        return True
-
-    by_ccy = {
+    # 2. Exact curated + MarketContext indicators per currency
+    exact_allow = {
         "USD": (
-            "prices paid", "employment cost", "eci", "nonfarm", "nfp",
-            "jolts", "adp", "jobless", "ism", "durable goods", "michigan",
+            "cpi mom", "cpi yoy", "core cpi mom", "core cpi yoy", "inflation rate mom", "inflation rate yoy", "core inflation rate",
+            "core pce", "pce price index",
+            "ppi mom", "ppi yoy", "core ppi", "producer price",
+            "ism manufacturing pmi", "ism services pmi", "ism manufacturing prices", "ism services prices",
+            "ism manufacturing new orders", "ism manufacturing employment",
+            "michigan inflation expectations", "michigan consumer sentiment", "consumer confidence", "cb consumer confidence",
+            "employment cost index", "non farm payrolls", "nonfarm payrolls",
+            "unemployment rate", "average hourly earnings", "jolts job openings",
+            "adp employment change", "initial jobless claims",
+            "gdp growth rate", "gdp qoq", "gdp yoy", "retail sales mom", "core retail sales",
+            "durable goods orders", "industrial production", "building permits",
+            "housing starts", "personal spending", "current account", "balance of trade",
         ),
         "EUR": (
-            "hicp", "ifo", "zew", "loans to",
+            "inflation rate yoy", "inflation rate flash", "hicp", "core inflation rate", "core cpi",
+            "ppi mom", "ppi yoy", "german cpi", "germany cpi",
+            "german unemployment", "unemployment rate", "wage growth", "employment change",
+            "manufacturing pmi", "services pmi", "ifo business climate", "zew economic sentiment",
+            "gdp growth rate", "gdp qoq", "gdp yoy", "retail sales", "industrial production",
+            "economic sentiment", "industrial sentiment", "services sentiment", "consumer confidence",
+            "current account", "balance of trade", "loans to households", "loans to companies",
         ),
         "GBP": (
-            "claimant count", "factory orders", "manufacturing output", "goods trade",
+            "inflation rate yoy", "core inflation rate", "core cpi", "services inflation", "ppi output", "ppi input",
+            "average earnings", "claimant count", "unemployment rate",
+            "gdp mom", "gdp qoq", "gdp yoy", "gdp growth rate",
+            "manufacturing pmi", "services pmi", "retail sales", "industrial production",
+            "manufacturing production", "manufacturing output", "consumer confidence",
+            "factory orders", "current account", "balance of trade", "goods trade balance",
         ),
         "JPY": (
-            "shunto", "tankan", "machinery orders", "exports", "jobs/applications", "corporate goods",
+            "tokyo core cpi", "tokyo cpi", "inflation rate yoy", "core cpi", "inflation rate ex-food",
+            "ppi mom", "ppi yoy", "corporate goods", "average cash earnings", "cash earnings",
+            "unemployment rate", "jobs/applications ratio", "tankan",
+            "gdp growth rate", "gdp qoq", "gdp yoy", "retail sales", "industrial production",
+            "consumer confidence", "machinery orders", "current account", "balance of trade", "exports yoy",
         ),
         "CHF": (
-            "producer & import", "kof", "procure.ch",
+            "inflation rate mom", "inflation rate yoy", "core cpi", "core inflation", "producer and import prices",
+            "unemployment rate", "gdp growth rate", "gdp qoq", "gdp yoy",
+            "kof leading", "kof economic", "manufacturing pmi", "procure.ch",
+            "consumer confidence", "current account", "retail sales", "balance of trade",
         ),
         "AUD": (
-            "trimmed mean", "weighted median", "nab ", "ai group", "full-time",
+            "inflation rate qoq", "inflation rate yoy", "monthly cpi", "trimmed mean cpi", "weighted median cpi",
+            "ppi qoq", "ppi yoy", "wage price index", "employment change", "full-time employment",
+            "unemployment rate", "nab business confidence", "business confidence", "consumer confidence",
+            "ai group manufacturing", "gdp growth rate", "gdp qoq", "gdp yoy",
+            "retail sales", "balance of trade", "trade balance", "building permits", "current account",
         ),
         "NZD": (
-            "non-tradables", "labor cost", "labour cost", "dairy", "gdt", "anz ",
+            "inflation rate qoq", "inflation rate yoy", "business inflation expectations", "inflation expectations",
+            "employment change", "unemployment rate", "labour cost index", "labor cost index",
+            "gdp growth rate", "gdp qoq", "gdp yoy", "retail sales", "balance of trade", "trade balance",
+            "manufacturing pmi", "business confidence", "consumer confidence", "current account",
+            "global dairy trade", "gdt price index", "building permits",
         ),
         "CAD": (
-            "cpi-trim", "cpi-median", "ivey",
+            "inflation rate mom", "inflation rate yoy", "core cpi", "cpi-trim", "cpi-median", "ppi mom", "ppi yoy",
+            "employment change", "unemployment rate", "average hourly wages",
+            "gdp mom", "gdp qoq", "gdp growth rate", "retail sales", "retail sales ex autos",
+            "ivey pmi", "business confidence", "housing starts", "building permits",
+            "balance of trade", "trade balance", "current account",
         ),
     }
-    return any(k in t for k in by_ccy.get(ccy, ()))
+    return any(k in t for k in exact_allow.get(ccy, ()))
 
 
 def _classify_pillar(title):
     t = (title or "").lower()
-    if any(k in t for k in ("cpi", "pce", "ppi", "inflation", "prices paid", "price index", "trimmed mean", "weighted median", "non-tradables")):
+    if any(k in t for k in ("cpi", "pce", "ppi", "inflation", "prices", "price index", "hicp", "trimmed mean", "weighted median", "corporate goods", "producer")):
         return "INFLATION"
-    if any(k in t for k in ("payroll", "nfp", "unemployment", "employment", "jobless", "jolts", "adp", "earnings", "wage", "claimant", "labor cost", "labour cost", "jobs/applications")):
+    if any(k in t for k in ("payroll", "nfp", "unemployment", "jobless", "jolts", "adp", "earnings", "wage", "employment", "claimant", "jobs/applications", "labour cost", "labor cost", "eci")):
         return "LABOR"
-    if any(k in t for k in ("rate decision", "fomc", "ecb", "boe", "boj", "snb", "rba", "rbnz", "boc", "minutes", "deliberations", "dot plot", "summary of opinions", "monetary policy")):
+    if any(k in t for k in ("rate decision", "interest rate", "fomc", "ecb deposit", "ecb main", "boe official", "mpc vote", "boj overnight", "summary of opinions", "snb policy", "sight deposits", "rba official", "rbnz ocr", "official cash rate", "bank of canada overnight", "summary of deliberations", "minutes", "press conference")):
         return "CENTRAL BANK"
     return "GROWTH"
 
 
 def fetch_economic_calendar_90d(existing_scorecards=None):
-    """Fetches real G8 economic calendar events from TradingView + official FRED series."""
     now_utc = datetime.now(timezone.utc)
-    cutoff_100d = (now_utc - timedelta(days=100)).strftime("%Y-%m-%d")
-    start_dt = (now_utc - timedelta(days=180)).strftime("%Y-%m-%dT%H:%M:%S.000Z")
-    end_dt = (now_utc + timedelta(days=35)).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+    start_dt = (now_utc - timedelta(days=180)).strftime("%Y-%m-%dT00:00:00.000Z")
+    end_dt = (now_utc + timedelta(days=35)).strftime("%Y-%m-%dT23:59:59.000Z")
 
     country_to_ccy = {
         "US": "USD",
@@ -882,13 +906,13 @@ def fetch_economic_calendar_90d(existing_scorecards=None):
                 "source": "TradingView Live + 10M History",
                 "history": bundle["history"][:10],
             })
-            seen_keys.add(key)
-
-        # Bonus: adăugăm și seriile oficiale FRED DOAR dacă sunt proaspete (ultimele 100 de zile) și nu sunt deja în listă
+        # Bonus: adăugăm și seriile oficiale FRED DOAR dacă sunt proaspete (ultimele 100 de zile; 180 pentru GDP trimestrial)
         for fr in fred_rows:
             if fr["pillar"] == "CENTRAL BANK":
                 continue
-            if fr.get("lastReleaseDate", "") < cutoff_100d:
+            is_gdp_q = "gdp" in fr.get("title", "").lower()
+            fr_cutoff = (now_utc - timedelta(days=180 if is_gdp_q else 100)).strftime("%Y-%m-%d")
+            if fr.get("lastReleaseDate", "") < fr_cutoff:
                 continue
             fk = re.sub(r"\s+", " ", fr["title"].lower()).strip()
             if fk in seen_keys:
