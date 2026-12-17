@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-17T04:08:07Z",
-  "lastAiSearchAt": "2026-12-17T04:08:07Z",
+  "updatedAt": "2026-12-17T04:37:47Z",
+  "lastAiSearchAt": "2026-12-17T04:37:47Z",
   "crossAsset": {
     "regime": "RISK-OFF",
     "vix": 20.4,
@@ -260,7 +260,7 @@
     },
     "EUR": {
       "bank": "European Central Bank (ECB)",
-      "score": 25,
+      "score": 28,
       "bias": "BEARISH",
       "stance": "Dovish Easing",
       "policy": 3.25,
@@ -272,9 +272,9 @@
       "reerDeviationPct": -0.5,
       "conviction": "Moderate Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 21,
+        "centralBankPolicy": 24,
         "yieldsAndCarry": 27,
-        "inflationDynamics": 23,
+        "inflationDynamics": 26,
         "laborAndMacroReleases": 50,
         "cftcInstitutionalFlows": 50,
         "reerAndRiskRegime": 26,
@@ -395,7 +395,7 @@
     },
     "GBP": {
       "bank": "Bank of England (BoE)",
-      "score": 60,
+      "score": 63,
       "bias": "BULLISH",
       "stance": "Gradual Cut",
       "policy": 4.0,
@@ -407,9 +407,9 @@
       "reerDeviationPct": 1.2,
       "conviction": "High Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 64,
+        "centralBankPolicy": 67,
         "yieldsAndCarry": 74,
-        "inflationDynamics": 58,
+        "inflationDynamics": 61,
         "laborAndMacroReleases": 30,
         "cftcInstitutionalFlows": 50,
         "reerAndRiskRegime": 50,
@@ -550,7 +550,7 @@
     },
     "JPY": {
       "bank": "Bank of Japan (BoJ)",
-      "score": 29,
+      "score": 32,
       "bias": "BEARISH",
       "stance": "Ultra-Gradual",
       "policy": 0.5,
@@ -562,9 +562,9 @@
       "reerDeviationPct": -11.4,
       "conviction": "Low Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 35,
+        "centralBankPolicy": 38,
         "yieldsAndCarry": 33,
-        "inflationDynamics": 27,
+        "inflationDynamics": 30,
         "laborAndMacroReleases": 55,
         "cftcInstitutionalFlows": 50,
         "reerAndRiskRegime": 44,
@@ -1547,29 +1547,6 @@
       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQLWFYWERTdVhNaUJNMk5HWkE0VjRhRjhPVjdheE5SdEJqQUtJcE5iWFJpMF9BWFpxYWhCZ0E0YXp6RllaUGZMMDhuQS1UZDJ3c0tnMlpuUnB4MXM4ekJKMURjRV81SUxHNVFJZWo4X3g0Y2tLN1NONllxR3RfeTNjRlhBSlpkZVdjN1I1bHlkWEVIVEVEY1RvRE9xSEFkd0llTjhlVkJ3a3VqTzdVT0FMT25ubmdUQQ?oc=5"
     },
     {
-      "title": "United States Dollar Index gains as hot core inflation reinforces Fed rate hike bets",
-      "source": "FXStreet",
-      "category": "CENTRAL BANKS",
-      "currency": "USD",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "Wed, 16 Dec 2026 02:25:46 GMT",
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "United States Dollar Index gains as hot core inflation reinforces Fed rate hike bets (reported by FXStreet). United States Dollar Index gains as hot core inflation reinforces Fed rate hike bets FXStreet Traders are assessing how this development shifts the immediate USD policy outlook and sovereign yield pricing.",
-      "keyTakeaways": [
-        "Core Headline & Source (FXStreet): United States Dollar Index gains as hot core inflation reinforces Fed rate hike bets.",
-        "Article Details: United States Dollar Index gains as hot core inflation reinforces Fed rate hike bets FXStreet.",
-        "Direct USD Currency Impact (BULLISH): The reported facts lean BULLISH for USD by shifting near-term rate expectations and capital flows."
-      ],
-      "fullArticleText": "United States Dollar Index gains as hot core inflation reinforces Fed rate hike bets FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQWTJIOE9EOElRcmlqOTJ4b2UtM21KaHNId0tMblgtb21rM3Z0V2dSY1RXNVc1LTEwSFl3LTBEMUhqMlZRa2dQcldIRzVGbmNQaVRTVTZJVXVLZlRlY0VIY3NETW1tVFZPdzdHN2l3am4yMDNIT2VtelpISm1GSHFfQ1FtZ2JjTEZUcDUyTUNDYm9YZzQwdWtEODk0ZzVzSWluTUV6M3BvWTNtTG1ORGYtcFNpRkJiWE9EODJFcVM1cHVpSzB3alE?oc=5"
-    },
-    {
       "title": "Gold falls on firm dollar as sticky inflation keeps interest rates in focus",
       "source": "Kitco",
       "category": "CENTRAL BANKS",
@@ -1591,6 +1568,374 @@
       ],
       "fullArticleText": "Gold falls on firm dollar as sticky inflation keeps interest rates in focus Kitco",
       "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPbXhhZmhnVC1qNkU2M1dORW5sYkNINjI2dnVGV0RhQUxaaHZpei13R21lMzZOUU53dE51dTBPV2pEZWdKMkxKSGFKZkZPQzFNMzBxb2huSHZmS01zRGdZWk9wb2ZsMG9TMUxJZHZNTW83RlFTLWF3dTVHMXdSZnRJTEZSRTU0YUd3TDlCWmwwWGpqN3cyQmRtSXZqbDl3Tm9xaWlFaHl5dWxyMWlnNnY1V0tVS2xmRHRf?oc=5"
+    },
+    {
+      "title": "US PPI surprise fuels 80% Fed rate hike odds: Gold reclaims $3,700 as Bitcoin slides below $45,000",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "USD",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "Tue, 15 Dec 2026 17:35:30 GMT",
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "US PPI surprise fuels 80% Fed rate hike odds: Gold reclaims $3,700 as Bitcoin slides below $45,000 (reported by FXStreet). US PPI surprise fuels 80% Fed rate hike odds: Gold reclaims $3,700 as Bitcoin slides below $45,000 FXStreet Traders are assessing how this development shifts the immediate USD policy outlook and sovereign yield pricing.",
+      "keyTakeaways": [
+        "Core Headline & Source (FXStreet): US PPI surprise fuels 80% Fed rate hike odds: Gold reclaims $3,700 as Bitcoin slides below $45,000.",
+        "Article Details: US PPI surprise fuels 80% Fed rate hike odds: Gold reclaims $3,700 as Bitcoin slides below $45,000 FXStreet.",
+        "Direct USD Currency Impact (BULLISH): The reported facts lean BULLISH for USD by shifting near-term rate expectations and capital flows."
+      ],
+      "fullArticleText": "US PPI surprise fuels 80% Fed rate hike odds: Gold reclaims $3,700 as Bitcoin slides below $45,000 FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQNTlYTDJRQll2UlA1U3J4ZkZnWVRmRDdXcnR0TS02RHNJT2kyUTlVUVlpZXc2NnRwamF1NzVFNjRjelJTWkVmclRhYUJMUldIeVFqYmJEdWtucjRfSWdmeXJ0T2tKUmhMOVA0UlM0MHc2ZFdoRG9DWk9mTlltWS00cmxWX3dXMnJaaEpqMnRKb2RkQkF4UFh6cVhhaEFiemU2NUxkUmRkQS1KQ0JPOEZ5OERxSFRRRDA5QWM4TFVOTE9ObEM4OFBTSjZVeGRSNTRSd0lYVE9qeFM?oc=5"
+    },
+    {
+      "title": "Europe names its next central bank chief",
+      "source": "Axios",
+      "category": "CENTRAL BANKS",
+      "currency": "EUR",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "Wed, 16 Dec 2026 23:32:54 GMT",
+      "currencyImpacts": [
+        {
+          "code": "EUR",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Europe names its next central bank chief (reported by Axios). Europe names its next central bank chief Axios Traders are assessing how this development shifts the immediate EUR policy outlook and sovereign yield pricing.",
+      "keyTakeaways": [
+        "Core Headline & Source (Axios): Europe names its next central bank chief.",
+        "Article Details: Europe names its next central bank chief Axios.",
+        "Direct EUR Currency Impact (BULLISH): The reported facts lean BULLISH for EUR by shifting near-term rate expectations and capital flows."
+      ],
+      "fullArticleText": "Europe names its next central bank chief Axios",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5tQmR6aUdGUWlwNUh4cXdVM2J0eGMyY1BQZF9NUG1nd01idlRiMHRXb2Z4anZuNGo2OHFxWjZaQzdSU0FLTDNsVnRjUWxBWGlTNllTWTJ6Z1ZGd1Ixd2hqdGNxRThHN1J2VzFjdy1PMHNCTkljOXJaeGxDNA?oc=5"
+    },
+    {
+      "title": "Lagarde’s last ECB rate hike, according to ‘Milton Friedman’",
+      "source": "POLITICO.eu",
+      "category": "CENTRAL BANKS",
+      "currency": "EUR",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "Tue, 15 Dec 2026 10:12:00 GMT",
+      "currencyImpacts": [
+        {
+          "code": "EUR",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Lagarde’s last ECB rate hike, according to ‘Milton Friedman’ (reported by POLITICO.eu). Lagarde’s last ECB rate hike, according to ‘Milton Friedman’ POLITICO.eu Traders are assessing how this development shifts the immediate EUR policy outlook and sovereign yield pricing.",
+      "keyTakeaways": [
+        "Core Headline & Source (POLITICO.eu): Lagarde’s last ECB rate hike, according to ‘Milton Friedman’.",
+        "Article Details: Lagarde’s last ECB rate hike, according to ‘Milton Friedman’ POLITICO.eu.",
+        "Direct EUR Currency Impact (BULLISH): The reported facts lean BULLISH for EUR by shifting near-term rate expectations and capital flows."
+      ],
+      "fullArticleText": "Lagarde’s last ECB rate hike, according to ‘Milton Friedman’ POLITICO.eu",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNdzY4aXJtOFJTRnpOV3BrVGY2VFF1TmREdUQ2UGdMUDdybHpnTzJ4enVfcG1UVTZ4WWcyZHkzY3NQWEtOand4VndnTHBIYnZDQndPVERtQ3gtTDAwUHo1Z3dQQUhxaVRiaV82T0RYZndxR1ExbW5ZUFo1eF9PRENmXw?oc=5"
+    },
+    {
+      "title": "EU appoints Spainard de Cos new head of European Central Bank",
+      "source": "DW.com",
+      "category": "CENTRAL BANKS",
+      "currency": "EUR",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "Thu, 17 Dec 2026 00:40:28 GMT",
+      "currencyImpacts": [
+        {
+          "code": "EUR",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "EU appoints Spainard de Cos new head of European Central Bank (reported by DW.com). EU appoints Spainard de Cos new head of European Central Bank DW.com Traders are assessing how this development shifts the immediate EUR policy outlook and sovereign yield pricing.",
+      "keyTakeaways": [
+        "Core Headline & Source (DW.com): EU appoints Spainard de Cos new head of European Central Bank.",
+        "Article Details: EU appoints Spainard de Cos new head of European Central Bank DW.com.",
+        "Direct EUR Currency Impact (BULLISH): The reported facts lean BULLISH for EUR by shifting near-term rate expectations and capital flows."
+      ],
+      "fullArticleText": "EU appoints Spainard de Cos new head of European Central Bank DW.com",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNNnd0dzZtblB0azVQa1F0RzFKeTAtb1dOX1J1Rzc2UTc3Uk1CTXhhOGREMU1WX2xkZ2ZmT0VzQThvN2V3XzlPYkctSzlUWWRraHd2NXk1UTUxSGtEVU5oQ20yaVkwdnBneEdTdnl1c0JBOU50UnAxSGV4YTV2WnFDUUx0THZSdlZCSG5QZ2Z30gGOAUFVX3lxTE1YYWpFbmJXREV3OGhxd2c2Y3hxUGcycXB3QXhrNVp2OXdILXlaNGN4WUI0Tm1PUGRrYW1PdEtDMlVnRlV0OHVOX0lMN21xNU9QcUV3U1VwRU4zSFdCTG5KcWQ0Q2JfQ3gxZTVoMnlXY1EwblFyQ2pOUzF6T2k4WklNWk5oc3ItSUt4OVEzNHc?oc=5"
+    },
+    {
+      "title": "Euro drops as hawkish Fed outlook supports US Dollar",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "EUR",
+      "dir": "BEARISH",
+      "impact": "HIGH",
+      "publishedAt": "Wed, 16 Dec 2026 01:06:21 GMT",
+      "currencyImpacts": [
+        {
+          "code": "EUR",
+          "dir": "BEARISH"
+        }
+      ],
+      "summaryEn": "Euro drops as hawkish Fed outlook supports US Dollar (reported by FXStreet). Euro drops as hawkish Fed outlook supports US Dollar FXStreet Traders are assessing how this development shifts the immediate EUR policy outlook and sovereign yield pricing.",
+      "keyTakeaways": [
+        "Core Headline & Source (FXStreet): Euro drops as hawkish Fed outlook supports US Dollar.",
+        "Article Details: Euro drops as hawkish Fed outlook supports US Dollar FXStreet.",
+        "Direct EUR Currency Impact (BEARISH): The reported facts lean BEARISH for EUR by shifting near-term rate expectations and capital flows."
+      ],
+      "fullArticleText": "Euro drops as hawkish Fed outlook supports US Dollar FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOU1A0TXZGZHAzNzlnOENjeGxsWHpMQllEOUxHS3N4TmdXVUgwUXFGRWFVVzQ4aTJkQWNrc21Gczg0TW13NGRGWnY4ZjNaRXMyR1BMbnhINVBZVDBMclNZcWdZYkFaNHgwTUpBTlU5MWpOc0sydm9adHNtbldTZkFtTEpLTUVGc3A1TzQ2b2s1RzlsclZHT3dNd2ZUUQ?oc=5"
+    },
+    {
+      "title": "De Cos Gets EU Leaders’ Green Light to Succeed Lagarde at ECB",
+      "source": "Bloomberg.com",
+      "category": "CENTRAL BANKS",
+      "currency": "EUR",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "Wed, 16 Dec 2026 21:51:37 GMT",
+      "currencyImpacts": [
+        {
+          "code": "EUR",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "De Cos Gets EU Leaders’ Green Light to Succeed Lagarde at ECB (reported by Bloomberg.com). De Cos Gets EU Leaders’ Green Light to Succeed Lagarde at ECB Bloomberg.com Traders are assessing how this development shifts the immediate EUR policy outlook and sovereign yield pricing.",
+      "keyTakeaways": [
+        "Core Headline & Source (Bloomberg.com): De Cos Gets EU Leaders’ Green Light to Succeed Lagarde at ECB.",
+        "Article Details: De Cos Gets EU Leaders’ Green Light to Succeed Lagarde at ECB Bloomberg.com.",
+        "Direct EUR Currency Impact (BULLISH): The reported facts lean BULLISH for EUR by shifting near-term rate expectations and capital flows."
+      ],
+      "fullArticleText": "De Cos Gets EU Leaders’ Green Light to Succeed Lagarde at ECB Bloomberg.com",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQNEl1THZsVmFuVEVUS3luanQwUGUxblViVzM1R1BGUHpzRFBqVFFSUWxaYUN0eE4tcU90d21kNGJRYmlxTWxrV09kQ2h1Sl9JOThTaTR1NC1pdjhBcFAtNUNLX2hQZnI1NHN3dGx3aXFLb0hLSElrUEIwRUFjdk4teFpzZVVORm1Zbmp1M1RVVUxLVVJlYmtPcUQ4OGU1eVJCbFZqdWRXYmpHQ3cxbzhpOQ?oc=5"
+    },
+    {
+      "title": "UK inflation sticks at 3.6% ahead of expected BoE rate hike",
+      "source": "Reuters",
+      "category": "CENTRAL BANKS",
+      "currency": "GBP",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "Wed, 16 Dec 2026 09:38:58 GMT",
+      "currencyImpacts": [
+        {
+          "code": "GBP",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "UK inflation sticks at 3.6% ahead of expected BoE rate hike (reported by Reuters). UK inflation sticks at 3.6% ahead of expected BoE rate hike Reuters Traders are assessing how this development shifts the immediate GBP policy outlook and sovereign yield pricing.",
+      "keyTakeaways": [
+        "Core Headline & Source (Reuters): UK inflation sticks at 3.6% ahead of expected BoE rate hike.",
+        "Article Details: UK inflation sticks at 3.6% ahead of expected BoE rate hike Reuters.",
+        "Direct GBP Currency Impact (BULLISH): The reported facts lean BULLISH for GBP by shifting near-term rate expectations and capital flows."
+      ],
+      "fullArticleText": "UK inflation sticks at 3.6% ahead of expected BoE rate hike Reuters",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOMkRyS0FtSHkzcXF0d2JmR0tjbi1NU1JpUTVZMUJnQzZvX0VWNlBNMkstcmFrRTlFd1V5U1lWSEpUalFpQWV6elBxbWtYX1lha3gxaEFDUWtFSElaQ3NRSGhFb2xDdFNNN2l1a25Vdmc5VzNvNkI5Um1kaktkcEY2Z05SLUZCbloxbWp6YU1ZREY0dw?oc=5"
+    },
+    {
+      "title": "Bank of England hikes interest rate for the first time since Iran war, warns inflation will near 5%",
+      "source": "CNBC",
+      "category": "CENTRAL BANKS",
+      "currency": "GBP",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "Thu, 05 Nov 2026 08:00:00 GMT",
+      "currencyImpacts": [
+        {
+          "code": "GBP",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Bank of England hikes interest rate for the first time since Iran war, warns inflation will near 5% (reported by CNBC). Bank of England hikes interest rate for the first time since Iran war, warns inflation will near 5% CNBC Traders are assessing how this development shifts the immediate GBP policy outlook and sovereign yield pricing.",
+      "keyTakeaways": [
+        "Core Headline & Source (CNBC): Bank of England hikes interest rate for the first time since Iran war, warns inflation will near 5%.",
+        "Article Details: Bank of England hikes interest rate for the first time since Iran war, warns inflation will near 5% CNBC.",
+        "Direct GBP Currency Impact (BULLISH): The reported facts lean BULLISH for GBP by shifting near-term rate expectations and capital flows."
+      ],
+      "fullArticleText": "Bank of England hikes interest rate for the first time since Iran war, warns inflation will near 5% CNBC",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFA2ekdpTXhxc3k5elptZTdDcmhfTy1PNGlRZ19pM3VCeVFCbXItX0ZpZzM4UHJlbEx2NkFmaTBrVmduNUJtWm5tWDJnXzd5RlYzalpEU0taeUtWRHNXVTNoNWJHUlZtNjhBTGw3ak9mY2Yxdw?oc=5"
+    },
+    {
+      "title": "Sterling edges lower, BoE's Bailey signals no rush to raise rates",
+      "source": "Reuters",
+      "category": "CENTRAL BANKS",
+      "currency": "GBP",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "Fri, 29 May 2026 07:00:00 GMT",
+      "currencyImpacts": [
+        {
+          "code": "GBP",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Sterling edges lower, BoE's Bailey signals no rush to raise rates (reported by Reuters). Sterling edges lower, BoE's Bailey signals no rush to raise rates Reuters Traders are assessing how this development shifts the immediate GBP policy outlook and sovereign yield pricing.",
+      "keyTakeaways": [
+        "Core Headline & Source (Reuters): Sterling edges lower, BoE's Bailey signals no rush to raise rates.",
+        "Article Details: Sterling edges lower, BoE's Bailey signals no rush to raise rates Reuters.",
+        "Direct GBP Currency Impact (BULLISH): The reported facts lean BULLISH for GBP by shifting near-term rate expectations and capital flows."
+      ],
+      "fullArticleText": "Sterling edges lower, BoE's Bailey signals no rush to raise rates Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOcVVVN2VyQ3BlOW9zU3QtNTFhdWxoVXRsZXpFQ0FUS0lUSUNQWU1qTzhRQ0lGcERSV3AtYnRsNWMtemFzemtob1otaGV1OW1EX09GQnZrV3J1WmxrTjFaQmdwR1FWcmFtUk9wOTVIbTBmYThHeVV0TWtaRHFPVkl3MnZIV2VETWxmY3FqTlN5WkdPUVQ5X1JGSnBrTkxFeVhEZjBPOFB6NUs?oc=5"
+    },
+    {
+      "title": "Why the Bank of England might not be as hawkish as you think",
+      "source": "ING Think",
+      "category": "CENTRAL BANKS",
+      "currency": "GBP",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "Fri, 11 Sep 2026 07:00:00 GMT",
+      "currencyImpacts": [
+        {
+          "code": "GBP",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Why the Bank of England might not be as hawkish as you think (reported by ING Think). Why the Bank of England might not be as hawkish as you think ING Think Traders are assessing how this development shifts the immediate GBP policy outlook and sovereign yield pricing.",
+      "keyTakeaways": [
+        "Core Headline & Source (ING Think): Why the Bank of England might not be as hawkish as you think.",
+        "Article Details: Why the Bank of England might not be as hawkish as you think ING Think.",
+        "Direct GBP Currency Impact (BULLISH): The reported facts lean BULLISH for GBP by shifting near-term rate expectations and capital flows."
+      ],
+      "fullArticleText": "Why the Bank of England might not be as hawkish as you think ING Think",
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQUkY3SHh4MFlWOE9sdmR1b1dPU1dCS1lVYXYxOFRDN3Q1eTFfMTNFSU9ETGRaWnlublhJTEZKMVZxN0w2MjdRMDZMaUxiTFU1ZloxbHlQRnROYzNfUmIwcXRMbHNzX29hUFI2akpwanpJQmtuSnh2NWpISjYyMVRjSThDWHotaHE4QlZ2Xy1jaGdQTmxOcnl3?oc=5"
+    },
+    {
+      "title": "British Pound holds gains near 1.3050 as BoE rate hike bets grow",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "GBP",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "Tue, 01 Dec 2026 08:00:00 GMT",
+      "currencyImpacts": [
+        {
+          "code": "GBP",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "British Pound holds gains near 1.3050 as BoE rate hike bets grow (reported by FXStreet). British Pound holds gains near 1.3050 as BoE rate hike bets grow FXStreet Traders are assessing how this development shifts the immediate GBP policy outlook and sovereign yield pricing.",
+      "keyTakeaways": [
+        "Core Headline & Source (FXStreet): British Pound holds gains near 1.3050 as BoE rate hike bets grow.",
+        "Article Details: British Pound holds gains near 1.3050 as BoE rate hike bets grow FXStreet.",
+        "Direct GBP Currency Impact (BULLISH): The reported facts lean BULLISH for GBP by shifting near-term rate expectations and capital flows."
+      ],
+      "fullArticleText": "British Pound holds gains near 1.3050 as BoE rate hike bets grow FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNeGlOcXduZ0ozcXRtd2xTQXBkWGRzOU5Yb0o3SUVaWFd5QVNzSVFnNVVMcms5ZkE1dkZjSjVOeFZpQTBjdU51Q1A4cUJ3S3FmMmExdWNlaWx1VF94VTZveGhHQWFXVDNUb3phYXF0X3VHdjJTc0QxZXRJaENOUExsWldWblN3RGwwSHVrQ25fanpoYXdCZFZBVURJN241N0dIc0FBTWpOMlgzUQ?oc=5"
+    },
+    {
+      "title": "BOJ Set to Cap Year With Most Rate Hikes in 37 Years: Day Guide",
+      "source": "Bloomberg.com",
+      "category": "CENTRAL BANKS",
+      "currency": "JPY",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "Wed, 16 Dec 2026 21:00:00 GMT",
+      "currencyImpacts": [
+        {
+          "code": "JPY",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "BOJ Set to Cap Year With Most Rate Hikes in 37 Years: Day Guide (reported by Bloomberg.com). BOJ Set to Cap Year With Most Rate Hikes in 37 Years: Day Guide Bloomberg.com Traders are assessing how this development shifts the immediate JPY policy outlook and sovereign yield pricing.",
+      "keyTakeaways": [
+        "Core Headline & Source (Bloomberg.com): BOJ Set to Cap Year With Most Rate Hikes in 37 Years: Day Guide.",
+        "Article Details: BOJ Set to Cap Year With Most Rate Hikes in 37 Years: Day Guide Bloomberg.com.",
+        "Direct JPY Currency Impact (BULLISH): The reported facts lean BULLISH for JPY by shifting near-term rate expectations and capital flows."
+      ],
+      "fullArticleText": "BOJ Set to Cap Year With Most Rate Hikes in 37 Years: Day Guide Bloomberg.com",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPT005Vkt2Y2plbG8zbHl5MWFmVWNxQTRELTFNeGxMc0tRdHBScjZoRWVxYWdMNlV2OUVQRFp2UFA0VXZtZEJ5czQxdXZLRmJnSkRhRXRtVi1IVFp1azUtMmo5UHpIQ0RKNm5jZG1WUDFyZnplTVBfd1B3RkhacTlxY1hPdDJtREk1ZHBXbXRkRDlKS19qcXowWUE4T3YyV2tyZWI4QmJ3ZzdDV3VtcFVpRkxOOA?oc=5"
+    },
+    {
+      "title": "Japan’s yen continues slide, nearing low that triggered intervention",
+      "source": "Al Jazeera",
+      "category": "CENTRAL BANKS",
+      "currency": "JPY",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "Wed, 16 Dec 2026 09:46:50 GMT",
+      "currencyImpacts": [
+        {
+          "code": "JPY",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Japan’s yen continues slide, nearing low that triggered intervention (reported by Al Jazeera). Japan’s yen continues slide, nearing low that triggered intervention Al Jazeera Traders are assessing how this development shifts the immediate JPY policy outlook and sovereign yield pricing.",
+      "keyTakeaways": [
+        "Core Headline & Source (Al Jazeera): Japan’s yen continues slide, nearing low that triggered intervention.",
+        "Article Details: Japan’s yen continues slide, nearing low that triggered intervention Al Jazeera.",
+        "Direct JPY Currency Impact (BULLISH): The reported facts lean BULLISH for JPY by shifting near-term rate expectations and capital flows."
+      ],
+      "fullArticleText": "Japan’s yen continues slide, nearing low that triggered intervention Al Jazeera",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNUW4zZTRDNmF0UkpHSXFDSVVMU3YyU0hTRUw1NkN6N3lpN2ticllkZHdaWkVzaGU4a0t1eEVQUC0tNVc1S0tOOGlSWVhJUnpMSVJUckhJSy1sVTVwWEFoV0hHY1ljV1dCQTRHa3pseXhoQUl0UEl4Wkx6U3JKckpuSUZ5SGRDOWxrRjNkS0JHNkx1RzV1X3E3b3J2dG9lMDB3RU5NOG0tdjRqY3JqNGtsbdIBtgFBVV95cUxQbVA4U29wR3l2THlFcU9zY0RiLWRtdWpTVWZUMDk2NXZ6NDhtOFpkQUpqVW51dXdjQjFCbGY5MmJ5VjVWQUljTmtRRENzaFRWSDhqYVdUZnRWSXRieUtWNDg1NGl6bkRCOUlfZGhEcHV5R0RtMWk2M25CR2Q5bGJvejl1b21CUGNkRFJkNlo3enI4MWZzS2hiMlB5c1U2MjdtRXE4cUQyN2tHbE5NUWJNMlpZSkU0UQ?oc=5"
+    },
+    {
+      "title": "Bank of Japan set to hike rates to 31-year high, signal more to come",
+      "source": "Reuters",
+      "category": "CENTRAL BANKS",
+      "currency": "JPY",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "Tue, 15 Dec 2026 02:31:41 GMT",
+      "currencyImpacts": [
+        {
+          "code": "JPY",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Bank of Japan set to hike rates to 31-year high, signal more to come (reported by Reuters). Bank of Japan set to hike rates to 31-year high, signal more to come Reuters Traders are assessing how this development shifts the immediate JPY policy outlook and sovereign yield pricing.",
+      "keyTakeaways": [
+        "Core Headline & Source (Reuters): Bank of Japan set to hike rates to 31-year high, signal more to come.",
+        "Article Details: Bank of Japan set to hike rates to 31-year high, signal more to come Reuters.",
+        "Direct JPY Currency Impact (BULLISH): The reported facts lean BULLISH for JPY by shifting near-term rate expectations and capital flows."
+      ],
+      "fullArticleText": "Bank of Japan set to hike rates to 31-year high, signal more to come Reuters",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNU1h1Z3Rob2daYzZTLXpMcEpQanhUQjJSVE53cFdvYk5XNmE2QkQ5ZzQyUmU4Q1RwekFObU41SldvLUkzY0ZqZzFpXzhXeDFQRVFLWElnamU4V2lIdmtJR0FvcGtqdWZET3lyb1hJODU0N0NFS2wyQzd4R0YwM3dLZUFsUkVQYW5hX2oxeHNXWWJZbWFMRnpxalI0V2xEUzZLeFFLdHVFWQ?oc=5"
+    },
+    {
+      "title": "BOJ Poised to Deliver Third Rate Hike of Year as Focus Turns to 2027 Path",
+      "source": "WSJ",
+      "category": "CENTRAL BANKS",
+      "currency": "JPY",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "Wed, 16 Dec 2026 07:05:00 GMT",
+      "currencyImpacts": [
+        {
+          "code": "JPY",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "BOJ Poised to Deliver Third Rate Hike of Year as Focus Turns to 2027 Path (reported by WSJ). BOJ Poised to Deliver Third Rate Hike of Year as Focus Turns to 2027 Path WSJ Traders are assessing how this development shifts the immediate JPY policy outlook and sovereign yield pricing.",
+      "keyTakeaways": [
+        "Core Headline & Source (WSJ): BOJ Poised to Deliver Third Rate Hike of Year as Focus Turns to 2027 Path.",
+        "Article Details: BOJ Poised to Deliver Third Rate Hike of Year as Focus Turns to 2027 Path WSJ.",
+        "Direct JPY Currency Impact (BULLISH): The reported facts lean BULLISH for JPY by shifting near-term rate expectations and capital flows."
+      ],
+      "fullArticleText": "BOJ Poised to Deliver Third Rate Hike of Year as Focus Turns to 2027 Path WSJ",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPaTRhSGxfNjhKOHZ1TXlBdXdkbVAxdHd6RDVfV1dldWQ1ci1DZGVTUW9tV0txSlR0c054eGVJWWZ2dlhYZzUyUlg2ZE9mVHp4Wm12OTZGY0pDSDJKRlBZOEM4X0RLQVBZTWhobm1XcTAxWHRsaUdtYnlKZjFmZVN5LVBBdWc3M0JKVXZNZHlFVG5PVkdQbWpwVUN0ZDJKUmc4aWFKWUk0N2xrSHlzYkstQV9CSWJGWUtRNmpSQkpCcw?oc=5"
+    },
+    {
+      "title": "Why higher rates are not luring Japanese money home",
+      "source": "Nikkei Asia",
+      "category": "CENTRAL BANKS",
+      "currency": "JPY",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "Tue, 15 Dec 2026 08:05:00 GMT",
+      "currencyImpacts": [
+        {
+          "code": "JPY",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Why higher rates are not luring Japanese money home (reported by Nikkei Asia). Why higher rates are not luring Japanese money home Nikkei Asia Traders are assessing how this development shifts the immediate JPY policy outlook and sovereign yield pricing.",
+      "keyTakeaways": [
+        "Core Headline & Source (Nikkei Asia): Why higher rates are not luring Japanese money home.",
+        "Article Details: Why higher rates are not luring Japanese money home Nikkei Asia.",
+        "Direct JPY Currency Impact (BULLISH): The reported facts lean BULLISH for JPY by shifting near-term rate expectations and capital flows."
+      ],
+      "fullArticleText": "Why higher rates are not luring Japanese money home Nikkei Asia",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOQzJfa3FnT2N1WkNrNVZrSGxiejFGb2p5bVdtM2FIbFZaYzhFdEtOb0FUbUM3OTZtUVVfdUc5dFlHX2JCQXJ2bDVFNnFtNzNjTGs1UXJyV0FKTVhHOGVGck9Cc2tMd2x2cUJNSWtZUFV3a1VYRE9nTTBONkRnajBpcUk0dkxyUkpaTmcw?oc=5"
     },
     {
       "title": "Swiss National Bank's Schlegel: Ready to take policy action to ensure price stability",
@@ -1754,29 +2099,6 @@
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPbV9rMjBHQ3l6X0c2RjR6Y1k4OXdWcmZiTzhlX2Z6TUxXOGN6dWIxZTZiUlZYRVlYYjB4WThwWTJ2UDRDNVowclA1NXRHYWRtVmYxVmRMWm82UEdaTk92YVdTZEo1dF9pdHhoWnV1emI4YThhR3ptMndIT0RWb1FySVpuQ0VwUlNaS2xDS3U0T21hSnh6TDYtU1ExTDdPYkp3Wm05UzJ0UnB4MjhWaTBQcWhLSQ?oc=5"
     },
     {
-      "title": "RBA's Bullock: Inflation Uncomfortably High, AUD/USD Up",
-      "source": "Forextraders.com",
-      "category": "CENTRAL BANKS",
-      "currency": "AUD",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "Tue, 01 Dec 2026 10:25:58 GMT",
-      "currencyImpacts": [
-        {
-          "code": "AUD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "RBA's Bullock: Inflation Uncomfortably High, AUD/USD Up (reported by Forextraders.com). RBA's Bullock: Inflation Uncomfortably High, AUD/USD Up Forextraders.com Traders are assessing how this development shifts the immediate AUD policy outlook and sovereign yield pricing.",
-      "keyTakeaways": [
-        "Core Headline & Source (Forextraders.com): RBA's Bullock: Inflation Uncomfortably High, AUD/USD Up.",
-        "Article Details: RBA's Bullock: Inflation Uncomfortably High, AUD/USD Up Forextraders.com.",
-        "Direct AUD Currency Impact (BULLISH): The reported facts lean BULLISH for AUD by shifting near-term rate expectations and capital flows."
-      ],
-      "fullArticleText": "RBA's Bullock: Inflation Uncomfortably High, AUD/USD Up Forextraders.com",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPWk1qd3pfRlhDWUNXQ2ZsVGxwUEFablN1V25GcldwY2xNdElaaXh1RkZ2WFM0QkZnbWo5bzhFS21jbVgxQ1kxeGE2VlkwU3pIbjhmQ09nMHV1eWplV2RXc3VMYTdZcVJzSVkxazR5d1FIaGlMSERHeDBHVFJLTHgwMzlVdzhRSFFUa3hneWRONVM5NkJDeGxyQ3FId3hVeHVRTERVanRvSDh0Zw?oc=5"
-    },
-    {
       "title": "Aussie-Yen Is Set to Approach Three-Decade High, Analysts Say",
       "source": "Bloomberg",
       "category": "CENTRAL BANKS",
@@ -1821,6 +2143,29 @@
       ],
       "fullArticleText": "RBA expected to hold interest rates in December as economic risks mount | FXStreet شبكة تواصل الإخبارية",
       "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9QbHhfMEVVQml2c3BVam5PVzFWWnpiX3BSQVRMdFcyQjlKY1Q2aG5ISjBSSXRPczZCN3ZSN296ck9kVjhUSDlEZmJhOXIwREdsMWJv?oc=5"
+    },
+    {
+      "title": "RBA's Bullock: Inflation Uncomfortably High, AUD/USD Up",
+      "source": "Forextraders.com",
+      "category": "CENTRAL BANKS",
+      "currency": "AUD",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "Tue, 01 Dec 2026 10:25:58 GMT",
+      "currencyImpacts": [
+        {
+          "code": "AUD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "RBA's Bullock: Inflation Uncomfortably High, AUD/USD Up (reported by Forextraders.com). RBA's Bullock: Inflation Uncomfortably High, AUD/USD Up Forextraders.com Traders are assessing how this development shifts the immediate AUD policy outlook and sovereign yield pricing.",
+      "keyTakeaways": [
+        "Core Headline & Source (Forextraders.com): RBA's Bullock: Inflation Uncomfortably High, AUD/USD Up.",
+        "Article Details: RBA's Bullock: Inflation Uncomfortably High, AUD/USD Up Forextraders.com.",
+        "Direct AUD Currency Impact (BULLISH): The reported facts lean BULLISH for AUD by shifting near-term rate expectations and capital flows."
+      ],
+      "fullArticleText": "RBA's Bullock: Inflation Uncomfortably High, AUD/USD Up Forextraders.com",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPWk1qd3pfRlhDWUNXQ2ZsVGxwUEFablN1V25GcldwY2xNdElaaXh1RkZ2WFM0QkZnbWo5bzhFS21jbVgxQ1kxeGE2VlkwU3pIbjhmQ09nMHV1eWplV2RXc3VMYTdZcVJzSVkxazR5d1FIaGlMSERHeDBHVFJLTHgwMzlVdzhRSFFUa3hneWRONVM5NkJDeGxyQ3FId3hVeHVRTERVanRvSDh0Zw?oc=5"
     },
     {
       "title": "NZ’s economy set to outpace Australia, raising new interest rate questions",
@@ -14786,57 +15131,6 @@
         "actual": "0.60%",
         "forecast": "0.50%",
         "previous": "0.30%",
-        "isPassed": true,
-        "source": "TradingView Official Calendar",
-        "history": []
-      },
-      {
-        "date": "2026-12-16",
-        "dayLabel": "Wed, Dec 16",
-        "time": "21:45 UTC",
-        "timestampUtc": "2026-12-16T21:45:00Z",
-        "currency": "NZD",
-        "pillar": "GROWTH",
-        "impact": "MEDIUM",
-        "isMain": false,
-        "title": "Current Account",
-        "actual": "",
-        "forecast": "-9.5B",
-        "previous": "-9.3B",
-        "isPassed": true,
-        "source": "TradingView Official Calendar",
-        "history": []
-      },
-      {
-        "date": "2026-12-16",
-        "dayLabel": "Wed, Dec 16",
-        "time": "21:45 UTC",
-        "timestampUtc": "2026-12-16T21:45:00Z",
-        "currency": "NZD",
-        "pillar": "GROWTH",
-        "impact": "LOW",
-        "isMain": false,
-        "title": "Current Account to GDP",
-        "actual": "",
-        "forecast": "-3.70%",
-        "previous": "-3.70%",
-        "isPassed": true,
-        "source": "TradingView Official Calendar",
-        "history": []
-      },
-      {
-        "date": "2026-12-16",
-        "dayLabel": "Wed, Dec 16",
-        "time": "21:45 UTC",
-        "timestampUtc": "2026-12-16T21:45:00Z",
-        "currency": "NZD",
-        "pillar": "GROWTH",
-        "impact": "MEDIUM",
-        "isMain": false,
-        "title": "Current Account Annual",
-        "actual": "",
-        "forecast": "-17.3B",
-        "previous": "-17.1B",
         "isPassed": true,
         "source": "TradingView Official Calendar",
         "history": []
