@@ -847,9 +847,6 @@ def fetch_economic_calendar_90d(existing_scorecards=None):
         for ev in ccy_tv_released:
             if ev["pillar"] == "CENTRAL BANK":
                 continue
-            imp = (ev.get("impact") or "LOW").upper()
-            if imp not in ("HIGH", "MEDIUM"):
-                continue
             raw_title = (ev.get("title") or "").strip()
             if not raw_title or not _is_main_indicator(ccy, raw_title):
                 continue
