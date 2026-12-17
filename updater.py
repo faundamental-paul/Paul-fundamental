@@ -769,7 +769,7 @@ def fetch_economic_calendar_90d(existing_scorecards=None):
         for pil, imp, c_title in curated_list:
             c_low = c_title.lower()
             exact_fred = next((fr for fr in fred_rows if fr["title"].lower() == c_low), None)
-            prev_cached = next((pr for pr in prev_rows if pr.get("title", "").lower() == c_low and pr.get("actual") not in ("", "—", "Scheduled", None)), None)
+            prev_cached = next((pr for pr in prev_rows if pr.get("title", "").lower() == c_low and pr.get("actual") not in ("", "—", "Pending", "Scheduled", None)), None)
 
             def _matches_title(candidate_title):
                 cand_low = candidate_title.lower()
@@ -853,6 +853,13 @@ def fetch_economic_calendar_90d(existing_scorecards=None):
                 return hits >= min(2, max(1, len(c_tokens)))
 
             matching_tv = [ev for ev in ccy_tv_released if _matches_title(ev["title"])]
+
+            if not matching_tv:
+                for kw in ("gdp", "cpi", "hicp", "pce", "ppi", "pmi", "unemployment", "payroll", "retail sales", "rate"):
+                    if kw in c_low:
+                        matching_tv = [ev for ev in ccy_tv_released if kw in ev["title"].lower()]
+                        break
+
             matching_next = next((ev for ev in ccy_tv_upcoming if _matches_title(ev["title"])), None)
 
             rolling_history = []
@@ -897,21 +904,7 @@ def fetch_economic_calendar_90d(existing_scorecards=None):
                     "previous": latest_ev["previous"] or "—",
                     "lastReleaseDate": latest_ev["dayLabel"],
                     "nextReleaseDate": matching_next["dayLabel"] if matching_next else "Upcoming Cycle",
-                    "source": "TradingView Live + 10M History",
-                    "history": rolling_history,
-                })
-            elif matching_next and (matching_next.get("forecast") or matching_next.get("previous")):
-                scorecards[ccy].append({
-                    "pillar": pil,
-                    "impact": imp,
-                    "isMain": True,
-                    "title": c_title,
-                    "actual": matching_next.get("previous") or "—",
-                    "forecast": matching_next.get("forecast") or "—",
-                    "previous": matching_next.get("previous") or "—",
-                    "lastReleaseDate": f"Next: {matching_next['dayLabel']}",
-                    "nextReleaseDate": matching_next["dayLabel"],
-                    "source": "TradingView Official Schedule",
+                    "source": f"TradingView ({latest_ev['title']})",
                     "history": rolling_history,
                 })
             elif prev_cached:
@@ -920,12 +913,12 @@ def fetch_economic_calendar_90d(existing_scorecards=None):
                     "impact": imp,
                     "isMain": True,
                     "title": c_title,
-                    "actual": prev_cached.get("actual", "—"),
+                    "actual": prev_cached.get("actual", "Pending"),
                     "forecast": prev_cached.get("forecast", "—"),
                     "previous": prev_cached.get("previous", "—"),
                     "lastReleaseDate": prev_cached.get("lastReleaseDate", "Cached Print"),
                     "nextReleaseDate": matching_next["dayLabel"] if matching_next else prev_cached.get("nextReleaseDate", "Upcoming Cycle"),
-                    "source": prev_cached.get("source", "Persistent feed.json Memory"),
+                    "source": prev_cached.get("source", "Persistent feed.json"),
                     "history": rolling_history or prev_cached.get("history", []),
                 })
             else:
@@ -934,12 +927,12 @@ def fetch_economic_calendar_90d(existing_scorecards=None):
                     "impact": imp,
                     "isMain": True,
                     "title": c_title,
-                    "actual": "—",
-                    "forecast": "—",
-                    "previous": "—",
-                    "lastReleaseDate": "Awaiting Next Print",
-                    "nextReleaseDate": "Upcoming Cycle",
-                    "source": "FRED / TradingView Watchlist",
+                    "actual": "Pending",
+                    "forecast": matching_next.get("forecast") or "—" if matching_next else "—",
+                    "previous": matching_next.get("previous") or "—" if matching_next else "—",
+                    "lastReleaseDate": f"Next: {matching_next['dayLabel']}" if matching_next else "No print in feed",
+                    "nextReleaseDate": matching_next["dayLabel"] if matching_next else "Upcoming Cycle",
+                    "source": "TradingView / FRED",
                     "history": rolling_history,
                 })
 
