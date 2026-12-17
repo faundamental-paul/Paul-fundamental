@@ -510,12 +510,14 @@ def fetch_fred_official_macro_series():
             {"id": "LRHUTTTTEZM156S", "title": "Eurozone Unemployment Rate", "pillar": "LABOR", "impact": "MEDIUM", "mode": "raw", "unit": "%", "isMain": True},
             {"id": "CLVMEURSCAB1GQEA19", "title": "Eurozone Flash GDP QoQ", "pillar": "GROWTH", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
             {"id": "CLVMEURSCAB1GQEA19", "title": "Eurozone Flash GDP YoY", "pillar": "GROWTH", "impact": "HIGH", "mode": "yoy_q", "unit": "%", "isMain": True},
+            {"id": "EA19PRINTO01IXOBSAM", "title": "Eurozone Industrial Production MoM", "pillar": "GROWTH", "impact": "MEDIUM", "mode": "mom", "unit": "%", "isMain": True},
             {"id": "ECBDFR", "title": "ECB Deposit Facility Rate Decision", "pillar": "CENTRAL BANK", "impact": "HIGH", "mode": "raw", "unit": "%", "isMain": True},
         ],
         "GBP": [
             {"id": "GBRCPIALLMINMEI", "title": "UK Headline CPI YoY", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy", "unit": "%", "isMain": True},
             {"id": "LMUNRRTTGBM156S", "title": "UK ILO Unemployment Rate", "pillar": "LABOR", "impact": "HIGH", "mode": "raw", "unit": "%", "isMain": True},
             {"id": "UKNGDP", "title": "UK GDP QoQ", "pillar": "GROWTH", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
+            {"id": "GBRPROINDMISMEI", "title": "UK Industrial Production MoM", "pillar": "GROWTH", "impact": "MEDIUM", "mode": "mom", "unit": "%", "isMain": True},
             {"id": "BOERUKM", "title": "BoE Official Bank Rate Decision", "pillar": "CENTRAL BANK", "impact": "HIGH", "mode": "raw", "unit": "%", "isMain": True},
         ],
         "JPY": [
@@ -836,6 +838,7 @@ def fetch_economic_calendar_90d(existing_scorecards=None):
         # Toate evenimentele reale cu ACTUAL din TradingView (cele mai noi primele)
         ccy_tv_released = [ev for ev in reversed(events) if ev["currency"] == ccy and ev.get("actual")]
         ccy_tv_upcoming = [ev for ev in events if ev["currency"] == ccy and not ev.get("actual") and not ev.get("isPassed")]
+        print(f"[TV DEBUG] {ccy}: {len(ccy_tv_released)} released events with Actual")
 
         grouped_by_title = {}
         for ev in ccy_tv_released:
