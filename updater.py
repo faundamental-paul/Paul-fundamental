@@ -885,7 +885,21 @@ def fetch_economic_calendar_90d():
                     "source": "TradingView Official Schedule",
                     "history": rolling_history,
                 })
-            # Skip empty "—" placeholder rows that have no real print in FRED or TradingView
+            else:
+                # Keep every requested indicator in the G8 DESK table; auto-populates on next release
+                scorecards[ccy].append({
+                    "pillar": pil,
+                    "impact": imp,
+                    "isMain": True,
+                    "title": c_title,
+                    "actual": "—",
+                    "forecast": "—",
+                    "previous": "—",
+                    "lastReleaseDate": "Awaiting Next Print",
+                    "nextReleaseDate": "Upcoming Cycle",
+                    "source": "FRED / TradingView Watchlist",
+                    "history": rolling_history,
+                })
 
     return {
         "windowStart": now_utc.strftime("%Y-%m-%d"),
