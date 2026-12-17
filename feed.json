@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-17T07:09:04Z",
-  "lastAiSearchAt": "2026-12-17T07:09:04Z",
+  "updatedAt": "2026-12-17T07:37:53Z",
+  "lastAiSearchAt": "2026-12-17T07:37:53Z",
   "crossAsset": {
     "regime": "RISK-OFF",
     "vix": 20.4,
@@ -445,7 +445,7 @@
     },
     "GBP": {
       "bank": "Bank of England (BoE)",
-      "score": 61,
+      "score": 63,
       "bias": "BULLISH",
       "stance": "Gradual Cut",
       "policy": 4.0,
@@ -457,9 +457,9 @@
       "reerDeviationPct": 1.2,
       "conviction": "High Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 67,
+        "centralBankPolicy": 69,
         "yieldsAndCarry": 74,
-        "inflationDynamics": 59,
+        "inflationDynamics": 61,
         "laborAndMacroReleases": 30,
         "cftcInstitutionalFlows": 50,
         "reerAndRiskRegime": 50,
@@ -779,7 +779,7 @@
     },
     "CHF": {
       "bank": "Swiss National Bank (SNB)",
-      "score": 78,
+      "score": 81,
       "bias": "BULLISH",
       "stance": "Defensive Floor",
       "policy": 0.0,
@@ -791,9 +791,9 @@
       "reerDeviationPct": 1.8,
       "conviction": "Low Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 82,
+        "centralBankPolicy": 85,
         "yieldsAndCarry": 32,
-        "inflationDynamics": 76,
+        "inflationDynamics": 79,
         "laborAndMacroReleases": 55,
         "cftcInstitutionalFlows": 50,
         "reerAndRiskRegime": 68,
@@ -939,7 +939,7 @@
     },
     "AUD": {
       "bank": "Reserve Bank of Australia (RBA)",
-      "score": 44,
+      "score": 47,
       "bias": "NEUTRAL",
       "stance": "Cautious Hold",
       "policy": 4.6,
@@ -951,9 +951,9 @@
       "reerDeviationPct": -0.8,
       "conviction": "Moderate Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 48,
+        "centralBankPolicy": 51,
         "yieldsAndCarry": 70,
-        "inflationDynamics": 42,
+        "inflationDynamics": 45,
         "laborAndMacroReleases": 35,
         "cftcInstitutionalFlows": 50,
         "reerAndRiskRegime": 32,
@@ -1093,7 +1093,7 @@
     },
     "NZD": {
       "bank": "Reserve Bank of New Zealand (RBNZ)",
-      "score": 34,
+      "score": 37,
       "bias": "BEARISH",
       "stance": "Dovish Easing",
       "policy": 3.0,
@@ -1105,9 +1105,9 @@
       "reerDeviationPct": -3.5,
       "conviction": "Low Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 40,
+        "centralBankPolicy": 43,
         "yieldsAndCarry": 65,
-        "inflationDynamics": 32,
+        "inflationDynamics": 35,
         "laborAndMacroReleases": 50,
         "cftcInstitutionalFlows": 50,
         "reerAndRiskRegime": 32,
@@ -1183,7 +1183,7 @@
     },
     "CAD": {
       "bank": "Bank of Canada (BoC)",
-      "score": 49,
+      "score": 54,
       "bias": "NEUTRAL",
       "stance": "Neutral Hold",
       "policy": 4.25,
@@ -1195,9 +1195,9 @@
       "reerDeviationPct": -3.2,
       "conviction": "Moderate Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 48,
+        "centralBankPolicy": 53,
         "yieldsAndCarry": 77,
-        "inflationDynamics": 47,
+        "inflationDynamics": 52,
         "laborAndMacroReleases": 25,
         "cftcInstitutionalFlows": 50,
         "reerAndRiskRegime": 62,
@@ -1892,144 +1892,6 @@
   },
   "stories": [
     {
-      "title": "Fed's Bowman closely watching inflation for clues on next interest rate move",
-      "source": "Reuters",
-      "category": "CENTRAL BANKS",
-      "currency": "USD",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "Wed, 16 Dec 2026 16:06:43 GMT",
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Fed's Bowman closely watching inflation for clues on next interest rate move (reported by Reuters). Fed's Bowman closely watching inflation for clues on next interest rate move Reuters Traders are assessing how this development shifts the immediate USD policy outlook and sovereign yield pricing.",
-      "keyTakeaways": [
-        "Core Headline & Source (Reuters): Fed's Bowman closely watching inflation for clues on next interest rate move.",
-        "Article Details: Fed's Bowman closely watching inflation for clues on next interest rate move Reuters.",
-        "Direct USD Currency Impact (BULLISH): The reported facts lean BULLISH for USD by shifting near-term rate expectations and capital flows."
-      ],
-      "fullArticleText": "Fed's Bowman closely watching inflation for clues on next interest rate move Reuters",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOc3BLRV9PT2NXMXNkQW5hNEJiYmVjQzQ0bHhLU20yNHVfaFBXSzAwOTQ0bXZmM3RqSi1VNGN1RU5EeUhrOGs4STMzRUNMTnVzN1FZcXJuTnNhOWZueEZBeDJrV2ctMGo1UGhiM2x3R1dLdnRZTHphd0l3SDVBLTRGYlFGTGpVYVRxdmJDMWszR04zMEljWUdUTE9DV09kMlFfaUJnZzB2cVFmZjZXNjRRTA?oc=5"
-    },
-    {
-      "title": "New York Fed President Williams points to more rate hikes, cites AI's impact",
-      "source": "CNBC",
-      "category": "CENTRAL BANKS",
-      "currency": "USD",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "Tue, 15 Dec 2026 18:15:05 GMT",
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "New York Fed President Williams points to more rate hikes, cites AI's impact (reported by CNBC). New York Fed President Williams points to more rate hikes, cites AI's impact CNBC Traders are assessing how this development shifts the immediate USD policy outlook and sovereign yield pricing.",
-      "keyTakeaways": [
-        "Core Headline & Source (CNBC): New York Fed President Williams points to more rate hikes, cites AI's impact.",
-        "Article Details: New York Fed President Williams points to more rate hikes, cites AI's impact CNBC.",
-        "Direct USD Currency Impact (BULLISH): The reported facts lean BULLISH for USD by shifting near-term rate expectations and capital flows."
-      ],
-      "fullArticleText": "New York Fed President Williams points to more rate hikes, cites AI's impact CNBC",
-      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE04NXZfLTlEU3FzVzdkbWlVVmNQUm5EMUV0WW0tY2VCeW9pUTMxZ1RfUkQ3cThhLXBteEpzZ3ZwVkpQZUFValZ0ZWdIVmJZWGhleDRiRzRTUElZYWpDRmpwZHZJNlhXWGxSTmlrR2JBUGdzdVE0UHBuOHNMSS3SAYIBQVVfeXFMTU55VnZRaDUwSzFPWXZRMUY0NVdzRmNjRi1iUEEyNlJJNU96NXNQcG1SZDZNRVV5X01ObTlTWElYcTRaQ3dLVGpSSXgtRXNlQTFfTDFCbTdYUThLU3Rhd2tLUXdRamhoM08xaUp1ZVdsbk9tV2cxNU1BV0I5aElLME94UQ?oc=5"
-    },
-    {
-      "title": "Gold Steadies as Traders Weigh Lower Oil and Sticky US Inflation",
-      "source": "Bloomberg",
-      "category": "CENTRAL BANKS",
-      "currency": "USD",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "Wed, 16 Dec 2026 21:39:35 GMT",
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Gold Steadies as Traders Weigh Lower Oil and Sticky US Inflation (reported by Bloomberg). Gold Steadies as Traders Weigh Lower Oil and Sticky US Inflation Bloomberg Traders are assessing how this development shifts the immediate USD policy outlook and sovereign yield pricing.",
-      "keyTakeaways": [
-        "Core Headline & Source (Bloomberg): Gold Steadies as Traders Weigh Lower Oil and Sticky US Inflation.",
-        "Article Details: Gold Steadies as Traders Weigh Lower Oil and Sticky US Inflation Bloomberg.",
-        "Direct USD Currency Impact (BULLISH): The reported facts lean BULLISH for USD by shifting near-term rate expectations and capital flows."
-      ],
-      "fullArticleText": "Gold Steadies as Traders Weigh Lower Oil and Sticky US Inflation Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQLWFYWERTdVhNaUJNMk5HWkE0VjRhRjhPVjdheE5SdEJqQUtJcE5iWFJpMF9BWFpxYWhCZ0E0YXp6RllaUGZMMDhuQS1UZDJ3c0tnMlpuUnB4MXM4ekJKMURjRV81SUxHNVFJZWo4X3g0Y2tLN1NONllxR3RfeTNjRlhBSlpkZVdjN1I1bHlkWEVIVEVEY1RvRE9xSEFkd0llTjhlVkJ3a3VqTzdVT0FMT25ubmdUQQ?oc=5"
-    },
-    {
-      "title": "United States Dollar Index gains as hot core inflation reinforces Fed rate hike bets",
-      "source": "FXStreet",
-      "category": "CENTRAL BANKS",
-      "currency": "USD",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "Wed, 16 Dec 2026 02:25:46 GMT",
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "United States Dollar Index gains as hot core inflation reinforces Fed rate hike bets (reported by FXStreet). United States Dollar Index gains as hot core inflation reinforces Fed rate hike bets FXStreet Traders are assessing how this development shifts the immediate USD policy outlook and sovereign yield pricing.",
-      "keyTakeaways": [
-        "Core Headline & Source (FXStreet): United States Dollar Index gains as hot core inflation reinforces Fed rate hike bets.",
-        "Article Details: United States Dollar Index gains as hot core inflation reinforces Fed rate hike bets FXStreet.",
-        "Direct USD Currency Impact (BULLISH): The reported facts lean BULLISH for USD by shifting near-term rate expectations and capital flows."
-      ],
-      "fullArticleText": "United States Dollar Index gains as hot core inflation reinforces Fed rate hike bets FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQWTJIOE9EOElRcmlqOTJ4b2UtM21KaHNId0tMblgtb21rM3Z0V2dSY1RXNVc1LTEwSFl3LTBEMUhqMlZRa2dQcldIRzVGbmNQaVRTVTZJVXVLZlRlY0VIY3NETW1tVFZPdzdHN2l3am4yMDNIT2VtelpISm1GSHFfQ1FtZ2JjTEZUcDUyTUNDYm9YZzQwdWtEODk0ZzVzSWluTUV6M3BvWTNtTG1ORGYtcFNpRkJiWE9EODJFcVM1cHVpSzB3alE?oc=5"
-    },
-    {
-      "title": "Gold falls on firm dollar as sticky inflation keeps interest rates in focus",
-      "source": "Kitco",
-      "category": "CENTRAL BANKS",
-      "currency": "USD",
-      "dir": "BEARISH",
-      "impact": "HIGH",
-      "publishedAt": "Wed, 16 Dec 2026 13:19:38 GMT",
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BEARISH"
-        }
-      ],
-      "summaryEn": "Gold falls on firm dollar as sticky inflation keeps interest rates in focus (reported by Kitco). Gold falls on firm dollar as sticky inflation keeps interest rates in focus Kitco Traders are assessing how this development shifts the immediate USD policy outlook and sovereign yield pricing.",
-      "keyTakeaways": [
-        "Core Headline & Source (Kitco): Gold falls on firm dollar as sticky inflation keeps interest rates in focus.",
-        "Article Details: Gold falls on firm dollar as sticky inflation keeps interest rates in focus Kitco.",
-        "Direct USD Currency Impact (BEARISH): The reported facts lean BEARISH for USD by shifting near-term rate expectations and capital flows."
-      ],
-      "fullArticleText": "Gold falls on firm dollar as sticky inflation keeps interest rates in focus Kitco",
-      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPbXhhZmhnVC1qNkU2M1dORW5sYkNINjI2dnVGV0RhQUxaaHZpei13R21lMzZOUU53dE51dTBPV2pEZWdKMkxKSGFKZkZPQzFNMzBxb2huSHZmS01zRGdZWk9wb2ZsMG9TMUxJZHZNTW83RlFTLWF3dTVHMXdSZnRJTEZSRTU0YUd3TDlCWmwwWGpqN3cyQmRtSXZqbDl3Tm9xaWlFaHl5dWxyMWlnNnY1V0tVS2xmRHRf?oc=5"
-    },
-    {
-      "title": "UK inflation sticks at 3.6% ahead of expected BoE rate hike",
-      "source": "Reuters",
-      "category": "CENTRAL BANKS",
-      "currency": "GBP",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "Wed, 16 Dec 2026 09:38:58 GMT",
-      "currencyImpacts": [
-        {
-          "code": "GBP",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "UK inflation sticks at 3.6% ahead of expected BoE rate hike (reported by Reuters). UK inflation sticks at 3.6% ahead of expected BoE rate hike Reuters Traders are assessing how this development shifts the immediate GBP policy outlook and sovereign yield pricing.",
-      "keyTakeaways": [
-        "Core Headline & Source (Reuters): UK inflation sticks at 3.6% ahead of expected BoE rate hike.",
-        "Article Details: UK inflation sticks at 3.6% ahead of expected BoE rate hike Reuters.",
-        "Direct GBP Currency Impact (BULLISH): The reported facts lean BULLISH for GBP by shifting near-term rate expectations and capital flows."
-      ],
-      "fullArticleText": "UK inflation sticks at 3.6% ahead of expected BoE rate hike Reuters",
-      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOMkRyS0FtSHkzcXF0d2JmR0tjbi1NU1JpUTVZMUJnQzZvX0VWNlBNMkstcmFrRTlFd1V5U1lWSEpUalFpQWV6elBxbWtYX1lha3gxaEFDUWtFSElaQ3NRSGhFb2xDdFNNN2l1a25Vdmc5VzNvNkI5Um1kaktkcEY2Z05SLUZCbloxbWp6YU1ZREY0dw?oc=5"
-    },
-    {
       "title": "Bank of England hikes interest rate for the first time since Iran war, warns inflation will near 5%",
       "source": "CNBC",
       "category": "CENTRAL BANKS",
@@ -2122,119 +1984,27 @@
       "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNeGlOcXduZ0ozcXRtd2xTQXBkWGRzOU5Yb0o3SUVaWFd5QVNzSVFnNVVMcms5ZkE1dkZjSjVOeFZpQTBjdU51Q1A4cUJ3S3FmMmExdWNlaWx1VF94VTZveGhHQWFXVDNUb3phYXF0X3VHdjJTc0QxZXRJaENOUExsWldWblN3RGwwSHVrQ25fanpoYXdCZFZBVURJN241N0dIc0FBTWpOMlgzUQ?oc=5"
     },
     {
-      "title": "BOJ Set to Cap Year With Most Rate Hikes in 37 Years: Day Guide",
-      "source": "Bloomberg",
+      "title": "GBP/USD Price Forecast: Edges higher above 1.3100 while bearish bias persists below 100-day SMA",
+      "source": "www.tmgm.com",
       "category": "CENTRAL BANKS",
-      "currency": "JPY",
+      "currency": "GBP",
       "dir": "BULLISH",
       "impact": "HIGH",
-      "publishedAt": "Wed, 16 Dec 2026 21:00:00 GMT",
+      "publishedAt": "Fri, 27 Nov 2026 08:00:00 GMT",
       "currencyImpacts": [
         {
-          "code": "JPY",
+          "code": "GBP",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "BOJ Set to Cap Year With Most Rate Hikes in 37 Years: Day Guide (reported by Bloomberg). BOJ Set to Cap Year With Most Rate Hikes in 37 Years: Day Guide Bloomberg Traders are assessing how this development shifts the immediate JPY policy outlook and sovereign yield pricing.",
+      "summaryEn": "GBP/USD Price Forecast: Edges higher above 1.3100 while bearish bias persists below 100-day SMA (reported by www.tmgm.com). GBP/USD Price Forecast: Edges higher above 1.3100 while bearish bias persists below 100-day SMA www.tmgm.com Traders are assessing how this development shifts the immediate GBP policy outlook and sovereign yield pricing.",
       "keyTakeaways": [
-        "Core Headline & Source (Bloomberg): BOJ Set to Cap Year With Most Rate Hikes in 37 Years: Day Guide.",
-        "Article Details: BOJ Set to Cap Year With Most Rate Hikes in 37 Years: Day Guide Bloomberg.",
-        "Direct JPY Currency Impact (BULLISH): The reported facts lean BULLISH for JPY by shifting near-term rate expectations and capital flows."
+        "Core Headline & Source (www.tmgm.com): GBP/USD Price Forecast: Edges higher above 1.3100 while bearish bias persists below 100-day SMA.",
+        "Article Details: GBP/USD Price Forecast: Edges higher above 1.3100 while bearish bias persists below 100-day SMA www.tmgm.com.",
+        "Direct GBP Currency Impact (BULLISH): The reported facts lean BULLISH for GBP by shifting near-term rate expectations and capital flows."
       ],
-      "fullArticleText": "BOJ Set to Cap Year With Most Rate Hikes in 37 Years: Day Guide Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPT005Vkt2Y2plbG8zbHl5MWFmVWNxQTRELTFNeGxMc0tRdHBScjZoRWVxYWdMNlV2OUVQRFp2UFA0VXZtZEJ5czQxdXZLRmJnSkRhRXRtVi1IVFp1azUtMmo5UHpIQ0RKNm5jZG1WUDFyZnplTVBfd1B3RkhacTlxY1hPdDJtREk1ZHBXbXRkRDlKS19qcXowWUE4T3YyV2tyZWI4QmJ3ZzdDV3VtcFVpRkxOOA?oc=5"
-    },
-    {
-      "title": "Bank of Japan set to hike rates to 31-year high, signal more to come",
-      "source": "Reuters",
-      "category": "CENTRAL BANKS",
-      "currency": "JPY",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "Tue, 15 Dec 2026 02:31:41 GMT",
-      "currencyImpacts": [
-        {
-          "code": "JPY",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Bank of Japan set to hike rates to 31-year high, signal more to come (reported by Reuters). Bank of Japan set to hike rates to 31-year high, signal more to come Reuters Traders are assessing how this development shifts the immediate JPY policy outlook and sovereign yield pricing.",
-      "keyTakeaways": [
-        "Core Headline & Source (Reuters): Bank of Japan set to hike rates to 31-year high, signal more to come.",
-        "Article Details: Bank of Japan set to hike rates to 31-year high, signal more to come Reuters.",
-        "Direct JPY Currency Impact (BULLISH): The reported facts lean BULLISH for JPY by shifting near-term rate expectations and capital flows."
-      ],
-      "fullArticleText": "Bank of Japan set to hike rates to 31-year high, signal more to come Reuters",
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNU1h1Z3Rob2daYzZTLXpMcEpQanhUQjJSVE53cFdvYk5XNmE2QkQ5ZzQyUmU4Q1RwekFObU41SldvLUkzY0ZqZzFpXzhXeDFQRVFLWElnamU4V2lIdmtJR0FvcGtqdWZET3lyb1hJODU0N0NFS2wyQzd4R0YwM3dLZUFsUkVQYW5hX2oxeHNXWWJZbWFMRnpxalI0V2xEUzZLeFFLdHVFWQ?oc=5"
-    },
-    {
-      "title": "BOJ Poised to Deliver Third Rate Hike of Year as Focus Turns to 2027 Path",
-      "source": "WSJ",
-      "category": "CENTRAL BANKS",
-      "currency": "JPY",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "Wed, 16 Dec 2026 07:05:00 GMT",
-      "currencyImpacts": [
-        {
-          "code": "JPY",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "BOJ Poised to Deliver Third Rate Hike of Year as Focus Turns to 2027 Path (reported by WSJ). BOJ Poised to Deliver Third Rate Hike of Year as Focus Turns to 2027 Path WSJ Traders are assessing how this development shifts the immediate JPY policy outlook and sovereign yield pricing.",
-      "keyTakeaways": [
-        "Core Headline & Source (WSJ): BOJ Poised to Deliver Third Rate Hike of Year as Focus Turns to 2027 Path.",
-        "Article Details: BOJ Poised to Deliver Third Rate Hike of Year as Focus Turns to 2027 Path WSJ.",
-        "Direct JPY Currency Impact (BULLISH): The reported facts lean BULLISH for JPY by shifting near-term rate expectations and capital flows."
-      ],
-      "fullArticleText": "BOJ Poised to Deliver Third Rate Hike of Year as Focus Turns to 2027 Path WSJ",
-      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPaTRhSGxfNjhKOHZ1TXlBdXdkbVAxdHd6RDVfV1dldWQ1ci1DZGVTUW9tV0txSlR0c054eGVJWWZ2dlhYZzUyUlg2ZE9mVHp4Wm12OTZGY0pDSDJKRlBZOEM4X0RLQVBZTWhobm1XcTAxWHRsaUdtYnlKZjFmZVN5LVBBdWc3M0JKVXZNZHlFVG5PVkdQbWpwVUN0ZDJKUmc4aWFKWUk0N2xrSHlzYkstQV9CSWJGWUtRNmpSQkpCcw?oc=5"
-    },
-    {
-      "title": "Bank of Japan set to take rates to 31-year high",
-      "source": "The Japan Times",
-      "category": "CENTRAL BANKS",
-      "currency": "JPY",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "Wed, 16 Dec 2026 04:56:00 GMT",
-      "currencyImpacts": [
-        {
-          "code": "JPY",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Bank of Japan set to take rates to 31-year high (reported by The Japan Times). Bank of Japan set to take rates to 31-year high The Japan Times Traders are assessing how this development shifts the immediate JPY policy outlook and sovereign yield pricing.",
-      "keyTakeaways": [
-        "Core Headline & Source (The Japan Times): Bank of Japan set to take rates to 31-year high.",
-        "Article Details: Bank of Japan set to take rates to 31-year high The Japan Times.",
-        "Direct JPY Currency Impact (BULLISH): The reported facts lean BULLISH for JPY by shifting near-term rate expectations and capital flows."
-      ],
-      "fullArticleText": "Bank of Japan set to take rates to 31-year high The Japan Times",
-      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNRng3M0h0UGpMU01Hc3lIMko5OVN1ZGlQVE1WZmRhV3FvUGhINmxGTUQwam9vWGRmNGpqSTRCUVozYVY2WVphbllPbS1hTHFCVGdoZ2gzNU1MX1hmeUs0UFhiQ2h5QVpyTEpSSXMzaWVnMlN6UTdVbTl4M3Bfc0I1ZU8wNVJCMXZD?oc=5"
-    },
-    {
-      "title": "Preview: BOJ set to raise rates to 1.5% on Friday, but can it stop the yen's slide?",
-      "source": "investingLive",
-      "category": "CENTRAL BANKS",
-      "currency": "JPY",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "Thu, 17 Dec 2026 03:42:37 GMT",
-      "currencyImpacts": [
-        {
-          "code": "JPY",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Preview: BOJ set to raise rates to 1.5% on Friday, but can it stop the yen's slide? (reported by investingLive). Preview: BOJ set to raise rates to 1.5% on Friday, but can it stop the yen's slide? investingLive Traders are assessing how this development shifts the immediate JPY policy outlook and sovereign yield pricing.",
-      "keyTakeaways": [
-        "Core Headline & Source (investingLive): Preview: BOJ set to raise rates to 1.5% on Friday, but can it stop the yen's slide?.",
-        "Article Details: Preview: BOJ set to raise rates to 1.5% on Friday, but can it stop the yen's slide? investingLive.",
-        "Direct JPY Currency Impact (BULLISH): The reported facts lean BULLISH for JPY by shifting near-term rate expectations and capital flows."
-      ],
-      "fullArticleText": "Preview: BOJ set to raise rates to 1.5% on Friday, but can it stop the yen's slide? investingLive",
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQdnFTUklxZ0RFRXV3Z2hHX3VNSTZxdHRYcF85R3MxY080TVFlQzBOUDFXdFdPM3doZTE1eS03SG1rN0RKVzRYd0tMYklKWmQ4cEVZbnd4WnJsZm1CalhRYkF1Yldxak9OTzFjYUQ3cGdlMDRIY1pYWGJmRWdQZGh6T0ZmbFJfZmFwTUJlbE9TMzhkTlFZcG8zb2VKelBqMHkyZVhGaFIwTDg5bzdTem1jUEJjckxOZ2ppQmppTA?oc=5"
+      "fullArticleText": "GBP/USD Price Forecast: Edges higher above 1.3100 while bearish bias persists below 100-day SMA www.tmgm.com",
+      "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQRE91MGp0R2hTdC1RQTF5emhFQ0k4UEtSdnRIbHphWktJQVg4c05YaUtLZlFGbGk1d0xicV9YVFdMcjRiUEE1QnZnaEZ5SGs3VXc3S2ZiSWh6U1BralNha1lBLVFzcUVGamlrWEQteXpqMHVQeDRWeTJKbnlHa25nMUhmRDMwX1VUVGdBUkgtOVJkM3B1NnVObnBHWC0xZlRLYlNndFZUTVBrUlNYMjd1QVZCQjdNVndwSXNCa3dFQlJtT3N3cnpoV0RvVmlicS02RzNrb3hXLVN2T1lad2Zqb0MxcW1BNEtW?oc=5"
     },
     {
       "title": "Swiss National Bank's Schlegel: Ready to take policy action to ensure price stability",
@@ -2513,29 +2283,6 @@
       "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQb1NvOXBYbGl4SWpwVkxsQ1JBVTNEVDZydWJDcUhvLXRzWXhZNEZYUmZJTE1XTmJ5VEtzckZXczVrMGJIYTB0UERibWZEWHVNdDh4RW96dVZQV2ExUXJQejVldUxJMmNHQXZCQ0VQeUFXOHk5cE5MNXhOS2xLVnJSUDZnek9GR2hBbjFMWGtWcTJ0cnJjd1g4Q25yM3owR29CYm8xZUxlWkxQdDdnWjJ3R2FTTV9vcnR1MDRGNl9JV09vQzlhNklaNnFfdkRySG84?oc=5"
     },
     {
-      "title": "New Zealand Dollar rallies after RBNZ's 25 bps rate hike as USD bulls await Fed decision",
-      "source": "FXStreet",
-      "category": "CENTRAL BANKS",
-      "currency": "NZD",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "Wed, 09 Dec 2026 01:15:00 GMT",
-      "currencyImpacts": [
-        {
-          "code": "NZD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "New Zealand Dollar rallies after RBNZ's 25 bps rate hike as USD bulls await Fed decision (reported by FXStreet). New Zealand Dollar rallies after RBNZ's 25 bps rate hike as USD bulls await Fed decision FXStreet Traders are assessing how this development shifts the immediate NZD policy outlook and sovereign yield pricing.",
-      "keyTakeaways": [
-        "Core Headline & Source (FXStreet): New Zealand Dollar rallies after RBNZ's 25 bps rate hike as USD bulls await Fed decision.",
-        "Article Details: New Zealand Dollar rallies after RBNZ's 25 bps rate hike as USD bulls await Fed decision FXStreet.",
-        "Direct NZD Currency Impact (BULLISH): The reported facts lean BULLISH for NZD by shifting near-term rate expectations and capital flows."
-      ],
-      "fullArticleText": "New Zealand Dollar rallies after RBNZ's 25 bps rate hike as USD bulls await Fed decision FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNREhBSW1icjd6Si15M0FOblY0QzlMMzkweFNLTUJQd1dzVHJrWU5MSGsweEFfaG5reHBSWjVFR3pxQ25WRkRYdEVLQWk0cHpJR004cS1UeVlUSVRWRG5LcUViN2NqUWJObmxRcS15Tm50ZnVrSFhYVmtXZi16RjN4VEFxcjVFR2xNQjlJaGRXYXl0Nm9TUkJHaGVOLVl1V09DZFo3dzRwWWowYkExNUNYT3Z6RkN2QzktZ2MyNFhXRTBtd1dnLUxwYVNn?oc=5"
-    },
-    {
       "title": "Banks lift floating mortgage rates after Reserve Bank hike to 3% | NZ Adviser",
       "source": "mpamag.com",
       "category": "CENTRAL BANKS",
@@ -2557,6 +2304,29 @@
       ],
       "fullArticleText": "Banks lift floating mortgage rates after Reserve Bank hike to 3% | NZ Adviser mpamag.com",
       "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQRlNDVktMWXctZk5ER21rT19RQ0pFRlZSLVpfN1UyeU43RXdnVnprZzhVaDRPeTBvNzd6NGEtUHQ1bUl0b3NtV29wYW1MYlhtLTVhejdndzNmLXl4NGY1alMzN0lBbHRXUG41ZHdNUng5TWk0cFp1VXF2WF96VUNDNk1DdUUxNXVTSkpDVjc0RkFVVXVDLUVHMzJpMkY2REZ1MDY5UDlqdGNOUV9Kd1E?oc=5"
+    },
+    {
+      "title": "New Zealand Dollar rallies after RBNZ's 25 bps rate hike as USD bulls await Fed decision",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "NZD",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "Wed, 09 Dec 2026 01:15:00 GMT",
+      "currencyImpacts": [
+        {
+          "code": "NZD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "New Zealand Dollar rallies after RBNZ's 25 bps rate hike as USD bulls await Fed decision (reported by FXStreet). New Zealand Dollar rallies after RBNZ's 25 bps rate hike as USD bulls await Fed decision FXStreet Traders are assessing how this development shifts the immediate NZD policy outlook and sovereign yield pricing.",
+      "keyTakeaways": [
+        "Core Headline & Source (FXStreet): New Zealand Dollar rallies after RBNZ's 25 bps rate hike as USD bulls await Fed decision.",
+        "Article Details: New Zealand Dollar rallies after RBNZ's 25 bps rate hike as USD bulls await Fed decision FXStreet.",
+        "Direct NZD Currency Impact (BULLISH): The reported facts lean BULLISH for NZD by shifting near-term rate expectations and capital flows."
+      ],
+      "fullArticleText": "New Zealand Dollar rallies after RBNZ's 25 bps rate hike as USD bulls await Fed decision FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNREhBSW1icjd6Si15M0FOblY0QzlMMzkweFNLTUJQd1dzVHJrWU5MSGsweEFfaG5reHBSWjVFR3pxQ25WRkRYdEVLQWk0cHpJR004cS1UeVlUSVRWRG5LcUViN2NqUWJObmxRcS15Tm50ZnVrSFhYVmtXZi16RjN4VEFxcjVFR2xNQjlJaGRXYXl0Nm9TUkJHaGVOLVl1V09DZFo3dzRwWWowYkExNUNYT3Z6RkN2QzktZ2MyNFhXRTBtd1dnLUxwYVNn?oc=5"
     },
     {
       "title": "New Zealand Unexpectedly Holds Interest Rates Steady; Kiwi Falls",
@@ -2605,6 +2375,29 @@
       "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQcVExNkFXcGducy1pVHljWXhBbGVTYWN3X05Ca2hZMmgweG85ajJ3UGZ4d2FCMm8xQ1BrcXJiaFBtSWxLQzJhOTBCZVlDYjdOeDVNNF9zbTRiOU9ZcVJ5M1ZqYTNmV2pwb2l1bmFiU3FjaXhLVG84U195ZjZzMlE2UGtlOG9PLWU5MW9WVUNzaVNOOFFNd3NUMHBxZG4wUkJfNmpr?oc=5"
     },
     {
+      "title": "Canadian dollar notches nearly four-week high on BoC rate hike bets",
+      "source": "Reuters",
+      "category": "CENTRAL BANKS",
+      "currency": "CAD",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "Mon, 19 Oct 2026 07:00:00 GMT",
+      "currencyImpacts": [
+        {
+          "code": "CAD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Canadian dollar notches nearly four-week high on BoC rate hike bets (reported by Reuters). Canadian dollar notches nearly four-week high on BoC rate hike bets Reuters Traders are assessing how this development shifts the immediate CAD policy outlook and sovereign yield pricing.",
+      "keyTakeaways": [
+        "Core Headline & Source (Reuters): Canadian dollar notches nearly four-week high on BoC rate hike bets.",
+        "Article Details: Canadian dollar notches nearly four-week high on BoC rate hike bets Reuters.",
+        "Direct CAD Currency Impact (BULLISH): The reported facts lean BULLISH for CAD by shifting near-term rate expectations and capital flows."
+      ],
+      "fullArticleText": "Canadian dollar notches nearly four-week high on BoC rate hike bets Reuters",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQejFjMHFhbTY3RGNrb3ZLNnZvd2QtWjl4eDg5cG9vRmR3Qk9zbGNBWXM1VXE5Z0ZWamFZYUptd0RwTmdieTRjQXVjWE5YVEhlVzFOUEo3WnF4aVRqSmNvUUFTZnVwVHo2aHVuTXZybk5UT0ZqSmtGNHdfRXZhNWdzVnpDRWRja2ExdFFHNTYwUDg2bmxzWjdRekRHeUtKU3RuY1Z3M2FZSktjdXliQlpZZjBn?oc=5"
+    },
+    {
       "title": "Canadian Dollar Gains Most Since August on Inflation Warning",
       "source": "Bloomberg.com",
       "category": "CENTRAL BANKS",
@@ -2651,50 +2444,27 @@
       "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQa0hPWHlvOWVGQmp6V1F2dXN5dW9NM1VVNjFZellfTTZRZERGMlBvc2dlUHh5Q2tkTUpLelJlWXVYVVNtbjVHekt5c0V6aW1waS1jWEJ2SllEOW9yLThKOXRIYVRkYXlQOFpPX3Q3UlNrdG80VWxTR1ctbHN5ZmR4eEhwVVY3MVZQdEsya2hiZ1RMeUg4aGRHbTJjZ2EtQ0VnMG5uTjgxanJSMnlvU2tr?oc=5"
     },
     {
-      "title": "Canadian dollar notches nearly four-week high on BoC rate hike bets",
-      "source": "Reuters",
+      "title": "Canadian Dollar probes 21-month lows ahead of US PPI and BoC’s Macklem",
+      "source": "www.tmgm.com",
       "category": "CENTRAL BANKS",
       "currency": "CAD",
       "dir": "BULLISH",
       "impact": "HIGH",
-      "publishedAt": "Mon, 19 Oct 2026 07:00:00 GMT",
+      "publishedAt": "Tue, 15 Dec 2026 13:36:03 GMT",
       "currencyImpacts": [
         {
           "code": "CAD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Canadian dollar notches nearly four-week high on BoC rate hike bets (reported by Reuters). Canadian dollar notches nearly four-week high on BoC rate hike bets Reuters Traders are assessing how this development shifts the immediate CAD policy outlook and sovereign yield pricing.",
+      "summaryEn": "Canadian Dollar probes 21-month lows ahead of US PPI and BoC’s Macklem (reported by www.tmgm.com). Canadian Dollar probes 21-month lows ahead of US PPI and BoC’s Macklem www.tmgm.com Traders are assessing how this development shifts the immediate CAD policy outlook and sovereign yield pricing.",
       "keyTakeaways": [
-        "Core Headline & Source (Reuters): Canadian dollar notches nearly four-week high on BoC rate hike bets.",
-        "Article Details: Canadian dollar notches nearly four-week high on BoC rate hike bets Reuters.",
+        "Core Headline & Source (www.tmgm.com): Canadian Dollar probes 21-month lows ahead of US PPI and BoC’s Macklem.",
+        "Article Details: Canadian Dollar probes 21-month lows ahead of US PPI and BoC’s Macklem www.tmgm.com.",
         "Direct CAD Currency Impact (BULLISH): The reported facts lean BULLISH for CAD by shifting near-term rate expectations and capital flows."
       ],
-      "fullArticleText": "Canadian dollar notches nearly four-week high on BoC rate hike bets Reuters",
-      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQejFjMHFhbTY3RGNrb3ZLNnZvd2QtWjl4eDg5cG9vRmR3Qk9zbGNBWXM1VXE5Z0ZWamFZYUptd0RwTmdieTRjQXVjWE5YVEhlVzFOUEo3WnF4aVRqSmNvUUFTZnVwVHo2aHVuTXZybk5UT0ZqSmtGNHdfRXZhNWdzVnpDRWRja2ExdFFHNTYwUDg2bmxzWjdRekRHeUtKU3RuY1Z3M2FZSktjdXliQlpZZjBn?oc=5"
-    },
-    {
-      "title": "Canadian Dollar Falls Despite Bank Of Canada Rate Hike To 2.75%",
-      "source": "Exchange Rates UK",
-      "category": "CENTRAL BANKS",
-      "currency": "CAD",
-      "dir": "BEARISH",
-      "impact": "HIGH",
-      "publishedAt": "Wed, 09 Dec 2026 22:45:00 GMT",
-      "currencyImpacts": [
-        {
-          "code": "CAD",
-          "dir": "BEARISH"
-        }
-      ],
-      "summaryEn": "Canadian Dollar Falls Despite Bank Of Canada Rate Hike To 2.75% (reported by Exchange Rates UK). Canadian Dollar Falls Despite Bank Of Canada Rate Hike To 2.75% Exchange Rates UK Traders are assessing how this development shifts the immediate CAD policy outlook and sovereign yield pricing.",
-      "keyTakeaways": [
-        "Core Headline & Source (Exchange Rates UK): Canadian Dollar Falls Despite Bank Of Canada Rate Hike To 2.75%.",
-        "Article Details: Canadian Dollar Falls Despite Bank Of Canada Rate Hike To 2.75% Exchange Rates UK.",
-        "Direct CAD Currency Impact (BEARISH): The reported facts lean BEARISH for CAD by shifting near-term rate expectations and capital flows."
-      ],
-      "fullArticleText": "Canadian Dollar Falls Despite Bank Of Canada Rate Hike To 2.75% Exchange Rates UK",
-      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQSEhXa1BMR0tGYWRWbnBVeGVXdWZCM0dlcERvQXNpaHZ5UU1QZmljRTMzcjAwVVl0X19KZEJmdDRqUm5HRXFwLUVleERTTTd0SUtYeHY2a1VVYWJSZzB4WW5sZ1FVTldKWlk0V3B5MFoxOW9IZ3NyR3R1THg3U3Q2OV9KQV9rTTVxSzVoU01pVjZyZ1I1a0JiYjV3d3VnUzFwdHVJQkhRM083c2I4VkFMRVRReTQ5TUtaUHA5WVVuVQ?oc=5"
+      "fullArticleText": "Canadian Dollar probes 21-month lows ahead of US PPI and BoC’s Macklem www.tmgm.com",
+      "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPNkZSamVBU3c0RjM0VWFuV1paNnd0UHBNcFdiN0JUcEY1UmRfRHdVMUxVSFpOdmlDY2NxUmpaNk5qLVNpTENWVHhRWXpKU1JmbWQxQm1rcHFKQWxEa3Zselhzek5femNXbU5ua0RFSlJjZlhkNmxIUVlVV3lxMElxa2l1aGpHZGo3M1JKQUI1R3NBOUEtVUdKc2dzb1d5SEI5TFl6MV9ERTFZbFM0NFVGQmdhNDdKRzdJZnF6ZlJ1Ym1sMUY0N0k0dko0TC1yazloVGc?oc=5"
     }
   ],
   "economicCalendar": {
@@ -15614,9 +15384,9 @@
         "impact": "MEDIUM",
         "isMain": false,
         "title": "Balance of Trade",
-        "actual": "",
+        "actual": "3098.0M",
         "forecast": "",
-        "previous": "4089.0M",
+        "previous": "4001.0M",
         "isPassed": true,
         "source": "TradingView Official Calendar",
         "history": []
