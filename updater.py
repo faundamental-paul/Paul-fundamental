@@ -570,8 +570,14 @@ def fetch_fred_official_macro_series():
         ccy, spec = pair
         try:
             url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={spec['id']}"
-            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-            with urllib.request.urlopen(req, timeout=6) as resp:
+            req = urllib.request.Request(
+                url,
+                headers={
+                    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+                    "Accept": "text/csv,*/*",
+                },
+            )
+            with urllib.request.urlopen(req, timeout=20) as resp:
                 lines = [ln.strip() for ln in resp.read().decode("utf-8", errors="ignore").splitlines() if ln.strip()]
             pts = []
             for ln in lines[1:]:
@@ -631,7 +637,7 @@ def fetch_fred_official_macro_series():
             print(f"[FRED FAIL] {ccy} {spec['title']} ({spec['id']}): {err}")
             return None
 
-    with ThreadPoolExecutor(max_workers=10) as ex:
+    with ThreadPoolExecutor(max_workers=3) as ex:
         for res in ex.map(_fetch_series, tasks):
             if res:
                 official_scorecards[res[0]].append(res[1])
