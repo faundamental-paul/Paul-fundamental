@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-17T21:17:58Z",
-  "lastAiSearchAt": "2026-12-17T21:17:58Z",
+  "updatedAt": "2026-12-17T21:22:49Z",
+  "lastAiSearchAt": "2026-12-17T21:22:49Z",
   "crossAsset": {
     "regime": "RISK-OFF",
     "vix": 20.4,
@@ -1111,8 +1111,8 @@
     },
     "NZD": {
       "bank": "Reserve Bank of New Zealand (RBNZ)",
-      "score": 38,
-      "bias": "BEARISH",
+      "score": 42,
+      "bias": "NEUTRAL",
       "stance": "Dovish Easing",
       "policy": 3.0,
       "y10": 4.55,
@@ -1123,14 +1123,14 @@
       "reerDeviationPct": -3.5,
       "conviction": "Low Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 34,
+        "centralBankPolicy": 38,
         "yieldsAndCarry": 65,
-        "inflationDynamics": 36,
-        "laborAndMacroReleases": 55,
+        "inflationDynamics": 40,
+        "laborAndMacroReleases": 75,
         "cftcInstitutionalFlows": 50,
         "reerAndRiskRegime": 32,
-        "beatsCount": 3,
-        "missesCount": 2
+        "beatsCount": 5,
+        "missesCount": 0
       },
       "thesisHeadline": "NZD Faces Structural Headwinds as RBNZ Pivots Toward Easing Amidst Labor Market Deterioration and Cooling Inflationary Pressures.",
       "thesisSummary": "The New Zealand Dollar is currently navigating a complex macroeconomic landscape characterized by a decisive shift in the Reserve Bank of New Zealand’s (RBNZ) policy trajectory, driven by a fundamental score of 35/100. Recent data releases have underscored a cooling inflationary environment, with the Quarterly CPI YoY printing at 3.7%, notably below both the previous 4.1% and the 3.8% forecast, suggesting that the restrictive monetary policy is finally permeating the core economy. This disinflationary trend is exacerbated by a significant softening in the labor market, where the unemployment rate has climbed to 5.7%, overshooting expectations and signaling a rapid erosion of domestic demand. The negative employment change of -0.1% QoQ further validates the thesis that the 'higher for longer' era is reaching its terminus, as the RBNZ must now balance its price stability mandate against a burgeoning output gap. \n\nFrom a yield perspective, while the 10Y yield remains relatively elevated at 4.55%, the real 10Y yield of 0.85% is insufficient to attract significant carry-trade interest in a global environment dominated by risk-off sentiment. The VIX at 20.4 and US High Yield spreads at 342 bps indicate a defensive posture among institutional investors, which historically leads to the liquidation of high-beta, commodity-linked currencies like the NZD. The divergence between the RBNZ’s emerging dovishness and the relative resilience of other G10 central banks is creating a widening policy gap that weighs heavily on the currency's spot performance. Despite the BIS REER suggesting an undervaluation of -3.5%, the lack of a positive growth catalyst prevents any meaningful mean reversion in the near term. \n\nGrowth dynamics remain tepid, with the latest GDP print of 0.3% QoQ barely staying in positive territory, reflecting the impact of high debt-servicing costs on household consumption and business investment. The RBNZ’s previous hawkishness has successfully dampened non-tradable inflation, but the cost has been a sharp contraction in labor demand and a rise in corporate insolvencies. Institutional desks are increasingly pricing in a series of rate cuts beginning in the first half of 2027, as the central bank seeks to prevent a hard landing. The current fundamental backdrop suggests that any rallies in NZD will be met with aggressive selling by macro funds looking to capitalize on the deteriorating domestic outlook. \n\nGeopolitical factors and commodity price volatility also play a critical role in the NZD's current bearish configuration, with WTI Oil at $79.85 providing little support for the broader commodity complex. As a small, open economy, New Zealand is highly sensitive to shifts in global trade volumes and Chinese demand, both of which remain under pressure in the current risk-off regime. The widening of US HY spreads suggests that credit conditions are tightening globally, which typically precedes a period of NZD underperformance against safe-haven peers like the USD and JPY. The RBNZ's shift from an inflation-fighting stance to a growth-supporting one is the primary driver of the current bearish sentiment, as the market recalibrates for a lower terminal rate. \n\nIn conclusion, the confluence of a weakening labor market, cooling inflation, and a hostile global risk environment creates a formidable barrier to NZD appreciation. The fundamental score of 35 reflects a currency that is losing its yield advantage while simultaneously facing a domestic slowdown that necessitates monetary easing. While the REER undervaluation provides a theoretical floor, the immediate path of least resistance is lower as the RBNZ prepares the market for a transition to a more accommodative stance. Institutional positioning remains skewed toward the short side, as the 'policy divergence' headline continues to dominate the narrative, favoring currencies with more resilient growth profiles or higher real yields.",
@@ -2266,21 +2266,21 @@
       "title": "Japanese Yen gains against Euro on rising bond yields despite ECB rate hike",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
-      "currency": "EUR",
+      "currency": "JPY",
       "dir": "BULLISH",
       "impact": "HIGH",
       "publishedAt": "2026-12-17T15:06:59Z",
       "currencyImpacts": [
         {
-          "code": "EUR",
+          "code": "JPY",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Japanese Yen gains against Euro on rising bond yields despite ECB rate hike. Japanese Yen gains against Euro on rising bond yields despite ECB rate hike FXStreet Market participants are evaluating the implications for the EUR interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "Japanese Yen gains against Euro on rising bond yields despite ECB rate hike. Japanese Yen gains against Euro on rising bond yields despite ECB rate hike FXStreet Market participants are evaluating the implications for the JPY interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "Headline Development (FXStreet): Japanese Yen gains against Euro on rising bond yields despite ECB rate hike.",
-        "Policy & Yield Channel (EUR): Directly influences market pricing for the EUR central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (EUR • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 EUR crosses."
+        "Policy & Yield Channel (JPY): Directly influences market pricing for the JPY central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (JPY • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 JPY crosses."
       ],
       "fullArticleText": "Japanese Yen gains against Euro on rising bond yields despite ECB rate hike FXStreet",
       "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPeUtlU3A3MHoxLUhhWlItYzVYZURNTGVhZ2VOalo3enRZSGxoQm5iS3BSZk1UcDg1ZFFtTDl6M3E1UG0yTEZpcDFOS2NEcHpWSlFiR0lQTUJXcGZ0NjhGaHdSZXFsTV9KX0ZOd3cxR3JCZ2RQclV3b2ZCYzhkcUx1dzdYLWZ1S0xtbnRrTjZDWGtobXlwWUxUUlRBSU1sejJkZ1hxRkZoSE9RZG4tZTA1WHlHM3FZOE1QWWc?oc=5"
@@ -2795,21 +2795,21 @@
       "title": "Breaking: Bank of England holds interest rate unchanged at 4% vs. 4.25% expected",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
-      "currency": "GBP",
+      "currency": "EUR",
       "dir": "BULLISH",
       "impact": "HIGH",
       "publishedAt": "2026-12-17T12:07:42Z",
       "currencyImpacts": [
         {
-          "code": "GBP",
+          "code": "EUR",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Breaking: Bank of England holds interest rate unchanged at 4% vs. 4.25% expected. Breaking: Bank of England holds interest rate unchanged at 4% vs. 4.25% expected FXStreet Market participants are evaluating the implications for the GBP interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "Breaking: Bank of England holds interest rate unchanged at 4% vs. 4.25% expected. Breaking: Bank of England holds interest rate unchanged at 4% vs. 4.25% expected FXStreet Market participants are evaluating the implications for the EUR interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "Headline Development (FXStreet): Breaking: Bank of England holds interest rate unchanged at 4% vs. 4.25% expected.",
-        "Policy & Yield Channel (GBP): Directly influences market pricing for the GBP central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (GBP • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 GBP crosses."
+        "Policy & Yield Channel (EUR): Directly influences market pricing for the EUR central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (EUR • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 EUR crosses."
       ],
       "fullArticleText": "Breaking: Bank of England holds interest rate unchanged at 4% vs. 4.25% expected FXStreet",
       "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNU3dFT3J1cGhnajBaUU1uU3BJOHc2RjBHYkhCZElQVlhRckpmZE95bHZNX1dhMU5oUWZpOE56azZqQkFmczdiVlg0UzVwMVlCOXIzaXJKS1ZPRVNnVDJuWk82Q0doVE1Ld2QyZ1g0N0VITEYzR1g0SmtvbnBpYUpZUEg5YXVJRUdSWFBYQ214N2RJSGJBTzlNYVlWMW0zY0RySndhOC1lZFREYjVZMkNYN2pWZnlMbHM?oc=5"
@@ -3186,21 +3186,21 @@
       "title": "Gold: Rebounds remain fragile amid Fed tightening expectations - OCBC",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
-      "currency": "AUD",
+      "currency": "EUR",
       "dir": "BULLISH",
       "impact": "MEDIUM",
       "publishedAt": "2026-12-17T07:53:50Z",
       "currencyImpacts": [
         {
-          "code": "AUD",
+          "code": "EUR",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Gold: Rebounds remain fragile amid Fed tightening expectations - OCBC. Gold: Rebounds remain fragile amid Fed tightening expectations - OCBC FXStreet Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "Gold: Rebounds remain fragile amid Fed tightening expectations - OCBC. Gold: Rebounds remain fragile amid Fed tightening expectations - OCBC FXStreet Market participants are evaluating the implications for the EUR interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "Headline Development (FXStreet): Gold: Rebounds remain fragile amid Fed tightening expectations - OCBC.",
-        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (AUD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
+        "Policy & Yield Channel (EUR): Directly influences market pricing for the EUR central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (EUR • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 EUR crosses."
       ],
       "fullArticleText": "Gold: Rebounds remain fragile amid Fed tightening expectations - OCBC FXStreet",
       "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNak1Kbl9ZWDZSc2VMVXhqWEd6R0w3NEtJN0RhU0RPRFpDOWpRdUFsNzd2c1JEcmxpMTB5MmpLUVoxWU45ZlhYaFRJM1F0MlYxeUlZaXpSc0pXcnVoaTNGb2IzOTgwTXppdkViWXpiRUZWTEc1Ymp1UGd3SFhIcFdhUkRheUI3SFRsR2d1dENDbzNtSlpjdFdxNzNIVzJtQVhvdHhpYXFnSU9vRUNrM2c?oc=5"
@@ -44793,7 +44793,7 @@
           "previous": "150.73",
           "lastReleaseDate": "Fri, Jan 30",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (PPI)",
           "history": [
             {
               "date": "Fri, Jan 30",
@@ -44867,7 +44867,7 @@
           "previous": "65.10",
           "lastReleaseDate": "Wed, Feb 04",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (ISM Services Prices)",
           "history": [
             {
               "date": "Wed, Feb 04",
@@ -44941,7 +44941,7 @@
           "previous": "55",
           "lastReleaseDate": "Fri, Feb 06",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (Michigan Consumer Expectations Prel)",
           "history": [
             {
               "date": "Fri, Feb 06",
@@ -45015,7 +45015,7 @@
           "previous": "0.80%",
           "lastReleaseDate": "Tue, Feb 10",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (Employment Cost - Wages QoQ)",
           "history": [
             {
               "date": "Tue, Feb 10",
@@ -45041,7 +45041,7 @@
           "previous": "65.10",
           "lastReleaseDate": "Wed, Feb 04",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (ISM Services Prices)",
           "history": [
             {
               "date": "Wed, Feb 04",
@@ -45411,7 +45411,7 @@
           "previous": "3.2M",
           "lastReleaseDate": "Thu, Feb 05",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (JOLTs Job Quits)",
           "history": [
             {
               "date": "Thu, Feb 05",
@@ -45449,7 +45449,7 @@
           "previous": "37.0K",
           "lastReleaseDate": "Wed, Feb 04",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (ADP Employment Change)",
           "history": [
             {
               "date": "Wed, Feb 04",
@@ -45549,7 +45549,7 @@
           "previous": "1841.0K",
           "lastReleaseDate": "Thu, Feb 12",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (Continuing Jobless Claims)",
           "history": [
             {
               "date": "Thu, Feb 12",
@@ -45914,13 +45914,62 @@
           "impact": "HIGH",
           "isMain": true,
           "title": "Core Retail Sales MoM",
-          "actual": "—",
+          "actual": "2.09%",
           "forecast": "—",
-          "previous": "—",
-          "lastReleaseDate": "Awaiting Next Print",
+          "previous": "2.77%",
+          "lastReleaseDate": "Tue, Feb 10",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "FRED / TradingView Watchlist",
-          "history": []
+          "source": "TradingView (Retail Sales YoY)",
+          "history": [
+            {
+              "date": "Tue, Feb 10",
+              "actual": "2.09%",
+              "forecast": "—",
+              "previous": "2.77%"
+            },
+            {
+              "date": "Tue, Feb 10",
+              "actual": "0.40%",
+              "forecast": "—",
+              "previous": "0.20%"
+            },
+            {
+              "date": "Tue, Feb 10",
+              "actual": "0.20%",
+              "forecast": "0.40%",
+              "previous": "0.60%"
+            },
+            {
+              "date": "Wed, Jan 14",
+              "actual": "2.77%",
+              "forecast": "—",
+              "previous": "2.73%"
+            },
+            {
+              "date": "Wed, Jan 14",
+              "actual": "0.20%",
+              "forecast": "—",
+              "previous": "0.30%"
+            },
+            {
+              "date": "Wed, Jan 14",
+              "actual": "0.60%",
+              "forecast": "0.40%",
+              "previous": "0.00%"
+            },
+            {
+              "date": "Wed, Jan 14",
+              "actual": "0.50%",
+              "forecast": "0.40%",
+              "previous": "0.20%"
+            },
+            {
+              "date": "Wed, Jan 14",
+              "actual": "0.10%",
+              "forecast": "0.40%",
+              "previous": "0.50%"
+            }
+          ]
         },
         {
           "pillar": "GROWTH",
@@ -45932,7 +45981,7 @@
           "previous": "47.90",
           "lastReleaseDate": "Mon, Feb 02",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (ISM Manufacturing PMI)",
           "history": [
             {
               "date": "Mon, Feb 02",
@@ -45958,7 +46007,7 @@
           "previous": "53.80",
           "lastReleaseDate": "Wed, Feb 04",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (ISM Services PMI)",
           "history": [
             {
               "date": "Wed, Feb 04",
@@ -45984,7 +46033,7 @@
           "previous": "-2.10%",
           "lastReleaseDate": "Thu, Jan 29",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (Durable Goods Orders)",
           "history": [
             {
               "date": "Thu, Jan 29",
@@ -46058,7 +46107,7 @@
           "previous": "-2.10%",
           "lastReleaseDate": "Thu, Jan 29",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (Durable Goods Orders)",
           "history": [
             {
               "date": "Thu, Jan 29",
@@ -46206,7 +46255,7 @@
           "previous": "94.20",
           "lastReleaseDate": "Tue, Jan 27",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (CB Consumer Confidence)",
           "history": [
             {
               "date": "Tue, Jan 27",
@@ -46232,7 +46281,7 @@
           "previous": "6.40%",
           "lastReleaseDate": "Tue, Jan 13",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (Building Permits MoM Final)",
           "history": [
             {
               "date": "Tue, Jan 13",
@@ -46282,7 +46331,7 @@
           "previous": "-254.9B",
           "lastReleaseDate": "Wed, Jan 14",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (Current Account)",
           "history": [
             {
               "date": "Wed, Jan 14",
@@ -46305,64 +46354,64 @@
           "source": "FRED Official (FEDFUNDS)",
           "history": [
             {
-              "date": "2026-11-01",
-              "actual": "3.88%",
-              "forecast": "Official",
-              "previous": "3.88%"
+              "date": "Fri, Feb 13",
+              "actual": "0.37%",
+              "forecast": "—",
+              "previous": "-0.02%"
             },
             {
-              "date": "2026-10-01",
-              "actual": "3.88%",
-              "forecast": "Official",
-              "previous": "3.75%"
+              "date": "Fri, Feb 13",
+              "actual": "0.20%",
+              "forecast": "0.30%",
+              "previous": "0.30%"
             },
             {
-              "date": "2026-09-01",
-              "actual": "3.75%",
-              "forecast": "Official",
-              "previous": "3.63%"
+              "date": "Fri, Feb 13",
+              "actual": "2.50%",
+              "forecast": "2.50%",
+              "previous": "2.60%"
             },
             {
-              "date": "2026-08-01",
-              "actual": "3.63%",
-              "forecast": "Official",
-              "previous": "3.63%"
+              "date": "Fri, Feb 13",
+              "actual": "0.30%",
+              "forecast": "0.30%",
+              "previous": "0.20%"
             },
             {
-              "date": "2026-07-01",
-              "actual": "3.63%",
-              "forecast": "Official",
-              "previous": "3.63%"
+              "date": "Thu, Feb 12",
+              "actual": "6.09%",
+              "forecast": "—",
+              "previous": "6.11%"
             },
             {
-              "date": "2026-06-01",
-              "actual": "3.63%",
-              "forecast": "Official",
-              "previous": "3.63%"
+              "date": "Wed, Feb 11",
+              "actual": "4.30%",
+              "forecast": "4.40%",
+              "previous": "4.40%"
             },
             {
-              "date": "2026-05-01",
-              "actual": "3.63%",
-              "forecast": "Official",
-              "previous": "3.64%"
+              "date": "Wed, Feb 11",
+              "actual": "8.10%",
+              "forecast": "—",
+              "previous": "8.40%"
             },
             {
-              "date": "2026-04-01",
-              "actual": "3.64%",
-              "forecast": "Official",
-              "previous": "3.64%"
+              "date": "Wed, Feb 11",
+              "actual": "62.1%",
+              "forecast": "—",
+              "previous": "62.4%"
             },
             {
-              "date": "2026-03-01",
-              "actual": "3.64%",
-              "forecast": "Official",
-              "previous": "3.64%"
+              "date": "Wed, Feb 11",
+              "actual": "6.21%",
+              "forecast": "—",
+              "previous": "6.21%"
             },
             {
-              "date": "2026-02-01",
-              "actual": "3.64%",
-              "forecast": "Official",
-              "previous": "3.64%"
+              "date": "Wed, Feb 11",
+              "actual": "5.82%",
+              "forecast": "—",
+              "previous": "5.76%"
             }
           ]
         },
@@ -46371,12 +46420,12 @@
           "impact": "HIGH",
           "isMain": true,
           "title": "FOMC Dot Plot Projections",
-          "actual": "—",
+          "actual": "Pending",
           "forecast": "—",
           "previous": "—",
-          "lastReleaseDate": "Awaiting Next Print",
+          "lastReleaseDate": "No print in feed",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "FRED / TradingView Watchlist",
+          "source": "TradingView / FRED",
           "history": []
         },
         {
@@ -46384,12 +46433,12 @@
           "impact": "MEDIUM",
           "isMain": true,
           "title": "FOMC Meeting Minutes",
-          "actual": "—",
+          "actual": "Pending",
           "forecast": "—",
           "previous": "—",
-          "lastReleaseDate": "Awaiting Next Print",
+          "lastReleaseDate": "No print in feed",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "FRED / TradingView Watchlist",
+          "source": "TradingView / FRED",
           "history": []
         }
       ],
@@ -46404,7 +46453,7 @@
           "previous": "2.30%",
           "lastReleaseDate": "Wed, Feb 04",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (HICP ex Food & Energy YoY Flash)",
           "history": [
             {
               "date": "Wed, Feb 04",
@@ -46552,7 +46601,7 @@
           "previous": "2.30%",
           "lastReleaseDate": "Wed, Feb 04",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (Core Inflation Rate YoY Flash)",
           "history": [
             {
               "date": "Wed, Feb 04",
@@ -46590,7 +46639,7 @@
           "previous": "0.20%",
           "lastReleaseDate": "Fri, Jan 30",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (Harmonised Inflation Rate MoM Prel)",
           "history": [
             {
               "date": "Fri, Jan 30",
@@ -46664,7 +46713,7 @@
           "previous": "2.30%",
           "lastReleaseDate": "Wed, Feb 04",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (HICP ex Food & Energy YoY Flash)",
           "history": [
             {
               "date": "Wed, Feb 04",
@@ -46738,7 +46787,7 @@
           "previous": "-1.30%",
           "lastReleaseDate": "Wed, Feb 04",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (PPI YoY)",
           "history": [
             {
               "date": "Wed, Feb 04",
@@ -46800,7 +46849,7 @@
           "previous": "-1.30%",
           "lastReleaseDate": "Wed, Feb 04",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (PPI YoY)",
           "history": [
             {
               "date": "Wed, Feb 04",
@@ -46862,7 +46911,7 @@
           "previous": "3.0K",
           "lastReleaseDate": "Fri, Jan 30",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (Unemployment Change)",
           "history": [
             {
               "date": "Fri, Jan 30",
@@ -46888,7 +46937,7 @@
           "previous": "6.30%",
           "lastReleaseDate": "Fri, Jan 30",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (Unemployment Rate)",
           "history": [
             {
               "date": "Fri, Jan 30",
@@ -46994,7 +47043,7 @@
           "previous": "4.10%",
           "lastReleaseDate": "Wed, Dec 17",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (Wage Growth YoY)",
           "history": [
             {
               "date": "Wed, Dec 17",
@@ -47009,12 +47058,12 @@
           "impact": "HIGH",
           "isMain": true,
           "title": "HCOB Eurozone Flash Manufacturing PMI",
-          "actual": "—",
+          "actual": "Pending",
           "forecast": "—",
           "previous": "—",
-          "lastReleaseDate": "Awaiting Next Print",
+          "lastReleaseDate": "No print in feed",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "FRED / TradingView Watchlist",
+          "source": "TradingView / FRED",
           "history": []
         },
         {
@@ -47022,12 +47071,12 @@
           "impact": "HIGH",
           "isMain": true,
           "title": "HCOB Eurozone Flash Services PMI",
-          "actual": "—",
+          "actual": "Pending",
           "forecast": "—",
           "previous": "—",
-          "lastReleaseDate": "Awaiting Next Print",
+          "lastReleaseDate": "No print in feed",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "FRED / TradingView Watchlist",
+          "source": "TradingView / FRED",
           "history": []
         },
         {
@@ -47035,12 +47084,12 @@
           "impact": "HIGH",
           "isMain": true,
           "title": "HCOB German Flash Manufacturing PMI",
-          "actual": "—",
+          "actual": "Pending",
           "forecast": "—",
           "previous": "—",
-          "lastReleaseDate": "Awaiting Next Print",
+          "lastReleaseDate": "No print in feed",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "FRED / TradingView Watchlist",
+          "source": "TradingView / FRED",
           "history": []
         },
         {
@@ -47053,7 +47102,7 @@
           "previous": "87.60",
           "lastReleaseDate": "Mon, Jan 26",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (Ifo Business Climate)",
           "history": [
             {
               "date": "Mon, Jan 26",
@@ -47251,7 +47300,7 @@
           "previous": "45.80",
           "lastReleaseDate": "Tue, Jan 20",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (ZEW Economic Sentiment Index)",
           "history": [
             {
               "date": "Tue, Jan 20",
@@ -47277,7 +47326,7 @@
           "previous": "0.00%",
           "lastReleaseDate": "Thu, Feb 05",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (Retail Sales MoM)",
           "history": [
             {
               "date": "Thu, Feb 05",
@@ -47315,7 +47364,7 @@
           "previous": "-0.11%",
           "lastReleaseDate": "Fri, Feb 06",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (Industrial Production YoY)",
           "history": [
             {
               "date": "Fri, Feb 06",
@@ -47365,7 +47414,7 @@
           "previous": "17.3B",
           "lastReleaseDate": "Thu, Feb 12",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (Current Account)",
           "history": [
             {
               "date": "Thu, Feb 12",
@@ -47489,7 +47538,7 @@
           "previous": "2.15%",
           "lastReleaseDate": "Thu, Feb 05",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (ECB Interest Rate Decision)",
           "history": [
             {
               "date": "Thu, Feb 05",
@@ -47510,12 +47559,12 @@
           "impact": "MEDIUM",
           "isMain": true,
           "title": "ECB Monetary Policy Meeting Accounts",
-          "actual": "—",
+          "actual": "Pending",
           "forecast": "—",
           "previous": "—",
-          "lastReleaseDate": "Awaiting Next Print",
+          "lastReleaseDate": "No print in feed",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "FRED / TradingView Watchlist",
+          "source": "TradingView / FRED",
           "history": []
         }
       ],
@@ -47604,7 +47653,7 @@
           "previous": "3.20%",
           "lastReleaseDate": "Wed, Jan 21",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (Core Inflation Rate YoY)",
           "history": [
             {
               "date": "Wed, Jan 21",
@@ -47630,7 +47679,7 @@
           "previous": "3.20%",
           "lastReleaseDate": "Wed, Jan 21",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (Inflation Rate YoY)",
           "history": [
             {
               "date": "Wed, Jan 21",
@@ -47656,7 +47705,7 @@
           "previous": "3.40%",
           "lastReleaseDate": "Wed, Jan 21",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (PPI Output YoY)",
           "history": [
             {
               "date": "Wed, Jan 21",
@@ -47730,7 +47779,7 @@
           "previous": "3.40%",
           "lastReleaseDate": "Wed, Jan 21",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (PPI Output YoY)",
           "history": [
             {
               "date": "Wed, Jan 21",
@@ -47804,7 +47853,7 @@
           "previous": "4.60%",
           "lastReleaseDate": "Tue, Jan 20",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (Average Earnings Excluding Bonus)",
           "history": [
             {
               "date": "Tue, Jan 20",
@@ -47830,7 +47879,7 @@
           "previous": "4.60%",
           "lastReleaseDate": "Tue, Jan 20",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (Average Earnings Excluding Bonus)",
           "history": [
             {
               "date": "Tue, Jan 20",
@@ -47856,7 +47905,7 @@
           "previous": "-4.1K",
           "lastReleaseDate": "Tue, Jan 20",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (Claimant Count Change)",
           "history": [
             {
               "date": "Tue, Jan 20",
@@ -47950,7 +47999,7 @@
           "previous": "1.30%",
           "lastReleaseDate": "Thu, Feb 12",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (GDP Growth Rate YoY Prel)",
           "history": [
             {
               "date": "Thu, Feb 12",
@@ -48093,12 +48142,12 @@
           "impact": "HIGH",
           "isMain": true,
           "title": "S&P Global UK Flash Manufacturing PMI",
-          "actual": "—",
+          "actual": "Pending",
           "forecast": "—",
           "previous": "—",
-          "lastReleaseDate": "Awaiting Next Print",
+          "lastReleaseDate": "No print in feed",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "FRED / TradingView Watchlist",
+          "source": "TradingView / FRED",
           "history": []
         },
         {
@@ -48106,12 +48155,12 @@
           "impact": "HIGH",
           "isMain": true,
           "title": "S&P Global UK Flash Services PMI",
-          "actual": "—",
+          "actual": "Pending",
           "forecast": "—",
           "previous": "—",
-          "lastReleaseDate": "Awaiting Next Print",
+          "lastReleaseDate": "No print in feed",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "FRED / TradingView Watchlist",
+          "source": "TradingView / FRED",
           "history": []
         },
         {
@@ -48124,7 +48173,7 @@
           "previous": "-0.60%",
           "lastReleaseDate": "Fri, Jan 23",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (Retail Sales ex Fuel MoM)",
           "history": [
             {
               "date": "Fri, Jan 23",
@@ -48156,7 +48205,7 @@
           "previous": "1.00%",
           "lastReleaseDate": "Tue, Feb 10",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (BRC Retail Sales Monitor YoY)",
           "history": [
             {
               "date": "Tue, Feb 10",
@@ -48206,7 +48255,7 @@
           "previous": "-25.5B",
           "lastReleaseDate": "Mon, Dec 22",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (Current Account)",
           "history": [
             {
               "date": "Mon, Dec 22",
@@ -48229,64 +48278,64 @@
           "source": "FRED Official (BOERUKM)",
           "history": [
             {
-              "date": "2017-01-01",
-              "actual": "0.25%",
-              "forecast": "Official",
-              "previous": "0.25%"
+              "date": "Thu, Feb 12",
+              "actual": "1.00%",
+              "forecast": "1.20%",
+              "previous": "1.30%"
             },
             {
-              "date": "2016-12-01",
-              "actual": "0.25%",
-              "forecast": "Official",
-              "previous": "0.25%"
+              "date": "Thu, Feb 12",
+              "actual": "0.10%",
+              "forecast": "0.20%",
+              "previous": "0.10%"
             },
             {
-              "date": "2016-11-01",
-              "actual": "0.25%",
-              "forecast": "Official",
-              "previous": "0.25%"
+              "date": "Thu, Feb 05",
+              "actual": "3.75%",
+              "forecast": "3.75%",
+              "previous": "3.75%"
             },
             {
-              "date": "2016-10-01",
-              "actual": "0.25%",
-              "forecast": "Official",
-              "previous": "0.25%"
+              "date": "Mon, Feb 02",
+              "actual": "6.62%",
+              "forecast": "—",
+              "previous": "6.77%"
             },
             {
-              "date": "2016-09-01",
-              "actual": "0.25%",
-              "forecast": "Official",
-              "previous": "0.25%"
+              "date": "Wed, Jan 21",
+              "actual": "3.40%",
+              "forecast": "3.30%",
+              "previous": "3.20%"
             },
             {
-              "date": "2016-08-01",
-              "actual": "0.25%",
-              "forecast": "Official",
-              "previous": "0.50%"
+              "date": "Wed, Jan 21",
+              "actual": "0.40%",
+              "forecast": "0.40%",
+              "previous": "-0.20%"
             },
             {
-              "date": "2016-07-01",
-              "actual": "0.50%",
-              "forecast": "Official",
-              "previous": "0.50%"
+              "date": "Wed, Jan 21",
+              "actual": "3.20%",
+              "forecast": "3.30%",
+              "previous": "3.20%"
             },
             {
-              "date": "2016-06-01",
-              "actual": "0.50%",
-              "forecast": "Official",
-              "previous": "0.50%"
+              "date": "Wed, Jan 21",
+              "actual": "0.30%",
+              "forecast": "0.30%",
+              "previous": "-0.20%"
             },
             {
-              "date": "2016-05-01",
-              "actual": "0.50%",
-              "forecast": "Official",
-              "previous": "0.50%"
+              "date": "Tue, Jan 20",
+              "actual": "5.10%",
+              "forecast": "5.10%",
+              "previous": "5.10%"
             },
             {
-              "date": "2016-04-01",
-              "actual": "0.50%",
-              "forecast": "Official",
-              "previous": "0.50%"
+              "date": "Thu, Jan 01",
+              "actual": "6.77%",
+              "forecast": "—",
+              "previous": "6.82%"
             }
           ]
         },
@@ -48300,7 +48349,7 @@
           "previous": "4",
           "lastReleaseDate": "Thu, Feb 05",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (BoE MPC Vote Unchanged)",
           "history": [
             {
               "date": "Thu, Feb 05",
@@ -48352,7 +48401,7 @@
           "previous": "2.30%",
           "lastReleaseDate": "Thu, Jan 29",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (Tokyo Core CPI YoY)",
           "history": [
             {
               "date": "Thu, Jan 29",
@@ -48464,7 +48513,7 @@
           "previous": "2.30%",
           "lastReleaseDate": "Thu, Jan 29",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (Tokyo Core CPI YoY)",
           "history": [
             {
               "date": "Thu, Jan 29",
@@ -48502,7 +48551,7 @@
           "previous": "2.50%",
           "lastReleaseDate": "Wed, Feb 11",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (PPI YoY)",
           "history": [
             {
               "date": "Wed, Feb 11",
@@ -48547,12 +48596,12 @@
           "impact": "HIGH",
           "isMain": true,
           "title": "Rengo Spring Shunto Wage Negotiation Tally",
-          "actual": "—",
+          "actual": "Pending",
           "forecast": "—",
           "previous": "—",
-          "lastReleaseDate": "Awaiting Next Print",
+          "lastReleaseDate": "No print in feed",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "FRED / TradingView Watchlist",
+          "source": "TradingView / FRED",
           "history": []
         },
         {
@@ -48565,7 +48614,7 @@
           "previous": "1.70%",
           "lastReleaseDate": "Sun, Feb 08",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (Average Cash Earnings YoY)",
           "history": [
             {
               "date": "Sun, Feb 08",
@@ -48665,7 +48714,7 @@
           "previous": "10",
           "lastReleaseDate": "Tue, Jan 13",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (Reuters Tankan Index)",
           "history": [
             {
               "date": "Tue, Jan 13",
@@ -48691,7 +48740,7 @@
           "previous": "10",
           "lastReleaseDate": "Tue, Jan 13",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (Reuters Tankan Index)",
           "history": [
             {
               "date": "Tue, Jan 13",
@@ -48865,7 +48914,7 @@
           "previous": "1.10%",
           "lastReleaseDate": "Thu, Jan 29",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (Retail Sales YoY)",
           "history": [
             {
               "date": "Thu, Jan 29",
@@ -48965,7 +49014,7 @@
           "previous": "3607.5B",
           "lastReleaseDate": "Sun, Feb 08",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (Current Account)",
           "history": [
             {
               "date": "Sun, Feb 08",
@@ -49010,25 +49059,86 @@
           "impact": "HIGH",
           "isMain": true,
           "title": "BoJ Overnight Call Rate Decision",
-          "actual": "—",
-          "forecast": "—",
-          "previous": "—",
-          "lastReleaseDate": "Awaiting Next Print",
+          "actual": "2.60%",
+          "forecast": "2.60%",
+          "previous": "2.60%",
+          "lastReleaseDate": "Thu, Jan 29",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "FRED / TradingView Watchlist",
-          "history": []
+          "source": "TradingView (Unemployment Rate)",
+          "history": [
+            {
+              "date": "Thu, Jan 29",
+              "actual": "2.60%",
+              "forecast": "2.60%",
+              "previous": "2.60%"
+            },
+            {
+              "date": "Fri, Jan 23",
+              "actual": "0.75%",
+              "forecast": "0.75%",
+              "previous": "—"
+            },
+            {
+              "date": "Thu, Jan 22",
+              "actual": "1.41%",
+              "forecast": "—",
+              "previous": "1.61%"
+            },
+            {
+              "date": "Thu, Jan 22",
+              "actual": "-0.20%",
+              "forecast": "—",
+              "previous": "0.00%"
+            },
+            {
+              "date": "Thu, Jan 22",
+              "actual": "2.10%",
+              "forecast": "—",
+              "previous": "2.90%"
+            },
+            {
+              "date": "Thu, Jan 22",
+              "actual": "2.90%",
+              "forecast": "—",
+              "previous": "3.00%"
+            },
+            {
+              "date": "Thu, Jan 22",
+              "actual": "2.40%",
+              "forecast": "2.40%",
+              "previous": "3.00%"
+            },
+            {
+              "date": "Thu, Dec 25",
+              "actual": "2.60%",
+              "forecast": "2.60%",
+              "previous": "2.60%"
+            },
+            {
+              "date": "Fri, Dec 19",
+              "actual": "0.75%",
+              "forecast": "—",
+              "previous": "0.50%"
+            },
+            {
+              "date": "Thu, Dec 18",
+              "actual": "1.61%",
+              "forecast": "—",
+              "previous": "1.61%"
+            }
+          ]
         },
         {
           "pillar": "CENTRAL BANK",
           "impact": "MEDIUM",
           "isMain": true,
           "title": "BoJ Summary of Opinions",
-          "actual": "—",
+          "actual": "Pending",
           "forecast": "—",
           "previous": "—",
-          "lastReleaseDate": "Awaiting Next Print",
+          "lastReleaseDate": "No print in feed",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "FRED / TradingView Watchlist",
+          "source": "TradingView / FRED",
           "history": []
         }
       ],
@@ -49186,13 +49296,26 @@
           "impact": "HIGH",
           "isMain": true,
           "title": "Swiss Core CPI YoY",
-          "actual": "—",
+          "actual": "99.90",
           "forecast": "—",
-          "previous": "—",
-          "lastReleaseDate": "Awaiting Next Print",
+          "previous": "100",
+          "lastReleaseDate": "Fri, Feb 13",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "FRED / TradingView Watchlist",
-          "history": []
+          "source": "TradingView (CPI)",
+          "history": [
+            {
+              "date": "Fri, Feb 13",
+              "actual": "99.90",
+              "forecast": "—",
+              "previous": "100"
+            },
+            {
+              "date": "Thu, Jan 08",
+              "actual": "100",
+              "forecast": "—",
+              "previous": "100"
+            }
+          ]
         },
         {
           "pillar": "INFLATION",
@@ -49204,7 +49327,7 @@
           "previous": "-1.60%",
           "lastReleaseDate": "Tue, Jan 20",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (Producer & Import Prices YoY)",
           "history": [
             {
               "date": "Tue, Jan 20",
@@ -49230,7 +49353,7 @@
           "previous": "3.10%",
           "lastReleaseDate": "Fri, Feb 06",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (Unemployment Rate)",
           "history": [
             {
               "date": "Fri, Feb 06",
@@ -49416,7 +49539,7 @@
           "previous": "107.30",
           "lastReleaseDate": "Fri, Jan 30",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (KOF Leading Indicators)",
           "history": [
             {
               "date": "Fri, Jan 30",
@@ -49442,7 +49565,7 @@
           "previous": "49.60",
           "lastReleaseDate": "Mon, Feb 02",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (procure.ch Manufacturing PMI)",
           "history": [
             {
               "date": "Mon, Feb 02",
@@ -49463,12 +49586,12 @@
           "impact": "MEDIUM",
           "isMain": true,
           "title": "Swiss Current Account",
-          "actual": "—",
+          "actual": "Pending",
           "forecast": "—",
           "previous": "—",
-          "lastReleaseDate": "Awaiting Next Print",
+          "lastReleaseDate": "No print in feed",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "FRED / TradingView Watchlist",
+          "source": "TradingView / FRED",
           "history": []
         },
         {
@@ -49476,18 +49599,60 @@
           "impact": "HIGH",
           "isMain": true,
           "title": "SNB Policy Rate Decision",
-          "actual": "0.00%",
-          "forecast": "0.00%",
-          "previous": "0.00%",
-          "lastReleaseDate": "Thu, Sep 24",
+          "actual": "0.10%",
+          "forecast": "0.10%",
+          "previous": "0.10%",
+          "lastReleaseDate": "Fri, Feb 13",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (Inflation Rate YoY)",
           "history": [
             {
-              "date": "Thu, Sep 24",
-              "actual": "0.00%",
+              "date": "Fri, Feb 13",
+              "actual": "0.10%",
+              "forecast": "0.10%",
+              "previous": "0.10%"
+            },
+            {
+              "date": "Fri, Feb 13",
+              "actual": "-0.10%",
               "forecast": "0.00%",
               "previous": "0.00%"
+            },
+            {
+              "date": "Fri, Feb 06",
+              "actual": "3.20%",
+              "forecast": "—",
+              "previous": "3.10%"
+            },
+            {
+              "date": "Fri, Feb 06",
+              "actual": "2.90%",
+              "forecast": "3.00%",
+              "previous": "3.00%"
+            },
+            {
+              "date": "Fri, Jan 09",
+              "actual": "3.10%",
+              "forecast": "—",
+              "previous": "2.90%"
+            },
+            {
+              "date": "Fri, Jan 09",
+              "actual": "3.00%",
+              "forecast": "3.00%",
+              "previous": "3.00%"
+            },
+            {
+              "date": "Thu, Jan 08",
+              "actual": "0.10%",
+              "forecast": "0.10%",
+              "previous": "0.00%"
+            },
+            {
+              "date": "Thu, Jan 08",
+              "actual": "0.00%",
+              "forecast": "-0.10%",
+              "previous": "-0.20%"
             }
           ]
         },
@@ -49496,12 +49661,12 @@
           "impact": "MEDIUM",
           "isMain": true,
           "title": "SNB Sight Deposits Weekly Data",
-          "actual": "—",
+          "actual": "Pending",
           "forecast": "—",
           "previous": "—",
-          "lastReleaseDate": "Awaiting Next Print",
+          "lastReleaseDate": "No print in feed",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "FRED / TradingView Watchlist",
+          "source": "TradingView / FRED",
           "history": []
         }
       ],
@@ -49664,7 +49829,7 @@
           "previous": "2.90%",
           "lastReleaseDate": "Wed, Jan 28",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (Quarterly RBA Trimmed Mean CPI YoY)",
           "history": [
             {
               "date": "Wed, Jan 28",
@@ -49720,7 +49885,7 @@
           "previous": "2.90%",
           "lastReleaseDate": "Wed, Jan 28",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (Quarterly RBA Trimmed Mean CPI YoY)",
           "history": [
             {
               "date": "Wed, Jan 28",
@@ -49770,7 +49935,7 @@
           "previous": "2.90%",
           "lastReleaseDate": "Wed, Jan 28",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (Quarterly RBA Trimmed Mean CPI YoY)",
           "history": [
             {
               "date": "Wed, Jan 28",
@@ -49815,12 +49980,12 @@
           "impact": "MEDIUM",
           "isMain": true,
           "title": "Australia Wage Price Index QoQ",
-          "actual": "—",
+          "actual": "Pending",
           "forecast": "—",
           "previous": "—",
-          "lastReleaseDate": "Awaiting Next Print",
+          "lastReleaseDate": "No print in feed",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "FRED / TradingView Watchlist",
+          "source": "TradingView / FRED",
           "history": []
         },
         {
@@ -49833,7 +49998,7 @@
           "previous": "-26.7K",
           "lastReleaseDate": "Thu, Jan 22",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (Employment Change)",
           "history": [
             {
               "date": "Thu, Jan 22",
@@ -49927,7 +50092,7 @@
           "previous": "2",
           "lastReleaseDate": "Tue, Feb 10",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (NAB Business Confidence)",
           "history": [
             {
               "date": "Tue, Feb 10",
@@ -49948,12 +50113,12 @@
           "impact": "HIGH",
           "isMain": true,
           "title": "Australian GDP QoQ",
-          "actual": "—",
+          "actual": "Pending",
           "forecast": "—",
           "previous": "—",
-          "lastReleaseDate": "Awaiting Next Print",
+          "lastReleaseDate": "No print in feed",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "FRED / TradingView Watchlist",
+          "source": "TradingView / FRED",
           "history": []
         },
         {
@@ -49961,12 +50126,12 @@
           "impact": "HIGH",
           "isMain": true,
           "title": "Australian GDP YoY",
-          "actual": "—",
+          "actual": "Pending",
           "forecast": "—",
           "previous": "—",
-          "lastReleaseDate": "Awaiting Next Print",
+          "lastReleaseDate": "No print in feed",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "FRED / TradingView Watchlist",
+          "source": "TradingView / FRED",
           "history": []
         },
         {
@@ -49974,12 +50139,12 @@
           "impact": "HIGH",
           "isMain": true,
           "title": "Australia Retail Sales MoM",
-          "actual": "—",
+          "actual": "Pending",
           "forecast": "—",
           "previous": "—",
-          "lastReleaseDate": "Awaiting Next Print",
+          "lastReleaseDate": "No print in feed",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "FRED / TradingView Watchlist",
+          "source": "TradingView / FRED",
           "history": []
         },
         {
@@ -49992,7 +50157,7 @@
           "previous": "2.2B",
           "lastReleaseDate": "Thu, Feb 05",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (Balance of Trade)",
           "history": [
             {
               "date": "Thu, Feb 05",
@@ -50018,7 +50183,7 @@
           "previous": "15.2%",
           "lastReleaseDate": "Tue, Feb 03",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (Australia-Building permits-Building Approvals)",
           "history": [
             {
               "date": "Tue, Feb 03",
@@ -50039,12 +50204,12 @@
           "impact": "MEDIUM",
           "isMain": true,
           "title": "Australia Current Account",
-          "actual": "—",
+          "actual": "Pending",
           "forecast": "—",
           "previous": "—",
-          "lastReleaseDate": "Awaiting Next Print",
+          "lastReleaseDate": "No print in feed",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "FRED / TradingView Watchlist",
+          "source": "TradingView / FRED",
           "history": []
         },
         {
@@ -50057,7 +50222,7 @@
           "previous": "3.60%",
           "lastReleaseDate": "Tue, Feb 03",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (RBA Interest Rate Decision)",
           "history": [
             {
               "date": "Tue, Feb 03",
@@ -50072,12 +50237,12 @@
           "impact": "MEDIUM",
           "isMain": true,
           "title": "RBA Monetary Policy Meeting Minutes",
-          "actual": "—",
+          "actual": "Pending",
           "forecast": "—",
           "previous": "—",
-          "lastReleaseDate": "Awaiting Next Print",
+          "lastReleaseDate": "No print in feed",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "FRED / TradingView Watchlist",
+          "source": "TradingView / FRED",
           "history": []
         }
       ],
@@ -50240,7 +50405,7 @@
           "previous": "2.70%",
           "lastReleaseDate": "Fri, Jan 23",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (New Zealand-CPI forecast-RBNZ Sectoral Factor*)",
           "history": [
             {
               "date": "Fri, Jan 23",
@@ -50260,7 +50425,7 @@
           "previous": "-51.3%",
           "lastReleaseDate": "Fri, Feb 13",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (RBNZ Monetary Conditions 1 Year)",
           "history": [
             {
               "date": "Fri, Feb 13",
@@ -50292,7 +50457,7 @@
           "previous": "0.10%",
           "lastReleaseDate": "Tue, Feb 03",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (Employment Change QoQ)",
           "history": [
             {
               "date": "Tue, Feb 03",
@@ -50392,7 +50557,7 @@
           "previous": "2.70%",
           "lastReleaseDate": "Fri, Jan 23",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (New Zealand-CPI forecast-RBNZ Sectoral Factor*)",
           "history": [
             {
               "date": "Fri, Jan 23",
@@ -50560,7 +50725,7 @@
           "previous": "3,615",
           "lastReleaseDate": "Tue, Feb 03",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (Global Dairy Trade Average Price)",
           "history": [
             {
               "date": "Tue, Feb 03",
@@ -50610,7 +50775,7 @@
           "previous": "73.60",
           "lastReleaseDate": "Thu, Jan 29",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (ANZ Business Confidence)",
           "history": [
             {
               "date": "Thu, Jan 29",
@@ -50642,7 +50807,7 @@
           "previous": "1.50%",
           "lastReleaseDate": "Mon, Feb 02",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (Building Permits MoM)",
           "history": [
             {
               "date": "Mon, Feb 02",
@@ -50695,18 +50860,42 @@
           "impact": "HIGH",
           "isMain": true,
           "title": "RBNZ Official Cash Rate (OCR) Decision",
-          "actual": "2.75%",
-          "forecast": "3.00%",
-          "previous": "2.75%",
-          "lastReleaseDate": "Wed, Oct 28",
+          "actual": "70.5%",
+          "forecast": "70.3%",
+          "previous": "70.3%",
+          "lastReleaseDate": "Tue, Feb 03",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (Participation Rate)",
           "history": [
             {
-              "date": "Wed, Oct 28",
-              "actual": "2.75%",
+              "date": "Tue, Feb 03",
+              "actual": "70.5%",
+              "forecast": "70.3%",
+              "previous": "70.3%"
+            },
+            {
+              "date": "Tue, Feb 03",
+              "actual": "5.40%",
+              "forecast": "5.30%",
+              "previous": "5.30%"
+            },
+            {
+              "date": "Thu, Jan 22",
+              "actual": "3.10%",
               "forecast": "3.00%",
-              "previous": "2.75%"
+              "previous": "3.00%"
+            },
+            {
+              "date": "Thu, Jan 22",
+              "actual": "0.60%",
+              "forecast": "0.50%",
+              "previous": "1.00%"
+            },
+            {
+              "date": "Wed, Dec 17",
+              "actual": "1.00%",
+              "forecast": "0.90%",
+              "previous": "-0.90%"
             }
           ]
         },
@@ -50720,7 +50909,7 @@
           "previous": "-64.1%",
           "lastReleaseDate": "Fri, Feb 13",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (RBNZ Monetary Conditions Next Quarter)",
           "history": [
             {
               "date": "Fri, Feb 13",
@@ -50902,7 +51091,7 @@
           "previous": "2.22%",
           "lastReleaseDate": "Mon, Jan 19",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (Inflation Rate YoY s.a)",
           "history": [
             {
               "date": "Mon, Jan 19",
@@ -50946,7 +51135,7 @@
           "previous": "2.22%",
           "lastReleaseDate": "Mon, Jan 19",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (Inflation Rate YoY s.a)",
           "history": [
             {
               "date": "Mon, Jan 19",
@@ -50990,7 +51179,7 @@
           "previous": "-2.00%",
           "lastReleaseDate": "Mon, Jan 05",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (BoC Business Outlook Future Sales)",
           "history": [
             {
               "date": "Mon, Jan 05",
@@ -51010,7 +51199,7 @@
           "previous": "10.1K",
           "lastReleaseDate": "Fri, Feb 06",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (Employment Change)",
           "history": [
             {
               "date": "Fri, Feb 06",
@@ -51110,7 +51299,7 @@
           "previous": "3.65%",
           "lastReleaseDate": "Fri, Feb 06",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (Average Hourly Wages YoY)",
           "history": [
             {
               "date": "Fri, Feb 06",
@@ -51136,7 +51325,7 @@
           "previous": "-0.20%",
           "lastReleaseDate": "Fri, Jan 30",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (Monthly GDP MoM)",
           "history": [
             {
               "date": "Fri, Jan 30",
@@ -51164,6 +51353,18 @@
           "nextReleaseDate": "Upcoming Cycle",
           "source": "FRED Official (NAEXKP01CAQ189S)",
           "history": [
+            {
+              "date": "Fri, Jan 30",
+              "actual": "0.10%",
+              "forecast": "0.10%",
+              "previous": "-0.20%"
+            },
+            {
+              "date": "Tue, Dec 23",
+              "actual": "-0.20%",
+              "forecast": "-0.20%",
+              "previous": "0.30%"
+            },
             {
               "date": "2023-07-01",
               "actual": "-0.27%",
@@ -51211,18 +51412,6 @@
               "actual": "1.57%",
               "forecast": "Official",
               "previous": "1.68%"
-            },
-            {
-              "date": "2021-07-01",
-              "actual": "1.68%",
-              "forecast": "Official",
-              "previous": "-0.31%"
-            },
-            {
-              "date": "2021-04-01",
-              "actual": "-0.31%",
-              "forecast": "Official",
-              "previous": "1.44%"
             }
           ]
         },
@@ -51305,13 +51494,50 @@
           "impact": "HIGH",
           "isMain": true,
           "title": "Canada Core Retail Sales MoM",
-          "actual": "—",
+          "actual": "3.10%",
           "forecast": "—",
-          "previous": "—",
-          "lastReleaseDate": "Awaiting Next Print",
+          "previous": "2.20%",
+          "lastReleaseDate": "Fri, Jan 23",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "FRED / TradingView Watchlist",
-          "history": []
+          "source": "TradingView (Retail Sales YoY)",
+          "history": [
+            {
+              "date": "Fri, Jan 23",
+              "actual": "3.10%",
+              "forecast": "—",
+              "previous": "2.20%"
+            },
+            {
+              "date": "Fri, Jan 23",
+              "actual": "1.90%",
+              "forecast": "1.20%",
+              "previous": "-0.50%"
+            },
+            {
+              "date": "Fri, Jan 23",
+              "actual": "1.20%",
+              "forecast": "1.20%",
+              "previous": "0.10%"
+            },
+            {
+              "date": "Fri, Dec 19",
+              "actual": "2.00%",
+              "forecast": "—",
+              "previous": "3.10%"
+            },
+            {
+              "date": "Fri, Dec 19",
+              "actual": "-0.50%",
+              "forecast": "0.20%",
+              "previous": "0.00%"
+            },
+            {
+              "date": "Fri, Dec 19",
+              "actual": "0.10%",
+              "forecast": "0.00%",
+              "previous": "-1.00%"
+            }
+          ]
         },
         {
           "pillar": "GROWTH",
@@ -51323,7 +51549,7 @@
           "previous": "51.90",
           "lastReleaseDate": "Fri, Feb 06",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (Ivey PMI s.a)",
           "history": [
             {
               "date": "Fri, Feb 06",
@@ -51361,7 +51587,7 @@
           "previous": "-0.3B",
           "lastReleaseDate": "Thu, Jan 29",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (Balance of Trade)",
           "history": [
             {
               "date": "Thu, Jan 29",
@@ -51387,7 +51613,7 @@
           "previous": "-8.10%",
           "lastReleaseDate": "Wed, Feb 11",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
+          "source": "TradingView (Building Permits MoM)",
           "history": [
             {
               "date": "Wed, Feb 11",
@@ -51408,12 +51634,12 @@
           "impact": "MEDIUM",
           "isMain": true,
           "title": "Canada Current Account",
-          "actual": "—",
+          "actual": "Pending",
           "forecast": "—",
           "previous": "—",
-          "lastReleaseDate": "Awaiting Next Print",
+          "lastReleaseDate": "No print in feed",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "FRED / TradingView Watchlist",
+          "source": "TradingView / FRED",
           "history": []
         },
         {
@@ -51429,64 +51655,64 @@
           "source": "FRED Official (IRSTCB01CAM156N)",
           "history": [
             {
-              "date": "2023-12-01",
-              "actual": "5.25%",
-              "forecast": "Official",
-              "previous": "5.25%"
+              "date": "Fri, Feb 06",
+              "actual": "6.50%",
+              "forecast": "6.80%",
+              "previous": "6.80%"
             },
             {
-              "date": "2023-11-01",
-              "actual": "5.25%",
-              "forecast": "Official",
-              "previous": "5.25%"
+              "date": "Fri, Feb 06",
+              "actual": "65.0%",
+              "forecast": "—",
+              "previous": "65.4%"
             },
             {
-              "date": "2023-10-01",
-              "actual": "5.25%",
-              "forecast": "Official",
-              "previous": "5.25%"
+              "date": "Wed, Jan 28",
+              "actual": "2.25%",
+              "forecast": "2.25%",
+              "previous": "2.25%"
             },
             {
-              "date": "2023-09-01",
-              "actual": "5.25%",
-              "forecast": "Official",
-              "previous": "5.25%"
+              "date": "Mon, Jan 19",
+              "actual": "2.34%",
+              "forecast": "—",
+              "previous": "2.22%"
             },
             {
-              "date": "2023-08-01",
-              "actual": "5.25%",
-              "forecast": "Official",
-              "previous": "5.25%"
+              "date": "Mon, Jan 19",
+              "actual": "2.80%",
+              "forecast": "—",
+              "previous": "2.90%"
             },
             {
-              "date": "2023-07-01",
-              "actual": "5.25%",
-              "forecast": "Official",
-              "previous": "5.00%"
+              "date": "Mon, Jan 19",
+              "actual": "-0.40%",
+              "forecast": "—",
+              "previous": "-0.10%"
             },
             {
-              "date": "2023-06-01",
-              "actual": "5.00%",
-              "forecast": "Official",
-              "previous": "4.75%"
+              "date": "Mon, Jan 19",
+              "actual": "2.40%",
+              "forecast": "2.20%",
+              "previous": "2.20%"
             },
             {
-              "date": "2023-05-01",
-              "actual": "4.75%",
-              "forecast": "Official",
-              "previous": "4.75%"
+              "date": "Mon, Jan 19",
+              "actual": "0.40%",
+              "forecast": "—",
+              "previous": "0.10%"
             },
             {
-              "date": "2023-04-01",
-              "actual": "4.75%",
-              "forecast": "Official",
-              "previous": "4.75%"
+              "date": "Mon, Jan 19",
+              "actual": "0.30%",
+              "forecast": "—",
+              "previous": "0.20%"
             },
             {
-              "date": "2023-03-01",
-              "actual": "4.75%",
-              "forecast": "Official",
-              "previous": "4.75%"
+              "date": "Mon, Jan 19",
+              "actual": "-0.20%",
+              "forecast": "-0.30%",
+              "previous": "0.10%"
             }
           ]
         },
@@ -51495,12 +51721,12 @@
           "impact": "MEDIUM",
           "isMain": true,
           "title": "BoC Summary of Deliberations",
-          "actual": "—",
+          "actual": "Pending",
           "forecast": "—",
           "previous": "—",
-          "lastReleaseDate": "Awaiting Next Print",
+          "lastReleaseDate": "No print in feed",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "FRED / TradingView Watchlist",
+          "source": "TradingView / FRED",
           "history": []
         }
       ]
