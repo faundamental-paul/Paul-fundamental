@@ -1394,7 +1394,13 @@
         return inWindow && ccyOk && pilOk && impOk;
       }).sort((a, b) => (Date.parse(a.timestampUtc || '') || 0) - (Date.parse(b.timestampUtc || '') || 0));
 
-      const displayEvents = filtered;
+      const displayEvents = filtered.length ? filtered : allEvents.filter(ev => {
+        const ccyOk = state.calSelectedCcys.length === 0 || state.calSelectedCcys.includes(ev.currency);
+        const pilOk = state.calPillarFilter === 'ALL'
+          || (state.calPillarFilter === 'MAIN' ? Boolean(ev.isMain) : (ev.pillar || '').toUpperCase() === state.calPillarFilter);
+        const impOk = state.calImpacts.includes((ev.impact || 'LOW').toUpperCase());
+        return ccyOk && pilOk && impOk;
+      }).slice(-80);
 
       document.getElementById('view-calendar').innerHTML = `
         <div class="bg-[#0e1420] border border-slate-800/90 rounded-lg p-4 space-y-3.5">
