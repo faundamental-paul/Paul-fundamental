@@ -543,39 +543,6 @@ def fetch_fred_official_macro_series():
             {"id": "NAEXKP01NZQ189S", "title": "New Zealand Quarterly GDP QoQ", "pillar": "GROWTH", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
             {"id": "NAEXKP01NZQ189S", "title": "New Zealand Quarterly GDP YoY", "pillar": "GROWTH", "impact": "HIGH", "mode": "yoy_q", "unit": "%", "isMain": True},
         ],
-        "JPY": [
-            {"id": "JPNCPIALLMINMEI", "title": "National Core CPI YoY", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy", "unit": "%", "isMain": True},
-            {"id": "LRUNTTTTJPM156S", "title": "Japan Unemployment Rate", "pillar": "LABOR", "impact": "MEDIUM", "mode": "raw", "unit": "%", "isMain": True},
-            {"id": "JPNRGDPEXP", "title": "Japan Preliminary GDP QoQ", "pillar": "GROWTH", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
-            {"id": "JPNRGDPEXP", "title": "Japan Revised GDP QoQ", "pillar": "GROWTH", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
-            {"id": "JPNRSL", "title": "Japan Retail Sales YoY", "pillar": "GROWTH", "impact": "MEDIUM", "mode": "yoy", "unit": "%", "isMain": True},
-            {"id": "JPNPROINDMISMEI", "title": "Japan Industrial Production MoM", "pillar": "GROWTH", "impact": "MEDIUM", "mode": "mom", "unit": "%", "isMain": True},
-        ],
-        "CHF": [
-            {"id": "CHECPIALLMINMEI", "title": "Swiss Headline CPI MoM", "pillar": "INFLATION", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
-            {"id": "CHECPIALLMINMEI", "title": "Swiss Headline CPI YoY", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy", "unit": "%", "isMain": True},
-            {"id": "CHEUR", "title": "Swiss Unemployment Rate", "pillar": "LABOR", "impact": "MEDIUM", "mode": "raw", "unit": "%", "isMain": True},
-            {"id": "CLVMNACSCAB1GQCH", "title": "Swiss GDP QoQ", "pillar": "GROWTH", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
-            {"id": "CLVMNACSCAB1GQCH", "title": "Swiss GDP YoY", "pillar": "GROWTH", "impact": "HIGH", "mode": "yoy_q", "unit": "%", "isMain": True},
-            {"id": "IRSTCB01CHM156N", "title": "SNB Policy Rate Decision", "pillar": "CENTRAL BANK", "impact": "HIGH", "mode": "raw", "unit": "%", "isMain": True},
-        ],
-        "AUD": [
-            {"id": "AUSCPIALLQINMEI", "title": "Australia Quarterly CPI QoQ", "pillar": "INFLATION", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
-            {"id": "AUSCPIALLQINMEI", "title": "Australia Quarterly CPI YoY", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy_q", "unit": "%", "isMain": True},
-            {"id": "LRUNTTTTAUM156S", "title": "Australia Unemployment Rate", "pillar": "LABOR", "impact": "HIGH", "mode": "raw", "unit": "%", "isMain": True},
-            {"id": "NAEXKP01AUQ189S", "title": "Australian GDP QoQ", "pillar": "GROWTH", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
-            {"id": "NAEXKP01AUQ189S", "title": "Australian GDP YoY", "pillar": "GROWTH", "impact": "HIGH", "mode": "yoy_q", "unit": "%", "isMain": True},
-            {"id": "AUSRSL", "title": "Australia Retail Sales MoM", "pillar": "GROWTH", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
-            {"id": "IRSTCB01AUM156N", "title": "RBA Official Cash Rate Decision", "pillar": "CENTRAL BANK", "impact": "HIGH", "mode": "raw", "unit": "%", "isMain": True},
-        ],
-        "NZD": [
-            {"id": "NZLCPIALLQINMEI", "title": "New Zealand Quarterly CPI QoQ", "pillar": "INFLATION", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
-            {"id": "NZLCPIALLQINMEI", "title": "New Zealand Quarterly CPI YoY", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy_q", "unit": "%", "isMain": True},
-            {"id": "LRUNTTTTNZQ156S", "title": "New Zealand Unemployment Rate", "pillar": "LABOR", "impact": "HIGH", "mode": "raw", "unit": "%", "isMain": True},
-            {"id": "NAEXKP01NZQ189S", "title": "New Zealand Quarterly GDP QoQ", "pillar": "GROWTH", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
-            {"id": "NAEXKP01NZQ189S", "title": "New Zealand Quarterly GDP YoY", "pillar": "GROWTH", "impact": "HIGH", "mode": "yoy_q", "unit": "%", "isMain": True},
-            {"id": "IRSTCB01NZM156N", "title": "RBNZ Official Cash Rate (OCR) Decision", "pillar": "CENTRAL BANK", "impact": "HIGH", "mode": "raw", "unit": "%", "isMain": True},
-        ],
         "CAD": [
             {"id": "CANCPIALLMINMEI", "title": "Canadian Headline CPI MoM", "pillar": "INFLATION", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
             {"id": "CANCPIALLMINMEI", "title": "Canadian Headline CPI YoY", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy", "unit": "%", "isMain": True},
@@ -679,10 +646,12 @@ def _is_main_indicator(ccy, title):
 
 
 def fetch_economic_calendar_90d(existing_scorecards=None):
-    """Fetches real-time Actual, Forecast & Previous macro releases from TradingView Economic Calendar API + FRED 10-print official series + persistent feed.json memory."""
+    """Fetches real-time Actual, Forecast & Previous macro releases from EODHD Economic Events API (primary) + TradingView fallback + FRED 10-print official series + persistent feed.json memory."""
     now_utc = datetime.now(timezone.utc)
     start_dt = (now_utc - timedelta(days=100)).strftime("%Y-%m-%dT00:00:00.000Z")
     end_dt = (now_utc + timedelta(days=35)).strftime("%Y-%m-%dT23:59:59.000Z")
+    start_ymd = (now_utc - timedelta(days=100)).strftime("%Y-%m-%d")
+    end_ymd = (now_utc + timedelta(days=35)).strftime("%Y-%m-%d")
 
     country_to_ccy = {
         "US": "USD", "EU": "EUR", "DE": "EUR", "GB": "GBP",
@@ -691,101 +660,185 @@ def fetch_economic_calendar_90d(existing_scorecards=None):
 
     events = []
     seen = set()
-    tv_url = (
-        f"https://economic-calendar.tradingview.com/events"
-        f"?from={urllib.parse.quote(start_dt)}&to={urllib.parse.quote(end_dt)}"
-        f"&countries=US,EU,DE,GB,JP,CH,AU,NZ,CA"
-    )
-    try:
-        req = urllib.request.Request(
-            tv_url,
-            headers={
-                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
-                "Origin": "https://www.tradingview.com",
-                "Referer": "https://www.tradingview.com/economic-calendar/",
-                "Accept": "application/json",
-            },
+
+    def _classify_pillar(title):
+        t_low = title.lower()
+        if any(k in t_low for k in ("cpi", "pce", "ppi", "inflation", "price")):
+            return "INFLATION"
+        if any(k in t_low for k in ("payroll", "unemployment", "employment", "jobless", "wage", "earnings", "claims", "jolts")):
+            return "LABOR"
+        if any(k in t_low for k in ("rate", "fomc", "ecb", "boe", "boj", "snb", "rba", "rbnz", "boc", "speech", "minutes", "press conference", "gov")):
+            return "CENTRAL BANK"
+        return "GROWTH"
+
+    def _fmt_eodhd_val(val):
+        if val is None or val == "":
+            return ""
+        try:
+            num = float(val)
+            if abs(num) >= 1000:
+                return f"{num:,.0f}"
+            return f"{num:.2f}" if num % 1 != 0 else f"{int(num)}"
+        except Exception:
+            return str(val).strip()
+
+    # 1) PRIMARY: EODHD Official Economic Events API (requires EODHD_API_KEY secret)
+    eodhd_key = os.environ.get("EODHD_API_KEY", "").strip()
+    if eodhd_key:
+        for iso_country in ("US", "EU", "DE", "GB", "JP", "CH", "AU", "NZ", "CA"):
+            ccy = country_to_ccy[iso_country]
+            eodhd_url = (
+                f"https://eodhd.com/api/economic-events"
+                f"?api_token={urllib.parse.quote(eodhd_key)}"
+                f"&from={start_ymd}&to={end_ymd}"
+                f"&country={iso_country}&limit=1000&fmt=json"
+            )
+            try:
+                req = urllib.request.Request(eodhd_url, headers={"User-Agent": "Mozilla/5.0"})
+                with urllib.request.urlopen(req, timeout=15) as resp:
+                    raw_list = json.loads(resp.read().decode("utf-8", errors="ignore"))
+                if not isinstance(raw_list, list):
+                    continue
+                for item in raw_list:
+                    title = str(item.get("event") or item.get("type") or "").strip()
+                    dt_raw = str(item.get("date") or "").strip()
+                    if not title or not dt_raw:
+                        continue
+                    try:
+                        ev_dt = datetime.fromisoformat(dt_raw.replace("Z", "+00:00").replace(" ", "T"))
+                        if ev_dt.tzinfo is None:
+                            ev_dt = ev_dt.replace(tzinfo=timezone.utc)
+                        else:
+                            ev_dt = ev_dt.astimezone(timezone.utc)
+                    except Exception:
+                        continue
+
+                    dedup_key = (ccy, title, ev_dt.strftime("%Y-%m-%d %H:%M"))
+                    if dedup_key in seen:
+                        continue
+                    seen.add(dedup_key)
+
+                    comp = str(item.get("comparison") or "").lower()
+                    actual_val = _fmt_eodhd_val(item.get("actual"))
+                    forecast_val = _fmt_eodhd_val(item.get("estimate"))
+                    prev_val = _fmt_eodhd_val(item.get("previous"))
+                    impact = "HIGH" if _is_main_indicator(ccy, title) else "MEDIUM"
+                    if "change" in comp or "rate" in title.lower() or "cpi" in title.lower() or "gdp" in title.lower():
+                        if actual_val and "%" not in actual_val and any(k in title.lower() for k in ("rate", "cpi", "pce", "ppi", "inflation", "gdp", "sales", "earnings", "wage")):
+                            actual_val = f"{actual_val}%"
+                        if forecast_val and "%" not in forecast_val and any(k in title.lower() for k in ("rate", "cpi", "pce", "ppi", "inflation", "gdp", "sales", "earnings", "wage")):
+                            forecast_val = f"{forecast_val}%"
+                        if prev_val and "%" not in prev_val and any(k in title.lower() for k in ("rate", "cpi", "pce", "ppi", "inflation", "gdp", "sales", "earnings", "wage")):
+                            prev_val = f"{prev_val}%"
+
+                    events.append({
+                        "date": ev_dt.strftime("%Y-%m-%d"),
+                        "dayLabel": ev_dt.strftime("%a, %b %d"),
+                        "time": ev_dt.strftime("%H:%M UTC"),
+                        "timestampUtc": ev_dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                        "currency": ccy,
+                        "pillar": _classify_pillar(title),
+                        "impact": impact,
+                        "isMain": _is_main_indicator(ccy, title),
+                        "title": title,
+                        "actual": actual_val,
+                        "forecast": forecast_val,
+                        "previous": prev_val,
+                        "isPassed": ev_dt <= now_utc,
+                        "source": "EODHD Official Economic Events",
+                        "history": [],
+                    })
+            except Exception as err:
+                print(f"[WARN] EODHD fetch issue for {iso_country}: {err}")
+        print(f"[OK] EODHD Economic Events synced: {len(events)} real G8 events.")
+
+    # 2) FALLBACK: TradingView Economic Calendar API (runs only if EODHD returned 0 events)
+    if not events:
+        tv_url = (
+            f"https://economic-calendar.tradingview.com/events"
+            f"?from={urllib.parse.quote(start_dt)}&to={urllib.parse.quote(end_dt)}"
+            f"&countries=US,EU,DE,GB,JP,CH,AU,NZ,CA"
         )
-        with urllib.request.urlopen(req, timeout=12) as resp:
-            payload = json.loads(resp.read().decode("utf-8", errors="ignore"))
-        raw_items = payload.get("result", []) if isinstance(payload, dict) else []
+        try:
+            req = urllib.request.Request(
+                tv_url,
+                headers={
+                    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+                    "Origin": "https://www.tradingview.com",
+                    "Referer": "https://www.tradingview.com/economic-calendar/",
+                    "Accept": "application/json",
+                },
+            )
+            with urllib.request.urlopen(req, timeout=12) as resp:
+                payload = json.loads(resp.read().decode("utf-8", errors="ignore"))
+            raw_items = payload.get("result", []) if isinstance(payload, dict) else []
 
-        def _fmt_tv_val(val, unit, scale):
-            if val is None or val == "":
-                return ""
-            try:
-                num = float(val)
-                u = str(unit or "").strip()
-                sc = str(scale or "").strip().upper()
-                if u == "%":
-                    return f"{num:.2f}%" if abs(num) < 10 else f"{num:.1f}%"
-                if sc in ("K", "M", "B", "T"):
-                    return f"{num:.1f}{sc}"
-                if abs(num) >= 1000:
-                    return f"{num:,.0f}"
-                return f"{num:.2f}" if num % 1 != 0 else f"{int(num)}"
-            except Exception:
-                return str(val).strip()
+            def _fmt_tv_val(val, unit, scale):
+                if val is None or val == "":
+                    return ""
+                try:
+                    num = float(val)
+                    u = str(unit or "").strip()
+                    sc = str(scale or "").strip().upper()
+                    if u == "%":
+                        return f"{num:.2f}%" if abs(num) < 10 else f"{num:.1f}%"
+                    if sc in ("K", "M", "B", "T"):
+                        return f"{num:.1f}{sc}"
+                    if abs(num) >= 1000:
+                        return f"{num:,.0f}"
+                    return f"{num:.2f}" if num % 1 != 0 else f"{int(num)}"
+                except Exception:
+                    return str(val).strip()
 
-        for item in raw_items:
-            iso_country = str(item.get("country", "")).strip().upper()
-            ccy = country_to_ccy.get(iso_country)
-            if not ccy:
-                continue
-            title = str(item.get("title") or item.get("indicator") or "").strip()
-            dt_raw = str(item.get("date") or "").strip()
-            if not title or not dt_raw:
-                continue
-            try:
-                ev_dt = datetime.fromisoformat(dt_raw.replace("Z", "+00:00")).astimezone(timezone.utc)
-            except Exception:
-                continue
+            for item in raw_items:
+                iso_country = str(item.get("country", "")).strip().upper()
+                ccy = country_to_ccy.get(iso_country)
+                if not ccy:
+                    continue
+                title = str(item.get("title") or item.get("indicator") or "").strip()
+                dt_raw = str(item.get("date") or "").strip()
+                if not title or not dt_raw:
+                    continue
+                try:
+                    ev_dt = datetime.fromisoformat(dt_raw.replace("Z", "+00:00")).astimezone(timezone.utc)
+                except Exception:
+                    continue
 
-            imp_num = int(item.get("importance") or 0)
-            impact = "HIGH" if imp_num >= 1 else ("MEDIUM" if imp_num == 0 else "LOW")
+                imp_num = int(item.get("importance") or 0)
+                impact = "HIGH" if imp_num >= 1 else ("MEDIUM" if imp_num == 0 else "LOW")
 
-            dedup_key = (ccy, title, ev_dt.strftime("%Y-%m-%d %H:%M"))
-            if dedup_key in seen:
-                continue
-            seen.add(dedup_key)
+                dedup_key = (ccy, title, ev_dt.strftime("%Y-%m-%d %H:%M"))
+                if dedup_key in seen:
+                    continue
+                seen.add(dedup_key)
 
-            t_low = title.lower()
-            if any(k in t_low for k in ("cpi", "pce", "ppi", "inflation", "price")):
-                pillar = "INFLATION"
-            elif any(k in t_low for k in ("payroll", "unemployment", "employment", "jobless", "wage", "earnings", "claims", "jolts")):
-                pillar = "LABOR"
-            elif any(k in t_low for k in ("rate", "fomc", "ecb", "boe", "boj", "snb", "rba", "rbnz", "boc", "speech", "minutes", "press conference", "gov")):
-                pillar = "CENTRAL BANK"
-            else:
-                pillar = "GROWTH"
+                unit = item.get("unit", "")
+                scale = item.get("scale", "")
+                actual_val = _fmt_tv_val(item.get("actual"), unit, scale)
+                forecast_val = _fmt_tv_val(item.get("forecast"), unit, scale)
+                prev_val = _fmt_tv_val(item.get("previous"), unit, scale)
+                is_passed = ev_dt <= now_utc
 
-            unit = item.get("unit", "")
-            scale = item.get("scale", "")
-            actual_val = _fmt_tv_val(item.get("actual"), unit, scale)
-            forecast_val = _fmt_tv_val(item.get("forecast"), unit, scale)
-            prev_val = _fmt_tv_val(item.get("previous"), unit, scale)
-            is_passed = ev_dt <= now_utc
-
-            events.append({
-                "date": ev_dt.strftime("%Y-%m-%d"),
-                "dayLabel": ev_dt.strftime("%a, %b %d"),
-                "time": ev_dt.strftime("%H:%M UTC"),
-                "timestampUtc": ev_dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
-                "currency": ccy,
-                "pillar": pillar,
-                "impact": impact,
-                "isMain": impact in ("HIGH", "MEDIUM") and _is_main_indicator(ccy, title),
-                "title": title,
-                "actual": actual_val,
-                "forecast": forecast_val,
-                "previous": prev_val,
-                "isPassed": is_passed,
-                "source": "TradingView Official Calendar",
-                "history": [],
-            })
-        print(f"[OK] TradingView Economic Calendar synced: {len(events)} real G8 events.")
-    except Exception as err:
-        print(f"[WARN] TradingView calendar fetch issue: {err}")
+                events.append({
+                    "date": ev_dt.strftime("%Y-%m-%d"),
+                    "dayLabel": ev_dt.strftime("%a, %b %d"),
+                    "time": ev_dt.strftime("%H:%M UTC"),
+                    "timestampUtc": ev_dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                    "currency": ccy,
+                    "pillar": _classify_pillar(title),
+                    "impact": impact,
+                    "isMain": impact in ("HIGH", "MEDIUM") and _is_main_indicator(ccy, title),
+                    "title": title,
+                    "actual": actual_val,
+                    "forecast": forecast_val,
+                    "previous": prev_val,
+                    "isPassed": is_passed,
+                    "source": "TradingView Official Calendar",
+                    "history": [],
+                })
+            print(f"[OK] TradingView Economic Calendar synced: {len(events)} real G8 events.")
+        except Exception as err:
+            print(f"[WARN] TradingView calendar fetch issue: {err}")
 
     events.sort(key=lambda x: x["timestampUtc"])
     fred_series = fetch_fred_official_macro_series()
