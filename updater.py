@@ -666,47 +666,40 @@ def _is_main_indicator(ccy, title):
         return False
 
     common = (
-        "cpi", "pce", "ppi", "inflation", "unemployment", "employment change",
-        "gdp", "retail sales", "balance of trade", "trade balance",
+        "cpi", "pce", "ppi", "inflation", "unemployment", "employment",
+        "gdp", "retail", "balance of trade", "trade balance",
         "current account", "consumer confidence", "business confidence",
         "industrial production", "building permits", "housing starts",
+        "pmi", "wage", "earnings", "sentiment", "spending",
     )
     if any(k in t for k in common):
         return True
 
     by_ccy = {
         "USD": (
-            "prices paid", "employment cost", "eci", "nonfarm payroll", "nfp",
-            "average hourly earnings", "jolts", "adp", "jobless claims",
-            "ism manufacturing", "ism services", "durable goods",
-            "personal spending", "michigan",
+            "prices paid", "employment cost", "eci", "nonfarm", "nfp",
+            "jolts", "adp", "jobless", "ism", "durable goods", "michigan",
         ),
         "EUR": (
-            "hicp", "wage growth", "pmi", "ifo", "zew", "economic sentiment",
-            "industrial sentiment", "services sentiment", "loans to households",
-            "loans to companies",
+            "hicp", "ifo", "zew", "loans to",
         ),
         "GBP": (
-            "average earnings", "claimant count", "pmi", "factory orders",
-            "manufacturing output", "goods trade balance",
+            "claimant count", "factory orders", "manufacturing output", "goods trade",
         ),
         "JPY": (
-            "cash earnings", "shunto", "tankan", "machinery orders",
-            "exports yoy", "jobs/applications", "corporate goods",
+            "shunto", "tankan", "machinery orders", "exports", "jobs/applications", "corporate goods",
         ),
         "CHF": (
-            "producer & import", "kof", "procure.ch", "manufacturing pmi",
+            "producer & import", "kof", "procure.ch",
         ),
         "AUD": (
-            "trimmed mean", "weighted median", "wage price", "nab business",
-            "ai group", "full-time employment",
+            "trimmed mean", "weighted median", "nab ", "ai group", "full-time",
         ),
         "NZD": (
-            "non-tradables", "labor cost", "labour cost", "global dairy",
-            "gdt", "anz business", "manufacturing pmi",
+            "non-tradables", "labor cost", "labour cost", "dairy", "gdt", "anz ",
         ),
         "CAD": (
-            "cpi-trim", "cpi-median", "average hourly wages", "ivey pmi",
+            "cpi-trim", "cpi-median", "ivey",
         ),
     }
     return any(k in t for k in by_ccy.get(ccy, ()))
@@ -726,7 +719,8 @@ def _classify_pillar(title):
 def fetch_economic_calendar_90d(existing_scorecards=None):
     """Fetches real G8 economic calendar events from TradingView + official FRED series."""
     now_utc = datetime.now(timezone.utc)
-    start_dt = (now_utc - timedelta(days=365)).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+    cutoff_100d = (now_utc - timedelta(days=100)).strftime("%Y-%m-%d")
+    start_dt = (now_utc - timedelta(days=100)).strftime("%Y-%m-%dT%H:%M:%S.000Z")
     end_dt = (now_utc + timedelta(days=35)).strftime("%Y-%m-%dT%H:%M:%S.000Z")
 
     country_to_ccy = {
@@ -866,7 +860,7 @@ def fetch_economic_calendar_90d(existing_scorecards=None):
             if not any(h["date"] == entry["date"] and h["actual"] == entry["actual"] for h in grouped_by_title[key]["history"]):
                 grouped_by_title[key]["history"].append(entry)
 
-        # Adăugăm toți indicatorii reali HIGH & MEDIUM găsiți (zero Pending / zero "—")
+        # Adăugăm toți indicatorii reali găsiți (zero Pending / zero "—")
         seen_keys = set()
         for key, bundle in grouped_by_title.items():
             latest_ev = bundle["latest"]
@@ -874,7 +868,7 @@ def fetch_economic_calendar_90d(existing_scorecards=None):
             next_ev = next((u for u in ccy_tv_upcoming if u["title"].lower() == title_low), None)
             scorecards[ccy].append({
                 "pillar": latest_ev["pillar"],
-                "impact": latest_ev["impact"],
+                "impact": latest_ev["impact"] if latest_ev["impact"] in ("HIGH", "MEDIUM") else "MEDIUM",
                 "isMain": True,
                 "title": latest_ev["title"],
                 "actual": latest_ev["actual"],
@@ -887,11 +881,11 @@ def fetch_economic_calendar_90d(existing_scorecards=None):
             })
             seen_keys.add(key)
 
-        # Bonus: adăugăm și seriile oficiale FRED DOAR dacă sunt proaspete (>= 2025-01-01) și nu sunt deja în listă
+        # Bonus: adăugăm și seriile oficiale FRED DOAR dacă sunt proaspete (ultimele 100 de zile) și nu sunt deja în listă
         for fr in fred_rows:
             if fr["pillar"] == "CENTRAL BANK":
                 continue
-            if fr.get("lastReleaseDate", "") < "2025-01-01":
+            if fr.get("lastReleaseDate", "") < cutoff_100d:
                 continue
             fk = re.sub(r"\s+", " ", fr["title"].lower()).strip()
             if fk in seen_keys:
