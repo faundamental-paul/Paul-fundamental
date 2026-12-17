@@ -508,33 +508,58 @@ def fetch_fred_official_macro_series():
         "EUR": [
             {"id": "CP0000EZ19M086NEST", "title": "Eurozone Final HICP Headline CPI YoY", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy", "unit": "%", "isMain": True},
             {"id": "LRHUTTTTEZM156S", "title": "Eurozone Unemployment Rate", "pillar": "LABOR", "impact": "MEDIUM", "mode": "raw", "unit": "%", "isMain": True},
+            {"id": "CLVMEURSCAB1GQEA19", "title": "Eurozone Flash GDP QoQ", "pillar": "GROWTH", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
+            {"id": "CLVMEURSCAB1GQEA19", "title": "Eurozone Flash GDP YoY", "pillar": "GROWTH", "impact": "HIGH", "mode": "yoy_q", "unit": "%", "isMain": True},
             {"id": "ECBDFR", "title": "ECB Deposit Facility Rate Decision", "pillar": "CENTRAL BANK", "impact": "HIGH", "mode": "raw", "unit": "%", "isMain": True},
         ],
         "GBP": [
             {"id": "GBRCPIALLMINMEI", "title": "UK Headline CPI YoY", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy", "unit": "%", "isMain": True},
             {"id": "LMUNRRTTGBM156S", "title": "UK ILO Unemployment Rate", "pillar": "LABOR", "impact": "HIGH", "mode": "raw", "unit": "%", "isMain": True},
+            {"id": "UKNGDP", "title": "UK GDP QoQ", "pillar": "GROWTH", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
+            {"id": "GBRRTSA", "title": "UK Retail Sales MoM", "pillar": "GROWTH", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
+            {"id": "GBRRTSA", "title": "UK Retail Sales YoY", "pillar": "GROWTH", "impact": "HIGH", "mode": "yoy", "unit": "%", "isMain": True},
+            {"id": "BOERUKM", "title": "BoE Official Bank Rate Decision", "pillar": "CENTRAL BANK", "impact": "HIGH", "mode": "raw", "unit": "%", "isMain": True},
         ],
         "JPY": [
             {"id": "JPNCPIALLMINMEI", "title": "National Core CPI YoY", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy", "unit": "%", "isMain": True},
             {"id": "LRUNTTTTJPM156S", "title": "Japan Unemployment Rate", "pillar": "LABOR", "impact": "MEDIUM", "mode": "raw", "unit": "%", "isMain": True},
+            {"id": "JPNRGDPEXP", "title": "Japan Preliminary GDP QoQ", "pillar": "GROWTH", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
+            {"id": "JPNRGDPEXP", "title": "Japan Revised GDP QoQ", "pillar": "GROWTH", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
+            {"id": "JPNRSL", "title": "Japan Retail Sales YoY", "pillar": "GROWTH", "impact": "MEDIUM", "mode": "yoy", "unit": "%", "isMain": True},
+            {"id": "JPNPROINDMISMEI", "title": "Japan Industrial Production MoM", "pillar": "GROWTH", "impact": "MEDIUM", "mode": "mom", "unit": "%", "isMain": True},
         ],
         "CHF": [
             {"id": "CHECPIALLMINMEI", "title": "Swiss Headline CPI MoM", "pillar": "INFLATION", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
             {"id": "CHECPIALLMINMEI", "title": "Swiss Headline CPI YoY", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy", "unit": "%", "isMain": True},
+            {"id": "CHEUR", "title": "Swiss Unemployment Rate", "pillar": "LABOR", "impact": "MEDIUM", "mode": "raw", "unit": "%", "isMain": True},
+            {"id": "CLVMNACSCAB1GQCH", "title": "Swiss GDP QoQ", "pillar": "GROWTH", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
+            {"id": "CLVMNACSCAB1GQCH", "title": "Swiss GDP YoY", "pillar": "GROWTH", "impact": "HIGH", "mode": "yoy_q", "unit": "%", "isMain": True},
+            {"id": "IRSTCB01CHM156N", "title": "SNB Policy Rate Decision", "pillar": "CENTRAL BANK", "impact": "HIGH", "mode": "raw", "unit": "%", "isMain": True},
         ],
         "AUD": [
             {"id": "AUSCPIALLQINMEI", "title": "Australia Quarterly CPI QoQ", "pillar": "INFLATION", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
             {"id": "AUSCPIALLQINMEI", "title": "Australia Quarterly CPI YoY", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy_q", "unit": "%", "isMain": True},
             {"id": "LRUNTTTTAUM156S", "title": "Australia Unemployment Rate", "pillar": "LABOR", "impact": "HIGH", "mode": "raw", "unit": "%", "isMain": True},
+            {"id": "NAEXKP01AUQ189S", "title": "Australian GDP QoQ", "pillar": "GROWTH", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
+            {"id": "NAEXKP01AUQ189S", "title": "Australian GDP YoY", "pillar": "GROWTH", "impact": "HIGH", "mode": "yoy_q", "unit": "%", "isMain": True},
+            {"id": "AUSRSL", "title": "Australia Retail Sales MoM", "pillar": "GROWTH", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
+            {"id": "IRSTCB01AUM156N", "title": "RBA Official Cash Rate Decision", "pillar": "CENTRAL BANK", "impact": "HIGH", "mode": "raw", "unit": "%", "isMain": True},
         ],
         "NZD": [
             {"id": "NZLCPIALLQINMEI", "title": "New Zealand Quarterly CPI QoQ", "pillar": "INFLATION", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
             {"id": "NZLCPIALLQINMEI", "title": "New Zealand Quarterly CPI YoY", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy_q", "unit": "%", "isMain": True},
+            {"id": "LRUNTTTTNZM156S", "title": "New Zealand Unemployment Rate", "pillar": "LABOR", "impact": "HIGH", "mode": "raw", "unit": "%", "isMain": True},
+            {"id": "NAEXKP01NZQ189S", "title": "New Zealand Quarterly GDP QoQ", "pillar": "GROWTH", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
+            {"id": "NAEXKP01NZQ189S", "title": "New Zealand Quarterly GDP YoY", "pillar": "GROWTH", "impact": "HIGH", "mode": "yoy_q", "unit": "%", "isMain": True},
+            {"id": "IRSTCB01NZM156N", "title": "RBNZ Official Cash Rate (OCR) Decision", "pillar": "CENTRAL BANK", "impact": "HIGH", "mode": "raw", "unit": "%", "isMain": True},
         ],
         "CAD": [
             {"id": "CANCPIALLMINMEI", "title": "Canadian Headline CPI MoM", "pillar": "INFLATION", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
             {"id": "CANCPIALLMINMEI", "title": "Canadian Headline CPI YoY", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy", "unit": "%", "isMain": True},
             {"id": "LRUNTTTTCAM156S", "title": "Canadian Unemployment Rate", "pillar": "LABOR", "impact": "HIGH", "mode": "raw", "unit": "%", "isMain": True},
+            {"id": "NAEXKP01CAQ189S", "title": "Canadian Quarterly GDP QoQ", "pillar": "GROWTH", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
+            {"id": "CANRSL", "title": "Canada Retail Sales MoM", "pillar": "GROWTH", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
+            {"id": "IRSTCB01CAM156N", "title": "Bank of Canada Overnight Rate Decision", "pillar": "CENTRAL BANK", "impact": "HIGH", "mode": "raw", "unit": "%", "isMain": True},
         ],
     }
 
@@ -620,8 +645,8 @@ def _is_main_indicator(ccy, title):
     return any(k in t for k in keywords)
 
 
-def fetch_economic_calendar_90d():
-    """Fetches real-time Actual, Forecast & Previous macro releases from TradingView Economic Calendar API + FRED 10-print official series."""
+def fetch_economic_calendar_90d(existing_scorecards=None):
+    """Fetches real-time Actual, Forecast & Previous macro releases from TradingView Economic Calendar API + FRED 10-print official series + persistent feed.json memory."""
     now_utc = datetime.now(timezone.utc)
     start_dt = (now_utc - timedelta(days=100)).strftime("%Y-%m-%dT00:00:00.000Z")
     end_dt = (now_utc + timedelta(days=35)).strftime("%Y-%m-%dT23:59:59.000Z")
@@ -735,14 +760,14 @@ def fetch_economic_calendar_90d():
 
     for ccy, curated_list in MAIN_CURATED_INDICATORS.items():
         fred_rows = fred_series.get(ccy, [])
+        prev_rows = (existing_scorecards or {}).get(ccy, [])
         ccy_tv_released = [ev for ev in reversed(events) if ev["currency"] == ccy and ev.get("actual")]
         ccy_tv_upcoming = [ev for ev in events if ev["currency"] == ccy and not ev.get("actual") and not ev.get("isPassed")]
 
         for pil, imp, c_title in curated_list:
             c_low = c_title.lower()
             exact_fred = next((fr for fr in fred_rows if fr["title"].lower() == c_low), None)
-
-            def _matches_title(candidate_title):
+            prev_cached = next((pr for pr in prev_rows if pr.get("title", "").lower() == c_low and pr.get("actual") not in ("", "—", "Scheduled", None)), None)
                 cand_low = candidate_title.lower()
                 if "unemployment rate" in c_low:
                     return "unemployment rate" in cand_low
@@ -884,6 +909,21 @@ def fetch_economic_calendar_90d():
                     "nextReleaseDate": matching_next["dayLabel"],
                     "source": "TradingView Official Schedule",
                     "history": rolling_history,
+                })
+            elif prev_cached:
+                # Persistent memory: keep last verified print instead of resetting to "—"
+                scorecards[ccy].append({
+                    "pillar": pil,
+                    "impact": imp,
+                    "isMain": True,
+                    "title": c_title,
+                    "actual": prev_cached.get("actual", "—"),
+                    "forecast": prev_cached.get("forecast", "—"),
+                    "previous": prev_cached.get("previous", "—"),
+                    "lastReleaseDate": prev_cached.get("lastReleaseDate", "Cached Print"),
+                    "nextReleaseDate": matching_next["dayLabel"] if matching_next else prev_cached.get("nextReleaseDate", "Upcoming Cycle"),
+                    "source": prev_cached.get("source", "Persistent feed.json Memory"),
+                    "history": rolling_history or prev_cached.get("history", []),
                 })
             else:
                 # Keep every requested indicator in the G8 DESK table; auto-populates on next release
@@ -1156,7 +1196,7 @@ def main():
     cross_asset = fetch_cross_asset_regime()
     fx_rates = fetch_free_frankfurter_fx_rates()
     stories = fetch_live_news_wire()
-    economic_calendar = fetch_economic_calendar_90d()
+    economic_calendar = fetch_economic_calendar_90d(existing.get("economicCalendar", {}).get("scorecards", {}))
     updated_profiles = recalculate_dynamic_g8_profiles(existing.get("profiles", {}), cross_asset, economic_calendar, stories)
     merged_theses, new_ai_ts = generate_deep_g8_theses_with_ai(
         updated_profiles,
