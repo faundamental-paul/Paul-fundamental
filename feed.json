@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-17T12:57:47Z",
-  "lastAiSearchAt": "2026-12-17T12:57:47Z",
+  "updatedAt": "2026-12-17T13:02:03Z",
+  "lastAiSearchAt": "2026-12-17T13:02:03Z",
   "crossAsset": {
     "regime": "RISK-OFF",
     "vix": 20.4,
@@ -291,7 +291,7 @@
     },
     "EUR": {
       "bank": "European Central Bank (ECB)",
-      "score": 37,
+      "score": 36,
       "bias": "BEARISH",
       "stance": "Dovish Easing",
       "policy": 3.25,
@@ -303,9 +303,9 @@
       "reerDeviationPct": -0.5,
       "conviction": "Moderate Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 33,
+        "centralBankPolicy": 32,
         "yieldsAndCarry": 27,
-        "inflationDynamics": 35,
+        "inflationDynamics": 34,
         "laborAndMacroReleases": 75,
         "cftcInstitutionalFlows": 50,
         "reerAndRiskRegime": 26,
@@ -1183,8 +1183,8 @@
     },
     "CAD": {
       "bank": "Bank of Canada (BoC)",
-      "score": 60,
-      "bias": "BULLISH",
+      "score": 55,
+      "bias": "NEUTRAL",
       "stance": "Neutral Hold",
       "policy": 4.25,
       "y10": 3.48,
@@ -1195,9 +1195,9 @@
       "reerDeviationPct": -3.2,
       "conviction": "Moderate Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 59,
+        "centralBankPolicy": 54,
         "yieldsAndCarry": 77,
-        "inflationDynamics": 58,
+        "inflationDynamics": 53,
         "laborAndMacroReleases": 55,
         "cftcInstitutionalFlows": 50,
         "reerAndRiskRegime": 62,
@@ -1892,29 +1892,6 @@
   },
   "stories": [
     {
-      "title": "EUR/USD forecast: ECB set to keep door open to further hikes in 2027",
-      "source": "FOREX.com",
-      "category": "CENTRAL BANKS",
-      "currency": "EUR",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "2026-12-17T12:14:19Z",
-      "currencyImpacts": [
-        {
-          "code": "EUR",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "EUR/USD forecast: ECB set to keep door open to further hikes in 2027 (reported by FOREX.com). EUR/USD forecast: ECB set to keep door open to further hikes in 2027 FOREX.com Market participants are evaluating the full implications of this report for the EUR interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
-      "keyTakeaways": [
-        "Core Headline & Source (FOREX.com): EUR/USD forecast: ECB set to keep door open to further hikes in 2027.",
-        "Full Report Context: EUR/USD forecast: ECB set to keep door open to further hikes in 2027 FOREX.com.",
-        "Direct EUR Currency Impact (BULLISH): The details across the full report lean BULLISH for EUR by shifting near-term monetary policy expectations and institutional capital flows."
-      ],
-      "fullArticleText": "EUR/USD forecast: ECB set to keep door open to further hikes in 2027 FOREX.com",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPa3NJR2k5ZjlyRWxEMEJoVWVxWkk4U2J6eWhRR0lLZzhxa2JZd083bXBDZ2dSNmRMaWJ6SkNMOW52SVNDYUp2V3Z5NGVGNGE0elZiU2g3VHhCSG9IQXZ4Sy1ZNGxPckkyNk13bmV4UVV5T1VmM3NOaDFYMU14Nm0zY211MU5NTEV0VkluekEyNHpfSDFuaDJIMzdoY1dfcEd3bEpNLVJwYjhPY3d6d1FzR25Oemw?oc=5"
-    },
-    {
       "title": "European Central Bank poised to hike interest rates amid stubborn inflation",
       "source": "FXStreet",
       "category": "INFLATION",
@@ -2145,29 +2122,6 @@
       "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQWWRtX3hQUlZxZE40SjlWb3hwanZPNWJXNEtLZ3ZseXVEOGhvYXpfVEc0TGp4RXl0S0Z6S0xDemdOSDEzaV9XVjJDOHN2VGNFR3hRVFY3endGb3hCMGZ6RWNsQkRiU0tCSEs1Qm5yZjRZTHJ3ZFAyQzB3MjRKRWZadFVkNmt4WlpRSXM5TmxVbGUycEJpRFh1SC11dXBmRVVXN1MxMUxn?oc=5"
     },
     {
-      "title": "Aussie dollar caught in ‘perfect storm’ with the worst yet to come",
-      "source": "AFR",
-      "category": "CENTRAL BANKS",
-      "currency": "AUD",
-      "dir": "BULLISH",
-      "impact": "MEDIUM",
-      "publishedAt": "2026-12-17T04:55:00Z",
-      "currencyImpacts": [
-        {
-          "code": "AUD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Aussie dollar caught in ‘perfect storm’ with the worst yet to come (reported by AFR). Aussie dollar caught in ‘perfect storm’ with the worst yet to come AFR Market participants are evaluating the full implications of this report for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
-      "keyTakeaways": [
-        "Core Headline & Source (AFR): Aussie dollar caught in ‘perfect storm’ with the worst yet to come.",
-        "Full Report Context: Aussie dollar caught in ‘perfect storm’ with the worst yet to come AFR.",
-        "Direct AUD Currency Impact (BULLISH): The details across the full report lean BULLISH for AUD by shifting near-term monetary policy expectations and institutional capital flows."
-      ],
-      "fullArticleText": "Aussie dollar caught in ‘perfect storm’ with the worst yet to come AFR",
-      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNM29JTEVUSjFJZl9ORURhSHF0YlpjZElTYnEtSExKQlBlUy0tNi1WRUFKZGJNVlRtWllZZ3VvSmozS3Z3cXZoY0RfRHBUdWNmazJqMGlZWko3dVVianNRSkViS2EyTXVEZm95OTVDVDFKNXRfd3ByelAwdDBDZThCQnAwY1pzWk5NNXh5VVBtb2RkaklMT3FHLVJyV2NyQ1pqeFU1cWVIUlIxbldjTkpBUHQzR3YtQnRSMjVz?oc=5"
-    },
-    {
       "title": "Ahead of BoJ rate decision, Japanese Yen gains as intervention concerns linger",
       "source": "www.tmgm.com",
       "category": "CENTRAL BANKS",
@@ -2352,6 +2306,29 @@
       "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPLVRETTFDczhpZHMxUVhxQjRSVi0tRjZzTTBCc2xLektPRFc0U3A2enh2WUVwSXdDX2xHM1FUaUNRWl9IdklPZlFGMGR3aFk5UWh5ZHNDTnVZMjhtZkZ6VE9SMHY0Uzd3QWxGQkY5WGUxaUtnYXdvNXU1dUJyVUx4OElWemJ4VTVjNWswWEQ5V1ZTSjlMalMtM3QtX29KX29uRk56bC1rbTFkdXlENVN1ZVNUclhlUU5LOEE?oc=5"
     },
     {
+      "title": "EUR/USD forecast: weak PMIs undermine euro | ECB Preview",
+      "source": "FOREX.com",
+      "category": "GROWTH",
+      "currency": "EUR",
+      "dir": "BEARISH",
+      "impact": "HIGH",
+      "publishedAt": "2026-12-16T17:16:57Z",
+      "currencyImpacts": [
+        {
+          "code": "EUR",
+          "dir": "BEARISH"
+        }
+      ],
+      "summaryEn": "EUR/USD forecast: weak PMIs undermine euro | ECB Preview (reported by FOREX.com). EUR/USD forecast: weak PMIs undermine euro | ECB Preview FOREX.com Market participants are evaluating the full implications of this report for the EUR interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Core Headline & Source (FOREX.com): EUR/USD forecast: weak PMIs undermine euro | ECB Preview.",
+        "Full Report Context: EUR/USD forecast: weak PMIs undermine euro | ECB Preview FOREX.com.",
+        "Direct EUR Currency Impact (BEARISH): The details across the full report lean BEARISH for EUR by shifting near-term monetary policy expectations and institutional capital flows."
+      ],
+      "fullArticleText": "EUR/USD forecast: weak PMIs undermine euro | ECB Preview FOREX.com",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOelFrWnZaM0w3c29iSWUtekZXaFI1TEs3aVBKdFZadVZiWGRtR2oxOFN0UFVXWGVINVZtMWI4MlF0NWdFazhUSXFhbXNVblQzV3kwRXBlaGhJMkNKYVJ6VE9ZWkQxRTJwMGFReUVGQVl4ZHNOVEhFNXV6RFBnNEkzQm4taVBoa2ZVOHk0RC1SSi1fS3puZU9TYU1OZFgxZw?oc=5"
+    },
+    {
       "title": "Morning Brief: G20 Summit Takeaways; PBoc Easing Bets Gain Traction; U.K. Inflation Stands Still - www.christophe-barraud.com",
       "source": "www.christophe-barraud.com",
       "category": "INFLATION",
@@ -2444,27 +2421,27 @@
       "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPemtSV0JVOFpJTVVHb2M1eHNGOWRGRzBwQW9Gbjk1R1NPVEliRGN0SXNqSEtya2lLOFd5V0txSVNKV3dpdFRrZ2xfV1Z2T0p3anBrNDNLX2FFNGo5STZsVzZPT3JDX3RaT2V6MmJuWTFLOWJaTEhza3B0SGkxWDJ0d1JsYTdTUG56OHBWc1lsY2dxeXRNWVJQQXVEd3NiR25MaTRnWWtGeVA3OHRNWllFY29hQmZieFNmWWczTVl0cmowbHNxQTFtdkNidWdKNVdtRUhYNVppYW5JQQ?oc=5"
     },
     {
-      "title": "BoC's Macklem: Economy has been more resilient than expected",
-      "source": "FXStreet",
-      "category": "GROWTH",
-      "currency": "CAD",
+      "title": "0.65 caps Aussie Dollar as jobs report nears",
+      "source": "www.tmgm.com",
+      "category": "LABOR",
+      "currency": "AUD",
       "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "2026-12-15T23:44:44Z",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-15T23:26:22Z",
       "currencyImpacts": [
         {
-          "code": "CAD",
+          "code": "AUD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "BoC's Macklem: Economy has been more resilient than expected (reported by FXStreet). BoC's Macklem: Economy has been more resilient than expected FXStreet Market participants are evaluating the full implications of this report for the CAD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "0.65 caps Aussie Dollar as jobs report nears (reported by www.tmgm.com). 0.65 caps Aussie Dollar as jobs report nears www.tmgm.com Market participants are evaluating the full implications of this report for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
-        "Core Headline & Source (FXStreet): BoC's Macklem: Economy has been more resilient than expected.",
-        "Full Report Context: BoC's Macklem: Economy has been more resilient than expected FXStreet.",
-        "Direct CAD Currency Impact (BULLISH): The details across the full report lean BULLISH for CAD by shifting near-term monetary policy expectations and institutional capital flows."
+        "Core Headline & Source (www.tmgm.com): 0.65 caps Aussie Dollar as jobs report nears.",
+        "Full Report Context: 0.65 caps Aussie Dollar as jobs report nears www.tmgm.com.",
+        "Direct AUD Currency Impact (BULLISH): The details across the full report lean BULLISH for AUD by shifting near-term monetary policy expectations and institutional capital flows."
       ],
-      "fullArticleText": "BoC's Macklem: Economy has been more resilient than expected FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQcVExNkFXcGducy1pVHljWXhBbGVTYWN3X05Ca2hZMmgweG85ajJ3UGZ4d2FCMm8xQ1BrcXJiaFBtSWxLQzJhOTBCZVlDYjdOeDVNNF9zbTRiOU9ZcVJ5M1ZqYTNmV2pwb2l1bmFiU3FjaXhLVG84U195ZjZzMlE2UGtlOG9PLWU5MW9WVUNzaVNOOFFNd3NUMHBxZG4wUkJfNmpr?oc=5"
+      "fullArticleText": "0.65 caps Aussie Dollar as jobs report nears www.tmgm.com",
+      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOM3dRNG9QSmk0MnhkWGJ3WUdlS0lWS0hFWVNLc25yUHlGQ1o2blZienpEUDN6ZndXX3o0SlpRQXRvb2NrZXVLamdDNVNfOC1aV3dRclFyRklTdnNlSm5OdXN3Qnd0ODYxU1ItZloyMzNtYVNTcnEzdFpmajBYQWUtcVhadlpsUm5YNWxOb2ZMeTlYMnNKWU55cGxYbEZFY3ktZ0dQOWZHLVAxSmhxdm53TGIxcUZlSVBQaDR5ZGFwV29Rdw?oc=5"
     },
     {
       "title": "Aussie Dollar stuck under 0.65 as a jobs report approaches",
@@ -2511,121 +2488,6 @@
       ],
       "fullArticleText": "Australian Dollar holds below 0.65 ahead of jobs report www.tmgm.com",
       "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOTnlUdkRLU1lZZTlvY2oyZjMzdTBBWHFLaHJLT29XTXBaeDEzZ2dqRENoWjNZd21nYkxBMW1QRnhSQTNPc1Vod0oxSWFGRTRKcG5PZVVTa05uSnM4UW5xT05qdV9VcXBQTGt4LXpQeERkQUk2cVZvQjBWWW55VUtOcGVrU2ZGZ1dfaG55TFJzc2g5UTBGa3ZobXpnTGhvSUhFZUdlakJPWVh6cWdDeUhhWkhZQjEyWHR1THlERTBDSjhGaVVQ?oc=5"
-    },
-    {
-      "title": "Canadian Dollar Rises From A 21-Month Low With No Help From Canada - TalkMarkets",
-      "source": "Howl.Link",
-      "category": "CENTRAL BANKS",
-      "currency": "CAD",
-      "dir": "BULLISH",
-      "impact": "MEDIUM",
-      "publishedAt": "2026-12-15T20:48:00Z",
-      "currencyImpacts": [
-        {
-          "code": "CAD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Canadian Dollar Rises From A 21-Month Low With No Help From Canada - TalkMarkets (reported by Howl.Link). Canadian Dollar Rises From A 21-Month Low With No Help From Canada - TalkMarkets Howl.Link Market participants are evaluating the full implications of this report for the CAD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
-      "keyTakeaways": [
-        "Core Headline & Source (Howl.Link): Canadian Dollar Rises From A 21-Month Low With No Help From Canada - TalkMarkets.",
-        "Full Report Context: Canadian Dollar Rises From A 21-Month Low With No Help From Canada - TalkMarkets Howl.Link.",
-        "Direct CAD Currency Impact (BULLISH): The details across the full report lean BULLISH for CAD by shifting near-term monetary policy expectations and institutional capital flows."
-      ],
-      "fullArticleText": "Canadian Dollar Rises From A 21-Month Low With No Help From Canada - TalkMarkets Howl.Link",
-      "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE1TbmxDdTB6QXU4STZGN2lMYXBwaUYwM2dBX09hdVd3M1MxT3VqZEsyd2pDSjFPRFV4UDhB?oc=5"
-    },
-    {
-      "title": "BoC Governor Macklem says we did get some good inflation data on Monday",
-      "source": "Newsquawk",
-      "category": "INFLATION",
-      "currency": "CAD",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "2026-12-15T20:39:02Z",
-      "currencyImpacts": [
-        {
-          "code": "CAD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "BoC Governor Macklem says we did get some good inflation data on Monday (reported by Newsquawk). BoC Governor Macklem says we did get some good inflation data on Monday Newsquawk Market participants are evaluating the full implications of this report for the CAD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
-      "keyTakeaways": [
-        "Core Headline & Source (Newsquawk): BoC Governor Macklem says we did get some good inflation data on Monday.",
-        "Full Report Context: BoC Governor Macklem says we did get some good inflation data on Monday Newsquawk.",
-        "Direct CAD Currency Impact (BULLISH): The details across the full report lean BULLISH for CAD by shifting near-term monetary policy expectations and institutional capital flows."
-      ],
-      "fullArticleText": "BoC Governor Macklem says we did get some good inflation data on Monday Newsquawk",
-      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQUUpQRklRT2xsWE83bjNRQ29RYWNfZkw4WU9DSTJ6dENWWFBZWGRid1RRQWpCaXlodXNDVmFmS04teGJndFZ0b0hxaG9CLUxkSVdSMU1yU1JsYko3V1Atb2x0RWVfbXBGZzlaZ2tuck1OVnRkdllSMWV0YkJsYzFjSXJKWU9UQWxFQlAyTUp0WVBlZjlsZkVIb3JQd2RrSlZDSkt1VE8yRnlmcWM?oc=5"
-    },
-    {
-      "title": "Canadian Dollar recovers from 21-month low without domestic support",
-      "source": "www.tmgm.com",
-      "category": "CENTRAL BANKS",
-      "currency": "CAD",
-      "dir": "BULLISH",
-      "impact": "MEDIUM",
-      "publishedAt": "2026-12-15T20:33:37Z",
-      "currencyImpacts": [
-        {
-          "code": "CAD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Canadian Dollar recovers from 21-month low without domestic support (reported by www.tmgm.com). Canadian Dollar recovers from 21-month low without domestic support www.tmgm.com Market participants are evaluating the full implications of this report for the CAD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
-      "keyTakeaways": [
-        "Core Headline & Source (www.tmgm.com): Canadian Dollar recovers from 21-month low without domestic support.",
-        "Full Report Context: Canadian Dollar recovers from 21-month low without domestic support www.tmgm.com.",
-        "Direct CAD Currency Impact (BULLISH): The details across the full report lean BULLISH for CAD by shifting near-term monetary policy expectations and institutional capital flows."
-      ],
-      "fullArticleText": "Canadian Dollar recovers from 21-month low without domestic support www.tmgm.com",
-      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNUm1TQTR5VFBrb2kzeUNnVDZWSHFsNjZDc3dqTnVSVmxSWnAzZVhDVjlfMXVjNFF1SC1tX2FPcmlGX3FPMXJCeUxaZ3VKd2VwcUNKd1ZnTERzcWVKWG40M0EwNzRGbEVyT2dzWmYxRWplY0doaHB1b3dTa0NXMDJBbVRZMVdrMTYyd0o4NWNva3BYZ3JUVFRiVUEzQVJWY1MzWERURExDOEVFYTc2MG10aW8tb3FybW1CZnlFaXk0Ylh3UWhhcWNFZU5oS2JBZWt2?oc=5"
-    },
-    {
-      "title": "21-month low: Canadian Dollar recovers without support from Canada",
-      "source": "www.tmgm.com",
-      "category": "CENTRAL BANKS",
-      "currency": "CAD",
-      "dir": "BULLISH",
-      "impact": "MEDIUM",
-      "publishedAt": "2026-12-15T20:31:38Z",
-      "currencyImpacts": [
-        {
-          "code": "CAD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "21-month low: Canadian Dollar recovers without support from Canada (reported by www.tmgm.com). 21-month low: Canadian Dollar recovers without support from Canada www.tmgm.com Market participants are evaluating the full implications of this report for the CAD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
-      "keyTakeaways": [
-        "Core Headline & Source (www.tmgm.com): 21-month low: Canadian Dollar recovers without support from Canada.",
-        "Full Report Context: 21-month low: Canadian Dollar recovers without support from Canada www.tmgm.com.",
-        "Direct CAD Currency Impact (BULLISH): The details across the full report lean BULLISH for CAD by shifting near-term monetary policy expectations and institutional capital flows."
-      ],
-      "fullArticleText": "21-month low: Canadian Dollar recovers without support from Canada www.tmgm.com",
-      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQalR4VHBiM3YzbUpseXdYNHd4dGduTEJxQ2ZHWFdtanV2RmxWcG5HaklhYnZCWHR6RlR2V3lfOHJpYm85VlBGeUM3U1VIeFVGWUtoREozaUNQVDd1cW1iNHZWWkllcjNvMDBXWVhQTGlPV3dZaG1JMTJ3dDRFbHRrTlJVSXZaZFBVTG9mZmNjeUJteVFad3c4YjN2akVmdzg2LWZyQjFmTHM3ZldMbllBRm9SbWlhdXRGeTJmU0E4OXl0NWxLZEhKcEhIVnZ6QQ?oc=5"
-    },
-    {
-      "title": "Canadian Dollar rises from a 21-month low with no help from Canada",
-      "source": "FXStreet",
-      "category": "CENTRAL BANKS",
-      "currency": "CAD",
-      "dir": "BULLISH",
-      "impact": "MEDIUM",
-      "publishedAt": "2026-12-15T20:24:59Z",
-      "currencyImpacts": [
-        {
-          "code": "CAD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Canadian Dollar rises from a 21-month low with no help from Canada (reported by FXStreet). Canadian Dollar rises from a 21-month low with no help from Canada FXStreet Market participants are evaluating the full implications of this report for the CAD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
-      "keyTakeaways": [
-        "Core Headline & Source (FXStreet): Canadian Dollar rises from a 21-month low with no help from Canada.",
-        "Full Report Context: Canadian Dollar rises from a 21-month low with no help from Canada FXStreet.",
-        "Direct CAD Currency Impact (BULLISH): The details across the full report lean BULLISH for CAD by shifting near-term monetary policy expectations and institutional capital flows."
-      ],
-      "fullArticleText": "Canadian Dollar rises from a 21-month low with no help from Canada FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOdFRlTkNGdUs4d3lzRnlyd29XV0g4TkVyRDRnY0lpNGticzRkWmhtVHVOTy1KMzJfeVo2cXc0UGhlWnJGcmVKQ2pyc1FubmhTUlVPMkJLUndLTnlTV05xNE8wTUNyb20wUHMtNk1pNnFTVFJ0YmljZjh4b09oNUowOHBMMWFtYVpIXzJrRGFfRThnLWZUQ0ozeGZGaVVBTDU0TExZd1NHS2FxZ19WaGc?oc=5"
     },
     {
       "title": "S&P 500 Forecast: SPX falls as OpenAI concerns weigh on tech ahead of NFP",
@@ -2695,29 +2557,6 @@
       ],
       "fullArticleText": "USDJPY climbs to top of bear channel on NFP beat Forex.com",
       "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOZVVpMmxKMGcxemQ2R2ZMVllwZEU0LXhUZkpkdzNRS0xfbTF5OVFDUjNPeVAxbXJ2ZTRiWDVlR0lneWtDUllGeUtXYmd3OTVZQndFRzdIZHd3RTI4bDZyU25SX3FGNjZjYmlHY2EweFVBZ3dGUDlsbldZSWd4V294T1ZZVHNITS12Zml1a2tXZnA0SFk4elBR?oc=5"
-    },
-    {
-      "title": "Interest rate predictions for 2026 and 2027",
-      "source": "Opes Partners",
-      "category": "CENTRAL BANKS",
-      "currency": "NZD",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "2026-12-15T08:00:00Z",
-      "currencyImpacts": [
-        {
-          "code": "NZD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Interest rate predictions for 2026 and 2027 (reported by Opes Partners). Interest rate predictions for 2026 and 2027 Opes Partners Market participants are evaluating the full implications of this report for the NZD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
-      "keyTakeaways": [
-        "Core Headline & Source (Opes Partners): Interest rate predictions for 2026 and 2027.",
-        "Full Report Context: Interest rate predictions for 2026 and 2027 Opes Partners.",
-        "Direct NZD Currency Impact (BULLISH): The details across the full report lean BULLISH for NZD by shifting near-term monetary policy expectations and institutional capital flows."
-      ],
-      "fullArticleText": "Interest rate predictions for 2026 and 2027 Opes Partners",
-      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQZkRLYmw1NkM0WUFDMUdORUcxX29SRHh2WEdXR0FaVlBWZ1g0ejdoNzR4V2RTdk5BRnVMV2lTSjRIeW9VR001UlZJcjNTVGRfQmtXZ1lzYVkxc0ctTmNzNU9TdVRLaVFIV2E0VzRua01CNWFyc20zVHFRaDAyRi1TaXlhbk5uMk0?oc=5"
     },
     {
       "title": "Banks lift floating mortgage rates after Reserve Bank hike to 3% | NZ Adviser",
@@ -2904,29 +2743,6 @@
       "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1uLUdTWElhTkYxWjVZSWNhQ3FrWldNWWZYQ0lWbG5IbGZfOHRoZzhaSk9NbXdveWpZVG1XRUpxUERIejBHaGR1cVZKOUoxM3REdlAyUHBDYnQ1NE9aY0s1a2JlcVAzUXZQLWd3MDRuVXBmTVZv?oc=5"
     },
     {
-      "title": "Canada’s November CPI expected to show a marked slowdown",
-      "source": "www.tmgm.com",
-      "category": "INFLATION",
-      "currency": "CAD",
-      "dir": "BEARISH",
-      "impact": "HIGH",
-      "publishedAt": "2026-12-14T09:48:25Z",
-      "currencyImpacts": [
-        {
-          "code": "CAD",
-          "dir": "BEARISH"
-        }
-      ],
-      "summaryEn": "Canada’s November CPI expected to show a marked slowdown (reported by www.tmgm.com). Canada’s November CPI expected to show a marked slowdown www.tmgm.com Market participants are evaluating the full implications of this report for the CAD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
-      "keyTakeaways": [
-        "Core Headline & Source (www.tmgm.com): Canada’s November CPI expected to show a marked slowdown.",
-        "Full Report Context: Canada’s November CPI expected to show a marked slowdown www.tmgm.com.",
-        "Direct CAD Currency Impact (BEARISH): The details across the full report lean BEARISH for CAD by shifting near-term monetary policy expectations and institutional capital flows."
-      ],
-      "fullArticleText": "Canada’s November CPI expected to show a marked slowdown www.tmgm.com",
-      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPVDhLY0lTQjI5Z1ZrVXdGb3Y2WFdiOE5LU0Fhek9RUThVSk95bGU5bm5fY2FRb0pHUjdnWWNIa002cERfX3hpdWJ5ODBWZDBVWVd4LV9JZjR0VEdxbnhoa0lBa1FVYUNabm1YQkZFUVI5Ym1zRXFJX3VDOUd0Q05UVDNYOGZQZGtrNk5nb0EyLUt1ckx0TkN2cW1HMzhIdkd3M1dxbVczaWh2eHNBZTA0Mk1JaUxYVmdjWmQ4T0VSSTY0QTBFWGRjcnlEb2l4QQ?oc=5"
-    },
-    {
       "title": "USD/CAD Forecast: Loonie Recovers After NFP",
       "source": "www.stonex.com",
       "category": "LABOR",
@@ -3088,27 +2904,27 @@
       "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNTHdpWUcyRnNqZGZZQnNwS21mZTlrbG9YRzlkOWlRbVhFWkNjdzJ1cndlXy15b0tWZnhLSEtnbmRFSjhjaGt2MENYT19oYTgwRERGcVVzQ1g1a3VyT3FwZmFYanUwYU1UWFN3WHkwcVFVMFZRWVNzeFFFekNwMTBKZm1PYllCd0FfdGNNbUFMWTQ1TzNpbHdLSkdBbzBQVEpMSXV3RlNBYUtZWkV0a29pRHg0M0NPaW45bllpYjZVcw?oc=5"
     },
     {
-      "title": "Canadian Dollar at Risk with BoC Hike Priced In: USD/CAD, EUR/CAD",
-      "source": "FOREX.com",
+      "title": "OCR rises, house price falls: Why the housing market faces another tough year",
+      "source": "OneRoof",
       "category": "CENTRAL BANKS",
-      "currency": "CAD",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "2026-12-13T07:39:47Z",
+      "currency": "NZD",
+      "dir": "BEARISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-13T17:24:03Z",
       "currencyImpacts": [
         {
-          "code": "CAD",
-          "dir": "BULLISH"
+          "code": "NZD",
+          "dir": "BEARISH"
         }
       ],
-      "summaryEn": "Canadian Dollar at Risk with BoC Hike Priced In: USD/CAD, EUR/CAD (reported by FOREX.com). Canadian Dollar at Risk with BoC Hike Priced In: USD/CAD, EUR/CAD FOREX.com Market participants are evaluating the full implications of this report for the CAD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "OCR rises, house price falls: Why the housing market faces another tough year (reported by OneRoof). OCR rises, house price falls: Why the housing market faces another tough year OneRoof Market participants are evaluating the full implications of this report for the NZD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
-        "Core Headline & Source (FOREX.com): Canadian Dollar at Risk with BoC Hike Priced In: USD/CAD, EUR/CAD.",
-        "Full Report Context: Canadian Dollar at Risk with BoC Hike Priced In: USD/CAD, EUR/CAD FOREX.com.",
-        "Direct CAD Currency Impact (BULLISH): The details across the full report lean BULLISH for CAD by shifting near-term monetary policy expectations and institutional capital flows."
+        "Core Headline & Source (OneRoof): OCR rises, house price falls: Why the housing market faces another tough year.",
+        "Full Report Context: OCR rises, house price falls: Why the housing market faces another tough year OneRoof.",
+        "Direct NZD Currency Impact (BEARISH): The details across the full report lean BEARISH for NZD by shifting near-term monetary policy expectations and institutional capital flows."
       ],
-      "fullArticleText": "Canadian Dollar at Risk with BoC Hike Priced In: USD/CAD, EUR/CAD FOREX.com",
-      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPaVpIY2VDSkNNUW5CVXZ6MHBybHlNYXQ3T0NwYjJNSFJfU3gwcTlfMU41bXZlSGE3R0MzY3JjMF94a3BpNEo0bVA5cVpjQmZ1RV8xV2FxY0NxbnpnR1ZzS1R5WDByWG1WVGZiYm1nVFVfLWRPVGlqa3hvaGMzX0FwTVdSdm9DTWNPZ2hOT0JjX3BuT21KbVd0cG5zaXI3R1lRUFFzT2RaY1JJb2kyYVZJ?oc=5"
+      "fullArticleText": "OCR rises, house price falls: Why the housing market faces another tough year OneRoof",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQS1ZhamJTWERQVmZhRGxtX2RDY3NrMlNqdVJMWjh5dHNhZXJxSXh0cGZfLXFObzFaQWZ1Zm96Qm1KdS1PS2dyY2Z6NGV6NF9oNUtfX1BrWHJsc3VVYW9xU3M5N2c5UDJBdzU1R0tuaEc1YzRxVzBlb0xPRVRKOHJoN0VPV0Q0Z3N2WmhYekN4ZGtmeG9QZUVWWmhSQjBSZFlua0szRkE1YThpOTlEajVxUE1n?oc=5"
     },
     {
       "title": "EUR/USD, Gold Forecast: Two trades to Watch",
