@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-17T13:31:22Z",
-  "lastAiSearchAt": "2026-12-17T13:31:22Z",
+  "updatedAt": "2026-12-17T13:35:50Z",
+  "lastAiSearchAt": "2026-12-17T13:35:50Z",
   "crossAsset": {
     "regime": "RISK-OFF",
     "vix": 20.4,
@@ -779,7 +779,7 @@
     },
     "CHF": {
       "bank": "Swiss National Bank (SNB)",
-      "score": 79,
+      "score": 78,
       "bias": "BULLISH",
       "stance": "Defensive Floor",
       "policy": 0.0,
@@ -791,9 +791,9 @@
       "reerDeviationPct": 1.8,
       "conviction": "Low Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 83,
+        "centralBankPolicy": 82,
         "yieldsAndCarry": 32,
-        "inflationDynamics": 77,
+        "inflationDynamics": 76,
         "laborAndMacroReleases": 55,
         "cftcInstitutionalFlows": 50,
         "reerAndRiskRegime": 68,
@@ -1936,28 +1936,6 @@
       "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNU3dFT3J1cGhnajBaUU1uU3BJOHc2RjBHYkhCZElQVlhRckpmZE95bHZNX1dhMU5oUWZpOE56azZqQkFmczdiVlg0UzVwMVlCOXIzaXJKS1ZPRVNnVDJuWk82Q0doVE1Ld2QyZ1g0N0VITEYzR1g0SmtvbnBpYUpZUEg5YXVJRUdSWFBYQ214N2RJSGJBTzlNYVlWMW0zY0RySndhOC1lZFREYjVZMkNYN2pWZnlMbHM?oc=5"
     },
     {
-      "title": "ECB expected to raise interest rates for third time this year",
-      "source": "FXStreet",
-      "category": "CENTRAL BANKS",
-      "currency": "CHF",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "2026-12-17T08:00:00Z",
-      "currencyImpacts": [
-        {
-          "code": "CHF",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "ECB expected to raise interest rates for third time this year. ECB expected to raise interest rates for third time this year FXStreet Market participants are evaluating the implications for the CHF interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
-      "keyTakeaways": [
-        "ECB expected to raise interest rates for third time this year FXStreet",
-        "Direct CHF Currency Impact (BULLISH): Shifts near-term monetary policy expectations and institutional capital flows for CHF."
-      ],
-      "fullArticleText": "ECB expected to raise interest rates for third time this year FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPaFRHS2JJc3pjUzRVYmg3c2FJMEhLd3Rfa1hmSFhRNEFfSnlpMFpyWWJKbEZVWFZzaHppeXF4ZDFDX2lrV2VyMkJnMV9mU19KeXpEZ0dlZlhiVnlHT3QxRk1vVDNqckRhYnhmMGswSFBFLXVNdGJkX2JBTmEwVkJ2eDNkOGstSmx4SU45MVM4YV9WZDN2b2ItQ1l2d3BQSWM?oc=5"
-    },
-    {
       "title": "ECB to hike interest rates again as investors look ahead to 2027",
       "source": "Reuters",
       "category": "CENTRAL BANKS",
@@ -1978,6 +1956,28 @@
       ],
       "fullArticleText": "ECB to hike interest rates again as investors look ahead to 2027 Reuters",
       "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNQlhiMFJJand6dEROZ0YwbHpMa3NkdGlkU29wQ180N2o4Y1JCM0d6QUJfbzdvU1d2dmlDZ09jRms0ZjdpdWtOcGU1WlBmN2Q2NWJjZzdZOF9oMzRHNi1lZVJDTWFuX1d3NzE2SHFVaXEzV2libUstVTY1V18xXzZPdTlZSWpNb01pd1lzWm1PWUN4X1lsUkE?oc=5"
+    },
+    {
+      "title": "Forex Today: Investors gear up for ECB and BoE interest rate decisions",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "NZD",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "2026-12-17T07:18:53Z",
+      "currencyImpacts": [
+        {
+          "code": "NZD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Forex Today: Investors gear up for ECB and BoE interest rate decisions. Forex Today: Investors gear up for ECB and BoE interest rate decisions FXStreet Market participants are evaluating the implications for the NZD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Forex Today: Investors gear up for ECB and BoE interest rate decisions FXStreet",
+        "Direct NZD Currency Impact (BULLISH): Shifts near-term monetary policy expectations and institutional capital flows for NZD."
+      ],
+      "fullArticleText": "Forex Today: Investors gear up for ECB and BoE interest rate decisions FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPWThzY2Z3U253dVZEYVVmeXRJMXUtR0dTZW5SZlZuYWdjdngtOEEzRjUtcWpKUFFNdkZxeVhSdzhfRzY3VXJrZkpwbzAzZlhhUEhyWHNCQzlYLXVzYlBHQTBlS2xyTjJLaXk3djM1VkN1LUxNeEhhNUktY1RSM05TSWNYRnkyLTM2X2VweGE3VjJPdHN1VWJsUU5OZmlERkxSWk5Iaks0RHFTV091cTJmdU93?oc=5"
     },
     {
       "title": "Santa rally in doubt, BoE and ECB take centre stage",
@@ -2902,28 +2902,6 @@
       ],
       "fullArticleText": "Swiss Franc weakens on Fed-SNB policy divergence FXStreet",
       "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQcXAtczRLcHBwOWZaNHExckZ0c2h0bjB6bGg1dklFRHIyenU0LWVGZmxldVdtN0lOT3Npblo1eUx2YjRHa1JPNzFLdzBsSU1ZR25OVEdsazFFSnZPLTJJT2J4eUdmbmFFUkdKXzQ2eUQ2Z0I1eTJFck9pQ1R5cWZMNnNMajVRdWxsMWdsazZYNVplN3AwZlE?oc=5"
-    },
-    {
-      "title": "New Zealand Dollar holds steady despite slower Business NZ PSI",
-      "source": "FXStreet",
-      "category": "CENTRAL BANKS",
-      "currency": "NZD",
-      "dir": "BULLISH",
-      "impact": "MEDIUM",
-      "publishedAt": "2026-12-14T01:21:23Z",
-      "currencyImpacts": [
-        {
-          "code": "NZD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "New Zealand Dollar holds steady despite slower Business NZ PSI. New Zealand Dollar holds steady despite slower Business NZ PSI FXStreet Market participants are evaluating the implications for the NZD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
-      "keyTakeaways": [
-        "New Zealand Dollar holds steady despite slower Business NZ PSI FXStreet",
-        "Direct NZD Currency Impact (BULLISH): Shifts near-term monetary policy expectations and institutional capital flows for NZD."
-      ],
-      "fullArticleText": "New Zealand Dollar holds steady despite slower Business NZ PSI FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNMUI3Wnk0a1U1SFNWYmtWRTIzWXBEaG5oT3czZDFERXB6dXFkTWNzY05DdEg4Y0pLWVBwTHl1aHhHTVFFX3N6aEpkYXp3cUZoMVRHNmpSdjB4YXZ6RjZpSmd4dS1nU2J3ZktUajhMYkV3MTZ1MVM4aTRNSTdPcU1UYVFXek5VVVMwTDZOdFJOemVUa1djNGtraUZBX2xUSjJ2VDBxcGQyMHk?oc=5"
     },
     {
       "title": "NAB Sees RBA Cutting Rates to 3.85% Next Year, Starting in May",
