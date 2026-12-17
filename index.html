@@ -76,10 +76,10 @@
       <nav class="flex items-center gap-1 py-1.5 text-xs mono" id="main-tabs">
         <button data-tab="desk" class="tab-btn px-3 py-1.5 rounded font-semibold bg-blue-600 text-white">DESK</button>
         <button data-tab="statement" class="tab-btn px-3 py-1.5 rounded font-semibold text-slate-400 hover:text-white hover:bg-slate-800/70">POLICY STATEMENT</button>
-        <button data-tab="calendar" class="tab-btn px-3 py-1.5 rounded font-semibold text-slate-400 hover:text-white hover:bg-slate-800/70">ECONOMIC CALENDAR</button>
         <button data-tab="allg8" class="tab-btn px-3 py-1.5 rounded font-semibold text-slate-400 hover:text-white hover:bg-slate-800/70">ALL G8</button>
         <button data-tab="risk" class="tab-btn px-3 py-1.5 rounded font-semibold text-slate-400 hover:text-white hover:bg-slate-800/70">RISK REGIME</button>
         <button data-tab="trade" class="tab-btn px-3 py-1.5 rounded font-semibold text-slate-400 hover:text-white hover:bg-slate-800/70">WHAT WE TRADE</button>
+        <button data-tab="calendar" class="tab-btn px-3 py-1.5 rounded font-semibold text-slate-400 hover:text-white hover:bg-slate-800/70">ECONOMIC CALENDAR</button>
       </nav>
       <div class="hidden lg:flex items-center gap-2 text-[11px] text-slate-400 mono">
         <span id="last-updated-label">Synced: Live Feed</span>
@@ -993,7 +993,10 @@
         if (fullRaw) bullets.push(`What Happened: ${fullRaw.slice(0, 900)}`);
         bullets.push(`Currency Impact: ${primaryCcy} (${dir}).`);
       }
-      return bullets;
+      if (bullets.length < 2) {
+        bullets.push(`Market Impact (${primaryCcy} • ${dir}): Reprices near-term central bank policy expectations and sovereign yield spreads.`);
+      }
+      return bullets.slice(0, 5);
     }
 
     function getStories() {
@@ -1377,27 +1380,21 @@
     function renderCalendarView() {
       const allEvents = getCalendarEvents();
       const nowMs = Date.now();
+      const oneDayAgoMs = nowMs - 24 * 3600 * 1000;
       const rangeDays = state.calRange === '7D' ? 7 : state.calRange === '14D' ? 14 : 30;
       const maxMs = nowMs + rangeDays * 24 * 3600 * 1000;
 
       const filtered = allEvents.filter(ev => {
         const ts = Date.parse(ev.timestampUtc || '');
-        const inWindow = Number.isNaN(ts) ? true : (ts >= nowMs - 24 * 3600 * 1000 && ts <= maxMs);
+        const inWindow = Number.isNaN(ts) ? false : (ts >= oneDayAgoMs && ts <= maxMs);
         const ccyOk = state.calSelectedCcys.length === 0 || state.calSelectedCcys.includes(ev.currency);
         const pilOk = state.calPillarFilter === 'ALL'
           || (state.calPillarFilter === 'MAIN' ? Boolean(ev.isMain) : (ev.pillar || '').toUpperCase() === state.calPillarFilter);
         const impOk = state.calImpacts.includes((ev.impact || 'LOW').toUpperCase());
         return inWindow && ccyOk && pilOk && impOk;
-      });
+      }).sort((a, b) => (Date.parse(a.timestampUtc || '') || 0) - (Date.parse(b.timestampUtc || '') || 0));
 
-      const matchingByFilter = allEvents.filter(ev => {
-        const ccyOk = state.calSelectedCcys.length === 0 || state.calSelectedCcys.includes(ev.currency);
-        const pilOk = state.calPillarFilter === 'ALL'
-          || (state.calPillarFilter === 'MAIN' ? Boolean(ev.isMain) : (ev.pillar || '').toUpperCase() === state.calPillarFilter);
-        const impOk = state.calImpacts.includes((ev.impact || 'LOW').toUpperCase());
-        return ccyOk && pilOk && impOk;
-      });
-      const displayEvents = filtered.length ? filtered : (matchingByFilter.length ? matchingByFilter.slice(-100) : allEvents.slice(-100));
+      const displayEvents = filtered;
 
       document.getElementById('view-calendar').innerHTML = `
         <div class="bg-[#0e1420] border border-slate-800/90 rounded-lg p-4 space-y-3.5">
@@ -2180,7 +2177,7 @@
                       <span class="px-2 py-0.5 rounded border font-bold shrink-0 ${biasBadge(s.dir)}">${isUp ? '↗' : '↘'} ${s.currency}</span>
                     </div>
                     <h3 class="text-sm font-bold text-white leading-snug">${s.title}</h3>
-                    <p class="text-xs text-slate-300 leading-relaxed line-clamp-5">${s.summaryEn || ''}</p>
+                    <p class="text-xs text-slate-300 leading-relaxed">${s.summaryEn || ''}</p>
                   </div>
                   <div class="flex items-center justify-between pt-2 border-t border-slate-800/80 text-[10px] mono">
                     <span class="text-slate-400">${(s.keyTakeaways || []).length} Key Takeaways</span>
