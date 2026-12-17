@@ -635,81 +635,81 @@ def fetch_fred_official_macro_series():
 
 
 def _is_main_indicator(ccy, title):
-    t = title.lower()
-    keywords = (
-        "cpi", "pce", "ppi", "inflation", "prices paid", "employment cost",
-        "payroll", "nfp", "unemployment", "earnings", "jolts", "jobless", "claims", "wage", "shunto",
-        "gdp", "retail sales", "ism", "pmi", "durable", "ifo", "zew", "tankan", "kof", "dairy", "gdt", "ivey",
-        "rate", "fomc", "ecb", "boe", "boj", "snb", "rba", "rbnz", "boc", "minutes", "press conference", "sight deposits"
+    t = (title or "").lower()
+    if any(
+        cb in t
+        for cb in (
+            "rate decision",
+            "interest rate",
+            "fomc",
+            "ecb deposit",
+            "ecb main",
+            "boe official",
+            "mpc vote",
+            "boj overnight",
+            "summary of opinions",
+            "snb policy",
+            "sight deposits",
+            "rba official",
+            "rba meeting minutes",
+            "monetary policy minutes",
+            "monetary policy review",
+            "rbnz ocr",
+            "official cash rate",
+            "bank of canada overnight",
+            "summary of deliberations",
+            "dot plot",
+            "press conference",
+            "speech",
+        )
+    ):
+        return False
+
+    common = (
+        "cpi", "pce", "ppi", "inflation", "unemployment", "employment change",
+        "gdp", "retail sales", "balance of trade", "trade balance",
+        "current account", "consumer confidence", "business confidence",
+        "industrial production", "building permits", "housing starts",
     )
-    return any(k in t for k in keywords)
+    if any(k in t for k in common):
+        return True
 
-
-def fetch_economic_calendar_90d(existing_scorecards=None):
-    """Fetches real-time Actual, Forecast & Previous macro releases from EODHD Economic Events API (primary, 365d lookback so every tile shows its latest real print) + TradingView fallback + FRED 10-print official series + persistent feed.json memory."""
-    now_utc = datetime.now(timezone.utc)
-    start_dt = (now_utc - timedelta(days=365)).strftime("%Y-%m-%dT00:00:00.000Z")
-    end_dt = (now_utc + timedelta(days=35)).strftime("%Y-%m-%dT23:59:59.000Z")
-    start_ymd = (now_utc - timedelta(days=365)).strftime("%Y-%m-%d")
-    end_ymd = (now_utc + timedelta(days=35)).strftime("%Y-%m-%d")
-
-    country_to_ccy = {
-        "US": "USD", "EU": "EUR", "DE": "EUR", "GB": "GBP",
-        "JP": "JPY", "CH": "CHF", "AU": "AUD", "NZ": "NZD", "CA": "CAD",
+    by_ccy = {
+        "USD": (
+            "prices paid", "employment cost", "eci", "nonfarm payroll", "nfp",
+            "average hourly earnings", "jolts", "adp", "jobless claims",
+            "ism manufacturing", "ism services", "durable goods",
+            "personal spending", "michigan",
+        ),
+        "EUR": (
+            "hicp", "wage growth", "pmi", "ifo", "zew", "economic sentiment",
+            "industrial sentiment", "services sentiment", "loans to households",
+            "loans to companies",
+        ),
+        "GBP": (
+            "average earnings", "claimant count", "pmi", "factory orders",
+            "manufacturing output", "goods trade balance",
+        ),
+        "JPY": (
+            "cash earnings", "shunto", "tankan", "machinery orders",
+            "exports yoy", "jobs/applications", "corporate goods",
+        ),
+        "CHF": (
+            "producer & import", "kof", "procure.ch", "manufacturing pmi",
+        ),
+        "AUD": (
+            "trimmed mean", "weighted median", "wage price", "nab business",
+            "ai group", "full-time employment",
+        ),
+        "NZD": (
+            "non-tradables", "labor cost", "labour cost", "global dairy",
+            "gdt", "anz business", "manufacturing pmi",
+        ),
+        "CAD": (
+            "cpi-trim", "cpi-median", "average hourly wages", "ivey pmi",
+        ),
     }
-
-    events = []
-    seen = set()
-
-    def _classify_pillar(title):
-        t_low = title.lower()
-        if any(k in t_low for k in ("cpi", "pce", "ppi", "inflation", "price", "expectations")):
-            return "INFLATION"
-        if any(k in t_low for k in ("payroll", "nfp", "unemployment", "employment", "jobless", "wage", "earnings", "claims", "jolts", "adp", "claimant", "jobs/applications", "labour cost")):
-            return "LABOR"
-        if any(k in t_low for k in ("rate decision", "interest rate", "fomc", "ecb", "boe", "boj", "snb", "rba", "rbnz", "boc", "speech", "minutes", "press conference", "gov ", "monetary policy")):
-            return "CENTRAL BANK"
-        return "GROWTH"
-
-    def _fmt_eodhd_val(val):
-        if val is None or val == "":
-            return ""
-        try:
-            num = float(val)
-            if abs(num) >= 1000:
-                return f"{num:,.0f}"
-            return f"{num:.2f}" if num % 1 != 0 else f"{int(num)}"
-        except Exception:
-            return str(val).strip()
-
-    # 1) PRIMARY: EODHD Official Economic Events API (requires EODHD_API_KEY secret)
-    eodhd_key = os.environ.get("EODHD_API_KEY", "").strip()
-    if eodhd_key:
-        for iso_country in ("US", "EU", "DE", "GB", "JP", "CH", "AU", "NZ", "CA"):
-            ccy = country_to_ccy[iso_country]
-            eodhd_url = (
-                f"https://eodhd.com/api/economic-events"
-                f"?api_token={urllib.parse.quote(eodhd_key)}"
-                f"&from={start_ymd}&to={end_ymd}"
-                f"&country={iso_country}&limit=1000&fmt=json"
-            )
-            try:
-                req = urllib.request.Request(eodhd_url, headers={"User-Agent": "Mozilla/5.0"})
-                with urllib.request.urlopen(req, timeout=15) as resp:
-                    raw_list = json.loads(resp.read().decode("utf-8", errors="ignore"))
-                if not isinstance(raw_list, list):
-                    continue
-                for item in raw_list:
-                    title = str(item.get("event") or item.get("type") or "").strip()
-                    dt_raw = str(item.get("date") or "").strip()
-                    if not title or not dt_raw:
-                        continue
-                    try:
-                        ev_dt = datetime.fromisoformat(dt_raw.replace("Z", "+00:00").replace(" ", "T"))
-                        if ev_dt.tzinfo is None:
-                            ev_dt = ev_dt.replace(tzinfo=timezone.utc)
-                        else:
-                            ev_dt = ev_dt.astimezone(timezone.utc)
+    return any(k in t for k in by_ccy.get(ccy, ()))
                     except Exception:
                         continue
 
@@ -859,7 +859,7 @@ def fetch_economic_calendar_90d(existing_scorecards=None):
             if imp not in ("HIGH", "MEDIUM"):
                 continue
             raw_title = (ev.get("title") or "").strip()
-            if not raw_title:
+            if not raw_title or not _is_main_indicator(ccy, raw_title):
                 continue
             # Grupăm după titlul curățat ca să adunăm istoricul 10-Hist pentru același indicator
             key = re.sub(r"\s+", " ", raw_title.lower()).strip()
