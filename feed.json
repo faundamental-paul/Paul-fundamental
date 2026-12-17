@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-17T14:41:40Z",
-  "lastAiSearchAt": "2026-12-17T14:41:40Z",
+  "updatedAt": "2026-12-17T14:45:38Z",
+  "lastAiSearchAt": "2026-12-17T14:45:38Z",
   "crossAsset": {
     "regime": "RISK-OFF",
     "vix": 20.4,
@@ -445,7 +445,7 @@
     },
     "GBP": {
       "bank": "Bank of England (BoE)",
-      "score": 72,
+      "score": 74,
       "bias": "BULLISH",
       "stance": "Gradual Cut",
       "policy": 4.0,
@@ -457,9 +457,9 @@
       "reerDeviationPct": 1.2,
       "conviction": "High Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 78,
+        "centralBankPolicy": 80,
         "yieldsAndCarry": 74,
-        "inflationDynamics": 70,
+        "inflationDynamics": 72,
         "laborAndMacroReleases": 85,
         "cftcInstitutionalFlows": 50,
         "reerAndRiskRegime": 50,
@@ -2222,6 +2222,28 @@
       "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9oZkpad2NhVl9Jc3cwMjZMWW9VWmpiUXF6a1BnQWs3bUFpMW9aTUJvejZ4Q3JWQkZDZDVVRWg0WGNVSzcyRXZsWEVrSTRCaGhfOU1BekwzX3JqODBPc1BEdW9pUS1JUjl6bzc5QkdVRnMtNmN3N0FQby0yQQ?oc=5"
     },
     {
+      "title": "FTSE 100 extends gains after BoE holds rates at 4%",
+      "source": "Reuters",
+      "category": "CENTRAL BANKS",
+      "currency": "GBP",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "2026-12-17T13:01:07Z",
+      "currencyImpacts": [
+        {
+          "code": "GBP",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "FTSE 100 extends gains after BoE holds rates at 4%. FTSE 100 extends gains after BoE holds rates at 4% Reuters Market participants are evaluating the implications for the GBP interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "FTSE 100 extends gains after BoE holds rates at 4% Reuters",
+        "Direct GBP Currency Impact (BULLISH): Shifts near-term monetary policy expectations and institutional capital flows for GBP."
+      ],
+      "fullArticleText": "FTSE 100 extends gains after BoE holds rates at 4% Reuters",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNQnpOci1teE9mdXRWc3I4eUxtUXFEeXJlNUpZZzg5SERkQzJNc2YzZWN2Nk9NaHFKcWlvaVlzREFOZnBlSmJYREl3d2NrNHlVWkNGTEF6a3NtZWhSNVRBdkg1ZlRCZ05DQ1JabTdzRFU4Ym4zbzRpd2JKWDRiaEZkanVqSzRucW14dHI0dWxhRjBwcTFGYXNFSGdB?oc=5"
+    },
+    {
       "title": "US Dollar's comeback faces its real test in 2027 as the easy gains fade",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
@@ -2266,6 +2288,28 @@
       "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQNnNyMGM0bGoyWFRjdWhaOWtXLXp5S1ZVZzIybk5wQ2JvNEdJUWJtNzhBOWw2MVMtQW5FOTR4UnZ3VzZEZ1lLM09TdktGRkczcnNYaURXZ0VxVFRuUEFCZG81RWstTjl1MlExUVNDdC1VU1pBam1lYTM1OHhHY1NIamliSU9BMENsODE3SHdxQ0NVbVl0QTBNeGt3QnpPdVNfOU5LYkR3?oc=5"
     },
     {
+      "title": "The buyers return, chips explode, MU reports after the bell",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "GBP",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-17T12:35:22Z",
+      "currencyImpacts": [
+        {
+          "code": "GBP",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "The buyers return, chips explode, MU reports after the bell. The buyers return, chips explode, MU reports after the bell FXStreet Market participants are evaluating the implications for the GBP interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "The buyers return, chips explode, MU reports after the bell FXStreet",
+        "Direct GBP Currency Impact (BULLISH): Shifts near-term monetary policy expectations and institutional capital flows for GBP."
+      ],
+      "fullArticleText": "The buyers return, chips explode, MU reports after the bell FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOQzhIR21ZNUR0ZjNmRGJFWHEyMTRqRUtmTXl6ajZKV0R0b3gwaklqNFVCaWh5MFJkaWd4Q2RxbmpLMUVrOUdvZ3RQSXBuUU1OYURiamRXWElUclpqeTlfX0NDdVBGVHpTaWozeFJjRjFtUzhqeDBHYzNnQWFBQVpLdExhU19MTFlFZkZEQl90TkJWZUl3R3ZobnRHa3ktM09lVWVQVVF5Zw?oc=5"
+    },
+    {
       "title": "Euro climbs against British Pound after surprise BoE hold, ECB decision looms",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
@@ -2286,28 +2330,6 @@
       ],
       "fullArticleText": "Euro climbs against British Pound after surprise BoE hold, ECB decision looms FXStreet",
       "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOUWlGei0xMFdUdjh6RXdlWjBKalNBQWhLQmtNanFrSUdLblBwMHVGLXFfZmZDYVRYMzNfakZZVkh1b29LdF9KcVlhQ1NtMy1rSkFkX2Q5NFhqSVlzUlAzWVJwU0lUVnF5cWJzdENZMmlNUlppRTAwRGt0V2I2Z2VBUzNBdE9CMFM2UmNwQVFydFMwRXc2VUsxZUVTT0cyR2hHazl4OV95T1p2OUpLeU9MZDRuQklJZ0ZDU3Jv?oc=5"
-    },
-    {
-      "title": "Natural Gas reaches fresh weekly lows below $3.30",
-      "source": "FXStreet",
-      "category": "CENTRAL BANKS",
-      "currency": "CHF",
-      "dir": "BULLISH",
-      "impact": "MEDIUM",
-      "publishedAt": "2026-12-17T12:30:45Z",
-      "currencyImpacts": [
-        {
-          "code": "CHF",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Natural Gas reaches fresh weekly lows below $3.30. Natural Gas reaches fresh weekly lows below $3.30 FXStreet Market participants are evaluating the implications for the CHF interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
-      "keyTakeaways": [
-        "Natural Gas reaches fresh weekly lows below $3.30 FXStreet",
-        "Direct CHF Currency Impact (BULLISH): Shifts near-term monetary policy expectations and institutional capital flows for CHF."
-      ],
-      "fullArticleText": "Natural Gas reaches fresh weekly lows below $3.30 FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQMkFvRHBjZ2Y0ZHJmTU1uOW5zZkhxQ005Qmphcm1ZR1o3LXBjVnNfTHV2dHZWZnBGS1Z1TllMX3Nod0VqLWc0eFRsaVhJbFR5Njd3N3FmUUlNWHVLTVZjYmpWTVlIV3NILUhSc2FWd3gzVkRqSVlNaktsX2NfZzVvTXgtUEpnTUE0bnVUT2JvZ0ZFQ212?oc=5"
     },
     {
       "title": "PODCAST: ECB and BOE face rate decisions",
@@ -3102,45 +3124,45 @@
       "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNV3VDcHM4ZEdOMHVHWHRhTFp4VW5aenhhZXRhM1R3MVFMYmxDRndnaFRadzM4dEJja2ktMHRiZEo4ak1FekV2N1dwNDRqQnRKZlV1TjNnOHJ0R1ppdkVQN2NkTzRKbDNqbjNfWjlZVkI0M01Nb015dDh0SmdYYlUxakhUZWVZYzVTakN5eHRvMjBNbmw0SUxCY1ZR?oc=5"
     },
     {
-      "title": "Top stock reports for GE aerospace, Oracle and American express",
+      "title": "Micron earnings put AI memory demand and pricing in focus",
       "source": "FXStreet",
-      "category": "CENTRAL BANKS",
+      "category": "LABOR",
       "currency": "CHF",
       "dir": "BULLISH",
       "impact": "MEDIUM",
-      "publishedAt": "2026-12-17T07:16:51Z",
+      "publishedAt": "2026-12-17T07:13:53Z",
       "currencyImpacts": [
         {
           "code": "CHF",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Top stock reports for GE aerospace, Oracle and American express. Top stock reports for GE aerospace, Oracle and American express FXStreet Market participants are evaluating the implications for the CHF interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "Micron earnings put AI memory demand and pricing in focus. Micron earnings put AI memory demand and pricing in focus FXStreet Market participants are evaluating the implications for the CHF interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
-        "Top stock reports for GE aerospace, Oracle and American express FXStreet",
+        "Micron earnings put AI memory demand and pricing in focus FXStreet",
         "Direct CHF Currency Impact (BULLISH): Shifts near-term monetary policy expectations and institutional capital flows for CHF."
       ],
-      "fullArticleText": "Top stock reports for GE aerospace, Oracle and American express FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNdk1JZWhKMDVMYWVReERlOEZ5UHVDa0YzSEtvUVoxYmtuNWdtU2lYdS1iQXB5VzV3TktKYXdHWmRmRFBQRzJBSmt0WmpBU3FKb2cxTWRnc1pEOGVqTnZ1N2dMM2Nyd1N3dTV2Y0dyWk1oZWY5VkNSWUppVFlXOW5rampwQ1g2eXhUOUpVWHVUaWdlWXRmbUJmWWlmaXNxRWMzT3huS1lRNFQ?oc=5"
+      "fullArticleText": "Micron earnings put AI memory demand and pricing in focus FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPMnFqTWxxNWhmaTZrNzBvR1QxT3BxR1htMFZNNmg5QUY1T0V1NTFiWjdQTTcwSllFX0VxaVpJRjJrUE5PVlowVEtvd0xoeUxEaC1mTEluUlNyc2VtNlNLalZoMlZvcDg0Z29KSzdLaDhOZHFTcS1DUkhhWi1tcTlEeFhxUU9vSUVKdWdrMXN0N0lMc1ZzdHZLN2ZaLWVxZkJCcHc?oc=5"
     },
     {
       "title": "Santa rally in doubt, BoE and ECB take centre stage",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
-      "currency": "NZD",
+      "currency": "GBP",
       "dir": "BULLISH",
       "impact": "HIGH",
       "publishedAt": "2026-12-17T07:12:06Z",
       "currencyImpacts": [
         {
-          "code": "NZD",
+          "code": "GBP",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Santa rally in doubt, BoE and ECB take centre stage. Santa rally in doubt, BoE and ECB take centre stage FXStreet Market participants are evaluating the implications for the NZD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "Santa rally in doubt, BoE and ECB take centre stage. Santa rally in doubt, BoE and ECB take centre stage FXStreet Market participants are evaluating the implications for the GBP interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "Santa rally in doubt, BoE and ECB take centre stage FXStreet",
-        "Direct NZD Currency Impact (BULLISH): Shifts near-term monetary policy expectations and institutional capital flows for NZD."
+        "Direct GBP Currency Impact (BULLISH): Shifts near-term monetary policy expectations and institutional capital flows for GBP."
       ],
       "fullArticleText": "Santa rally in doubt, BoE and ECB take centre stage FXStreet",
       "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOR2h0Q0VZLUFvN2hEazRVdjUzaWprMTVLN1pENktDUDQxZ0xDbFJuUEdpY1BHVnlYZGVoZ3JnVDVwUklUdFZTd081enpzOWF2cEhzRzRFaUpwZ0Z5amwwNUJIVUpMdHN5XzVtNkU5MkgtZ1BwNHdQb3VMR0NtZmJKUW55NVhUZnNfM25GZFNObnZSTmJaT0JOamp2ekVkQQ?oc=5"
@@ -3738,6 +3760,50 @@
       ],
       "fullArticleText": "Japanese Yen loses most of July's intervention gain ahead of the BoJ FXStreet",
       "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPVVgwYnRNbGs1VTZHM3o2Y3o0SENzaDdJUVZLVVV5ZzdXanl6VlktbF9wSXo5UU5ja2Q3QjVMRTNkNEI2dHEtMVpIVVN1UUVMRzNVRkJLQ3ZtYzZlOHpVM01QeHBheUMyZTZxcEZlRVNfQzBhNU42c3djZ3Q3ZGJOVEhuUnl3LUM5aUtfOGZQSHd2OTBuRmlYTUhsa2tpSlpMVTVOZUU1SGJuSEFQenJV?oc=5"
+    },
+    {
+      "title": "Inflation - Latest News and Updates",
+      "source": "WSJ",
+      "category": "INFLATION",
+      "currency": "USD",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-16T22:59:26Z",
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Inflation - Latest News and Updates. Inflation - Latest News and Updates WSJ Market participants are evaluating the implications for the USD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Inflation - Latest News and Updates WSJ",
+        "Direct USD Currency Impact (BULLISH): Shifts near-term monetary policy expectations and institutional capital flows for USD."
+      ],
+      "fullArticleText": "Inflation - Latest News and Updates WSJ",
+      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBhYlJvM0VMN29QT3RCeTUxd29lZjdFMFVnWnY1d1NuaURCdmQ2cUVBYlZERGN5M1hPY0ZpOW5wX3hRNTdvU0kyNjJlbjFDcHpPWlhLOENQbw?oc=5"
+    },
+    {
+      "title": "Anthropic in talks for $17 billion financing to buy Nvidia chips, source says",
+      "source": "Reuters",
+      "category": "CENTRAL BANKS",
+      "currency": "EUR",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-16T22:58:44Z",
+      "currencyImpacts": [
+        {
+          "code": "EUR",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Anthropic in talks for $17 billion financing to buy Nvidia chips, source says. Anthropic in talks for $17 billion financing to buy Nvidia chips, source says Reuters Market participants are evaluating the implications for the EUR interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Anthropic in talks for $17 billion financing to buy Nvidia chips, source says Reuters",
+        "Direct EUR Currency Impact (BULLISH): Shifts near-term monetary policy expectations and institutional capital flows for EUR."
+      ],
+      "fullArticleText": "Anthropic in talks for $17 billion financing to buy Nvidia chips, source says Reuters",
+      "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPY1VaeFg4RjUwaDBiQ3I1TTl2VGFXNzh0enBhbk03Vm1EUEFIcXkxazE5aG5xNnN2VmkxY19mOGh6MHVJdjU1T08wckpVek1sQ3ZHb1pWUG0xdDZPYTFMMWMyNU90MldvTHZsMFJ2b2k2VTQwc3pELUh5M3VyQTh4TWE2V2FMSjQ3a2RCYjRxTVR5UzZwU1lHYkJTNnFzNGxrTUR2SDBkTXZkekJoYnJ4MjF5aDZRUmJBaklWa2FZTnRFRjJrcHg4a3NGZS1FdDJrN1E?oc=5"
     },
     {
       "title": "Australian Dollar drops to an 18-month low ahead of Australian jobs data",
@@ -4733,20 +4799,20 @@
       "title": "PMIs disappoint",
       "source": "FXStreet",
       "category": "GROWTH",
-      "currency": "NZD",
+      "currency": "GBP",
       "dir": "BULLISH",
       "impact": "MEDIUM",
       "publishedAt": "2026-12-16T10:36:08Z",
       "currencyImpacts": [
         {
-          "code": "NZD",
+          "code": "GBP",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "PMIs disappoint. PMIs disappoint FXStreet Market participants are evaluating the implications for the NZD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "PMIs disappoint. PMIs disappoint FXStreet Market participants are evaluating the implications for the GBP interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "PMIs disappoint FXStreet",
-        "Direct NZD Currency Impact (BULLISH): Shifts near-term monetary policy expectations and institutional capital flows for NZD."
+        "Direct GBP Currency Impact (BULLISH): Shifts near-term monetary policy expectations and institutional capital flows for GBP."
       ],
       "fullArticleText": "PMIs disappoint FXStreet",
       "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE85VEZxWjhUMzJTcm82UnhnelNad1lGNmxXNVVvNkdJaWlrYnJQcGZVeVVvV1ZUZGU5MTlSRXlZQ2kwMG5LblNreFlMdGdwQl92c09pX1BVcUE1Rl9FQlJwcGxOUk8tNkJOTlEwMUJJMA?oc=5"
@@ -4862,6 +4928,28 @@
       "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPendXdmpEN3NveTdrUkh0ZlFlZTlIa0hybms3aFZSbzVfMjFsN3RkMkwzckZ2QnNUYkpFaHI2bXMxaE5QMC1lUWE1QXFCVTFaeUQtTzRfREpzajliaWV5Y0dwN012eDgzNGhIWmpLUHI1bU1ITXM4ekduM1h6UkRFaHlrSjRpT0IyUGhNR1RxdUcxQ0V3MnFnbmdmRFJUYVd0cVdxazVJRTZQaUR6ekNnOEZTc1Z3RWRIbmc?oc=5"
     },
     {
+      "title": "BoE rate decision remains 'on a knife-edge' as wage growth eases and unemployment rises",
+      "source": "FXStreet",
+      "category": "LABOR",
+      "currency": "GBP",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "2026-12-16T09:40:00Z",
+      "currencyImpacts": [
+        {
+          "code": "GBP",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "BoE rate decision remains 'on a knife-edge' as wage growth eases and unemployment rises. BoE rate decision remains 'on a knife-edge' as wage growth eases and unemployment rises FXStreet Market participants are evaluating the implications for the GBP interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "BoE rate decision remains 'on a knife-edge' as wage growth eases and unemployment rises FXStreet",
+        "Direct GBP Currency Impact (BULLISH): Shifts near-term monetary policy expectations and institutional capital flows for GBP."
+      ],
+      "fullArticleText": "BoE rate decision remains 'on a knife-edge' as wage growth eases and unemployment rises FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOSkRoY0paSVp0aC0tNEoxXzBiY1JmN2txTjNEdjdmMVJyZ1JaaHNpOVk2T3NmYmJEbllvRlhqc0VmbnlwMF9iRUtwQ1RkTmV6RU1Xem16WkxyNEdXWkU0ZDRtOG5vYU5FWUcxb2FzZnFsU1Uxc0tOM2hGWTVDQ3dKXzltd1JwcU9BVVNMVW9JVmZ6cHlHYjZXUkgzRzgyZFlBbHhQNlpyYmJLaDlBTWVrczlqcmtwWnB2Z1hGaVJRdUJTamVod1JKcGRSZW8?oc=5"
+    },
+    {
       "title": "ECB hiking cycle 'is complete', with second-round inflation effects largely absent",
       "source": "FXStreet",
       "category": "INFLATION",
@@ -4887,20 +4975,20 @@
       "title": "Silver price today: falls on December 16",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
-      "currency": "EUR",
+      "currency": "AUD",
       "dir": "BEARISH",
       "impact": "MEDIUM",
       "publishedAt": "2026-12-16T09:33:44Z",
       "currencyImpacts": [
         {
-          "code": "EUR",
+          "code": "AUD",
           "dir": "BEARISH"
         }
       ],
-      "summaryEn": "Silver price today: falls on December 16. Silver price today: falls on December 16 FXStreet Market participants are evaluating the implications for the EUR interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "Silver price today: falls on December 16. Silver price today: falls on December 16 FXStreet Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "Silver price today: falls on December 16 FXStreet",
-        "Direct EUR Currency Impact (BEARISH): Shifts near-term monetary policy expectations and institutional capital flows for EUR."
+        "Direct AUD Currency Impact (BEARISH): Shifts near-term monetary policy expectations and institutional capital flows for AUD."
       ],
       "fullArticleText": "Silver price today: falls on December 16 FXStreet",
       "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQNUYzNHdBR3NodE5KYXM4ZENlMWM0NEpjQTBqaE9vUXAzdXVMWDdWaVFxWWRCNHpiWEpWbmMxYWFlWVhWR3ItMXdjcm5fMFpkakJTSUx3SkpzbGZzV1ViQjZTNG9GRWczN0I1N1FDZTBtdUVjLXpqaDhSeVd2VHhsOUplSGw1cGl6MXVKRW55ckF1N2RoX0JoLTVvVnktWGlRU1lF?oc=5"
@@ -6424,6 +6512,28 @@
       "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOUC1oVE9XaE9YRUJnNjV6dlJYc2FEeWV2bmNYNWE1ZWhGeHhsZmlubEYzaDBWMEpING82Z3VUS1gwZmt0OWFOdnBvODEtMlotMU8tRHpRWXJNdE91VERXYUFiaHQtWElhNnpDRnJkb2FQRzRXalNjU1hXUWFPUGplamlQMUk?oc=5"
     },
     {
+      "title": "Latest News & Updates: Breaking News, Headlines Today",
+      "source": "Bloomberg.com",
+      "category": "GEOPOLITICS",
+      "currency": "USD",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-15T12:30:08Z",
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Latest News & Updates: Breaking News, Headlines Today. Latest News & Updates: Breaking News, Headlines Today Bloomberg.com Market participants are evaluating the implications for the USD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Latest News & Updates: Breaking News, Headlines Today Bloomberg.com",
+        "Direct USD Currency Impact (BULLISH): Shifts near-term monetary policy expectations and institutional capital flows for USD."
+      ],
+      "fullArticleText": "Latest News & Updates: Breaking News, Headlines Today Bloomberg.com",
+      "url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTFBkeEZvV003dEo3ZTdqbzkxTDNYTVJvcUljb2lvaTg5RW5mT09ZTmJURmlPSnFHUnhtNXN4YVhWME53M2lCaDkw?oc=5"
+    },
+    {
       "title": "162.00 under threat: Japanese Yen dips further and boosts intervention risks",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
@@ -6642,6 +6752,28 @@
       ],
       "fullArticleText": "Japanese Yen: Downside risks persist against US Dollar - UOB FXStreet",
       "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPZ2x0M3l5S19zdlZYNlhNTVpVb3BfcWtYYUFIWGdfWjJqeU9KV2pWX1JTRE5IR3JjTTU0QS16WGo3OWJWT2tMX1hsaFlGb3VnSHRLM0ktZjlVUmQ1aWwzUG9FZFoyQXNNTGxNaTZSbVZVM0d1QWtUZzVnWFhNdHEzdVJ1LXkzOW5mSGwwS0x3b2dKaklabWVva2FpR19wcU1wWXc?oc=5"
+    },
+    {
+      "title": "BoE faces 'one of its hardest calls in years'",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "GBP",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "2026-12-15T09:36:39Z",
+      "currencyImpacts": [
+        {
+          "code": "GBP",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "BoE faces 'one of its hardest calls in years'. BoE faces 'one of its hardest calls in years' FXStreet Market participants are evaluating the implications for the GBP interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "BoE faces 'one of its hardest calls in years' FXStreet",
+        "Direct GBP Currency Impact (BULLISH): Shifts near-term monetary policy expectations and institutional capital flows for GBP."
+      ],
+      "fullArticleText": "BoE faces 'one of its hardest calls in years' FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPS0w3eEJEbHF5RlBVbExKbGN3YWxseVBaeUt3RTdySF9VM2J0NTNLQzY3OEYtUThFcm9GS0lacW5pWVZmY3M3Z3Y3RkFzbUlhV2p1dWVIQ3lBUnU4U3l6S2xneEd1X3V1blJ3cjB2LXNnSHMtbUpGSGR2VUFCTmJRX1pDWDFJRGpRaHBTVTBjbkdfWVBL?oc=5"
     },
     {
       "title": "USD/JPY: Interest rate differential supports a rise towards 162.32 as intervention risk persists",
@@ -8825,20 +8957,20 @@
       "title": "Euro: One-month forecast cut to 1.08 against US Dollar - Rabobank",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
-      "currency": "CHF",
+      "currency": "EUR",
       "dir": "BEARISH",
       "impact": "MEDIUM",
       "publishedAt": "2026-12-14T08:50:49Z",
       "currencyImpacts": [
         {
-          "code": "CHF",
+          "code": "EUR",
           "dir": "BEARISH"
         }
       ],
-      "summaryEn": "Euro: One-month forecast cut to 1.08 against US Dollar - Rabobank. Euro: One-month forecast cut to 1.08 against US Dollar - Rabobank FXStreet Market participants are evaluating the implications for the CHF interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "Euro: One-month forecast cut to 1.08 against US Dollar - Rabobank. Euro: One-month forecast cut to 1.08 against US Dollar - Rabobank FXStreet Market participants are evaluating the implications for the EUR interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "Euro: One-month forecast cut to 1.08 against US Dollar - Rabobank FXStreet",
-        "Direct CHF Currency Impact (BEARISH): Shifts near-term monetary policy expectations and institutional capital flows for CHF."
+        "Direct EUR Currency Impact (BEARISH): Shifts near-term monetary policy expectations and institutional capital flows for EUR."
       ],
       "fullArticleText": "Euro: One-month forecast cut to 1.08 against US Dollar - Rabobank FXStreet",
       "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOdURJMHJJOWJzYU1VY2ZZbGtfUm5DMnFRTndWWHVzSFZUVnlCbnRZZWptQlZYdHRwWmFfSFVXSzQtSThKQmFjc1lRTFp0OHB1TmNhOGJlSVl0Z0JlWlpCS19iZDVZaHQwOW5SREs0WjRxQWlPdmZKOW9ielZ1dzh0SjFYT0VVMzd6bldoSjViaGFXY1ZwbXRkaEdxR1BGNC1WaEJKU0VYUQ?oc=5"
