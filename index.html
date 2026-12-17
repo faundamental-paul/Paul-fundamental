@@ -1378,158 +1378,25 @@
     }
 
     function renderCalendarView() {
-      const allEvents = getCalendarEvents();
-      const nowMs = Date.now();
-      const oneDayAgoMs = nowMs - 24 * 3600 * 1000;
-      const rangeDays = state.calRange === '7D' ? 7 : state.calRange === '14D' ? 14 : 30;
-      const maxMs = nowMs + rangeDays * 24 * 3600 * 1000;
-
-      const filtered = allEvents.filter(ev => {
-        const ts = Date.parse(ev.timestampUtc || '');
-        const inWindow = Number.isNaN(ts) ? false : (ts >= oneDayAgoMs && ts <= maxMs);
-        const ccyOk = state.calSelectedCcys.length === 0 || state.calSelectedCcys.includes(ev.currency);
-        const pilOk = state.calPillarFilter === 'ALL'
-          || (state.calPillarFilter === 'MAIN' ? Boolean(ev.isMain) : (ev.pillar || '').toUpperCase() === state.calPillarFilter);
-        const impOk = state.calImpacts.includes((ev.impact || 'LOW').toUpperCase());
-        return inWindow && ccyOk && pilOk && impOk;
-      }).sort((a, b) => (Date.parse(a.timestampUtc || '') || 0) - (Date.parse(b.timestampUtc || '') || 0));
-
-      const displayEvents = filtered.length ? filtered : allEvents.filter(ev => {
-        const ccyOk = state.calSelectedCcys.length === 0 || state.calSelectedCcys.includes(ev.currency);
-        const pilOk = state.calPillarFilter === 'ALL'
-          || (state.calPillarFilter === 'MAIN' ? Boolean(ev.isMain) : (ev.pillar || '').toUpperCase() === state.calPillarFilter);
-        const impOk = state.calImpacts.includes((ev.impact || 'LOW').toUpperCase());
-        return ccyOk && pilOk && impOk;
-      }).slice(-80);
-
       document.getElementById('view-calendar').innerHTML = `
-        <div class="bg-[#0e1420] border border-slate-800/90 rounded-lg p-4 space-y-3.5">
+        <div class="bg-[#0e1420] border border-slate-800/90 rounded-lg p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
             <div>
-              <div class="text-[11px] text-blue-400 font-bold mono">GENUINE G8 ECONOMIC CALENDAR (TRADINGVIEW OFFICIAL FEED • TODAY'S EVENTS KEPT 24H)</div>
-              <h2 class="text-base sm:text-lg font-bold text-white mono">TODAY & UPCOMING MACRO RELEASES (${displayEvents.length} EVENTS)</h2>
+              <div class="text-[11px] text-blue-400 font-bold mono">OFFICIAL LIVE ECONOMIC CALENDAR (FREE TRADINGVIEW WIDGET • ZERO API LIMITS)</div>
+              <h2 class="text-base sm:text-lg font-bold text-white mono">TODAY & UPCOMING G8 MACRO RELEASES (LIVE AUTO-UPDATING)</h2>
             </div>
-            <div class="flex items-center gap-1.5 text-[11px] mono">
-              ${['7D', '14D', '30D'].map(rng => `
-                <button data-cal-range="${rng}" class="cal-range-btn px-2.5 py-1 rounded border ${state.calRange === rng ? 'bg-blue-600 text-white border-blue-400' : 'bg-[#0a0f19] text-slate-300 border-slate-800'}">${rng}</button>
-              `).join('')}
-            </div>
+            <span class="px-2.5 py-1 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/40 text-[10px] font-bold mono">100% FREE • LIVE</span>
           </div>
-
-          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] mono">
-            <div class="flex flex-wrap items-center gap-1">
-              <span class="text-slate-400 mr-1">Currency:</span>
-              ${G8.map(c => {
-                const act = state.calSelectedCcys.includes(c);
-                return `<button data-cal-ccy="${c}" class="cal-ccy-btn px-2 py-0.5 rounded border ${act ? 'bg-blue-600 text-white border-blue-400' : 'bg-[#0a0f19] text-slate-400 border-slate-800'}">${c}</button>`;
-              }).join('')}
-              ${state.calSelectedCcys.length ? `<button id="clear-cal-ccy" class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">All G8</button>` : ''}
-            </div>
-            <div class="flex flex-wrap items-center gap-1">
-              <span class="text-slate-400 mr-1">Category:</span>
-              ${['ALL', 'MAIN', 'INFLATION', 'LABOR', 'GROWTH', 'CENTRAL BANK'].map(pil => `
-                <button data-cal-pil="${pil}" class="cal-pil-btn px-2 py-0.5 rounded border ${state.calPillarFilter === pil ? 'bg-emerald-600 text-white border-emerald-400 font-bold' : 'bg-[#0a0f19] text-slate-400 border-slate-800'}">${pil}</button>
-              `).join('')}
-            </div>
-            <div class="flex flex-wrap items-center gap-1">
-              <span class="text-slate-400 mr-1">Impact:</span>
-              ${['HIGH', 'MEDIUM', 'LOW'].map(imp => {
-                const active = state.calImpacts.includes(imp);
-                const btnCls = active
-                  ? (imp === 'HIGH' ? 'bg-rose-600 text-white border-rose-400' : imp === 'MEDIUM' ? 'bg-amber-500 text-slate-950 border-amber-300 font-bold' : 'bg-yellow-300 text-slate-950 border-yellow-200 font-bold')
-                  : 'bg-[#0a0f19] text-slate-500 border-slate-800';
-                return `<button data-cal-imp="${imp}" class="cal-imp-btn px-2 py-0.5 rounded border ${btnCls}">${active ? '✓ ' : ''}${imp}</button>`;
-              }).join('')}
-              <button id="cal-imp-all" class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">All 3</button>
-            </div>
-          </div>
-
-          <div class="bg-[#0a0f19] border border-slate-800 rounded-xl overflow-x-auto">
-            <table class="w-full text-left text-xs mono">
-              <thead class="text-slate-400 border-b border-slate-800 bg-[#0c121e]">
-                <tr>
-                  <th class="py-2.5 px-3">DATE & LOCAL TIME</th>
-                  <th class="py-2.5 px-2">CCY</th>
-                  <th class="py-2.5 px-2">PILLAR</th>
-                  <th class="py-2.5 px-2">IMPACT</th>
-                  <th class="py-2.5 px-3">EVENT (CLICK FOR 10-PRINT HISTORY)</th>
-                  <th class="py-2.5 px-2.5">ACTUAL</th>
-                  <th class="py-2.5 px-2.5">FORECAST</th>
-                  <th class="py-2.5 px-2.5">PREVIOUS</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-800/70">
-                ${displayEvents.length ? displayEvents.map((ev, idx) => {
-                  const folderColor = ev.impact === 'HIGH'
-                    ? 'bg-rose-500 text-white'
-                    : ev.impact === 'MEDIUM'
-                      ? 'bg-amber-500 text-slate-950'
-                      : 'bg-yellow-300/80 text-slate-950';
-                  const st = computeRowStatus(ev.actual, ev.forecast, ev.previous);
-                  const ts = Date.parse(ev.timestampUtc || '');
-                  const isTodayPassed = !Number.isNaN(ts) && ts <= nowMs;
-                  const actualDisplay = ev.actual
-                    ? ev.actual
-                    : (isTodayPassed ? '<span class="text-amber-300 text-[10px]">Syncing Print</span>' : '<span class="text-slate-500">Upcoming</span>');
-                  return `
-                    <tr data-cal-idx="${idx}" class="cal-ev-row cursor-pointer hover:bg-slate-800/60 transition ${isTodayPassed ? 'bg-slate-900/35' : ''}">
-                      <td class="py-2 px-3 text-slate-300 whitespace-nowrap"><span class="text-white font-semibold">${ev.dayLabel}</span> • ${formatEventLocalTime(ev)}</td>
-                      <td class="py-2 px-2 font-bold text-blue-300">${ev.currency}</td>
-                      <td class="py-2 px-2 text-[10px] text-slate-400">${ev.pillar || 'MACRO'}</td>
-                      <td class="py-2 px-2"><span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold ${folderColor}">${ev.impact}</span></td>
-                      <td class="py-2 px-3 font-semibold text-white">${ev.title}</td>
-                      <td class="py-2 px-2.5 font-bold ${st === 'BEAT' ? 'text-emerald-400' : st === 'MISS' ? 'text-rose-400' : 'text-white'}">${actualDisplay}</td>
-                      <td class="py-2 px-2.5 text-slate-200">${ev.forecast || '—'}</td>
-                      <td class="py-2 px-2.5 text-slate-400">${ev.previous || '—'}</td>
-                    </tr>
-                  `;
-                }).join('') : `<tr><td colspan="8" class="py-6 text-center text-slate-400">No events in feed.json yet. Run the GitHub Actions workflow to populate TradingView releases.</td></tr>`}
-              </tbody>
-            </table>
+          <div class="w-full rounded-xl overflow-hidden border border-slate-800 bg-[#0a0f19]" style="height: 680px;">
+            <iframe
+              src="https://www.tradingview-widget.com/embed-widget/events/?locale=en#%7B%22colorTheme%22%3A%22dark%22%2C%22isTransparent%22%3Atrue%2C%22width%22%3A%22100%25%22%2C%22height%22%3A%22100%25%22%2C%22importanceFilter%22%3A%22-1%2C0%2C1%22%2C%22countryFilter%22%3A%22us%2Ceu%2Cde%2Cgb%2Cjp%2Cch%2Cau%2Cnz%2Cca%22%7D"
+              style="width: 100%; height: 100%; border: 0;"
+              title="Live G8 Economic Calendar"
+              loading="lazy">
+            </iframe>
           </div>
         </div>
       `;
-
-      document.querySelectorAll('.cal-range-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.calRange = btn.dataset.calRange;
-          renderCalendarView();
-        });
-      });
-      document.querySelectorAll('.cal-ccy-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const c = btn.dataset.calCcy;
-          state.calSelectedCcys = state.calSelectedCcys.includes(c)
-            ? state.calSelectedCcys.filter(x => x !== c)
-            : [...state.calSelectedCcys, c];
-          renderCalendarView();
-        });
-      });
-      document.querySelectorAll('.cal-pil-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.calPillarFilter = btn.dataset.calPil;
-          renderCalendarView();
-        });
-      });
-      document.querySelectorAll('.cal-imp-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.calImpacts = toggleImpactSelection(state.calImpacts, btn.dataset.calImp);
-          renderCalendarView();
-        });
-      });
-      document.getElementById('cal-imp-all')?.addEventListener('click', () => {
-        state.calImpacts = ['HIGH', 'MEDIUM', 'LOW'];
-        renderCalendarView();
-      });
-      document.getElementById('clear-cal-ccy')?.addEventListener('click', () => {
-        state.calSelectedCcys = [];
-        renderCalendarView();
-      });
-      document.querySelectorAll('.cal-ev-row').forEach(row => {
-        row.addEventListener('click', () => {
-          openCalendarEventModal(displayEvents[Number(row.dataset.calIdx)]);
-        });
-      });
     }
 
     function renderDeskView() {
