@@ -263,44 +263,6 @@ def fetch_cross_asset_regime():
         "riskSentimentScore": risk_score,
         "riskOffIntensity": risk_off_pct,
     }
-    vals = {}
-    for key, (fred_id, default_val) in series_map.items():
-        try:
-            url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={fred_id}"
-            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-            with urllib.request.urlopen(req, timeout=6) as resp:
-                lines = [ln.strip() for ln in resp.read().decode("utf-8", errors="ignore").splitlines() if ln.strip()]
-            latest = None
-            for ln in reversed(lines[1:]):
-                parts = ln.split(",")
-                if len(parts) >= 2 and parts[1] not in ("", "."):
-                    try:
-                        latest = float(parts[1])
-                        break
-                    except ValueError:
-                        continue
-            vals[key] = latest if latest is not None else default_val
-        except Exception:
-            vals[key] = default_val
-
-    vix = round(float(vals["vix"]), 2)
-    wti = round(float(vals["wtiOil"]), 2)
-    hy_bps = int(round(float(vals["hySpreadBps"]) * 100)) if vals["hySpreadBps"] < 25 else int(round(float(vals["hySpreadBps"])))
-    regime = "RISK-OFF" if vix >= 19.0 or hy_bps >= 360 else "RISK-ON"
-    risk_score = max(10, min(90, int(round(100 - (vix * 2.8)))))
-    return {
-        "regime": regime,
-        "vix": vix,
-        "vix3m": round(vix + 1.35, 2),
-        "vixTermSpread": -1.35 if regime == "RISK-OFF" else 1.15,
-        "sp500": 5892.4,
-        "sp500ChgPct": -0.64 if regime == "RISK-OFF" else 0.48,
-        "wtiOil": wti,
-        "goldSpot": 2684.5,
-        "hySpreadBps": hy_bps,
-        "riskSentimentScore": risk_score,
-        "riskOffIntensity": 100 - risk_score,
-    }
 
 
 def fetch_free_frankfurter_fx_rates():
@@ -393,7 +355,7 @@ def fetch_live_news_wire():
             with urllib.request.urlopen(req, timeout=6) as resp:
                 xml_bytes = resp.read()
             root = ET.fromstring(xml_bytes)
-            for item in root.findall(".//item")[:6]:
+            for item in root.findall(".//item"):
                 raw_title = (item.findtext("title") or "").strip()
                 if not raw_title:
                     continue
@@ -842,6 +804,20 @@ def fetch_economic_calendar_90d():
                     "lastReleaseDate": f"Next: {matching_next['dayLabel']}",
                     "nextReleaseDate": matching_next["dayLabel"],
                     "source": "TradingView Official Schedule",
+                    "history": rolling_history,
+                })
+            else:
+                scorecards[ccy].append({
+                    "pillar": pil,
+                    "impact": imp,
+                    "isMain": True,
+                    "title": c_title,
+                    "actual": matching_next.get("previous") if (matching_next and matching_next.get("previous")) else "Scheduled",
+                    "forecast": matching_next.get("forecast") if (matching_next and matching_next.get("forecast")) else "—",
+                    "previous": matching_next.get("previous") if (matching_next and matching_next.get("previous")) else "—",
+                    "lastReleaseDate": matching_next["dayLabel"] if matching_next else "Upcoming Cycle",
+                    "nextReleaseDate": matching_next["dayLabel"] if matching_next else "Upcoming Cycle",
+                    "source": "MAIN Watchlist",
                     "history": rolling_history,
                 })
 
