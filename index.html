@@ -2129,6 +2129,188 @@
       `;
     }
 
+    function renderAllG8View() {
+      const allStories = getStories();
+      const cats = ['ALL', 'CENTRAL BANKS', 'INFLATION', 'LABOR', 'GROWTH', 'GEOPOLITICS'];
+
+      const filtered = allStories.filter(s => {
+        const ccyOk = state.allG8SelectedCcys.length === 0 || state.allG8SelectedCcys.includes(s.currency);
+        const catOk = state.allG8Cat === 'ALL' || (s.category || 'CENTRAL BANKS').toUpperCase() === state.allG8Cat;
+        const impOk = state.allG8Impacts.includes((s.impact || 'HIGH').toUpperCase());
+        return ccyOk && catOk && impOk;
+      });
+
+      document.getElementById('view-allg8').innerHTML = `
+        <div class="bg-[#0e1420] border border-slate-800/90 rounded-lg p-4 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+            <div>
+              <div class="text-[11px] font-bold text-blue-400 mono">ALL G8 LIVE INSTITUTIONAL HEADLINES &amp; REPORT TAKEAWAYS</div>
+              <h2 class="text-base sm:text-lg font-bold text-white mono">CLICK ANY STORY FOR FULL SUMMARY &amp; KEY TAKEAWAYS (${filtered.length} ARTICLES)</h2>
+            </div>
+            <div class="flex flex-wrap items-center gap-1 text-[11px] mono">
+              ${G8.map(c => {
+                const act = state.allG8SelectedCcys.includes(c);
+                return `<button data-ag-ccy="${c}" class="ag-ccy-btn px-2 py-0.5 rounded border ${act ? 'bg-blue-600 text-white border-blue-400 font-bold' : 'bg-[#0a0f19] text-slate-400 border-slate-800'}">${c}</button>`;
+              }).join('')}
+              ${state.allG8SelectedCcys.length ? `<button id="ag-clear-ccy" class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">All G8</button>` : ''}
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] mono">
+            <div class="flex flex-wrap items-center gap-1">
+              <span class="text-slate-400 mr-1">Category:</span>
+              ${cats.map(cat => `
+                <button data-ag-cat="${cat}" class="ag-cat-btn px-2.5 py-0.5 rounded border ${state.allG8Cat === cat ? 'bg-emerald-600 text-white border-emerald-400 font-bold' : 'bg-[#0a0f19] text-slate-400 border-slate-800'}">${cat}</button>
+              `).join('')}
+            </div>
+            <div class="flex flex-wrap items-center gap-1">
+              <span class="text-slate-400 mr-1">Impact:</span>
+              ${['HIGH', 'MEDIUM'].map(imp => {
+                const active = state.allG8Impacts.includes(imp);
+                const btnCls = active
+                  ? (imp === 'HIGH' ? 'bg-rose-600 text-white border-rose-400' : 'bg-amber-500 text-slate-950 border-amber-300 font-bold')
+                  : 'bg-[#0a0f19] text-slate-500 border-slate-800';
+                return `<button data-ag-imp="${imp}" class="ag-imp-btn px-2.5 py-0.5 rounded border ${btnCls}">${active ? '✓ ' : ''}${imp}</button>`;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            ${filtered.length ? filtered.map((s, idx) => {
+              const isUp = (s.dir || '').toUpperCase() === 'BULLISH';
+              return `
+                <article data-story-idx="${idx}" class="ag-story-card cursor-pointer bg-[#0a0f19] border border-slate-800 hover:border-blue-500/60 rounded-xl p-4 flex flex-col justify-between gap-3 transition">
+                  <div class="space-y-2">
+                    <div class="flex items-center justify-between gap-2 text-[10px] mono">
+                      <span class="font-bold text-slate-300 uppercase truncate">${(s.source || 'MACRO WIRE').toUpperCase()} • ${s.timeAgo || 'Latest'}</span>
+                      <span class="px-2 py-0.5 rounded border font-bold shrink-0 ${biasBadge(s.dir)}">${isUp ? '↗' : '↘'} ${s.currency}</span>
+                    </div>
+                    <h3 class="text-sm font-bold text-white leading-snug">${s.title}</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed line-clamp-3">${s.summaryEn || ''}</p>
+                  </div>
+                  <div class="flex items-center justify-between pt-2 border-t border-slate-800/80 text-[10px] mono">
+                    <span class="text-slate-400">${(s.keyTakeaways || []).length} Key Takeaways</span>
+                    <span class="text-blue-400 font-bold">Read Report ↗</span>
+                  </div>
+                </article>
+              `;
+            }).join('') : `<div class="col-span-full py-8 text-center text-xs text-slate-400 mono">No stories match your current filters.</div>`}
+          </div>
+        </div>
+      `;
+
+      document.querySelectorAll('.ag-ccy-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const c = btn.dataset.agCcy;
+          state.allG8SelectedCcys = state.allG8SelectedCcys.includes(c)
+            ? state.allG8SelectedCcys.filter(x => x !== c)
+            : [...state.allG8SelectedCcys, c];
+          renderAllG8View();
+        });
+      });
+      document.getElementById('ag-clear-ccy')?.addEventListener('click', () => {
+        state.allG8SelectedCcys = [];
+        renderAllG8View();
+      });
+      document.querySelectorAll('.ag-cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.allG8Cat = btn.dataset.agCat;
+          renderAllG8View();
+        });
+      });
+      document.querySelectorAll('.ag-imp-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.allG8Impacts = toggleImpactSelection(state.allG8Impacts, btn.dataset.agImp);
+          renderAllG8View();
+        });
+      });
+      document.querySelectorAll('.ag-story-card').forEach(card => {
+        card.addEventListener('click', () => {
+          openStoryModal(filtered[Number(card.dataset.storyIdx)]);
+        });
+      });
+    }
+
+    function renderRiskView() {
+      const ca = getCrossAsset();
+      const isRiskOff = ca.regime === 'RISK-OFF';
+      const winners = isRiskOff ? ['USD', 'CHF'] : ['AUD', 'GBP', 'CAD', 'NZD'];
+      const losers = isRiskOff ? ['AUD', 'NZD', 'EUR'] : ['JPY', 'CHF'];
+
+      document.getElementById('view-risk').innerHTML = `
+        <div class="bg-[#0e1420] border border-slate-800/90 rounded-lg p-5 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
+            <div>
+              <div class="text-[11px] font-bold text-blue-400 mono">CROSS-ASSET MACRO RISK REGIME ENGINE</div>
+              <h2 class="text-lg sm:text-xl font-bold text-white mono">LIVE REGIME: <span class="${isRiskOff ? 'text-rose-400' : 'text-emerald-400'}">${ca.regime}</span> (SCORE ${ca.riskSentimentScore}/100)</h2>
+            </div>
+            <span class="px-3 py-1 rounded border text-xs font-bold mono ${isRiskOff ? 'bg-rose-500/15 text-rose-400 border-rose-500/40' : 'bg-emerald-500/15 text-emerald-400 border-emerald-500/40'}">
+              VIX ${ca.vix.toFixed(2)} • HY SPREAD ${ca.hySpreadBps} BPS
+            </span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mono">
+            <div class="bg-[#0a0f19] border border-slate-800 rounded-xl p-3">
+              <div class="text-[10px] text-slate-400">CBOE VIX</div>
+              <div class="text-base font-extrabold ${ca.vix >= 19 ? 'text-rose-400' : 'text-emerald-400'}">${ca.vix.toFixed(2)}</div>
+              <div class="text-[10px] text-slate-500">Threshold: 19.0</div>
+            </div>
+            <div class="bg-[#0a0f19] border border-slate-800 rounded-xl p-3">
+              <div class="text-[10px] text-slate-400">VIX 3M / SPREAD</div>
+              <div class="text-base font-extrabold text-white">${ca.vix3m.toFixed(2)}</div>
+              <div class="text-[10px] ${ca.vixTermSpread < 0 ? 'text-rose-400' : 'text-emerald-400'}">${ca.vixTermSpread.toFixed(2)} spread</div>
+            </div>
+            <div class="bg-[#0a0f19] border border-slate-800 rounded-xl p-3">
+              <div class="text-[10px] text-slate-400">US HY SPREAD</div>
+              <div class="text-base font-extrabold ${ca.hySpreadBps >= 360 ? 'text-rose-400' : 'text-amber-300'}">${ca.hySpreadBps} bps</div>
+              <div class="text-[10px] text-slate-500">Stress Line: 360 bps</div>
+            </div>
+            <div class="bg-[#0a0f19] border border-slate-800 rounded-xl p-3">
+              <div class="text-[10px] text-slate-400">WTI CRUDE OIL</div>
+              <div class="text-base font-extrabold text-white">$${ca.wtiOil.toFixed(2)}</div>
+              <div class="text-[10px] text-slate-500">Energy Terms-of-Trade</div>
+            </div>
+            <div class="bg-[#0a0f19] border border-slate-800 rounded-xl p-3">
+              <div class="text-[10px] text-slate-400">GOLD SPOT</div>
+              <div class="text-base font-extrabold text-amber-300">$${ca.goldSpot.toFixed(1)}</div>
+              <div class="text-[10px] text-slate-500">Safe-Haven Demand</div>
+            </div>
+            <div class="bg-[#0a0f19] border border-slate-800 rounded-xl p-3">
+              <div class="text-[10px] text-slate-400">RISK-OFF INTENSITY</div>
+              <div class="text-base font-extrabold ${ca.riskOffIntensity >= 55 ? 'text-rose-400' : 'text-emerald-400'}">${ca.riskOffIntensity}%</div>
+              <div class="text-[10px] text-slate-500">Sentiment: ${ca.riskSentimentScore}/100</div>
+            </div>
+          </div>
+
+          <div class="bg-[#0a0f19] border border-blue-500/30 rounded-xl p-4 space-y-2.5 text-xs sm:text-sm text-slate-200 leading-relaxed">
+            <div class="text-[10px] font-bold text-blue-400 mono">WHY WE ARE IN ${ca.regime} RIGHT NOW</div>
+            <p>
+              ${isRiskOff
+                ? `The terminal flags <strong class="text-rose-400">RISK-OFF</strong> because CBOE VIX (${ca.vix.toFixed(2)}) is trading at or above the 19.0 institutional volatility threshold and/or US High-Yield credit spreads (${ca.hySpreadBps} bps) indicate heightened defensive hedging demand. Under these conditions, global institutional capital systematically rotates out of high-beta, cyclical currencies and into deep safe-haven liquidity (<strong class="text-emerald-400">USD &amp; CHF</strong>).`
+                : `The terminal flags <strong class="text-emerald-400">RISK-ON</strong> because CBOE VIX (${ca.vix.toFixed(2)}) remains below 19.0 and US High-Yield credit spreads (${ca.hySpreadBps} bps) are compressed. In calm volatility regimes, institutional carry desks borrow low-yielding funding currencies (<strong class="text-rose-400">JPY, CHF</strong>) to allocate into higher-yielding pro-cyclical peers (<strong class="text-emerald-400">AUD, GBP, CAD, NZD</strong>).`}
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+            <div class="bg-[#0a0f19] border border-emerald-500/30 rounded-xl p-4 space-y-2">
+              <div class="text-[10px] font-bold text-emerald-400 mono">G8 CURRENCY WINNERS IN ${ca.regime}</div>
+              <div class="flex flex-wrap gap-2">
+                ${winners.map(c => `<span class="px-2.5 py-1 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/40 font-bold mono">↗ ${c} (${getProfile(c).score}/100)</span>`).join('')}
+              </div>
+              <p class="text-slate-300 leading-relaxed pt-1">${isRiskOff ? 'Safe-haven liquidity, reserve-currency funding demand, and strong current account surpluses insulate USD and CHF during elevated equity volatility.' : 'Higher nominal carry and commodity terms-of-trade attract inflows when equity volatility remains subdued.'}</p>
+            </div>
+            <div class="bg-[#0a0f19] border border-rose-500/30 rounded-xl p-4 space-y-2">
+              <div class="text-[10px] font-bold text-rose-400 mono">G8 CURRENCY LOSERS IN ${ca.regime}</div>
+              <div class="flex flex-wrap gap-2">
+                ${losers.map(c => `<span class="px-2.5 py-1 rounded bg-rose-500/15 text-rose-400 border border-rose-500/40 font-bold mono">↘ ${c} (${getProfile(c).score}/100)</span>`).join('')}
+              </div>
+              <p class="text-slate-300 leading-relaxed pt-1">${isRiskOff ? 'High-beta commodity currencies (AUD, NZD) and energy-importing EUR absorb portfolio outflows whenever VIX holds above 19.0.' : 'Low-yielding funding currencies (JPY, CHF) face steady carry-trade outflows during calm Risk-On markets.'}</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
     function renderTradeView() {
       const pairs = STANDARD_G8_PAIRS.map(([b, q]) => {
         const bp = getProfile(b);
