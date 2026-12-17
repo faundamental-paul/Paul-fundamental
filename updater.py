@@ -646,11 +646,11 @@ def _is_main_indicator(ccy, title):
 
 
 def fetch_economic_calendar_90d(existing_scorecards=None):
-    """Fetches real-time Actual, Forecast & Previous macro releases from EODHD Economic Events API (primary) + TradingView fallback + FRED 10-print official series + persistent feed.json memory."""
+    """Fetches real-time Actual, Forecast & Previous macro releases from EODHD Economic Events API (primary, 365d lookback so every tile shows its latest real print) + TradingView fallback + FRED 10-print official series + persistent feed.json memory."""
     now_utc = datetime.now(timezone.utc)
-    start_dt = (now_utc - timedelta(days=100)).strftime("%Y-%m-%dT00:00:00.000Z")
+    start_dt = (now_utc - timedelta(days=365)).strftime("%Y-%m-%dT00:00:00.000Z")
     end_dt = (now_utc + timedelta(days=35)).strftime("%Y-%m-%dT23:59:59.000Z")
-    start_ymd = (now_utc - timedelta(days=100)).strftime("%Y-%m-%d")
+    start_ymd = (now_utc - timedelta(days=365)).strftime("%Y-%m-%d")
     end_ymd = (now_utc + timedelta(days=35)).strftime("%Y-%m-%d")
 
     country_to_ccy = {
