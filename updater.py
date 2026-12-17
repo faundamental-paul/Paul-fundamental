@@ -405,7 +405,7 @@ def fetch_live_news_wire():
                 if extracted_snippets:
                     summary_en = (
                         f"{clean_title}. "
-                        f"{' '.join(extracted_snippets[:8])} "
+                        f"{' '.join(extracted_snippets[:12])} "
                         f"Institutional macro desks are translating these developments directly into {ccy} policy rate expectations, front-end sovereign bond yields, and cross-currency capital allocation."
                     )
                 elif plain_desc and plain_desc.lower() not in clean_title.lower():
@@ -420,8 +420,9 @@ def fetch_live_news_wire():
                     )
 
                 takeaways = []
-                for snip in extracted_snippets[:8]:
-                    takeaways.append(snip)
+                for snip in extracted_snippets:
+                    if snip not in takeaways:
+                        takeaways.append(snip)
                 if not takeaways and plain_desc and plain_desc.lower() != clean_title.lower():
                     takeaways.append(plain_desc)
                 if not takeaways:
@@ -440,7 +441,7 @@ def fetch_live_news_wire():
                     "publishedAt": iso_pub,
                     "currencyImpacts": [{"code": ccy, "dir": direction}],
                     "summaryEn": summary_en,
-                    "keyTakeaways": takeaways[:9],
+                    "keyTakeaways": takeaways,
                     "fullArticleText": " | ".join(extracted_snippets) if extracted_snippets else plain_desc,
                     "url": link,
                 })
@@ -730,17 +731,31 @@ def fetch_economic_calendar_90d():
                     return "non farm" in cand_low or "nonfarm" in cand_low
                 if "initial jobless" in c_low:
                     return "initial jobless" in cand_low
+                if "kof" in c_low:
+                    return "kof" in cand_low
+                if "manufacturing pmi" in c_low:
+                    return "manufacturing pmi" in cand_low
+                if "services pmi" in c_low:
+                    return "services pmi" in cand_low
                 if "cpi" in c_low and "mom" in c_low:
-                    return "cpi" in cand_low and "mom" in cand_low
+                    is_core_want = "core" in c_low
+                    is_core_cand = "core" in cand_low
+                    return ("cpi" in cand_low or "inflation rate" in cand_low or "hicp" in cand_low) and "mom" in cand_low and (is_core_want == is_core_cand)
                 if "cpi" in c_low and "yoy" in c_low:
-                    return "cpi" in cand_low and "yoy" in cand_low
+                    is_core_want = "core" in c_low
+                    is_core_cand = "core" in cand_low
+                    return ("cpi" in cand_low or "inflation rate" in cand_low or "hicp" in cand_low) and "yoy" in cand_low and (is_core_want == is_core_cand)
+                if "services cpi" in c_low:
+                    return "services" in cand_low and ("cpi" in cand_low or "inflation" in cand_low)
                 if "pce" in c_low and "mom" in c_low:
                     return "pce" in cand_low and "mom" in cand_low
                 if "pce" in c_low and "yoy" in c_low:
                     return "pce" in cand_low and "yoy" in cand_low
                 if "gdp" in c_low and "qoq" in c_low:
-                    return "gdp" in cand_low and "qoq" in cand_low
-                c_tokens = [w for w in re.split(r"[^a-z0-9]+", c_low) if len(w) >= 3 and w not in ("mom", "yoy", "qoq", "index", "rate", "flash", "final", "advance", "preliminary")]
+                    return "gdp" in cand_low and ("qoq" in cand_low or "growth rate" in cand_low)
+                if "gdp" in c_low and "yoy" in c_low:
+                    return "gdp" in cand_low and "yoy" in cand_low
+                c_tokens = [w for w in re.split(r"[^a-z0-9]+", c_low) if len(w) >= 3 and w not in ("mom", "yoy", "qoq", "index", "rate", "flash", "final", "advance", "preliminary", "global", "cips")]
                 hits = sum(1 for tok in c_tokens if tok in cand_low)
                 return hits >= min(2, max(1, len(c_tokens)))
 
@@ -812,12 +827,12 @@ def fetch_economic_calendar_90d():
                     "impact": imp,
                     "isMain": True,
                     "title": c_title,
-                    "actual": matching_next.get("previous") if (matching_next and matching_next.get("previous")) else "Scheduled",
+                    "actual": matching_next.get("previous") if (matching_next and matching_next.get("previous")) else "—",
                     "forecast": matching_next.get("forecast") if (matching_next and matching_next.get("forecast")) else "—",
                     "previous": matching_next.get("previous") if (matching_next and matching_next.get("previous")) else "—",
-                    "lastReleaseDate": matching_next["dayLabel"] if matching_next else "Upcoming Cycle",
+                    "lastReleaseDate": matching_next["dayLabel"] if matching_next else "Official Pending",
                     "nextReleaseDate": matching_next["dayLabel"] if matching_next else "Upcoming Cycle",
-                    "source": "MAIN Watchlist",
+                    "source": "TradingView / Official Watchlist",
                     "history": rolling_history,
                 })
 
