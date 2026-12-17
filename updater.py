@@ -548,7 +548,7 @@ def fetch_fred_official_macro_series():
         "NZD": [
             {"id": "NZLCPIALLQINMEI", "title": "New Zealand Quarterly CPI QoQ", "pillar": "INFLATION", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
             {"id": "NZLCPIALLQINMEI", "title": "New Zealand Quarterly CPI YoY", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy_q", "unit": "%", "isMain": True},
-            {"id": "LRUNTTTTNZM156S", "title": "New Zealand Unemployment Rate", "pillar": "LABOR", "impact": "HIGH", "mode": "raw", "unit": "%", "isMain": True},
+            {"id": "LRUNTTTTNZQ156S", "title": "New Zealand Unemployment Rate", "pillar": "LABOR", "impact": "HIGH", "mode": "raw", "unit": "%", "isMain": True},
             {"id": "NAEXKP01NZQ189S", "title": "New Zealand Quarterly GDP QoQ", "pillar": "GROWTH", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
             {"id": "NAEXKP01NZQ189S", "title": "New Zealand Quarterly GDP YoY", "pillar": "GROWTH", "impact": "HIGH", "mode": "yoy_q", "unit": "%", "isMain": True},
             {"id": "IRSTCB01NZM156N", "title": "RBNZ Official Cash Rate (OCR) Decision", "pillar": "CENTRAL BANK", "impact": "HIGH", "mode": "raw", "unit": "%", "isMain": True},
@@ -558,7 +558,7 @@ def fetch_fred_official_macro_series():
             {"id": "CANCPIALLMINMEI", "title": "Canadian Headline CPI YoY", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy", "unit": "%", "isMain": True},
             {"id": "LRUNTTTTCAM156S", "title": "Canadian Unemployment Rate", "pillar": "LABOR", "impact": "HIGH", "mode": "raw", "unit": "%", "isMain": True},
             {"id": "NAEXKP01CAQ189S", "title": "Canadian Quarterly GDP QoQ", "pillar": "GROWTH", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
-            {"id": "CANRSL", "title": "Canada Retail Sales MoM", "pillar": "GROWTH", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
+            {"id": "CANSLRTTO02MLM", "title": "Canada Retail Sales MoM", "pillar": "GROWTH", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
             {"id": "IRSTCB01CAM156N", "title": "Bank of Canada Overnight Rate Decision", "pillar": "CENTRAL BANK", "impact": "HIGH", "mode": "raw", "unit": "%", "isMain": True},
         ],
     }
@@ -581,12 +581,14 @@ def fetch_fred_official_macro_series():
                         pts.append((parts[0], float(parts[1])))
                     except ValueError:
                         pass
-            if len(pts) < 14:
+            if len(pts) < 5:
+                print(f"[FRED SKIP] {ccy} {spec['title']} ({spec['id']}): only {len(pts)} pts")
                 return None
             vals = []
             mode = spec["mode"]
             unit = spec["unit"]
-            for idx in range(12, len(pts)):
+            start_idx = 4 if mode == "yoy_q" else (1 if mode in ("raw", "diff", "mom") else 12)
+            for idx in range(min(start_idx, len(pts) - 1), len(pts)):
                 d_str, cur_v = pts[idx]
                 if mode == "raw":
                     v = cur_v
@@ -596,10 +598,10 @@ def fetch_fred_official_macro_series():
                     prev_v = pts[idx - 1][1]
                     v = ((cur_v - prev_v) / prev_v) * 100.0 if prev_v else 0.0
                 elif mode == "yoy_q":
-                    base_v = pts[idx - 4][1]
+                    base_v = pts[idx - 4][1] if idx >= 4 else pts[0][1]
                     v = ((cur_v - base_v) / base_v) * 100.0 if base_v else 0.0
                 else:
-                    base_v = pts[idx - 12][1]
+                    base_v = pts[idx - 12][1] if idx >= 12 else pts[0][1]
                     v = ((cur_v - base_v) / base_v) * 100.0 if base_v else 0.0
                 fmt = f"{v:+.0f}{unit}" if mode == "diff" else f"{v:.2f}{unit}"
                 vals.append((d_str, fmt))
@@ -612,6 +614,7 @@ def fetch_fred_official_macro_series():
                 hd, ha = vals[h_idx]
                 hp = vals[h_idx - 1][1] if h_idx > 0 else "—"
                 hist.append({"date": hd, "actual": ha, "forecast": "Official", "previous": hp})
+            print(f"[FRED OK] {ccy} {spec['title']} ({spec['id']}) = {latest_actual} ({latest_date})")
             return (ccy, {
                 "pillar": spec["pillar"],
                 "impact": spec["impact"],
@@ -624,7 +627,8 @@ def fetch_fred_official_macro_series():
                 "source": f"FRED Official ({spec['id']})",
                 "history": hist[:10],
             })
-        except Exception:
+        except Exception as err:
+            print(f"[FRED FAIL] {ccy} {spec['title']} ({spec['id']}): {err}")
             return None
 
     with ThreadPoolExecutor(max_workers=10) as ex:
