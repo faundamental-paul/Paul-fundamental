@@ -269,19 +269,39 @@ def fetch_free_frankfurter_fx_rates():
 
 
 def fetch_live_news_wire():
-    """Fetches real-time G8 central bank & macro headlines from Google News RSS in parallel and extracts rich factual article summaries + comprehensive key takeaways."""
-    queries = {
-        "USD": "Federal Reserve FOMC interest rates inflation USD",
-        "EUR": "ECB European Central Bank Lagarde Eurozone inflation EUR",
-        "GBP": "Bank of England BoE Bailey UK inflation GBP",
-        "JPY": "Bank of Japan BoJ Ueda Yen interest rates JPY",
-        "CHF": "Swiss National Bank SNB Schlegel Swiss Franc CHF",
-        "AUD": "Reserve Bank of Australia RBA Bullock Australian Dollar AUD",
-        "NZD": "Reserve Bank of New Zealand RBNZ OCR NZD",
-        "CAD": "Bank of Canada BoC Macklem Canadian Dollar CAD",
-    }
+    """Fetches fresh (<= 5 days) G8 headlines across Central Banks, Policy Statements, Inflation, Labor, Growth & Geopolitics from Google News RSS (incl. Reuters/Bloomberg)."""
+    now_utc = datetime.now(timezone.utc)
+    cutoff_dt = now_utc - timedelta(days=5)
 
-    def _fetch_one_rss(ccy, q):
+    queries = [
+        ("USD", "CENTRAL BANKS", "Federal Reserve FOMC policy statement rate decision Powell Warsh USD when:5d"),
+        ("USD", "INFLATION", "US CPI PCE PPI inflation Reuters Bloomberg USD when:5d"),
+        ("USD", "LABOR", "US Nonfarm Payrolls NFP unemployment jobs report USD when:5d"),
+        ("USD", "GEOPOLITICS", "US tariffs trade war geopolitics oil dollar FX when:5d"),
+        ("EUR", "CENTRAL BANKS", "ECB European Central Bank Lagarde policy statement EUR when:5d"),
+        ("EUR", "INFLATION", "Eurozone HICP CPI inflation Germany PMI EUR when:5d"),
+        ("GBP", "CENTRAL BANKS", "Bank of England BoE Bailey MPC UK inflation GBP when:5d"),
+        ("JPY", "CENTRAL BANKS", "Bank of Japan BoJ Ueda Yen interest rates intervention JPY when:5d"),
+        ("CHF", "CENTRAL BANKS", "Swiss National Bank SNB Schlegel Swiss Franc CHF when:5d"),
+        ("AUD", "CENTRAL BANKS", "Reserve Bank of Australia RBA Bullock inflation AUD when:5d"),
+        ("NZD", "CENTRAL BANKS", "Reserve Bank of New Zealand RBNZ OCR NZD when:5d"),
+        ("CAD", "CENTRAL BANKS", "Bank of Canada BoC Macklem oil CPI CAD when:5d"),
+        ("USD", "GEOPOLITICS", "forex geopolitics Middle East oil gold Bloomberg Reuters when:5d"),
+    ]
+
+    def _detect_category(title_text, default_cat):
+        t = title_text.lower()
+        if any(k in t for k in ("war", "tariff", "sanction", "geopolitic", "missile", "oil", "opec", "middle east", "iran", "ukraine", "china trade", "shipping", "red sea")):
+            return "GEOPOLITICS"
+        if any(k in t for k in ("cpi", "pce", "ppi", "inflation", "prices", "disinflation", "hicp")):
+            return "INFLATION"
+        if any(k in t for k in ("payroll", "nfp", "unemployment", "jobs", "employment", "wage", "earnings", "jolts", "claims", "labor", "labour")):
+            return "LABOR"
+        if any(k in t for k in ("gdp", "pmi", "retail sales", "ism", "ifo", "zew", "growth", "recession", "economy", "manufacturing", "services")):
+            return "GROWTH"
+        return default_cat or "CENTRAL BANKS"
+
+    def _fetch_one_rss(ccy, default_cat, q):
         items_out = []
         try:
             rss_url = f"https://news.google.com/rss/search?q={urllib.parse.quote(q)}&hl=en-US&gl=US&ceid=US:en"
@@ -289,13 +309,24 @@ def fetch_live_news_wire():
             with urllib.request.urlopen(req, timeout=6) as resp:
                 xml_bytes = resp.read()
             root = ET.fromstring(xml_bytes)
-            for item in root.findall(".//item")[:5]:
+            for item in root.findall(".//item")[:8]:
                 raw_title = (item.findtext("title") or "").strip()
                 if not raw_title:
                     continue
+                pub_date_raw = (item.findtext("pubDate") or "").strip()
+                pub_dt = None
+                if pub_date_raw:
+                    try:
+                        from email.utils import parsedate_to_datetime
+                        pub_dt = parsedate_to_datetime(pub_date_raw).astimezone(timezone.utc)
+                    except Exception:
+                        pub_dt = None
+                # Strictly drop articles older than 5 days
+                if pub_dt is not None and pub_dt < cutoff_dt:
+                    continue
+
                 clean_title = re.sub(r"\s+-\s+[^-]+$", "", raw_title).strip() or raw_title
                 link = (item.findtext("link") or "").strip()
-                pub_date = (item.findtext("pubDate") or "").strip()
                 source_el = item.find("source")
                 source_name = (source_el.text if source_el is not None and source_el.text else "News Wire").strip()
                 raw_desc = html.unescape((item.findtext("description") or "").strip())
@@ -314,6 +345,8 @@ def fetch_live_news_wire():
                 t_low = clean_title.lower()
                 is_bearish = any(w in t_low for w in ("cut", "dovish", "slump", "drop", "fall", "weak", "contraction", "slowdown", "recession", "disinflation", "miss", "pause"))
                 direction = "BEARISH" if is_bearish else "BULLISH"
+                category = _detect_category(clean_title, default_cat)
+                iso_pub = pub_dt.strftime("%Y-%m-%dT%H:%M:%SZ") if pub_dt else now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
 
                 if extracted_snippets:
                     summary_en = (
@@ -328,7 +361,7 @@ def fetch_live_news_wire():
                     )
                 else:
                     summary_en = (
-                        f"{clean_title} — published by {source_name} ({pub_date or 'latest wire'}). "
+                        f"{clean_title} — published by {source_name}. "
                         f"This report directly informs {ccy} central bank policy expectations, sovereign yield pricing, and institutional sentiment across major G8 currency pairs."
                     )
 
@@ -346,11 +379,11 @@ def fetch_live_news_wire():
                 items_out.append({
                     "title": clean_title,
                     "source": source_name,
-                    "category": "CENTRAL BANKS",
+                    "category": category,
                     "currency": ccy,
                     "dir": direction,
-                    "impact": "HIGH",
-                    "publishedAt": pub_date,
+                    "impact": "HIGH" if any(k in t_low for k in ("rate", "fomc", "ecb", "boe", "boj", "snb", "rba", "rbnz", "boc", "cpi", "pce", "nfp", "payroll", "gdp", "war", "tariff", "oil")) else "MEDIUM",
+                    "publishedAt": iso_pub,
                     "currencyImpacts": [{"code": ccy, "dir": direction}],
                     "summaryEn": summary_en,
                     "keyTakeaways": takeaways[:9],
@@ -363,14 +396,16 @@ def fetch_live_news_wire():
 
     stories = []
     seen_titles = set()
-    with ThreadPoolExecutor(max_workers=8) as ex:
-        futures = [ex.submit(_fetch_one_rss, ccy, q) for ccy, q in queries.items()]
+    with ThreadPoolExecutor(max_workers=10) as ex:
+        futures = [ex.submit(_fetch_one_rss, ccy, cat, q) for ccy, cat, q in queries]
         for fut in as_completed(futures):
             for st in fut.result():
                 if st["title"] not in seen_titles:
                     seen_titles.add(st["title"])
                     stories.append(st)
-    print(f"[OK] Live G8 news wire synced: {len(stories)} rich article summaries.")
+
+    stories.sort(key=lambda x: x.get("publishedAt", ""), reverse=True)
+    print(f"[OK] Live G8 fresh news wire (<=5d) synced: {len(stories)} categorized articles.")
     return stories
 
 
