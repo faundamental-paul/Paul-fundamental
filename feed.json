@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-17T12:38:04Z",
-  "lastAiSearchAt": "2026-12-17T12:38:04Z",
+  "updatedAt": "2026-12-17T12:46:43Z",
+  "lastAiSearchAt": "2026-12-17T12:46:43Z",
   "crossAsset": {
     "regime": "RISK-OFF",
     "vix": 20.4,
@@ -149,8 +149,8 @@
         "laborAndMacroReleases": 15,
         "cftcInstitutionalFlows": 50,
         "reerAndRiskRegime": 68,
-        "beatsCount": 1,
-        "missesCount": 9
+        "beatsCount": 4,
+        "missesCount": 13
       },
       "nextMeeting": "January 27, 2027",
       "ois12mOutlook": "The OIS market is pricing a strictly hawkish trajectory over the next 12 months as the 'Warsh Fed' prioritizes price stability over slowing labor indicators. Markets have fully baked in 50 basis points of cumulative hikes by July 2027 to combat the resurgence in import-led inflation. The overnight index swap curve shows a terminal rate expectation of 6.25% by late 2027, a significant upward shift from the previous quarter's expectations. Traders are currently assigning a 65% probability to a 25bps hike at the January meeting, followed by a sustained hold to gauge the impact of higher yields on the real economy.",
@@ -291,7 +291,7 @@
     },
     "EUR": {
       "bank": "European Central Bank (ECB)",
-      "score": 37,
+      "score": 35,
       "bias": "BEARISH",
       "stance": "Dovish Easing",
       "policy": 3.25,
@@ -303,14 +303,14 @@
       "reerDeviationPct": -0.5,
       "conviction": "Moderate Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 33,
+        "centralBankPolicy": 31,
         "yieldsAndCarry": 27,
-        "inflationDynamics": 35,
-        "laborAndMacroReleases": 85,
+        "inflationDynamics": 33,
+        "laborAndMacroReleases": 75,
         "cftcInstitutionalFlows": 50,
         "reerAndRiskRegime": 26,
-        "beatsCount": 13,
-        "missesCount": 3
+        "beatsCount": 11,
+        "missesCount": 6
       },
       "nextMeeting": "2027-01-21",
       "ois12mOutlook": "The OIS market is pricing in a cautious easing cycle with approximately 75 to 100 basis points of cumulative cuts over the next 12 months. Short-term pricing reflects a high probability of a hold in January followed by a 25bps cut in March as growth concerns outweigh the recent inflation stickiness. The curve suggests the ECB will prioritize stabilizing the economy as PMIs remain in contractionary territory. By late 2027, markets expect the terminal rate to settle near 2.25% if the current slowdown persists. Overall sentiment remains cautious with a dovish tilt in the medium term despite the headline CPI overshoot.",
@@ -619,7 +619,7 @@
     },
     "JPY": {
       "bank": "Bank of Japan (BoJ)",
-      "score": 29,
+      "score": 30,
       "bias": "BEARISH",
       "stance": "Ultra-Gradual",
       "policy": 0.5,
@@ -631,13 +631,13 @@
       "reerDeviationPct": -11.4,
       "conviction": "Low Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 35,
+        "centralBankPolicy": 36,
         "yieldsAndCarry": 33,
-        "inflationDynamics": 27,
-        "laborAndMacroReleases": 40,
+        "inflationDynamics": 28,
+        "laborAndMacroReleases": 45,
         "cftcInstitutionalFlows": 50,
         "reerAndRiskRegime": 44,
-        "beatsCount": 0,
+        "beatsCount": 1,
         "missesCount": 2
       },
       "nextMeeting": "January 22, 2027",
@@ -779,7 +779,7 @@
     },
     "CHF": {
       "bank": "Swiss National Bank (SNB)",
-      "score": 84,
+      "score": 85,
       "bias": "BULLISH",
       "stance": "Defensive Floor",
       "policy": 0.0,
@@ -791,13 +791,13 @@
       "reerDeviationPct": 1.8,
       "conviction": "Low Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 88,
+        "centralBankPolicy": 89,
         "yieldsAndCarry": 32,
-        "inflationDynamics": 82,
-        "laborAndMacroReleases": 85,
+        "inflationDynamics": 83,
+        "laborAndMacroReleases": 75,
         "cftcInstitutionalFlows": 50,
         "reerAndRiskRegime": 68,
-        "beatsCount": 7,
+        "beatsCount": 5,
         "missesCount": 0
       },
       "nextMeeting": "March 18, 2027",
@@ -939,7 +939,7 @@
     },
     "AUD": {
       "bank": "Reserve Bank of Australia (RBA)",
-      "score": 57,
+      "score": 53,
       "bias": "NEUTRAL",
       "stance": "Cautious Hold",
       "policy": 4.6,
@@ -951,14 +951,14 @@
       "reerDeviationPct": -0.8,
       "conviction": "Moderate Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 61,
+        "centralBankPolicy": 57,
         "yieldsAndCarry": 70,
-        "inflationDynamics": 55,
-        "laborAndMacroReleases": 85,
+        "inflationDynamics": 51,
+        "laborAndMacroReleases": 65,
         "cftcInstitutionalFlows": 50,
         "reerAndRiskRegime": 32,
-        "beatsCount": 13,
-        "missesCount": 2
+        "beatsCount": 9,
+        "missesCount": 6
       },
       "nextMeeting": "February 2, 2027",
       "ois12mOutlook": "The 12-month OIS outlook for the AUD reflects a market in transition, shifting from a 'higher for longer' regime toward a defensive easing cycle starting in mid-2027. Currently, the curve prices in approximately -50 basis points of cumulative cuts over the next year, though the front end remains remarkably stubborn due to the 5.3% inflation expectations print. Markets expect the RBA to maintain the 4.60% cash rate through the first quarter of 2027 to ensure price stability before the deteriorating labor market forces a pivot. By December 2027, the terminal rate is expected to sit near 4.10% as the RBA aligns with the global easing trend led by Kevin Warsh’s Federal Reserve. The path remains volatile, with traders closely monitoring if the current economic contraction in services leads to a faster-than-anticipated easing cycle.",
@@ -1093,7 +1093,7 @@
     },
     "NZD": {
       "bank": "Reserve Bank of New Zealand (RBNZ)",
-      "score": 33,
+      "score": 30,
       "bias": "BEARISH",
       "stance": "Dovish Easing",
       "policy": 3.0,
@@ -1105,14 +1105,14 @@
       "reerDeviationPct": -3.5,
       "conviction": "Low Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 39,
+        "centralBankPolicy": 36,
         "yieldsAndCarry": 65,
-        "inflationDynamics": 31,
-        "laborAndMacroReleases": 30,
+        "inflationDynamics": 28,
+        "laborAndMacroReleases": 15,
         "cftcInstitutionalFlows": 50,
         "reerAndRiskRegime": 32,
-        "beatsCount": 6,
-        "missesCount": 10
+        "beatsCount": 4,
+        "missesCount": 12
       },
       "thesisHeadline": "RBNZ Delivers Hawkish 25bps Hike to 3.0% Amidst Persistent Non-Tradable Inflation, Countering Deteriorating Labor Market Conditions and Global Risk-Off Headwinds.",
       "thesisSummary": "The Reserve Bank of New Zealand (RBNZ) has pivoted toward a more aggressive stance in its December 2026 Monetary Policy Statement, raising the Official Cash Rate (OCR) by 25 basis points to 3.0% and signaling a steeper terminal rate than previously projected. This hawkish shift is primarily driven by the persistence of non-tradable inflation and a desire to anchor long-term inflation expectations, which remain uncomfortably above the 2% midpoint of the target range. Despite the fundamental score of 37/100 suggesting underlying macro fragility, the RBNZ's reaction function is currently dominated by the 'inflation first' mandate, even as the economy faces a cooling labor market. The central bank's updated dot plot suggests that the tightening cycle is not yet complete, with at least two more hikes priced into the 2027 forecast to ensure CPI returns to the target band by the end of the next fiscal year.\n\nFrom a yield perspective, the New Zealand 10Y sovereign yield at 4.55% offers a significant nominal carry advantage over several G8 peers, yet the real 10Y yield of 0.85% reflects the erosion caused by the 3.7% CPI print. The spread between NZD and AUD yields has widened, supporting the 'NZD outperforming Australia' narrative as the RBA remains more cautious regarding its own domestic growth slowdown. However, the transmission of these higher yields into the currency is being partially neutralized by the global 'Risk-Off' regime, characterized by a VIX of 20.4 and widening US High Yield spreads. Institutional desks are closely monitoring the 10Y yield's ability to maintain its premium; any compression in the NZ-US spread would likely trigger a sharp liquidation of NZD longs given the current fundamental score.\n\nInflation dynamics in New Zealand are currently bifurcated, with tradable inflation softening due to global supply chain normalization, while non-tradable components—specifically housing-related costs and insurance premiums—remain stubbornly high. The labor market is showing clear signs of slack, with the unemployment rate climbing to 5.7%, a level that historically would have prompted a more dovish RBNZ stance. However, the Labor Cost Index (LCI) continues to reflect wage pass-through from previous high-inflation periods, creating a 'wage-price' feedback loop that the RBNZ is desperate to break. This divergence between a weakening real economy and sticky price pressures creates a stagflationary backdrop that complicates the RBNZ's dual mandate, forcing them to prioritize price stability at the expense of short-term employment outcomes.\n\nGeopolitically, New Zealand remains sensitive to the cooling of Chinese demand for soft commodities, though the current WTI oil price of $79.85 provides a moderate terms-of-trade headwind for the energy-importing nation. CFTC positioning data indicates that institutional investors were caught short going into the December meeting, leading to a tactical short-covering rally as the RBNZ exceeded the more dovish market expectations. The global risk regime, however, remains the primary 'beta' driver for NZD; with the VIX above 20, the currency's sensitivity to equity market volatility and credit spread widening remains extreme. Until the global macro environment shifts toward a 'Risk-On' footing, the NZD's upside from RBNZ hawkishness will likely be capped by institutional hedging and a preference for safe-haven assets like the USD and JPY.",
@@ -1183,7 +1183,7 @@
     },
     "CAD": {
       "bank": "Bank of Canada (BoC)",
-      "score": 49,
+      "score": 58,
       "bias": "NEUTRAL",
       "stance": "Neutral Hold",
       "policy": 4.25,
@@ -1195,14 +1195,14 @@
       "reerDeviationPct": -3.2,
       "conviction": "Moderate Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 48,
+        "centralBankPolicy": 57,
         "yieldsAndCarry": 77,
-        "inflationDynamics": 47,
-        "laborAndMacroReleases": 25,
+        "inflationDynamics": 56,
+        "laborAndMacroReleases": 55,
         "cftcInstitutionalFlows": 50,
         "reerAndRiskRegime": 62,
-        "beatsCount": 1,
-        "missesCount": 6
+        "beatsCount": 5,
+        "missesCount": 4
       },
       "nextMeeting": "January 20, 2027",
       "ois12mOutlook": "Markets are currently pricing a hawkish trajectory for the Bank of Canada with a cumulative 50 basis points of tightening expected over the next 12 months. The OIS curve shifted upward following the 0.2% month-over-month CPI print and the 0.3% increase in IPPI, signaling persistent producer-level inflation. Short-term swaps indicate a 60% probability of a 25bps hike at the January meeting, as the BoC aims to stay synchronized with the Warsh-led Federal Reserve. Investors are paying a premium for CAD exposure due to the widening yield spread relative to the EUR and JPY. Overall, the OIS market reflects a 'higher for longer' regime with no cuts priced in until late 2027.",
@@ -1892,234 +1892,349 @@
   },
   "stories": [
     {
-      "title": "Fed's Bowman closely watching inflation for clues on next interest rate move",
+      "title": "Swiss National Bank's Schlegel: Ready to take policy action to ensure price stability",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "CHF",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "Thu, 10 Dec 2026 09:09:01 GMT",
+      "currencyImpacts": [
+        {
+          "code": "CHF",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Swiss National Bank's Schlegel: Ready to take policy action to ensure price stability (reported by FXStreet). Swiss National Bank's Schlegel: Ready to take policy action to ensure price stability FXStreet Market participants are evaluating the full implications of this report for the CHF interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Core Headline & Source (FXStreet): Swiss National Bank's Schlegel: Ready to take policy action to ensure price stability.",
+        "Full Report Context: Swiss National Bank's Schlegel: Ready to take policy action to ensure price stability FXStreet.",
+        "Direct CHF Currency Impact (BULLISH): The details across the full report lean BULLISH for CHF by shifting near-term monetary policy expectations and institutional capital flows."
+      ],
+      "fullArticleText": "Swiss National Bank's Schlegel: Ready to take policy action to ensure price stability FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNcFB5OWM0MzBVMnhubWlXVFVweXJXTDFSdm55NzFUaDBPTWh2SHZ3SHlSb1h1MzlSZHU1Tk95VnI0U25ubHVlYk12aWVldGEwNW9Ca055TFg2al8xQktBUUhUY0xlLTdnWWliYzhHZEdCdWZZbVBEQUZLTHl5c2Jib1lNVS01Y0lhYlhZMGRmb1VKOEkwN0FBbzJXbUtzNmpsWkgwZXJ5YnBsUThrcWh0Vmo4dGtiRzdmQUhYYUlRVUk0Y0pN?oc=5"
+    },
+    {
+      "title": "SNB Ends War Footing Over Franc Strength as Rate Kept at Zero",
+      "source": "Bloomberg",
+      "category": "CENTRAL BANKS",
+      "currency": "CHF",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "Thu, 24 Sep 2026 07:00:00 GMT",
+      "currencyImpacts": [
+        {
+          "code": "CHF",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "SNB Ends War Footing Over Franc Strength as Rate Kept at Zero (reported by Bloomberg). SNB Ends War Footing Over Franc Strength as Rate Kept at Zero Bloomberg Market participants are evaluating the full implications of this report for the CHF interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Core Headline & Source (Bloomberg): SNB Ends War Footing Over Franc Strength as Rate Kept at Zero.",
+        "Full Report Context: SNB Ends War Footing Over Franc Strength as Rate Kept at Zero Bloomberg.",
+        "Direct CHF Currency Impact (BULLISH): The details across the full report lean BULLISH for CHF by shifting near-term monetary policy expectations and institutional capital flows."
+      ],
+      "fullArticleText": "SNB Ends War Footing Over Franc Strength as Rate Kept at Zero Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQSW1sX1FvWWswdXBsbG5YRGVDM09DcHpoMTlOekxLaTlkX1d0aURnOERPTWhrZ0JmZ3JtQVAtWWIzQWtnQzRpSFlzSkdXM2xwTlFxYXpnbVZVTHdUeU9oOFU1MTFiWjJoTmVUMkNCZ3prSjNQQnJEUWxIejRZVFc0RElHbkV2RVUyZXJwTUJJeWpDV3FTVTZXbHFNeG9SaDRfRjV2QWo1X3FsaWJ2aG1WaHNB?oc=5"
+    },
+    {
+      "title": "Swiss National Bank preview: Inflation offers no case for a rate hike",
+      "source": "ING Think",
+      "category": "CENTRAL BANKS",
+      "currency": "CHF",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "Fri, 04 Dec 2026 08:00:00 GMT",
+      "currencyImpacts": [
+        {
+          "code": "CHF",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Swiss National Bank preview: Inflation offers no case for a rate hike (reported by ING Think). Swiss National Bank preview: Inflation offers no case for a rate hike ING Think Market participants are evaluating the full implications of this report for the CHF interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Core Headline & Source (ING Think): Swiss National Bank preview: Inflation offers no case for a rate hike.",
+        "Full Report Context: Swiss National Bank preview: Inflation offers no case for a rate hike ING Think.",
+        "Direct CHF Currency Impact (BULLISH): The details across the full report lean BULLISH for CHF by shifting near-term monetary policy expectations and institutional capital flows."
+      ],
+      "fullArticleText": "Swiss National Bank preview: Inflation offers no case for a rate hike ING Think",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQdlgxTk44NUFEdGQxNUJkajZtYVVtMW16NUJkWldlRDFVdWhPekFjYkFHbi1SS1EtX1VVaEhRcDl1eG9LaGNsd0FLdXk4dThxZDBIcjc4ZHZNUG9ObWxuQ25TUWRFRFlCQUwxSkc2V2xVOTA4WW94SzZnWUFMTXo5V0Rad2RabXlhYkY5WFJQbzdWLUNqLTVmSjJuemZVU3ZJdHc?oc=5"
+    },
+    {
+      "title": "Swiss central bank readies for FX intervention if safe haven franc strengthens",
+      "source": "CNBC",
+      "category": "CENTRAL BANKS",
+      "currency": "CHF",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "Thu, 18 Jun 2026 07:00:00 GMT",
+      "currencyImpacts": [
+        {
+          "code": "CHF",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Swiss central bank readies for FX intervention if safe haven franc strengthens (reported by CNBC). Swiss central bank readies for FX intervention if safe haven franc strengthens CNBC Market participants are evaluating the full implications of this report for the CHF interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Core Headline & Source (CNBC): Swiss central bank readies for FX intervention if safe haven franc strengthens.",
+        "Full Report Context: Swiss central bank readies for FX intervention if safe haven franc strengthens CNBC.",
+        "Direct CHF Currency Impact (BULLISH): The details across the full report lean BULLISH for CHF by shifting near-term monetary policy expectations and institutional capital flows."
+      ],
+      "fullArticleText": "Swiss central bank readies for FX intervention if safe haven franc strengthens CNBC",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNU3V0bDVsOUQzcmpzUXk2bkJnNC0tcEp4TE0tZWVyMGthamFjWmZnc1k4bUhQSVVSVW9Wa2xBdXRKajFXM0lnamZsMTFpZkZDeDd6YXk1Z3hRRWZUMXRkUWp1c1JLTWsxamtRNktWODFFX2VSMTM2dFQzR193dnFWT3d2blhLQm50WjFxbXdBdThhTFZpel9STVhEM1hjV0XSAaQBQVVfeXFMT1ZoYVBBYVNOVHhtUFVXdEtpaDF4ZmNZYXU2OUdONjd0QTdRSXhvMzlaeF9EOGN0S2VGUE1kcUFrcm9RYVk3Nm50d3AxUjY3aklidkhtSDZXYk1TRXp1dHdXY0NRdXR1dk8wR2k1RjR5N0tBME85TTkyQWtFdjdGUmJ2dmZWQldGbV9Za3VhN0ZuY0t3eXZiYm1xZ3hpSERZQi16cnU?oc=5"
+    },
+    {
+      "title": "Swiss National Bank's Schlegel: Ready to take policy action to ensure price stability.",
+      "source": "Mitrade",
+      "category": "CENTRAL BANKS",
+      "currency": "CHF",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "Thu, 10 Dec 2026 09:46:14 GMT",
+      "currencyImpacts": [
+        {
+          "code": "CHF",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Swiss National Bank's Schlegel: Ready to take policy action to ensure price stability. (reported by Mitrade). Swiss National Bank's Schlegel: Ready to take policy action to ensure price stability. Mitrade Market participants are evaluating the full implications of this report for the CHF interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Core Headline & Source (Mitrade): Swiss National Bank's Schlegel: Ready to take policy action to ensure price stability..",
+        "Full Report Context: Swiss National Bank's Schlegel: Ready to take policy action to ensure price stability. Mitrade.",
+        "Direct CHF Currency Impact (BULLISH): The details across the full report lean BULLISH for CHF by shifting near-term monetary policy expectations and institutional capital flows."
+      ],
+      "fullArticleText": "Swiss National Bank's Schlegel: Ready to take policy action to ensure price stability. Mitrade",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOTzk3NzFNZmJneUtPZ3JFeVZpR0RPS2p5eTRXMFgtVGkzUm9pTWdic0JrZm14emtZLWxRZFhOVUZGMGZVS2hDRXlFQ1UzWmwydWtXR0lXOFdGa2VocjFsdGlhYjRTTGdRNnBWRnBWcVRTaHBZZ0dhUzJWNFBpeG9tOXBZNA?oc=5"
+    },
+    {
+      "title": "BoC's Macklem: Economy has been more resilient than expected",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "CAD",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "Tue, 15 Dec 2026 23:44:44 GMT",
+      "currencyImpacts": [
+        {
+          "code": "CAD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "BoC's Macklem: Economy has been more resilient than expected (reported by FXStreet). BoC's Macklem: Economy has been more resilient than expected FXStreet Market participants are evaluating the full implications of this report for the CAD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Core Headline & Source (FXStreet): BoC's Macklem: Economy has been more resilient than expected.",
+        "Full Report Context: BoC's Macklem: Economy has been more resilient than expected FXStreet.",
+        "Direct CAD Currency Impact (BULLISH): The details across the full report lean BULLISH for CAD by shifting near-term monetary policy expectations and institutional capital flows."
+      ],
+      "fullArticleText": "BoC's Macklem: Economy has been more resilient than expected FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQcVExNkFXcGducy1pVHljWXhBbGVTYWN3X05Ca2hZMmgweG85ajJ3UGZ4d2FCMm8xQ1BrcXJiaFBtSWxLQzJhOTBCZVlDYjdOeDVNNF9zbTRiOU9ZcVJ5M1ZqYTNmV2pwb2l1bmFiU3FjaXhLVG84U195ZjZzMlE2UGtlOG9PLWU5MW9WVUNzaVNOOFFNd3NUMHBxZG4wUkJfNmpr?oc=5"
+    },
+    {
+      "title": "Canadian dollar notches nearly four-week high on BoC rate hike bets",
       "source": "Reuters",
       "category": "CENTRAL BANKS",
-      "currency": "USD",
+      "currency": "CAD",
       "dir": "BULLISH",
       "impact": "HIGH",
-      "publishedAt": "Wed, 16 Dec 2026 16:06:43 GMT",
+      "publishedAt": "Mon, 19 Oct 2026 07:00:00 GMT",
       "currencyImpacts": [
         {
-          "code": "USD",
+          "code": "CAD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Fed's Bowman closely watching inflation for clues on next interest rate move (reported by Reuters). Fed's Bowman closely watching inflation for clues on next interest rate move Reuters Market participants are evaluating the full implications of this report for the USD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "Canadian dollar notches nearly four-week high on BoC rate hike bets (reported by Reuters). Canadian dollar notches nearly four-week high on BoC rate hike bets Reuters Market participants are evaluating the full implications of this report for the CAD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
-        "Core Headline & Source (Reuters): Fed's Bowman closely watching inflation for clues on next interest rate move.",
-        "Full Report Context: Fed's Bowman closely watching inflation for clues on next interest rate move Reuters.",
-        "Direct USD Currency Impact (BULLISH): The details across the full report lean BULLISH for USD by shifting near-term monetary policy expectations and institutional capital flows."
+        "Core Headline & Source (Reuters): Canadian dollar notches nearly four-week high on BoC rate hike bets.",
+        "Full Report Context: Canadian dollar notches nearly four-week high on BoC rate hike bets Reuters.",
+        "Direct CAD Currency Impact (BULLISH): The details across the full report lean BULLISH for CAD by shifting near-term monetary policy expectations and institutional capital flows."
       ],
-      "fullArticleText": "Fed's Bowman closely watching inflation for clues on next interest rate move Reuters",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOc3BLRV9PT2NXMXNkQW5hNEJiYmVjQzQ0bHhLU20yNHVfaFBXSzAwOTQ0bXZmM3RqSi1VNGN1RU5EeUhrOGs4STMzRUNMTnVzN1FZcXJuTnNhOWZueEZBeDJrV2ctMGo1UGhiM2x3R1dLdnRZTHphd0l3SDVBLTRGYlFGTGpVYVRxdmJDMWszR04zMEljWUdUTE9DV09kMlFfaUJnZzB2cVFmZjZXNjRRTA?oc=5"
+      "fullArticleText": "Canadian dollar notches nearly four-week high on BoC rate hike bets Reuters",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQejFjMHFhbTY3RGNrb3ZLNnZvd2QtWjl4eDg5cG9vRmR3Qk9zbGNBWXM1VXE5Z0ZWamFZYUptd0RwTmdieTRjQXVjWE5YVEhlVzFOUEo3WnF4aVRqSmNvUUFTZnVwVHo2aHVuTXZybk5UT0ZqSmtGNHdfRXZhNWdzVnpDRWRja2ExdFFHNTYwUDg2bmxzWjdRekRHeUtKU3RuY1Z3M2FZSktjdXliQlpZZjBn?oc=5"
     },
     {
-      "title": "PPI: Hotter-than-expected wholesale inflation keeps Fed rate hike in play for January",
-      "source": "Yahoo Finance",
+      "title": "Canadian Dollar Gains Most Since August on Inflation Warning",
+      "source": "Bloomberg",
       "category": "CENTRAL BANKS",
-      "currency": "USD",
+      "currency": "CAD",
       "dir": "BULLISH",
       "impact": "HIGH",
-      "publishedAt": "Tue, 15 Dec 2026 15:29:42 GMT",
+      "publishedAt": "Tue, 24 Nov 2026 08:00:00 GMT",
       "currencyImpacts": [
         {
-          "code": "USD",
+          "code": "CAD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "PPI: Hotter-than-expected wholesale inflation keeps Fed rate hike in play for January (reported by Yahoo Finance). PPI: Hotter-than-expected wholesale inflation keeps Fed rate hike in play for January Yahoo Finance Market participants are evaluating the full implications of this report for the USD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "Canadian Dollar Gains Most Since August on Inflation Warning (reported by Bloomberg). Canadian Dollar Gains Most Since August on Inflation Warning Bloomberg Market participants are evaluating the full implications of this report for the CAD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
-        "Core Headline & Source (Yahoo Finance): PPI: Hotter-than-expected wholesale inflation keeps Fed rate hike in play for January.",
-        "Full Report Context: PPI: Hotter-than-expected wholesale inflation keeps Fed rate hike in play for January Yahoo Finance.",
-        "Direct USD Currency Impact (BULLISH): The details across the full report lean BULLISH for USD by shifting near-term monetary policy expectations and institutional capital flows."
+        "Core Headline & Source (Bloomberg): Canadian Dollar Gains Most Since August on Inflation Warning.",
+        "Full Report Context: Canadian Dollar Gains Most Since August on Inflation Warning Bloomberg.",
+        "Direct CAD Currency Impact (BULLISH): The details across the full report lean BULLISH for CAD by shifting near-term monetary policy expectations and institutional capital flows."
       ],
-      "fullArticleText": "PPI: Hotter-than-expected wholesale inflation keeps Fed rate hike in play for January Yahoo Finance",
-      "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPeDlZUDczVVhOZTE3MTFmSmIwNTlhVkwxVExKbS1qWDFCVnBHUnFqVFFTX3l3WnNBQkNSQ2UycEZqclktOC1pTmNjRjZJeV9udktpeFB6TTZEaDFVWnVySUxnZTliOTFFd2N4cEx3bXk5WFJEZGpzaEgwUjkzcU00TmVBd2h2UGZfRXJGNjg5UkdFSkEyNkZfMHpST3hrUUJnYTFqMUNPUDBPREtsejZ1Y0piOGhxMkJZT0RFa2lsdV9KcTJtWFR5RjlYUGVtT0pMSTkxRTNCYWJFMy1YM2tueGp3?oc=5"
+      "fullArticleText": "Canadian Dollar Gains Most Since August on Inflation Warning Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPZDFtNnJVYmZPR0dHaVNLNDVBQjBReWFZNzhIaGRkUUNuU3p4WFVnb2RLcHdkSEFoQXJVV0dEbWNCaEJjQW03LXF5RVhSVWhmVHlDYlBuajVJNVE4c3B1QW1kY3NTbUFCRUREbjRvc2hRNzlzTlYwLUpqYlJzcEs0eXpfNl9ZRU84NGFDMXRMVFlMTUtzbXUzQzBjRWhZSDdJX0FEQmJWU1QyY1hydTlvZ3c2S2tYdw?oc=5"
     },
     {
-      "title": "Gold falls on firm dollar as sticky inflation keeps interest rates in focus",
-      "source": "Kitco",
+      "title": "Canadian Dollar tests 21-month lows with US PPI, BoC’s Macklem on tap",
+      "source": "FXStreet",
       "category": "CENTRAL BANKS",
-      "currency": "USD",
+      "currency": "CAD",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "Tue, 15 Dec 2026 13:01:48 GMT",
+      "currencyImpacts": [
+        {
+          "code": "CAD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Canadian Dollar tests 21-month lows with US PPI, BoC’s Macklem on tap (reported by FXStreet). Canadian Dollar tests 21-month lows with US PPI, BoC’s Macklem on tap FXStreet Market participants are evaluating the full implications of this report for the CAD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Core Headline & Source (FXStreet): Canadian Dollar tests 21-month lows with US PPI, BoC’s Macklem on tap.",
+        "Full Report Context: Canadian Dollar tests 21-month lows with US PPI, BoC’s Macklem on tap FXStreet.",
+        "Direct CAD Currency Impact (BULLISH): The details across the full report lean BULLISH for CAD by shifting near-term monetary policy expectations and institutional capital flows."
+      ],
+      "fullArticleText": "Canadian Dollar tests 21-month lows with US PPI, BoC’s Macklem on tap FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQa0hPWHlvOWVGQmp6V1F2dXN5dW9NM1VVNjFZellfTTZRZERGMlBvc2dlUHh5Q2tkTUpLelJlWXVYVVNtbjVHekt5c0V6aW1waS1jWEJ2SllEOW9yLThKOXRIYVRkYXlQOFpPX3Q3UlNrdG80VWxTR1ctbHN5ZmR4eEhwVVY3MVZQdEsya2hiZ1RMeUg4aGRHbTJjZ2EtQ0VnMG5uTjgxanJSMnlvU2tr?oc=5"
+    },
+    {
+      "title": "Canadian Dollar Falls Despite Bank Of Canada Rate Hike To 2.75%",
+      "source": "Exchange Rates UK",
+      "category": "CENTRAL BANKS",
+      "currency": "CAD",
       "dir": "BEARISH",
       "impact": "HIGH",
-      "publishedAt": "Wed, 16 Dec 2026 13:19:38 GMT",
+      "publishedAt": "Wed, 09 Dec 2026 22:45:00 GMT",
       "currencyImpacts": [
         {
-          "code": "USD",
+          "code": "CAD",
           "dir": "BEARISH"
         }
       ],
-      "summaryEn": "Gold falls on firm dollar as sticky inflation keeps interest rates in focus (reported by Kitco). Gold falls on firm dollar as sticky inflation keeps interest rates in focus Kitco Market participants are evaluating the full implications of this report for the USD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "Canadian Dollar Falls Despite Bank Of Canada Rate Hike To 2.75% (reported by Exchange Rates UK). Canadian Dollar Falls Despite Bank Of Canada Rate Hike To 2.75% Exchange Rates UK Market participants are evaluating the full implications of this report for the CAD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
-        "Core Headline & Source (Kitco): Gold falls on firm dollar as sticky inflation keeps interest rates in focus.",
-        "Full Report Context: Gold falls on firm dollar as sticky inflation keeps interest rates in focus Kitco.",
-        "Direct USD Currency Impact (BEARISH): The details across the full report lean BEARISH for USD by shifting near-term monetary policy expectations and institutional capital flows."
+        "Core Headline & Source (Exchange Rates UK): Canadian Dollar Falls Despite Bank Of Canada Rate Hike To 2.75%.",
+        "Full Report Context: Canadian Dollar Falls Despite Bank Of Canada Rate Hike To 2.75% Exchange Rates UK.",
+        "Direct CAD Currency Impact (BEARISH): The details across the full report lean BEARISH for CAD by shifting near-term monetary policy expectations and institutional capital flows."
       ],
-      "fullArticleText": "Gold falls on firm dollar as sticky inflation keeps interest rates in focus Kitco",
-      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPbXhhZmhnVC1qNkU2M1dORW5sYkNINjI2dnVGV0RhQUxaaHZpei13R21lMzZOUU53dE51dTBPV2pEZWdKMkxKSGFKZkZPQzFNMzBxb2huSHZmS01zRGdZWk9wb2ZsMG9TMUxJZHZNTW83RlFTLWF3dTVHMXdSZnRJTEZSRTU0YUd3TDlCWmwwWGpqN3cyQmRtSXZqbDl3Tm9xaWlFaHl5dWxyMWlnNnY1V0tVS2xmRHRf?oc=5"
+      "fullArticleText": "Canadian Dollar Falls Despite Bank Of Canada Rate Hike To 2.75% Exchange Rates UK",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQSEhXa1BMR0tGYWRWbnBVeGVXdWZCM0dlcERvQXNpaHZ5UU1QZmljRTMzcjAwVVl0X19KZEJmdDRqUm5HRXFwLUVleERTTTd0SUtYeHY2a1VVYWJSZzB4WW5sZ1FVTldKWlk0V3B5MFoxOW9IZ3NyR3R1THg3U3Q2OV9KQV9rTTVxSzVoU01pVjZyZ1I1a0JiYjV3d3VnUzFwdHVJQkhRM083c2I4VkFMRVRReTQ5TUtaUHA5WVVuVQ?oc=5"
     },
     {
-      "title": "United States Dollar Index pulls back after reaching fresh 21-month highs",
+      "title": "NZ’s economy set to outpace Australia, raising new interest rate questions",
+      "source": "mpamag.com",
+      "category": "CENTRAL BANKS",
+      "currency": "NZD",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "Wed, 16 Dec 2026 18:01:38 GMT",
+      "currencyImpacts": [
+        {
+          "code": "NZD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "NZ’s economy set to outpace Australia, raising new interest rate questions (reported by mpamag.com). NZ’s economy set to outpace Australia, raising new interest rate questions mpamag.com Market participants are evaluating the full implications of this report for the NZD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Core Headline & Source (mpamag.com): NZ’s economy set to outpace Australia, raising new interest rate questions.",
+        "Full Report Context: NZ’s economy set to outpace Australia, raising new interest rate questions mpamag.com.",
+        "Direct NZD Currency Impact (BULLISH): The details across the full report lean BULLISH for NZD by shifting near-term monetary policy expectations and institutional capital flows."
+      ],
+      "fullArticleText": "NZ’s economy set to outpace Australia, raising new interest rate questions mpamag.com",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPLVRETTFDczhpZHMxUVhxQjRSVi0tRjZzTTBCc2xLektPRFc0U3A2enh2WUVwSXdDX2xHM1FUaUNRWl9IdklPZlFGMGR3aFk5UWh5ZHNDTnVZMjhtZkZ6VE9SMHY0Uzd3QWxGQkY5WGUxaUtnYXdvNXU1dUJyVUx4OElWemJ4VTVjNWswWEQ5V1ZTSjlMalMtM3QtX29KX29uRk56bC1rbTFkdXlENVN1ZVNUclhlUU5LOEE?oc=5"
+    },
+    {
+      "title": "New Zealand central bank raises cash rate, flags steeper hiking path",
+      "source": "Reuters",
+      "category": "CENTRAL BANKS",
+      "currency": "NZD",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "Tue, 08 Dec 2026 08:00:00 GMT",
+      "currencyImpacts": [
+        {
+          "code": "NZD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "New Zealand central bank raises cash rate, flags steeper hiking path (reported by Reuters). New Zealand central bank raises cash rate, flags steeper hiking path Reuters Market participants are evaluating the full implications of this report for the NZD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Core Headline & Source (Reuters): New Zealand central bank raises cash rate, flags steeper hiking path.",
+        "Full Report Context: New Zealand central bank raises cash rate, flags steeper hiking path Reuters.",
+        "Direct NZD Currency Impact (BULLISH): The details across the full report lean BULLISH for NZD by shifting near-term monetary policy expectations and institutional capital flows."
+      ],
+      "fullArticleText": "New Zealand central bank raises cash rate, flags steeper hiking path Reuters",
+      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQb1NvOXBYbGl4SWpwVkxsQ1JBVTNEVDZydWJDcUhvLXRzWXhZNEZYUmZJTE1XTmJ5VEtzckZXczVrMGJIYTB0UERibWZEWHVNdDh4RW96dVZQV2ExUXJQejVldUxJMmNHQXZCQ0VQeUFXOHk5cE5MNXhOS2xLVnJSUDZnek9GR2hBbjFMWGtWcTJ0cnJjd1g4Q25yM3owR29CYm8xZUxlWkxQdDdnWjJ3R2FTTV9vcnR1MDRGNl9JV09vQzlhNklaNnFfdkRySG84?oc=5"
+    },
+    {
+      "title": "New Zealand Dollar rallies after RBNZ's 25 bps rate hike as USD bulls await Fed decision",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
-      "currency": "USD",
+      "currency": "NZD",
       "dir": "BULLISH",
       "impact": "HIGH",
-      "publishedAt": "Thu, 17 Dec 2026 02:36:16 GMT",
+      "publishedAt": "Wed, 09 Dec 2026 08:00:00 GMT",
       "currencyImpacts": [
         {
-          "code": "USD",
+          "code": "NZD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "United States Dollar Index pulls back after reaching fresh 21-month highs (reported by FXStreet). United States Dollar Index pulls back after reaching fresh 21-month highs FXStreet Market participants are evaluating the full implications of this report for the USD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "New Zealand Dollar rallies after RBNZ's 25 bps rate hike as USD bulls await Fed decision (reported by FXStreet). New Zealand Dollar rallies after RBNZ's 25 bps rate hike as USD bulls await Fed decision FXStreet Market participants are evaluating the full implications of this report for the NZD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
-        "Core Headline & Source (FXStreet): United States Dollar Index pulls back after reaching fresh 21-month highs.",
-        "Full Report Context: United States Dollar Index pulls back after reaching fresh 21-month highs FXStreet.",
-        "Direct USD Currency Impact (BULLISH): The details across the full report lean BULLISH for USD by shifting near-term monetary policy expectations and institutional capital flows."
+        "Core Headline & Source (FXStreet): New Zealand Dollar rallies after RBNZ's 25 bps rate hike as USD bulls await Fed decision.",
+        "Full Report Context: New Zealand Dollar rallies after RBNZ's 25 bps rate hike as USD bulls await Fed decision FXStreet.",
+        "Direct NZD Currency Impact (BULLISH): The details across the full report lean BULLISH for NZD by shifting near-term monetary policy expectations and institutional capital flows."
       ],
-      "fullArticleText": "United States Dollar Index pulls back after reaching fresh 21-month highs FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxONFU0am9WbTIzSlFub0RtSmpQQjkxNHBlblpmTXlwc29xYWlPTWFfQTlFbHpUMGdndVJvMm44WUVRVjh6MS1rV1RKWHdsUnctTEpvMDZsLVF3Q2dMN1BMbVFMU0p2Nk1XTl9tTXdJQ0VSYnF4a1o2WmZVc0N3V3lqOFpUdXN6b1RRSEo0SEJmTlFZX0xsS1hicElaaEJ4c2VnWHpoN3VQRHMyeGdZVms4Q1J6aW1ZYU0?oc=5"
+      "fullArticleText": "New Zealand Dollar rallies after RBNZ's 25 bps rate hike as USD bulls await Fed decision FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNREhBSW1icjd6Si15M0FOblY0QzlMMzkweFNLTUJQd1dzVHJrWU5MSGsweEFfaG5reHBSWjVFR3pxQ25WRkRYdEVLQWk0cHpJR004cS1UeVlUSVRWRG5LcUViN2NqUWJObmxRcS15Tm50ZnVrSFhYVmtXZi16RjN4VEFxcjVFR2xNQjlJaGRXYXl0Nm9TUkJHaGVOLVl1V09DZFo3dzRwWWowYkExNUNYT3Z6RkN2QzktZ2MyNFhXRTBtd1dnLUxwYVNn?oc=5"
     },
     {
-      "title": "New York Fed President Williams points to more rate hikes, cites AI's impact",
-      "source": "CNBC",
+      "title": "Banks lift floating mortgage rates after Reserve Bank hike to 3% | NZ Adviser",
+      "source": "mpamag.com",
       "category": "CENTRAL BANKS",
-      "currency": "USD",
+      "currency": "NZD",
       "dir": "BULLISH",
       "impact": "HIGH",
-      "publishedAt": "Tue, 15 Dec 2026 18:15:05 GMT",
+      "publishedAt": "Tue, 15 Dec 2026 05:24:38 GMT",
       "currencyImpacts": [
         {
-          "code": "USD",
+          "code": "NZD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "New York Fed President Williams points to more rate hikes, cites AI's impact (reported by CNBC). New York Fed President Williams points to more rate hikes, cites AI's impact CNBC Market participants are evaluating the full implications of this report for the USD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "Banks lift floating mortgage rates after Reserve Bank hike to 3% | NZ Adviser (reported by mpamag.com). Banks lift floating mortgage rates after Reserve Bank hike to 3% | NZ Adviser mpamag.com Market participants are evaluating the full implications of this report for the NZD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
-        "Core Headline & Source (CNBC): New York Fed President Williams points to more rate hikes, cites AI's impact.",
-        "Full Report Context: New York Fed President Williams points to more rate hikes, cites AI's impact CNBC.",
-        "Direct USD Currency Impact (BULLISH): The details across the full report lean BULLISH for USD by shifting near-term monetary policy expectations and institutional capital flows."
+        "Core Headline & Source (mpamag.com): Banks lift floating mortgage rates after Reserve Bank hike to 3% | NZ Adviser.",
+        "Full Report Context: Banks lift floating mortgage rates after Reserve Bank hike to 3% | NZ Adviser mpamag.com.",
+        "Direct NZD Currency Impact (BULLISH): The details across the full report lean BULLISH for NZD by shifting near-term monetary policy expectations and institutional capital flows."
       ],
-      "fullArticleText": "New York Fed President Williams points to more rate hikes, cites AI's impact CNBC",
-      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE04NXZfLTlEU3FzVzdkbWlVVmNQUm5EMUV0WW0tY2VCeW9pUTMxZ1RfUkQ3cThhLXBteEpzZ3ZwVkpQZUFValZ0ZWdIVmJZWGhleDRiRzRTUElZYWpDRmpwZHZJNlhXWGxSTmlrR2JBUGdzdVE0UHBuOHNMSS3SAYIBQVVfeXFMTU55VnZRaDUwSzFPWXZRMUY0NVdzRmNjRi1iUEEyNlJJNU96NXNQcG1SZDZNRVV5X01ObTlTWElYcTRaQ3dLVGpSSXgtRXNlQTFfTDFCbTdYUThLU3Rhd2tLUXdRamhoM08xaUp1ZVdsbk9tV2cxNU1BV0I5aElLME94UQ?oc=5"
+      "fullArticleText": "Banks lift floating mortgage rates after Reserve Bank hike to 3% | NZ Adviser mpamag.com",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQRlNDVktMWXctZk5ER21rT19RQ0pFRlZSLVpfN1UyeU43RXdnVnprZzhVaDRPeTBvNzd6NGEtUHQ1bUl0b3NtV29wYW1MYlhtLTVhejdndzNmLXl4NGY1alMzN0lBbHRXUG41ZHdNUng5TWk0cFp1VXF2WF96VUNDNk1DdUUxNXVTSkpDVjc0RkFVVXVDLUVHMzJpMkY2REZ1MDY5UDlqdGNOUV9Kd1E?oc=5"
     },
     {
-      "title": "Why Women at the Top of Europe’s Central Bank Are a Rare Sight",
-      "source": "The New York Times",
+      "title": "New Zealand Unexpectedly Holds Interest Rates Steady; Kiwi Falls",
+      "source": "Bloomberg",
       "category": "CENTRAL BANKS",
-      "currency": "EUR",
-      "dir": "BULLISH",
+      "currency": "NZD",
+      "dir": "BEARISH",
       "impact": "HIGH",
-      "publishedAt": "Thu, 17 Dec 2026 10:02:20 GMT",
+      "publishedAt": "Tue, 27 Oct 2026 07:00:00 GMT",
       "currencyImpacts": [
         {
-          "code": "EUR",
-          "dir": "BULLISH"
+          "code": "NZD",
+          "dir": "BEARISH"
         }
       ],
-      "summaryEn": "Why Women at the Top of Europe’s Central Bank Are a Rare Sight (reported by The New York Times). Why Women at the Top of Europe’s Central Bank Are a Rare Sight The New York Times Market participants are evaluating the full implications of this report for the EUR interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "New Zealand Unexpectedly Holds Interest Rates Steady; Kiwi Falls (reported by Bloomberg). New Zealand Unexpectedly Holds Interest Rates Steady; Kiwi Falls Bloomberg Market participants are evaluating the full implications of this report for the NZD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
-        "Core Headline & Source (The New York Times): Why Women at the Top of Europe’s Central Bank Are a Rare Sight.",
-        "Full Report Context: Why Women at the Top of Europe’s Central Bank Are a Rare Sight The New York Times.",
-        "Direct EUR Currency Impact (BULLISH): The details across the full report lean BULLISH for EUR by shifting near-term monetary policy expectations and institutional capital flows."
+        "Core Headline & Source (Bloomberg): New Zealand Unexpectedly Holds Interest Rates Steady; Kiwi Falls.",
+        "Full Report Context: New Zealand Unexpectedly Holds Interest Rates Steady; Kiwi Falls Bloomberg.",
+        "Direct NZD Currency Impact (BEARISH): The details across the full report lean BEARISH for NZD by shifting near-term monetary policy expectations and institutional capital flows."
       ],
-      "fullArticleText": "Why Women at the Top of Europe’s Central Bank Are a Rare Sight The New York Times",
-      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQUjRocEJudHFkbHlQZTZMbDQ4ZUZrLW9NeXB4RThhMEpGSWJobXBSbkZWVURNMVA5MnNPb1ljUUd5ek5iT1JnM0Z5YUN4czBscy0tYUNhVV9nWl8wcVprVENzdlhPZ0U0UEJkdVBrdlpGdkJ6NGpFeFZNQUxCWkVlWGlwd2NFdjZaYmFn?oc=5"
-    },
-    {
-      "title": "EU appoints Spainard de Cos new head of European Central Bank",
-      "source": "DW.com",
-      "category": "CENTRAL BANKS",
-      "currency": "EUR",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "Thu, 17 Dec 2026 01:28:54 GMT",
-      "currencyImpacts": [
-        {
-          "code": "EUR",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "EU appoints Spainard de Cos new head of European Central Bank (reported by DW.com). EU appoints Spainard de Cos new head of European Central Bank DW.com Market participants are evaluating the full implications of this report for the EUR interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
-      "keyTakeaways": [
-        "Core Headline & Source (DW.com): EU appoints Spainard de Cos new head of European Central Bank.",
-        "Full Report Context: EU appoints Spainard de Cos new head of European Central Bank DW.com.",
-        "Direct EUR Currency Impact (BULLISH): The details across the full report lean BULLISH for EUR by shifting near-term monetary policy expectations and institutional capital flows."
-      ],
-      "fullArticleText": "EU appoints Spainard de Cos new head of European Central Bank DW.com",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNNnd0dzZtblB0azVQa1F0RzFKeTAtb1dOX1J1Rzc2UTc3Uk1CTXhhOGREMU1WX2xkZ2ZmT0VzQThvN2V3XzlPYkctSzlUWWRraHd2NXk1UTUxSGtEVU5oQ20yaVkwdnBneEdTdnl1c0JBOU50UnAxSGV4YTV2WnFDUUx0THZSdlZCSG5QZ2Z30gGOAUFVX3lxTE1YYWpFbmJXREV3OGhxd2c2Y3hxUGcycXB3QXhrNVp2OXdILXlaNGN4WUI0Tm1PUGRrYW1PdEtDMlVnRlV0OHVOX0lMN21xNU9QcUV3U1VwRU4zSFdCTG5KcWQ0Q2JfQ3gxZTVoMnlXY1EwblFyQ2pOUzF6T2k4WklNWk5oc3ItSUt4OVEzNHc?oc=5"
-    },
-    {
-      "title": "Europe’s major central banks poised to follow the Fed with year-end rate hikes",
-      "source": "CNBC",
-      "category": "CENTRAL BANKS",
-      "currency": "EUR",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "Thu, 17 Dec 2026 00:01:00 GMT",
-      "currencyImpacts": [
-        {
-          "code": "EUR",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Europe’s major central banks poised to follow the Fed with year-end rate hikes (reported by CNBC). Europe’s major central banks poised to follow the Fed with year-end rate hikes CNBC Market participants are evaluating the full implications of this report for the EUR interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
-      "keyTakeaways": [
-        "Core Headline & Source (CNBC): Europe’s major central banks poised to follow the Fed with year-end rate hikes.",
-        "Full Report Context: Europe’s major central banks poised to follow the Fed with year-end rate hikes CNBC.",
-        "Direct EUR Currency Impact (BULLISH): The details across the full report lean BULLISH for EUR by shifting near-term monetary policy expectations and institutional capital flows."
-      ],
-      "fullArticleText": "Europe’s major central banks poised to follow the Fed with year-end rate hikes CNBC",
-      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQMmtJdXNEenRiR3dEdWR1UEdOWUVWdWloQ0NWbEMxcnExT0piMTBCYXhkT2VJSjIzUW9qbHIzeDgyZ1hwaHBVVm5qTncxVV9fR2hxWWNqMU5vbDU0cmFDUGs3SlBJSnFLUGpja3RYM2lCbUxidVhSV2loY0VjeVZrNHM2RGJMemtKbHVhb25jUzg0MFAwaUplU3pR?oc=5"
-    },
-    {
-      "title": "Lagarde’s last ECB rate hike, according to ‘Milton Friedman’",
-      "source": "POLITICO.eu",
-      "category": "CENTRAL BANKS",
-      "currency": "EUR",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "Tue, 15 Dec 2026 10:12:00 GMT",
-      "currencyImpacts": [
-        {
-          "code": "EUR",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Lagarde’s last ECB rate hike, according to ‘Milton Friedman’ (reported by POLITICO.eu). Lagarde’s last ECB rate hike, according to ‘Milton Friedman’ POLITICO.eu Market participants are evaluating the full implications of this report for the EUR interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
-      "keyTakeaways": [
-        "Core Headline & Source (POLITICO.eu): Lagarde’s last ECB rate hike, according to ‘Milton Friedman’.",
-        "Full Report Context: Lagarde’s last ECB rate hike, according to ‘Milton Friedman’ POLITICO.eu.",
-        "Direct EUR Currency Impact (BULLISH): The details across the full report lean BULLISH for EUR by shifting near-term monetary policy expectations and institutional capital flows."
-      ],
-      "fullArticleText": "Lagarde’s last ECB rate hike, according to ‘Milton Friedman’ POLITICO.eu",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNdzY4aXJtOFJTRnpOV3BrVGY2VFF1TmREdUQ2UGdMUDdybHpnTzJ4enVfcG1UVTZ4WWcyZHkzY3NQWEtOand4VndnTHBIYnZDQndPVERtQ3gtTDAwUHo1Z3dQQUhxaVRiaV82T0RYZndxR1ExbW5ZUFo1eF9PRENmXw?oc=5"
-    },
-    {
-      "title": "Europe names its next central bank chief",
-      "source": "Axios",
-      "category": "CENTRAL BANKS",
-      "currency": "EUR",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "Wed, 16 Dec 2026 23:34:06 GMT",
-      "currencyImpacts": [
-        {
-          "code": "EUR",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Europe names its next central bank chief (reported by Axios). Europe names its next central bank chief Axios Market participants are evaluating the full implications of this report for the EUR interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
-      "keyTakeaways": [
-        "Core Headline & Source (Axios): Europe names its next central bank chief.",
-        "Full Report Context: Europe names its next central bank chief Axios.",
-        "Direct EUR Currency Impact (BULLISH): The details across the full report lean BULLISH for EUR by shifting near-term monetary policy expectations and institutional capital flows."
-      ],
-      "fullArticleText": "Europe names its next central bank chief Axios",
-      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5tQmR6aUdGUWlwNUh4cXdVM2J0eGMyY1BQZF9NUG1nd01idlRiMHRXb2Z4anZuNGo2OHFxWjZaQzdSU0FLTDNsVnRjUWxBWGlTNllTWTJ6Z1ZGd1Ixd2hqdGNxRThHN1J2VzFjdy1PMHNCTkljOXJaeGxDNA?oc=5"
+      "fullArticleText": "New Zealand Unexpectedly Holds Interest Rates Steady; Kiwi Falls Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQaWN4OTVCRFRvNlVxaWlhU0x5Z3Y1cGNEdmhnQkd2NXlwenROa2VuLXJkYlNNako3XzU5VFpFVGRsdHVqeHAxNGF3VXNyOGFDYVE0Q0NsVUU3V25Wd0RJa19idTAzZ0RocVF1R2xkQm9kTVotNjRjQ2daa1NpcTZYc2ZMcnJ2Z3RBZHZQZE05M0M2SVh6LTFRdFhuSEVpT3ZhcDlSeE4waER5ZjQzNkUwdkMxanc?oc=5"
     },
     {
       "title": "Will the BoE keep the door open to further interest rate hikes in 2027?",
@@ -2260,27 +2375,27 @@
       "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOc19tOGVVZTlkOEtpOW1CSjBramliNUdqV3k5UTRpTTkwbVUtQnBJNFc2XzJGa3VvMnJmOHRPVzlFSDhGSzNMbUdrQzg1MXVibmZiUXUwbHMtb2RuSEZwdEthcFExeHB1R0s5SFllOFN1NDlOUUwyOHh2YzR2SWszLTU0SGVjZEtqNkZzWmtmbGVic1lQeF9UOVBTdFJrS1E?oc=5"
     },
     {
-      "title": "Japan’s yen continues slide, nearing low that triggered intervention",
-      "source": "Al Jazeera",
+      "title": "BOJ Set to Cap Year With Most Rate Hikes in 37 Years: Day Guide",
+      "source": "Bloomberg.com",
       "category": "CENTRAL BANKS",
       "currency": "JPY",
       "dir": "BULLISH",
       "impact": "HIGH",
-      "publishedAt": "Wed, 16 Dec 2026 09:46:50 GMT",
+      "publishedAt": "Wed, 16 Dec 2026 21:00:00 GMT",
       "currencyImpacts": [
         {
           "code": "JPY",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Japan’s yen continues slide, nearing low that triggered intervention (reported by Al Jazeera). Japan’s yen continues slide, nearing low that triggered intervention Al Jazeera Market participants are evaluating the full implications of this report for the JPY interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "BOJ Set to Cap Year With Most Rate Hikes in 37 Years: Day Guide (reported by Bloomberg.com). BOJ Set to Cap Year With Most Rate Hikes in 37 Years: Day Guide Bloomberg.com Market participants are evaluating the full implications of this report for the JPY interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
-        "Core Headline & Source (Al Jazeera): Japan’s yen continues slide, nearing low that triggered intervention.",
-        "Full Report Context: Japan’s yen continues slide, nearing low that triggered intervention Al Jazeera.",
+        "Core Headline & Source (Bloomberg.com): BOJ Set to Cap Year With Most Rate Hikes in 37 Years: Day Guide.",
+        "Full Report Context: BOJ Set to Cap Year With Most Rate Hikes in 37 Years: Day Guide Bloomberg.com.",
         "Direct JPY Currency Impact (BULLISH): The details across the full report lean BULLISH for JPY by shifting near-term monetary policy expectations and institutional capital flows."
       ],
-      "fullArticleText": "Japan’s yen continues slide, nearing low that triggered intervention Al Jazeera",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNUW4zZTRDNmF0UkpHSXFDSVVMU3YyU0hTRUw1NkN6N3lpN2ticllkZHdaWkVzaGU4a0t1eEVQUC0tNVc1S0tOOGlSWVhJUnpMSVJUckhJSy1sVTVwWEFoV0hHY1ljV1dCQTRHa3pseXhoQUl0UEl4Wkx6U3JKckpuSUZ5SGRDOWxrRjNkS0JHNkx1RzV1X3E3b3J2dG9lMDB3RU5NOG0tdjRqY3JqNGtsbdIBtgFBVV95cUxQbVA4U29wR3l2THlFcU9zY0RiLWRtdWpTVWZUMDk2NXZ6NDhtOFpkQUpqVW51dXdjQjFCbGY5MmJ5VjVWQUljTmtRRENzaFRWSDhqYVdUZnRWSXRieUtWNDg1NGl6bkRCOUlfZGhEcHV5R0RtMWk2M25CR2Q5bGJvejl1b21CUGNkRFJkNlo3enI4MWZzS2hiMlB5c1U2MjdtRXE4cUQyN2tHbE5NUWJNMlpZSkU0UQ?oc=5"
+      "fullArticleText": "BOJ Set to Cap Year With Most Rate Hikes in 37 Years: Day Guide Bloomberg.com",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPT005Vkt2Y2plbG8zbHl5MWFmVWNxQTRELTFNeGxMc0tRdHBScjZoRWVxYWdMNlV2OUVQRFp2UFA0VXZtZEJ5czQxdXZLRmJnSkRhRXRtVi1IVFp1azUtMmo5UHpIQ0RKNm5jZG1WUDFyZnplTVBfd1B3RkhacTlxY1hPdDJtREk1ZHBXbXRkRDlKS19qcXowWUE4T3YyV2tyZWI4QmJ3ZzdDV3VtcFVpRkxOOA?oc=5"
     },
     {
       "title": "Bank of Japan set to hike rates to 31-year high, signal more to come",
@@ -2329,27 +2444,27 @@
       "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPaTRhSGxfNjhKOHZ1TXlBdXdkbVAxdHd6RDVfV1dldWQ1ci1DZGVTUW9tV0txSlR0c054eGVJWWZ2dlhYZzUyUlg2ZE9mVHp4Wm12OTZGY0pDSDJKRlBZOEM4X0RLQVBZTWhobm1XcTAxWHRsaUdtYnlKZjFmZVN5LVBBdWc3M0JKVXZNZHlFVG5PVkdQbWpwVUN0ZDJKUmc4aWFKWUk0N2xrSHlzYkstQV9CSWJGWUtRNmpSQkpCcw?oc=5"
     },
     {
-      "title": "Bank of Japan set to take rates to 31-year high",
-      "source": "The Japan Times",
+      "title": "Japan’s yen continues slide, nearing low that triggered intervention",
+      "source": "Al Jazeera",
       "category": "CENTRAL BANKS",
       "currency": "JPY",
       "dir": "BULLISH",
       "impact": "HIGH",
-      "publishedAt": "Wed, 16 Dec 2026 04:56:00 GMT",
+      "publishedAt": "Wed, 16 Dec 2026 09:46:50 GMT",
       "currencyImpacts": [
         {
           "code": "JPY",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Bank of Japan set to take rates to 31-year high (reported by The Japan Times). Bank of Japan set to take rates to 31-year high The Japan Times Market participants are evaluating the full implications of this report for the JPY interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "Japan’s yen continues slide, nearing low that triggered intervention (reported by Al Jazeera). Japan’s yen continues slide, nearing low that triggered intervention Al Jazeera Market participants are evaluating the full implications of this report for the JPY interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
-        "Core Headline & Source (The Japan Times): Bank of Japan set to take rates to 31-year high.",
-        "Full Report Context: Bank of Japan set to take rates to 31-year high The Japan Times.",
+        "Core Headline & Source (Al Jazeera): Japan’s yen continues slide, nearing low that triggered intervention.",
+        "Full Report Context: Japan’s yen continues slide, nearing low that triggered intervention Al Jazeera.",
         "Direct JPY Currency Impact (BULLISH): The details across the full report lean BULLISH for JPY by shifting near-term monetary policy expectations and institutional capital flows."
       ],
-      "fullArticleText": "Bank of Japan set to take rates to 31-year high The Japan Times",
-      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNRng3M0h0UGpMU01Hc3lIMko5OVN1ZGlQVE1WZmRhV3FvUGhINmxGTUQwam9vWGRmNGpqSTRCUVozYVY2WVphbllPbS1hTHFCVGdoZ2gzNU1MX1hmeUs0UFhiQ2h5QVpyTEpSSXMzaWVnMlN6UTdVbTl4M3Bfc0I1ZU8wNVJCMXZD?oc=5"
+      "fullArticleText": "Japan’s yen continues slide, nearing low that triggered intervention Al Jazeera",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNUW4zZTRDNmF0UkpHSXFDSVVMU3YyU0hTRUw1NkN6N3lpN2ticllkZHdaWkVzaGU4a0t1eEVQUC0tNVc1S0tOOGlSWVhJUnpMSVJUckhJSy1sVTVwWEFoV0hHY1ljV1dCQTRHa3pseXhoQUl0UEl4Wkx6U3JKckpuSUZ5SGRDOWxrRjNkS0JHNkx1RzV1X3E3b3J2dG9lMDB3RU5NOG0tdjRqY3JqNGtsbdIBtgFBVV95cUxQbVA4U29wR3l2THlFcU9zY0RiLWRtdWpTVWZUMDk2NXZ6NDhtOFpkQUpqVW51dXdjQjFCbGY5MmJ5VjVWQUljTmtRRENzaFRWSDhqYVdUZnRWSXRieUtWNDg1NGl6bkRCOUlfZGhEcHV5R0RtMWk2M25CR2Q5bGJvejl1b21CUGNkRFJkNlo3enI4MWZzS2hiMlB5c1U2MjdtRXE4cUQyN2tHbE5NUWJNMlpZSkU0UQ?oc=5"
     },
     {
       "title": "Australian Dollar recovers as RBA doubts over adequacy of policy restrictiveness",
@@ -2467,119 +2582,234 @@
       "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPWk1qd3pfRlhDWUNXQ2ZsVGxwUEFablN1V25GcldwY2xNdElaaXh1RkZ2WFM0QkZnbWo5bzhFS21jbVgxQ1kxeGE2VlkwU3pIbjhmQ09nMHV1eWplV2RXc3VMYTdZcVJzSVkxazR5d1FIaGlMSERHeDBHVFJLTHgwMzlVdzhRSFFUa3hneWRONVM5NkJDeGxyQ3FId3hVeHVRTERVanRvSDh0Zw?oc=5"
     },
     {
-      "title": "NZ’s economy set to outpace Australia, raising new interest rate questions",
-      "source": "mpamag.com",
-      "category": "CENTRAL BANKS",
-      "currency": "NZD",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "Wed, 16 Dec 2026 18:01:38 GMT",
-      "currencyImpacts": [
-        {
-          "code": "NZD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "NZ’s economy set to outpace Australia, raising new interest rate questions (reported by mpamag.com). NZ’s economy set to outpace Australia, raising new interest rate questions mpamag.com Market participants are evaluating the full implications of this report for the NZD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
-      "keyTakeaways": [
-        "Core Headline & Source (mpamag.com): NZ’s economy set to outpace Australia, raising new interest rate questions.",
-        "Full Report Context: NZ’s economy set to outpace Australia, raising new interest rate questions mpamag.com.",
-        "Direct NZD Currency Impact (BULLISH): The details across the full report lean BULLISH for NZD by shifting near-term monetary policy expectations and institutional capital flows."
-      ],
-      "fullArticleText": "NZ’s economy set to outpace Australia, raising new interest rate questions mpamag.com",
-      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPLVRETTFDczhpZHMxUVhxQjRSVi0tRjZzTTBCc2xLektPRFc0U3A2enh2WUVwSXdDX2xHM1FUaUNRWl9IdklPZlFGMGR3aFk5UWh5ZHNDTnVZMjhtZkZ6VE9SMHY0Uzd3QWxGQkY5WGUxaUtnYXdvNXU1dUJyVUx4OElWemJ4VTVjNWswWEQ5V1ZTSjlMalMtM3QtX29KX29uRk56bC1rbTFkdXlENVN1ZVNUclhlUU5LOEE?oc=5"
-    },
-    {
-      "title": "New Zealand central bank raises cash rate, flags steeper hiking path",
+      "title": "ECB to hike interest rates again as investors look ahead to 2027",
       "source": "Reuters",
       "category": "CENTRAL BANKS",
-      "currency": "NZD",
+      "currency": "EUR",
       "dir": "BULLISH",
       "impact": "HIGH",
-      "publishedAt": "Tue, 08 Dec 2026 08:00:00 GMT",
+      "publishedAt": "Thu, 17 Dec 2026 07:44:12 GMT",
       "currencyImpacts": [
         {
-          "code": "NZD",
+          "code": "EUR",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "New Zealand central bank raises cash rate, flags steeper hiking path (reported by Reuters). New Zealand central bank raises cash rate, flags steeper hiking path Reuters Market participants are evaluating the full implications of this report for the NZD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "ECB to hike interest rates again as investors look ahead to 2027 (reported by Reuters). ECB to hike interest rates again as investors look ahead to 2027 Reuters Market participants are evaluating the full implications of this report for the EUR interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
-        "Core Headline & Source (Reuters): New Zealand central bank raises cash rate, flags steeper hiking path.",
-        "Full Report Context: New Zealand central bank raises cash rate, flags steeper hiking path Reuters.",
-        "Direct NZD Currency Impact (BULLISH): The details across the full report lean BULLISH for NZD by shifting near-term monetary policy expectations and institutional capital flows."
+        "Core Headline & Source (Reuters): ECB to hike interest rates again as investors look ahead to 2027.",
+        "Full Report Context: ECB to hike interest rates again as investors look ahead to 2027 Reuters.",
+        "Direct EUR Currency Impact (BULLISH): The details across the full report lean BULLISH for EUR by shifting near-term monetary policy expectations and institutional capital flows."
       ],
-      "fullArticleText": "New Zealand central bank raises cash rate, flags steeper hiking path Reuters",
-      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQb1NvOXBYbGl4SWpwVkxsQ1JBVTNEVDZydWJDcUhvLXRzWXhZNEZYUmZJTE1XTmJ5VEtzckZXczVrMGJIYTB0UERibWZEWHVNdDh4RW96dVZQV2ExUXJQejVldUxJMmNHQXZCQ0VQeUFXOHk5cE5MNXhOS2xLVnJSUDZnek9GR2hBbjFMWGtWcTJ0cnJjd1g4Q25yM3owR29CYm8xZUxlWkxQdDdnWjJ3R2FTTV9vcnR1MDRGNl9JV09vQzlhNklaNnFfdkRySG84?oc=5"
+      "fullArticleText": "ECB to hike interest rates again as investors look ahead to 2027 Reuters",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNQlhiMFJJand6dEROZ0YwbHpMa3NkdGlkU29wQ180N2o4Y1JCM0d6QUJfbzdvU1d2dmlDZ09jRms0ZjdpdWtOcGU1WlBmN2Q2NWJjZzdZOF9oMzRHNi1lZVJDTWFuX1d3NzE2SHFVaXEzV2libUstVTY1V18xXzZPdTlZSWpNb01pd1lzWm1PWUN4X1lsUkE?oc=5"
     },
     {
-      "title": "New Zealand Dollar rallies after RBNZ's 25 bps rate hike as USD bulls await Fed decision",
+      "title": "Why Women at the Top of Europe’s Central Bank Are a Rare Sight",
+      "source": "The New York Times",
+      "category": "CENTRAL BANKS",
+      "currency": "EUR",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "Thu, 17 Dec 2026 10:02:20 GMT",
+      "currencyImpacts": [
+        {
+          "code": "EUR",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Why Women at the Top of Europe’s Central Bank Are a Rare Sight (reported by The New York Times). Why Women at the Top of Europe’s Central Bank Are a Rare Sight The New York Times Market participants are evaluating the full implications of this report for the EUR interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Core Headline & Source (The New York Times): Why Women at the Top of Europe’s Central Bank Are a Rare Sight.",
+        "Full Report Context: Why Women at the Top of Europe’s Central Bank Are a Rare Sight The New York Times.",
+        "Direct EUR Currency Impact (BULLISH): The details across the full report lean BULLISH for EUR by shifting near-term monetary policy expectations and institutional capital flows."
+      ],
+      "fullArticleText": "Why Women at the Top of Europe’s Central Bank Are a Rare Sight The New York Times",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQUjRocEJudHFkbHlQZTZMbDQ4ZUZrLW9NeXB4RThhMEpGSWJobXBSbkZWVURNMVA5MnNPb1ljUUd5ek5iT1JnM0Z5YUN4czBscy0tYUNhVV9nWl8wcVprVENzdlhPZ0U0UEJkdVBrdlpGdkJ6NGpFeFZNQUxCWkVlWGlwd2NFdjZaYmFn?oc=5"
+    },
+    {
+      "title": "EU appoints Spainard de Cos new head of European Central Bank",
+      "source": "DW.com",
+      "category": "CENTRAL BANKS",
+      "currency": "EUR",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "Thu, 17 Dec 2026 01:28:54 GMT",
+      "currencyImpacts": [
+        {
+          "code": "EUR",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "EU appoints Spainard de Cos new head of European Central Bank (reported by DW.com). EU appoints Spainard de Cos new head of European Central Bank DW.com Market participants are evaluating the full implications of this report for the EUR interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Core Headline & Source (DW.com): EU appoints Spainard de Cos new head of European Central Bank.",
+        "Full Report Context: EU appoints Spainard de Cos new head of European Central Bank DW.com.",
+        "Direct EUR Currency Impact (BULLISH): The details across the full report lean BULLISH for EUR by shifting near-term monetary policy expectations and institutional capital flows."
+      ],
+      "fullArticleText": "EU appoints Spainard de Cos new head of European Central Bank DW.com",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNNnd0dzZtblB0azVQa1F0RzFKeTAtb1dOX1J1Rzc2UTc3Uk1CTXhhOGREMU1WX2xkZ2ZmT0VzQThvN2V3XzlPYkctSzlUWWRraHd2NXk1UTUxSGtEVU5oQ20yaVkwdnBneEdTdnl1c0JBOU50UnAxSGV4YTV2WnFDUUx0THZSdlZCSG5QZ2Z30gGOAUFVX3lxTE1YYWpFbmJXREV3OGhxd2c2Y3hxUGcycXB3QXhrNVp2OXdILXlaNGN4WUI0Tm1PUGRrYW1PdEtDMlVnRlV0OHVOX0lMN21xNU9QcUV3U1VwRU4zSFdCTG5KcWQ0Q2JfQ3gxZTVoMnlXY1EwblFyQ2pOUzF6T2k4WklNWk5oc3ItSUt4OVEzNHc?oc=5"
+    },
+    {
+      "title": "Lagarde’s last ECB rate hike, according to ‘Milton Friedman’",
+      "source": "POLITICO.eu",
+      "category": "CENTRAL BANKS",
+      "currency": "EUR",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "Tue, 15 Dec 2026 10:12:00 GMT",
+      "currencyImpacts": [
+        {
+          "code": "EUR",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Lagarde’s last ECB rate hike, according to ‘Milton Friedman’ (reported by POLITICO.eu). Lagarde’s last ECB rate hike, according to ‘Milton Friedman’ POLITICO.eu Market participants are evaluating the full implications of this report for the EUR interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Core Headline & Source (POLITICO.eu): Lagarde’s last ECB rate hike, according to ‘Milton Friedman’.",
+        "Full Report Context: Lagarde’s last ECB rate hike, according to ‘Milton Friedman’ POLITICO.eu.",
+        "Direct EUR Currency Impact (BULLISH): The details across the full report lean BULLISH for EUR by shifting near-term monetary policy expectations and institutional capital flows."
+      ],
+      "fullArticleText": "Lagarde’s last ECB rate hike, according to ‘Milton Friedman’ POLITICO.eu",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNdzY4aXJtOFJTRnpOV3BrVGY2VFF1TmREdUQ2UGdMUDdybHpnTzJ4enVfcG1UVTZ4WWcyZHkzY3NQWEtOand4VndnTHBIYnZDQndPVERtQ3gtTDAwUHo1Z3dQQUhxaVRiaV82T0RYZndxR1ExbW5ZUFo1eF9PRENmXw?oc=5"
+    },
+    {
+      "title": "Europe names its next central bank chief",
+      "source": "Axios",
+      "category": "CENTRAL BANKS",
+      "currency": "EUR",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "Wed, 16 Dec 2026 23:34:06 GMT",
+      "currencyImpacts": [
+        {
+          "code": "EUR",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Europe names its next central bank chief (reported by Axios). Europe names its next central bank chief Axios Market participants are evaluating the full implications of this report for the EUR interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Core Headline & Source (Axios): Europe names its next central bank chief.",
+        "Full Report Context: Europe names its next central bank chief Axios.",
+        "Direct EUR Currency Impact (BULLISH): The details across the full report lean BULLISH for EUR by shifting near-term monetary policy expectations and institutional capital flows."
+      ],
+      "fullArticleText": "Europe names its next central bank chief Axios",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5tQmR6aUdGUWlwNUh4cXdVM2J0eGMyY1BQZF9NUG1nd01idlRiMHRXb2Z4anZuNGo2OHFxWjZaQzdSU0FLTDNsVnRjUWxBWGlTNllTWTJ6Z1ZGd1Ixd2hqdGNxRThHN1J2VzFjdy1PMHNCTkljOXJaeGxDNA?oc=5"
+    },
+    {
+      "title": "PPI: Hotter-than-expected wholesale inflation keeps Fed rate hike in play for January",
+      "source": "Yahoo Finance",
+      "category": "CENTRAL BANKS",
+      "currency": "USD",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "Tue, 15 Dec 2026 15:29:42 GMT",
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "PPI: Hotter-than-expected wholesale inflation keeps Fed rate hike in play for January (reported by Yahoo Finance). PPI: Hotter-than-expected wholesale inflation keeps Fed rate hike in play for January Yahoo Finance Market participants are evaluating the full implications of this report for the USD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Core Headline & Source (Yahoo Finance): PPI: Hotter-than-expected wholesale inflation keeps Fed rate hike in play for January.",
+        "Full Report Context: PPI: Hotter-than-expected wholesale inflation keeps Fed rate hike in play for January Yahoo Finance.",
+        "Direct USD Currency Impact (BULLISH): The details across the full report lean BULLISH for USD by shifting near-term monetary policy expectations and institutional capital flows."
+      ],
+      "fullArticleText": "PPI: Hotter-than-expected wholesale inflation keeps Fed rate hike in play for January Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPeDlZUDczVVhOZTE3MTFmSmIwNTlhVkwxVExKbS1qWDFCVnBHUnFqVFFTX3l3WnNBQkNSQ2UycEZqclktOC1pTmNjRjZJeV9udktpeFB6TTZEaDFVWnVySUxnZTliOTFFd2N4cEx3bXk5WFJEZGpzaEgwUjkzcU00TmVBd2h2UGZfRXJGNjg5UkdFSkEyNkZfMHpST3hrUUJnYTFqMUNPUDBPREtsejZ1Y0piOGhxMkJZT0RFa2lsdV9KcTJtWFR5RjlYUGVtT0pMSTkxRTNCYWJFMy1YM2tueGp3?oc=5"
+    },
+    {
+      "title": "United States Dollar Index pulls back after reaching fresh 21-month highs",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
-      "currency": "NZD",
+      "currency": "USD",
       "dir": "BULLISH",
       "impact": "HIGH",
-      "publishedAt": "Wed, 09 Dec 2026 08:00:00 GMT",
+      "publishedAt": "Thu, 17 Dec 2026 02:36:16 GMT",
       "currencyImpacts": [
         {
-          "code": "NZD",
+          "code": "USD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "New Zealand Dollar rallies after RBNZ's 25 bps rate hike as USD bulls await Fed decision (reported by FXStreet). New Zealand Dollar rallies after RBNZ's 25 bps rate hike as USD bulls await Fed decision FXStreet Market participants are evaluating the full implications of this report for the NZD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "United States Dollar Index pulls back after reaching fresh 21-month highs (reported by FXStreet). United States Dollar Index pulls back after reaching fresh 21-month highs FXStreet Market participants are evaluating the full implications of this report for the USD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
-        "Core Headline & Source (FXStreet): New Zealand Dollar rallies after RBNZ's 25 bps rate hike as USD bulls await Fed decision.",
-        "Full Report Context: New Zealand Dollar rallies after RBNZ's 25 bps rate hike as USD bulls await Fed decision FXStreet.",
-        "Direct NZD Currency Impact (BULLISH): The details across the full report lean BULLISH for NZD by shifting near-term monetary policy expectations and institutional capital flows."
+        "Core Headline & Source (FXStreet): United States Dollar Index pulls back after reaching fresh 21-month highs.",
+        "Full Report Context: United States Dollar Index pulls back after reaching fresh 21-month highs FXStreet.",
+        "Direct USD Currency Impact (BULLISH): The details across the full report lean BULLISH for USD by shifting near-term monetary policy expectations and institutional capital flows."
       ],
-      "fullArticleText": "New Zealand Dollar rallies after RBNZ's 25 bps rate hike as USD bulls await Fed decision FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNREhBSW1icjd6Si15M0FOblY0QzlMMzkweFNLTUJQd1dzVHJrWU5MSGsweEFfaG5reHBSWjVFR3pxQ25WRkRYdEVLQWk0cHpJR004cS1UeVlUSVRWRG5LcUViN2NqUWJObmxRcS15Tm50ZnVrSFhYVmtXZi16RjN4VEFxcjVFR2xNQjlJaGRXYXl0Nm9TUkJHaGVOLVl1V09DZFo3dzRwWWowYkExNUNYT3Z6RkN2QzktZ2MyNFhXRTBtd1dnLUxwYVNn?oc=5"
+      "fullArticleText": "United States Dollar Index pulls back after reaching fresh 21-month highs FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxONFU0am9WbTIzSlFub0RtSmpQQjkxNHBlblpmTXlwc29xYWlPTWFfQTlFbHpUMGdndVJvMm44WUVRVjh6MS1rV1RKWHdsUnctTEpvMDZsLVF3Q2dMN1BMbVFMU0p2Nk1XTl9tTXdJQ0VSYnF4a1o2WmZVc0N3V3lqOFpUdXN6b1RRSEo0SEJmTlFZX0xsS1hicElaaEJ4c2VnWHpoN3VQRHMyeGdZVms4Q1J6aW1ZYU0?oc=5"
     },
     {
-      "title": "Banks lift floating mortgage rates after Reserve Bank hike to 3% | NZ Adviser",
-      "source": "mpamag.com",
+      "title": "Fed's Bowman closely watching inflation for clues on next interest rate move",
+      "source": "Reuters",
       "category": "CENTRAL BANKS",
-      "currency": "NZD",
+      "currency": "USD",
       "dir": "BULLISH",
       "impact": "HIGH",
-      "publishedAt": "Tue, 15 Dec 2026 05:24:38 GMT",
+      "publishedAt": "Wed, 16 Dec 2026 16:06:43 GMT",
       "currencyImpacts": [
         {
-          "code": "NZD",
+          "code": "USD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Banks lift floating mortgage rates after Reserve Bank hike to 3% | NZ Adviser (reported by mpamag.com). Banks lift floating mortgage rates after Reserve Bank hike to 3% | NZ Adviser mpamag.com Market participants are evaluating the full implications of this report for the NZD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "Fed's Bowman closely watching inflation for clues on next interest rate move (reported by Reuters). Fed's Bowman closely watching inflation for clues on next interest rate move Reuters Market participants are evaluating the full implications of this report for the USD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
-        "Core Headline & Source (mpamag.com): Banks lift floating mortgage rates after Reserve Bank hike to 3% | NZ Adviser.",
-        "Full Report Context: Banks lift floating mortgage rates after Reserve Bank hike to 3% | NZ Adviser mpamag.com.",
-        "Direct NZD Currency Impact (BULLISH): The details across the full report lean BULLISH for NZD by shifting near-term monetary policy expectations and institutional capital flows."
+        "Core Headline & Source (Reuters): Fed's Bowman closely watching inflation for clues on next interest rate move.",
+        "Full Report Context: Fed's Bowman closely watching inflation for clues on next interest rate move Reuters.",
+        "Direct USD Currency Impact (BULLISH): The details across the full report lean BULLISH for USD by shifting near-term monetary policy expectations and institutional capital flows."
       ],
-      "fullArticleText": "Banks lift floating mortgage rates after Reserve Bank hike to 3% | NZ Adviser mpamag.com",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQRlNDVktMWXctZk5ER21rT19RQ0pFRlZSLVpfN1UyeU43RXdnVnprZzhVaDRPeTBvNzd6NGEtUHQ1bUl0b3NtV29wYW1MYlhtLTVhejdndzNmLXl4NGY1alMzN0lBbHRXUG41ZHdNUng5TWk0cFp1VXF2WF96VUNDNk1DdUUxNXVTSkpDVjc0RkFVVXVDLUVHMzJpMkY2REZ1MDY5UDlqdGNOUV9Kd1E?oc=5"
+      "fullArticleText": "Fed's Bowman closely watching inflation for clues on next interest rate move Reuters",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOc3BLRV9PT2NXMXNkQW5hNEJiYmVjQzQ0bHhLU20yNHVfaFBXSzAwOTQ0bXZmM3RqSi1VNGN1RU5EeUhrOGs4STMzRUNMTnVzN1FZcXJuTnNhOWZueEZBeDJrV2ctMGo1UGhiM2x3R1dLdnRZTHphd0l3SDVBLTRGYlFGTGpVYVRxdmJDMWszR04zMEljWUdUTE9DV09kMlFfaUJnZzB2cVFmZjZXNjRRTA?oc=5"
     },
     {
-      "title": "New Zealand Unexpectedly Holds Interest Rates Steady; Kiwi Falls",
-      "source": "Bloomberg",
+      "title": "New York Fed President Williams points to more rate hikes, cites AI's impact",
+      "source": "CNBC",
       "category": "CENTRAL BANKS",
-      "currency": "NZD",
-      "dir": "BEARISH",
+      "currency": "USD",
+      "dir": "BULLISH",
       "impact": "HIGH",
-      "publishedAt": "Tue, 27 Oct 2026 07:00:00 GMT",
+      "publishedAt": "Tue, 15 Dec 2026 18:15:05 GMT",
       "currencyImpacts": [
         {
-          "code": "NZD",
-          "dir": "BEARISH"
+          "code": "USD",
+          "dir": "BULLISH"
         }
       ],
-      "summaryEn": "New Zealand Unexpectedly Holds Interest Rates Steady; Kiwi Falls (reported by Bloomberg). New Zealand Unexpectedly Holds Interest Rates Steady; Kiwi Falls Bloomberg Market participants are evaluating the full implications of this report for the NZD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "New York Fed President Williams points to more rate hikes, cites AI's impact (reported by CNBC). New York Fed President Williams points to more rate hikes, cites AI's impact CNBC Market participants are evaluating the full implications of this report for the USD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
-        "Core Headline & Source (Bloomberg): New Zealand Unexpectedly Holds Interest Rates Steady; Kiwi Falls.",
-        "Full Report Context: New Zealand Unexpectedly Holds Interest Rates Steady; Kiwi Falls Bloomberg.",
-        "Direct NZD Currency Impact (BEARISH): The details across the full report lean BEARISH for NZD by shifting near-term monetary policy expectations and institutional capital flows."
+        "Core Headline & Source (CNBC): New York Fed President Williams points to more rate hikes, cites AI's impact.",
+        "Full Report Context: New York Fed President Williams points to more rate hikes, cites AI's impact CNBC.",
+        "Direct USD Currency Impact (BULLISH): The details across the full report lean BULLISH for USD by shifting near-term monetary policy expectations and institutional capital flows."
       ],
-      "fullArticleText": "New Zealand Unexpectedly Holds Interest Rates Steady; Kiwi Falls Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQaWN4OTVCRFRvNlVxaWlhU0x5Z3Y1cGNEdmhnQkd2NXlwenROa2VuLXJkYlNNako3XzU5VFpFVGRsdHVqeHAxNGF3VXNyOGFDYVE0Q0NsVUU3V25Wd0RJa19idTAzZ0RocVF1R2xkQm9kTVotNjRjQ2daa1NpcTZYc2ZMcnJ2Z3RBZHZQZE05M0M2SVh6LTFRdFhuSEVpT3ZhcDlSeE4waER5ZjQzNkUwdkMxanc?oc=5"
+      "fullArticleText": "New York Fed President Williams points to more rate hikes, cites AI's impact CNBC",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE04NXZfLTlEU3FzVzdkbWlVVmNQUm5EMUV0WW0tY2VCeW9pUTMxZ1RfUkQ3cThhLXBteEpzZ3ZwVkpQZUFValZ0ZWdIVmJZWGhleDRiRzRTUElZYWpDRmpwZHZJNlhXWGxSTmlrR2JBUGdzdVE0UHBuOHNMSS3SAYIBQVVfeXFMTU55VnZRaDUwSzFPWXZRMUY0NVdzRmNjRi1iUEEyNlJJNU96NXNQcG1SZDZNRVV5X01ObTlTWElYcTRaQ3dLVGpSSXgtRXNlQTFfTDFCbTdYUThLU3Rhd2tLUXdRamhoM08xaUp1ZVdsbk9tV2cxNU1BV0I5aElLME94UQ?oc=5"
+    },
+    {
+      "title": "Dollar scales new highs on hawkish Fed projections, fresh US data",
+      "source": "Reuters",
+      "category": "CENTRAL BANKS",
+      "currency": "USD",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "Wed, 16 Dec 2026 20:36:57 GMT",
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Dollar scales new highs on hawkish Fed projections, fresh US data (reported by Reuters). Dollar scales new highs on hawkish Fed projections, fresh US data Reuters Market participants are evaluating the full implications of this report for the USD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Core Headline & Source (Reuters): Dollar scales new highs on hawkish Fed projections, fresh US data.",
+        "Full Report Context: Dollar scales new highs on hawkish Fed projections, fresh US data Reuters.",
+        "Direct USD Currency Impact (BULLISH): The details across the full report lean BULLISH for USD by shifting near-term monetary policy expectations and institutional capital flows."
+      ],
+      "fullArticleText": "Dollar scales new highs on hawkish Fed projections, fresh US data Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOc0QtWUEzQjI4WHdwRTVKTjliQjVQTktKeTdCbEZmeFlOY3JuVHZGcm56X2ptaThqX08tb2VRRVpjUlVHSEJuSnM4dlV5Q1Brc3ExRUFBRVZ4NGVEQ1JZM2dKNnpQUjdHYWVzWVhSaWxpaGFJNmZUMkhLQjhBTFF6cTlpY0xxNU14OGgxRHVSdDg3alN2a1o3N1ZyZU85ZWJvWlRr?oc=5"
     }
   ],
   "economicCalendar": {
@@ -36456,36 +36686,6 @@
             },
             {
               "date": "Thu, Oct 29",
-              "actual": "2.90%",
-              "forecast": "—",
-              "previous": "3.40%"
-            },
-            {
-              "date": "Thu, Oct 29",
-              "actual": "2.40%",
-              "forecast": "—",
-              "previous": "3.20%"
-            },
-            {
-              "date": "Thu, Oct 29",
-              "actual": "2.10%",
-              "forecast": "2.60%",
-              "previous": "4.50%"
-            },
-            {
-              "date": "Thu, Oct 29",
-              "actual": "2.50%",
-              "forecast": "2.40%",
-              "previous": "3.40%"
-            },
-            {
-              "date": "Thu, Oct 29",
-              "actual": "3.70%",
-              "forecast": "3.60%",
-              "previous": "3.50%"
-            },
-            {
-              "date": "Thu, Oct 29",
               "actual": "0.30%",
               "forecast": "0.30%",
               "previous": "0.30%"
@@ -36498,15 +36698,39 @@
             },
             {
               "date": "Thu, Oct 29",
-              "actual": "3.10%",
-              "forecast": "3.10%",
-              "previous": "3.00%"
-            },
-            {
-              "date": "Thu, Oct 29",
               "actual": "0.40%",
               "forecast": "—",
               "previous": "0.40%"
+            },
+            {
+              "date": "Wed, Oct 14",
+              "actual": "338.90",
+              "forecast": "—",
+              "previous": "337.76"
+            },
+            {
+              "date": "Wed, Sep 30",
+              "actual": "1.90%",
+              "forecast": "—",
+              "previous": "2.00%"
+            },
+            {
+              "date": "Wed, Sep 30",
+              "actual": "0.30%",
+              "forecast": "0.30%",
+              "previous": "0.10%"
+            },
+            {
+              "date": "Wed, Sep 30",
+              "actual": "0.40%",
+              "forecast": "—",
+              "previous": "0.10%"
+            },
+            {
+              "date": "Fri, Sep 11",
+              "actual": "337.76",
+              "forecast": "—",
+              "previous": "336.79"
             }
           ]
         },
@@ -36530,45 +36754,9 @@
             },
             {
               "date": "Thu, Oct 29",
-              "actual": "2.90%",
-              "forecast": "—",
-              "previous": "3.40%"
-            },
-            {
-              "date": "Thu, Oct 29",
-              "actual": "2.40%",
-              "forecast": "—",
-              "previous": "3.20%"
-            },
-            {
-              "date": "Thu, Oct 29",
-              "actual": "2.10%",
-              "forecast": "2.60%",
-              "previous": "4.50%"
-            },
-            {
-              "date": "Thu, Oct 29",
-              "actual": "2.50%",
-              "forecast": "2.40%",
-              "previous": "3.40%"
-            },
-            {
-              "date": "Thu, Oct 29",
               "actual": "3.70%",
               "forecast": "3.60%",
               "previous": "3.50%"
-            },
-            {
-              "date": "Thu, Oct 29",
-              "actual": "0.30%",
-              "forecast": "0.30%",
-              "previous": "0.30%"
-            },
-            {
-              "date": "Thu, Oct 29",
-              "actual": "0.50%",
-              "forecast": "0.50%",
-              "previous": "0.30%"
             },
             {
               "date": "Thu, Oct 29",
@@ -36577,10 +36765,34 @@
               "previous": "3.00%"
             },
             {
-              "date": "Thu, Oct 29",
-              "actual": "0.40%",
+              "date": "Wed, Oct 14",
+              "actual": "338.90",
               "forecast": "—",
-              "previous": "0.40%"
+              "previous": "337.76"
+            },
+            {
+              "date": "Wed, Sep 30",
+              "actual": "1.90%",
+              "forecast": "—",
+              "previous": "2.00%"
+            },
+            {
+              "date": "Wed, Sep 30",
+              "actual": "3.50%",
+              "forecast": "3.70%",
+              "previous": "3.40%"
+            },
+            {
+              "date": "Wed, Sep 30",
+              "actual": "3.00%",
+              "forecast": "3.30%",
+              "previous": "3.00%"
+            },
+            {
+              "date": "Fri, Sep 11",
+              "actual": "337.76",
+              "forecast": "—",
+              "previous": "336.79"
             }
           ]
         },
@@ -36610,12 +36822,6 @@
             },
             {
               "date": "Wed, Oct 14",
-              "actual": "3.70%",
-              "forecast": "3.60%",
-              "previous": "3.40%"
-            },
-            {
-              "date": "Wed, Oct 14",
               "actual": "338.90",
               "forecast": "—",
               "previous": "337.76"
@@ -36646,15 +36852,21 @@
             },
             {
               "date": "Wed, Oct 14",
-              "actual": "2.60%",
-              "forecast": "2.50%",
-              "previous": "2.40%"
-            },
-            {
-              "date": "Wed, Oct 14",
               "actual": "0.30%",
               "forecast": "0.20%",
               "previous": "0.30%"
+            },
+            {
+              "date": "Fri, Sep 11",
+              "actual": "0.20%",
+              "forecast": "—",
+              "previous": "0.30%"
+            },
+            {
+              "date": "Fri, Sep 11",
+              "actual": "334.13",
+              "forecast": "—",
+              "previous": "332.81"
             }
           ]
         },
@@ -36663,19 +36875,13 @@
           "impact": "HIGH",
           "isMain": true,
           "title": "Headline CPI YoY",
-          "actual": "0.20%",
+          "actual": "336.30",
           "forecast": "—",
-          "previous": "0.20%",
+          "previous": "334.13",
           "lastReleaseDate": "Wed, Oct 14",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
-            {
-              "date": "Wed, Oct 14",
-              "actual": "0.20%",
-              "forecast": "—",
-              "previous": "0.20%"
-            },
             {
               "date": "Wed, Oct 14",
               "actual": "336.30",
@@ -36708,27 +36914,33 @@
             },
             {
               "date": "Wed, Oct 14",
-              "actual": "0.59%",
-              "forecast": "—",
-              "previous": "0.32%"
-            },
-            {
-              "date": "Wed, Oct 14",
-              "actual": "0.60%",
-              "forecast": "0.60%",
-              "previous": "0.40%"
-            },
-            {
-              "date": "Wed, Oct 14",
               "actual": "2.60%",
               "forecast": "2.50%",
               "previous": "2.40%"
             },
             {
-              "date": "Wed, Oct 14",
-              "actual": "0.30%",
-              "forecast": "0.20%",
-              "previous": "0.30%"
+              "date": "Fri, Sep 11",
+              "actual": "334.13",
+              "forecast": "—",
+              "previous": "332.81"
+            },
+            {
+              "date": "Fri, Sep 11",
+              "actual": "3.40%",
+              "forecast": "3.40%",
+              "previous": "3.40%"
+            },
+            {
+              "date": "Fri, Sep 11",
+              "actual": "337.76",
+              "forecast": "—",
+              "previous": "336.79"
+            },
+            {
+              "date": "Fri, Sep 11",
+              "actual": "334.98",
+              "forecast": "334.85",
+              "previous": "333.92"
             }
           ]
         },
@@ -36758,12 +36970,6 @@
             },
             {
               "date": "Wed, Oct 14",
-              "actual": "3.70%",
-              "forecast": "3.60%",
-              "previous": "3.40%"
-            },
-            {
-              "date": "Wed, Oct 14",
               "actual": "338.90",
               "forecast": "—",
               "previous": "337.76"
@@ -36794,15 +37000,21 @@
             },
             {
               "date": "Wed, Oct 14",
-              "actual": "2.60%",
-              "forecast": "2.50%",
-              "previous": "2.40%"
-            },
-            {
-              "date": "Wed, Oct 14",
               "actual": "0.30%",
               "forecast": "0.20%",
               "previous": "0.30%"
+            },
+            {
+              "date": "Fri, Sep 11",
+              "actual": "0.20%",
+              "forecast": "—",
+              "previous": "0.30%"
+            },
+            {
+              "date": "Fri, Sep 11",
+              "actual": "334.13",
+              "forecast": "—",
+              "previous": "332.81"
             }
           ]
         },
@@ -36811,19 +37023,13 @@
           "impact": "HIGH",
           "isMain": true,
           "title": "Core CPI YoY",
-          "actual": "0.20%",
+          "actual": "336.30",
           "forecast": "—",
-          "previous": "0.20%",
+          "previous": "334.13",
           "lastReleaseDate": "Wed, Oct 14",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
-            {
-              "date": "Wed, Oct 14",
-              "actual": "0.20%",
-              "forecast": "—",
-              "previous": "0.20%"
-            },
             {
               "date": "Wed, Oct 14",
               "actual": "336.30",
@@ -36856,27 +37062,33 @@
             },
             {
               "date": "Wed, Oct 14",
-              "actual": "0.59%",
-              "forecast": "—",
-              "previous": "0.32%"
-            },
-            {
-              "date": "Wed, Oct 14",
-              "actual": "0.60%",
-              "forecast": "0.60%",
-              "previous": "0.40%"
-            },
-            {
-              "date": "Wed, Oct 14",
               "actual": "2.60%",
               "forecast": "2.50%",
               "previous": "2.40%"
             },
             {
-              "date": "Wed, Oct 14",
-              "actual": "0.30%",
-              "forecast": "0.20%",
-              "previous": "0.30%"
+              "date": "Fri, Sep 11",
+              "actual": "334.13",
+              "forecast": "—",
+              "previous": "332.81"
+            },
+            {
+              "date": "Fri, Sep 11",
+              "actual": "3.40%",
+              "forecast": "3.40%",
+              "previous": "3.40%"
+            },
+            {
+              "date": "Fri, Sep 11",
+              "actual": "337.76",
+              "forecast": "—",
+              "previous": "336.79"
+            },
+            {
+              "date": "Fri, Sep 11",
+              "actual": "334.98",
+              "forecast": "334.85",
+              "previous": "333.92"
             }
           ]
         },
@@ -36906,21 +37118,9 @@
             },
             {
               "date": "Thu, Oct 15",
-              "actual": "5.10%",
-              "forecast": "—",
-              "previous": "4.80%"
-            },
-            {
-              "date": "Thu, Oct 15",
               "actual": "0.80%",
               "forecast": "0.30%",
               "previous": "0.20%"
-            },
-            {
-              "date": "Thu, Oct 15",
-              "actual": "6.30%",
-              "forecast": "5.30%",
-              "previous": "5.50%"
             },
             {
               "date": "Thu, Oct 15",
@@ -36948,9 +37148,21 @@
             },
             {
               "date": "Thu, Sep 10",
-              "actual": "4.80%",
+              "actual": "0.20%",
+              "forecast": "0.30%",
+              "previous": "0.30%"
+            },
+            {
+              "date": "Thu, Sep 10",
+              "actual": "0.40%",
+              "forecast": "0.40%",
+              "previous": "0.20%"
+            },
+            {
+              "date": "Thu, Sep 10",
+              "actual": "0.30%",
               "forecast": "—",
-              "previous": "4.80%"
+              "previous": "0.40%"
             }
           ]
         },
@@ -36980,21 +37192,9 @@
             },
             {
               "date": "Thu, Oct 15",
-              "actual": "5.10%",
-              "forecast": "—",
-              "previous": "4.80%"
-            },
-            {
-              "date": "Thu, Oct 15",
               "actual": "0.80%",
               "forecast": "0.30%",
               "previous": "0.20%"
-            },
-            {
-              "date": "Thu, Oct 15",
-              "actual": "6.30%",
-              "forecast": "5.30%",
-              "previous": "5.50%"
             },
             {
               "date": "Thu, Oct 15",
@@ -37022,9 +37222,21 @@
             },
             {
               "date": "Thu, Sep 10",
-              "actual": "4.80%",
+              "actual": "0.20%",
+              "forecast": "0.30%",
+              "previous": "0.30%"
+            },
+            {
+              "date": "Thu, Sep 10",
+              "actual": "0.40%",
+              "forecast": "0.40%",
+              "previous": "0.20%"
+            },
+            {
+              "date": "Thu, Sep 10",
+              "actual": "0.30%",
               "forecast": "—",
-              "previous": "4.80%"
+              "previous": "0.40%"
             }
           ]
         },
@@ -37305,18 +37517,6 @@
               "actual": "3.0K",
               "forecast": "90.0K",
               "previous": "186.0K"
-            },
-            {
-              "date": "Fri, Oct 02",
-              "actual": "15.0K",
-              "forecast": "10.0K",
-              "previous": "21.0K"
-            },
-            {
-              "date": "Fri, Oct 02",
-              "actual": "-18.0K",
-              "forecast": "—",
-              "previous": "44.0K"
             }
           ]
         },
@@ -37325,72 +37525,24 @@
           "impact": "HIGH",
           "isMain": true,
           "title": "Unemployment Rate (U-3)",
-          "actual": "1695.0K",
-          "forecast": "1720.0K",
-          "previous": "1722.0K",
-          "lastReleaseDate": "Thu, Oct 29",
+          "actual": "4.20%",
+          "forecast": "4.10%",
+          "previous": "4.10%",
+          "lastReleaseDate": "Fri, Oct 02",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
             {
-              "date": "Thu, Oct 29",
-              "actual": "1695.0K",
-              "forecast": "1720.0K",
-              "previous": "1722.0K"
+              "date": "Fri, Oct 02",
+              "actual": "4.20%",
+              "forecast": "4.10%",
+              "previous": "4.10%"
             },
             {
-              "date": "Thu, Oct 29",
-              "actual": "195.0K",
-              "forecast": "199.0K",
-              "previous": "195.0K"
-            },
-            {
-              "date": "Thu, Oct 29",
-              "actual": "197.0K",
+              "date": "Fri, Oct 02",
+              "actual": "7.60%",
               "forecast": "—",
-              "previous": "198.0K"
-            },
-            {
-              "date": "Thu, Oct 22",
-              "actual": "1722.0K",
-              "forecast": "1720.0K",
-              "previous": "1703.0K"
-            },
-            {
-              "date": "Thu, Oct 22",
-              "actual": "195.0K",
-              "forecast": "200.0K",
-              "previous": "200.0K"
-            },
-            {
-              "date": "Thu, Oct 22",
-              "actual": "198.0K",
-              "forecast": "—",
-              "previous": "198.8K"
-            },
-            {
-              "date": "Thu, Oct 15",
-              "actual": "1703.0K",
-              "forecast": "1710.0K",
-              "previous": "1714.0K"
-            },
-            {
-              "date": "Thu, Oct 15",
-              "actual": "200.0K",
-              "forecast": "200.0K",
-              "previous": "198.0K"
-            },
-            {
-              "date": "Thu, Oct 15",
-              "actual": "198.8K",
-              "forecast": "—",
-              "previous": "198.2K"
-            },
-            {
-              "date": "Thu, Oct 08",
-              "actual": "1714.0K",
-              "forecast": "1708.0K",
-              "previous": "1699.0K"
+              "previous": "7.70%"
             }
           ]
         },
@@ -37399,30 +37551,18 @@
           "impact": "HIGH",
           "isMain": true,
           "title": "Average Hourly Earnings MoM",
-          "actual": "0.70%",
+          "actual": "-0.30%",
           "forecast": "—",
-          "previous": "0.90%",
-          "lastReleaseDate": "Fri, Oct 30",
+          "previous": "0.20%",
+          "lastReleaseDate": "Wed, Oct 14",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
-            {
-              "date": "Fri, Oct 30",
-              "actual": "0.70%",
-              "forecast": "—",
-              "previous": "0.90%"
-            },
             {
               "date": "Wed, Oct 14",
               "actual": "-0.30%",
               "forecast": "—",
               "previous": "0.20%"
-            },
-            {
-              "date": "Fri, Oct 02",
-              "actual": "3.20%",
-              "forecast": "3.20%",
-              "previous": "3.10%"
             },
             {
               "date": "Fri, Oct 02",
@@ -37443,42 +37583,18 @@
           "impact": "HIGH",
           "isMain": true,
           "title": "Average Hourly Earnings YoY",
-          "actual": "0.70%",
-          "forecast": "—",
-          "previous": "0.90%",
-          "lastReleaseDate": "Fri, Oct 30",
+          "actual": "3.20%",
+          "forecast": "3.20%",
+          "previous": "3.10%",
+          "lastReleaseDate": "Fri, Oct 02",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
-            {
-              "date": "Fri, Oct 30",
-              "actual": "0.70%",
-              "forecast": "—",
-              "previous": "0.90%"
-            },
-            {
-              "date": "Wed, Oct 14",
-              "actual": "-0.30%",
-              "forecast": "—",
-              "previous": "0.20%"
-            },
             {
               "date": "Fri, Oct 02",
               "actual": "3.20%",
               "forecast": "3.20%",
               "previous": "3.10%"
-            },
-            {
-              "date": "Fri, Oct 02",
-              "actual": "0.30%",
-              "forecast": "0.30%",
-              "previous": "0.30%"
-            },
-            {
-              "date": "Fri, Sep 11",
-              "actual": "0.20%",
-              "forecast": "—",
-              "previous": "0.10%"
             }
           ]
         },
@@ -37747,19 +37863,13 @@
           "impact": "HIGH",
           "isMain": true,
           "title": "Advance GDP QoQ",
-          "actual": "2.07%",
-          "forecast": "—",
-          "previous": "2.19%",
+          "actual": "1.70%",
+          "forecast": "2.00%",
+          "previous": "2.20%",
           "lastReleaseDate": "Thu, Oct 29",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
-            {
-              "date": "Thu, Oct 29",
-              "actual": "2.07%",
-              "forecast": "—",
-              "previous": "2.19%"
-            },
             {
               "date": "Thu, Oct 29",
               "actual": "1.70%",
@@ -37803,19 +37913,13 @@
           "impact": "HIGH",
           "isMain": true,
           "title": "Preliminary GDP QoQ",
-          "actual": "2.07%",
-          "forecast": "—",
-          "previous": "2.19%",
+          "actual": "1.70%",
+          "forecast": "2.00%",
+          "previous": "2.20%",
           "lastReleaseDate": "Thu, Oct 29",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
-            {
-              "date": "Thu, Oct 29",
-              "actual": "2.07%",
-              "forecast": "—",
-              "previous": "2.19%"
-            },
             {
               "date": "Thu, Oct 29",
               "actual": "1.70%",
@@ -37859,19 +37963,13 @@
           "impact": "HIGH",
           "isMain": true,
           "title": "Final GDP QoQ",
-          "actual": "2.07%",
-          "forecast": "—",
-          "previous": "2.19%",
+          "actual": "1.70%",
+          "forecast": "2.00%",
+          "previous": "2.20%",
           "lastReleaseDate": "Thu, Oct 29",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
-            {
-              "date": "Thu, Oct 29",
-              "actual": "2.07%",
-              "forecast": "—",
-              "previous": "2.19%"
-            },
             {
               "date": "Thu, Oct 29",
               "actual": "1.70%",
@@ -37915,19 +38013,13 @@
           "impact": "HIGH",
           "isMain": true,
           "title": "Advance Retail Sales MoM",
-          "actual": "6.56%",
+          "actual": "0.60%",
           "forecast": "—",
-          "previous": "5.72%",
+          "previous": "1.40%",
           "lastReleaseDate": "Thu, Oct 15",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
-            {
-              "date": "Thu, Oct 15",
-              "actual": "6.56%",
-              "forecast": "—",
-              "previous": "5.72%"
-            },
             {
               "date": "Thu, Oct 15",
               "actual": "0.60%",
@@ -37945,12 +38037,6 @@
               "actual": "1.10%",
               "forecast": "0.50%",
               "previous": "1.60%"
-            },
-            {
-              "date": "Wed, Sep 16",
-              "actual": "5.72%",
-              "forecast": "—",
-              "previous": "4.53%"
             },
             {
               "date": "Wed, Sep 16",
@@ -37977,19 +38063,13 @@
           "impact": "HIGH",
           "isMain": true,
           "title": "Core Retail Sales MoM",
-          "actual": "6.56%",
+          "actual": "0.60%",
           "forecast": "—",
-          "previous": "5.72%",
+          "previous": "1.40%",
           "lastReleaseDate": "Thu, Oct 15",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
-            {
-              "date": "Thu, Oct 15",
-              "actual": "6.56%",
-              "forecast": "—",
-              "previous": "5.72%"
-            },
             {
               "date": "Thu, Oct 15",
               "actual": "0.60%",
@@ -38007,12 +38087,6 @@
               "actual": "1.10%",
               "forecast": "0.50%",
               "previous": "1.60%"
-            },
-            {
-              "date": "Wed, Sep 16",
-              "actual": "5.72%",
-              "forecast": "—",
-              "previous": "4.53%"
             },
             {
               "date": "Wed, Sep 16",
@@ -38329,30 +38403,18 @@
           "impact": "MEDIUM",
           "isMain": true,
           "title": "Industrial Production MoM",
-          "actual": "1.81%",
-          "forecast": "—",
-          "previous": "1.31%",
+          "actual": "0.60%",
+          "forecast": "0.40%",
+          "previous": "0.00%",
           "lastReleaseDate": "Fri, Oct 16",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
             {
               "date": "Fri, Oct 16",
-              "actual": "1.81%",
-              "forecast": "—",
-              "previous": "1.31%"
-            },
-            {
-              "date": "Fri, Oct 16",
               "actual": "0.60%",
               "forecast": "0.40%",
               "previous": "0.00%"
-            },
-            {
-              "date": "Fri, Sep 18",
-              "actual": "1.31%",
-              "forecast": "—",
-              "previous": "0.96%"
             },
             {
               "date": "Fri, Sep 18",
@@ -38492,12 +38554,6 @@
             },
             {
               "date": "Wed, Nov 04",
-              "actual": "0.30%",
-              "forecast": "—",
-              "previous": "0.20%"
-            },
-            {
-              "date": "Wed, Nov 04",
               "actual": "2.50%",
               "forecast": "2.50%",
               "previous": "2.50%"
@@ -38516,33 +38572,39 @@
             },
             {
               "date": "Fri, Oct 30",
-              "actual": "-0.10%",
-              "forecast": "0.10%",
-              "previous": "0.60%"
-            },
-            {
-              "date": "Fri, Oct 30",
-              "actual": "-0.20%",
-              "forecast": "0.10%",
-              "previous": "0.60%"
-            },
-            {
-              "date": "Fri, Oct 30",
               "actual": "3.00%",
               "forecast": "—",
               "previous": "3.60%"
             },
             {
               "date": "Fri, Oct 30",
-              "actual": "0.00%",
+              "actual": "2.70%",
               "forecast": "—",
-              "previous": "0.60%"
+              "previous": "2.90%"
             },
             {
               "date": "Fri, Oct 30",
-              "actual": "0.10%",
+              "actual": "2.90%",
               "forecast": "—",
-              "previous": "0.60%"
+              "previous": "3.30%"
+            },
+            {
+              "date": "Fri, Oct 16",
+              "actual": "3.80%",
+              "forecast": "3.80%",
+              "previous": "3.20%"
+            },
+            {
+              "date": "Fri, Oct 16",
+              "actual": "2.50%",
+              "forecast": "2.50%",
+              "previous": "2.40%"
+            },
+            {
+              "date": "Tue, Oct 13",
+              "actual": "3.30%",
+              "forecast": "3.30%",
+              "previous": "2.90%"
             }
           ]
         },
@@ -38566,12 +38628,6 @@
             },
             {
               "date": "Wed, Nov 04",
-              "actual": "0.30%",
-              "forecast": "—",
-              "previous": "0.20%"
-            },
-            {
-              "date": "Wed, Nov 04",
               "actual": "2.50%",
               "forecast": "2.50%",
               "previous": "2.50%"
@@ -38590,33 +38646,39 @@
             },
             {
               "date": "Fri, Oct 30",
-              "actual": "-0.10%",
-              "forecast": "0.10%",
-              "previous": "0.60%"
-            },
-            {
-              "date": "Fri, Oct 30",
-              "actual": "-0.20%",
-              "forecast": "0.10%",
-              "previous": "0.60%"
-            },
-            {
-              "date": "Fri, Oct 30",
               "actual": "3.00%",
               "forecast": "—",
               "previous": "3.60%"
             },
             {
               "date": "Fri, Oct 30",
-              "actual": "0.00%",
+              "actual": "2.70%",
               "forecast": "—",
-              "previous": "0.60%"
+              "previous": "2.90%"
             },
             {
               "date": "Fri, Oct 30",
-              "actual": "0.10%",
+              "actual": "2.90%",
               "forecast": "—",
-              "previous": "0.60%"
+              "previous": "3.30%"
+            },
+            {
+              "date": "Fri, Oct 16",
+              "actual": "3.80%",
+              "forecast": "3.80%",
+              "previous": "3.20%"
+            },
+            {
+              "date": "Fri, Oct 16",
+              "actual": "2.50%",
+              "forecast": "2.50%",
+              "previous": "2.40%"
+            },
+            {
+              "date": "Tue, Oct 13",
+              "actual": "3.30%",
+              "forecast": "3.30%",
+              "previous": "2.90%"
             }
           ]
         },
@@ -38640,12 +38702,6 @@
             },
             {
               "date": "Wed, Nov 04",
-              "actual": "0.30%",
-              "forecast": "—",
-              "previous": "0.20%"
-            },
-            {
-              "date": "Wed, Nov 04",
               "actual": "2.50%",
               "forecast": "2.50%",
               "previous": "2.50%"
@@ -38664,33 +38720,39 @@
             },
             {
               "date": "Fri, Oct 30",
-              "actual": "-0.10%",
-              "forecast": "0.10%",
-              "previous": "0.60%"
-            },
-            {
-              "date": "Fri, Oct 30",
-              "actual": "-0.20%",
-              "forecast": "0.10%",
-              "previous": "0.60%"
-            },
-            {
-              "date": "Fri, Oct 30",
               "actual": "3.00%",
               "forecast": "—",
               "previous": "3.60%"
             },
             {
               "date": "Fri, Oct 30",
-              "actual": "0.00%",
+              "actual": "2.70%",
               "forecast": "—",
-              "previous": "0.60%"
+              "previous": "2.90%"
             },
             {
               "date": "Fri, Oct 30",
-              "actual": "0.10%",
+              "actual": "2.90%",
               "forecast": "—",
-              "previous": "0.60%"
+              "previous": "3.30%"
+            },
+            {
+              "date": "Fri, Oct 16",
+              "actual": "3.80%",
+              "forecast": "3.80%",
+              "previous": "3.20%"
+            },
+            {
+              "date": "Fri, Oct 16",
+              "actual": "2.50%",
+              "forecast": "2.50%",
+              "previous": "2.40%"
+            },
+            {
+              "date": "Tue, Oct 13",
+              "actual": "3.30%",
+              "forecast": "3.30%",
+              "previous": "2.90%"
             }
           ]
         },
@@ -38699,19 +38761,13 @@
           "impact": "HIGH",
           "isMain": true,
           "title": "German Preliminary CPI MoM",
-          "actual": "4.00%",
-          "forecast": "4.00%",
-          "previous": "3.80%",
+          "actual": "0.30%",
+          "forecast": "—",
+          "previous": "0.20%",
           "lastReleaseDate": "Wed, Nov 04",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
-            {
-              "date": "Wed, Nov 04",
-              "actual": "4.00%",
-              "forecast": "4.00%",
-              "previous": "3.80%"
-            },
             {
               "date": "Wed, Nov 04",
               "actual": "0.30%",
@@ -38720,21 +38776,9 @@
             },
             {
               "date": "Wed, Nov 04",
-              "actual": "2.50%",
-              "forecast": "2.50%",
-              "previous": "2.50%"
-            },
-            {
-              "date": "Wed, Nov 04",
               "actual": "104.80",
               "forecast": "—",
               "previous": "104.32"
-            },
-            {
-              "date": "Fri, Oct 30",
-              "actual": "2.80%",
-              "forecast": "3.10%",
-              "previous": "3.30%"
             },
             {
               "date": "Fri, Oct 30",
@@ -38750,12 +38794,6 @@
             },
             {
               "date": "Fri, Oct 30",
-              "actual": "3.00%",
-              "forecast": "—",
-              "previous": "3.60%"
-            },
-            {
-              "date": "Fri, Oct 30",
               "actual": "0.00%",
               "forecast": "—",
               "previous": "0.60%"
@@ -38765,6 +38803,30 @@
               "actual": "0.10%",
               "forecast": "—",
               "previous": "0.60%"
+            },
+            {
+              "date": "Fri, Oct 16",
+              "actual": "0.60%",
+              "forecast": "0.60%",
+              "previous": "0.40%"
+            },
+            {
+              "date": "Fri, Oct 16",
+              "actual": "0.20%",
+              "forecast": "0.20%",
+              "previous": "0.20%"
+            },
+            {
+              "date": "Tue, Oct 13",
+              "actual": "0.60%",
+              "forecast": "0.60%",
+              "previous": "0.20%"
+            },
+            {
+              "date": "Tue, Oct 13",
+              "actual": "126.60",
+              "forecast": "—",
+              "previous": "125.80"
             }
           ]
         },
@@ -38788,12 +38850,6 @@
             },
             {
               "date": "Wed, Nov 04",
-              "actual": "0.30%",
-              "forecast": "—",
-              "previous": "0.20%"
-            },
-            {
-              "date": "Wed, Nov 04",
               "actual": "2.50%",
               "forecast": "2.50%",
               "previous": "2.50%"
@@ -38812,33 +38868,39 @@
             },
             {
               "date": "Fri, Oct 30",
-              "actual": "-0.10%",
-              "forecast": "0.10%",
-              "previous": "0.60%"
-            },
-            {
-              "date": "Fri, Oct 30",
-              "actual": "-0.20%",
-              "forecast": "0.10%",
-              "previous": "0.60%"
-            },
-            {
-              "date": "Fri, Oct 30",
               "actual": "3.00%",
               "forecast": "—",
               "previous": "3.60%"
             },
             {
               "date": "Fri, Oct 30",
-              "actual": "0.00%",
+              "actual": "2.70%",
               "forecast": "—",
-              "previous": "0.60%"
+              "previous": "2.90%"
             },
             {
               "date": "Fri, Oct 30",
-              "actual": "0.10%",
+              "actual": "2.90%",
               "forecast": "—",
-              "previous": "0.60%"
+              "previous": "3.30%"
+            },
+            {
+              "date": "Fri, Oct 16",
+              "actual": "3.80%",
+              "forecast": "3.80%",
+              "previous": "3.20%"
+            },
+            {
+              "date": "Fri, Oct 16",
+              "actual": "2.50%",
+              "forecast": "2.50%",
+              "previous": "2.40%"
+            },
+            {
+              "date": "Tue, Oct 13",
+              "actual": "3.30%",
+              "forecast": "3.30%",
+              "previous": "2.90%"
             }
           ]
         },
@@ -38847,19 +38909,13 @@
           "impact": "MEDIUM",
           "isMain": true,
           "title": "Eurozone Producer Price Index (PPI) MoM",
-          "actual": "6.70%",
-          "forecast": "6.20%",
-          "previous": "4.60%",
+          "actual": "1.90%",
+          "forecast": "1.50%",
+          "previous": "1.10%",
           "lastReleaseDate": "Tue, Oct 20",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
-            {
-              "date": "Tue, Oct 20",
-              "actual": "6.70%",
-              "forecast": "6.20%",
-              "previous": "4.60%"
-            },
             {
               "date": "Tue, Oct 20",
               "actual": "1.90%",
@@ -38868,21 +38924,9 @@
             },
             {
               "date": "Mon, Oct 05",
-              "actual": "8.30%",
-              "forecast": "8.10%",
-              "previous": "5.90%"
-            },
-            {
-              "date": "Mon, Oct 05",
               "actual": "1.90%",
               "forecast": "1.90%",
               "previous": "1.70%"
-            },
-            {
-              "date": "Fri, Sep 18",
-              "actual": "4.60%",
-              "forecast": "4.10%",
-              "previous": "3.00%"
             },
             {
               "date": "Fri, Sep 18",
@@ -38911,34 +38955,16 @@
               "previous": "4.60%"
             },
             {
-              "date": "Tue, Oct 20",
-              "actual": "1.90%",
-              "forecast": "1.50%",
-              "previous": "1.10%"
-            },
-            {
               "date": "Mon, Oct 05",
               "actual": "8.30%",
               "forecast": "8.10%",
               "previous": "5.90%"
             },
             {
-              "date": "Mon, Oct 05",
-              "actual": "1.90%",
-              "forecast": "1.90%",
-              "previous": "1.70%"
-            },
-            {
               "date": "Fri, Sep 18",
               "actual": "4.60%",
               "forecast": "4.10%",
               "previous": "3.00%"
-            },
-            {
-              "date": "Fri, Sep 18",
-              "actual": "1.10%",
-              "forecast": "0.40%",
-              "previous": "1.10%"
             }
           ]
         },
@@ -38947,19 +38973,13 @@
           "impact": "HIGH",
           "isMain": true,
           "title": "German Unemployment Change",
-          "actual": "6.50%",
-          "forecast": "6.40%",
-          "previous": "6.50%",
+          "actual": "4.0K",
+          "forecast": "5.0K",
+          "previous": "12.0K",
           "lastReleaseDate": "Fri, Oct 30",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
-            {
-              "date": "Fri, Oct 30",
-              "actual": "6.50%",
-              "forecast": "6.40%",
-              "previous": "6.50%"
-            },
             {
               "date": "Fri, Oct 30",
               "actual": "4.0K",
@@ -38967,28 +38987,10 @@
               "previous": "12.0K"
             },
             {
-              "date": "Fri, Oct 30",
-              "actual": "6.40%",
-              "forecast": "6.40%",
-              "previous": "6.40%"
-            },
-            {
-              "date": "Thu, Oct 01",
-              "actual": "6.50%",
-              "forecast": "6.40%",
-              "previous": "6.50%"
-            },
-            {
               "date": "Wed, Sep 30",
               "actual": "12.0K",
               "forecast": "1.0K",
               "previous": "5.0K"
-            },
-            {
-              "date": "Wed, Sep 30",
-              "actual": "6.40%",
-              "forecast": "6.40%",
-              "previous": "6.40%"
             }
           ]
         },
@@ -39012,12 +39014,6 @@
             },
             {
               "date": "Fri, Oct 30",
-              "actual": "4.0K",
-              "forecast": "5.0K",
-              "previous": "12.0K"
-            },
-            {
-              "date": "Fri, Oct 30",
               "actual": "6.40%",
               "forecast": "6.40%",
               "previous": "6.40%"
@@ -39027,12 +39023,6 @@
               "actual": "6.50%",
               "forecast": "6.40%",
               "previous": "6.50%"
-            },
-            {
-              "date": "Wed, Sep 30",
-              "actual": "12.0K",
-              "forecast": "1.0K",
-              "previous": "5.0K"
             },
             {
               "date": "Wed, Sep 30",
@@ -39062,12 +39052,6 @@
             },
             {
               "date": "Fri, Oct 30",
-              "actual": "4.0K",
-              "forecast": "5.0K",
-              "previous": "12.0K"
-            },
-            {
-              "date": "Fri, Oct 30",
               "actual": "6.40%",
               "forecast": "6.40%",
               "previous": "6.40%"
@@ -39077,12 +39061,6 @@
               "actual": "6.50%",
               "forecast": "6.40%",
               "previous": "6.50%"
-            },
-            {
-              "date": "Wed, Sep 30",
-              "actual": "12.0K",
-              "forecast": "1.0K",
-              "previous": "5.0K"
             },
             {
               "date": "Wed, Sep 30",
@@ -39097,20 +39075,13 @@
           "impact": "MEDIUM",
           "isMain": true,
           "title": "Eurozone Negotiated Wage Growth QoQ",
-          "actual": "3.00%",
+          "actual": "Awaiting Print",
           "forecast": "—",
-          "previous": "3.40%",
-          "lastReleaseDate": "Wed, Sep 16",
+          "previous": "—",
+          "lastReleaseDate": "Next Calendar Window",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
-          "history": [
-            {
-              "date": "Wed, Sep 16",
-              "actual": "3.00%",
-              "forecast": "—",
-              "previous": "3.40%"
-            }
-          ]
+          "source": "MAIN Watchlist",
+          "history": []
         },
         {
           "pillar": "GROWTH",
@@ -39182,30 +39153,18 @@
           "impact": "HIGH",
           "isMain": true,
           "title": "Eurozone Flash GDP QoQ",
-          "actual": "1.30%",
-          "forecast": "1.10%",
-          "previous": "1.00%",
+          "actual": "0.40%",
+          "forecast": "0.20%",
+          "previous": "0.40%",
           "lastReleaseDate": "Fri, Oct 30",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
             {
               "date": "Fri, Oct 30",
-              "actual": "1.30%",
-              "forecast": "1.10%",
-              "previous": "1.00%"
-            },
-            {
-              "date": "Fri, Oct 30",
               "actual": "0.40%",
               "forecast": "0.20%",
               "previous": "0.40%"
-            },
-            {
-              "date": "Fri, Oct 30",
-              "actual": "1.20%",
-              "forecast": "1.10%",
-              "previous": "0.90%"
             },
             {
               "date": "Fri, Oct 30",
@@ -39235,21 +39194,9 @@
             },
             {
               "date": "Fri, Oct 30",
-              "actual": "0.40%",
-              "forecast": "0.20%",
-              "previous": "0.40%"
-            },
-            {
-              "date": "Fri, Oct 30",
               "actual": "1.20%",
               "forecast": "1.10%",
               "previous": "0.90%"
-            },
-            {
-              "date": "Fri, Oct 30",
-              "actual": "0.20%",
-              "forecast": "0.10%",
-              "previous": "0.20%"
             }
           ]
         },
@@ -39296,19 +39243,13 @@
           "impact": "MEDIUM",
           "isMain": true,
           "title": "Eurozone Retail Sales MoM",
-          "actual": "-2.00%",
-          "forecast": "—",
-          "previous": "-0.30%",
+          "actual": "-1.80%",
+          "forecast": "0.40%",
+          "previous": "1.30%",
           "lastReleaseDate": "Mon, Nov 02",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
-            {
-              "date": "Mon, Nov 02",
-              "actual": "-2.00%",
-              "forecast": "—",
-              "previous": "-0.30%"
-            },
             {
               "date": "Mon, Nov 02",
               "actual": "-1.80%",
@@ -39317,21 +39258,9 @@
             },
             {
               "date": "Tue, Oct 06",
-              "actual": "1.40%",
-              "forecast": "1.00%",
-              "previous": "0.40%"
-            },
-            {
-              "date": "Tue, Oct 06",
               "actual": "0.40%",
               "forecast": "0.20%",
               "previous": "-0.70%"
-            },
-            {
-              "date": "Wed, Sep 30",
-              "actual": "-0.30%",
-              "forecast": "0.10%",
-              "previous": "-1.90%"
             },
             {
               "date": "Wed, Sep 30",
@@ -39346,30 +39275,18 @@
           "impact": "MEDIUM",
           "isMain": true,
           "title": "German Industrial Production MoM",
-          "actual": "-1.10%",
-          "forecast": "-0.10%",
-          "previous": "-0.40%",
+          "actual": "-0.50%",
+          "forecast": "0.00%",
+          "previous": "-0.30%",
           "lastReleaseDate": "Thu, Oct 15",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
             {
               "date": "Thu, Oct 15",
-              "actual": "-1.10%",
-              "forecast": "-0.10%",
-              "previous": "-0.40%"
-            },
-            {
-              "date": "Thu, Oct 15",
               "actual": "-0.50%",
               "forecast": "0.00%",
               "previous": "-0.30%"
-            },
-            {
-              "date": "Wed, Oct 07",
-              "actual": "0.77%",
-              "forecast": "—",
-              "previous": "-2.17%"
             },
             {
               "date": "Wed, Oct 07",
@@ -39380,8 +39297,8 @@
             {
               "date": "Wed, Sep 16",
               "actual": "-0.30%",
-              "forecast": "-0.10%",
-              "previous": "-0.30%"
+              "forecast": "-0.20%",
+              "previous": "-0.20%"
             }
           ]
         },
@@ -39484,21 +39401,9 @@
             },
             {
               "date": "Wed, Oct 21",
-              "actual": "0.40%",
-              "forecast": "0.30%",
-              "previous": "0.50%"
-            },
-            {
-              "date": "Wed, Oct 21",
               "actual": "2.80%",
               "forecast": "2.70%",
               "previous": "2.60%"
-            },
-            {
-              "date": "Wed, Oct 21",
-              "actual": "0.20%",
-              "forecast": "0.20%",
-              "previous": "0.30%"
             },
             {
               "date": "Wed, Oct 21",
@@ -39514,21 +39419,9 @@
             },
             {
               "date": "Wed, Sep 16",
-              "actual": "0.50%",
-              "forecast": "0.50%",
-              "previous": "0.30%"
-            },
-            {
-              "date": "Wed, Sep 16",
               "actual": "2.60%",
               "forecast": "2.60%",
               "previous": "2.60%"
-            },
-            {
-              "date": "Wed, Sep 16",
-              "actual": "0.30%",
-              "forecast": "0.30%",
-              "previous": "0.20%"
             },
             {
               "date": "Wed, Sep 16",
@@ -39558,21 +39451,9 @@
             },
             {
               "date": "Wed, Oct 21",
-              "actual": "0.40%",
-              "forecast": "0.30%",
-              "previous": "0.50%"
-            },
-            {
-              "date": "Wed, Oct 21",
               "actual": "2.80%",
               "forecast": "2.70%",
               "previous": "2.60%"
-            },
-            {
-              "date": "Wed, Oct 21",
-              "actual": "0.20%",
-              "forecast": "0.20%",
-              "previous": "0.30%"
             },
             {
               "date": "Wed, Oct 21",
@@ -39588,21 +39469,9 @@
             },
             {
               "date": "Wed, Sep 16",
-              "actual": "0.50%",
-              "forecast": "0.50%",
-              "previous": "0.30%"
-            },
-            {
-              "date": "Wed, Sep 16",
               "actual": "2.60%",
               "forecast": "2.60%",
               "previous": "2.60%"
-            },
-            {
-              "date": "Wed, Sep 16",
-              "actual": "0.30%",
-              "forecast": "0.30%",
-              "previous": "0.20%"
             },
             {
               "date": "Wed, Sep 16",
@@ -39632,21 +39501,9 @@
             },
             {
               "date": "Wed, Oct 21",
-              "actual": "0.40%",
-              "forecast": "0.30%",
-              "previous": "0.50%"
-            },
-            {
-              "date": "Wed, Oct 21",
               "actual": "2.80%",
               "forecast": "2.70%",
               "previous": "2.60%"
-            },
-            {
-              "date": "Wed, Oct 21",
-              "actual": "0.20%",
-              "forecast": "0.20%",
-              "previous": "0.30%"
             },
             {
               "date": "Wed, Oct 21",
@@ -39662,21 +39519,9 @@
             },
             {
               "date": "Wed, Sep 16",
-              "actual": "0.50%",
-              "forecast": "0.50%",
-              "previous": "0.30%"
-            },
-            {
-              "date": "Wed, Sep 16",
               "actual": "2.60%",
               "forecast": "2.60%",
               "previous": "2.60%"
-            },
-            {
-              "date": "Wed, Sep 16",
-              "actual": "0.30%",
-              "forecast": "0.30%",
-              "previous": "0.20%"
             },
             {
               "date": "Wed, Sep 16",
@@ -39691,19 +39536,13 @@
           "impact": "MEDIUM",
           "isMain": true,
           "title": "UK PPI Output MoM",
-          "actual": "4.70%",
-          "forecast": "4.30%",
-          "previous": "4.00%",
+          "actual": "0.80%",
+          "forecast": "0.70%",
+          "previous": "0.80%",
           "lastReleaseDate": "Wed, Oct 21",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
-            {
-              "date": "Wed, Oct 21",
-              "actual": "4.70%",
-              "forecast": "4.30%",
-              "previous": "4.00%"
-            },
             {
               "date": "Wed, Oct 21",
               "actual": "0.80%",
@@ -39718,27 +39557,9 @@
             },
             {
               "date": "Wed, Oct 21",
-              "actual": "8.30%",
-              "forecast": "7.20%",
-              "previous": "6.50%"
-            },
-            {
-              "date": "Wed, Oct 21",
-              "actual": "2.90%",
-              "forecast": "—",
-              "previous": "2.90%"
-            },
-            {
-              "date": "Wed, Oct 21",
               "actual": "0.10%",
               "forecast": "—",
               "previous": "0.30%"
-            },
-            {
-              "date": "Wed, Sep 16",
-              "actual": "4.00%",
-              "forecast": "3.30%",
-              "previous": "3.30%"
             },
             {
               "date": "Wed, Sep 16",
@@ -39754,9 +39575,9 @@
             },
             {
               "date": "Wed, Sep 16",
-              "actual": "6.50%",
-              "forecast": "5.40%",
-              "previous": "6.00%"
+              "actual": "0.30%",
+              "forecast": "—",
+              "previous": "0.60%"
             }
           ]
         },
@@ -39765,19 +39586,13 @@
           "impact": "MEDIUM",
           "isMain": true,
           "title": "UK PPI Input MoM",
-          "actual": "4.70%",
-          "forecast": "4.30%",
-          "previous": "4.00%",
+          "actual": "0.80%",
+          "forecast": "0.70%",
+          "previous": "0.80%",
           "lastReleaseDate": "Wed, Oct 21",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
-            {
-              "date": "Wed, Oct 21",
-              "actual": "4.70%",
-              "forecast": "4.30%",
-              "previous": "4.00%"
-            },
             {
               "date": "Wed, Oct 21",
               "actual": "0.80%",
@@ -39792,27 +39607,9 @@
             },
             {
               "date": "Wed, Oct 21",
-              "actual": "8.30%",
-              "forecast": "7.20%",
-              "previous": "6.50%"
-            },
-            {
-              "date": "Wed, Oct 21",
-              "actual": "2.90%",
-              "forecast": "—",
-              "previous": "2.90%"
-            },
-            {
-              "date": "Wed, Oct 21",
               "actual": "0.10%",
               "forecast": "—",
               "previous": "0.30%"
-            },
-            {
-              "date": "Wed, Sep 16",
-              "actual": "4.00%",
-              "forecast": "3.30%",
-              "previous": "3.30%"
             },
             {
               "date": "Wed, Sep 16",
@@ -39828,9 +39625,9 @@
             },
             {
               "date": "Wed, Sep 16",
-              "actual": "6.50%",
-              "forecast": "5.40%",
-              "previous": "6.00%"
+              "actual": "0.30%",
+              "forecast": "—",
+              "previous": "0.60%"
             }
           ]
         },
@@ -39967,19 +39764,13 @@
           "impact": "HIGH",
           "isMain": true,
           "title": "UK GDP MoM",
-          "actual": "2.00%",
-          "forecast": "1.70%",
-          "previous": "1.80%",
+          "actual": "0.00%",
+          "forecast": "-0.10%",
+          "previous": "0.40%",
           "lastReleaseDate": "Thu, Oct 15",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
-            {
-              "date": "Thu, Oct 15",
-              "actual": "2.00%",
-              "forecast": "1.70%",
-              "previous": "1.80%"
-            },
             {
               "date": "Thu, Oct 15",
               "actual": "0.00%",
@@ -39994,27 +39785,9 @@
             },
             {
               "date": "Wed, Sep 30",
-              "actual": "1.40%",
-              "forecast": "1.20%",
-              "previous": "0.80%"
-            },
-            {
-              "date": "Wed, Sep 30",
-              "actual": "0.50%",
-              "forecast": "0.40%",
-              "previous": "0.60%"
-            },
-            {
-              "date": "Wed, Sep 30",
               "actual": "5.20%",
               "forecast": "—",
               "previous": "1.80%"
-            },
-            {
-              "date": "Fri, Sep 11",
-              "actual": "1.80%",
-              "forecast": "1.20%",
-              "previous": "1.40%"
             },
             {
               "date": "Fri, Sep 11",
@@ -40035,36 +39808,18 @@
           "impact": "HIGH",
           "isMain": true,
           "title": "UK GDP QoQ",
-          "actual": "2.00%",
-          "forecast": "1.70%",
-          "previous": "1.80%",
+          "actual": "0.60%",
+          "forecast": "0.50%",
+          "previous": "0.50%",
           "lastReleaseDate": "Thu, Oct 15",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
             {
               "date": "Thu, Oct 15",
-              "actual": "2.00%",
-              "forecast": "1.70%",
-              "previous": "1.80%"
-            },
-            {
-              "date": "Thu, Oct 15",
-              "actual": "0.00%",
-              "forecast": "-0.10%",
-              "previous": "0.40%"
-            },
-            {
-              "date": "Thu, Oct 15",
               "actual": "0.60%",
               "forecast": "0.50%",
               "previous": "0.50%"
-            },
-            {
-              "date": "Wed, Sep 30",
-              "actual": "1.40%",
-              "forecast": "1.20%",
-              "previous": "0.80%"
             },
             {
               "date": "Wed, Sep 30",
@@ -40077,18 +39832,6 @@
               "actual": "5.20%",
               "forecast": "—",
               "previous": "1.80%"
-            },
-            {
-              "date": "Fri, Sep 11",
-              "actual": "1.80%",
-              "forecast": "1.20%",
-              "previous": "1.40%"
-            },
-            {
-              "date": "Fri, Sep 11",
-              "actual": "0.40%",
-              "forecast": "0.00%",
-              "previous": "0.40%"
             },
             {
               "date": "Fri, Sep 11",
@@ -40129,19 +39872,13 @@
           "impact": "HIGH",
           "isMain": true,
           "title": "UK Retail Sales MoM",
-          "actual": "0.40%",
-          "forecast": "1.50%",
-          "previous": "2.70%",
+          "actual": "-0.90%",
+          "forecast": "-0.10%",
+          "previous": "1.00%",
           "lastReleaseDate": "Fri, Oct 23",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
-            {
-              "date": "Fri, Oct 23",
-              "actual": "0.40%",
-              "forecast": "1.50%",
-              "previous": "2.70%"
-            },
             {
               "date": "Fri, Oct 23",
               "actual": "-0.90%",
@@ -40155,28 +39892,10 @@
               "previous": "0.80%"
             },
             {
-              "date": "Mon, Oct 12",
-              "actual": "1.00%",
-              "forecast": "—",
-              "previous": "0.50%"
-            },
-            {
-              "date": "Fri, Sep 18",
-              "actual": "2.70%",
-              "forecast": "1.90%",
-              "previous": "1.30%"
-            },
-            {
               "date": "Fri, Sep 18",
               "actual": "1.00%",
               "forecast": "-0.20%",
               "previous": "-0.70%"
-            },
-            {
-              "date": "Fri, Sep 18",
-              "actual": "2.60%",
-              "forecast": "1.90%",
-              "previous": "0.80%"
             },
             {
               "date": "Fri, Sep 18",
@@ -40205,18 +39924,6 @@
               "previous": "2.70%"
             },
             {
-              "date": "Fri, Oct 23",
-              "actual": "-0.90%",
-              "forecast": "-0.10%",
-              "previous": "1.00%"
-            },
-            {
-              "date": "Fri, Oct 23",
-              "actual": "-0.60%",
-              "forecast": "-0.10%",
-              "previous": "0.80%"
-            },
-            {
               "date": "Mon, Oct 12",
               "actual": "1.00%",
               "forecast": "—",
@@ -40230,21 +39937,9 @@
             },
             {
               "date": "Fri, Sep 18",
-              "actual": "1.00%",
-              "forecast": "-0.20%",
-              "previous": "-0.70%"
-            },
-            {
-              "date": "Fri, Sep 18",
               "actual": "2.60%",
               "forecast": "1.90%",
               "previous": "0.80%"
-            },
-            {
-              "date": "Fri, Sep 18",
-              "actual": "0.80%",
-              "forecast": "-0.20%",
-              "previous": "-0.40%"
             }
           ]
         },
@@ -40333,12 +40028,6 @@
               "previous": "2.70%"
             },
             {
-              "date": "Thu, Oct 29",
-              "actual": "0.60%",
-              "forecast": "—",
-              "previous": "0.40%"
-            },
-            {
               "date": "Thu, Oct 22",
               "actual": "2.10%",
               "forecast": "—",
@@ -40346,21 +40035,9 @@
             },
             {
               "date": "Thu, Oct 22",
-              "actual": "0.20%",
-              "forecast": "—",
-              "previous": "0.49%"
-            },
-            {
-              "date": "Thu, Oct 22",
               "actual": "102.20",
               "forecast": "—",
               "previous": "102.20"
-            },
-            {
-              "date": "Thu, Oct 22",
-              "actual": "0.00%",
-              "forecast": "—",
-              "previous": "0.10%"
             },
             {
               "date": "Thu, Oct 22",
@@ -40373,6 +40050,24 @@
               "actual": "102.30",
               "forecast": "—",
               "previous": "102"
+            },
+            {
+              "date": "Thu, Oct 22",
+              "actual": "102.80",
+              "forecast": "—",
+              "previous": "102.30"
+            },
+            {
+              "date": "Thu, Oct 01",
+              "actual": "2.90%",
+              "forecast": "—",
+              "previous": "2.00%"
+            },
+            {
+              "date": "Thu, Oct 01",
+              "actual": "2.70%",
+              "forecast": "—",
+              "previous": "1.90%"
             }
           ]
         },
@@ -40407,12 +40102,6 @@
               "previous": "2.70%"
             },
             {
-              "date": "Thu, Oct 29",
-              "actual": "0.60%",
-              "forecast": "—",
-              "previous": "0.40%"
-            },
-            {
               "date": "Thu, Oct 22",
               "actual": "2.10%",
               "forecast": "—",
@@ -40420,21 +40109,9 @@
             },
             {
               "date": "Thu, Oct 22",
-              "actual": "0.20%",
-              "forecast": "—",
-              "previous": "0.49%"
-            },
-            {
-              "date": "Thu, Oct 22",
               "actual": "102.20",
               "forecast": "—",
               "previous": "102.20"
-            },
-            {
-              "date": "Thu, Oct 22",
-              "actual": "0.00%",
-              "forecast": "—",
-              "previous": "0.10%"
             },
             {
               "date": "Thu, Oct 22",
@@ -40447,6 +40124,24 @@
               "actual": "102.30",
               "forecast": "—",
               "previous": "102"
+            },
+            {
+              "date": "Thu, Oct 22",
+              "actual": "102.80",
+              "forecast": "—",
+              "previous": "102.30"
+            },
+            {
+              "date": "Thu, Oct 01",
+              "actual": "2.90%",
+              "forecast": "—",
+              "previous": "2.00%"
+            },
+            {
+              "date": "Thu, Oct 01",
+              "actual": "2.70%",
+              "forecast": "—",
+              "previous": "1.90%"
             }
           ]
         },
@@ -40481,12 +40176,6 @@
               "previous": "2.70%"
             },
             {
-              "date": "Thu, Oct 29",
-              "actual": "0.60%",
-              "forecast": "—",
-              "previous": "0.40%"
-            },
-            {
               "date": "Thu, Oct 22",
               "actual": "2.10%",
               "forecast": "—",
@@ -40494,21 +40183,9 @@
             },
             {
               "date": "Thu, Oct 22",
-              "actual": "0.20%",
-              "forecast": "—",
-              "previous": "0.49%"
-            },
-            {
-              "date": "Thu, Oct 22",
               "actual": "102.20",
               "forecast": "—",
               "previous": "102.20"
-            },
-            {
-              "date": "Thu, Oct 22",
-              "actual": "0.00%",
-              "forecast": "—",
-              "previous": "0.10%"
             },
             {
               "date": "Thu, Oct 22",
@@ -40521,6 +40198,24 @@
               "actual": "102.30",
               "forecast": "—",
               "previous": "102"
+            },
+            {
+              "date": "Thu, Oct 22",
+              "actual": "102.80",
+              "forecast": "—",
+              "previous": "102.30"
+            },
+            {
+              "date": "Thu, Oct 01",
+              "actual": "2.90%",
+              "forecast": "—",
+              "previous": "2.00%"
+            },
+            {
+              "date": "Thu, Oct 01",
+              "actual": "2.70%",
+              "forecast": "—",
+              "previous": "1.90%"
             }
           ]
         },
@@ -40549,12 +40244,6 @@
               "previous": "7.70%"
             },
             {
-              "date": "Mon, Oct 12",
-              "actual": "-0.20%",
-              "forecast": "0.50%",
-              "previous": "-0.20%"
-            },
-            {
               "date": "Sun, Sep 27",
               "actual": "3.50%",
               "forecast": "—",
@@ -40565,12 +40254,6 @@
               "actual": "7.70%",
               "forecast": "7.40%",
               "previous": "7.70%"
-            },
-            {
-              "date": "Thu, Sep 10",
-              "actual": "-0.20%",
-              "forecast": "0.00%",
-              "previous": "0.40%"
             }
           ]
         },
@@ -40838,19 +40521,13 @@
           "impact": "MEDIUM",
           "isMain": true,
           "title": "Japan Industrial Production MoM",
-          "actual": "3.10%",
-          "forecast": "—",
-          "previous": "3.40%",
+          "actual": "2.20%",
+          "forecast": "1.30%",
+          "previous": "-1.70%",
           "lastReleaseDate": "Thu, Oct 29",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
-            {
-              "date": "Thu, Oct 29",
-              "actual": "3.10%",
-              "forecast": "—",
-              "previous": "3.40%"
-            },
             {
               "date": "Thu, Oct 29",
               "actual": "2.20%",
@@ -40871,21 +40548,9 @@
             },
             {
               "date": "Thu, Oct 15",
-              "actual": "2.70%",
-              "forecast": "—",
-              "previous": "3.90%"
-            },
-            {
-              "date": "Thu, Oct 15",
               "actual": "-2.40%",
               "forecast": "—",
               "previous": "-0.20%"
-            },
-            {
-              "date": "Tue, Sep 29",
-              "actual": "3.40%",
-              "forecast": "—",
-              "previous": "4.20%"
             },
             {
               "date": "Tue, Sep 29",
@@ -40904,6 +40569,12 @@
               "actual": "3.20%",
               "forecast": "—",
               "previous": "6.40%"
+            },
+            {
+              "date": "Mon, Sep 14",
+              "actual": "-0.20%",
+              "forecast": "—",
+              "previous": "1.90%"
             }
           ]
         },
@@ -40953,19 +40624,13 @@
           "impact": "HIGH",
           "isMain": true,
           "title": "Swiss Headline CPI MoM",
-          "actual": "1.50%",
-          "forecast": "1.30%",
-          "previous": "1.00%",
+          "actual": "101.70",
+          "forecast": "—",
+          "previous": "101.50",
           "lastReleaseDate": "Tue, Nov 03",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
-            {
-              "date": "Tue, Nov 03",
-              "actual": "1.50%",
-              "forecast": "1.30%",
-              "previous": "1.00%"
-            },
             {
               "date": "Tue, Nov 03",
               "actual": "101.70",
@@ -40977,12 +40642,6 @@
               "actual": "0.20%",
               "forecast": "0.00%",
               "previous": "0.00%"
-            },
-            {
-              "date": "Thu, Oct 01",
-              "actual": "1.00%",
-              "forecast": "1.00%",
-              "previous": "0.80%"
             },
             {
               "date": "Thu, Oct 01",
@@ -41023,12 +40682,6 @@
               "previous": "101.50"
             },
             {
-              "date": "Tue, Nov 03",
-              "actual": "0.20%",
-              "forecast": "0.00%",
-              "previous": "0.00%"
-            },
-            {
               "date": "Thu, Oct 01",
               "actual": "1.00%",
               "forecast": "1.00%",
@@ -41039,12 +40692,6 @@
               "actual": "101.50",
               "forecast": "—",
               "previous": "101.50"
-            },
-            {
-              "date": "Thu, Oct 01",
-              "actual": "0.00%",
-              "forecast": "0.00%",
-              "previous": "0.40%"
             }
           ]
         },
@@ -41073,12 +40720,6 @@
               "previous": "101.50"
             },
             {
-              "date": "Tue, Nov 03",
-              "actual": "0.20%",
-              "forecast": "0.00%",
-              "previous": "0.00%"
-            },
-            {
               "date": "Thu, Oct 01",
               "actual": "1.00%",
               "forecast": "1.00%",
@@ -41089,12 +40730,6 @@
               "actual": "101.50",
               "forecast": "—",
               "previous": "101.50"
-            },
-            {
-              "date": "Thu, Oct 01",
-              "actual": "0.00%",
-              "forecast": "0.00%",
-              "previous": "0.40%"
             }
           ]
         },
@@ -41103,30 +40738,18 @@
           "impact": "MEDIUM",
           "isMain": true,
           "title": "Swiss Producer & Import Prices MoM",
-          "actual": "-0.20%",
+          "actual": "0.30%",
           "forecast": "—",
-          "previous": "-0.70%",
+          "previous": "0.70%",
           "lastReleaseDate": "Thu, Oct 15",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
             {
               "date": "Thu, Oct 15",
-              "actual": "-0.20%",
-              "forecast": "—",
-              "previous": "-0.70%"
-            },
-            {
-              "date": "Thu, Oct 15",
               "actual": "0.30%",
               "forecast": "—",
               "previous": "0.70%"
-            },
-            {
-              "date": "Mon, Sep 14",
-              "actual": "-0.70%",
-              "forecast": "—",
-              "previous": "-2.10%"
             },
             {
               "date": "Mon, Sep 14",
@@ -41279,30 +40902,18 @@
           "impact": "HIGH",
           "isMain": true,
           "title": "Australia Quarterly CPI QoQ",
-          "actual": "3.70%",
-          "forecast": "3.60%",
-          "previous": "3.60%",
+          "actual": "1.00%",
+          "forecast": "1.10%",
+          "previous": "0.70%",
           "lastReleaseDate": "Wed, Oct 28",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
             {
               "date": "Wed, Oct 28",
-              "actual": "3.70%",
-              "forecast": "3.60%",
-              "previous": "3.60%"
-            },
-            {
-              "date": "Wed, Oct 28",
               "actual": "1.00%",
               "forecast": "1.10%",
               "previous": "0.70%"
-            },
-            {
-              "date": "Wed, Oct 28",
-              "actual": "3.90%",
-              "forecast": "3.90%",
-              "previous": "3.90%"
             },
             {
               "date": "Wed, Oct 28",
@@ -41318,33 +40929,15 @@
             },
             {
               "date": "Wed, Oct 28",
-              "actual": "3.40%",
+              "actual": "104.34",
               "forecast": "—",
-              "previous": "3.50%"
+              "previous": "103.50"
             },
             {
-              "date": "Wed, Oct 28",
-              "actual": "0.20%",
+              "date": "Wed, Sep 30",
+              "actual": "103.50",
               "forecast": "—",
-              "previous": "0.30%"
-            },
-            {
-              "date": "Wed, Oct 28",
-              "actual": "3.60%",
-              "forecast": "3.60%",
-              "previous": "3.60%"
-            },
-            {
-              "date": "Wed, Oct 28",
-              "actual": "0.30%",
-              "forecast": "0.30%",
-              "previous": "0.30%"
-            },
-            {
-              "date": "Wed, Oct 28",
-              "actual": "4.30%",
-              "forecast": "4.20%",
-              "previous": "4.00%"
+              "previous": "103.07"
             }
           ]
         },
@@ -41380,12 +40973,6 @@
             },
             {
               "date": "Wed, Oct 28",
-              "actual": "1.30%",
-              "forecast": "1.20%",
-              "previous": "0.60%"
-            },
-            {
-              "date": "Wed, Oct 28",
               "actual": "103.64",
               "forecast": "—",
               "previous": "102.31"
@@ -41398,27 +40985,33 @@
             },
             {
               "date": "Wed, Oct 28",
-              "actual": "0.20%",
-              "forecast": "—",
-              "previous": "0.30%"
-            },
-            {
-              "date": "Wed, Oct 28",
               "actual": "3.60%",
               "forecast": "3.60%",
               "previous": "3.60%"
             },
             {
               "date": "Wed, Oct 28",
-              "actual": "0.30%",
-              "forecast": "0.30%",
-              "previous": "0.30%"
-            },
-            {
-              "date": "Wed, Oct 28",
               "actual": "4.30%",
               "forecast": "4.20%",
               "previous": "4.00%"
+            },
+            {
+              "date": "Wed, Oct 28",
+              "actual": "104.34",
+              "forecast": "—",
+              "previous": "103.50"
+            },
+            {
+              "date": "Wed, Sep 30",
+              "actual": "3.50%",
+              "forecast": "—",
+              "previous": "3.60%"
+            },
+            {
+              "date": "Wed, Sep 30",
+              "actual": "3.60%",
+              "forecast": "3.60%",
+              "previous": "3.60%"
             }
           ]
         },
@@ -41427,30 +41020,18 @@
           "impact": "HIGH",
           "isMain": true,
           "title": "Australia Trimmed Mean CPI QoQ",
-          "actual": "3.70%",
-          "forecast": "3.60%",
-          "previous": "3.60%",
+          "actual": "1.00%",
+          "forecast": "1.10%",
+          "previous": "0.70%",
           "lastReleaseDate": "Wed, Oct 28",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
             {
               "date": "Wed, Oct 28",
-              "actual": "3.70%",
-              "forecast": "3.60%",
-              "previous": "3.60%"
-            },
-            {
-              "date": "Wed, Oct 28",
               "actual": "1.00%",
               "forecast": "1.10%",
               "previous": "0.70%"
-            },
-            {
-              "date": "Wed, Oct 28",
-              "actual": "3.90%",
-              "forecast": "3.90%",
-              "previous": "3.90%"
             },
             {
               "date": "Wed, Oct 28",
@@ -41466,33 +41047,15 @@
             },
             {
               "date": "Wed, Oct 28",
-              "actual": "3.40%",
+              "actual": "104.34",
               "forecast": "—",
-              "previous": "3.50%"
+              "previous": "103.50"
             },
             {
-              "date": "Wed, Oct 28",
-              "actual": "0.20%",
+              "date": "Wed, Sep 30",
+              "actual": "103.50",
               "forecast": "—",
-              "previous": "0.30%"
-            },
-            {
-              "date": "Wed, Oct 28",
-              "actual": "3.60%",
-              "forecast": "3.60%",
-              "previous": "3.60%"
-            },
-            {
-              "date": "Wed, Oct 28",
-              "actual": "0.30%",
-              "forecast": "0.30%",
-              "previous": "0.30%"
-            },
-            {
-              "date": "Wed, Oct 28",
-              "actual": "4.30%",
-              "forecast": "4.20%",
-              "previous": "4.00%"
+              "previous": "103.07"
             }
           ]
         },
@@ -41528,12 +41091,6 @@
             },
             {
               "date": "Wed, Oct 28",
-              "actual": "1.30%",
-              "forecast": "1.20%",
-              "previous": "0.60%"
-            },
-            {
-              "date": "Wed, Oct 28",
               "actual": "103.64",
               "forecast": "—",
               "previous": "102.31"
@@ -41546,27 +41103,33 @@
             },
             {
               "date": "Wed, Oct 28",
-              "actual": "0.20%",
-              "forecast": "—",
-              "previous": "0.30%"
-            },
-            {
-              "date": "Wed, Oct 28",
               "actual": "3.60%",
               "forecast": "3.60%",
               "previous": "3.60%"
             },
             {
               "date": "Wed, Oct 28",
-              "actual": "0.30%",
-              "forecast": "0.30%",
-              "previous": "0.30%"
-            },
-            {
-              "date": "Wed, Oct 28",
               "actual": "4.30%",
               "forecast": "4.20%",
               "previous": "4.00%"
+            },
+            {
+              "date": "Wed, Oct 28",
+              "actual": "104.34",
+              "forecast": "—",
+              "previous": "103.50"
+            },
+            {
+              "date": "Wed, Sep 30",
+              "actual": "3.50%",
+              "forecast": "—",
+              "previous": "3.60%"
+            },
+            {
+              "date": "Wed, Sep 30",
+              "actual": "3.60%",
+              "forecast": "3.60%",
+              "previous": "3.60%"
             }
           ]
         },
@@ -41602,12 +41165,6 @@
             },
             {
               "date": "Wed, Oct 28",
-              "actual": "1.30%",
-              "forecast": "1.20%",
-              "previous": "0.60%"
-            },
-            {
-              "date": "Wed, Oct 28",
               "actual": "103.64",
               "forecast": "—",
               "previous": "102.31"
@@ -41620,27 +41177,33 @@
             },
             {
               "date": "Wed, Oct 28",
-              "actual": "0.20%",
-              "forecast": "—",
-              "previous": "0.30%"
-            },
-            {
-              "date": "Wed, Oct 28",
               "actual": "3.60%",
               "forecast": "3.60%",
               "previous": "3.60%"
             },
             {
               "date": "Wed, Oct 28",
-              "actual": "0.30%",
-              "forecast": "0.30%",
-              "previous": "0.30%"
-            },
-            {
-              "date": "Wed, Oct 28",
               "actual": "4.30%",
               "forecast": "4.20%",
               "previous": "4.00%"
+            },
+            {
+              "date": "Wed, Oct 28",
+              "actual": "104.34",
+              "forecast": "—",
+              "previous": "103.50"
+            },
+            {
+              "date": "Wed, Sep 30",
+              "actual": "3.50%",
+              "forecast": "—",
+              "previous": "3.60%"
+            },
+            {
+              "date": "Wed, Sep 30",
+              "actual": "3.60%",
+              "forecast": "3.60%",
+              "previous": "3.60%"
             }
           ]
         },
@@ -41858,19 +41421,13 @@
           "impact": "HIGH",
           "isMain": true,
           "title": "New Zealand Quarterly CPI QoQ",
-          "actual": "3.70%",
-          "forecast": "3.80%",
-          "previous": "4.10%",
+          "actual": "0.70%",
+          "forecast": "0.80%",
+          "previous": "1.50%",
           "lastReleaseDate": "Wed, Oct 21",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
-            {
-              "date": "Wed, Oct 21",
-              "actual": "3.70%",
-              "forecast": "3.80%",
-              "previous": "4.10%"
-            },
             {
               "date": "Wed, Oct 21",
               "actual": "0.70%",
@@ -41905,12 +41462,6 @@
             },
             {
               "date": "Wed, Oct 21",
-              "actual": "0.70%",
-              "forecast": "0.80%",
-              "previous": "1.50%"
-            },
-            {
-              "date": "Wed, Oct 21",
               "actual": "1,368",
               "forecast": "1,370",
               "previous": "1,359"
@@ -41922,19 +41473,13 @@
           "impact": "HIGH",
           "isMain": true,
           "title": "New Zealand Non-Tradables CPI QoQ",
-          "actual": "3.70%",
-          "forecast": "3.80%",
-          "previous": "4.10%",
+          "actual": "0.70%",
+          "forecast": "0.80%",
+          "previous": "1.50%",
           "lastReleaseDate": "Wed, Oct 21",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
-            {
-              "date": "Wed, Oct 21",
-              "actual": "3.70%",
-              "forecast": "3.80%",
-              "previous": "4.10%"
-            },
             {
               "date": "Wed, Oct 21",
               "actual": "0.70%",
@@ -42046,12 +41591,6 @@
               "previous": "0.70%"
             },
             {
-              "date": "Wed, Sep 16",
-              "actual": "2.30%",
-              "forecast": "2.20%",
-              "previous": "1.30%"
-            },
-            {
               "date": "Tue, Sep 15",
               "actual": "-3.20%",
               "forecast": "-3.90%",
@@ -42064,25 +41603,13 @@
           "impact": "HIGH",
           "isMain": true,
           "title": "New Zealand Quarterly GDP YoY",
-          "actual": "0.30%",
-          "forecast": "0.10%",
-          "previous": "1.00%",
+          "actual": "1.50%",
+          "forecast": "1.60%",
+          "previous": "0.70%",
           "lastReleaseDate": "Wed, Sep 16",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
-            {
-              "date": "Wed, Sep 16",
-              "actual": "0.30%",
-              "forecast": "0.10%",
-              "previous": "1.00%"
-            },
-            {
-              "date": "Wed, Sep 16",
-              "actual": "0.00%",
-              "forecast": "0.10%",
-              "previous": "0.80%"
-            },
             {
               "date": "Wed, Sep 16",
               "actual": "1.50%",
@@ -42237,48 +41764,18 @@
           "impact": "HIGH",
           "isMain": true,
           "title": "Canadian Headline CPI MoM",
-          "actual": "3.03%",
+          "actual": "0.00%",
           "forecast": "—",
-          "previous": "3.10%",
+          "previous": "0.10%",
           "lastReleaseDate": "Mon, Oct 19",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
             {
               "date": "Mon, Oct 19",
-              "actual": "3.03%",
-              "forecast": "—",
-              "previous": "3.10%"
-            },
-            {
-              "date": "Mon, Oct 19",
-              "actual": "2.20%",
-              "forecast": "—",
-              "previous": "2.40%"
-            },
-            {
-              "date": "Mon, Oct 19",
-              "actual": "1.90%",
-              "forecast": "1.90%",
-              "previous": "1.90%"
-            },
-            {
-              "date": "Mon, Oct 19",
               "actual": "0.00%",
               "forecast": "—",
               "previous": "0.10%"
-            },
-            {
-              "date": "Mon, Oct 19",
-              "actual": "2.00%",
-              "forecast": "1.90%",
-              "previous": "2.00%"
-            },
-            {
-              "date": "Mon, Oct 19",
-              "actual": "3.10%",
-              "forecast": "3.20%",
-              "previous": "3.00%"
             },
             {
               "date": "Mon, Oct 19",
@@ -42299,10 +41796,34 @@
               "previous": "0.30%"
             },
             {
-              "date": "Mon, Oct 19",
-              "actual": "2.40%",
+              "date": "Mon, Sep 14",
+              "actual": "0.10%",
               "forecast": "—",
-              "previous": "2.60%"
+              "previous": "0.20%"
+            },
+            {
+              "date": "Mon, Sep 14",
+              "actual": "0.20%",
+              "forecast": "—",
+              "previous": "0.20%"
+            },
+            {
+              "date": "Mon, Sep 14",
+              "actual": "169.80",
+              "forecast": "—",
+              "previous": "169.90"
+            },
+            {
+              "date": "Mon, Sep 14",
+              "actual": "0.30%",
+              "forecast": "—",
+              "previous": "0.20%"
+            },
+            {
+              "date": "Mon, Sep 14",
+              "actual": "-0.10%",
+              "forecast": "0.00%",
+              "previous": "0.50%"
             }
           ]
         },
@@ -42338,12 +41859,6 @@
             },
             {
               "date": "Mon, Oct 19",
-              "actual": "0.00%",
-              "forecast": "—",
-              "previous": "0.10%"
-            },
-            {
-              "date": "Mon, Oct 19",
               "actual": "2.00%",
               "forecast": "1.90%",
               "previous": "2.00%"
@@ -42356,27 +41871,33 @@
             },
             {
               "date": "Mon, Oct 19",
-              "actual": "0.10%",
-              "forecast": "—",
-              "previous": "0.20%"
-            },
-            {
-              "date": "Mon, Oct 19",
               "actual": "170",
               "forecast": "—",
               "previous": "169.80"
             },
             {
               "date": "Mon, Oct 19",
-              "actual": "0.40%",
-              "forecast": "—",
-              "previous": "0.30%"
-            },
-            {
-              "date": "Mon, Oct 19",
               "actual": "2.40%",
               "forecast": "—",
               "previous": "2.60%"
+            },
+            {
+              "date": "Mon, Sep 14",
+              "actual": "3.10%",
+              "forecast": "—",
+              "previous": "2.99%"
+            },
+            {
+              "date": "Mon, Sep 14",
+              "actual": "2.40%",
+              "forecast": "—",
+              "previous": "2.30%"
+            },
+            {
+              "date": "Mon, Sep 14",
+              "actual": "1.90%",
+              "forecast": "1.90%",
+              "previous": "1.90%"
             }
           ]
         },
@@ -42412,12 +41933,6 @@
             },
             {
               "date": "Mon, Oct 19",
-              "actual": "0.00%",
-              "forecast": "—",
-              "previous": "0.10%"
-            },
-            {
-              "date": "Mon, Oct 19",
               "actual": "2.00%",
               "forecast": "1.90%",
               "previous": "2.00%"
@@ -42430,27 +41945,33 @@
             },
             {
               "date": "Mon, Oct 19",
-              "actual": "0.10%",
-              "forecast": "—",
-              "previous": "0.20%"
-            },
-            {
-              "date": "Mon, Oct 19",
               "actual": "170",
               "forecast": "—",
               "previous": "169.80"
             },
             {
               "date": "Mon, Oct 19",
-              "actual": "0.40%",
-              "forecast": "—",
-              "previous": "0.30%"
-            },
-            {
-              "date": "Mon, Oct 19",
               "actual": "2.40%",
               "forecast": "—",
               "previous": "2.60%"
+            },
+            {
+              "date": "Mon, Sep 14",
+              "actual": "3.10%",
+              "forecast": "—",
+              "previous": "2.99%"
+            },
+            {
+              "date": "Mon, Sep 14",
+              "actual": "2.40%",
+              "forecast": "—",
+              "previous": "2.30%"
+            },
+            {
+              "date": "Mon, Sep 14",
+              "actual": "1.90%",
+              "forecast": "1.90%",
+              "previous": "1.90%"
             }
           ]
         },
@@ -42486,12 +42007,6 @@
             },
             {
               "date": "Mon, Oct 19",
-              "actual": "0.00%",
-              "forecast": "—",
-              "previous": "0.10%"
-            },
-            {
-              "date": "Mon, Oct 19",
               "actual": "2.00%",
               "forecast": "1.90%",
               "previous": "2.00%"
@@ -42504,27 +42019,33 @@
             },
             {
               "date": "Mon, Oct 19",
-              "actual": "0.10%",
-              "forecast": "—",
-              "previous": "0.20%"
-            },
-            {
-              "date": "Mon, Oct 19",
               "actual": "170",
               "forecast": "—",
               "previous": "169.80"
             },
             {
               "date": "Mon, Oct 19",
-              "actual": "0.40%",
-              "forecast": "—",
-              "previous": "0.30%"
-            },
-            {
-              "date": "Mon, Oct 19",
               "actual": "2.40%",
               "forecast": "—",
               "previous": "2.60%"
+            },
+            {
+              "date": "Mon, Sep 14",
+              "actual": "3.10%",
+              "forecast": "—",
+              "previous": "2.99%"
+            },
+            {
+              "date": "Mon, Sep 14",
+              "actual": "2.40%",
+              "forecast": "—",
+              "previous": "2.30%"
+            },
+            {
+              "date": "Mon, Sep 14",
+              "actual": "1.90%",
+              "forecast": "1.90%",
+              "previous": "1.90%"
             }
           ]
         },
@@ -42632,56 +42153,31 @@
           "impact": "HIGH",
           "isMain": true,
           "title": "Canadian Quarterly GDP QoQ",
-          "actual": "0.00%",
-          "forecast": "0.20%",
-          "previous": "0.00%",
-          "lastReleaseDate": "Fri, Oct 30",
+          "actual": "Awaiting Print",
+          "forecast": "—",
+          "previous": "—",
+          "lastReleaseDate": "Next Calendar Window",
           "nextReleaseDate": "Upcoming Cycle",
-          "source": "TradingView Live + 10M History",
-          "history": [
-            {
-              "date": "Fri, Oct 30",
-              "actual": "0.00%",
-              "forecast": "0.20%",
-              "previous": "0.00%"
-            },
-            {
-              "date": "Tue, Sep 29",
-              "actual": "0.00%",
-              "forecast": "0.00%",
-              "previous": "0.50%"
-            }
-          ]
+          "source": "MAIN Watchlist",
+          "history": []
         },
         {
           "pillar": "GROWTH",
           "impact": "HIGH",
           "isMain": true,
           "title": "Canada Retail Sales MoM",
-          "actual": "5.35%",
-          "forecast": "—",
-          "previous": "5.06%",
+          "actual": "1.40%",
+          "forecast": "1.00%",
+          "previous": "-0.90%",
           "lastReleaseDate": "Fri, Oct 23",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
             {
               "date": "Fri, Oct 23",
-              "actual": "5.35%",
-              "forecast": "—",
-              "previous": "5.06%"
-            },
-            {
-              "date": "Fri, Oct 23",
               "actual": "1.40%",
               "forecast": "1.00%",
               "previous": "-0.90%"
-            },
-            {
-              "date": "Thu, Sep 24",
-              "actual": "5.10%",
-              "forecast": "—",
-              "previous": "5.20%"
             },
             {
               "date": "Thu, Sep 24",
@@ -42696,30 +42192,18 @@
           "impact": "HIGH",
           "isMain": true,
           "title": "Canada Core Retail Sales MoM",
-          "actual": "5.35%",
-          "forecast": "—",
-          "previous": "5.06%",
+          "actual": "1.40%",
+          "forecast": "1.00%",
+          "previous": "-0.90%",
           "lastReleaseDate": "Fri, Oct 23",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
             {
               "date": "Fri, Oct 23",
-              "actual": "5.35%",
-              "forecast": "—",
-              "previous": "5.06%"
-            },
-            {
-              "date": "Fri, Oct 23",
               "actual": "1.40%",
               "forecast": "1.00%",
               "previous": "-0.90%"
-            },
-            {
-              "date": "Thu, Sep 24",
-              "actual": "5.10%",
-              "forecast": "—",
-              "previous": "5.20%"
             },
             {
               "date": "Thu, Sep 24",
