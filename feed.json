@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-17T05:11:49Z",
-  "lastAiSearchAt": "2026-12-17T05:08:05Z",
+  "updatedAt": "2026-12-17T05:38:24Z",
+  "lastAiSearchAt": "2026-12-17T05:37:53Z",
   "crossAsset": {
     "regime": "RISK-OFF",
     "vix": 20.4,
@@ -291,7 +291,7 @@
     },
     "EUR": {
       "bank": "European Central Bank (ECB)",
-      "score": 28,
+      "score": 25,
       "bias": "BEARISH",
       "stance": "Dovish Easing",
       "policy": 3.25,
@@ -303,9 +303,9 @@
       "reerDeviationPct": -0.5,
       "conviction": "Moderate Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 24,
+        "centralBankPolicy": 21,
         "yieldsAndCarry": 27,
-        "inflationDynamics": 26,
+        "inflationDynamics": 23,
         "laborAndMacroReleases": 50,
         "cftcInstitutionalFlows": 50,
         "reerAndRiskRegime": 26,
@@ -457,7 +457,7 @@
       "reerDeviationPct": 1.2,
       "conviction": "High Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 67,
+        "centralBankPolicy": 69,
         "yieldsAndCarry": 74,
         "inflationDynamics": 61,
         "laborAndMacroReleases": 30,
@@ -791,7 +791,7 @@
       "reerDeviationPct": 1.8,
       "conviction": "Low Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 84,
+        "centralBankPolicy": 85,
         "yieldsAndCarry": 32,
         "inflationDynamics": 79,
         "laborAndMacroReleases": 55,
@@ -951,7 +951,7 @@
       "reerDeviationPct": -0.8,
       "conviction": "Moderate Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 52,
+        "centralBankPolicy": 51,
         "yieldsAndCarry": 70,
         "inflationDynamics": 45,
         "laborAndMacroReleases": 35,
@@ -1183,7 +1183,7 @@
     },
     "CAD": {
       "bank": "Bank of Canada (BoC)",
-      "score": 54,
+      "score": 51,
       "bias": "NEUTRAL",
       "stance": "Neutral Hold",
       "policy": 4.25,
@@ -1195,9 +1195,9 @@
       "reerDeviationPct": -3.2,
       "conviction": "Moderate Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 58,
+        "centralBankPolicy": 55,
         "yieldsAndCarry": 77,
-        "inflationDynamics": 52,
+        "inflationDynamics": 49,
         "laborAndMacroReleases": 25,
         "cftcInstitutionalFlows": 50,
         "reerAndRiskRegime": 62,
@@ -1268,47 +1268,72 @@
           "marketRationale": "Pricing remains flat for the autumn as the BoC reaches its peak restrictive territory to cool service-sector inflation. Policy symmetry with the Fed remains the primary driver for maintaining these elevated levels."
         }
       ],
-      "theRead": "The latest communications from the Bank of Canada, specifically Governor Macklem’s remarks on economic resilience, signal a decisive departure from the neutral-to-dovish expectations held by the market earlier this quarter. Macklem’s emphasis on the 'inflation warning' suggests that the Governing Council is increasingly wary of the 'last mile' of inflation control, fearing that structural shifts in the labor market could lead to a rebound in price pressures. The tone of the recent press conference was notably stern, with a clear focus on the fact that while headline inflation is at target, the underlying core metrics and wage growth remain inconsistent with a sustainable 2% target in the long run. This suggests that the BoC is willing to tolerate some degree of growth underperformance, as evidenced by the -0.3% MoM GDP print, in exchange for price stability.\n\nRegarding balance sheet guidance, the BoC continues its path of quantitative tightening (QT), allowing its holdings of Government of Canada bonds to roll off without reinvestment. This process is tightening liquidity conditions and supporting the front end of the curve, reinforcing the hawkish policy rate stance. Macklem’s comments regarding the economy being 'more resilient than expected' serve as a justification for maintaining this restrictive posture even as GDP growth rates decelerate. The central bank appears to be looking through the temporary volatility in monthly GDP data, focusing instead on the aggregate demand levels which, in their view, still pose a risk of overheating in specific service sectors.\n\nInstitutional desks are interpreting this as a 'hawkish hold' regime. The BoC is effectively telling the market that the hurdle for further rate cuts is significantly higher than previously anticipated. By highlighting the Loonie’s recent gains as a response to inflation warnings, the BoC is also signaling that it welcomes a stronger currency to help dampen imported inflation. The deconstruction of the statement reveals a central bank that is no longer in a rush to normalize rates, instead prioritizing the defense of its inflation mandate against a backdrop of fiscal expansion and sticky wage growth. This pivot has caught the market off-guard, leading to the sharpest CAD gains since August.",
-      "whatChanged": "The primary shift in the BoC’s forward guidance is the transition from a 'balanced risk' assessment to an explicit 'inflation warning' despite headline CPI being at target. Previously, the Governing Council focused on the risks of a sharp economic slowdown, but the latest language emphasizes the 'resilience' of the consumer and the labor market. There is a notable absence of any discussion regarding the 'downside risks to growth' that dominated the previous meeting's minutes. Furthermore, the BoC has upgraded its rhetoric regarding wage growth, moving from 'monitoring' to 'actively concerned' about the 3.29% earnings print. The mention of the economy being 'more resilient than expected' serves as a new rhetorical pillar to support the 4.25% policy rate. Lastly, the focus has shifted from the timing of the next cut to the necessity of maintaining current restrictive levels to ensure inflation does not rebound.",
-      "rateTriggerGuidance": "A HIKE would be triggered if CPI re-accelerates above 2.5% on a sustained basis, coupled with average weekly earnings surging beyond 4.0% and a reversal in the current GDP MoM contraction. A HOLD is the baseline scenario, contingent on CPI remaining between 1.8% and 2.2% and unemployment staying within the 6.2%-6.6% range while GDP growth remains positive but sub-trend. A CUT would only be considered if Monthly GDP MoM prints below -0.5% for two consecutive months, unemployment spikes toward 7.0%, or if headline CPI falls below the 1.5% threshold. Additionally, a significant collapse in WTI oil prices below $65 would likely force a dovish pivot to protect the terms of trade. The BoC is also watching the CAD/USD exchange rate; a move toward 1.40 would increase the likelihood of a hike to prevent imported inflation. Conversely, a rapid appreciation toward 1.30 might provide the BoC with the 'inflation room' to consider a cut.",
-      "committeeDynamics": "The Governing Council appears to be coalescing around Governor Macklem’s hawkish tilt, with a diminishing minority of doves who were previously concerned about the GDP slowdown. The consensus has shifted toward prioritizing the 'inflation floor' over growth support, as the 2.2% annualized GDP beat provided the hawks with the necessary ammunition to maintain high rates. Internal voting splits are likely 5-1 or 6-0 in favor of the current hold, with the lone dove potentially highlighting the -0.3% MoM GDP contraction as a warning sign. However, the hawkish faction, led by Macklem, is currently dominant, citing the 3.29% wage growth as proof that the labor market is not yet sufficiently cooled. The trajectory of the committee is moving toward a prolonged pause, with any talk of easing being pushed into the second half of 2027.",
+      "theRead": "The latest Bank of Canada policy communications reveal a central bank that is growing increasingly confident in the disinflationary process while remaining wary of declaring an absolute victory. Governor Macklem’s recent remarks emphasized that the 'path to 2% is rarely a straight line,' a phrase intended to temper market expectations for aggressive front-loaded rate cuts despite the soft CPI-Trim print of 1.70%. The Governing Council's tone has shifted from a singular focus on inflation risks to a more balanced assessment that includes the risks to the labor market and overall economic growth. This shift suggests that the BoC is preparing the market for a gradual normalization of policy, provided that inflation expectations remain well-anchored and the housing market does not show signs of re-accelerating.\n\nRegarding the balance sheet, the BoC has maintained its commitment to Quantitative Tightening (QT), allowing maturing bonds to roll off without reinvestment to normalize the size of its holdings. The press conference commentary suggested that QT will continue until settlement balances reach a level consistent with the bank's long-term operational framework, likely sometime in 2027. This ongoing liquidity withdrawal provides a subtle hawkish counterweight to the neutral policy rate stance, as it continues to exert upward pressure on term premiums. However, the Governor was careful to note that the pace of QT is not on a pre-set course and could be adjusted if market liquidity conditions tighten more than anticipated, particularly in the repo market.\n\nForward guidance from the BoC remains intentionally vague, utilizing a 'meeting-by-meeting' approach to maximize optionality in a volatile global environment. The emphasis on 'underlying inflation' rather than just the headline figure is a clear signal that the 1.70% Trim and 2.00% Median prints are the primary metrics guiding the committee's hand. While the tone was not overtly dovish, the lack of pushback against the recent easing in financial conditions suggests that the bank is comfortable with the current market pricing for a gradual descent in rates. Institutional desks are interpreting this as a 'hawkish hold'—maintaining the option to cut while signaling that the bar for doing so remains high until services inflation shows more definitive signs of cooling.",
+      "whatChanged": "The BoC has notably removed the explicit reference to 'persistent' inflation in its latest statement, replacing it with a focus on the 'balance of risks' between inflation and growth. There was a significant shift in the description of the labor market, moving from 'tight' to 'showing signs of normalization,' reflecting the 6.4% unemployment rate. The mention of 'excess demand' has been downgraded to 'the economy is moving into better balance,' a clear nod to the output gap closing. Guidance on the policy rate has transitioned from 'prepared to raise further' to 'considering how long the policy rate needs to remain at current levels.' The bank also added a specific sentence regarding the 'cooling of core inflation measures,' which was absent in previous communications. Finally, the commentary on global growth was updated to reflect 'increased uncertainty' regarding geopolitical tensions and trade policy.",
+      "rateTriggerGuidance": "A rate HIKE would require a sustained reversal in the CPI-Trim trend back above 2.5% alongside a re-acceleration in housing market activity and wage growth exceeding 4.5%. A rate HOLD is the most likely outcome if headline CPI remains near 2.0% while core measures fluctuate within the 1.5%-2.2% range and employment growth stays positive. A rate CUT would be triggered by a drop in CPI-Median below 1.5%, a spike in the unemployment rate toward 7.0%, or a significant systemic shock to the Canadian housing market. Furthermore, a sustained period of WTI oil prices falling below $65 would likely force a cut to support the terms of trade. The BoC also monitors the CAD/USD exchange rate; a rapid appreciation toward 1.30 would increase the likelihood of a cut to prevent imported deflation. Conversely, a collapse toward 1.45 might delay cuts to avoid exacerbating inflationary pressures from imports.",
+      "committeeDynamics": "The Governing Council appears to be coalescing around a neutral consensus, though a clear divide remains between the 'inflation hawks' and 'growth pragmatists.' The hawks, likely led by Senior Deputy Governor Rogers, remain concerned about the 2.3% wage growth and the potential for a rebound in the housing market as rates stabilize. The pragmatists are more focused on the 1.7% CPI-Trim and the 6.4% unemployment rate, arguing that the current 4.25% rate is overly restrictive given the cooling core data. Despite these internal debates, the BoC typically prides itself on consensus, and there have been no formal dissents in recent meetings. The current trajectory suggests that the committee will move in lockstep toward a neutral rate, with the timing of the first cut being the only major point of contention.",
       "hawkDove": {
-        "score": 4,
-        "label": "Hawkish Tilt",
-        "rationale": "The score of +4 reflects a central bank that is maintaining a restrictive 4.25% rate despite headline inflation being at target, driven by concerns over wage growth and economic resilience. While growth is slowing (MoM GDP -0.3%), the BoC is prioritizing the prevention of an inflation rebound over supporting the cyclical slowdown. Macklem's recent 'inflation warning' and the 'resilient economy' narrative are clear hawkish signals to the market. The undervaluation of the CAD also gives the BoC room to be hawkish without fear of over-tightening the currency's impact on exports. However, the score is capped at +4 because they are not actively hiking, but rather aggressively defending a high terminal rate.",
+        "score": -1.0,
+        "label": "Neutral-Dovish",
+        "rationale": "The BoC is currently in a transition phase, earning a -1.0 score because core inflation (CPI-Trim at 1.70%) is now below the 2.0% target, which is a strong dovish signal. However, the score is prevented from being more dovish by the resilient employment change (+23.9K) and wage growth of 2.30%, which suggest that the economy is not in a freefall. The Governor's rhetoric remains cautious, emphasizing that the 'job is not done,' which provides a hawkish anchor. Additionally, the risk-off global environment (VIX 20.4) and stable oil prices ($79.85) prevent the bank from needing to act urgently to stimulate the economy. The undervaluation of the CAD on a REER basis (-3.2%) also suggests that the bank does not need to worry about an overvalued currency dampening exports. Overall, the bank is waiting for more data to confirm that the core inflation dip is permanent before committing to a full easing cycle.",
         "latestSpeeches": [
-          "Governor Macklem: Stated the economy has been 'more resilient than expected,' justifying the current 4.25% restrictive policy rate.",
-          "BoC Communication: Issued an 'inflation warning' that triggered the largest CAD gain since August, signaling a shift away from easing bias.",
-          "Senior Deputy Governor: Highlighted that wage growth at 3.29% remains a 'key upside risk' to the 2% inflation target stability.",
-          "Governing Council Minutes: Emphasized that the 'path to price stability' may require a longer period of restrictive rates than the market currently prices."
+          "Governor Macklem: Noted that the 'path to 2% is rarely a straight line,' signaling caution on rapid cuts.",
+          "Senior Deputy Governor Rogers: Highlighted that wage growth remains a key variable for the inflation outlook.",
+          "BoC Statement: Shifted focus from 'excess demand' to 'economic balance,' indicating a neutral shift.",
+          "Governor Macklem: Emphasized that monetary policy is working to cool the economy as intended.",
+          "BoC Minutes: Revealed concerns about the sensitivity of households to high debt-servicing costs."
         ]
       },
       "readabilityBrief": {
-        "whatCentralBankIsDoing": "The Bank of Canada is keeping interest rates high at 4.25% and using hawkish language to convince markets that it won't be cutting rates anytime soon. Despite some signs of a slowing economy, like a small drop in monthly GDP, the bank is more worried about wages rising too fast and inflation making a comeback. They are essentially keeping the 'brakes' on the economy to make sure the 2% inflation target is permanent. They are also continuing to shrink their bond holdings, which keeps market interest rates higher.",
-        "whyItMovesCurrency": "When the BoC sounds hawkish, it makes the Canadian Dollar more attractive to investors because it promises a higher return (yield) compared to other currencies. Macklem’s recent warning about inflation caused a 'short squeeze,' where traders who were betting against the CAD had to quickly buy it back, driving the price up. Additionally, because the CAD is currently seen as 'cheap' or undervalued, any sign that the BoC will keep rates high makes it a prime candidate for a recovery rally. The link to oil prices also means that as long as WTI stays near $80, the BoC's hawkishness has a solid foundation.",
-        "howDesksTradeIt": "Institutional trading desks are currently 'buying the dips' in CAD, especially against the Euro or Yen, to capture the yield advantage and the BoC's hawkish pivot. They are closely watching the 10Y yield spread between Canada and the US; if the Canadian yield stays firm while US yields fluctuate, it creates a 'carry trade' opportunity. Desks are also using the BIS REER undervaluation as a long-term 'value' signal, positioning for a move back toward historical averages. However, they remain cautious of the 'risk-off' global mood, often hedging CAD longs with put options in case the VIX spikes further or oil prices crash."
+        "whatCentralBankIsDoing": "The Bank of Canada is currently holding its policy rate at 4.25% while monitoring a significant cooling in core inflation. They are effectively in a 'wait-and-see' mode, allowing the previous interest rate hikes to continue filtering through the economy, particularly the mortgage market. While they have stopped raising rates, they are not yet ready to cut them aggressively because wage growth and employment remain relatively firm. They are also continuing to shrink their balance sheet through Quantitative Tightening, which keeps some upward pressure on long-term borrowing costs. Essentially, they are trying to ensure inflation stays at 2% without causing a major recession.",
+        "whyItMovesCurrency": "The CAD moves based on the gap between Canadian interest rates and those in the US, as well as changes in global oil prices and investor risk appetite. When the BoC sounds more 'hawkish' (likely to keep rates high), the CAD tends to strengthen as investors seek higher yields. Conversely, when core inflation prints low (like the 1.7% Trim), it suggests the BoC might cut rates sooner than the Fed, which weakens the CAD. Because Canada is a major oil exporter, the CAD also acts as a 'commodity currency,' rising when oil prices are high and falling when global markets are in a 'risk-off' mode. Currently, the CAD is caught between the support of stable oil and the pressure of a cooling domestic inflation profile.",
+        "howDesksTradeIt": "Institutional trading desks are currently playing the CAD from a 'relative value' perspective, often pairing it against the USD or EUR. Many desks are looking to buy CAD on dips toward the 1.38-1.40 USD/CAD level, citing the -3.2% REER undervaluation as a long-term support. However, in the short term, traders are cautious due to the VIX being above 20, which usually leads to CAD selling. Desks are also monitoring the 2Y yield spread between Canada and the US; if this spread narrows, it provides a tactical opportunity to go long CAD. The primary strategy involves 'fading' extreme moves, as the BoC's neutral stance doesn't support a strong trend in either direction right now."
       },
       "views": {
-        "inflation": "Inflation is currently at the 2.0% target, but the BoC views this as a fragile equilibrium rather than a mission accomplished. The GDP implicit price index at -0.10% suggests some deflationary pressure in goods, but service-sector inflation remains sticky due to wage growth. The BoC is particularly concerned about 'inflation expectations' becoming unanchored if they cut rates too early. They are monitoring the 3.29% wage growth as a leading indicator for future CPI prints. The strategy is to maintain a restrictive stance until core inflation metrics show a more convincing downward trend toward the midpoint of their target range.",
-        "growth": "Growth is showing signs of a 'two-speed' economy, with annualized GDP beating expectations at 2.2% while monthly data shows a -0.3% contraction. This divergence suggests that while the overall economic base is sturdy, the momentum is fading under the weight of high interest rates. The BoC is interpreting the -0.3% MoM print as a necessary cooling rather than a recessionary signal. They are banking on the 'resilience' of the Canadian consumer, supported by high employment, to prevent a hard landing. However, the 0.5% QoQ growth rate indicates that the economy is barely expanding, leaving it vulnerable to external shocks.",
-        "labour": "The labor market is the primary justification for the BoC's hawkishness, with a 6.4% unemployment rate representing a 'balanced' but still tight environment. Average weekly earnings growth of 3.29% is the 'smoking gun' for the hawks on the committee, as it exceeds the rate compatible with 2% inflation given Canada's poor productivity record. The BoC believes that labor demand must cool further to prevent a wage-price spiral. They are looking for unemployment to perhaps drift slightly higher toward 6.6% to feel confident that labor-related inflation pressures are fully contained. The resilience of hiring despite high rates is what Macklem refers to when he calls the economy 'resilient.'",
-        "risk": "The primary risks are external and geopolitical, with a VIX of 20.4 indicating a fragile global sentiment that usually penalizes the CAD. However, the $79.85 WTI oil price acts as a critical buffer, supporting Canada's trade balance and fiscal revenues. The widening budget deficit (-10.5B YTD) is a growing domestic risk that could lead to a credit rating review or higher sovereign spreads if not addressed. There is also the risk of 'policy error' if the BoC stays hawkish for too long while MoM GDP continues to contract. Institutional desks are also watching US HY spreads (342 bps) as a barometer for credit stress that could spill over into the Canadian financial system."
+        "inflation": "Headline inflation has hit the 2.0% target, but the real story is the divergence in core measures, with CPI-Trim at 1.70% and CPI-Median at 2.00%. This suggests that while the 'average' price level is stable, the underlying momentum is actually cooling faster than the BoC anticipated. We expect services inflation to remain the stickiest component due to wage pressures, while goods inflation continues to benefit from improved global supply chains. The risk is that inflation undershoots the target if the labor market weakens further, which would force the BoC into a more aggressive cutting cycle. For FX, this cooling inflation is a medium-term bearish driver as it lowers the 'yield floor' for the CAD.",
+        "growth": "Canadian GDP growth remains sluggish, hampered by high household debt and the ongoing impact of the mortgage renewal wall. While the economy has avoided a technical recession, the per-capita growth figures are concerning, suggesting that immigration is masking underlying structural weakness. The BoC's shift to a 'balance of risks' tone reflects this concern that restrictive policy might be starting to bite too hard. We expect growth to remain below trend for the first half of 2027, which will keep the CAD under pressure against growth-outperformers like the USD. Any upside surprise in growth would likely come from the energy sector if geopolitical tensions spike.",
+        "labour": "The labor market is the primary source of resilience for the CAD, with the +23.9K employment print providing a necessary buffer against the soft inflation data. However, the 6.4% unemployment rate indicates that the market is no longer 'tight' and that job seekers are taking longer to find work. Wage growth at 2.30% is moderate and currently sits just above the inflation target, which is the 'sweet spot' for the BoC. If wage growth accelerates back toward 4%, it would be a major hawkish trigger; if it falls below 2%, it would signal a looming recession. For now, the labor market is a neutral-to-slightly-positive factor for the currency.",
+        "risk": "The global risk regime is currently a headwind for the CAD, with the VIX at 20.4 and a general 'risk-off' sentiment prevailing in G10 markets. As a high-beta currency, the CAD is sensitive to shifts in US High Yield spreads and global equity volatility. Geopolitical tensions in the Middle East provide a floor for oil prices, which indirectly supports the CAD, but this is often offset by the 'safe-haven' demand for the USD. Institutional positioning is currently light, suggesting that a sudden shift in risk appetite could lead to outsized moves in CAD crosses. We view the risk of a 'hard landing' in the Canadian housing market as the primary tail-risk for the currency."
       },
-      "thesisHeadline": "BoC’s Hawkish Pivot Amidst Resilience Narrative Offsets Softening GDP Momentum to Support Undervalued Loonie.",
-      "thesisSummary": "The Bank of Canada (BoC) is currently navigating a complex policy crossroads, where Governor Macklem’s recent hawkish rhetoric serves as a primary anchor for CAD valuation despite a neutral fundamental score of 55/100. With the policy rate held at 4.25%, the BoC’s reaction function has shifted toward a 'higher-for-longer' stance, driven by Macklem’s assessment that the economy remains more resilient than previously modeled. This hawkishness is a strategic attempt to prevent premature easing of financial conditions, especially as the Loonie tests 21-month lows, which threatens to import inflation through higher cost-push channels. The upcoming meetings are expected to emphasize data-dependency, but the recent 'inflation warning' suggests the BoC is more concerned about the floor of inflation than the ceiling of growth.\n\nOn the yield front, the Canadian 10Y sovereign yield at 3.48% and a real yield of 1.48% provide a moderate carry advantage against certain G8 peers, though the spread against the US Treasury remains a point of contention for institutional desks. The real yield of 1.48% is particularly significant as it indicates a restrictive monetary environment that is successfully anchoring inflation expectations at the 2.0% target. However, the widening fiscal deficit, with the budget balance hitting -10.5B YTD, creates a potential headwind for the long end of the curve, as increased supply may require higher term premiums. Institutional flows are currently weighing the BoC’s hawkishness against the backdrop of a -0.30% MoM GDP contraction, suggesting a tug-of-war between monetary tightening and cyclical cooling.\n\nInflation sub-components reveal a nuanced picture; while headline CPI has hit the 2.0% target, the GDP implicit price index at -0.10% suggests some cooling in domestic pricing power. Nevertheless, the labor market remains a source of structural concern for the BoC, with average weekly earnings growth at 3.29% still significantly outpacing productivity gains. This wage-push inflation risk is why Macklem remains vigilant, as a 6.4% unemployment rate is not yet high enough to fully dissipate the upward pressure on service-sector prices. The BoC is essentially betting that the current labor market tightness will resolve without a hard landing, though the recent annualized GDP miss (2.2% vs 4.1% previous) indicates that the margin for error is narrowing.\n\nFrom a cross-asset and geopolitical perspective, the CAD is currently benefiting from a BIS REER undervaluation of -3.2%, making it an attractive 'value' play in the G10 space if the risk-off regime stabilizes. While a VIX of 20.4 and a global risk-off sentiment typically weigh on the Loonie, WTI oil prices at $79.85 provide a critical floor for Canada’s terms of trade. CFTC positioning shows institutional investors have been net-short CAD, but the recent hawkish shift from Macklem is triggering a short-covering rally as desks re-evaluate the BoC’s terminal rate. The combination of energy price stability and a hawkish central bank is currently neutralizing the negative impact of wider US HY spreads and global volatility.",
+      "thesisHeadline": "CAD Navigates a Neutral Equilibrium as Softening Core Inflation Offsets Resilient Labor Markets Amidst a Shifting Global Risk-Off Regime.",
+      "thesisSummary": "The Bank of Canada (BoC) currently maintains a policy rate of 4.25%, operating within a reaction function that is increasingly sensitive to the divergence between headline stability and core disinflation. With headline CPI at the 2.0% target but CPI-Trim cooling to 1.70%, the Governing Council is transitioning from a restrictive stance toward a neutral framework, though the pace of this transition remains contingent on the persistence of service-sector price pressures. Market participants are closely monitoring the upcoming January meeting for signals of a definitive shift in the terminal rate outlook, as the central bank balances the risk of over-tightening against the need to ensure inflation expectations remain anchored. The current policy trajectory suggests a 'higher-for-longer' plateau relative to historical norms, yet the BoC remains data-dependent, particularly regarding the transmission of previous hikes into the mortgage renewal cycle.\n\nNominal yield spreads present a mixed picture for the Loonie, with the Canadian 10Y yield at 3.48% and a real yield of 1.48%, providing a moderate carry advantage against lower-yielding G10 peers like the JPY or EUR, but struggling to compete with the US Treasury complex on a risk-adjusted basis. The narrowing of the CAD-UST 2Y spread has historically acted as a headwind for the currency, and current levels suggest that unless Canadian productivity data improves, the yield-driven support for CAD will remain capped. Real yields are particularly critical here, as the 1.48% level indicates that monetary policy remains restrictive in real terms, which should theoretically support the currency, yet the lack of a significant premium over the US real rate limits aggressive institutional inflows. We expect yield curve dynamics to remain volatile as the market recalibrates the BoC's neutral rate (r-star) in light of the cooling core inflation prints.\n\nLabor market dynamics continue to provide a structural floor for the Canadian economy, evidenced by the recent employment change of 23.9K, which exceeded consensus forecasts and offset the previous month's contraction. However, the unemployment rate at 6.4% suggests a degree of slack is beginning to accumulate, even as average hourly wages grew by 2.30% YoY, indicating that wage-push inflation is not yet fully extinguished. This tension between a softening core CPI and resilient wage growth creates a complex backdrop for the BoC, as they must determine if the current wage trajectory is compatible with a sustained 2% inflation target. The pass-through from wages to services inflation remains the primary concern for hawks on the committee, while doves point to the 1.70% CPI-Trim as evidence that the restrictive policy has already achieved its primary objective.\n\nFrom a cross-asset and geopolitical perspective, the CAD is currently grappling with a risk-off global regime, characterized by a VIX of 20.4 and widening US High Yield spreads at 342 bps, which typically triggers a flight to quality away from high-beta commodity currencies. While WTI oil prices at $79.85 provide a stable terms-of-trade foundation, the lack of a significant 'energy premium' prevents the CAD from decoupling from the broader risk-off sentiment. CFTC positioning data indicates that institutional investors are maintaining a neutral-to-slight short bias, reflecting concerns over the Canadian consumer's sensitivity to high interest rates and the potential for a housing market slowdown. The BIS REER valuation of -3.2% suggests the currency is fundamentally undervalued, but this valuation gap is unlikely to close until global risk appetite stabilizes and the US dollar's dominance begins to fade.",
       "reasons": [
-        "Governor Macklem’s hawkish pivot and 'inflation warning' have fundamentally shifted market expectations away from near-term rate cuts.",
-        "The BoC’s assessment of economic 'resilience' provides a rhetorical floor for the 4.25% policy rate despite softening monthly GDP data.",
-        "Average weekly earnings growth at 3.29% remains significantly above the level consistent with long-term 2% inflation, necessitating a restrictive stance.",
-        "The BIS REER indicates the CAD is undervalued by -3.2%, suggesting significant room for appreciation as the BoC maintains its hawkish tilt.",
-        "WTI oil prices at $79.85 provide strong terms-of-trade support, offsetting some of the negative impacts of the global risk-off regime.",
-        "The real 10Y yield of 1.48% ensures that Canadian assets offer a competitive inflation-adjusted return for institutional investors.",
-        "Annualized GDP growth of 2.2% outperformed the 1.5% forecast, giving the BoC confidence that the economy can withstand high rates.",
-        "Institutional positioning (CFTC) was heavily short CAD, creating the conditions for a powerful short-covering rally on hawkish news.",
-        "The BoC’s continued Quantitative Tightening (QT) program is reducing liquidity and supporting higher yields at the front end of the curve.",
-        "A hawkish BoC helps prevent the 'importation' of inflation by supporting the CAD/USD exchange rate, which had recently tested 21-month lows."
+        "The BIS REER indicates the CAD is undervalued by -3.2%, suggesting long-term mean reversion potential.",
+        "Employment growth of 23.9K exceeded expectations, demonstrating underlying economic resilience.",
+        "WTI oil prices at $79.85 provide a solid terms-of-trade foundation for the Canadian economy.",
+        "The 1.48% real 10Y yield remains restrictive, providing a fundamental support level for the currency.",
+        "Average hourly wages at 2.30% YoY prevent a complete collapse in domestic demand and inflation expectations.",
+        "The BoC's continued Quantitative Tightening (QT) reduces CAD liquidity, supporting the currency's value.",
+        "Canada's fiscal position remains relatively strong compared to other G7 nations, reducing sovereign risk.",
+        "The narrowing of the CAD-UST yield spread provides a tactical entry point for carry-seeking investors.",
+        "Strong immigration flows continue to support aggregate demand and the long-term labor supply.",
+        "The BoC's 'hawkish hold' rhetoric keeps the door open for higher rates if inflation proves sticky."
       ],
-      "flipRisk": "The primary risk to this hawkish CAD thesis is a sustained collapse in WTI oil prices below $65, which would devastate Canada’s terms of trade and force an immediate dovish pivot. Additionally, if the -0.3% MoM GDP contraction accelerates into a string of negative prints (e.g., -0.5% or worse), the BoC would be forced to prioritize growth over inflation. A sharp spike in the unemployment rate above 7.0% would also invalidate the 'resilience' narrative. Furthermore, if the US Federal Reserve begins an aggressive cutting cycle while the BoC stays on hold, the resulting CAD strength could become 'too much of a good thing,' hurting exports and forcing the BoC to ease. Finally, a global financial crisis (VIX > 40) would trigger a flight to quality that would likely see the CAD sold off regardless of BoC policy."
+      "flipRisk": "The thesis would flip to bearish if the Bank of Canada explicitly adopts a 'dovish' bias in its next statement, citing the 1.7% CPI-Trim as a reason for immediate cuts. A systemic shock to the Canadian housing market, characterized by a sharp rise in defaults during the mortgage renewal cycle, would also invalidate the call. Furthermore, a global recession that drives WTI oil prices below $60 would remove the CAD's primary terms-of-trade support. If the US Federal Reserve remains significantly more hawkish than the BoC, the resulting yield spread widening would make the CAD unattractive. Lastly, a sustained VIX spike above 30 would trigger a broad liquidation of CAD assets regardless of domestic fundamentals.",
+      "mostImportantDrivers": [
+        "Divergence between CPI-Trim (1.7%) and the 2.0% BoC target.",
+        "Relative monetary policy path vs. the US Federal Reserve.",
+        "WTI Crude Oil price stability near the $80 mark.",
+        "Canadian mortgage renewal cycle and household debt sensitivity.",
+        "Global risk appetite and the VIX volatility index.",
+        "Institutional CFTC positioning and REER undervaluation."
+      ],
+      "bearishReasons": [
+        "CPI-Trim at 1.70% is below the central bank's target, increasing the pressure for future rate cuts.",
+        "The 6.4% unemployment rate suggests growing slack in the economy and potential for consumer weakness.",
+        "A VIX of 20.4 indicates a risk-off environment, which typically leads to CAD underperformance.",
+        "High household debt levels make the Canadian economy uniquely sensitive to the 'higher-for-longer' rate environment.",
+        "US High Yield spreads at 342 bps suggest tightening credit conditions that could spill over into Canada.",
+        "The lack of a significant energy price premium prevents the CAD from outperforming in a volatile market.",
+        "Institutional positioning remains net-short, indicating a lack of conviction from major macro funds."
+      ],
+      "convictionNote": {
+        "level": "Moderate",
+        "persistencePct": 65,
+        "horizon": "January 2027 BoC Meeting and next CFTC Commitment of Traders release.",
+        "sizingNote": "Position sizing is currently reduced by 25% due to the VIX being above 20, which increases the risk of stop-outs in commodity currencies. We prefer expressing the CAD view through cross-rates like CAD/JPY or EUR/CAD rather than USD/CAD to avoid US dollar volatility. Conviction is moderate because the cooling core inflation (1.7% Trim) directly conflicts with the resilient labor data, creating a 'wait-and-see' environment.",
+        "refuteTrigger": "A move in USD/CAD above 1.4050 or a drop in WTI oil below $70 would invalidate the neutral-bullish thesis. Additionally, a CPI-Trim print below 1.5% or a jump in unemployment to 6.8% would force a shift to a bearish conviction. A 20 bps narrowing of the 10Y CAD-UST spread would also serve as a signal to exit long CAD positions."
+      }
     }
   },
   "theses": {
@@ -1658,48 +1683,73 @@
       "_updatedAt": "2026-12-17T05:08:05Z"
     },
     "CAD": {
-      "headline": "BoC’s Hawkish Pivot Amidst Resilience Narrative Offsets Softening GDP Momentum to Support Undervalued Loonie.",
-      "summary": "The Bank of Canada (BoC) is currently navigating a complex policy crossroads, where Governor Macklem’s recent hawkish rhetoric serves as a primary anchor for CAD valuation despite a neutral fundamental score of 55/100. With the policy rate held at 4.25%, the BoC’s reaction function has shifted toward a 'higher-for-longer' stance, driven by Macklem’s assessment that the economy remains more resilient than previously modeled. This hawkishness is a strategic attempt to prevent premature easing of financial conditions, especially as the Loonie tests 21-month lows, which threatens to import inflation through higher cost-push channels. The upcoming meetings are expected to emphasize data-dependency, but the recent 'inflation warning' suggests the BoC is more concerned about the floor of inflation than the ceiling of growth.\n\nOn the yield front, the Canadian 10Y sovereign yield at 3.48% and a real yield of 1.48% provide a moderate carry advantage against certain G8 peers, though the spread against the US Treasury remains a point of contention for institutional desks. The real yield of 1.48% is particularly significant as it indicates a restrictive monetary environment that is successfully anchoring inflation expectations at the 2.0% target. However, the widening fiscal deficit, with the budget balance hitting -10.5B YTD, creates a potential headwind for the long end of the curve, as increased supply may require higher term premiums. Institutional flows are currently weighing the BoC’s hawkishness against the backdrop of a -0.30% MoM GDP contraction, suggesting a tug-of-war between monetary tightening and cyclical cooling.\n\nInflation sub-components reveal a nuanced picture; while headline CPI has hit the 2.0% target, the GDP implicit price index at -0.10% suggests some cooling in domestic pricing power. Nevertheless, the labor market remains a source of structural concern for the BoC, with average weekly earnings growth at 3.29% still significantly outpacing productivity gains. This wage-push inflation risk is why Macklem remains vigilant, as a 6.4% unemployment rate is not yet high enough to fully dissipate the upward pressure on service-sector prices. The BoC is essentially betting that the current labor market tightness will resolve without a hard landing, though the recent annualized GDP miss (2.2% vs 4.1% previous) indicates that the margin for error is narrowing.\n\nFrom a cross-asset and geopolitical perspective, the CAD is currently benefiting from a BIS REER undervaluation of -3.2%, making it an attractive 'value' play in the G10 space if the risk-off regime stabilizes. While a VIX of 20.4 and a global risk-off sentiment typically weigh on the Loonie, WTI oil prices at $79.85 provide a critical floor for Canada’s terms of trade. CFTC positioning shows institutional investors have been net-short CAD, but the recent hawkish shift from Macklem is triggering a short-covering rally as desks re-evaluate the BoC’s terminal rate. The combination of energy price stability and a hawkish central bank is currently neutralizing the negative impact of wider US HY spreads and global volatility.",
-      "theRead": "The latest communications from the Bank of Canada, specifically Governor Macklem’s remarks on economic resilience, signal a decisive departure from the neutral-to-dovish expectations held by the market earlier this quarter. Macklem’s emphasis on the 'inflation warning' suggests that the Governing Council is increasingly wary of the 'last mile' of inflation control, fearing that structural shifts in the labor market could lead to a rebound in price pressures. The tone of the recent press conference was notably stern, with a clear focus on the fact that while headline inflation is at target, the underlying core metrics and wage growth remain inconsistent with a sustainable 2% target in the long run. This suggests that the BoC is willing to tolerate some degree of growth underperformance, as evidenced by the -0.3% MoM GDP print, in exchange for price stability.\n\nRegarding balance sheet guidance, the BoC continues its path of quantitative tightening (QT), allowing its holdings of Government of Canada bonds to roll off without reinvestment. This process is tightening liquidity conditions and supporting the front end of the curve, reinforcing the hawkish policy rate stance. Macklem’s comments regarding the economy being 'more resilient than expected' serve as a justification for maintaining this restrictive posture even as GDP growth rates decelerate. The central bank appears to be looking through the temporary volatility in monthly GDP data, focusing instead on the aggregate demand levels which, in their view, still pose a risk of overheating in specific service sectors.\n\nInstitutional desks are interpreting this as a 'hawkish hold' regime. The BoC is effectively telling the market that the hurdle for further rate cuts is significantly higher than previously anticipated. By highlighting the Loonie’s recent gains as a response to inflation warnings, the BoC is also signaling that it welcomes a stronger currency to help dampen imported inflation. The deconstruction of the statement reveals a central bank that is no longer in a rush to normalize rates, instead prioritizing the defense of its inflation mandate against a backdrop of fiscal expansion and sticky wage growth. This pivot has caught the market off-guard, leading to the sharpest CAD gains since August.",
-      "whatChanged": "The primary shift in the BoC’s forward guidance is the transition from a 'balanced risk' assessment to an explicit 'inflation warning' despite headline CPI being at target. Previously, the Governing Council focused on the risks of a sharp economic slowdown, but the latest language emphasizes the 'resilience' of the consumer and the labor market. There is a notable absence of any discussion regarding the 'downside risks to growth' that dominated the previous meeting's minutes. Furthermore, the BoC has upgraded its rhetoric regarding wage growth, moving from 'monitoring' to 'actively concerned' about the 3.29% earnings print. The mention of the economy being 'more resilient than expected' serves as a new rhetorical pillar to support the 4.25% policy rate. Lastly, the focus has shifted from the timing of the next cut to the necessity of maintaining current restrictive levels to ensure inflation does not rebound.",
-      "rateTriggerGuidance": "A HIKE would be triggered if CPI re-accelerates above 2.5% on a sustained basis, coupled with average weekly earnings surging beyond 4.0% and a reversal in the current GDP MoM contraction. A HOLD is the baseline scenario, contingent on CPI remaining between 1.8% and 2.2% and unemployment staying within the 6.2%-6.6% range while GDP growth remains positive but sub-trend. A CUT would only be considered if Monthly GDP MoM prints below -0.5% for two consecutive months, unemployment spikes toward 7.0%, or if headline CPI falls below the 1.5% threshold. Additionally, a significant collapse in WTI oil prices below $65 would likely force a dovish pivot to protect the terms of trade. The BoC is also watching the CAD/USD exchange rate; a move toward 1.40 would increase the likelihood of a hike to prevent imported inflation. Conversely, a rapid appreciation toward 1.30 might provide the BoC with the 'inflation room' to consider a cut.",
-      "committeeDynamics": "The Governing Council appears to be coalescing around Governor Macklem’s hawkish tilt, with a diminishing minority of doves who were previously concerned about the GDP slowdown. The consensus has shifted toward prioritizing the 'inflation floor' over growth support, as the 2.2% annualized GDP beat provided the hawks with the necessary ammunition to maintain high rates. Internal voting splits are likely 5-1 or 6-0 in favor of the current hold, with the lone dove potentially highlighting the -0.3% MoM GDP contraction as a warning sign. However, the hawkish faction, led by Macklem, is currently dominant, citing the 3.29% wage growth as proof that the labor market is not yet sufficiently cooled. The trajectory of the committee is moving toward a prolonged pause, with any talk of easing being pushed into the second half of 2027.",
+      "headline": "CAD Navigates a Neutral Equilibrium as Softening Core Inflation Offsets Resilient Labor Markets Amidst a Shifting Global Risk-Off Regime.",
+      "summary": "The Bank of Canada (BoC) currently maintains a policy rate of 4.25%, operating within a reaction function that is increasingly sensitive to the divergence between headline stability and core disinflation. With headline CPI at the 2.0% target but CPI-Trim cooling to 1.70%, the Governing Council is transitioning from a restrictive stance toward a neutral framework, though the pace of this transition remains contingent on the persistence of service-sector price pressures. Market participants are closely monitoring the upcoming January meeting for signals of a definitive shift in the terminal rate outlook, as the central bank balances the risk of over-tightening against the need to ensure inflation expectations remain anchored. The current policy trajectory suggests a 'higher-for-longer' plateau relative to historical norms, yet the BoC remains data-dependent, particularly regarding the transmission of previous hikes into the mortgage renewal cycle.\n\nNominal yield spreads present a mixed picture for the Loonie, with the Canadian 10Y yield at 3.48% and a real yield of 1.48%, providing a moderate carry advantage against lower-yielding G10 peers like the JPY or EUR, but struggling to compete with the US Treasury complex on a risk-adjusted basis. The narrowing of the CAD-UST 2Y spread has historically acted as a headwind for the currency, and current levels suggest that unless Canadian productivity data improves, the yield-driven support for CAD will remain capped. Real yields are particularly critical here, as the 1.48% level indicates that monetary policy remains restrictive in real terms, which should theoretically support the currency, yet the lack of a significant premium over the US real rate limits aggressive institutional inflows. We expect yield curve dynamics to remain volatile as the market recalibrates the BoC's neutral rate (r-star) in light of the cooling core inflation prints.\n\nLabor market dynamics continue to provide a structural floor for the Canadian economy, evidenced by the recent employment change of 23.9K, which exceeded consensus forecasts and offset the previous month's contraction. However, the unemployment rate at 6.4% suggests a degree of slack is beginning to accumulate, even as average hourly wages grew by 2.30% YoY, indicating that wage-push inflation is not yet fully extinguished. This tension between a softening core CPI and resilient wage growth creates a complex backdrop for the BoC, as they must determine if the current wage trajectory is compatible with a sustained 2% inflation target. The pass-through from wages to services inflation remains the primary concern for hawks on the committee, while doves point to the 1.70% CPI-Trim as evidence that the restrictive policy has already achieved its primary objective.\n\nFrom a cross-asset and geopolitical perspective, the CAD is currently grappling with a risk-off global regime, characterized by a VIX of 20.4 and widening US High Yield spreads at 342 bps, which typically triggers a flight to quality away from high-beta commodity currencies. While WTI oil prices at $79.85 provide a stable terms-of-trade foundation, the lack of a significant 'energy premium' prevents the CAD from decoupling from the broader risk-off sentiment. CFTC positioning data indicates that institutional investors are maintaining a neutral-to-slight short bias, reflecting concerns over the Canadian consumer's sensitivity to high interest rates and the potential for a housing market slowdown. The BIS REER valuation of -3.2% suggests the currency is fundamentally undervalued, but this valuation gap is unlikely to close until global risk appetite stabilizes and the US dollar's dominance begins to fade.",
+      "theRead": "The latest Bank of Canada policy communications reveal a central bank that is growing increasingly confident in the disinflationary process while remaining wary of declaring an absolute victory. Governor Macklem’s recent remarks emphasized that the 'path to 2% is rarely a straight line,' a phrase intended to temper market expectations for aggressive front-loaded rate cuts despite the soft CPI-Trim print of 1.70%. The Governing Council's tone has shifted from a singular focus on inflation risks to a more balanced assessment that includes the risks to the labor market and overall economic growth. This shift suggests that the BoC is preparing the market for a gradual normalization of policy, provided that inflation expectations remain well-anchored and the housing market does not show signs of re-accelerating.\n\nRegarding the balance sheet, the BoC has maintained its commitment to Quantitative Tightening (QT), allowing maturing bonds to roll off without reinvestment to normalize the size of its holdings. The press conference commentary suggested that QT will continue until settlement balances reach a level consistent with the bank's long-term operational framework, likely sometime in 2027. This ongoing liquidity withdrawal provides a subtle hawkish counterweight to the neutral policy rate stance, as it continues to exert upward pressure on term premiums. However, the Governor was careful to note that the pace of QT is not on a pre-set course and could be adjusted if market liquidity conditions tighten more than anticipated, particularly in the repo market.\n\nForward guidance from the BoC remains intentionally vague, utilizing a 'meeting-by-meeting' approach to maximize optionality in a volatile global environment. The emphasis on 'underlying inflation' rather than just the headline figure is a clear signal that the 1.70% Trim and 2.00% Median prints are the primary metrics guiding the committee's hand. While the tone was not overtly dovish, the lack of pushback against the recent easing in financial conditions suggests that the bank is comfortable with the current market pricing for a gradual descent in rates. Institutional desks are interpreting this as a 'hawkish hold'—maintaining the option to cut while signaling that the bar for doing so remains high until services inflation shows more definitive signs of cooling.",
+      "whatChanged": "The BoC has notably removed the explicit reference to 'persistent' inflation in its latest statement, replacing it with a focus on the 'balance of risks' between inflation and growth. There was a significant shift in the description of the labor market, moving from 'tight' to 'showing signs of normalization,' reflecting the 6.4% unemployment rate. The mention of 'excess demand' has been downgraded to 'the economy is moving into better balance,' a clear nod to the output gap closing. Guidance on the policy rate has transitioned from 'prepared to raise further' to 'considering how long the policy rate needs to remain at current levels.' The bank also added a specific sentence regarding the 'cooling of core inflation measures,' which was absent in previous communications. Finally, the commentary on global growth was updated to reflect 'increased uncertainty' regarding geopolitical tensions and trade policy.",
+      "rateTriggerGuidance": "A rate HIKE would require a sustained reversal in the CPI-Trim trend back above 2.5% alongside a re-acceleration in housing market activity and wage growth exceeding 4.5%. A rate HOLD is the most likely outcome if headline CPI remains near 2.0% while core measures fluctuate within the 1.5%-2.2% range and employment growth stays positive. A rate CUT would be triggered by a drop in CPI-Median below 1.5%, a spike in the unemployment rate toward 7.0%, or a significant systemic shock to the Canadian housing market. Furthermore, a sustained period of WTI oil prices falling below $65 would likely force a cut to support the terms of trade. The BoC also monitors the CAD/USD exchange rate; a rapid appreciation toward 1.30 would increase the likelihood of a cut to prevent imported deflation. Conversely, a collapse toward 1.45 might delay cuts to avoid exacerbating inflationary pressures from imports.",
+      "committeeDynamics": "The Governing Council appears to be coalescing around a neutral consensus, though a clear divide remains between the 'inflation hawks' and 'growth pragmatists.' The hawks, likely led by Senior Deputy Governor Rogers, remain concerned about the 2.3% wage growth and the potential for a rebound in the housing market as rates stabilize. The pragmatists are more focused on the 1.7% CPI-Trim and the 6.4% unemployment rate, arguing that the current 4.25% rate is overly restrictive given the cooling core data. Despite these internal debates, the BoC typically prides itself on consensus, and there have been no formal dissents in recent meetings. The current trajectory suggests that the committee will move in lockstep toward a neutral rate, with the timing of the first cut being the only major point of contention.",
       "hawkDoveUpdate": {
-        "score": 4,
-        "label": "Hawkish Tilt",
-        "rationale": "The score of +4 reflects a central bank that is maintaining a restrictive 4.25% rate despite headline inflation being at target, driven by concerns over wage growth and economic resilience. While growth is slowing (MoM GDP -0.3%), the BoC is prioritizing the prevention of an inflation rebound over supporting the cyclical slowdown. Macklem's recent 'inflation warning' and the 'resilient economy' narrative are clear hawkish signals to the market. The undervaluation of the CAD also gives the BoC room to be hawkish without fear of over-tightening the currency's impact on exports. However, the score is capped at +4 because they are not actively hiking, but rather aggressively defending a high terminal rate.",
+        "score": -1.0,
+        "label": "Neutral-Dovish",
+        "rationale": "The BoC is currently in a transition phase, earning a -1.0 score because core inflation (CPI-Trim at 1.70%) is now below the 2.0% target, which is a strong dovish signal. However, the score is prevented from being more dovish by the resilient employment change (+23.9K) and wage growth of 2.30%, which suggest that the economy is not in a freefall. The Governor's rhetoric remains cautious, emphasizing that the 'job is not done,' which provides a hawkish anchor. Additionally, the risk-off global environment (VIX 20.4) and stable oil prices ($79.85) prevent the bank from needing to act urgently to stimulate the economy. The undervaluation of the CAD on a REER basis (-3.2%) also suggests that the bank does not need to worry about an overvalued currency dampening exports. Overall, the bank is waiting for more data to confirm that the core inflation dip is permanent before committing to a full easing cycle.",
         "latestSpeeches": [
-          "Governor Macklem: Stated the economy has been 'more resilient than expected,' justifying the current 4.25% restrictive policy rate.",
-          "BoC Communication: Issued an 'inflation warning' that triggered the largest CAD gain since August, signaling a shift away from easing bias.",
-          "Senior Deputy Governor: Highlighted that wage growth at 3.29% remains a 'key upside risk' to the 2% inflation target stability.",
-          "Governing Council Minutes: Emphasized that the 'path to price stability' may require a longer period of restrictive rates than the market currently prices."
+          "Governor Macklem: Noted that the 'path to 2% is rarely a straight line,' signaling caution on rapid cuts.",
+          "Senior Deputy Governor Rogers: Highlighted that wage growth remains a key variable for the inflation outlook.",
+          "BoC Statement: Shifted focus from 'excess demand' to 'economic balance,' indicating a neutral shift.",
+          "Governor Macklem: Emphasized that monetary policy is working to cool the economy as intended.",
+          "BoC Minutes: Revealed concerns about the sensitivity of households to high debt-servicing costs."
         ]
       },
       "readabilityBrief": {
-        "whatCentralBankIsDoing": "The Bank of Canada is keeping interest rates high at 4.25% and using hawkish language to convince markets that it won't be cutting rates anytime soon. Despite some signs of a slowing economy, like a small drop in monthly GDP, the bank is more worried about wages rising too fast and inflation making a comeback. They are essentially keeping the 'brakes' on the economy to make sure the 2% inflation target is permanent. They are also continuing to shrink their bond holdings, which keeps market interest rates higher.",
-        "whyItMovesCurrency": "When the BoC sounds hawkish, it makes the Canadian Dollar more attractive to investors because it promises a higher return (yield) compared to other currencies. Macklem’s recent warning about inflation caused a 'short squeeze,' where traders who were betting against the CAD had to quickly buy it back, driving the price up. Additionally, because the CAD is currently seen as 'cheap' or undervalued, any sign that the BoC will keep rates high makes it a prime candidate for a recovery rally. The link to oil prices also means that as long as WTI stays near $80, the BoC's hawkishness has a solid foundation.",
-        "howDesksTradeIt": "Institutional trading desks are currently 'buying the dips' in CAD, especially against the Euro or Yen, to capture the yield advantage and the BoC's hawkish pivot. They are closely watching the 10Y yield spread between Canada and the US; if the Canadian yield stays firm while US yields fluctuate, it creates a 'carry trade' opportunity. Desks are also using the BIS REER undervaluation as a long-term 'value' signal, positioning for a move back toward historical averages. However, they remain cautious of the 'risk-off' global mood, often hedging CAD longs with put options in case the VIX spikes further or oil prices crash."
+        "whatCentralBankIsDoing": "The Bank of Canada is currently holding its policy rate at 4.25% while monitoring a significant cooling in core inflation. They are effectively in a 'wait-and-see' mode, allowing the previous interest rate hikes to continue filtering through the economy, particularly the mortgage market. While they have stopped raising rates, they are not yet ready to cut them aggressively because wage growth and employment remain relatively firm. They are also continuing to shrink their balance sheet through Quantitative Tightening, which keeps some upward pressure on long-term borrowing costs. Essentially, they are trying to ensure inflation stays at 2% without causing a major recession.",
+        "whyItMovesCurrency": "The CAD moves based on the gap between Canadian interest rates and those in the US, as well as changes in global oil prices and investor risk appetite. When the BoC sounds more 'hawkish' (likely to keep rates high), the CAD tends to strengthen as investors seek higher yields. Conversely, when core inflation prints low (like the 1.7% Trim), it suggests the BoC might cut rates sooner than the Fed, which weakens the CAD. Because Canada is a major oil exporter, the CAD also acts as a 'commodity currency,' rising when oil prices are high and falling when global markets are in a 'risk-off' mode. Currently, the CAD is caught between the support of stable oil and the pressure of a cooling domestic inflation profile.",
+        "howDesksTradeIt": "Institutional trading desks are currently playing the CAD from a 'relative value' perspective, often pairing it against the USD or EUR. Many desks are looking to buy CAD on dips toward the 1.38-1.40 USD/CAD level, citing the -3.2% REER undervaluation as a long-term support. However, in the short term, traders are cautious due to the VIX being above 20, which usually leads to CAD selling. Desks are also monitoring the 2Y yield spread between Canada and the US; if this spread narrows, it provides a tactical opportunity to go long CAD. The primary strategy involves 'fading' extreme moves, as the BoC's neutral stance doesn't support a strong trend in either direction right now."
       },
       "views": {
-        "inflation": "Inflation is currently at the 2.0% target, but the BoC views this as a fragile equilibrium rather than a mission accomplished. The GDP implicit price index at -0.10% suggests some deflationary pressure in goods, but service-sector inflation remains sticky due to wage growth. The BoC is particularly concerned about 'inflation expectations' becoming unanchored if they cut rates too early. They are monitoring the 3.29% wage growth as a leading indicator for future CPI prints. The strategy is to maintain a restrictive stance until core inflation metrics show a more convincing downward trend toward the midpoint of their target range.",
-        "growth": "Growth is showing signs of a 'two-speed' economy, with annualized GDP beating expectations at 2.2% while monthly data shows a -0.3% contraction. This divergence suggests that while the overall economic base is sturdy, the momentum is fading under the weight of high interest rates. The BoC is interpreting the -0.3% MoM print as a necessary cooling rather than a recessionary signal. They are banking on the 'resilience' of the Canadian consumer, supported by high employment, to prevent a hard landing. However, the 0.5% QoQ growth rate indicates that the economy is barely expanding, leaving it vulnerable to external shocks.",
-        "labour": "The labor market is the primary justification for the BoC's hawkishness, with a 6.4% unemployment rate representing a 'balanced' but still tight environment. Average weekly earnings growth of 3.29% is the 'smoking gun' for the hawks on the committee, as it exceeds the rate compatible with 2% inflation given Canada's poor productivity record. The BoC believes that labor demand must cool further to prevent a wage-price spiral. They are looking for unemployment to perhaps drift slightly higher toward 6.6% to feel confident that labor-related inflation pressures are fully contained. The resilience of hiring despite high rates is what Macklem refers to when he calls the economy 'resilient.'",
-        "risk": "The primary risks are external and geopolitical, with a VIX of 20.4 indicating a fragile global sentiment that usually penalizes the CAD. However, the $79.85 WTI oil price acts as a critical buffer, supporting Canada's trade balance and fiscal revenues. The widening budget deficit (-10.5B YTD) is a growing domestic risk that could lead to a credit rating review or higher sovereign spreads if not addressed. There is also the risk of 'policy error' if the BoC stays hawkish for too long while MoM GDP continues to contract. Institutional desks are also watching US HY spreads (342 bps) as a barometer for credit stress that could spill over into the Canadian financial system."
+        "inflation": "Headline inflation has hit the 2.0% target, but the real story is the divergence in core measures, with CPI-Trim at 1.70% and CPI-Median at 2.00%. This suggests that while the 'average' price level is stable, the underlying momentum is actually cooling faster than the BoC anticipated. We expect services inflation to remain the stickiest component due to wage pressures, while goods inflation continues to benefit from improved global supply chains. The risk is that inflation undershoots the target if the labor market weakens further, which would force the BoC into a more aggressive cutting cycle. For FX, this cooling inflation is a medium-term bearish driver as it lowers the 'yield floor' for the CAD.",
+        "growth": "Canadian GDP growth remains sluggish, hampered by high household debt and the ongoing impact of the mortgage renewal wall. While the economy has avoided a technical recession, the per-capita growth figures are concerning, suggesting that immigration is masking underlying structural weakness. The BoC's shift to a 'balance of risks' tone reflects this concern that restrictive policy might be starting to bite too hard. We expect growth to remain below trend for the first half of 2027, which will keep the CAD under pressure against growth-outperformers like the USD. Any upside surprise in growth would likely come from the energy sector if geopolitical tensions spike.",
+        "labour": "The labor market is the primary source of resilience for the CAD, with the +23.9K employment print providing a necessary buffer against the soft inflation data. However, the 6.4% unemployment rate indicates that the market is no longer 'tight' and that job seekers are taking longer to find work. Wage growth at 2.30% is moderate and currently sits just above the inflation target, which is the 'sweet spot' for the BoC. If wage growth accelerates back toward 4%, it would be a major hawkish trigger; if it falls below 2%, it would signal a looming recession. For now, the labor market is a neutral-to-slightly-positive factor for the currency.",
+        "risk": "The global risk regime is currently a headwind for the CAD, with the VIX at 20.4 and a general 'risk-off' sentiment prevailing in G10 markets. As a high-beta currency, the CAD is sensitive to shifts in US High Yield spreads and global equity volatility. Geopolitical tensions in the Middle East provide a floor for oil prices, which indirectly supports the CAD, but this is often offset by the 'safe-haven' demand for the USD. Institutional positioning is currently light, suggesting that a sudden shift in risk appetite could lead to outsized moves in CAD crosses. We view the risk of a 'hard landing' in the Canadian housing market as the primary tail-risk for the currency."
       },
-      "reasons": [
-        "Governor Macklem’s hawkish pivot and 'inflation warning' have fundamentally shifted market expectations away from near-term rate cuts.",
-        "The BoC’s assessment of economic 'resilience' provides a rhetorical floor for the 4.25% policy rate despite softening monthly GDP data.",
-        "Average weekly earnings growth at 3.29% remains significantly above the level consistent with long-term 2% inflation, necessitating a restrictive stance.",
-        "The BIS REER indicates the CAD is undervalued by -3.2%, suggesting significant room for appreciation as the BoC maintains its hawkish tilt.",
-        "WTI oil prices at $79.85 provide strong terms-of-trade support, offsetting some of the negative impacts of the global risk-off regime.",
-        "The real 10Y yield of 1.48% ensures that Canadian assets offer a competitive inflation-adjusted return for institutional investors.",
-        "Annualized GDP growth of 2.2% outperformed the 1.5% forecast, giving the BoC confidence that the economy can withstand high rates.",
-        "Institutional positioning (CFTC) was heavily short CAD, creating the conditions for a powerful short-covering rally on hawkish news.",
-        "The BoC’s continued Quantitative Tightening (QT) program is reducing liquidity and supporting higher yields at the front end of the curve.",
-        "A hawkish BoC helps prevent the 'importation' of inflation by supporting the CAD/USD exchange rate, which had recently tested 21-month lows."
+      "mostImportantDrivers": [
+        "Divergence between CPI-Trim (1.7%) and the 2.0% BoC target.",
+        "Relative monetary policy path vs. the US Federal Reserve.",
+        "WTI Crude Oil price stability near the $80 mark.",
+        "Canadian mortgage renewal cycle and household debt sensitivity.",
+        "Global risk appetite and the VIX volatility index.",
+        "Institutional CFTC positioning and REER undervaluation."
       ],
-      "flipRisk": "The primary risk to this hawkish CAD thesis is a sustained collapse in WTI oil prices below $65, which would devastate Canada’s terms of trade and force an immediate dovish pivot. Additionally, if the -0.3% MoM GDP contraction accelerates into a string of negative prints (e.g., -0.5% or worse), the BoC would be forced to prioritize growth over inflation. A sharp spike in the unemployment rate above 7.0% would also invalidate the 'resilience' narrative. Furthermore, if the US Federal Reserve begins an aggressive cutting cycle while the BoC stays on hold, the resulting CAD strength could become 'too much of a good thing,' hurting exports and forcing the BoC to ease. Finally, a global financial crisis (VIX > 40) would trigger a flight to quality that would likely see the CAD sold off regardless of BoC policy.",
-      "_updatedAt": "2026-12-16T17:36:35Z"
+      "reasons": [
+        "The BIS REER indicates the CAD is undervalued by -3.2%, suggesting long-term mean reversion potential.",
+        "Employment growth of 23.9K exceeded expectations, demonstrating underlying economic resilience.",
+        "WTI oil prices at $79.85 provide a solid terms-of-trade foundation for the Canadian economy.",
+        "The 1.48% real 10Y yield remains restrictive, providing a fundamental support level for the currency.",
+        "Average hourly wages at 2.30% YoY prevent a complete collapse in domestic demand and inflation expectations.",
+        "The BoC's continued Quantitative Tightening (QT) reduces CAD liquidity, supporting the currency's value.",
+        "Canada's fiscal position remains relatively strong compared to other G7 nations, reducing sovereign risk.",
+        "The narrowing of the CAD-UST yield spread provides a tactical entry point for carry-seeking investors.",
+        "Strong immigration flows continue to support aggregate demand and the long-term labor supply.",
+        "The BoC's 'hawkish hold' rhetoric keeps the door open for higher rates if inflation proves sticky."
+      ],
+      "bearishReasons": [
+        "CPI-Trim at 1.70% is below the central bank's target, increasing the pressure for future rate cuts.",
+        "The 6.4% unemployment rate suggests growing slack in the economy and potential for consumer weakness.",
+        "A VIX of 20.4 indicates a risk-off environment, which typically leads to CAD underperformance.",
+        "High household debt levels make the Canadian economy uniquely sensitive to the 'higher-for-longer' rate environment.",
+        "US High Yield spreads at 342 bps suggest tightening credit conditions that could spill over into Canada.",
+        "The lack of a significant energy price premium prevents the CAD from outperforming in a volatile market.",
+        "Institutional positioning remains net-short, indicating a lack of conviction from major macro funds."
+      ],
+      "convictionNote": {
+        "level": "Moderate",
+        "persistencePct": 65,
+        "horizon": "January 2027 BoC Meeting and next CFTC Commitment of Traders release.",
+        "sizingNote": "Position sizing is currently reduced by 25% due to the VIX being above 20, which increases the risk of stop-outs in commodity currencies. We prefer expressing the CAD view through cross-rates like CAD/JPY or EUR/CAD rather than USD/CAD to avoid US dollar volatility. Conviction is moderate because the cooling core inflation (1.7% Trim) directly conflicts with the resilient labor data, creating a 'wait-and-see' environment.",
+        "refuteTrigger": "A move in USD/CAD above 1.4050 or a drop in WTI oil below $70 would invalidate the neutral-bullish thesis. Additionally, a CPI-Trim print below 1.5% or a jump in unemployment to 6.8% would force a shift to a bearish conviction. A 20 bps narrowing of the 10Y CAD-UST spread would also serve as a signal to exit long CAD positions."
+      },
+      "flipRisk": "The thesis would flip to bearish if the Bank of Canada explicitly adopts a 'dovish' bias in its next statement, citing the 1.7% CPI-Trim as a reason for immediate cuts. A systemic shock to the Canadian housing market, characterized by a sharp rise in defaults during the mortgage renewal cycle, would also invalidate the call. Furthermore, a global recession that drives WTI oil prices below $60 would remove the CAD's primary terms-of-trade support. If the US Federal Reserve remains significantly more hawkish than the BoC, the resulting yield spread widening would make the CAD unattractive. Lastly, a sustained VIX spike above 30 would trigger a broad liquidation of CAD assets regardless of domestic fundamentals.",
+      "_updatedAt": "2026-12-17T05:37:53Z"
     },
     "CHF": {
       "headline": "SNB Abandons Anti-Franc Interventionism as Schlegel Prioritizes Price Stability Amidst Surging Pipeline Pressures and Global Risk-Off Regime.",
@@ -1957,121 +2007,6 @@
       "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPbXhhZmhnVC1qNkU2M1dORW5sYkNINjI2dnVGV0RhQUxaaHZpei13R21lMzZOUU53dE51dTBPV2pEZWdKMkxKSGFKZkZPQzFNMzBxb2huSHZmS01zRGdZWk9wb2ZsMG9TMUxJZHZNTW83RlFTLWF3dTVHMXdSZnRJTEZSRTU0YUd3TDlCWmwwWGpqN3cyQmRtSXZqbDl3Tm9xaWlFaHl5dWxyMWlnNnY1V0tVS2xmRHRf?oc=5"
     },
     {
-      "title": "Europe names its next central bank chief",
-      "source": "Axios",
-      "category": "CENTRAL BANKS",
-      "currency": "EUR",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "Wed, 16 Dec 2026 23:32:54 GMT",
-      "currencyImpacts": [
-        {
-          "code": "EUR",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Europe names its next central bank chief (reported by Axios). Europe names its next central bank chief Axios Traders are assessing how this development shifts the immediate EUR policy outlook and sovereign yield pricing.",
-      "keyTakeaways": [
-        "Core Headline & Source (Axios): Europe names its next central bank chief.",
-        "Article Details: Europe names its next central bank chief Axios.",
-        "Direct EUR Currency Impact (BULLISH): The reported facts lean BULLISH for EUR by shifting near-term rate expectations and capital flows."
-      ],
-      "fullArticleText": "Europe names its next central bank chief Axios",
-      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5tQmR6aUdGUWlwNUh4cXdVM2J0eGMyY1BQZF9NUG1nd01idlRiMHRXb2Z4anZuNGo2OHFxWjZaQzdSU0FLTDNsVnRjUWxBWGlTNllTWTJ6Z1ZGd1Ixd2hqdGNxRThHN1J2VzFjdy1PMHNCTkljOXJaeGxDNA?oc=5"
-    },
-    {
-      "title": "Lagarde’s last ECB rate hike, according to ‘Milton Friedman’",
-      "source": "POLITICO.eu",
-      "category": "CENTRAL BANKS",
-      "currency": "EUR",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "Tue, 15 Dec 2026 10:12:00 GMT",
-      "currencyImpacts": [
-        {
-          "code": "EUR",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Lagarde’s last ECB rate hike, according to ‘Milton Friedman’ (reported by POLITICO.eu). Lagarde’s last ECB rate hike, according to ‘Milton Friedman’ POLITICO.eu Traders are assessing how this development shifts the immediate EUR policy outlook and sovereign yield pricing.",
-      "keyTakeaways": [
-        "Core Headline & Source (POLITICO.eu): Lagarde’s last ECB rate hike, according to ‘Milton Friedman’.",
-        "Article Details: Lagarde’s last ECB rate hike, according to ‘Milton Friedman’ POLITICO.eu.",
-        "Direct EUR Currency Impact (BULLISH): The reported facts lean BULLISH for EUR by shifting near-term rate expectations and capital flows."
-      ],
-      "fullArticleText": "Lagarde’s last ECB rate hike, according to ‘Milton Friedman’ POLITICO.eu",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNdzY4aXJtOFJTRnpOV3BrVGY2VFF1TmREdUQ2UGdMUDdybHpnTzJ4enVfcG1UVTZ4WWcyZHkzY3NQWEtOand4VndnTHBIYnZDQndPVERtQ3gtTDAwUHo1Z3dQQUhxaVRiaV82T0RYZndxR1ExbW5ZUFo1eF9PRENmXw?oc=5"
-    },
-    {
-      "title": "EU appoints Spainard de Cos new head of European Central Bank",
-      "source": "DW.com",
-      "category": "CENTRAL BANKS",
-      "currency": "EUR",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "Thu, 17 Dec 2026 00:40:28 GMT",
-      "currencyImpacts": [
-        {
-          "code": "EUR",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "EU appoints Spainard de Cos new head of European Central Bank (reported by DW.com). EU appoints Spainard de Cos new head of European Central Bank DW.com Traders are assessing how this development shifts the immediate EUR policy outlook and sovereign yield pricing.",
-      "keyTakeaways": [
-        "Core Headline & Source (DW.com): EU appoints Spainard de Cos new head of European Central Bank.",
-        "Article Details: EU appoints Spainard de Cos new head of European Central Bank DW.com.",
-        "Direct EUR Currency Impact (BULLISH): The reported facts lean BULLISH for EUR by shifting near-term rate expectations and capital flows."
-      ],
-      "fullArticleText": "EU appoints Spainard de Cos new head of European Central Bank DW.com",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNNnd0dzZtblB0azVQa1F0RzFKeTAtb1dOX1J1Rzc2UTc3Uk1CTXhhOGREMU1WX2xkZ2ZmT0VzQThvN2V3XzlPYkctSzlUWWRraHd2NXk1UTUxSGtEVU5oQ20yaVkwdnBneEdTdnl1c0JBOU50UnAxSGV4YTV2WnFDUUx0THZSdlZCSG5QZ2Z30gGOAUFVX3lxTE1YYWpFbmJXREV3OGhxd2c2Y3hxUGcycXB3QXhrNVp2OXdILXlaNGN4WUI0Tm1PUGRrYW1PdEtDMlVnRlV0OHVOX0lMN21xNU9QcUV3U1VwRU4zSFdCTG5KcWQ0Q2JfQ3gxZTVoMnlXY1EwblFyQ2pOUzF6T2k4WklNWk5oc3ItSUt4OVEzNHc?oc=5"
-    },
-    {
-      "title": "Euro drops as hawkish Fed outlook supports US Dollar",
-      "source": "FXStreet",
-      "category": "CENTRAL BANKS",
-      "currency": "EUR",
-      "dir": "BEARISH",
-      "impact": "HIGH",
-      "publishedAt": "Wed, 16 Dec 2026 01:06:21 GMT",
-      "currencyImpacts": [
-        {
-          "code": "EUR",
-          "dir": "BEARISH"
-        }
-      ],
-      "summaryEn": "Euro drops as hawkish Fed outlook supports US Dollar (reported by FXStreet). Euro drops as hawkish Fed outlook supports US Dollar FXStreet Traders are assessing how this development shifts the immediate EUR policy outlook and sovereign yield pricing.",
-      "keyTakeaways": [
-        "Core Headline & Source (FXStreet): Euro drops as hawkish Fed outlook supports US Dollar.",
-        "Article Details: Euro drops as hawkish Fed outlook supports US Dollar FXStreet.",
-        "Direct EUR Currency Impact (BEARISH): The reported facts lean BEARISH for EUR by shifting near-term rate expectations and capital flows."
-      ],
-      "fullArticleText": "Euro drops as hawkish Fed outlook supports US Dollar FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOU1A0TXZGZHAzNzlnOENjeGxsWHpMQllEOUxHS3N4TmdXVUgwUXFGRWFVVzQ4aTJkQWNrc21Gczg0TW13NGRGWnY4ZjNaRXMyR1BMbnhINVBZVDBMclNZcWdZYkFaNHgwTUpBTlU5MWpOc0sydm9adHNtbldTZkFtTEpLTUVGc3A1TzQ2b2s1RzlsclZHT3dNd2ZUUQ?oc=5"
-    },
-    {
-      "title": "De Cos Gets EU Leaders’ Green Light to Succeed Lagarde at ECB",
-      "source": "Bloomberg.com",
-      "category": "CENTRAL BANKS",
-      "currency": "EUR",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "Wed, 16 Dec 2026 21:51:37 GMT",
-      "currencyImpacts": [
-        {
-          "code": "EUR",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "De Cos Gets EU Leaders’ Green Light to Succeed Lagarde at ECB (reported by Bloomberg.com). De Cos Gets EU Leaders’ Green Light to Succeed Lagarde at ECB Bloomberg.com Traders are assessing how this development shifts the immediate EUR policy outlook and sovereign yield pricing.",
-      "keyTakeaways": [
-        "Core Headline & Source (Bloomberg.com): De Cos Gets EU Leaders’ Green Light to Succeed Lagarde at ECB.",
-        "Article Details: De Cos Gets EU Leaders’ Green Light to Succeed Lagarde at ECB Bloomberg.com.",
-        "Direct EUR Currency Impact (BULLISH): The reported facts lean BULLISH for EUR by shifting near-term rate expectations and capital flows."
-      ],
-      "fullArticleText": "De Cos Gets EU Leaders’ Green Light to Succeed Lagarde at ECB Bloomberg.com",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQNEl1THZsVmFuVEVUS3luanQwUGUxblViVzM1R1BGUHpzRFBqVFFSUWxaYUN0eE4tcU90d21kNGJRYmlxTWxrV09kQ2h1Sl9JOThTaTR1NC1pdjhBcFAtNUNLX2hQZnI1NHN3dGx3aXFLb0hLSElrUEIwRUFjdk4teFpzZVVORm1Zbmp1M1RVVUxLVVJlYmtPcUQ4OGU1eVJCbFZqdWRXYmpHQ3cxbzhpOQ?oc=5"
-    },
-    {
       "title": "UK inflation sticks at 3.6% ahead of expected BoE rate hike",
       "source": "Reuters",
       "category": "CENTRAL BANKS",
@@ -2141,6 +2076,29 @@
       "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOcVVVN2VyQ3BlOW9zU3QtNTFhdWxoVXRsZXpFQ0FUS0lUSUNQWU1qTzhRQ0lGcERSV3AtYnRsNWMtemFzemtob1otaGV1OW1EX09GQnZrV3J1WmxrTjFaQmdwR1FWcmFtUk9wOTVIbTBmYThHeVV0TWtaRHFPVkl3MnZIV2VETWxmY3FqTlN5WkdPUVQ5X1JGSnBrTkxFeVhEZjBPOFB6NUs?oc=5"
     },
     {
+      "title": "British Pound holds gains near 1.3050 as BoE rate hike bets grow",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "GBP",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "Tue, 01 Dec 2026 02:36:54 GMT",
+      "currencyImpacts": [
+        {
+          "code": "GBP",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "British Pound holds gains near 1.3050 as BoE rate hike bets grow (reported by FXStreet). British Pound holds gains near 1.3050 as BoE rate hike bets grow FXStreet Traders are assessing how this development shifts the immediate GBP policy outlook and sovereign yield pricing.",
+      "keyTakeaways": [
+        "Core Headline & Source (FXStreet): British Pound holds gains near 1.3050 as BoE rate hike bets grow.",
+        "Article Details: British Pound holds gains near 1.3050 as BoE rate hike bets grow FXStreet.",
+        "Direct GBP Currency Impact (BULLISH): The reported facts lean BULLISH for GBP by shifting near-term rate expectations and capital flows."
+      ],
+      "fullArticleText": "British Pound holds gains near 1.3050 as BoE rate hike bets grow FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNeGlOcXduZ0ozcXRtd2xTQXBkWGRzOU5Yb0o3SUVaWFd5QVNzSVFnNVVMcms5ZkE1dkZjSjVOeFZpQTBjdU51Q1A4cUJ3S3FmMmExdWNlaWx1VF94VTZveGhHQWFXVDNUb3phYXF0X3VHdjJTc0QxZXRJaENOUExsWldWblN3RGwwSHVrQ25fanpoYXdCZFZBVURJN241N0dIc0FBTWpOMlgzUQ?oc=5"
+    },
+    {
       "title": "Why the Bank of England might not be as hawkish as you think",
       "source": "ING Think",
       "category": "CENTRAL BANKS",
@@ -2162,29 +2120,6 @@
       ],
       "fullArticleText": "Why the Bank of England might not be as hawkish as you think ING Think",
       "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQUkY3SHh4MFlWOE9sdmR1b1dPU1dCS1lVYXYxOFRDN3Q1eTFfMTNFSU9ETGRaWnlublhJTEZKMVZxN0w2MjdRMDZMaUxiTFU1ZloxbHlQRnROYzNfUmIwcXRMbHNzX29hUFI2akpwanpJQmtuSnh2NWpISjYyMVRjSThDWHotaHE4QlZ2Xy1jaGdQTmxOcnl3?oc=5"
-    },
-    {
-      "title": "British Pound holds gains near 1.3050 as BoE rate hike bets grow",
-      "source": "FXStreet",
-      "category": "CENTRAL BANKS",
-      "currency": "GBP",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "Tue, 01 Dec 2026 08:00:00 GMT",
-      "currencyImpacts": [
-        {
-          "code": "GBP",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "British Pound holds gains near 1.3050 as BoE rate hike bets grow (reported by FXStreet). British Pound holds gains near 1.3050 as BoE rate hike bets grow FXStreet Traders are assessing how this development shifts the immediate GBP policy outlook and sovereign yield pricing.",
-      "keyTakeaways": [
-        "Core Headline & Source (FXStreet): British Pound holds gains near 1.3050 as BoE rate hike bets grow.",
-        "Article Details: British Pound holds gains near 1.3050 as BoE rate hike bets grow FXStreet.",
-        "Direct GBP Currency Impact (BULLISH): The reported facts lean BULLISH for GBP by shifting near-term rate expectations and capital flows."
-      ],
-      "fullArticleText": "British Pound holds gains near 1.3050 as BoE rate hike bets grow FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNeGlOcXduZ0ozcXRtd2xTQXBkWGRzOU5Yb0o3SUVaWFd5QVNzSVFnNVVMcms5ZkE1dkZjSjVOeFZpQTBjdU51Q1A4cUJ3S3FmMmExdWNlaWx1VF94VTZveGhHQWFXVDNUb3phYXF0X3VHdjJTc0QxZXRJaENOUExsWldWblN3RGwwSHVrQ25fanpoYXdCZFZBVURJN241N0dIc0FBTWpOMlgzUQ?oc=5"
     },
     {
       "title": "BOJ Set to Cap Year With Most Rate Hikes in 37 Years: Day Guide",
@@ -2601,29 +2536,6 @@
       "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPbkJpcndXY1duZFdpMlRmUW9PSkdnV29sMG4xbkNQMnlQSEJNWktodlpZT0hwNW5KX2w0TXc2U1piaG5Ickh4am9nako4RXJJeEpaRVBqck9yWjVvUk5aV3oxd1ZRSmNEYlRYQkxfbHNqejV3eURYM2tmZWtFYmhoRU04dHlOWGNlM0F0NkJUYmNmTGxSQlRPWjkzSVF2UmdIdUNzTkZPbHJlYjhoNUMxYWVKRDU1bzAxRGJyUVdRS2F2M2Z2VTZWOC0wdVd6UGdlalBsU0dDWmVMdTUyVmF5dWJ3?oc=5"
     },
     {
-      "title": "New Zealand Dollar rallies after RBNZ's 25 bps rate hike as USD bulls await Fed decision",
-      "source": "FXStreet",
-      "category": "CENTRAL BANKS",
-      "currency": "NZD",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "Wed, 09 Dec 2026 01:15:00 GMT",
-      "currencyImpacts": [
-        {
-          "code": "NZD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "New Zealand Dollar rallies after RBNZ's 25 bps rate hike as USD bulls await Fed decision (reported by FXStreet). New Zealand Dollar rallies after RBNZ's 25 bps rate hike as USD bulls await Fed decision FXStreet Traders are assessing how this development shifts the immediate NZD policy outlook and sovereign yield pricing.",
-      "keyTakeaways": [
-        "Core Headline & Source (FXStreet): New Zealand Dollar rallies after RBNZ's 25 bps rate hike as USD bulls await Fed decision.",
-        "Article Details: New Zealand Dollar rallies after RBNZ's 25 bps rate hike as USD bulls await Fed decision FXStreet.",
-        "Direct NZD Currency Impact (BULLISH): The reported facts lean BULLISH for NZD by shifting near-term rate expectations and capital flows."
-      ],
-      "fullArticleText": "New Zealand Dollar rallies after RBNZ's 25 bps rate hike as USD bulls await Fed decision FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNREhBSW1icjd6Si15M0FOblY0QzlMMzkweFNLTUJQd1dzVHJrWU5MSGsweEFfaG5reHBSWjVFR3pxQ25WRkRYdEVLQWk0cHpJR004cS1UeVlUSVRWRG5LcUViN2NqUWJObmxRcS15Tm50ZnVrSFhYVmtXZi16RjN4VEFxcjVFR2xNQjlJaGRXYXl0Nm9TUkJHaGVOLVl1V09DZFo3dzRwWWowYkExNUNYT3Z6RkN2QzktZ2MyNFhXRTBtd1dnLUxwYVNn?oc=5"
-    },
-    {
       "title": "Banks lift floating mortgage rates after Reserve Bank hike to 3% | NZ Adviser",
       "source": "mpamag.com",
       "category": "CENTRAL BANKS",
@@ -2647,119 +2559,27 @@
       "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQRlNDVktMWXctZk5ER21rT19RQ0pFRlZSLVpfN1UyeU43RXdnVnprZzhVaDRPeTBvNzd6NGEtUHQ1bUl0b3NtV29wYW1MYlhtLTVhejdndzNmLXl4NGY1alMzN0lBbHRXUG41ZHdNUng5TWk0cFp1VXF2WF96VUNDNk1DdUUxNXVTSkpDVjc0RkFVVXVDLUVHMzJpMkY2REZ1MDY5UDlqdGNOUV9Kd1E?oc=5"
     },
     {
-      "title": "BoC's Macklem: Economy has been more resilient than expected",
+      "title": "New Zealand Dollar rallies after RBNZ's 25 bps rate hike as USD bulls await Fed decision",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
-      "currency": "CAD",
+      "currency": "NZD",
       "dir": "BULLISH",
       "impact": "HIGH",
-      "publishedAt": "Tue, 15 Dec 2026 23:44:44 GMT",
+      "publishedAt": "Wed, 09 Dec 2026 01:15:00 GMT",
       "currencyImpacts": [
         {
-          "code": "CAD",
+          "code": "NZD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "BoC's Macklem: Economy has been more resilient than expected (reported by FXStreet). BoC's Macklem: Economy has been more resilient than expected FXStreet Traders are assessing how this development shifts the immediate CAD policy outlook and sovereign yield pricing.",
+      "summaryEn": "New Zealand Dollar rallies after RBNZ's 25 bps rate hike as USD bulls await Fed decision (reported by FXStreet). New Zealand Dollar rallies after RBNZ's 25 bps rate hike as USD bulls await Fed decision FXStreet Traders are assessing how this development shifts the immediate NZD policy outlook and sovereign yield pricing.",
       "keyTakeaways": [
-        "Core Headline & Source (FXStreet): BoC's Macklem: Economy has been more resilient than expected.",
-        "Article Details: BoC's Macklem: Economy has been more resilient than expected FXStreet.",
-        "Direct CAD Currency Impact (BULLISH): The reported facts lean BULLISH for CAD by shifting near-term rate expectations and capital flows."
+        "Core Headline & Source (FXStreet): New Zealand Dollar rallies after RBNZ's 25 bps rate hike as USD bulls await Fed decision.",
+        "Article Details: New Zealand Dollar rallies after RBNZ's 25 bps rate hike as USD bulls await Fed decision FXStreet.",
+        "Direct NZD Currency Impact (BULLISH): The reported facts lean BULLISH for NZD by shifting near-term rate expectations and capital flows."
       ],
-      "fullArticleText": "BoC's Macklem: Economy has been more resilient than expected FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQcVExNkFXcGducy1pVHljWXhBbGVTYWN3X05Ca2hZMmgweG85ajJ3UGZ4d2FCMm8xQ1BrcXJiaFBtSWxLQzJhOTBCZVlDYjdOeDVNNF9zbTRiOU9ZcVJ5M1ZqYTNmV2pwb2l1bmFiU3FjaXhLVG84U195ZjZzMlE2UGtlOG9PLWU5MW9WVUNzaVNOOFFNd3NUMHBxZG4wUkJfNmpr?oc=5"
-    },
-    {
-      "title": "Canadian Dollar Gains Most Since August on Inflation Warning",
-      "source": "Bloomberg.com",
-      "category": "CENTRAL BANKS",
-      "currency": "CAD",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "Tue, 24 Nov 2026 08:00:00 GMT",
-      "currencyImpacts": [
-        {
-          "code": "CAD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Canadian Dollar Gains Most Since August on Inflation Warning (reported by Bloomberg.com). Canadian Dollar Gains Most Since August on Inflation Warning Bloomberg.com Traders are assessing how this development shifts the immediate CAD policy outlook and sovereign yield pricing.",
-      "keyTakeaways": [
-        "Core Headline & Source (Bloomberg.com): Canadian Dollar Gains Most Since August on Inflation Warning.",
-        "Article Details: Canadian Dollar Gains Most Since August on Inflation Warning Bloomberg.com.",
-        "Direct CAD Currency Impact (BULLISH): The reported facts lean BULLISH for CAD by shifting near-term rate expectations and capital flows."
-      ],
-      "fullArticleText": "Canadian Dollar Gains Most Since August on Inflation Warning Bloomberg.com",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPZDFtNnJVYmZPR0dHaVNLNDVBQjBReWFZNzhIaGRkUUNuU3p4WFVnb2RLcHdkSEFoQXJVV0dEbWNCaEJjQW03LXF5RVhSVWhmVHlDYlBuajVJNVE4c3B1QW1kY3NTbUFCRUREbjRvc2hRNzlzTlYwLUpqYlJzcEs0eXpfNl9ZRU84NGFDMXRMVFlMTUtzbXUzQzBjRWhZSDdJX0FEQmJWU1QyY1hydTlvZ3c2S2tYdw?oc=5"
-    },
-    {
-      "title": "Canadian Dollar tests 21-month lows with US PPI, BoC’s Macklem on tap",
-      "source": "FXStreet",
-      "category": "CENTRAL BANKS",
-      "currency": "CAD",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "Tue, 15 Dec 2026 13:01:48 GMT",
-      "currencyImpacts": [
-        {
-          "code": "CAD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Canadian Dollar tests 21-month lows with US PPI, BoC’s Macklem on tap (reported by FXStreet). Canadian Dollar tests 21-month lows with US PPI, BoC’s Macklem on tap FXStreet Traders are assessing how this development shifts the immediate CAD policy outlook and sovereign yield pricing.",
-      "keyTakeaways": [
-        "Core Headline & Source (FXStreet): Canadian Dollar tests 21-month lows with US PPI, BoC’s Macklem on tap.",
-        "Article Details: Canadian Dollar tests 21-month lows with US PPI, BoC’s Macklem on tap FXStreet.",
-        "Direct CAD Currency Impact (BULLISH): The reported facts lean BULLISH for CAD by shifting near-term rate expectations and capital flows."
-      ],
-      "fullArticleText": "Canadian Dollar tests 21-month lows with US PPI, BoC’s Macklem on tap FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQa0hPWHlvOWVGQmp6V1F2dXN5dW9NM1VVNjFZellfTTZRZERGMlBvc2dlUHh5Q2tkTUpLelJlWXVYVVNtbjVHekt5c0V6aW1waS1jWEJ2SllEOW9yLThKOXRIYVRkYXlQOFpPX3Q3UlNrdG80VWxTR1ctbHN5ZmR4eEhwVVY3MVZQdEsya2hiZ1RMeUg4aGRHbTJjZ2EtQ0VnMG5uTjgxanJSMnlvU2tr?oc=5"
-    },
-    {
-      "title": "FX news: Loonie jumps as Macklem stays hawkish",
-      "source": "BNN Bloomberg",
-      "category": "CENTRAL BANKS",
-      "currency": "CAD",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "Wed, 25 Nov 2026 08:00:00 GMT",
-      "currencyImpacts": [
-        {
-          "code": "CAD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "FX news: Loonie jumps as Macklem stays hawkish (reported by BNN Bloomberg). FX news: Loonie jumps as Macklem stays hawkish BNN Bloomberg Traders are assessing how this development shifts the immediate CAD policy outlook and sovereign yield pricing.",
-      "keyTakeaways": [
-        "Core Headline & Source (BNN Bloomberg): FX news: Loonie jumps as Macklem stays hawkish.",
-        "Article Details: FX news: Loonie jumps as Macklem stays hawkish BNN Bloomberg.",
-        "Direct CAD Currency Impact (BULLISH): The reported facts lean BULLISH for CAD by shifting near-term rate expectations and capital flows."
-      ],
-      "fullArticleText": "FX news: Loonie jumps as Macklem stays hawkish BNN Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQWmxfdEdoX1kwcXdlQklJeXhCRTVFTFVkd0lJcUdZcGFNLWU4b1lTRld3Q3h2a1gwTU1TNXhNU2E4TC1ibm5ZdG5IdmpRRmZQenpGVEFnUnY0SFdwaXI3QmdBNkQ3a2FpTkdTVE1QTlBRcHdXeDZuQVJUaEZEM3FfUXpYWnBTSVRtMndvazNaVjhULWlDcDJFc2poUm5yRnJjbU1BR3NnSFhlTkpiUC1xbHVvaUZlVS1pRDZkR0RQNy1wNjB4VTNiaFhWc2VJNEM4QVM3Rw?oc=5"
-    },
-    {
-      "title": "Could the Oil shock prompt a rate hike? BoC’s Macklem flags risk as inflation rises",
-      "source": "tmgm.com",
-      "category": "CENTRAL BANKS",
-      "currency": "CAD",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "Tue, 24 Nov 2026 08:00:00 GMT",
-      "currencyImpacts": [
-        {
-          "code": "CAD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Could the Oil shock prompt a rate hike? BoC’s Macklem flags risk as inflation rises (reported by tmgm.com). Could the Oil shock prompt a rate hike? BoC’s Macklem flags risk as inflation rises tmgm.com Traders are assessing how this development shifts the immediate CAD policy outlook and sovereign yield pricing.",
-      "keyTakeaways": [
-        "Core Headline & Source (tmgm.com): Could the Oil shock prompt a rate hike? BoC’s Macklem flags risk as inflation rises.",
-        "Article Details: Could the Oil shock prompt a rate hike? BoC’s Macklem flags risk as inflation rises tmgm.com.",
-        "Direct CAD Currency Impact (BULLISH): The reported facts lean BULLISH for CAD by shifting near-term rate expectations and capital flows."
-      ],
-      "fullArticleText": "Could the Oil shock prompt a rate hike? BoC’s Macklem flags risk as inflation rises tmgm.com",
-      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPUTVJWkZYVEx0OTV6c1lpZ1paUGNlWGZRU1ROYTQzdTV6bl9sTHlqaGdDemhlX25jSHBtUlhtd0lhamZYaDNUWXVtaHBlREE0YzZhYVlhRE45UWxLcUFkbjctUnVFVWM5M2toR3RqVWk3LTVhdDJaa3BaamY3WGE0eXhkcFk4b0lYNUhKMzY1cnNxb3hnYkZySVVpRVdwTnh5TWlVaHFMQVk3Yzg0a1VLcFl3MklZeEpqcnRqRXpTb1FSN2M4TUotOEpkNkoxZw?oc=5"
+      "fullArticleText": "New Zealand Dollar rallies after RBNZ's 25 bps rate hike as USD bulls await Fed decision FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNREhBSW1icjd6Si15M0FOblY0QzlMMzkweFNLTUJQd1dzVHJrWU5MSGsweEFfaG5reHBSWjVFR3pxQ25WRkRYdEVLQWk0cHpJR004cS1UeVlUSVRWRG5LcUViN2NqUWJObmxRcS15Tm50ZnVrSFhYVmtXZi16RjN4VEFxcjVFR2xNQjlJaGRXYXl0Nm9TUkJHaGVOLVl1V09DZFo3dzRwWWowYkExNUNYT3Z6RkN2QzktZ2MyNFhXRTBtd1dnLUxwYVNn?oc=5"
     }
   ],
   "economicCalendar": {
