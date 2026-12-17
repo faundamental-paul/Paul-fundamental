@@ -7,6 +7,7 @@ import urllib.request
 import urllib.parse
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
+from concurrent.futures import ThreadPoolExecutor, as_completed
 
 G8_CURRENCIES = ["USD", "EUR", "GBP", "JPY", "CHF", "AUD", "NZD", "CAD"]
 
@@ -268,7 +269,7 @@ def fetch_free_frankfurter_fx_rates():
 
 
 def fetch_live_news_wire():
-    """Fetches real-time G8 central bank & macro headlines from Google News RSS and extracts rich factual article summaries + comprehensive key takeaways."""
+    """Fetches real-time G8 central bank & macro headlines from Google News RSS in parallel and extracts rich factual article summaries + comprehensive key takeaways."""
     queries = {
         "USD": "Federal Reserve FOMC interest rates inflation USD",
         "EUR": "ECB European Central Bank Lagarde Eurozone inflation EUR",
@@ -279,13 +280,13 @@ def fetch_live_news_wire():
         "NZD": "Reserve Bank of New Zealand RBNZ OCR NZD",
         "CAD": "Bank of Canada BoC Macklem Canadian Dollar CAD",
     }
-    stories = []
-    seen_titles = set()
-    for ccy, q in queries.items():
+
+    def _fetch_one_rss(ccy, q):
+        items_out = []
         try:
             rss_url = f"https://news.google.com/rss/search?q={urllib.parse.quote(q)}&hl=en-US&gl=US&ceid=US:en"
             req = urllib.request.Request(rss_url, headers={"User-Agent": "Mozilla/5.0"})
-            with urllib.request.urlopen(req, timeout=10) as resp:
+            with urllib.request.urlopen(req, timeout=6) as resp:
                 xml_bytes = resp.read()
             root = ET.fromstring(xml_bytes)
             for item in root.findall(".//item")[:5]:
@@ -293,10 +294,6 @@ def fetch_live_news_wire():
                 if not raw_title:
                     continue
                 clean_title = re.sub(r"\s+-\s+[^-]+$", "", raw_title).strip() or raw_title
-                if clean_title in seen_titles:
-                    continue
-                seen_titles.add(clean_title)
-
                 link = (item.findtext("link") or "").strip()
                 pub_date = (item.findtext("pubDate") or "").strip()
                 source_el = item.find("source")
@@ -346,7 +343,7 @@ def fetch_live_news_wire():
                     f"Direct {ccy} Currency Impact ({direction}): The details across the full report lean {direction} for {ccy} by shifting near-term monetary policy expectations and institutional capital flows."
                 )
 
-                stories.append({
+                items_out.append({
                     "title": clean_title,
                     "source": source_name,
                     "category": "CENTRAL BANKS",
@@ -361,7 +358,18 @@ def fetch_live_news_wire():
                     "url": link,
                 })
         except Exception:
-            continue
+            pass
+        return items_out
+
+    stories = []
+    seen_titles = set()
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        futures = [ex.submit(_fetch_one_rss, ccy, q) for ccy, q in queries.items()]
+        for fut in as_completed(futures):
+            for st in fut.result():
+                if st["title"] not in seen_titles:
+                    seen_titles.add(st["title"])
+                    stories.append(st)
     print(f"[OK] Live G8 news wire synced: {len(stories)} rich article summaries.")
     return stories
 
@@ -420,66 +428,72 @@ def fetch_fred_official_macro_series():
     }
 
     official_scorecards = {c: [] for c in G8_CURRENCIES}
-    for ccy, items in series_catalog.items():
-        for spec in items:
-            try:
-                url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={spec['id']}"
-                req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-                with urllib.request.urlopen(req, timeout=12) as resp:
-                    lines = [ln.strip() for ln in resp.read().decode("utf-8", errors="ignore").splitlines() if ln.strip()]
-                pts = []
-                for ln in lines[1:]:
-                    parts = ln.split(",")
-                    if len(parts) >= 2 and parts[1] not in ("", "."):
-                        try:
-                            pts.append((parts[0], float(parts[1])))
-                        except ValueError:
-                            pass
-                if len(pts) < 14:
-                    continue
-                vals = []
-                mode = spec["mode"]
-                unit = spec["unit"]
-                for idx in range(12, len(pts)):
-                    d_str, cur_v = pts[idx]
-                    if mode == "raw":
-                        v = cur_v
-                    elif mode == "diff":
-                        v = cur_v - pts[idx - 1][1]
-                    elif mode == "mom":
-                        prev_v = pts[idx - 1][1]
-                        v = ((cur_v - prev_v) / prev_v) * 100.0 if prev_v else 0.0
-                    elif mode == "yoy_q":
-                        base_v = pts[idx - 4][1]
-                        v = ((cur_v - base_v) / base_v) * 100.0 if base_v else 0.0
-                    else:
-                        base_v = pts[idx - 12][1]
-                        v = ((cur_v - base_v) / base_v) * 100.0 if base_v else 0.0
-                    fmt = f"{v:+.0f}{unit}" if mode == "diff" else f"{v:.2f}{unit}"
-                    vals.append((d_str, fmt))
-                if len(vals) < 2:
-                    continue
-                latest_date, latest_actual = vals[-1]
-                _, prev_actual = vals[-2]
-                hist = []
-                for h_idx in range(len(vals) - 1, max(0, len(vals) - 11), -1):
-                    hd, ha = vals[h_idx]
-                    hp = vals[h_idx - 1][1] if h_idx > 0 else "—"
-                    hist.append({"date": hd, "actual": ha, "forecast": "Official", "previous": hp})
-                official_scorecards[ccy].append({
-                    "pillar": spec["pillar"],
-                    "impact": spec["impact"],
-                    "isMain": True,
-                    "title": spec["title"],
-                    "actual": latest_actual,
-                    "forecast": "Official FRED",
-                    "previous": prev_actual,
-                    "lastReleaseDate": latest_date,
-                    "source": f"FRED Official ({spec['id']})",
-                    "history": hist[:10],
-                })
-            except Exception:
-                continue
+    tasks = [(ccy, spec) for ccy, items in series_catalog.items() for spec in items]
+
+    def _fetch_one_fred(ccy, spec):
+        try:
+            url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={spec['id']}"
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=6) as resp:
+                lines = [ln.strip() for ln in resp.read().decode("utf-8", errors="ignore").splitlines() if ln.strip()]
+            pts = []
+            for ln in lines[1:]:
+                parts = ln.split(",")
+                if len(parts) >= 2 and parts[1] not in ("", "."):
+                    try:
+                        pts.append((parts[0], float(parts[1])))
+                    except ValueError:
+                        pass
+            if len(pts) < 14:
+                return None
+            vals = []
+            mode = spec["mode"]
+            unit = spec["unit"]
+            for idx in range(12, len(pts)):
+                d_str, cur_v = pts[idx]
+                if mode == "raw":
+                    v = cur_v
+                elif mode == "diff":
+                    v = cur_v - pts[idx - 1][1]
+                elif mode == "mom":
+                    prev_v = pts[idx - 1][1]
+                    v = ((cur_v - prev_v) / prev_v) * 100.0 if prev_v else 0.0
+                elif mode == "yoy_q":
+                    base_v = pts[idx - 4][1]
+                    v = ((cur_v - base_v) / base_v) * 100.0 if base_v else 0.0
+                else:
+                    base_v = pts[idx - 12][1]
+                    v = ((cur_v - base_v) / base_v) * 100.0 if base_v else 0.0
+                fmt = f"{v:+.0f}{unit}" if mode == "diff" else f"{v:.2f}{unit}"
+                vals.append((d_str, fmt))
+            if len(vals) < 2:
+                return None
+            latest_date, latest_actual = vals[-1]
+            _, prev_actual = vals[-2]
+            hist = []
+            for h_idx in range(len(vals) - 1, max(0, len(vals) - 11), -1):
+                hd, ha = vals[h_idx]
+                hp = vals[h_idx - 1][1] if h_idx > 0 else "—"
+                hist.append({"date": hd, "actual": ha, "forecast": "Official", "previous": hp})
+            return (ccy, {
+                "pillar": spec["pillar"],
+                "impact": spec["impact"],
+                "isMain": True,
+                "title": spec["title"],
+                "actual": latest_actual,
+                "forecast": "Official FRED",
+                "previous": prev_actual,
+                "lastReleaseDate": latest_date,
+                "source": f"FRED Official ({spec['id']})",
+                "history": hist[:10],
+            })
+        except Exception:
+            return None
+
+    with ThreadPoolExecutor(max_workers=10) as ex:
+        for res in ex.map(lambda t: _fetch_one_fred(t[0], t[1]), tasks):
+            if res:
+                official_scorecards[res[0]].append(res[1])
     return official_scorecards
 
 
@@ -889,7 +903,7 @@ def query_single_currency_gemini(ccy, prof, cross_asset, economic_calendar, stor
 
 
 def generate_deep_g8_theses_with_ai(profiles, cross_asset, economic_calendar, stories, existing_theses, last_ai_search_at):
-    """Uses remaining Gemini credit efficiently (12h cache per currency, no expensive search tool) to generate long institutional macro dossiers."""
+    """Uses remaining Gemini credit efficiently (12h cache per currency, parallel execution, no expensive search tool) to generate long institutional macro dossiers."""
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
         print("[WARN] GEMINI_API_KEY missing; skipping AI narrative enrichment.")
@@ -897,6 +911,7 @@ def generate_deep_g8_theses_with_ai(profiles, cross_asset, economic_calendar, st
 
     now_utc = datetime.now(timezone.utc)
     theses_out = dict(existing_theses or {})
+    to_generate = []
 
     for ccy in G8_CURRENCIES:
         prev_entry = theses_out.get(ccy)
@@ -910,18 +925,26 @@ def generate_deep_g8_theses_with_ai(profiles, cross_asset, economic_calendar, st
                         continue
                 except Exception:
                     pass
+        to_generate.append(ccy)
 
-        try:
-            parsed = query_single_currency_gemini(ccy, profiles.get(ccy, {}), cross_asset, economic_calendar, stories, api_key)
-            if isinstance(parsed, dict) and parsed.get("summary"):
-                parsed["_updatedAt"] = now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
-                theses_out[ccy] = parsed
-                print(f"[AI OK] {ccy} deep multi-paragraph institutional dossier generated.")
-            else:
-                print(f"[AI WARN] {ccy} returned empty JSON.")
-        except Exception as err:
-            print(f"[AI WARN] {ccy} generation failed: {err}")
-        time.sleep(1.5)
+    if to_generate:
+        with ThreadPoolExecutor(max_workers=4) as ex:
+            future_map = {
+                ex.submit(query_single_currency_gemini, ccy, profiles.get(ccy, {}), cross_asset, economic_calendar, stories, api_key): ccy
+                for ccy in to_generate
+            }
+            for fut in as_completed(future_map):
+                ccy = future_map[fut]
+                try:
+                    parsed = fut.result()
+                    if isinstance(parsed, dict) and parsed.get("summary"):
+                        parsed["_updatedAt"] = now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
+                        theses_out[ccy] = parsed
+                        print(f"[AI OK] {ccy} deep multi-paragraph institutional dossier generated.")
+                    else:
+                        print(f"[AI WARN] {ccy} returned empty JSON.")
+                except Exception as err:
+                    print(f"[AI WARN] {ccy} generation failed: {err}")
 
     for ccy, parsed in theses_out.items():
         if not isinstance(parsed, dict):
