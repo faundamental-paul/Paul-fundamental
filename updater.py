@@ -534,6 +534,8 @@ def fetch_fred_official_macro_series():
             {"id": "AUSCPIALLQINMEI", "title": "Australia Quarterly CPI QoQ", "pillar": "INFLATION", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
             {"id": "AUSCPIALLQINMEI", "title": "Australia Quarterly CPI YoY", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy_q", "unit": "%", "isMain": True},
             {"id": "LRUNTTTTAUM156S", "title": "Australia Unemployment Rate", "pillar": "LABOR", "impact": "HIGH", "mode": "raw", "unit": "%", "isMain": True},
+            {"id": "NGDPRSAXDCAAUQ", "title": "Australian GDP QoQ", "pillar": "GROWTH", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
+            {"id": "NGDPRSAXDCAAUQ", "title": "Australian GDP YoY", "pillar": "GROWTH", "impact": "HIGH", "mode": "yoy_q", "unit": "%", "isMain": True},
         ],
         "NZD": [
             {"id": "NZLCPIALLQINMEI", "title": "New Zealand Quarterly CPI QoQ", "pillar": "INFLATION", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
@@ -686,7 +688,6 @@ def fetch_economic_calendar_90d(existing_scorecards=None):
         except Exception:
             return str(val).strip()
 
-    # PRIMARY CALENDAR: TradingView Economic Calendar API (no paid API key required)
     tv_url = (
         f"https://economic-calendar.tradingview.com/events"
         f"?from={urllib.parse.quote(start_dt)}&to={urllib.parse.quote(end_dt)}"
@@ -764,27 +765,46 @@ def fetch_economic_calendar_90d(existing_scorecards=None):
         fred_rows = fred_series.get(ccy, [])
         prev_rows = (existing_scorecards or {}).get(ccy, [])
         ccy_tv_released = [ev for ev in reversed(events) if ev["currency"] == ccy and ev.get("actual")]
+        ccy_tv_any_with_vals = [
+            ev for ev in reversed(events)
+            if ev["currency"] == ccy and (ev.get("actual") or ev.get("previous") or ev.get("forecast"))
+        ]
         ccy_tv_upcoming = [ev for ev in events if ev["currency"] == ccy and not ev.get("actual") and not ev.get("isPassed")]
 
         for pil, imp, c_title in curated_list:
             c_low = c_title.lower()
             exact_fred = next((fr for fr in fred_rows if fr["title"].lower() == c_low), None)
-            prev_cached = next((pr for pr in prev_rows if pr.get("title", "").lower() == c_low and pr.get("actual") not in ("", "—", "Pending", "Scheduled", None)), None)
+            prev_cached = next(
+                (
+                    pr for pr in prev_rows
+                    if pr.get("title", "").lower() == c_low
+                    and pr.get("actual") not in ("", "—", "Pending", "Scheduled", None)
+                ),
+                None,
+            )
 
             def _matches_title(candidate_title):
                 cand_low = candidate_title.lower()
+                if "sight deposits" in c_low or "sight deposit" in c_low:
+                    return "sight deposit" in cand_low or "deposits" in cand_low
+                if "current account" in c_low:
+                    return "current account" in cand_low
+                if "wage price" in c_low:
+                    return "wage price" in cand_low or ("wage" in cand_low and "price" in cand_low)
+                if "cash earnings" in c_low or "average earnings" in c_low:
+                    return "cash earnings" in cand_low or "average earnings" in cand_low or "earnings" in cand_low
                 if "unemployment rate" in c_low:
-                    return "unemployment rate" in cand_low
+                    return "unemployment rate" in cand_low or "unemployment" in cand_low
                 if "nonfarm payroll" in c_low:
-                    return "non farm" in cand_low or "nonfarm" in cand_low
+                    return "non farm" in cand_low or "nonfarm" in cand_low or "payroll" in cand_low
                 if "initial jobless" in c_low:
                     return "initial jobless" in cand_low
                 if "kof" in c_low:
                     return "kof" in cand_low
                 if "manufacturing pmi" in c_low:
-                    return "manufacturing pmi" in cand_low
+                    return "manufacturing pmi" in cand_low or ("pmi" in cand_low and "manufacturing" in cand_low)
                 if "services pmi" in c_low:
-                    return "services pmi" in cand_low
+                    return "services pmi" in cand_low or ("pmi" in cand_low and ("services" in cand_low or "service" in cand_low))
                 if "cpi" in c_low and "mom" in c_low:
                     is_core_want = "core" in c_low
                     is_core_cand = "core" in cand_low
@@ -800,26 +820,22 @@ def fetch_economic_calendar_90d(existing_scorecards=None):
                 if "pce" in c_low and "yoy" in c_low:
                     return "pce" in cand_low and "yoy" in cand_low
                 if "gdp" in c_low and "qoq" in c_low:
-                    return "gdp" in cand_low and ("qoq" in cand_low or "quarter" in cand_low or "growth rate" in cand_low)
+                    return "gdp" in cand_low and ("qoq" in cand_low or "quarter" in cand_low or "growth rate" in cand_low or "gdp" == cand_low.strip())
                 if "gdp" in c_low and "yoy" in c_low:
                     return "gdp" in cand_low and ("yoy" in cand_low or "annual" in cand_low or "year" in cand_low or "growth rate" in cand_low)
                 if "building permits" in c_low:
-                    return "building permits" in cand_low
-                if "current account" in c_low:
-                    return "current account" in cand_low
+                    return "building permits" in cand_low or "permits" in cand_low
                 if "business confidence" in c_low:
-                    return "business confidence" in cand_low
+                    return "business confidence" in cand_low or "confidence" in cand_low
                 if "wage price index" in c_low:
                     return "wage price" in cand_low
-                if "average earnings" in c_low:
-                    return "average earnings" in cand_low
                 if "retail sales" in c_low and "mom" in c_low:
                     is_core = "core" in c_low
                     return "retail sales" in cand_low and (("core" in cand_low) == is_core) and ("yoy" not in cand_low)
                 if "retail sales" in c_low and "yoy" in c_low:
                     return "retail sales" in cand_low and "yoy" in cand_low
                 if "industrial production" in c_low:
-                    return "industrial production" in cand_low
+                    return "industrial production" in cand_low or "production" in cand_low
                 if "durable goods" in c_low:
                     return "durable goods" in cand_low
                 if "trade balance" in c_low:
@@ -847,19 +863,31 @@ def fetch_economic_calendar_90d(existing_scorecards=None):
                 if "minutes" in c_low or "accounts" in c_low or "deliberations" in c_low:
                     return "minutes" in cand_low or "accounts" in cand_low or "deliberations" in cand_low
                 if "rate decision" in c_low:
-                    return "interest rate decision" in cand_low or "rate decision" in cand_low or "cash rate" in cand_low
-                c_tokens = [w for w in re.split(r"[^a-z0-9]+", c_low) if len(w) >= 3 and w not in ("mom", "yoy", "qoq", "index", "rate", "flash", "final", "advance", "preliminary", "global", "cips")]
+                    return (
+                        "interest rate decision" in cand_low
+                        or "rate decision" in cand_low
+                        or "cash rate" in cand_low
+                        or "overnight rate" in cand_low
+                        or "bank rate" in cand_low
+                        or "policy rate" in cand_low
+                    )
+                c_tokens = [
+                    w for w in re.split(r"[^a-z0-9]+", c_low)
+                    if len(w) >= 3
+                    and w not in ("mom", "yoy", "qoq", "index", "rate", "flash", "final", "advance", "preliminary", "global", "cips", "hcob")
+                ]
                 hits = sum(1 for tok in c_tokens if tok in cand_low)
                 return hits >= min(2, max(1, len(c_tokens)))
 
             matching_tv = [ev for ev in ccy_tv_released if _matches_title(ev["title"])]
 
             if not matching_tv:
-                for kw in ("gdp", "cpi", "hicp", "pce", "ppi", "pmi", "unemployment", "payroll", "retail sales", "rate"):
+                for kw in ("gdp", "cpi", "hicp", "pce", "ppi", "pmi", "unemployment", "payroll", "retail sales", "current account", "earnings", "wage", "rate"):
                     if kw in c_low:
                         matching_tv = [ev for ev in ccy_tv_released if kw in ev["title"].lower()]
                         break
 
+            matching_fallback_tv = [ev for ev in ccy_tv_any_with_vals if _matches_title(ev["title"])]
             matching_next = next((ev for ev in ccy_tv_upcoming if _matches_title(ev["title"])), None)
 
             rolling_history = []
@@ -920,6 +948,21 @@ def fetch_economic_calendar_90d(existing_scorecards=None):
                     "nextReleaseDate": matching_next["dayLabel"] if matching_next else prev_cached.get("nextReleaseDate", "Upcoming Cycle"),
                     "source": prev_cached.get("source", "Persistent feed.json"),
                     "history": rolling_history or prev_cached.get("history", []),
+                })
+            elif matching_fallback_tv:
+                fb_ev = matching_fallback_tv[0]
+                scorecards[ccy].append({
+                    "pillar": pil,
+                    "impact": imp,
+                    "isMain": True,
+                    "title": c_title,
+                    "actual": fb_ev.get("actual") or fb_ev.get("previous") or "Scheduled",
+                    "forecast": fb_ev.get("forecast") or "—",
+                    "previous": fb_ev.get("previous") or "—",
+                    "lastReleaseDate": fb_ev["dayLabel"],
+                    "nextReleaseDate": matching_next["dayLabel"] if matching_next else "Upcoming Cycle",
+                    "source": f"TradingView ({fb_ev['title']})",
+                    "history": rolling_history,
                 })
             else:
                 scorecards[ccy].append({
