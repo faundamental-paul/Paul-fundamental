@@ -710,49 +710,41 @@ def _is_main_indicator(ccy, title):
         ),
     }
     return any(k in t for k in by_ccy.get(ccy, ()))
-                    except Exception:
-                        continue
 
-                    dedup_key = (ccy, title, ev_dt.strftime("%Y-%m-%d %H:%M"))
-                    if dedup_key in seen:
-                        continue
-                    seen.add(dedup_key)
 
-                    comp = str(item.get("comparison") or "").lower()
-                    actual_val = _fmt_eodhd_val(item.get("actual"))
-                    forecast_val = _fmt_eodhd_val(item.get("estimate"))
-                    prev_val = _fmt_eodhd_val(item.get("previous"))
-                    impact = "HIGH" if _is_main_indicator(ccy, title) else "MEDIUM"
-                    if "change" in comp or "rate" in title.lower() or "cpi" in title.lower() or "gdp" in title.lower():
-                        if actual_val and "%" not in actual_val and any(k in title.lower() for k in ("rate", "cpi", "pce", "ppi", "inflation", "gdp", "sales", "earnings", "wage")):
-                            actual_val = f"{actual_val}%"
-                        if forecast_val and "%" not in forecast_val and any(k in title.lower() for k in ("rate", "cpi", "pce", "ppi", "inflation", "gdp", "sales", "earnings", "wage")):
-                            forecast_val = f"{forecast_val}%"
-                        if prev_val and "%" not in prev_val and any(k in title.lower() for k in ("rate", "cpi", "pce", "ppi", "inflation", "gdp", "sales", "earnings", "wage")):
-                            prev_val = f"{prev_val}%"
+def _classify_pillar(title):
+    t = (title or "").lower()
+    if any(k in t for k in ("cpi", "pce", "ppi", "inflation", "prices paid", "price index", "trimmed mean", "weighted median", "non-tradables")):
+        return "INFLATION"
+    if any(k in t for k in ("payroll", "nfp", "unemployment", "employment", "jobless", "jolts", "adp", "earnings", "wage", "claimant", "labor cost", "labour cost", "jobs/applications")):
+        return "LABOR"
+    if any(k in t for k in ("rate decision", "fomc", "ecb", "boe", "boj", "snb", "rba", "rbnz", "boc", "minutes", "deliberations", "dot plot", "summary of opinions", "monetary policy")):
+        return "CENTRAL BANK"
+    return "GROWTH"
 
-                    events.append({
-                        "date": ev_dt.strftime("%Y-%m-%d"),
-                        "dayLabel": ev_dt.strftime("%a, %b %d"),
-                        "time": ev_dt.strftime("%H:%M UTC"),
-                        "timestampUtc": ev_dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
-                        "currency": ccy,
-                        "pillar": _classify_pillar(title),
-                        "impact": impact,
-                        "isMain": _is_main_indicator(ccy, title),
-                        "title": title,
-                        "actual": actual_val,
-                        "forecast": forecast_val,
-                        "previous": prev_val,
-                        "isPassed": ev_dt <= now_utc,
-                        "source": "EODHD Official Economic Events",
-                        "history": [],
-                    })
-            except Exception as err:
-                print(f"[WARN] EODHD fetch issue for {iso_country}: {err}")
-        print(f"[OK] EODHD Economic Events synced: {len(events)} real G8 events.")
 
-    # 2) FALLBACK: TradingView Economic Calendar API (runs only if EODHD returned 0 events)
+def fetch_economic_calendar_90d(existing_scorecards=None):
+    """Fetches real G8 economic calendar events from TradingView + official FRED series."""
+    now_utc = datetime.now(timezone.utc)
+    start_dt = (now_utc - timedelta(days=365)).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+    end_dt = (now_utc + timedelta(days=35)).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+
+    country_to_ccy = {
+        "US": "USD",
+        "EU": "EUR",
+        "DE": "EUR",
+        "GB": "GBP",
+        "JP": "JPY",
+        "CH": "CHF",
+        "AU": "AUD",
+        "NZ": "NZD",
+        "CA": "CAD",
+    }
+
+    events = []
+    seen = set()
+
+    # TradingView Economic Calendar API (100% free)
     if not events:
         tv_url = (
             f"https://economic-calendar.tradingview.com/events"
