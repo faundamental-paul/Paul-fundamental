@@ -605,7 +605,7 @@ def fetch_economic_calendar_90d():
     """Fetches real-time Actual, Forecast & Previous macro releases from TradingView Economic Calendar API + FRED 10-print official series."""
     now_utc = datetime.now(timezone.utc)
     start_dt = (now_utc - timedelta(days=100)).strftime("%Y-%m-%dT00:00:00.000Z")
-    end_dt = (now_utc + timedelta(days=21)).strftime("%Y-%m-%dT23:59:59.000Z")
+    end_dt = (now_utc + timedelta(days=35)).strftime("%Y-%m-%dT23:59:59.000Z")
 
     country_to_ccy = {
         "US": "USD", "EU": "EUR", "DE": "EUR", "GB": "GBP",
@@ -755,6 +755,10 @@ def fetch_economic_calendar_90d():
                     return "gdp" in cand_low and ("qoq" in cand_low or "growth rate" in cand_low)
                 if "gdp" in c_low and "yoy" in c_low:
                     return "gdp" in cand_low and "yoy" in cand_low
+                if "wage price index" in c_low:
+                    return "wage price" in cand_low
+                if "average earnings" in c_low:
+                    return "average earnings" in cand_low
                 c_tokens = [w for w in re.split(r"[^a-z0-9]+", c_low) if len(w) >= 3 and w not in ("mom", "yoy", "qoq", "index", "rate", "flash", "final", "advance", "preliminary", "global", "cips")]
                 hits = sum(1 for tok in c_tokens if tok in cand_low)
                 return hits >= min(2, max(1, len(c_tokens)))
@@ -838,7 +842,7 @@ def fetch_economic_calendar_90d():
 
     return {
         "windowStart": now_utc.strftime("%Y-%m-%d"),
-        "windowEnd": (now_utc + timedelta(days=21)).strftime("%Y-%m-%d"),
+        "windowEnd": (now_utc + timedelta(days=35)).strftime("%Y-%m-%d"),
         "events": events,
         "scorecards": scorecards,
     }
