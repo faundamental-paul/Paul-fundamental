@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-17T06:37:56Z",
-  "lastAiSearchAt": "2026-12-17T06:37:56Z",
+  "updatedAt": "2026-12-17T07:09:04Z",
+  "lastAiSearchAt": "2026-12-17T07:09:04Z",
   "crossAsset": {
     "regime": "RISK-OFF",
     "vix": 20.4,
@@ -131,7 +131,7 @@
   "profiles": {
     "USD": {
       "bank": "Federal Reserve (FOMC)",
-      "score": 86,
+      "score": 84,
       "bias": "BULLISH",
       "stance": "Hawkish Hold",
       "policy": 5.75,
@@ -143,9 +143,9 @@
       "reerDeviationPct": 1.4,
       "conviction": "High Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 94,
+        "centralBankPolicy": 92,
         "yieldsAndCarry": 76,
-        "inflationDynamics": 84,
+        "inflationDynamics": 82,
         "laborAndMacroReleases": 40,
         "cftcInstitutionalFlows": 50,
         "reerAndRiskRegime": 68,
@@ -445,7 +445,7 @@
     },
     "GBP": {
       "bank": "Bank of England (BoE)",
-      "score": 63,
+      "score": 61,
       "bias": "BULLISH",
       "stance": "Gradual Cut",
       "policy": 4.0,
@@ -457,9 +457,9 @@
       "reerDeviationPct": 1.2,
       "conviction": "High Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 69,
+        "centralBankPolicy": 67,
         "yieldsAndCarry": 74,
-        "inflationDynamics": 61,
+        "inflationDynamics": 59,
         "laborAndMacroReleases": 30,
         "cftcInstitutionalFlows": 50,
         "reerAndRiskRegime": 50,
@@ -619,7 +619,7 @@
     },
     "JPY": {
       "bank": "Bank of Japan (BoJ)",
-      "score": 32,
+      "score": 30,
       "bias": "BEARISH",
       "stance": "Ultra-Gradual",
       "policy": 0.5,
@@ -631,9 +631,9 @@
       "reerDeviationPct": -11.4,
       "conviction": "Low Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 38,
+        "centralBankPolicy": 36,
         "yieldsAndCarry": 33,
-        "inflationDynamics": 30,
+        "inflationDynamics": 28,
         "laborAndMacroReleases": 55,
         "cftcInstitutionalFlows": 50,
         "reerAndRiskRegime": 44,
@@ -779,7 +779,7 @@
     },
     "CHF": {
       "bank": "Swiss National Bank (SNB)",
-      "score": 81,
+      "score": 78,
       "bias": "BULLISH",
       "stance": "Defensive Floor",
       "policy": 0.0,
@@ -791,9 +791,9 @@
       "reerDeviationPct": 1.8,
       "conviction": "Low Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 85,
+        "centralBankPolicy": 82,
         "yieldsAndCarry": 32,
-        "inflationDynamics": 79,
+        "inflationDynamics": 76,
         "laborAndMacroReleases": 55,
         "cftcInstitutionalFlows": 50,
         "reerAndRiskRegime": 68,
@@ -939,7 +939,7 @@
     },
     "AUD": {
       "bank": "Reserve Bank of Australia (RBA)",
-      "score": 47,
+      "score": 44,
       "bias": "NEUTRAL",
       "stance": "Cautious Hold",
       "policy": 4.6,
@@ -951,9 +951,9 @@
       "reerDeviationPct": -0.8,
       "conviction": "Moderate Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 51,
+        "centralBankPolicy": 48,
         "yieldsAndCarry": 70,
-        "inflationDynamics": 45,
+        "inflationDynamics": 42,
         "laborAndMacroReleases": 35,
         "cftcInstitutionalFlows": 50,
         "reerAndRiskRegime": 32,
@@ -1093,7 +1093,7 @@
     },
     "NZD": {
       "bank": "Reserve Bank of New Zealand (RBNZ)",
-      "score": 37,
+      "score": 34,
       "bias": "BEARISH",
       "stance": "Dovish Easing",
       "policy": 3.0,
@@ -1105,9 +1105,9 @@
       "reerDeviationPct": -3.5,
       "conviction": "Low Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 43,
+        "centralBankPolicy": 40,
         "yieldsAndCarry": 65,
-        "inflationDynamics": 35,
+        "inflationDynamics": 32,
         "laborAndMacroReleases": 50,
         "cftcInstitutionalFlows": 50,
         "reerAndRiskRegime": 32,
@@ -1183,7 +1183,7 @@
     },
     "CAD": {
       "bank": "Bank of Canada (BoC)",
-      "score": 52,
+      "score": 49,
       "bias": "NEUTRAL",
       "stance": "Neutral Hold",
       "policy": 4.25,
@@ -1195,9 +1195,9 @@
       "reerDeviationPct": -3.2,
       "conviction": "Moderate Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 51,
+        "centralBankPolicy": 48,
         "yieldsAndCarry": 77,
-        "inflationDynamics": 50,
+        "inflationDynamics": 47,
         "laborAndMacroReleases": 25,
         "cftcInstitutionalFlows": 50,
         "reerAndRiskRegime": 62,
@@ -15617,7 +15617,7 @@
         "actual": "",
         "forecast": "",
         "previous": "4089.0M",
-        "isPassed": false,
+        "isPassed": true,
         "source": "TradingView Official Calendar",
         "history": []
       },
