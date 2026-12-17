@@ -720,7 +720,7 @@ def fetch_economic_calendar_90d(existing_scorecards=None):
     """Fetches real G8 economic calendar events from TradingView + official FRED series."""
     now_utc = datetime.now(timezone.utc)
     cutoff_100d = (now_utc - timedelta(days=100)).strftime("%Y-%m-%d")
-    start_dt = (now_utc - timedelta(days=100)).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+    start_dt = (now_utc - timedelta(days=180)).strftime("%Y-%m-%dT%H:%M:%S.000Z")
     end_dt = (now_utc + timedelta(days=35)).strftime("%Y-%m-%dT%H:%M:%S.000Z")
 
     country_to_ccy = {
