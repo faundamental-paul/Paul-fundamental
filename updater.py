@@ -627,9 +627,12 @@ def fetch_economic_calendar_90d():
                 "ppi": ("ppi", "producer price"),
                 "gdp": ("gdp", "gross domestic"),
                 "retail sales": ("retail sales",),
-                "unemployment": ("unemployment", "jobless"),
-                "payroll": ("payroll", "nfp", "non farm"),
-                "earnings": ("earnings", "wages"),
+                "unemployment rate": ("unemployment rate", "jobless rate"),
+                "unemployment change": ("unemployment change",),
+                "payroll": ("nonfarm payroll", "non farm payroll", "nfp"),
+                "initial jobless": ("initial jobless", "initial claims"),
+                "continuing jobless": ("continuing jobless", "continuing claims"),
+                "earnings": ("hourly earnings", "average earnings"),
                 "rate decision": ("interest rate", "rate decision", "cash rate", "bank rate", "deposit rate", "policy rate"),
             }
             c_low = c_title.lower()
@@ -637,6 +640,15 @@ def fetch_economic_calendar_90d():
 
             def _matches_title(candidate_title):
                 cand_low = candidate_title.lower()
+                # Reject cross-matches between Unemployment Rate and Payrolls/Claims
+                if "unemployment rate" in c_low and any(bad in cand_low for bad in ("payroll", "claims", "jobless claims", "change")):
+                    return False
+                if "payroll" in c_low and "unemployment" in cand_low:
+                    return False
+                # Match periodicity when explicitly present in both titles
+                for per in ("mom", "yoy", "qoq"):
+                    if f" {per}" in c_low and any(f" {other}" in cand_low for other in ("mom", "yoy", "qoq") if other != per):
+                        return False
                 for key_phrase, syns in alias_map.items():
                     if key_phrase in c_low and any(s in cand_low for s in syns):
                         return True
