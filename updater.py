@@ -424,12 +424,19 @@ def fetch_live_news_wire():
                     if snip not in takeaways:
                         takeaways.append(snip)
                 if not takeaways and plain_desc and plain_desc.lower() != clean_title.lower():
-                    takeaways.append(plain_desc)
+                    clean_desc = re.sub(rf"\s+{re.escape(source_clean)}\s*$", "", plain_desc, flags=re.IGNORECASE).strip()
+                    if clean_desc and clean_desc.lower() != clean_title.lower():
+                        takeaways.append(clean_desc)
                 if not takeaways:
-                    takeaways.append(clean_title)
-                takeaways.append(
-                    f"Direct {ccy} Currency Impact ({direction}): Shifts near-term monetary policy expectations and institutional capital flows for {ccy}."
-                )
+                    takeaways.append(f"Headline Development ({source_clean}): {clean_title}.")
+                if len(takeaways) < 3:
+                    takeaways.append(
+                        f"Policy & Yield Channel ({ccy}): Directly influences market pricing for the {ccy} central bank rate path and front-end sovereign bond yields."
+                    )
+                if len(takeaways) < 4:
+                    takeaways.append(
+                        f"FX Positioning ({ccy} • {direction}): Shifts institutional capital flows and short-term directional bias across major G8 {ccy} crosses."
+                    )
 
                 items_out.append({
                     "title": clean_title,
@@ -825,20 +832,7 @@ def fetch_economic_calendar_90d():
                     "source": "TradingView Official Schedule",
                     "history": rolling_history,
                 })
-            else:
-                scorecards[ccy].append({
-                    "pillar": pil,
-                    "impact": imp,
-                    "isMain": True,
-                    "title": c_title,
-                    "actual": matching_next.get("previous") if (matching_next and matching_next.get("previous")) else "—",
-                    "forecast": matching_next.get("forecast") if (matching_next and matching_next.get("forecast")) else "—",
-                    "previous": matching_next.get("previous") if (matching_next and matching_next.get("previous")) else "—",
-                    "lastReleaseDate": matching_next["dayLabel"] if matching_next else "Official Pending",
-                    "nextReleaseDate": matching_next["dayLabel"] if matching_next else "Upcoming Cycle",
-                    "source": "TradingView / Official Watchlist",
-                    "history": rolling_history,
-                })
+            # Skip empty "—" placeholder rows that have no real print in FRED or TradingView
 
     return {
         "windowStart": now_utc.strftime("%Y-%m-%d"),
