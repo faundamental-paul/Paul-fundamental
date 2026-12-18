@@ -861,31 +861,45 @@ def fetch_economic_calendar_90d(existing_scorecards=None):
 
     # Backup calendar feed (ForexFactory XML) for missing/stale actuals on recent releases
     ff_backup_by_ccy_title = {}
-    try:
-        ff_req = urllib.request.Request(
-            "https://nfs.faireconomy.media/ff_calendar_thisweek.xml",
-            headers={"User-Agent": "Mozilla/5.0"},
-        )
-        with urllib.request.urlopen(ff_req, timeout=6) as ff_resp:
-            ff_root = ET.fromstring(ff_resp.read())
-        ff_ccy_map = {"USD": "USD", "EUR": "EUR", "GBP": "GBP", "JPY": "JPY", "CHF": "CHF", "AUD": "AUD", "NZD": "NZD", "CAD": "CAD"}
-        for ev_node in ff_root.findall(".//event"):
-            c_raw = (ev_node.findtext("country") or "").strip().upper()
-            ccy = ff_ccy_map.get(c_raw)
-            title_raw = (ev_node.findtext("title") or "").strip()
-            actual_raw = (ev_node.findtext("actual") or "").strip()
-            date_raw = (ev_node.findtext("date") or "").strip()
-            if not ccy or not title_raw or not actual_raw:
-                continue
-            k = (ccy, re.sub(r"\s+", " ", title_raw.lower()).strip())
-            parsed_ff_iso = ""
-            if date_raw:
-                for fmt in ("%m-%d-%Y", "%Y-%m-%d", "%b %d, %Y"):
-                    try:
-                        parsed_ff_iso = datetime.strptime(date_raw, fmt).strftime("%Y-%m-%d")
-                        break
-                    except ValueError:
-                        pass
+    ff_urls = (
+        "https://nfs.faireconomy.media/ff_calendar_thisweek.xml",
+        "https://nfs.faireconomy.media/ff_calendar_nextweek.xml",
+    )
+    for ff_url in ff_urls:
+        try:
+            ff_req = urllib.request.Request(
+                ff_url,
+                headers={"User-Agent": "Mozilla/5.0"},
+            )
+            with urllib.request.urlopen(ff_req, timeout=6) as ff_resp:
+                ff_root = ET.fromstring(ff_resp.read())
+            ff_ccy_map = {"USD": "USD", "EUR": "EUR", "GBP": "GBP", "JPY": "JPY", "CHF": "CHF", "AUD": "AUD", "NZD": "NZD", "CAD": "CAD"}
+            for ev_node in ff_root.findall(".//event"):
+                c_raw = (ev_node.findtext("country") or "").strip().upper()
+                ccy = ff_ccy_map.get(c_raw)
+                title_raw = (ev_node.findtext("title") or "").strip()
+                actual_raw = (ev_node.findtext("actual") or "").strip()
+                date_raw = (ev_node.findtext("date") or "").strip()
+                if not ccy or not title_raw or not actual_raw:
+                    continue
+                k = (ccy, re.sub(r"\s+", " ", title_raw.lower()).strip())
+                parsed_ff_iso = ""
+                if date_raw:
+                    for fmt in ("%m-%d-%Y", "%Y-%m-%d", "%b %d, %Y"):
+                        try:
+                            parsed_ff_iso = datetime.strptime(date_raw, fmt).strftime("%Y-%m-%d")
+                            break
+                        except ValueError:
+                            pass
+                prev_hit = ff_backup_by_ccy_title.get(k)
+                if not prev_hit or (parsed_ff_iso and parsed_ff_iso >= (prev_hit.get("iso") or "")):
+                    ff_backup_by_ccy_title[k] = {
+                        "actual": actual_raw,
+                        "date": date_raw,
+                        "iso": parsed_ff_iso,
+                    }
+        except Exception:
+            pass
             ff_backup_by_ccy_title[k] = {
                 "actual": actual_raw,
                 "date": date_raw,
@@ -1006,8 +1020,21 @@ def fetch_economic_calendar_90d(existing_scorecards=None):
             })
 
         scorecards[ccy].sort(key=lambda r: (0 if r["impact"] == "HIGH" else 1, r["pillar"], r["title"]))
-        if not scorecards[ccy] and isinstance(existing_scorecards, dict) and existing_scorecards.get(ccy):
-            scorecards[ccy] = existing_scorecards[ccy]
+        if isinstance(existing_scorecards, dict) and existing_scorecards.get(ccy):
+            prev_map = {
+                re.sub(r"\s+", " ", (row.get("title") or "").lower()).strip(): row
+                for row in existing_scorecards[ccy]
+                if isinstance(row, dict)
+            }
+            for row in scorecards[ccy]:
+                rk = re.sub(r"\s+", " ", (row.get("title") or "").lower()).strip()
+                old_row = prev_map.get(rk)
+                if old_row and old_row.get("actual") and (not row.get("actual") or row.get("actual") == "—"):
+                    row["actual"] = old_row["actual"]
+                    row["lastReleaseDate"] = old_row.get("lastReleaseDate", row.get("lastReleaseDate"))
+                    row["lastReleaseUtc"] = old_row.get("lastReleaseUtc", row.get("lastReleaseUtc"))
+            if not scorecards[ccy]:
+                scorecards[ccy] = existing_scorecards[ccy]
         if ccy == "USD":
             sample = [f"{r['title']}={r['actual']}({r['lastReleaseDate']})" for r in scorecards[ccy] if "retail sales" in r["title"].lower() or "cpi" in r["title"].lower()][:4]
             if sample:
