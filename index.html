@@ -214,6 +214,29 @@
       return 'UPCOMING';
     }
 
+    function isRecentRelease(dateStr) {
+      if (!dateStr) return false;
+      const dt = new Date(dateStr);
+      if (!Number.isNaN(dt.getTime())) {
+        const days = (Date.now() - dt.getTime()) / 86400000;
+        return days >= -1 && days <= 7;
+      }
+      const m = String(dateStr).match(/([A-Za-z]{3})\s+(\d{1,2})/);
+      if (m) {
+        const now = new Date();
+        const candidate = new Date(`${m[1]} ${m[2]}, ${now.getFullYear()}`);
+        if (!Number.isNaN(candidate.getTime())) {
+          let days = (now.getTime() - candidate.getTime()) / 86400000;
+          if (days < -30) {
+            const prevYear = new Date(`${m[1]} ${m[2]}, ${now.getFullYear() - 1}`);
+            days = (now.getTime() - prevYear.getTime()) / 86400000;
+          }
+          return days >= -1 && days <= 7;
+        }
+      }
+      return false;
+    }
+
     const DEFAULT_PROFILES = {
       USD: {
         bank: 'Federal Reserve (FOMC)',
@@ -903,7 +926,7 @@
       calImpacts: ['HIGH', 'MEDIUM', 'LOW'],
       calRange: '30D',
       allG8SelectedCcys: [],
-      allG8Cat: 'ALL',
+      allG8Cats: [],
       allG8Impacts: ['HIGH', 'MEDIUM'],
       liveData: null
     };
@@ -1000,19 +1023,18 @@
       const bullets = [];
       if (Array.isArray(story.keyTakeaways) && story.keyTakeaways.length) {
         story.keyTakeaways.forEach(item => {
-          const clean = String(item || '').trim();
+          const clean = String(item || '')
+            .replace(/^(Core Development|Headline Development|Policy & Yield Channel|Rates & Sovereign Yield Transmission|Institutional FX Bias|FX Positioning)\s*\([^)]*\)\s*:\s*/i, '')
+            .trim();
           if (clean && !bullets.includes(clean)) bullets.push(clean);
         });
       }
       if (!bullets.length) {
-        bullets.push(`Article Headline (${source}): ${title}.`);
-        if (fullRaw) bullets.push(`What Happened: ${fullRaw.slice(0, 900)}`);
-        bullets.push(`Currency Impact: ${primaryCcy} (${dir}).`);
+        bullets.push(`${title} (${source}).`);
+        if (fullRaw) bullets.push(fullRaw.slice(0, 900));
+        bullets.push(`${primaryCcy} (${dir}) — reprices front-end rate expectations and sovereign yield spreads.`);
       }
-      if (bullets.length < 2) {
-        bullets.push(`Market Impact (${primaryCcy} • ${dir}): Reprices near-term central bank policy expectations and sovereign yield spreads.`);
-      }
-      return bullets.slice(0, 5);
+      return bullets.slice(0, 3);
     }
 
     function getStories() {
@@ -1098,37 +1120,56 @@
       const nomSpreadBps = Math.round((strong.y10 - weak.y10) * 100);
       const realSpreadBps = Math.round((strong.real10y - weak.real10y) * 100);
       const laborSpread = Number((weak.unemp - strong.unemp).toFixed(1));
-      const cotStrong = strong.cot || { percentile52w: 50, netContracts: 0 };
-      const cotWeak = weak.cot || { percentile52w: 50, netContracts: 0 };
+      const cpiDiff = Number((strong.cpi - weak.cpi).toFixed(2));
+      const cotStrong = strong.cot || { percentile52w: 50, netContracts: 0, weeklyChange: 0 };
+      const cotWeak = weak.cot || { percentile52w: 50, netContracts: 0, weeklyChange: 0 };
+      const hdStrong = Number(strong.hawkDove?.score || 0);
+      const hdWeak = Number(weak.hawkDove?.score || 0);
 
       const checks = [
-        { label: '1. Fundamental Strength Score Divergence (>= 22 pts)', pass: absDiff >= 22, detail: `${absDiff} pts spread (${strongCode} ${strong.score}/100 vs ${weakCode} ${weak.score}/100)` },
-        { label: '2. Central Bank Monetary Policy Stance Divergence', pass: strong.bias !== weak.bias, detail: `${strongCode} ${strong.stance} (${strong.bias}) vs ${weakCode} ${weak.stance} (${weak.bias})` },
-        { label: '3. Central Bank Policy Rate Carry Differential', pass: policySpreadBps >= 0, detail: `${policySpreadBps >= 0 ? '+' : ''}${policySpreadBps} bps (${strong.policy.toFixed(2)}% vs ${weak.policy.toFixed(2)}%)` },
-        { label: '4. 10Y Nominal Sovereign Yield Spread (OECD)', pass: nomSpreadBps > 0, detail: `${nomSpreadBps >= 0 ? '+' : ''}${nomSpreadBps} bps (${strong.y10.toFixed(2)}% vs ${weak.y10.toFixed(2)}%)` },
-        { label: '5. Inflation-Adjusted Real 10Y Yield Edge', pass: realSpreadBps > 0, detail: `${realSpreadBps >= 0 ? '+' : ''}${realSpreadBps} bps (${strong.real10y.toFixed(2)}% vs ${weak.real10y.toFixed(2)}%)` },
-        { label: '6. Labor Market Tightness Differential (Unemployment)', pass: laborSpread >= 0, detail: `${strongCode} ${strong.unemp.toFixed(1)}% vs ${weakCode} ${weak.unemp.toFixed(1)}% (${laborSpread >= 0 ? '+' : ''}${laborSpread}% tighter)` },
-        { label: '7. BIS REER Valuation Alignment (No Overvaluation Trap)', pass: strong.reerValuation !== 'OVERVALUED', detail: `${strongCode} REER: ${strong.reerValuation} (${strong.reerDeviationPct}%) vs ${weakCode}: ${weak.reerValuation}` },
-        { label: '8. CFTC Long Leg Crowding Room (< 88th pct)', pass: Number(cotStrong.percentile52w || 50) < 88, detail: `${strongCode} COT 52W Percentile: ${cotStrong.percentile52w}th (${Number(cotStrong.netContracts).toLocaleString()} net)` },
-        { label: '9. CFTC Short Leg Positioning Confirmation', pass: Number(cotWeak.percentile52w || 50) <= 65, detail: `${weakCode} COT 52W Percentile: ${cotWeak.percentile52w}th (${Number(cotWeak.netContracts).toLocaleString()} net)` },
-        { label: '10. Cross-Asset Volatility & VIX Regime Fit', pass: ca.vix < 28, detail: `${ca.regime} Regime (CBOE VIX ${ca.vix.toFixed(2)} • HY Spread ${ca.hySpreadBps} bps)` }
+        { label: '1. Fundamental Score Spread (>= 22 pts)', pass: absDiff >= 22, detail: `${absDiff} pts (${strongCode} ${strong.score} vs ${weakCode} ${weak.score})` },
+        { label: '2. Strong Currency Bullish Bias (>= 60)', pass: strong.score >= 60, detail: `${strongCode} ${strong.bias}` },
+        { label: '3. Weak Currency Bearish Bias (<= 38)', pass: weak.score <= 38, detail: `${weakCode} ${weak.bias}` },
+        { label: '4. Central Bank Policy Stance Divergence', pass: strong.bias !== weak.bias, detail: `${strong.stance} vs ${weak.stance}` },
+        { label: '5. Policy Rate Carry Differential', pass: policySpreadBps >= 0, detail: `${policySpreadBps >= 0 ? '+' : ''}${policySpreadBps} bps` },
+        { label: '6. 10Y Nominal Sovereign Yield Spread', pass: nomSpreadBps > 0, detail: `${nomSpreadBps >= 0 ? '+' : ''}${nomSpreadBps} bps` },
+        { label: '7. 10Y Real Yield Advantage', pass: realSpreadBps > 0, detail: `${realSpreadBps >= 0 ? '+' : ''}${realSpreadBps} bps` },
+        { label: '8. Labor Market Tightness Edge', pass: laborSpread >= 0, detail: `${strong.unemp.toFixed(1)}% vs ${weak.unemp.toFixed(1)}%` },
+        { label: '9. CPI / Inflation Pricing Edge', pass: cpiDiff >= -0.5, detail: `${strong.cpi.toFixed(2)}% vs ${weak.cpi.toFixed(2)}%` },
+        { label: '10. Hawk-Dove Speech Meter Edge', pass: hdStrong > hdWeak, detail: `${hdStrong.toFixed(1)} vs ${hdWeak.toFixed(1)}` },
+        { label: '11. BIS REER Valuation Alignment', pass: strong.reerValuation !== 'OVERVALUED', detail: `${strong.reerValuation} (${strong.reerDeviationPct}%)` },
+        { label: '12. CFTC Long Leg Crowding Room (< 88th pct)', pass: Number(cotStrong.percentile52w || 50) < 88, detail: `${cotStrong.percentile52w}th pct` },
+        { label: '13. CFTC Short Leg Positioning Confirmation', pass: Number(cotWeak.percentile52w || 50) <= 65, detail: `${cotWeak.percentile52w}th pct` },
+        { label: '14. CFTC Strong Weekly Net Flow', pass: Number(cotStrong.weeklyChange || 0) >= 0, detail: `${Number(cotStrong.weeklyChange || 0).toLocaleString()}` },
+        { label: '15. CFTC Weak Weekly Net Flow', pass: Number(cotWeak.weeklyChange || 0) <= 0, detail: `${Number(cotWeak.weeklyChange || 0).toLocaleString()}` },
+        { label: '16. CBOE VIX Volatility Regime Fit', pass: ca.vix < 28, detail: `${ca.regime} (VIX ${ca.vix.toFixed(2)})` },
+        { label: '17. VIX Term Structure Support', pass: Number(ca.vixTermSpread || 0) >= -1, detail: `${Number(ca.vixTermSpread || 0).toFixed(2)}` },
+        { label: '18. US HY Credit Spreads Contained', pass: ca.hySpreadBps < 450, detail: `${ca.hySpreadBps} bps` },
+        { label: '19. WTI Oil Terms-of-Trade Fit', pass: (strong.correlations?.wti || 0) >= (weak.correlations?.wti || 0) - 0.3, detail: `WTI $${ca.wtiOil}` },
+        { label: '20. Gold Safe-Haven Beta Fit', pass: (strong.correlations?.gold || 0) >= (weak.correlations?.gold || 0) - 0.4, detail: `Gold $${ca.goldSpot}` },
+        { label: '21. Equity Risk Beta Alignment', pass: ca.regime === 'RISK-ON' ? (strong.correlations?.sp500 || 0) >= 0 : true, detail: ca.regime },
+        { label: '22. Conviction Persistence (>= 60%)', pass: Number(strong.convictionNote?.persistencePct || 60) >= 60, detail: `${strong.convictionNote?.persistencePct || 60}%` },
+        { label: '23. Committee Vote Split Clarity', pass: Boolean(strong.voteSplit), detail: strong.voteSplit || 'Hold' },
+        { label: '24. Next Meeting Catalyst Buffer', pass: Boolean(strong.nextMeeting), detail: strong.nextMeeting || 'Scheduled' },
+        { label: '25. Composite Macro Divergence Edge', pass: absDiff >= 15 && policySpreadBps >= -100, detail: `${absDiff} pts` }
       ];
 
       const passed = checks.filter(c => c.pass).length;
       const total = checks.length;
+      const scorePct = Math.round((Math.max(b.score, q.score) / Math.max(1, b.score + q.score)) * 100);
       let verdict = 'SELECTIVE / REDUCE SIZE';
       let verdictBadge = 'bg-amber-500/20 text-amber-300 border-amber-500/40';
-      if (passed >= 8 && absDiff >= 30) {
+      if (passed >= 19 && absDiff >= 30) {
         verdict = 'APPROVED • A+ INSTITUTIONAL';
         verdictBadge = 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40';
-      } else if (passed >= 6 && absDiff >= 20) {
+      } else if (passed >= 14 && absDiff >= 20) {
         verdict = 'APPROVED • STANDARD SIZE';
         verdictBadge = 'bg-blue-500/20 text-blue-300 border-blue-500/40';
       } else if (absDiff < 16 || strong.bias === weak.bias) {
         verdict = 'REJECTED • CHOP / LOW EDGE';
         verdictBadge = 'bg-rose-500/20 text-rose-400 border-rose-500/40';
       }
-      return { passed, total, verdict, verdictBadge, checks, policySpreadBps, nomSpreadBps, realSpreadBps };
+      return { passed, total, scorePct, verdict, verdictBadge, checks, policySpreadBps, nomSpreadBps, realSpreadBps };
     }
 
     function openPairCaseModal(baseCode, quoteCode) {
@@ -1196,7 +1237,7 @@
         </div>
 
         <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3.5 space-y-2">
-          <div class="text-[10px] font-bold text-blue-400 mono">INSTITUTIONAL GATEKEEPER 10-POINT CHECKLIST (${gate.passed}/${gate.total} PASSED)</div>
+          <div class="text-[10px] font-bold text-blue-400 mono">INSTITUTIONAL GATEKEEPER 25-POINT CHECKLIST (${gate.passed}/${gate.total} PASSED)</div>
           <div class="space-y-1.5 text-xs">
             ${gate.checks.map(c => `
               <div class="flex items-center justify-between gap-2 border-b border-slate-800/60 pb-1">
@@ -1614,6 +1655,10 @@
                       const st = computeRowStatus(r.actual, r.forecast, r.previous);
                       const isBeat = st === 'BEAT';
                       const isMiss = st === 'MISS';
+                      const isNew = isRecentRelease(r.lastReleaseUtc || r.lastReleaseDate);
+                      const rowNewCls = isNew
+                        ? 'bg-cyan-950/50 border-cyan-400 ring-1 ring-cyan-400/50'
+                        : 'bg-[#0e1420] border-slate-800/90';
                       const rightBoxCls = isBeat
                         ? 'bg-emerald-950/75 text-emerald-400 border-l border-emerald-500/30'
                         : isMiss
@@ -1621,14 +1666,17 @@
                           : 'bg-[#111827] text-slate-200 border-l border-slate-800';
                       const arrowSymbol = isBeat ? '▲' : isMiss ? '▼' : '—';
                       return `
-                        <div data-sc-title="${encodeURIComponent(r.title)}" class="desk-sc-row cursor-pointer flex items-stretch justify-between bg-[#0e1420] border border-slate-800/90 hover:border-blue-500/60 rounded-lg overflow-hidden transition">
+                        <div data-sc-title="${encodeURIComponent(r.title)}" class="desk-sc-row cursor-pointer flex items-stretch justify-between ${rowNewCls} border hover:border-blue-500/60 rounded-lg overflow-hidden transition">
                           <div class="px-2.5 py-1.5 flex-1 min-w-0 flex flex-col justify-center">
-                            <div class="text-[11px] font-bold text-white uppercase tracking-wide truncate" title="${r.title}">${r.title}</div>
+                            <div class="flex items-center gap-1.5">
+                              <span class="text-[11px] font-bold text-white uppercase tracking-wide truncate" title="${r.title}">${r.title}</span>
+                              ${isNew ? '<span class="px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-400/50 text-[8.5px] font-extrabold mono shrink-0">NEW</span>' : ''}
+                            </div>
                             <div class="flex flex-wrap items-center gap-1.5 text-[9.5px] text-slate-400 mono">
                               <span class="${r.impact === 'HIGH' ? 'text-rose-400 font-bold' : 'text-amber-300 font-bold'}">${r.impact}</span>
                               <span>• F:<strong class="text-slate-200">${r.forecast}</strong></span>
                               <span>• P:${r.previous}</span>
-                              <span>• ${r.lastReleaseDate}</span>
+                              <span class="${isNew ? 'text-cyan-300 font-bold' : ''}">• ${r.lastReleaseDate}</span>
                             </div>
                           </div>
                           <div class="px-2.5 py-1.5 min-w-[82px] flex flex-col items-end justify-center mono ${rightBoxCls}">
@@ -1949,7 +1997,7 @@
             <strong class="text-rose-400 mono text-[10px] uppercase tracking-wider block mb-0.5">WHAT WOULD REFUTE &amp; INVALIDATE THIS CALL</strong>
             ${strong.convictionNote?.refuteTrigger || strong.flipRisk}
           </div>
-          <button data-case-b="${base}" data-case-q="${quote}" class="open-pair-case-btn px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold mono shrink-0">Open Full 10-Point Gatekeeper Checklist ↗</button>
+          <button data-case-b="${base}" data-case-q="${quote}" class="open-pair-case-btn px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold mono shrink-0">Open Full 25-Point Gatekeeper Checklist ↗</button>
         </div>
       `;
 
@@ -2047,11 +2095,11 @@
 
     function renderAllG8View() {
       const allStories = getStories();
-      const cats = ['ALL', 'CENTRAL BANKS', 'INFLATION', 'LABOR', 'GROWTH', 'GEOPOLITICS'];
+      const cats = ['CENTRAL BANKS', 'INFLATION', 'LABOR', 'GROWTH', 'BONDS / YIELDS', 'COMMODITIES', 'FISCAL / DEBT', 'TRADE / TARIFFS', 'GEOPOLITICS'];
 
       const filtered = allStories.filter(s => {
         const ccyOk = state.allG8SelectedCcys.length === 0 || state.allG8SelectedCcys.includes(s.currency);
-        const catOk = state.allG8Cat === 'ALL' || (s.category || 'CENTRAL BANKS').toUpperCase() === state.allG8Cat;
+        const catOk = state.allG8Cats.length === 0 || state.allG8Cats.includes((s.category || 'CENTRAL BANKS').toUpperCase());
         const impOk = state.allG8Impacts.includes((s.impact || 'HIGH').toUpperCase());
         return ccyOk && catOk && impOk;
       });
@@ -2075,9 +2123,11 @@
           <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] mono">
             <div class="flex flex-wrap items-center gap-1">
               <span class="text-slate-400 mr-1">Category:</span>
-              ${cats.map(cat => `
-                <button data-ag-cat="${cat}" class="ag-cat-btn px-2.5 py-0.5 rounded border ${state.allG8Cat === cat ? 'bg-emerald-600 text-white border-emerald-400 font-bold' : 'bg-[#0a0f19] text-slate-400 border-slate-800'}">${cat}</button>
-              `).join('')}
+              ${cats.map(cat => {
+                const act = state.allG8Cats.includes(cat);
+                return `<button data-ag-cat="${cat}" class="ag-cat-btn px-2.5 py-0.5 rounded border ${act ? 'bg-emerald-600 text-white border-emerald-400 font-bold' : 'bg-[#0a0f19] text-slate-400 border-slate-800'}">${act ? '✓ ' : ''}${cat}</button>`;
+              }).join('')}
+              ${state.allG8Cats.length ? `<button id="ag-clear-cats" class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">All</button>` : ''}
             </div>
             <div class="flex flex-wrap items-center gap-1">
               <span class="text-slate-400 mr-1">Impact:</span>
@@ -2130,9 +2180,16 @@
       });
       document.querySelectorAll('.ag-cat-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          state.allG8Cat = btn.dataset.agCat;
+          const cat = btn.dataset.agCat;
+          state.allG8Cats = state.allG8Cats.includes(cat)
+            ? state.allG8Cats.filter(x => x !== cat)
+            : [...state.allG8Cats, cat];
           renderAllG8View();
         });
+      });
+      document.getElementById('ag-clear-cats')?.addEventListener('click', () => {
+        state.allG8Cats = [];
+        renderAllG8View();
       });
       document.querySelectorAll('.ag-imp-btn').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -2257,13 +2314,16 @@
         const gate = evaluateInstitutionalGatekeeper(b, q);
         const fxInfo = state.liveData?.fxRates?.[`${b}/${q}`];
         return { base: b, quote: q, diff, absDiff: Math.abs(diff), isBuy, gate, fxInfo, bp, qp };
-      }).sort((a, z) => z.absDiff - a.absDiff);
+      }).sort((a, z) => {
+        if (a.isBuy !== z.isBuy) return a.isBuy ? -1 : 1;
+        return z.absDiff - a.absDiff;
+      });
 
       document.getElementById('view-trade').innerHTML = `
         <div class="bg-[#0e1420] border border-slate-800/90 rounded-lg p-4 space-y-3.5">
           <div class="border-b border-slate-800 pb-3">
             <div class="text-[11px] font-bold text-blue-400 mono">ALL 28 G8 CURRENCY PAIRS — RANKED BY SCORE DIVERGENCE</div>
-            <h2 class="text-base sm:text-lg font-bold text-white mono">WHAT WE TRADE (CLICK ANY PAIR FOR COMPLETE ANALYSIS &amp; 10-POINT CHECKLIST)</h2>
+            <h2 class="text-base sm:text-lg font-bold text-white mono">WHAT WE TRADE (CLICK ANY PAIR FOR COMPLETE ANALYSIS &amp; 25-POINT CHECKLIST)</h2>
             <p class="text-xs text-slate-300 mt-1 leading-relaxed">Every pair below is dynamically scored from <strong>feed.json</strong> using Central Bank policy divergence, 10Y nominal &amp; real sovereign yields, labor tightness, BIS REER valuation, CFTC COT positioning, and the live VIX risk regime.</p>
           </div>
           <div class="bg-[#0a0f19] border border-slate-800 rounded-xl overflow-x-auto">
@@ -2282,7 +2342,7 @@
                 ${pairs.map(p => `
                   <tr data-tb="${p.base}" data-tq="${p.quote}" class="trade-pair-row cursor-pointer hover:bg-slate-800/60 transition">
                     <td class="py-2.5 px-3 font-bold text-white">${p.base}/${p.quote}</td>
-                    <td class="py-2.5 px-2"><span class="px-2 py-0.5 rounded border text-[10px] font-bold ${p.isBuy ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/40' : 'bg-rose-500/15 text-rose-400 border-rose-500/40'}">${p.isBuy ? 'BUY' : 'SELL'}</span></td>
+                    <td class="py-2.5 px-2"><span class="px-2 py-0.5 rounded border text-[10px] font-bold ${p.isBuy ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/40' : 'bg-rose-500/15 text-rose-400 border-rose-500/40'}">${p.gate.scorePct}% ${p.isBuy ? 'BUY' : 'SELL'}</span></td>
                     <td class="py-2.5 px-2 text-slate-200">${p.fxInfo ? p.fxInfo.spot : 'Live ECB'}</td>
                     <td class="py-2.5 px-2 font-bold text-emerald-400">+${p.absDiff} pts (${p.bp.score} vs ${p.qp.score})</td>
                     <td class="py-2.5 px-2 text-slate-200">${p.gate.nomSpreadBps >= 0 ? '+' : ''}${p.gate.nomSpreadBps} bps</td>
@@ -2297,7 +2357,9 @@
 
       document.querySelectorAll('.trade-pair-row').forEach(row => {
         row.addEventListener('click', () => {
-          openPairCaseModal(row.dataset.tb, row.dataset.tq);
+          state.selected = [row.dataset.tb, row.dataset.tq];
+          state.activeTab = 'desk';
+          render();
         });
       });
     }
