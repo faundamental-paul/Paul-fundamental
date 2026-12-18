@@ -12,6 +12,9 @@ try:
     from zoneinfo import ZoneInfo
 except Exception:
     ZoneInfo = None
+
+G8_CURRENCIES = ["USD", "EUR", "GBP", "JPY", "CHF", "AUD", "NZD", "CAD"]
+
 MAIN_CURATED_INDICATORS = {
     "USD": [
         ("INFLATION", "HIGH", "Core PCE Price Index MoM"),
