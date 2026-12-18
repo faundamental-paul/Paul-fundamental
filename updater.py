@@ -8,10 +8,10 @@ import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone, timedelta
 from email.utils import parsedate_to_datetime
-
-G8_CURRENCIES = ["USD", "EUR", "GBP", "JPY", "CHF", "AUD", "NZD", "CAD"]
-
-# Curated MAIN institutional indicators per G8 currency — every periodicity & release separated individually
+try:
+    from zoneinfo import ZoneInfo
+except Exception:
+    ZoneInfo = None
 MAIN_CURATED_INDICATORS = {
     "USD": [
         ("INFLATION", "HIGH", "Core PCE Price Index MoM"),
@@ -963,6 +963,65 @@ def fetch_economic_calendar_90d(existing_scorecards=None):
         except Exception as err:
             print(f"[WARN] TradingView fetch issue for {c_batch}: {err}")
 
+    # Sursă secundară gratuită (ForexFactory thisweek XML) pentru datele care lipsesc sau întârzie pe TradingView
+    try:
+        ff_url = "https://nfs.faireconomy.media/ff_calendar_thisweek.xml"
+        req_ff = urllib.request.Request(ff_url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req_ff, timeout=10) as resp_ff:
+            ff_xml = resp_ff.read()
+        ff_root = ET.fromstring(ff_xml)
+        ny_tz = ZoneInfo("America/New_York") if ZoneInfo else timezone(timedelta(hours=-5))
+        for ev_el in ff_root.findall(".//event"):
+            ccy = (ev_el.findtext("country") or "").strip().upper()
+            if ccy not in G8_CURRENCIES:
+                continue
+            title = (ev_el.findtext("title") or "").strip()
+            actual_val = (ev_el.findtext("actual") or "").strip()
+            forecast_val = (ev_el.findtext("forecast") or "").strip()
+            prev_val = (ev_el.findtext("previous") or "").strip()
+            date_txt = (ev_el.findtext("date") or "").strip()
+            time_txt = (ev_el.findtext("time") or "").strip()
+            impact_txt = (ev_el.findtext("impact") or "MEDIUM").strip().upper()
+            if not title or not actual_val:
+                continue
+            ev_dt = None
+            for fmt in ("%m-%d-%Y %I:%M%p", "%m-%d-%Y %H:%M"):
+                try:
+                    naive_dt = datetime.strptime(f"{date_txt} {time_txt}", fmt)
+                    ev_dt = naive_dt.replace(tzinfo=ny_tz).astimezone(timezone.utc)
+                    break
+                except Exception:
+                    continue
+            if ev_dt is None:
+                try:
+                    ev_dt = datetime.strptime(date_txt, "%m-%d-%Y").replace(hour=12, tzinfo=timezone.utc)
+                except Exception:
+                    continue
+            dedup_key = (ccy, title, ev_dt.strftime("%Y-%m-%d %H:%M"))
+            if dedup_key in seen:
+                continue
+            seen.add(dedup_key)
+            events.append({
+                "date": ev_dt.strftime("%Y-%m-%d"),
+                "dayLabel": ev_dt.strftime("%a, %b %d"),
+                "time": ev_dt.strftime("%H:%M UTC"),
+                "timestampUtc": ev_dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "currency": ccy,
+                "pillar": _classify_pillar(title),
+                "impact": "HIGH" if impact_txt == "HIGH" else ("MEDIUM" if impact_txt == "MEDIUM" else "LOW"),
+                "isMain": impact_txt in ("HIGH", "MEDIUM") and _is_main_indicator(ccy, title),
+                "title": title,
+                "actual": actual_val,
+                "forecast": forecast_val,
+                "previous": prev_val,
+                "isPassed": ev_dt <= now_utc,
+                "source": "ForexFactory Secondary Feed",
+                "history": [],
+            })
+        print("[OK] ForexFactory secondary calendar merged.")
+    except Exception as err:
+        print(f"[WARN] ForexFactory secondary fetch issue: {err}")
+
     print(f"[OK] TradingView Economic Calendar synced (per-country): {len(events)} real G8 events.")
 
     events.sort(key=lambda x: x["timestampUtc"])
@@ -990,13 +1049,16 @@ def fetch_economic_calendar_90d(existing_scorecards=None):
                 print(f"[GDP DEBUG] {ccy} | title='{raw_title}' | actual='{ev.get('actual')}' | pass_main={_is_main_indicator(ccy, raw_title)} | pillar={ev.get('pillar')}")
             if not raw_title or not _is_main_indicator(ccy, raw_title):
                 continue
-            # Grupăm după titlul curățat ca să adunăm istoricul 10-Hist pentru același indicator
-            key = re.sub(r"\s+", " ", raw_title.lower()).strip()
+            # Grupăm după titlul curățat și normalizat (PPI / Retail Sales) ca să nu rămână pe o dată veche
+            norm_title = re.sub(r"\b(mom|yoy|qoq|nsa|sa|prel|preliminary|final|flash)\b", "", raw_title.lower())
+            key = re.sub(r"\s+", " ", norm_title).strip() or re.sub(r"\s+", " ", raw_title.lower()).strip()
             if key not in grouped_by_title:
                 grouped_by_title[key] = {
                     "latest": ev,
                     "history": [],
                 }
+            elif ev.get("timestampUtc", "") > grouped_by_title[key]["latest"].get("timestampUtc", ""):
+                grouped_by_title[key]["latest"] = ev
             entry = {
                 "date": ev["dayLabel"],
                 "actual": ev["actual"],
