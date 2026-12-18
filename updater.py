@@ -1051,9 +1051,8 @@ def fetch_economic_calendar_90d(existing_scorecards=None):
                 print(f"[GDP DEBUG] {ccy} | title='{raw_title}' | actual='{ev.get('actual')}' | pass_main={_is_main_indicator(ccy, raw_title)} | pillar={ev.get('pillar')}")
             if not raw_title or not _is_main_indicator(ccy, raw_title):
                 continue
-            # Grupăm după titlul curățat și normalizat (PPI / Retail Sales) ca să nu rămână pe o dată veche
-            norm_title = re.sub(r"\b(mom|yoy|qoq|nsa|sa|prel|preliminary|final|flash)\b", "", raw_title.lower())
-            key = re.sub(r"\s+", " ", norm_title).strip() or re.sub(r"\s+", " ", raw_title.lower()).strip()
+            # Grupăm strict după titlul complet (păstrăm MoM / YoY / QoQ / Prel / Final / Flash separate!)
+            key = re.sub(r"\s+", " ", raw_title.lower()).strip()
             if key not in grouped_by_title:
                 grouped_by_title[key] = {
                     "latest": ev,
@@ -1093,6 +1092,7 @@ def fetch_economic_calendar_90d(existing_scorecards=None):
                 "history": bundle["history"][:10],
             })
         # Bonus: adăugăm și seriile oficiale FRED DOAR dacă sunt proaspete (ultimele 100 de zile; 180 pentru GDP trimestrial)
+        # și actualizăm un rând existent dacă FRED are o dată mai nouă decât TradingView
         for fr in fred_rows:
             if fr["pillar"] == "CENTRAL BANK":
                 continue
@@ -1101,8 +1101,16 @@ def fetch_economic_calendar_90d(existing_scorecards=None):
             if fr.get("lastReleaseDate", "") < fr_cutoff:
                 continue
             fk = re.sub(r"\s+", " ", fr["title"].lower()).strip()
-            if fk in seen_keys:
+            existing_match = next((r for r in scorecards[ccy] if re.sub(r"\s+", " ", r["title"].lower()).strip() == fk), None)
+            if existing_match:
+                if fr.get("lastReleaseDate", "") > str(existing_match.get("lastReleaseUtc", ""))[:10]:
+                    existing_match["actual"] = fr["actual"]
+                    existing_match["previous"] = fr["previous"]
+                    existing_match["lastReleaseDate"] = fr["lastReleaseDate"]
+                    existing_match["lastReleaseUtc"] = f"{fr['lastReleaseDate']}T12:00:00Z"
+                    existing_match["source"] = fr["source"]
                 continue
+            seen_keys.add(fk)
             scorecards[ccy].append({
                 "pillar": fr["pillar"],
                 "impact": fr["impact"],
@@ -1112,6 +1120,7 @@ def fetch_economic_calendar_90d(existing_scorecards=None):
                 "forecast": fr["forecast"],
                 "previous": fr["previous"],
                 "lastReleaseDate": fr["lastReleaseDate"],
+                "lastReleaseUtc": f"{fr['lastReleaseDate']}T12:00:00Z",
                 "nextReleaseDate": "Upcoming Cycle",
                 "source": fr["source"],
                 "history": fr.get("history", [])[:10],
