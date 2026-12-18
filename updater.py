@@ -746,7 +746,7 @@ def _classify_pillar(title):
 
 def fetch_economic_calendar_90d(existing_scorecards=None):
     now_utc = datetime.now(timezone.utc)
-    start_dt = (now_utc - timedelta(days=180)).strftime("%Y-%m-%dT00:00:00.000Z")
+    start_dt = (now_utc - timedelta(days=120)).strftime("%Y-%m-%dT00:00:00.000Z")
     end_dt = (now_utc + timedelta(days=35)).strftime("%Y-%m-%dT23:59:59.000Z")
 
     country_to_ccy = {
@@ -764,12 +764,30 @@ def fetch_economic_calendar_90d(existing_scorecards=None):
     events = []
     seen = set()
 
-    # TradingView Economic Calendar API (100% free)
-    if not events:
+    def _fmt_tv_val(val, unit, scale):
+        if val is None or val == "":
+            return ""
+        try:
+            num = float(val)
+            u = str(unit or "").strip()
+            sc = str(scale or "").strip().upper()
+            if u == "%":
+                return f"{num:.2f}%" if abs(num) < 10 else f"{num:.1f}%"
+            if sc in ("K", "M", "B", "T"):
+                return f"{num:.1f}{sc}"
+            if abs(num) >= 1000:
+                return f"{num:,.0f}"
+            return f"{num:.2f}" if num % 1 != 0 else f"{int(num)}"
+        except Exception:
+            return str(val).strip()
+
+    # Fetch SEPARATELY per country so TradingView's ~2,000-event cap never cuts off recent months!
+    country_batches = ["US", "EU,DE", "GB", "JP", "CH", "AU", "NZ", "CA"]
+    for c_batch in country_batches:
         tv_url = (
             f"https://economic-calendar.tradingview.com/events"
             f"?from={urllib.parse.quote(start_dt)}&to={urllib.parse.quote(end_dt)}"
-            f"&countries=US,EU,DE,GB,JP,CH,AU,NZ,CA"
+            f"&countries={c_batch}"
         )
         try:
             req = urllib.request.Request(
@@ -784,23 +802,6 @@ def fetch_economic_calendar_90d(existing_scorecards=None):
             with urllib.request.urlopen(req, timeout=12) as resp:
                 payload = json.loads(resp.read().decode("utf-8", errors="ignore"))
             raw_items = payload.get("result", []) if isinstance(payload, dict) else []
-
-            def _fmt_tv_val(val, unit, scale):
-                if val is None or val == "":
-                    return ""
-                try:
-                    num = float(val)
-                    u = str(unit or "").strip()
-                    sc = str(scale or "").strip().upper()
-                    if u == "%":
-                        return f"{num:.2f}%" if abs(num) < 10 else f"{num:.1f}%"
-                    if sc in ("K", "M", "B", "T"):
-                        return f"{num:.1f}{sc}"
-                    if abs(num) >= 1000:
-                        return f"{num:,.0f}"
-                    return f"{num:.2f}" if num % 1 != 0 else f"{int(num)}"
-                except Exception:
-                    return str(val).strip()
 
             for item in raw_items:
                 iso_country = str(item.get("country", "")).strip().upper()
@@ -848,9 +849,10 @@ def fetch_economic_calendar_90d(existing_scorecards=None):
                     "source": "TradingView Official Calendar",
                     "history": [],
                 })
-            print(f"[OK] TradingView Economic Calendar synced: {len(events)} real G8 events.")
         except Exception as err:
-            print(f"[WARN] TradingView calendar fetch issue: {err}")
+            print(f"[WARN] TradingView fetch issue for {c_batch}: {err}")
+
+    print(f"[OK] TradingView Economic Calendar synced (per-country): {len(events)} real G8 events.")
 
     events.sort(key=lambda x: x["timestampUtc"])
     fred_series = fetch_fred_official_macro_series()
