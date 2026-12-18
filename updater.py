@@ -278,11 +278,111 @@ def fetch_cross_asset_regime():
         "sp500": sp500,
         "sp500ChgPct": sp500_chg_pct,
         "wtiOil": wti,
-        "goldSpot": 2684.5,
         "hySpreadBps": hy_bps,
         "riskSentimentScore": risk_score,
         "riskOffIntensity": risk_off_pct,
     }
+
+
+def fetch_cftc_cot_live():
+    """Fetches live CFTC Traders in Financial Futures (TFF) positioning for all G8 currencies via the official free CFTC Socrata API (no API key needed)."""
+    cftc_codes = {
+        "USD": ("098662", "USD INDEX - ICE FUTURES U.S."),
+        "EUR": ("099741", "EURO FX - CME"),
+        "GBP": ("096742", "BRITISH POUND - CME"),
+        "JPY": ("097741", "JAPANESE YEN - CME"),
+        "CHF": ("092741", "SWISS FRANC - CME"),
+        "AUD": ("232741", "AUSTRALIAN DOLLAR - CME"),
+        "NZD": ("112741", "NZ DOLLAR - CME"),
+        "CAD": ("090741", "CANADIAN DOLLAR - CME"),
+    }
+    cot_out = {}
+
+    def _fetch_one(item):
+        ccy, (code, label) = item
+        try:
+            params = urllib.parse.urlencode({
+                "cftc_contract_market_code": code,
+                "$order": "report_date_as_yyyy_mm_dd DESC",
+                "$limit": 52,
+            })
+            url = f"https://publicreporting.cftc.gov/resource/gpe5-46if.json?{params}"
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json"})
+            with urllib.request.urlopen(req, timeout=10) as resp:
+                rows = json.loads(resp.read().decode("utf-8", errors="ignore"))
+            if not isinstance(rows, list) or not rows:
+                return ccy, None
+
+            net_series = []
+            for r in rows:
+                am_l = float(r.get("asset_mgr_positions_long") or 0)
+                am_s = float(r.get("asset_mgr_positions_short") or 0)
+                lf_l = float(r.get("lev_money_positions_long") or 0)
+                lf_s = float(r.get("lev_money_positions_short") or 0)
+                net_series.append((am_l + lf_l) - (am_s + lf_s))
+
+            latest = rows[0]
+            prev_net = net_series[1] if len(net_series) > 1 else net_series[0]
+            am_long = float(latest.get("asset_mgr_positions_long") or 0)
+            am_short = float(latest.get("asset_mgr_positions_short") or 0)
+            lf_long = float(latest.get("lev_money_positions_long") or 0)
+            lf_short = float(latest.get("lev_money_positions_short") or 0)
+
+            long_total = int(round(am_long + lf_long))
+            short_total = int(round(am_short + lf_short))
+            net_total = long_total - short_total
+            weekly_chg = int(round(net_total - prev_net))
+            am_net = int(round(am_long - am_short))
+            lf_net = int(round(lf_long - lf_short))
+
+            min_n = min(net_series)
+            max_n = max(net_series)
+            span = (max_n - min_n) or 1.0
+            pct_52w = max(0, min(100, int(round(((net_total - min_n) / span) * 100.0))))
+
+            if pct_52w >= 85 and net_total > 0:
+                signal = "CROWDED LONG"
+            elif pct_52w <= 15 and net_total < 0:
+                signal = "CROWDED SHORT"
+            elif net_total < 0 and weekly_chg > 2500:
+                signal = "SHORT COVERING"
+            elif net_total > 0:
+                signal = "NET LONG"
+            elif net_total < 0:
+                signal = "NET SHORT"
+            else:
+                signal = "NEUTRAL"
+
+            report_date = str(latest.get("report_date_as_yyyy_mm_dd") or "")[:10]
+            summary = (
+                f"Live CFTC TFF report ({report_date}): {ccy} net institutional exposure sits at {net_total:+,} contracts "
+                f"({pct_52w}th percentile over 52 weeks, weekly change {weekly_chg:+,}). "
+                f"Leveraged Hedge Funds hold {lf_net:+,} net contracts and Asset Managers hold {am_net:+,} net contracts."
+            )
+            return ccy, {
+                "cftcCode": code,
+                "contractName": label,
+                "reportDate": report_date,
+                "netContracts": net_total,
+                "longContracts": long_total,
+                "shortContracts": short_total,
+                "leveragedFundsNet": lf_net,
+                "assetManagersNet": am_net,
+                "weeklyChange": weekly_chg,
+                "percentile52w": pct_52w,
+                "signal": signal,
+                "summary": summary,
+            }
+        except Exception as err:
+            print(f"[WARN] CFTC COT fetch failed for {ccy}: {err}")
+            return ccy, None
+
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        for ccy, data in ex.map(_fetch_one, cftc_codes.items()):
+            if data:
+                cot_out[ccy] = data
+    print(f"[OK] Live CFTC COT/TFF positioning synced: {len(cot_out)}/8 G8 currencies.")
+    return cot_out
 
 
 def fetch_free_frankfurter_fx_rates():
@@ -959,19 +1059,19 @@ def recalculate_dynamic_g8_profiles(existing_profiles, cross_asset, economic_cal
         "AUD": {"bank": "Reserve Bank of Australia (RBA)", "score": 48, "bias": "NEUTRAL", "stance": "Cautious Hold", "policy": 4.85, "y10": 4.78, "cpi": 4.90, "unemp": 4.9, "real10y": -0.12, "reerValuation": "FAIR VALUE", "reerDeviationPct": -0.8},
         "NZD": {"bank": "Reserve Bank of New Zealand (RBNZ)", "score": 35, "bias": "BEARISH", "stance": "Dovish Easing", "policy": 3.00, "y10": 4.55, "cpi": 3.70, "unemp": 5.7, "real10y": 0.85, "reerValuation": "UNDERVALUED", "reerDeviationPct": -3.5},
         "EUR": {"bank": "European Central Bank (ECB)", "score": 31, "bias": "BEARISH", "stance": "Dovish Easing", "policy": 2.50, "y10": 2.74, "cpi": 3.70, "unemp": 6.6, "real10y": -0.96, "reerValuation": "FAIR VALUE", "reerDeviationPct": -0.5},
-        "JPY": {"bank": "Bank of Japan (BoJ)", "score": 27, "bias": "BEARISH", "stance": "Ultra-Gradual", "policy": 1.25, "y10": 1.62, "cpi": 2.30, "unemp": 2.4, "real10y": -0.68, "reerValuation": "UNDERVALUED", "reerDeviationPct": -11.4},
-    }
-
+def recalculate_dynamic_g8_profiles(existing_profiles, cross_asset, economic_calendar, stories, cot_live=None):
+    """Dynamic institutional scoring engine driven by live macro releases, news, speeches, VIX regime and live CFTC COT."""
     profiles_out = {}
     scorecards = economic_calendar.get("scorecards", {})
     is_risk_off = cross_asset.get("regime") == "RISK-OFF"
-    wti_oil = float(cross_asset.get("wtiOil") or 79.85)
+    wti_oil = float(cross_asset.get("wtiOil") or 0.0)
 
     for ccy in G8_CURRENCIES:
-        prof = dict(base_defaults[ccy])
-        if isinstance(existing_profiles.get(ccy), dict):
-            prof.update(existing_profiles[ccy])
+        prof = dict(existing_profiles.get(ccy) or {})
+        if cot_live and ccy in cot_live:
+            prof["cot"] = cot_live[ccy]
 
+        base_score = int(prof.get("score") or 50)
         rows = scorecards.get(ccy, [])
         beats = 0
         misses = 0
@@ -1019,7 +1119,7 @@ def recalculate_dynamic_g8_profiles(existing_profiles, cross_asset, economic_cal
             elif ccy in ("EUR", "JPY"):
                 risk_geo_delta -= 1
 
-        new_score = max(12, min(96, int(base_defaults[ccy]["score"]) + macro_delta + news_and_speech_delta + cot_delta + risk_geo_delta))
+        new_score = max(12, min(96, base_score + macro_delta + news_and_speech_delta + cot_delta + risk_geo_delta))
         prof["score"] = new_score
         prof["bias"] = "BULLISH" if new_score >= 60 else ("BEARISH" if new_score <= 38 else "NEUTRAL")
         prof["scoreBreakdown"] = {
@@ -1195,9 +1295,10 @@ def main():
 
     cross_asset = fetch_cross_asset_regime()
     fx_rates = fetch_free_frankfurter_fx_rates()
+    cot_live = fetch_cftc_cot_live()
     stories = fetch_live_news_wire()
     economic_calendar = fetch_economic_calendar_90d(existing.get("economicCalendar", {}).get("scorecards", {}))
-    updated_profiles = recalculate_dynamic_g8_profiles(existing.get("profiles", {}), cross_asset, economic_calendar, stories)
+    updated_profiles = recalculate_dynamic_g8_profiles(existing.get("profiles", {}), cross_asset, economic_calendar, stories, cot_live=cot_live)
     merged_theses, new_ai_ts = generate_deep_g8_theses_with_ai(
         updated_profiles,
         cross_asset,
