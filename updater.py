@@ -1022,6 +1022,7 @@ def fetch_economic_calendar_90d(existing_scorecards=None):
                 "forecast": latest_ev["forecast"] or "—",
                 "previous": latest_ev["previous"] or "—",
                 "lastReleaseDate": latest_ev["dayLabel"],
+                "lastReleaseUtc": latest_ev["timestampUtc"],
                 "nextReleaseDate": next_ev["dayLabel"] if next_ev else "Upcoming Cycle",
                 "source": "TradingView Live + 10M History",
                 "history": bundle["history"][:10],
