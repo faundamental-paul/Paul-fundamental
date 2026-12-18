@@ -662,7 +662,7 @@
       calImpacts: ['HIGH', 'MEDIUM', 'LOW'],
       calRange: '30D',
       allG8SelectedCcys: [],
-      allG8Cat: 'ALL',
+      allG8Cats: [],
       allG8Impacts: ['HIGH', 'MEDIUM'],
       liveData: null
     };
@@ -1257,20 +1257,20 @@
                           : 'bg-[#111827] text-slate-200 border-l border-slate-800';
                       const arrowSymbol = isBeat ? '▲' : isMiss ? '▼' : '—';
                       const rowCls = isNew
-                        ? 'bg-blue-950/40 border-blue-400/70 ring-1 ring-blue-500/40'
+                        ? 'bg-cyan-950/45 border-cyan-400/70 ring-1 ring-cyan-500/40'
                         : 'bg-[#0e1420] border-slate-800/90 hover:border-blue-500/60';
                       return `
                         <div data-sc-title="${encodeURIComponent(r.title)}" class="desk-sc-row cursor-pointer flex items-stretch justify-between border rounded-lg overflow-hidden transition ${rowCls}">
                           <div class="px-2.5 py-1.5 flex-1 min-w-0 flex flex-col justify-center">
                             <div class="flex items-center gap-1.5">
                               <span class="text-[11px] font-bold text-white uppercase tracking-wide truncate" title="${r.title}">${r.title}</span>
-                              ${isNew ? `<span class="px-1.5 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-400/50 text-[8px] font-extrabold mono shrink-0">NEW</span>` : ''}
+                              ${isNew ? `<span class="px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-400/50 text-[8px] font-extrabold mono shrink-0">NEW</span>` : ''}
                             </div>
                             <div class="flex flex-wrap items-center gap-1.5 text-[9.5px] text-slate-400 mono">
                               <span class="${r.impact === 'HIGH' ? 'text-rose-400 font-bold' : 'text-amber-300 font-bold'}">${r.impact}</span>
                               <span>• F:<strong class="text-slate-200">${r.forecast}</strong></span>
                               <span>• P:${r.previous}</span>
-                              <span class="${isNew ? 'text-blue-400 font-bold' : ''}">• ${r.lastReleaseDate}</span>
+                              <span class="${isNew ? 'text-cyan-400 font-bold' : ''}">• ${r.lastReleaseDate}</span>
                             </div>
                           </div>
                           <div class="px-2.5 py-1.5 min-w-[82px] flex flex-col items-end justify-center mono ${rightBoxCls}">
@@ -1583,13 +1583,14 @@
     function renderAllG8View() {
       const allStories = getStories();
       const cats = [
-        'ALL', 'CENTRAL BANKS', 'INFLATION', 'LABOR', 'GROWTH',
-        'GEOPOLITICS', 'BONDS / YIELDS', 'COMMODITIES', 'FISCAL / DEBT', 'TRADE / TARIFFS'
+        'CENTRAL BANKS', 'INFLATION', 'LABOR', 'GROWTH',
+        'GEOPOLITICS', 'BONDS / YIELDS', 'COMMODITIES', 'FISCAL / DEBT'
       ];
 
       const filtered = allStories.filter(s => {
         const ccyOk = state.allG8SelectedCcys.length === 0 || state.allG8SelectedCcys.includes(s.currency);
-        const catOk = state.allG8Cat === 'ALL' || (s.category || 'CENTRAL BANKS').toUpperCase() === state.allG8Cat;
+        const catVal = (s.category || 'CENTRAL BANKS').toUpperCase();
+        const catOk = state.allG8Cats.length === 0 || state.allG8Cats.includes(catVal);
         const impOk = state.allG8Impacts.includes((s.impact || 'HIGH').toUpperCase());
         return ccyOk && catOk && impOk;
       });
@@ -1612,10 +1613,12 @@
 
           <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] mono">
             <div class="flex flex-wrap items-center gap-1">
-              <span class="text-slate-400 mr-1">Category:</span>
-              ${cats.map(cat => `
-                <button data-ag-cat="${cat}" class="ag-cat-btn px-2.5 py-0.5 rounded border ${state.allG8Cat === cat ? 'bg-emerald-600 text-white border-emerald-400 font-bold' : 'bg-[#0a0f19] text-slate-400 border-slate-800'}">${cat}</button>
-              `).join('')}
+              <span class="text-slate-400 mr-1">Categories (multi-select):</span>
+              <button id="ag-cat-all" class="px-2.5 py-0.5 rounded border ${state.allG8Cats.length === 0 ? 'bg-emerald-600 text-white border-emerald-400 font-bold' : 'bg-[#0a0f19] text-slate-400 border-slate-800'}">ALL</button>
+              ${cats.map(cat => {
+                const act = state.allG8Cats.includes(cat);
+                return `<button data-ag-cat="${cat}" class="ag-cat-btn px-2.5 py-0.5 rounded border ${act ? 'bg-emerald-600 text-white border-emerald-400 font-bold' : 'bg-[#0a0f19] text-slate-400 border-slate-800'}">${act ? '✓ ' : ''}${cat}</button>`;
+              }).join('')}
             </div>
             <div class="flex flex-wrap items-center gap-1">
               <span class="text-slate-400 mr-1">Impact:</span>
@@ -1666,9 +1669,16 @@
         state.allG8SelectedCcys = [];
         renderAllG8View();
       });
+      document.getElementById('ag-cat-all')?.addEventListener('click', () => {
+        state.allG8Cats = [];
+        renderAllG8View();
+      });
       document.querySelectorAll('.ag-cat-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          state.allG8Cat = btn.dataset.agCat;
+          const cat = btn.dataset.agCat;
+          state.allG8Cats = state.allG8Cats.includes(cat)
+            ? state.allG8Cats.filter(x => x !== cat)
+            : [...state.allG8Cats, cat];
           renderAllG8View();
         });
       });
@@ -1833,7 +1843,12 @@
       `;
 
       document.querySelectorAll('.trade-pair-row').forEach(row => {
-        row.addEventListener('click', () => openPairCaseModal(row.dataset.tb, row.dataset.tq));
+        row.addEventListener('click', () => {
+          state.selected = [row.dataset.tb, row.dataset.tq];
+          state.activeTab = 'desk';
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
       });
     }
 
