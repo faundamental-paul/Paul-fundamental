@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-18T18:11:14Z",
-  "lastAiSearchAt": "2026-12-18T18:11:14Z",
+  "updatedAt": "2026-12-18T18:17:17Z",
+  "lastAiSearchAt": "2026-12-18T18:17:17Z",
   "crossAsset": {
     "regime": "RISK-OFF",
     "vix": 20.4,
@@ -309,7 +309,7 @@
     },
     "EUR": {
       "bank": "European Central Bank (ECB)",
-      "score": 30,
+      "score": 31,
       "bias": "BEARISH",
       "stance": "Dovish Easing",
       "policy": 3.25,
@@ -321,9 +321,9 @@
       "reerDeviationPct": -0.5,
       "conviction": "Moderate Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 26,
+        "centralBankPolicy": 27,
         "yieldsAndCarry": 27,
-        "inflationDynamics": 28,
+        "inflationDynamics": 29,
         "laborAndMacroReleases": 35,
         "cftcInstitutionalFlows": 80,
         "reerAndRiskRegime": 26,
@@ -681,7 +681,7 @@
     },
     "JPY": {
       "bank": "Bank of Japan (BoJ)",
-      "score": 24,
+      "score": 26,
       "bias": "BEARISH",
       "stance": "Ultra-Gradual",
       "policy": 0.5,
@@ -693,9 +693,9 @@
       "reerDeviationPct": -11.4,
       "conviction": "Low Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 28,
+        "centralBankPolicy": 30,
         "yieldsAndCarry": 33,
-        "inflationDynamics": 22,
+        "inflationDynamics": 24,
         "laborAndMacroReleases": 55,
         "cftcInstitutionalFlows": 20,
         "reerAndRiskRegime": 44,
@@ -860,7 +860,7 @@
     },
     "CHF": {
       "bank": "Swiss National Bank (SNB)",
-      "score": 93,
+      "score": 96,
       "bias": "BULLISH",
       "stance": "Defensive Floor",
       "policy": 0.0,
@@ -874,7 +874,7 @@
       "scoreBreakdown": {
         "centralBankPolicy": 96,
         "yieldsAndCarry": 32,
-        "inflationDynamics": 91,
+        "inflationDynamics": 94,
         "laborAndMacroReleases": 40,
         "cftcInstitutionalFlows": 20,
         "reerAndRiskRegime": 68,
@@ -1206,7 +1206,7 @@
     },
     "NZD": {
       "bank": "Reserve Bank of New Zealand (RBNZ)",
-      "score": 32,
+      "score": 33,
       "bias": "BEARISH",
       "stance": "Dovish Easing",
       "policy": 3.0,
@@ -1218,9 +1218,9 @@
       "reerDeviationPct": -3.5,
       "conviction": "Low Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 29,
+        "centralBankPolicy": 30,
         "yieldsAndCarry": 65,
-        "inflationDynamics": 30,
+        "inflationDynamics": 31,
         "laborAndMacroReleases": 50,
         "cftcInstitutionalFlows": 40,
         "reerAndRiskRegime": 32,
@@ -1323,7 +1323,7 @@
     },
     "CAD": {
       "bank": "Bank of Canada (BoC)",
-      "score": 80,
+      "score": 85,
       "bias": "BULLISH",
       "stance": "Neutral Hold",
       "policy": 4.25,
@@ -1335,9 +1335,9 @@
       "reerDeviationPct": -3.2,
       "conviction": "Moderate Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 84,
+        "centralBankPolicy": 89,
         "yieldsAndCarry": 77,
-        "inflationDynamics": 78,
+        "inflationDynamics": 83,
         "laborAndMacroReleases": 55,
         "cftcInstitutionalFlows": 20,
         "reerAndRiskRegime": 62,
@@ -2091,6 +2091,29 @@
   },
   "stories": [
     {
+      "title": "U.S. Growth Forecast Looks Rosier, CBO Says",
+      "source": "WSJ",
+      "category": "GROWTH",
+      "currency": "USD",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-18T17:49:00Z",
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "U.S. Growth Forecast Looks Rosier, CBO Says. U.S. Growth Forecast Looks Rosier, CBO Says WSJ From an institutional FX perspective, this growth update shapes near-term pricing for USD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Core Development (WSJ): U.S. Growth Forecast Looks Rosier, CBO Says. Markets are digesting how this shifts the macro narrative for USD within the growth theme.",
+        "Rates & Sovereign Yield Transmission: Repricing in USD short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
+        "Institutional FX Bias (USD • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
+      ],
+      "fullArticleText": "U.S. Growth Forecast Looks Rosier, CBO Says WSJ",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNX1VEbnlzYWVCSl9ncjlXUi1IeV9Jam9BOXBGb3FpdnE2eTJmaW42ekl4MUVRbl9DTzRHSzBFT3ZFaWRqVDJkeFJ6RDQ4OXV1UDlLenoxaEZKTWlCVXZtZkVQWFdTaHpzS2dCSUM0alJ4NmY4eW1UbWNwYWRmQ3NQTWE5MGk?oc=5"
+    },
+    {
       "title": "Fed's Williams says demand-driven inflation calls for tighter monetary policy - CNBC",
       "source": "Reuters",
       "category": "INFLATION",
@@ -2114,12 +2137,12 @@
       "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPMUVwSFRCbFF1T3dtZlliZG5IbFVQODl5YkIyOHQzV3pmbVFDb0IyUVBzTVlCeVRPZks4VXh1QmpLeV9TOW5MV1ZXZ2ZPOGhPbnVOaXZWQ09SWTZQaVpjQk12b0pCd3h4NzU3bmNnaGVSTllNQ3dqQmxXRGVtWVNzbEc4dEN0TEZHd1VaMXhLWHpYLTBiZzRJejdac1pYd2EtaDlXNmpKb19aTWd3Q2l5d3lTd0I2bl9USmprSXVQMzR1cFNHcnNPTi1R?oc=5"
     },
     {
-      "title": "Atlanta Fed Candidate Drops Out, Bank May Lose 2027 Rate Vote",
+      "title": "Atlanta Fed Candidate Drops Out, Bank May Lose 2027 Vote",
       "source": "Bloomberg",
       "category": "CENTRAL BANKS",
       "currency": "USD",
       "dir": "BEARISH",
-      "impact": "HIGH",
+      "impact": "MEDIUM",
       "publishedAt": "2026-12-18T15:46:18Z",
       "currencyImpacts": [
         {
@@ -2127,13 +2150,13 @@
           "dir": "BEARISH"
         }
       ],
-      "summaryEn": "Atlanta Fed Candidate Drops Out, Bank May Lose 2027 Rate Vote. Atlanta Fed Candidate Drops Out, Bank May Lose 2027 Rate Vote Bloomberg From an institutional FX perspective, this central banks update shapes near-term pricing for USD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "summaryEn": "Atlanta Fed Candidate Drops Out, Bank May Lose 2027 Vote. Atlanta Fed Candidate Drops Out, Bank May Lose 2027 Vote Bloomberg From an institutional FX perspective, this central banks update shapes near-term pricing for USD interest rate differentials, real yields, and relative positioning against G8 peers.",
       "keyTakeaways": [
-        "Core Development (Bloomberg): Atlanta Fed Candidate Drops Out, Bank May Lose 2027 Rate Vote. Markets are digesting how this shifts the macro narrative for USD within the central banks theme.",
+        "Core Development (Bloomberg): Atlanta Fed Candidate Drops Out, Bank May Lose 2027 Vote. Markets are digesting how this shifts the macro narrative for USD within the central banks theme.",
         "Rates & Sovereign Yield Transmission: Repricing in USD short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
         "Institutional FX Bias (USD • BEARISH): With sentiment skewed bearish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
       ],
-      "fullArticleText": "Atlanta Fed Candidate Drops Out, Bank May Lose 2027 Rate Vote Bloomberg",
+      "fullArticleText": "Atlanta Fed Candidate Drops Out, Bank May Lose 2027 Vote Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPSzhJX0c5T3BJVzRmUGszLUprMjZmWS1vaE5FY2Y2VFlXUTUycUVEZkZNOTNBVzBHUHBOMWFJNzVrbUtIR1RVOXpyaTVZVHV3Um5rNV9taFFLdjYyTEJRcGJpNUFLdHluQWg3bGVmc1p0QnBxcnd0OEZMM29hblN3ODdpRjQ4TzU5OVJpWmtMV29LSjZLNDZiS0JMWkpxT2RsX3VIOWY3d1hGZ0ZXckxnRw?oc=5"
     },
     {
@@ -2252,6 +2275,29 @@
       "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQeUh4SGdqRjJuanZJczF1eUVYcllTbmRRdk9qREZDeTJOSWoxNWM2QlV1aHFpMHY4S2FaYmtnR2l3MEFxNWFiSnFPWElDdFJob29YWFlyQmZOZnhiOG9BOVRjVGNnX2g2ZktybnVZZ0NqaFpEaE1OcUUtWVdZeWhHaDc4R1JPTmdGeXlRNzlPYi1odzh6UlQwZ3k0cEpUazUwTTRR?oc=5"
     },
     {
+      "title": "British Pound recovers its entire BoE drop after a surprise 5-4 vote to hold",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "GBP",
+      "dir": "BEARISH",
+      "impact": "HIGH",
+      "publishedAt": "2026-12-18T14:05:52Z",
+      "currencyImpacts": [
+        {
+          "code": "GBP",
+          "dir": "BEARISH"
+        }
+      ],
+      "summaryEn": "British Pound recovers its entire BoE drop after a surprise 5-4 vote to hold. British Pound recovers its entire BoE drop after a surprise 5-4 vote to hold FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for GBP interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Core Development (FXStreet): British Pound recovers its entire BoE drop after a surprise 5-4 vote to hold. Markets are digesting how this shifts the macro narrative for GBP within the central banks theme.",
+        "Rates & Sovereign Yield Transmission: Repricing in GBP short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
+        "Institutional FX Bias (GBP • BEARISH): With sentiment skewed bearish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
+      ],
+      "fullArticleText": "British Pound recovers its entire BoE drop after a surprise 5-4 vote to hold FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNcjlVa2JrbWYzc01TV3V5TFdMcEpxZ1kyMDQ4MWp2dFJqUHRWRm0yVE5RNkJkMGlDLV9OTEtGN0F0RWVDaU4zNi1qMGNrNVJfZ1NZVmFGTVYwekFMekRQV2lweDdTbUZ6MmdwU2dkVjN4N0ZpaDdEaXJZVTBOb0gyWHpIVlUwOU9NRU13QlZkQjV6UWpzZTBsWldSQmpQNjJJXzg2RFFJV2dSVlB0QjV2bVVXQS1fdnk0TzBFNDRMREU?oc=5"
+    },
+    {
       "title": "Treasuries Trail Cash in Worst Stretch in More Than Four Decades",
       "source": "Bloomberg",
       "category": "CENTRAL BANKS",
@@ -2296,6 +2342,29 @@
       ],
       "fullArticleText": "Bank of Japan raises rates to 31-year high, signals more hikes as yen risks mount Reuters",
       "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNcUZ2RDNfcXZPbkpRem55UzRlSEpneTh0T3JTem02dnRpcXJRMmllY2FlZGc4RG9yeWhzenFocERYdUc5X1h0ZnhaU0hsay1lUFV0UHcxYnhLWFdWMWZBUWd2ZjNTQ09vcXRITVVVYm9pWGMzZW5kNDQzZXpYcmpzM3Q5RlhJTS1FU2NhVU5uTmFmQjFDVjBTWW0yMk5fUzQ?oc=5"
+    },
+    {
+      "title": "Bloomberg Link",
+      "source": "Bloomberg Link",
+      "category": "FISCAL / DEBT",
+      "currency": "USD",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-18T13:11:13Z",
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Bloomberg Link. Bloomberg Link Bloomberg Link From an institutional FX perspective, this fiscal / debt update shapes near-term pricing for USD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Core Development (Bloomberg Link): Bloomberg Link. Markets are digesting how this shifts the macro narrative for USD within the fiscal / debt theme.",
+        "Rates & Sovereign Yield Transmission: Repricing in USD short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
+        "Institutional FX Bias (USD • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
+      ],
+      "fullArticleText": "Bloomberg Link Bloomberg Link",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBJRU82SHdoWTZ5LU9BbHBjakhUMWd1R1RKcWIwelhkMnVZMHVSZW10WDlGVHJqZ2VfZzJVOGo0TE5LVlFKdlJHNEhUeXJ5OXoxWFIxUXIzVWF2Q2FpR3BPOHpwc0RjWlVWMDlqcVZoeXpHUW1LLVpEakd0WWI?oc=5"
     },
     {
       "title": "Experts agree: Gold stays under pressure before \"a rebound later in 2027\"",
@@ -2345,25 +2414,25 @@
     },
     {
       "title": "Central Banks End 2026 Treading Carefully as 2027 Risks Stack Up",
-      "source": "Bloomberg",
+      "source": "Bloomberg.com",
       "category": "CENTRAL BANKS",
-      "currency": "EUR",
+      "currency": "USD",
       "dir": "BULLISH",
       "impact": "MEDIUM",
       "publishedAt": "2026-12-18T12:43:13Z",
       "currencyImpacts": [
         {
-          "code": "EUR",
+          "code": "USD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Central Banks End 2026 Treading Carefully as 2027 Risks Stack Up. Central Banks End 2026 Treading Carefully as 2027 Risks Stack Up Bloomberg From an institutional FX perspective, this central banks update shapes near-term pricing for EUR interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "summaryEn": "Central Banks End 2026 Treading Carefully as 2027 Risks Stack Up. Central Banks End 2026 Treading Carefully as 2027 Risks Stack Up Bloomberg.com From an institutional FX perspective, this central banks update shapes near-term pricing for USD interest rate differentials, real yields, and relative positioning against G8 peers.",
       "keyTakeaways": [
-        "Core Development (Bloomberg): Central Banks End 2026 Treading Carefully as 2027 Risks Stack Up. Markets are digesting how this shifts the macro narrative for EUR within the central banks theme.",
-        "Rates & Sovereign Yield Transmission: Repricing in EUR short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
-        "Institutional FX Bias (EUR • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
+        "Core Development (Bloomberg.com): Central Banks End 2026 Treading Carefully as 2027 Risks Stack Up. Markets are digesting how this shifts the macro narrative for USD within the central banks theme.",
+        "Rates & Sovereign Yield Transmission: Repricing in USD short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
+        "Institutional FX Bias (USD • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
       ],
-      "fullArticleText": "Central Banks End 2026 Treading Carefully as 2027 Risks Stack Up Bloomberg",
+      "fullArticleText": "Central Banks End 2026 Treading Carefully as 2027 Risks Stack Up Bloomberg.com",
       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNVWZaMkM3TzN6Z1lxRkh1MGdXSU5IQlZwTVh5djhPREcxdDZPd0pIX0R4RDN6S1pUeGx6N2dKcWFDU1ZxODlXQjl5aXlKUjRmOG1HN0dqYUhBT1RHa1FWLVRjT0Fxb3hDUmZFTGNDU3RkTFVnUnk1NWpTUW53TlNCaFh4ZGpIVldZSXhzclZ3Rm1KMExBMVY4ZElHUkhLWi1DZzNVRWdfUm41bDIwVXR2TG03bGVBQQ?oc=5"
     },
     {
@@ -2388,6 +2457,29 @@
       ],
       "fullArticleText": "The WSJ Dollar Index Rises 0.03% to 100.33 WSJ",
       "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPeUNIMVNBV0c2bkRPY0JJUnpqeWdUbXVES19RMTdNdDl5MDdpX0p6SFRmdkhhOUhlbDIxN1FVN2pGdlhIblRtd0Vnc3hHS210YzZqNkFqVWk0MEFBdFRNbWVYaHFKTjBPTkx1UjZvczFfSGgtbzJEX01qNUFxbzJGQy1PX1BWbW1IRTJVc0RhV0ROZklEQzJndGFlalNac1J0aHhVei1QcjAwRUpoV3JYN01rWHVBNkl4WVRlZjh6WFZ1c28?oc=5"
+    },
+    {
+      "title": "BoE's December decision 'a narrow hold, not a change of heart'",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "GBP",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "2026-12-18T11:27:00Z",
+      "currencyImpacts": [
+        {
+          "code": "GBP",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "BoE's December decision 'a narrow hold, not a change of heart'. BoE's December decision 'a narrow hold, not a change of heart' FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for GBP interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Core Development (FXStreet): BoE's December decision 'a narrow hold, not a change of heart'. Markets are digesting how this shifts the macro narrative for GBP within the central banks theme.",
+        "Rates & Sovereign Yield Transmission: Repricing in GBP short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
+        "Institutional FX Bias (GBP • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
+      ],
+      "fullArticleText": "BoE's December decision 'a narrow hold, not a change of heart' FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPcVNpLTBMM29BZHIzNGctYlhrdTZMM05QRGFlRy1EQmlxSXR3U202ZnR2OF9ud2otQUxtaWFyaHpMbmpUaEVDeVA2YmFvckZFUl8tRlRQZVlEVjZpN1JILUllSVNUUDRuRTM0Tms0Wng1N2dPaEVFc2dQeEg5R0xrb0JwQzBaU2l6MlE?oc=5"
     },
     {
       "title": "Wall St Week Ahead Inflation data headlines holiday-shortened week as investors hope for Santa rally",
@@ -2528,6 +2620,29 @@
       "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNaDFRLU11NzZ2cndQX3V2M2RWVGMwc2NzR05mWVpOdnc3bG9NbVU2NWQ2TmJLdUVydW9aZXdCWTBtdEo2eWRjVjV4MmwwSlVrOU9uYTY1QzVDeG94a2x0OUZyd1RYaUJQZURwbUZYdXZTVjQyMkRHQmoyaFFUSjBQMXoyMzgtQkJCczRfTUtQOHctU0p5Z2c0WklKeUtzejB0OExxR3FveTRrLTdkTEJOTmFlTGl1Tmc?oc=5"
     },
     {
+      "title": "U.S. Treasury Yields Little Changed, European Bond Yields Fall",
+      "source": "WSJ",
+      "category": "BONDS / YIELDS",
+      "currency": "USD",
+      "dir": "BEARISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-18T09:59:00Z",
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BEARISH"
+        }
+      ],
+      "summaryEn": "U.S. Treasury Yields Little Changed, European Bond Yields Fall. U.S. Treasury Yields Little Changed, European Bond Yields Fall WSJ From an institutional FX perspective, this bonds / yields update shapes near-term pricing for USD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Core Development (WSJ): U.S. Treasury Yields Little Changed, European Bond Yields Fall. Markets are digesting how this shifts the macro narrative for USD within the bonds / yields theme.",
+        "Rates & Sovereign Yield Transmission: Repricing in USD short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
+        "Institutional FX Bias (USD • BEARISH): With sentiment skewed bearish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
+      ],
+      "fullArticleText": "U.S. Treasury Yields Little Changed, European Bond Yields Fall WSJ",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOeXZyY1k5YnZLQkNYX0dsU0hkbTg4amlWQTFGbWtrSm1SeTlKbzF2T2FvNThHVFk1RVZOb045ZC16RFkxVGd4UmswaDcxQUZYdHliQUtQenRGYzU0SXQzX1dQN1phSUtwallSVHV2Y2NCQlplVlB5VVdHeTJ0ZUtwX0p0N3kteW5VRXMzS0gtZnZsanlqMV9rTllwMVBBeFNjVG1mRUY4VG9ucTA?oc=5"
+    },
+    {
       "title": "Euro: Limited scope for sustained gains against Sterling - OCBC",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
@@ -2621,7 +2736,7 @@
     },
     {
       "title": "BOJ Hikes Rate to Highest Since 1995, Signals More Coming",
-      "source": "Bloomberg.com",
+      "source": "Bloomberg",
       "category": "CENTRAL BANKS",
       "currency": "USD",
       "dir": "BULLISH",
@@ -2633,13 +2748,13 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "BOJ Hikes Rate to Highest Since 1995, Signals More Coming. BOJ Hikes Rate to Highest Since 1995, Signals More Coming Bloomberg.com From an institutional FX perspective, this central banks update shapes near-term pricing for USD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "summaryEn": "BOJ Hikes Rate to Highest Since 1995, Signals More Coming. BOJ Hikes Rate to Highest Since 1995, Signals More Coming Bloomberg From an institutional FX perspective, this central banks update shapes near-term pricing for USD interest rate differentials, real yields, and relative positioning against G8 peers.",
       "keyTakeaways": [
-        "Core Development (Bloomberg.com): BOJ Hikes Rate to Highest Since 1995, Signals More Coming. Markets are digesting how this shifts the macro narrative for USD within the central banks theme.",
+        "Core Development (Bloomberg): BOJ Hikes Rate to Highest Since 1995, Signals More Coming. Markets are digesting how this shifts the macro narrative for USD within the central banks theme.",
         "Rates & Sovereign Yield Transmission: Repricing in USD short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
         "Institutional FX Bias (USD • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
       ],
-      "fullArticleText": "BOJ Hikes Rate to Highest Since 1995, Signals More Coming Bloomberg.com",
+      "fullArticleText": "BOJ Hikes Rate to Highest Since 1995, Signals More Coming Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPSDd1MEducnAwdXZYVHRYQ2JQUkkwRE1ES1FOQjlMX0l5SlNwRTk1RThuM0NlQVdtSjJQdU5fR3k1YkdhSzNGNlV0OWpSNnBsQ0MwN1dJMmxvU3VxMFdUcjVVTFpSVklJdlRldERkTXoxUHRYRjB3R05QWWxUOW1kbU8zQ00yN3JJa3JFUGgzNXhPcm15MEhPdGJSdmFHZEl1RTF4RFUwNFJFQ0E?oc=5"
     },
     {
@@ -2664,6 +2779,29 @@
       ],
       "fullArticleText": "Japan yields retreat from highs, yen pares gains on BOJ's measured tone Reuters",
       "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQQU9BLWg5akctcnM2SmwwVURGTkZpWGNVZkJWOUVPZ2JxSmtGY0tyOGVvNFc5WDRKS2hvR0U1T3V5WHh6aElFUzJ0NGJZVDRhNHd5X2dMQUZoT2p0YmZzRU1Za3Y4NmNfdkZDUGFsV2hMSXE2Y212SmxQaU50OXZiTnpGM1FmT0cxT2RWeHJnM0VzdVJBOUIwcVJPMlFwOWJzQWJSQUxLaTZia3o5eVVta0ttZFJHNk5kNEd0blAxcjU?oc=5"
+    },
+    {
+      "title": "Eurozone Bond Yields Little Changed as Quiet Sessions Loom",
+      "source": "WSJ",
+      "category": "BONDS / YIELDS",
+      "currency": "USD",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-18T08:41:00Z",
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Eurozone Bond Yields Little Changed as Quiet Sessions Loom. Eurozone Bond Yields Little Changed as Quiet Sessions Loom WSJ From an institutional FX perspective, this bonds / yields update shapes near-term pricing for USD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Core Development (WSJ): Eurozone Bond Yields Little Changed as Quiet Sessions Loom. Markets are digesting how this shifts the macro narrative for USD within the bonds / yields theme.",
+        "Rates & Sovereign Yield Transmission: Repricing in USD short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
+        "Institutional FX Bias (USD • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
+      ],
+      "fullArticleText": "Eurozone Bond Yields Little Changed as Quiet Sessions Loom WSJ",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNZEhMTF80QkRockJzYjAzUXUxa29RR3RvTmtxWXlnei1TbkVEU0lkOHRPM3daQkNyR0pzcl9ncTVDektLelBpUk1Ceko0RFRFcTRsdmxHdnoxVU5xVjdPNGgzWW5SbkdNYk9ITU4wdzBQY2NJY2hlcTcteEdGZFF2SQ?oc=5"
     },
     {
       "title": "Euro: Rebounds against US Dollar as risk sentiment improves - Danske Bank",
@@ -2756,6 +2894,29 @@
       ],
       "fullArticleText": "Forex Today: Japanese Yen gathers strength after BoJ hike, US Dollar extends correction FXStreet",
       "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOOXpNTVEyNmV3bzJhY1NYX1pCZE84Smp1OWFPNjlRQm0tQnlDXzFITHpyMkFiM1dqU3llZ0p5ckJ5TmFyOU1KcERxaHVUTDFhY2pyQkdRUlU3Rmo0bEJzcDk3ZzU4b3R1R3JzNktaOS1TcWFxLTdYZXAzNVBxTnVIa0V3SEFxU2U0SnJKOW1wVW1XNnhNc1M2UWdoa01hY0t2NTRtX2tLSFhOZ2VjMDlQUTAzLTFERnZLdGcwMWprelNKYW9Ya2c0?oc=5"
+    },
+    {
+      "title": "Tech surge fades overnight, central banks split",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "GBP",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-18T07:08:17Z",
+      "currencyImpacts": [
+        {
+          "code": "GBP",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Tech surge fades overnight, central banks split. Tech surge fades overnight, central banks split FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for GBP interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Core Development (FXStreet): Tech surge fades overnight, central banks split. Markets are digesting how this shifts the macro narrative for GBP within the central banks theme.",
+        "Rates & Sovereign Yield Transmission: Repricing in GBP short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
+        "Institutional FX Bias (GBP • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
+      ],
+      "fullArticleText": "Tech surge fades overnight, central banks split FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOT1I1VmFwLU02TFl0VzR3R2JaTEU5WkhGcFVyMEJmZDJzbTFfdnZ5di01NW5VWVMxN1JjX2RiQks0ZHhjTTNTTHpuUXgwUFpRNkhld1MzSm40d292amw2ZUJkOUNNdWFraUFzZGUtVWhEcHZNQXFCaFpmd1M5cmtFMmpxM2dFbVYxMnd2MUdLWElQOHFLY0VJcA?oc=5"
     },
     {
       "title": "Ueda Speech: BoJ Governor discusses policy outlook after the expected interest rate hike",
@@ -3149,6 +3310,29 @@
       "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNLTVDR0lLN2VYZ29qbUlUMUVUek1SNHJxZWNRTDY5X0FSNG56TmtEQkZMeGZyNmtldDJORHQtWWNpOTlfNWJrSFg3OEw3ZlJfZy1yVEhxUm9mWmlqZnJYazA1ZFFEVHJtRnd3UHZHZ3Y2VTh6ZWpNcXNJeFBKVXRPV0o1MTk0bHh4TW9DTU54anRFaHA3dWpERzZodDllcnRxd3VxMzRDd3U4UTlrM0N6TDNkdW9PckdLRllIVG5QSk9NX3c?oc=5"
     },
     {
+      "title": "Pound loses its BoE rate hike by a single vote and rises anyway",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "GBP",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "2026-12-17T23:00:00Z",
+      "currencyImpacts": [
+        {
+          "code": "GBP",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Pound loses its BoE rate hike by a single vote and rises anyway. Pound loses its BoE rate hike by a single vote and rises anyway FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for GBP interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Core Development (FXStreet): Pound loses its BoE rate hike by a single vote and rises anyway. Markets are digesting how this shifts the macro narrative for GBP within the central banks theme.",
+        "Rates & Sovereign Yield Transmission: Repricing in GBP short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
+        "Institutional FX Bias (GBP • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
+      ],
+      "fullArticleText": "Pound loses its BoE rate hike by a single vote and rises anyway FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQSW44ZDdfS3h0eE9vVWVyVng2bWJrRlVlcWIwQldLNl9odXp0bG5XeTZHaDdIMEI4ZnRSazUtb21lNHY5clphNEk4RDlEYzFmcXNuS0tuZk1ZRmNFSlhhT19vWEl5WGNBTDRuNk1sNHVhd3RYRDQxNHVRazE4Rndzc3lnY1RyOWk0RW9FNkc3V0tfU3JaUTVvSy1CX1g4c1pZa3N2Umk3ejN4QQ?oc=5"
+    },
+    {
       "title": "ECB raises its inflation forecast more than its rates, and Euro gains",
       "source": "FXStreet",
       "category": "INFLATION",
@@ -3244,21 +3428,21 @@
       "title": "Bank of England: Final rate hike expected in February - Rabobank",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
-      "currency": "JPY",
+      "currency": "GBP",
       "dir": "BULLISH",
       "impact": "HIGH",
       "publishedAt": "2026-12-17T19:08:17Z",
       "currencyImpacts": [
         {
-          "code": "JPY",
+          "code": "GBP",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Bank of England: Final rate hike expected in February - Rabobank. Bank of England: Final rate hike expected in February - Rabobank FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for JPY interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "summaryEn": "Bank of England: Final rate hike expected in February - Rabobank. Bank of England: Final rate hike expected in February - Rabobank FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for GBP interest rate differentials, real yields, and relative positioning against G8 peers.",
       "keyTakeaways": [
-        "Core Development (FXStreet): Bank of England: Final rate hike expected in February - Rabobank. Markets are digesting how this shifts the macro narrative for JPY within the central banks theme.",
-        "Rates & Sovereign Yield Transmission: Repricing in JPY short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
-        "Institutional FX Bias (JPY • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
+        "Core Development (FXStreet): Bank of England: Final rate hike expected in February - Rabobank. Markets are digesting how this shifts the macro narrative for GBP within the central banks theme.",
+        "Rates & Sovereign Yield Transmission: Repricing in GBP short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
+        "Institutional FX Bias (GBP • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
       ],
       "fullArticleText": "Bank of England: Final rate hike expected in February - Rabobank FXStreet",
       "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQS2dMakRDZFpaell3VUtBTzVXZHNSY2oxTWhtN05wbWNfZzhQb1NWTjVkX3pGWjZsekdxMjhEeDFPYkVzRjNiZlNSQy1oSE5vcUQ4T1FyYnFYUmt6RFpYSk5Hc01CTGJsd0UzX1FVaWp4N1FNclhIMjMzajhDU0Qxc0lFak9PWDgzV1k2dE81NndxdmhHOWdjaExVMWNTdVRhcUN1WGJRYw?oc=5"
@@ -3354,6 +3538,29 @@
       ],
       "fullArticleText": "Traders brace for more rate hikes as ECB and BoE flag inflation risks Reuters",
       "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxONlYxLWpEMllWb3diNHVxTFJFdGFMRkNkMEk1NzFBemxUbXNweWpnaDlFUkxqSWJwRTB2Sk93WGtldXlvRDY4VHhndU90Rk1jNzFtV2JBcGFrc1Y5bllycC1ZWGM5MU9BMWNQY09wdk84bzJIQjRMOThlOHVydkhad2I4ZU1DbW80czdQNEh4Tl81amtyeU12dDg4R2t3dUlGVEdUMVdWTTludHc?oc=5"
+    },
+    {
+      "title": "UK businesses still face squeeze on margins, BoE's Bailey says",
+      "source": "Reuters",
+      "category": "CENTRAL BANKS",
+      "currency": "EUR",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "2026-12-17T17:07:35Z",
+      "currencyImpacts": [
+        {
+          "code": "EUR",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "UK businesses still face squeeze on margins, BoE's Bailey says. UK businesses still face squeeze on margins, BoE's Bailey says Reuters From an institutional FX perspective, this central banks update shapes near-term pricing for EUR interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Core Development (Reuters): UK businesses still face squeeze on margins, BoE's Bailey says. Markets are digesting how this shifts the macro narrative for EUR within the central banks theme.",
+        "Rates & Sovereign Yield Transmission: Repricing in EUR short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
+        "Institutional FX Bias (EUR • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
+      ],
+      "fullArticleText": "UK businesses still face squeeze on margins, BoE's Bailey says Reuters",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNTnFZSUk3UnJLTGx1YndnaWJjczZZaEVyNkdpRUN6aUtVbDhCZXZJRXlUNmswQkFfMXlWdDEtOVk4VVR4Q1E2WXMtZ0NTYlFsVEw3Mks3d24ycjVpOXZ2Q01KUkU3M3VBVEQyUXhLcFVuQmdhRlduYzdzTHVBb3Z1cUphRDVKRWR4U1R6cHlmcTMyTDdiaUkwRU9QNGZiSUZaZGlpcA?oc=5"
     },
     {
       "title": "Australian Dollar: What RBA cuts and Fed hikes in 2027 could mean for the Aussie",
@@ -3931,6 +4138,29 @@
       "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQZ2Y1RXEyYVFkNmZWRlpCSjdGRGszNHVNNGJoWi1Delh3LWxNUjliVmt6YW9SaS1JNFljUnZqcUNGSWhlUEs3ZFg2NkpGVmNPMkM5UXl2SVE3QWNPY0NlREU2aW5tYU9BODRHZzFHV2kwUUhVUUYtM2RGRkloamFNSjA0ckUwdDc1dnNNRnRXVVVhb1lOV1pEZFpIbTFNY3pYZXZxdG4yYXZwRU1VdGF1ZVF3?oc=5"
     },
     {
+      "title": "The buyers return, chips explode, MU reports after the bell",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "GBP",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-17T12:35:22Z",
+      "currencyImpacts": [
+        {
+          "code": "GBP",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "The buyers return, chips explode, MU reports after the bell. The buyers return, chips explode, MU reports after the bell FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for GBP interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Core Development (FXStreet): The buyers return, chips explode, MU reports after the bell. Markets are digesting how this shifts the macro narrative for GBP within the central banks theme.",
+        "Rates & Sovereign Yield Transmission: Repricing in GBP short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
+        "Institutional FX Bias (GBP • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
+      ],
+      "fullArticleText": "The buyers return, chips explode, MU reports after the bell FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOQzhIR21ZNUR0ZjNmRGJFWHEyMTRqRUtmTXl6ajZKV0R0b3gwaklqNFVCaWh5MFJkaWd4Q2RxbmpLMUVrOUdvZ3RQSXBuUU1OYURiamRXWElUclpqeTlfX0NDdVBGVHpTaWozeFJjRjFtUzhqeDBHYzNnQWFBQVpLdExhU19MTFlFZkZEQl90TkJWZUl3R3ZobnRHa3ktM09lVWVQVVF5Zw?oc=5"
+    },
+    {
       "title": "Euro climbs against British Pound after surprise BoE hold, ECB decision looms",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
@@ -4003,21 +4233,21 @@
       "title": "Breaking: Bank of England holds interest rate unchanged at 4% vs. 4.25% expected",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
-      "currency": "AUD",
+      "currency": "GBP",
       "dir": "BULLISH",
       "impact": "HIGH",
       "publishedAt": "2026-12-17T12:07:42Z",
       "currencyImpacts": [
         {
-          "code": "AUD",
+          "code": "GBP",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Breaking: Bank of England holds interest rate unchanged at 4% vs. 4.25% expected. Breaking: Bank of England holds interest rate unchanged at 4% vs. 4.25% expected FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for AUD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "summaryEn": "Breaking: Bank of England holds interest rate unchanged at 4% vs. 4.25% expected. Breaking: Bank of England holds interest rate unchanged at 4% vs. 4.25% expected FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for GBP interest rate differentials, real yields, and relative positioning against G8 peers.",
       "keyTakeaways": [
-        "Core Development (FXStreet): Breaking: Bank of England holds interest rate unchanged at 4% vs. 4.25% expected. Markets are digesting how this shifts the macro narrative for AUD within the central banks theme.",
-        "Rates & Sovereign Yield Transmission: Repricing in AUD short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
-        "Institutional FX Bias (AUD • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
+        "Core Development (FXStreet): Breaking: Bank of England holds interest rate unchanged at 4% vs. 4.25% expected. Markets are digesting how this shifts the macro narrative for GBP within the central banks theme.",
+        "Rates & Sovereign Yield Transmission: Repricing in GBP short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
+        "Institutional FX Bias (GBP • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
       ],
       "fullArticleText": "Breaking: Bank of England holds interest rate unchanged at 4% vs. 4.25% expected FXStreet",
       "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNU3dFT3J1cGhnajBaUU1uU3BJOHc2RjBHYkhCZElQVlhRckpmZE95bHZNX1dhMU5oUWZpOE56azZqQkFmczdiVlg0UzVwMVlCOXIzaXJKS1ZPRVNnVDJuWk82Q0doVE1Ld2QyZ1g0N0VITEYzR1g0SmtvbnBpYUpZUEg5YXVJRUdSWFBYQ214N2RJSGJBTzlNYVlWMW0zY0RySndhOC1lZFREYjVZMkNYN2pWZnlMbHM?oc=5"
@@ -4481,6 +4711,29 @@
       ],
       "fullArticleText": "Forex Today: Investors gear up for ECB and BoE interest rate decisions FXStreet",
       "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPWThzY2Z3U253dVZEYVVmeXRJMXUtR0dTZW5SZlZuYWdjdngtOEEzRjUtcWpKUFFNdkZxeVhSdzhfRzY3VXJrZkpwbzAzZlhhUEhyWHNCQzlYLXVzYlBHQTBlS2xyTjJLaXk3djM1VkN1LUxNeEhhNUktY1RSM05TSWNYRnkyLTM2X2VweGE3VjJPdHN1VWJsUU5OZmlERkxSWk5Iaks0RHFTV091cTJmdU93?oc=5"
+    },
+    {
+      "title": "Santa rally in doubt, BoE and ECB take centre stage",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "GBP",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "2026-12-17T07:12:06Z",
+      "currencyImpacts": [
+        {
+          "code": "GBP",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Santa rally in doubt, BoE and ECB take centre stage. Santa rally in doubt, BoE and ECB take centre stage FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for GBP interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Core Development (FXStreet): Santa rally in doubt, BoE and ECB take centre stage. Markets are digesting how this shifts the macro narrative for GBP within the central banks theme.",
+        "Rates & Sovereign Yield Transmission: Repricing in GBP short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
+        "Institutional FX Bias (GBP • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
+      ],
+      "fullArticleText": "Santa rally in doubt, BoE and ECB take centre stage FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOR2h0Q0VZLUFvN2hEazRVdjUzaWprMTVLN1pENktDUDQxZ0xDbFJuUEdpY1BHVnlYZGVoZ3JnVDVwUklUdFZTd081enpzOWF2cEhzRzRFaUpwZ0Z5amwwNUJIVUpMdHN5XzVtNkU5MkgtZ1BwNHdQb3VMR0NtZmJKUW55NVhUZnNfM25GZFNObnZSTmJaT0JOamp2ekVkQQ?oc=5"
     },
     {
       "title": "USD/JPY Price Forecast: Upside bias persists as 20-day EMA slopes higher, BoJ in focus",
@@ -5012,6 +5265,29 @@
       "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQZXJ5cHRTY0ZyTTlEc1FIV283a0RsSzlZaEQ5VUkydnFPRngxaFJIbG13UkZRWmtzQWtoalZlMjN4UjJKcm92R2R4aEtJSVRVVi16LUZGRUt5UktFMVBzQW5fb1ljVklIODNMd3o3UlFlc2VLVWJKUm1kUldQYTJXUHc4endmeFFic0ZMUld5eEp0bVd6SGp6NTEtTW5HVS05anctZzAxdmtqNU9fZnpMZW5RNmZjakZZVlE?oc=5"
     },
     {
+      "title": "WTI holds ground near $78.50 amid Gulf tanker attacks, surprise US draw",
+      "source": "FXStreet",
+      "category": "COMMODITIES",
+      "currency": "JPY",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-17T01:09:56Z",
+      "currencyImpacts": [
+        {
+          "code": "JPY",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "WTI holds ground near $78.50 amid Gulf tanker attacks, surprise US draw. WTI holds ground near $78.50 amid Gulf tanker attacks, surprise US draw FXStreet From an institutional FX perspective, this commodities update shapes near-term pricing for JPY interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Core Development (FXStreet): WTI holds ground near $78.50 amid Gulf tanker attacks, surprise US draw. Markets are digesting how this shifts the macro narrative for JPY within the commodities theme.",
+        "Rates & Sovereign Yield Transmission: Repricing in JPY short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
+        "Institutional FX Bias (JPY • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
+      ],
+      "fullArticleText": "WTI holds ground near $78.50 amid Gulf tanker attacks, surprise US draw FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPN1RsbElJMFFvZHVuTGlncm9uUXM5dUxPYk5FYVZjcVFwd2swMnRZbnJQeFhRZi1Qazc1ajRMNFNpLV96UDFUd2VST0NMMC1yaFVUSzJveXVjWmRNLTFtVXlzaUcyeGFoRVZ6Q1p3RkN0MHhJeWlOR3F4MVhheHNsTkFVU1dFY3RzRjAxTC1sbEVYSHZKQmQ4TXE5OGx2djh0ODRkYllablpXc2lYR0tGLQ?oc=5"
+    },
+    {
       "title": "Australian Dollar moves away from June 2025 lows after jobs data; lacks follow-through",
       "source": "FXStreet",
       "category": "LABOR",
@@ -5038,21 +5314,21 @@
       "title": "New Zealand Dollar falls to 17-year low near 0.5300 after weaker GDP data",
       "source": "FXStreet",
       "category": "GROWTH",
-      "currency": "AUD",
+      "currency": "NZD",
       "dir": "BEARISH",
       "impact": "HIGH",
       "publishedAt": "2026-12-16T23:50:17Z",
       "currencyImpacts": [
         {
-          "code": "AUD",
+          "code": "NZD",
           "dir": "BEARISH"
         }
       ],
-      "summaryEn": "New Zealand Dollar falls to 17-year low near 0.5300 after weaker GDP data. New Zealand Dollar falls to 17-year low near 0.5300 after weaker GDP data FXStreet From an institutional FX perspective, this growth update shapes near-term pricing for AUD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "summaryEn": "New Zealand Dollar falls to 17-year low near 0.5300 after weaker GDP data. New Zealand Dollar falls to 17-year low near 0.5300 after weaker GDP data FXStreet From an institutional FX perspective, this growth update shapes near-term pricing for NZD interest rate differentials, real yields, and relative positioning against G8 peers.",
       "keyTakeaways": [
-        "Core Development (FXStreet): New Zealand Dollar falls to 17-year low near 0.5300 after weaker GDP data. Markets are digesting how this shifts the macro narrative for AUD within the growth theme.",
-        "Rates & Sovereign Yield Transmission: Repricing in AUD short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
-        "Institutional FX Bias (AUD • BEARISH): With sentiment skewed bearish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
+        "Core Development (FXStreet): New Zealand Dollar falls to 17-year low near 0.5300 after weaker GDP data. Markets are digesting how this shifts the macro narrative for NZD within the growth theme.",
+        "Rates & Sovereign Yield Transmission: Repricing in NZD short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
+        "Institutional FX Bias (NZD • BEARISH): With sentiment skewed bearish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
       ],
       "fullArticleText": "New Zealand Dollar falls to 17-year low near 0.5300 after weaker GDP data FXStreet",
       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNYUV1dEl1NW9vLVloOFMyZVU5NHpXVFpvYUU1a3RYVEJ3ZHRhNExrd0tqVVdWdGFlQ0Z2bTBBRGxpRzNPOUJQT28wUDdaVF9KeFhsYWNrUXlTZTRtLUxLRDRucjZxbTVmMXVQN1M1dGUzLV9aeUc0NGM3TVNLNDJFODJ3eDhoOEs1ZjdzSUI2RWNzdDJlOXdRYUozYUV6d2s4QmtweUF1QUZsYUI5dzVsZm1DOHQ3QQ?oc=5"
@@ -6372,21 +6648,21 @@
       "title": "PMIs disappoint",
       "source": "FXStreet",
       "category": "GROWTH",
-      "currency": "NZD",
+      "currency": "GBP",
       "dir": "BULLISH",
       "impact": "MEDIUM",
       "publishedAt": "2026-12-16T10:36:08Z",
       "currencyImpacts": [
         {
-          "code": "NZD",
+          "code": "GBP",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "PMIs disappoint. PMIs disappoint FXStreet From an institutional FX perspective, this growth update shapes near-term pricing for NZD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "summaryEn": "PMIs disappoint. PMIs disappoint FXStreet From an institutional FX perspective, this growth update shapes near-term pricing for GBP interest rate differentials, real yields, and relative positioning against G8 peers.",
       "keyTakeaways": [
-        "Core Development (FXStreet): PMIs disappoint. Markets are digesting how this shifts the macro narrative for NZD within the growth theme.",
-        "Rates & Sovereign Yield Transmission: Repricing in NZD short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
-        "Institutional FX Bias (NZD • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
+        "Core Development (FXStreet): PMIs disappoint. Markets are digesting how this shifts the macro narrative for GBP within the growth theme.",
+        "Rates & Sovereign Yield Transmission: Repricing in GBP short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
+        "Institutional FX Bias (GBP • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
       ],
       "fullArticleText": "PMIs disappoint FXStreet",
       "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE85VEZxWjhUMzJTcm82UnhnelNad1lGNmxXNVVvNkdJaWlrYnJQcGZVeVVvV1ZUZGU5MTlSRXlZQ2kwMG5LblNreFlMdGdwQl92c09pX1BVcUE1Rl9FQlJwcGxOUk8tNkJOTlEwMUJJMA?oc=5"
@@ -6528,6 +6804,29 @@
       ],
       "fullArticleText": "Bank Indonesia Tightens Again as Fed Rates, Dollar Pressure Rupiah WSJ",
       "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPendXdmpEN3NveTdrUkh0ZlFlZTlIa0hybms3aFZSbzVfMjFsN3RkMkwzckZ2QnNUYkpFaHI2bXMxaE5QMC1lUWE1QXFCVTFaeUQtTzRfREpzajliaWV5Y0dwN012eDgzNGhIWmpLUHI1bU1ITXM4ekduM1h6UkRFaHlrSjRpT0IyUGhNR1RxdUcxQ0V3MnFnbmdmRFJUYVd0cVdxazVJRTZQaUR6ekNnOEZTc1Z3RWRIbmc?oc=5"
+    },
+    {
+      "title": "BoE rate decision remains 'on a knife-edge' as wage growth eases and unemployment rises",
+      "source": "FXStreet",
+      "category": "LABOR",
+      "currency": "GBP",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "2026-12-16T09:40:00Z",
+      "currencyImpacts": [
+        {
+          "code": "GBP",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "BoE rate decision remains 'on a knife-edge' as wage growth eases and unemployment rises. BoE rate decision remains 'on a knife-edge' as wage growth eases and unemployment rises FXStreet From an institutional FX perspective, this labor update shapes near-term pricing for GBP interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Core Development (FXStreet): BoE rate decision remains 'on a knife-edge' as wage growth eases and unemployment rises. Markets are digesting how this shifts the macro narrative for GBP within the labor theme.",
+        "Rates & Sovereign Yield Transmission: Repricing in GBP short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
+        "Institutional FX Bias (GBP • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
+      ],
+      "fullArticleText": "BoE rate decision remains 'on a knife-edge' as wage growth eases and unemployment rises FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOSkRoY0paSVp0aC0tNEoxXzBiY1JmN2txTjNEdjdmMVJyZ1JaaHNpOVk2T3NmYmJEbllvRlhqc0VmbnlwMF9iRUtwQ1RkTmV6RU1Xem16WkxyNEdXWkU0ZDRtOG5vYU5FWUcxb2FzZnFsU1Uxc0tOM2hGWTVDQ3dKXzltd1JwcU9BVVNMVW9JVmZ6cHlHYjZXUkgzRzgyZFlBbHhQNlpyYmJLaDlBTWVrczlqcmtwWnB2Z1hGaVJRdUJTamVod1JKcGRSZW8?oc=5"
     },
     {
       "title": "ECB hiking cycle 'is complete', with second-round inflation effects largely absent",
@@ -7797,7 +8096,7 @@
     {
       "title": "Short-Term Treasuries Advance as S&P 500 Slide Spurs Haven Bids",
       "source": "Bloomberg",
-      "category": "CENTRAL BANKS",
+      "category": "BONDS / YIELDS",
       "currency": "USD",
       "dir": "BULLISH",
       "impact": "MEDIUM",
@@ -7808,9 +8107,9 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Short-Term Treasuries Advance as S&P 500 Slide Spurs Haven Bids. Short-Term Treasuries Advance as S&P 500 Slide Spurs Haven Bids Bloomberg From an institutional FX perspective, this central banks update shapes near-term pricing for USD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "summaryEn": "Short-Term Treasuries Advance as S&P 500 Slide Spurs Haven Bids. Short-Term Treasuries Advance as S&P 500 Slide Spurs Haven Bids Bloomberg From an institutional FX perspective, this bonds / yields update shapes near-term pricing for USD interest rate differentials, real yields, and relative positioning against G8 peers.",
       "keyTakeaways": [
-        "Core Development (Bloomberg): Short-Term Treasuries Advance as S&P 500 Slide Spurs Haven Bids. Markets are digesting how this shifts the macro narrative for USD within the central banks theme.",
+        "Core Development (Bloomberg): Short-Term Treasuries Advance as S&P 500 Slide Spurs Haven Bids. Markets are digesting how this shifts the macro narrative for USD within the bonds / yields theme.",
         "Rates & Sovereign Yield Transmission: Repricing in USD short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
         "Institutional FX Bias (USD • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
       ],
@@ -8324,6 +8623,29 @@
       "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOdS1SVmZxUGxOTmd4LXhtVFF2eUpNOWtZUlpqbU9CRlh4emtLdEpLZFB6NUFjcTZGQm9NTGIyXzlZRU1FUjVUN2JpTXNydUJEZlMwWk91R0lkLTR4T0pKYThRS2JWdndSOWRqUTBtejlzQTFfaC1hdWNkREhzcDU3UEFyelkwLTdUSEk2NGlUUWhXZjFucnpmTDZVWVROTHJGVVE?oc=5"
     },
     {
+      "title": "If you own Silver, watch what is leaving New York's vaults",
+      "source": "FXStreet",
+      "category": "COMMODITIES",
+      "currency": "JPY",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-15T12:31:43Z",
+      "currencyImpacts": [
+        {
+          "code": "JPY",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "If you own Silver, watch what is leaving New York's vaults. If you own Silver, watch what is leaving New York's vaults FXStreet From an institutional FX perspective, this commodities update shapes near-term pricing for JPY interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Core Development (FXStreet): If you own Silver, watch what is leaving New York's vaults. Markets are digesting how this shifts the macro narrative for JPY within the commodities theme.",
+        "Rates & Sovereign Yield Transmission: Repricing in JPY short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
+        "Institutional FX Bias (JPY • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
+      ],
+      "fullArticleText": "If you own Silver, watch what is leaving New York's vaults FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNc2VTTkkxbDlfQ3NFSTB6Z1BZNk1RSzNBeGtadE1saG1IUVNuNDFGS2tMV3locFNfNzhqM1MyeTRhMU5VQV9QYndkQWJVSzAzYXJhLXBhVHVpbFJqcTMtanc2RmdlZV83bHRnWDl5VUQzTkZHanNucGJ2cHhnQnZLVElGZWF0TE1jbkZXS3MyOUNfYmJ6S2xNbWZRRjdSYXhPWmZ5bElB?oc=5"
+    },
+    {
       "title": "Federal Reserve independence triumphs over Donald Trump",
       "source": "Financial Times",
       "category": "CENTRAL BANKS",
@@ -8396,21 +8718,21 @@
       "title": "Euro extends gains against Pound Sterling as UK wage growth cools",
       "source": "FXStreet",
       "category": "LABOR",
-      "currency": "EUR",
+      "currency": "CHF",
       "dir": "BULLISH",
       "impact": "MEDIUM",
       "publishedAt": "2026-12-15T12:04:00Z",
       "currencyImpacts": [
         {
-          "code": "EUR",
+          "code": "CHF",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Euro extends gains against Pound Sterling as UK wage growth cools. Euro extends gains against Pound Sterling as UK wage growth cools FXStreet From an institutional FX perspective, this labor update shapes near-term pricing for EUR interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "summaryEn": "Euro extends gains against Pound Sterling as UK wage growth cools. Euro extends gains against Pound Sterling as UK wage growth cools FXStreet From an institutional FX perspective, this labor update shapes near-term pricing for CHF interest rate differentials, real yields, and relative positioning against G8 peers.",
       "keyTakeaways": [
-        "Core Development (FXStreet): Euro extends gains against Pound Sterling as UK wage growth cools. Markets are digesting how this shifts the macro narrative for EUR within the labor theme.",
-        "Rates & Sovereign Yield Transmission: Repricing in EUR short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
-        "Institutional FX Bias (EUR • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
+        "Core Development (FXStreet): Euro extends gains against Pound Sterling as UK wage growth cools. Markets are digesting how this shifts the macro narrative for CHF within the labor theme.",
+        "Rates & Sovereign Yield Transmission: Repricing in CHF short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
+        "Institutional FX Bias (CHF • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
       ],
       "fullArticleText": "Euro extends gains against Pound Sterling as UK wage growth cools FXStreet",
       "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNWmlHdkI4T0RjYnRfcDJzdEZCUklwenRHOHN4dVNDV0U2bktVRHBQT1M0dGV1YzIzcW1JZGFVRlJweHVianFoeGhrVFVzSnF3OHk3MmlUb2RzbFRtbUd5dXNUSjVadmxERmZHMGtDbWRnMElZdC1PU3ZxNlZoVG53MlNveHAyb1JwVHdRT3ZmbG45TE85dHBlUkpOVUF0MlJEeDNkVTNFMEM5QUY4?oc=5"
@@ -8575,6 +8897,29 @@
       ],
       "fullArticleText": "Japanese Yen: Downside risks persist against US Dollar - UOB FXStreet",
       "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPZ2x0M3l5S19zdlZYNlhNTVpVb3BfcWtYYUFIWGdfWjJqeU9KV2pWX1JTRE5IR3JjTTU0QS16WGo3OWJWT2tMX1hsaFlGb3VnSHRLM0ktZjlVUmQ1aWwzUG9FZFoyQXNNTGxNaTZSbVZVM0d1QWtUZzVnWFhNdHEzdVJ1LXkzOW5mSGwwS0x3b2dKaklabWVva2FpR19wcU1wWXc?oc=5"
+    },
+    {
+      "title": "BoE faces 'one of its hardest calls in years'",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "GBP",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "2026-12-15T09:36:39Z",
+      "currencyImpacts": [
+        {
+          "code": "GBP",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "BoE faces 'one of its hardest calls in years'. BoE faces 'one of its hardest calls in years' FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for GBP interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Core Development (FXStreet): BoE faces 'one of its hardest calls in years'. Markets are digesting how this shifts the macro narrative for GBP within the central banks theme.",
+        "Rates & Sovereign Yield Transmission: Repricing in GBP short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
+        "Institutional FX Bias (GBP • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
+      ],
+      "fullArticleText": "BoE faces 'one of its hardest calls in years' FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPS0w3eEJEbHF5RlBVbExKbGN3YWxseVBaeUt3RTdySF9VM2J0NTNLQzY3OEYtUThFcm9GS0lacW5pWVZmY3M3Z3Y3RkFzbUlhV2p1dWVIQ3lBUnU4U3l6S2xneEd1X3V1blJ3cjB2LXNnSHMtbUpGSGR2VUFCTmJRX1pDWDFJRGpRaHBTVTBjbkdfWVBL?oc=5"
     },
     {
       "title": "Silver price today: rises on December 15",
@@ -9472,29 +9817,6 @@
       ],
       "fullArticleText": "The Japanese Yen is at a five-month low and Tokyo has noticed FXStreet",
       "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNLTV4MFNkcll3aU9KTjVWZXE3R1NKdGc2ZXVlOUZFbkNCelRZN3NnZU5KRHdla0FtTE1yc0FWZDNoZUJyUUVfZW8zLUFZMTF6N2VBN1NKY2VUa1ZuN0Q5cE5oUzVyOVdBSmo1N05DTGtTQTd4aUpSNGZfVzBJWnBTZU5Rdm90UGNkQ1ZQaG9HUEUycVIxVWFwSTE2RW9HS25fRFBWSGlJSQ?oc=5"
-    },
-    {
-      "title": "Commodity price forecast 2027: Eight catalysts that could ignite the hard asset decade [Video]",
-      "source": "FXStreet",
-      "category": "COMMODITIES",
-      "currency": "JPY",
-      "dir": "BULLISH",
-      "impact": "MEDIUM",
-      "publishedAt": "2026-12-14T22:37:44Z",
-      "currencyImpacts": [
-        {
-          "code": "JPY",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Commodity price forecast 2027: Eight catalysts that could ignite the hard asset decade [Video]. Commodity price forecast 2027: Eight catalysts that could ignite the hard asset decade [Video] FXStreet From an institutional FX perspective, this commodities update shapes near-term pricing for JPY interest rate differentials, real yields, and relative positioning against G8 peers.",
-      "keyTakeaways": [
-        "Core Development (FXStreet): Commodity price forecast 2027: Eight catalysts that could ignite the hard asset decade [Video]. Markets are digesting how this shifts the macro narrative for JPY within the commodities theme.",
-        "Rates & Sovereign Yield Transmission: Repricing in JPY short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
-        "Institutional FX Bias (JPY • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
-      ],
-      "fullArticleText": "Commodity price forecast 2027: Eight catalysts that could ignite the hard asset decade [Video] FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNOUNGd0dGYWtmT2V3V3NrZUE4ZWRzaUVsRjJCMWJma080T3dPYzBVWk5hLVFIRG1PVzU4QmxjcW9XcHV5UkFUa1ItYl9rcFVvRTFJWHdrQ2FNdVRVVzU2OWNJQWJEaUx2Skh0dmNhbTBXTUNuYl85ZEJWcUtrODZ6WF82TFRyek40MDljZjdNOVF0TjVmaDhiQkdWWkJzeGhibWpnRk45WWotNE5vOTNXX1A1NkFpcFQ4YTY1RWxCdEplRmQ2RG50T2xvZS1IU3NlVndmbw?oc=5"
     },
     {
       "title": "The WSJ Dollar Index Rises 0.34% to 100.30",
@@ -10512,21 +10834,21 @@
       "title": "Gold seems vulnerable below $3,700 as USD sits near 21-month top on Fed bets, Iran risks",
       "source": "FXStreet",
       "category": "COMMODITIES",
-      "currency": "JPY",
+      "currency": "NZD",
       "dir": "BULLISH",
       "impact": "MEDIUM",
       "publishedAt": "2026-12-14T08:47:36Z",
       "currencyImpacts": [
         {
-          "code": "JPY",
+          "code": "NZD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Gold seems vulnerable below $3,700 as USD sits near 21-month top on Fed bets, Iran risks. Gold seems vulnerable below $3,700 as USD sits near 21-month top on Fed bets, Iran risks FXStreet From an institutional FX perspective, this commodities update shapes near-term pricing for JPY interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "summaryEn": "Gold seems vulnerable below $3,700 as USD sits near 21-month top on Fed bets, Iran risks. Gold seems vulnerable below $3,700 as USD sits near 21-month top on Fed bets, Iran risks FXStreet From an institutional FX perspective, this commodities update shapes near-term pricing for NZD interest rate differentials, real yields, and relative positioning against G8 peers.",
       "keyTakeaways": [
-        "Core Development (FXStreet): Gold seems vulnerable below $3,700 as USD sits near 21-month top on Fed bets, Iran risks. Markets are digesting how this shifts the macro narrative for JPY within the commodities theme.",
-        "Rates & Sovereign Yield Transmission: Repricing in JPY short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
-        "Institutional FX Bias (JPY • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
+        "Core Development (FXStreet): Gold seems vulnerable below $3,700 as USD sits near 21-month top on Fed bets, Iran risks. Markets are digesting how this shifts the macro narrative for NZD within the commodities theme.",
+        "Rates & Sovereign Yield Transmission: Repricing in NZD short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
+        "Institutional FX Bias (NZD • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
       ],
       "fullArticleText": "Gold seems vulnerable below $3,700 as USD sits near 21-month top on Fed bets, Iran risks FXStreet",
       "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPQW1OMjVFaGZIdllsNkZnd0EzZndqVWROYlFCbGlEV0dsN2FaMWhYRVVyc1VmZnVaVmkyUDV3YXNZZUlZdmpScGtwX0htSkt5OW9jOU1ZRnBIaFBUTDYwYnpTSmdqWk5zSVdXLU4wR283OVZPVzhjSzlIb29iMWlyYmhlTnJ3UjdxQ1JzMDJNcnZIWm1MODQxbnBUdTlydzl2WGFqSXpLWHNiOFdvU2FEN1ZIQ3dCbWQ4MUpEWWV1VFdudw?oc=5"
@@ -10719,21 +11041,21 @@
       "title": "NZD/USD Price Forecast: Downward-sloping 20-day EMA backs further downside",
       "source": "FXStreet",
       "category": "GEOPOLITICS",
-      "currency": "JPY",
+      "currency": "NZD",
       "dir": "BULLISH",
       "impact": "HIGH",
       "publishedAt": "2026-12-14T06:41:42Z",
       "currencyImpacts": [
         {
-          "code": "JPY",
+          "code": "NZD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "NZD/USD Price Forecast: Downward-sloping 20-day EMA backs further downside. NZD/USD Price Forecast: Downward-sloping 20-day EMA backs further downside FXStreet From an institutional FX perspective, this geopolitics update shapes near-term pricing for JPY interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "summaryEn": "NZD/USD Price Forecast: Downward-sloping 20-day EMA backs further downside. NZD/USD Price Forecast: Downward-sloping 20-day EMA backs further downside FXStreet From an institutional FX perspective, this geopolitics update shapes near-term pricing for NZD interest rate differentials, real yields, and relative positioning against G8 peers.",
       "keyTakeaways": [
-        "Core Development (FXStreet): NZD/USD Price Forecast: Downward-sloping 20-day EMA backs further downside. Markets are digesting how this shifts the macro narrative for JPY within the geopolitics theme.",
-        "Rates & Sovereign Yield Transmission: Repricing in JPY short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
-        "Institutional FX Bias (JPY • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
+        "Core Development (FXStreet): NZD/USD Price Forecast: Downward-sloping 20-day EMA backs further downside. Markets are digesting how this shifts the macro narrative for NZD within the geopolitics theme.",
+        "Rates & Sovereign Yield Transmission: Repricing in NZD short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
+        "Institutional FX Bias (NZD • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
       ],
       "fullArticleText": "NZD/USD Price Forecast: Downward-sloping 20-day EMA backs further downside FXStreet",
       "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOZnN1RVBYMG0xcFB0NExzQmZJcFpEVWo1Wld2dGN4eTJ5V19sNzNhWktoTE1aR0M4S2xYRVhnaEpHUlZ0YWZwVWNWQy13RG1zdlg4TUJOMUQzZm9zMS1aZ2hseDlER2ZkNS1aTHJXbWVRWFhLTDR4ZTRHcnNyZlN1TVJxVXJMd3BLZEFGNnpQVFB4alpULUllZVRzTmp5SDlLVXBYNnVJRFY0VmNhSDA3Ympnc0stLVk?oc=5"
@@ -11082,29 +11404,6 @@
       ],
       "fullArticleText": "Fed's Warsh may not be able to avoid the Cook case much longer CNBC",
       "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNdS01Y3ZvQWRWVjVXUlhwNmhDRU1lUTVmTWdMbFc5Q1JZT0dKRVV1ODZqcDlRSldTMHI0UUJXM1dvb1ZVNHVPaU13UzJuQ0VqVGJtcUczellsS1Z6ZjUySmtZdG80cVQ1VWJnelZhTF9icGlRT1V1QlJ6U1QzSlMtT0NqYnk0NVF5UUHSAY8BQVVfeXFMTnRCWXdQVDBLczI0c256dXVZeEtFU1E0a1JTOGxmZTQtVGh2emR6bmFEQU1ZSHZlLWxXVnFLS0RsZXFqbGFHQ1J2Q0p5M0ZoTVhqTklHUC05SzFraWJqZUlNVTdYeWU0dmljLVlTTkZIay1GUG9KT2RjQktyNEYxWEdmNDItVFNOSzZPUTdPVEE?oc=5"
-    },
-    {
-      "title": "National leaders head to Miami",
-      "source": "Financial Times",
-      "category": "CENTRAL BANKS",
-      "currency": "EUR",
-      "dir": "BULLISH",
-      "impact": "MEDIUM",
-      "publishedAt": "2026-12-13T18:15:08Z",
-      "currencyImpacts": [
-        {
-          "code": "EUR",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "National leaders head to Miami. National leaders head to Miami Financial Times From an institutional FX perspective, this central banks update shapes near-term pricing for EUR interest rate differentials, real yields, and relative positioning against G8 peers.",
-      "keyTakeaways": [
-        "Core Development (Financial Times): National leaders head to Miami. Markets are digesting how this shifts the macro narrative for EUR within the central banks theme.",
-        "Rates & Sovereign Yield Transmission: Repricing in EUR short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
-        "Institutional FX Bias (EUR • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
-      ],
-      "fullArticleText": "National leaders head to Miami Financial Times",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPQWt1Q3hNVjB4RW14ek5JTFIyS3BMSGxYTkd2dWFSelJaWHBYdHA5ZllHQXE4N0xva3VKa2wwdjBZZzAySG5VM2kycUJjOTYxZ0xlbXBEd3dvREpZWUI4WnZfN24waUh1MUoxeVVPNmF6anY1VEROYXBjLW1SMDhMTjZ1ZHg?oc=5"
     }
   ],
   "economicCalendar": {
