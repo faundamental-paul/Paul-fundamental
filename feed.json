@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-18T10:29:59Z",
-  "lastAiSearchAt": "2026-12-18T10:29:59Z",
+  "updatedAt": "2026-12-18T10:30:58Z",
+  "lastAiSearchAt": "2026-12-18T10:30:58Z",
   "crossAsset": {
     "regime": "RISK-OFF",
     "vix": 20.4,
@@ -131,7 +131,7 @@
   "profiles": {
     "USD": {
       "bank": "Federal Reserve (FOMC)",
-      "score": 93,
+      "score": 95,
       "bias": "BULLISH",
       "stance": "Hawkish Hold",
       "policy": 5.75,
@@ -145,7 +145,7 @@
       "scoreBreakdown": {
         "centralBankPolicy": 96,
         "yieldsAndCarry": 76,
-        "inflationDynamics": 91,
+        "inflationDynamics": 93,
         "laborAndMacroReleases": 85,
         "cftcInstitutionalFlows": 50,
         "reerAndRiskRegime": 68,
@@ -290,7 +290,7 @@
     },
     "EUR": {
       "bank": "European Central Bank (ECB)",
-      "score": 22,
+      "score": 28,
       "bias": "BEARISH",
       "stance": "Dovish Easing",
       "policy": 3.25,
@@ -302,9 +302,9 @@
       "reerDeviationPct": -0.5,
       "conviction": "Moderate Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 19,
+        "centralBankPolicy": 25,
         "yieldsAndCarry": 27,
-        "inflationDynamics": 20,
+        "inflationDynamics": 26,
         "laborAndMacroReleases": 30,
         "cftcInstitutionalFlows": 50,
         "reerAndRiskRegime": 26,
@@ -455,7 +455,7 @@
     },
     "GBP": {
       "bank": "Bank of England (BoE)",
-      "score": 62,
+      "score": 64,
       "bias": "BULLISH",
       "stance": "Gradual Cut",
       "policy": 4.0,
@@ -467,9 +467,9 @@
       "reerDeviationPct": 1.2,
       "conviction": "High Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 70,
+        "centralBankPolicy": 72,
         "yieldsAndCarry": 74,
-        "inflationDynamics": 60,
+        "inflationDynamics": 62,
         "laborAndMacroReleases": 35,
         "cftcInstitutionalFlows": 50,
         "reerAndRiskRegime": 50,
@@ -640,7 +640,7 @@
     },
     "JPY": {
       "bank": "Bank of Japan (BoJ)",
-      "score": 23,
+      "score": 29,
       "bias": "BEARISH",
       "stance": "Ultra-Gradual",
       "policy": 0.5,
@@ -652,9 +652,9 @@
       "reerDeviationPct": -11.4,
       "conviction": "Low Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 20,
+        "centralBankPolicy": 26,
         "yieldsAndCarry": 33,
-        "inflationDynamics": 21,
+        "inflationDynamics": 27,
         "laborAndMacroReleases": 40,
         "cftcInstitutionalFlows": 50,
         "reerAndRiskRegime": 44,
@@ -799,7 +799,7 @@
     },
     "CHF": {
       "bank": "Swiss National Bank (SNB)",
-      "score": 73,
+      "score": 77,
       "bias": "BULLISH",
       "stance": "Defensive Floor",
       "policy": 0.0,
@@ -811,9 +811,9 @@
       "reerDeviationPct": 1.8,
       "conviction": "Low Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 76,
+        "centralBankPolicy": 80,
         "yieldsAndCarry": 32,
-        "inflationDynamics": 71,
+        "inflationDynamics": 75,
         "laborAndMacroReleases": 35,
         "cftcInstitutionalFlows": 50,
         "reerAndRiskRegime": 68,
@@ -958,7 +958,7 @@
     },
     "AUD": {
       "bank": "Reserve Bank of Australia (RBA)",
-      "score": 46,
+      "score": 50,
       "bias": "NEUTRAL",
       "stance": "Cautious Hold",
       "policy": 4.6,
@@ -970,9 +970,9 @@
       "reerDeviationPct": -0.8,
       "conviction": "Moderate Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 48,
+        "centralBankPolicy": 52,
         "yieldsAndCarry": 70,
-        "inflationDynamics": 44,
+        "inflationDynamics": 48,
         "laborAndMacroReleases": 50,
         "cftcInstitutionalFlows": 50,
         "reerAndRiskRegime": 32,
@@ -1117,7 +1117,7 @@
     },
     "NZD": {
       "bank": "Reserve Bank of New Zealand (RBNZ)",
-      "score": 28,
+      "score": 35,
       "bias": "BEARISH",
       "stance": "Dovish Easing",
       "policy": 3.0,
@@ -1129,9 +1129,9 @@
       "reerDeviationPct": -3.5,
       "conviction": "Low Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 24,
+        "centralBankPolicy": 31,
         "yieldsAndCarry": 65,
-        "inflationDynamics": 26,
+        "inflationDynamics": 33,
         "laborAndMacroReleases": 40,
         "cftcInstitutionalFlows": 50,
         "reerAndRiskRegime": 32,
@@ -1214,7 +1214,7 @@
     },
     "CAD": {
       "bank": "Bank of Canada (BoC)",
-      "score": 54,
+      "score": 57,
       "bias": "NEUTRAL",
       "stance": "Neutral Hold",
       "policy": 4.25,
@@ -1226,9 +1226,9 @@
       "reerDeviationPct": -3.2,
       "conviction": "Moderate Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 58,
+        "centralBankPolicy": 61,
         "yieldsAndCarry": 77,
-        "inflationDynamics": 52,
+        "inflationDynamics": 55,
         "laborAndMacroReleases": 40,
         "cftcInstitutionalFlows": 50,
         "reerAndRiskRegime": 62,
@@ -2020,6 +2020,29 @@
       "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNWjRubkVIVkpoeE92T2NTWW9acnJXdmJqb1U5VWczMnRUNFg2WVBxaGgyNWxGZmdlS2VidUpqNE5LOV9pc0wxT1Y1QmJ0SWp6UV9GbGNEZkJGRU1YNW8wQVZicU1lcWpHVFBEWnNjbGdoQTV2X05pWkxZSk1wZVk5T29hVEZxcXA4ei1IWGgtc0pfWnFUdzBoaHF0eTNQYUQ5bUVZ?oc=5"
     },
     {
+      "title": "Gold on Track for Weekly Loss on Fed Rate-Hike Outlook",
+      "source": "WSJ",
+      "category": "CENTRAL BANKS",
+      "currency": "USD",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "2026-12-18T10:04:57Z",
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Gold on Track for Weekly Loss on Fed Rate-Hike Outlook. Gold on Track for Weekly Loss on Fed Rate-Hike Outlook WSJ Market participants are evaluating the implications for the USD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Headline Development (WSJ): Gold on Track for Weekly Loss on Fed Rate-Hike Outlook.",
+        "Policy & Yield Channel (USD): Directly influences market pricing for the USD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (USD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 USD crosses."
+      ],
+      "fullArticleText": "Gold on Track for Weekly Loss on Fed Rate-Hike Outlook WSJ",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOVXhhLUdwMXNEQmIzSkRmTmM4NmpnWjRqOW9ZV1N4Z0FPaTVSajZOendSblEyS1BCMjQwSzlySkxhbmw0Wjl2QnlCcDh2U1drb1VOZUJ4bkUtQmU3MlJrUi1CQjVqQW9lelpiTGxldGZKSVd6bEYxSkhXUVpfVUlkQUlqcXJCOVZScnU5VjZVbUtCTG9IZ201SzFqLVNwOEMxYkxfQmNQbU84WVVB?oc=5"
+    },
+    {
       "title": "EUR/USD and Dollar Index ripe for correction, USD/JPY pulls back [Video]",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
@@ -2110,29 +2133,6 @@
       ],
       "fullArticleText": "Gold heads for second weekly fall on hawkish Fed signals, dollar strength Reuters",
       "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQeUh4SGdqRjJuanZJczF1eUVYcllTbmRRdk9qREZDeTJOSWoxNWM2QlV1aHFpMHY4S2FaYmtnR2l3MEFxNWFiSnFPWElDdFJob29YWFlyQmZOZnhiOG9BOVRjVGNnX2g2ZktybnVZZ0NqaFpEaE1OcUUtWVdZeWhHaDc4R1JPTmdGeXlRNzlPYi1odzh6UlQwZ3k0cEpUazUwTTRR?oc=5"
-    },
-    {
-      "title": "US equities recover, while the USD retreats",
-      "source": "FXStreet",
-      "category": "CENTRAL BANKS",
-      "currency": "JPY",
-      "dir": "BULLISH",
-      "impact": "MEDIUM",
-      "publishedAt": "2026-12-18T09:48:41Z",
-      "currencyImpacts": [
-        {
-          "code": "JPY",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "US equities recover, while the USD retreats. US equities recover, while the USD retreats FXStreet Market participants are evaluating the implications for the JPY interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
-      "keyTakeaways": [
-        "Headline Development (FXStreet): US equities recover, while the USD retreats.",
-        "Policy & Yield Channel (JPY): Directly influences market pricing for the JPY central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (JPY • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 JPY crosses."
-      ],
-      "fullArticleText": "US equities recover, while the USD retreats FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOTXI4M1RiTWptaV9xMFZxdUxkYjhYZ0xncTNKN3hQRU9XY3R1b0l4MzM2SU5pTjhIaEhEMmV5ZjFJTE8xSXdsdlJwU3dlUjFNQmRmdUQ3b2ZIZmh3M1RkNDBBSmpHNk1XR0VSSWxZVVFyMng5aVphN0JHYk8yZTJYVEJ4NXdUdlJmanhoVlRLV3p6dG8?oc=5"
     },
     {
       "title": "Russia: Inflation pressures keep rate hike risk alive - Commerzbank",
@@ -2616,29 +2616,6 @@
       ],
       "fullArticleText": "Asia FX: Tech rebound offers support despite strong Dollar - MUFG FXStreet",
       "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQMzZDTEJ0NFhna0otOG0wZGtXNGU2bV9QYzcyOW5BendpS3liODJ1QVV2akp2NGEzVVRlUWxzZHBmLUNiaFMyY3kzdUFGX2FNTWo2aExpU19JRFZQTXFVTEhIRHc0VTZza2VFVWoxbU4xWTRoYXQyUUxlSjIzRU1BbG5uQ01yOWZ5bEo1VHBHYlI1dVlORmhJQkcydUpNczNtNU5BUW82RUc?oc=5"
-    },
-    {
-      "title": "Looking ahead to 2027",
-      "source": "FXStreet",
-      "category": "CENTRAL BANKS",
-      "currency": "JPY",
-      "dir": "BULLISH",
-      "impact": "MEDIUM",
-      "publishedAt": "2026-12-18T07:02:44Z",
-      "currencyImpacts": [
-        {
-          "code": "JPY",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Looking ahead to 2027. Looking ahead to 2027 FXStreet Market participants are evaluating the implications for the JPY interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
-      "keyTakeaways": [
-        "Headline Development (FXStreet): Looking ahead to 2027.",
-        "Policy & Yield Channel (JPY): Directly influences market pricing for the JPY central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (JPY • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 JPY crosses."
-      ],
-      "fullArticleText": "Looking ahead to 2027 FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBjRkx0V3hBUk95Mk9TS3FESFZ2SFhxQ3NzZVNRUmk5MVNTUWVxQjVlc3RWbkNSejZzYU8yc25tY21COG45NzFNZEtzUUZMSWN0cFZZTm5tTGQyZnZwWl9SajNURWZwdVBoVnQ5RXdkWUlJY05IY3BZ?oc=5"
     },
     {
       "title": "United Kingdom Retail Sales surprisingly rises 0.3% MoM in November",
@@ -3308,6 +3285,29 @@
       "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNdmtYa0QtYWFWZ2M0aUxCOVJ5TmNLY2xxR2tNcXlkbUFwLWcwZ2lnV3laOGl1NmtVUFNYM1kzbEZfN1Y2Q09ISEJJT1haQklIS0tKa3VmV2MyXzkyanVSRlM5LS16QnhPT1FMTDliN2hWR0JfYUNCZkdtLVMwVEVvNHI0V0RJbHFoQnFLaVJpbEx4OUZWOGh4RmkwRkdEUHROZFVRNWpLZ1E3SG5IZTVPVA?oc=5"
     },
     {
+      "title": "Aussie Dollar rallies off 18-month low on jobs data and US stocks",
+      "source": "FXStreet",
+      "category": "LABOR",
+      "currency": "JPY",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-17T22:29:19Z",
+      "currencyImpacts": [
+        {
+          "code": "JPY",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Aussie Dollar rallies off 18-month low on jobs data and US stocks. Aussie Dollar rallies off 18-month low on jobs data and US stocks FXStreet Market participants are evaluating the implications for the JPY interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Headline Development (FXStreet): Aussie Dollar rallies off 18-month low on jobs data and US stocks.",
+        "Policy & Yield Channel (JPY): Directly influences market pricing for the JPY central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (JPY • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 JPY crosses."
+      ],
+      "fullArticleText": "Aussie Dollar rallies off 18-month low on jobs data and US stocks FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNRWlFcDJfSGxDSFpCZGhUeE9pZGNyUjRTNTBNdU85YjJhbmxVajJzMHIzMkRaN2I0eThiajdMSXF6SlotQmFKR3dQRjM0NVVPd1pXOXJyMUQ2R29EaElJbG13QWpXVlFnQTl0WGFhU2RiY2s4Z2FoaXdiRGo4VjhmNG16dFRmUWROanJ1WDQwbnoxa2pVYVhjT2UweEFrYnFKbUNva3BTY1lUVkRy?oc=5"
+    },
+    {
       "title": "Trump 'disappointed so far' with Fed's Warsh, says rate cuts could help pay down debt",
       "source": "Reuters",
       "category": "GEOPOLITICS",
@@ -3352,29 +3352,6 @@
       ],
       "fullArticleText": "Japanese Yen climbs off a four-month low with a BoJ rate hike due FXStreet",
       "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQOTRxQWhXYjJWT1hQeEg3T0pLdFhrSjJ1OXpJWjlKM0RxQlNJNGFOSXp3Ylh2M2pjM2M5Z21yZnpkbzJxXzRPdVc1V3FZYm1uVGU1aHh3LXdyYWZNUmtXaUVDZ1NRX0t0V2JrSTRPYXBROEJ2bVY5YTZTemVVZEJYTm5qaW5FUlJYRzJNOVJZSGd3aXB3T2ViU3p0TzNSdXNsRl9SSENQd0ZtSjhT?oc=5"
-    },
-    {
-      "title": "Japan Yen Intervention: Trending News, Latest Updates, Analysis",
-      "source": "Bloomberg",
-      "category": "CENTRAL BANKS",
-      "currency": "JPY",
-      "dir": "BULLISH",
-      "impact": "MEDIUM",
-      "publishedAt": "2026-12-17T22:07:55Z",
-      "currencyImpacts": [
-        {
-          "code": "JPY",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Japan Yen Intervention: Trending News, Latest Updates, Analysis. Japan Yen Intervention: Trending News, Latest Updates, Analysis Bloomberg Market participants are evaluating the implications for the JPY interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
-      "keyTakeaways": [
-        "Headline Development (Bloomberg): Japan Yen Intervention: Trending News, Latest Updates, Analysis.",
-        "Policy & Yield Channel (JPY): Directly influences market pricing for the JPY central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (JPY • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 JPY crosses."
-      ],
-      "fullArticleText": "Japan Yen Intervention: Trending News, Latest Updates, Analysis Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9JcFNIS2sxSHY5cnBIVVZoVXQ3NUVoVVliRU4wZlJJcUViWDVNVzJwSUxlcGxFUDdjUGtFR1d4MG8wdWRNcnBKcUl6d2V5V3BqNFBOZnV0MFF1LTUydWswZw?oc=5"
     },
     {
       "title": "Kiwi holds its rebound as New Zealand's annual trade deficit widens",
@@ -3467,6 +3444,29 @@
       ],
       "fullArticleText": "Iran using Gold to keep its economy afloat FXStreet",
       "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNMllSS0dmR0otUXFVWVVPTkxTYXRjd25ncGNpZUZMYW1RWHV0TFMtdEUyNmxEWUVaa284Y1lzNnRWTlhZU1R6Qmlia2k2WlhjclBhVXc0dUsxdEdfZWRFdmdQYWl5UXBJQmxvMVI1TEpDekd1LUlXTWlHZzYzQmMwSU5uaFlJeGxQVnQ4cDNLWjU1Zms?oc=5"
+    },
+    {
+      "title": "Japan Yen Intervention: Trending News, Latest Updates, Analysis",
+      "source": "Bloomberg",
+      "category": "CENTRAL BANKS",
+      "currency": "JPY",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-17T21:07:49Z",
+      "currencyImpacts": [
+        {
+          "code": "JPY",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Japan Yen Intervention: Trending News, Latest Updates, Analysis. Japan Yen Intervention: Trending News, Latest Updates, Analysis Bloomberg Market participants are evaluating the implications for the JPY interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Headline Development (Bloomberg): Japan Yen Intervention: Trending News, Latest Updates, Analysis.",
+        "Policy & Yield Channel (JPY): Directly influences market pricing for the JPY central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (JPY • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 JPY crosses."
+      ],
+      "fullArticleText": "Japan Yen Intervention: Trending News, Latest Updates, Analysis Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9JcFNIS2sxSHY5cnBIVVZoVXQ3NUVoVVliRU4wZlJJcUViWDVNVzJwSUxlcGxFUDdjUGtFR1d4MG8wdWRNcnBKcUl6d2V5V3BqNFBOZnV0MFF1LTUydWswZw?oc=5"
     },
     {
       "title": "Norges Bank: Rate path signals 70% chance of Q1 hike - Nordea",
@@ -4251,29 +4251,6 @@
       "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNRTFVbmNzcU1wSlhmbUc1T1FkWUY5MFBVQ0lEd2M5MjViMThYQ283eG5YVUhMNTNPTzRQZVVWc3U5UnVUSWxDLUt1NGVpcEpvV3FDZm1zR0tpdlpuS0s3cW1jeHd6S1dFSXVkNmIyOXVsQ1BtdjE2WFFseXItRUNaZHp4dlJlWGNPdXpZMUtGVGdwN2xlaUVPVVVfR0pWYjhYbkkwcV9lRlBpTHRHdVhraDlQdTdKaXVpd3UxdThR?oc=5"
     },
     {
-      "title": "Sterling falls as Bank of England unexpectedly holds rates steady",
-      "source": "Reuters",
-      "category": "CENTRAL BANKS",
-      "currency": "EUR",
-      "dir": "BEARISH",
-      "impact": "HIGH",
-      "publishedAt": "2026-12-17T12:48:44Z",
-      "currencyImpacts": [
-        {
-          "code": "EUR",
-          "dir": "BEARISH"
-        }
-      ],
-      "summaryEn": "Sterling falls as Bank of England unexpectedly holds rates steady. Sterling falls as Bank of England unexpectedly holds rates steady Reuters Market participants are evaluating the implications for the EUR interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
-      "keyTakeaways": [
-        "Headline Development (Reuters): Sterling falls as Bank of England unexpectedly holds rates steady.",
-        "Policy & Yield Channel (EUR): Directly influences market pricing for the EUR central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (EUR • BEARISH): Shifts institutional capital flows and short-term directional bias across major G8 EUR crosses."
-      ],
-      "fullArticleText": "Sterling falls as Bank of England unexpectedly holds rates steady Reuters",
-      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNX3RJcF84ZE5kX2Qxb0hXNmFSRzdDMUhtOFVySkdQeVNhQXRLTDFLX1JYVWE4SDdMN1dIZ0VPMDVZUGZoTmNmSE1qNVJNWDFfMnlBZ2VnMHhsemxKNnAyako2WDl5ZHQ1U1QtS193X3BublBVV2U4TjAzeFRMc2VHNW1Sc0Y2Y0Z1S3luTXNFVWZQd25sNXBJc0pIUG5JMEVCTENOVEdBeXdudldD?oc=5"
-    },
-    {
       "title": "Euro: Conviction in a final ECB hike in early 2027 wanes - MUFG",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
@@ -4387,29 +4364,6 @@
       ],
       "fullArticleText": "VIEW Bank of England surprises with decision to leave rates on hold Reuters",
       "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOQy11ME5rWnlwTjA4NEF6ak1FMDJTaWJyVWZ3WE0xck5QN0ZrMjFBR1VTVEI3QzVoa1ZURUREVk0wVnJsVjdYRFdhdnFUVEl1ZlhxUFZiMW4yS0x1QXVtSWVwTEg3QkhvT0JEbDl6amRza01TZU9iZzlWaFNfT3k5WFBJRzJhaFpPZ3dzcXhSQml3WjBPbTZKeHltNWFFOEJPVU5Gc1Nn?oc=5"
-    },
-    {
-      "title": "Japanese Yen: Policy mix could set stage for sharp rebound - BBH",
-      "source": "FXStreet",
-      "category": "CENTRAL BANKS",
-      "currency": "JPY",
-      "dir": "BULLISH",
-      "impact": "MEDIUM",
-      "publishedAt": "2026-12-17T12:11:14Z",
-      "currencyImpacts": [
-        {
-          "code": "JPY",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Japanese Yen: Policy mix could set stage for sharp rebound - BBH. Japanese Yen: Policy mix could set stage for sharp rebound - BBH FXStreet Market participants are evaluating the implications for the JPY interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
-      "keyTakeaways": [
-        "Headline Development (FXStreet): Japanese Yen: Policy mix could set stage for sharp rebound - BBH.",
-        "Policy & Yield Channel (JPY): Directly influences market pricing for the JPY central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (JPY • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 JPY crosses."
-      ],
-      "fullArticleText": "Japanese Yen: Policy mix could set stage for sharp rebound - BBH FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOTFJxeGE1U0h6VUJFYk9kMGExYU84Wmx0OVZhQk95ZG45OTgtX21KU0ZQODhaYWpsdXVKRnFDTjV6VjM0cHRScERUdl9RemNIaWRRS3kzYXhUZlZCMDBRYzZMam16VGhxem9YTXkwdWYxSnhKdE9NeEkzZUpSNndyd0hBS2RNa1BHaVdDUGszNDFZVkpDVldYaTVmX05UOXprVmNzRWRhWQ?oc=5"
     },
     {
       "title": "Bank of England set to raise rates even as slowdown signs gather",
@@ -6324,21 +6278,21 @@
       "title": "Fed's Bowman: Important to give energy markets time to adjust",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
-      "currency": "CAD",
+      "currency": "AUD",
       "dir": "BULLISH",
       "impact": "MEDIUM",
       "publishedAt": "2026-12-16T14:38:46Z",
       "currencyImpacts": [
         {
-          "code": "CAD",
+          "code": "AUD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Fed's Bowman: Important to give energy markets time to adjust. Fed's Bowman: Important to give energy markets time to adjust FXStreet Market participants are evaluating the implications for the CAD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "Fed's Bowman: Important to give energy markets time to adjust. Fed's Bowman: Important to give energy markets time to adjust FXStreet Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "Headline Development (FXStreet): Fed's Bowman: Important to give energy markets time to adjust.",
-        "Policy & Yield Channel (CAD): Directly influences market pricing for the CAD central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (CAD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 CAD crosses."
+        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (AUD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
       ],
       "fullArticleText": "Fed's Bowman: Important to give energy markets time to adjust FXStreet",
       "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQekJ5YnFHRUh0ZDRlMXFaREhsaU14eEVqT3pSMzRtMjZkRWp0Z21aUUF5MFByVFhrTkMzcHVmVFBSSzZkYnNDalM4ZFdRWW5SWmZKTVYtdGhJTzZ3LUw2TEl4Q21GOTFyY0RYTjJab0pUbjh2TnhNZkNoUXBoemlsUzdUeGlUSW1kcC0xbWZsRDVQelFIRXpXeWo3VHN3U3hKODkyQQ?oc=5"
@@ -6991,21 +6945,21 @@
       "title": "Euro declines against Canadian Dollar after weaker PMI data from Eurozone, Germany",
       "source": "FXStreet",
       "category": "GROWTH",
-      "currency": "CAD",
+      "currency": "JPY",
       "dir": "BEARISH",
       "impact": "MEDIUM",
       "publishedAt": "2026-12-16T09:18:27Z",
       "currencyImpacts": [
         {
-          "code": "CAD",
+          "code": "JPY",
           "dir": "BEARISH"
         }
       ],
-      "summaryEn": "Euro declines against Canadian Dollar after weaker PMI data from Eurozone, Germany. Euro declines against Canadian Dollar after weaker PMI data from Eurozone, Germany FXStreet Market participants are evaluating the implications for the CAD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "Euro declines against Canadian Dollar after weaker PMI data from Eurozone, Germany. Euro declines against Canadian Dollar after weaker PMI data from Eurozone, Germany FXStreet Market participants are evaluating the implications for the JPY interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "Headline Development (FXStreet): Euro declines against Canadian Dollar after weaker PMI data from Eurozone, Germany.",
-        "Policy & Yield Channel (CAD): Directly influences market pricing for the CAD central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (CAD • BEARISH): Shifts institutional capital flows and short-term directional bias across major G8 CAD crosses."
+        "Policy & Yield Channel (JPY): Directly influences market pricing for the JPY central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (JPY • BEARISH): Shifts institutional capital flows and short-term directional bias across major G8 JPY crosses."
       ],
       "fullArticleText": "Euro declines against Canadian Dollar after weaker PMI data from Eurozone, Germany FXStreet",
       "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNZ053LWlNRTZaWVhZbTBmbTdMbVhvOXhfSjY1R0N3MzRnLXAtV2FaeHFsMGE4SXRnSmlYY2M5ZXFLTUZKdmVqRVJvU18tUnRsUHY0U3FHOGg1MlhEU0NPaExCQXYzVF9Qd3lvOUttemNUSWJYWWR5dzlOZktKQWlmNTZ4OTFwQkZKU2tTMm9CX2VmSnJBSDMwMFA5dzlsUFpWR0Q0eDdYU2RXZ0xEdDlxVnFsajZ5bVpUWkRRS3NsNS1iZw?oc=5"
@@ -7216,6 +7170,29 @@
       ],
       "fullArticleText": "Equities: US selloff deepens on rate hike fears - Deutsche Bank FXStreet",
       "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPd0czRG1NcXhULWNGLS1BaTFGOWpSLS11eTNtYmdsVkRQR0k4b0piVU9nUGtvSU9ZSXp4M1VyaGRWNXMxQnB0MmttUWtWRHdvdVA0dmtoUDNXQ1ZDQzRRYTg2VHFoYjI2cUdLc1dnU1lMbWpjQ0JmX1NIWFJQMWMwV1RYTUtXWGc0Tk0zSS12aWJidHVOa2tnTTBaYlNTRUJNbUJsWUt3?oc=5"
+    },
+    {
+      "title": "British Pound remains near 20-month lows following softer UK inflation data, PMI eyed",
+      "source": "FXStreet",
+      "category": "INFLATION",
+      "currency": "AUD",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-16T07:21:14Z",
+      "currencyImpacts": [
+        {
+          "code": "AUD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "British Pound remains near 20-month lows following softer UK inflation data, PMI eyed. British Pound remains near 20-month lows following softer UK inflation data, PMI eyed FXStreet Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Headline Development (FXStreet): British Pound remains near 20-month lows following softer UK inflation data, PMI eyed.",
+        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (AUD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
+      ],
+      "fullArticleText": "British Pound remains near 20-month lows following softer UK inflation data, PMI eyed FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxORFhZQzdoZ0JjRTl3MUpOeTBQVkxqTW13VWVyMk1PMU42d3FwMW1ieXJfeHh3eUFaSG5Oa1VnTzUtU3g3SG5Uc0tEa21iZ2hmY2VvcGt2d09od0JHcE95Q3JkNWJ2T3hoVmZwRVctZUt1QjUwTmN0SEFrLWM0aU42aEdydGRBdjdxOThoTFFucnM4U1RUYnBhX3pGY1VzZmJ1RFJKTXM2dXM2MUtBbTQ1cUh3QlpUcnpNX051TFpDdjFfNEc0V0E?oc=5"
     },
     {
       "title": "Breaking: United Kingdom CPI inflation stays unchanged at 3.6% YoY in November, misses estimates",
@@ -7773,21 +7750,21 @@
       "title": "Gold rebounds above $3,700 despite Fed hike bets",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
-      "currency": "AUD",
+      "currency": "CAD",
       "dir": "BULLISH",
       "impact": "MEDIUM",
       "publishedAt": "2026-12-15T23:28:37Z",
       "currencyImpacts": [
         {
-          "code": "AUD",
+          "code": "CAD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Gold rebounds above $3,700 despite Fed hike bets. Gold rebounds above $3,700 despite Fed hike bets FXStreet Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "Gold rebounds above $3,700 despite Fed hike bets. Gold rebounds above $3,700 despite Fed hike bets FXStreet Market participants are evaluating the implications for the CAD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "Headline Development (FXStreet): Gold rebounds above $3,700 despite Fed hike bets.",
-        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (AUD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
+        "Policy & Yield Channel (CAD): Directly influences market pricing for the CAD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (CAD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 CAD crosses."
       ],
       "fullArticleText": "Gold rebounds above $3,700 despite Fed hike bets FXStreet",
       "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNWEhzbFFjdmJaZmVjaFJjdldIS1hpcjBTbllfdFhubHFXTHR5WGhhYVlyTTZvMWFoUUlLMnJGX0g2R0NuWmhzcjJTTWZXVElkSklfSHBMYm9FMlY4US13ZV9lT01QWlZEUW1ieUZMb3l5Xzg0VFJMbjd5czlaNmVwMzRDdW1tdU8xVDkxd2FQU3M4NmFl?oc=5"
@@ -8575,27 +8552,27 @@
       "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPanNTUVluRWYwVXlOQ0FURllTTXhuOTUyOWlDZ1luYmZFdVVudmNNYkdUNS1DcE8zVmRHZGI0aURvS0ZfQV9uc2FGYjZQOHpUVVdEVWFQMU5WaG5RM005M1g4YVd1Q3dSVEo4VFVLcnBIM3ZGTkp5cWxhYnlRbFRfNFpyT000MkRIWFc0Y0lDLW9oSnFhTFYyaW5CeWhVSWM?oc=5"
     },
     {
-      "title": "GBP/JPY Price Forecast: Bears eye a break below year-long support at 207.00",
+      "title": "Will the ECB signal another hike in 2027?",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
-      "currency": "JPY",
+      "currency": "EUR",
       "dir": "BULLISH",
-      "impact": "MEDIUM",
-      "publishedAt": "2026-12-15T12:59:40Z",
+      "impact": "HIGH",
+      "publishedAt": "2026-12-15T12:51:38Z",
       "currencyImpacts": [
         {
-          "code": "JPY",
+          "code": "EUR",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "GBP/JPY Price Forecast: Bears eye a break below year-long support at 207.00. GBP/JPY Price Forecast: Bears eye a break below year-long support at 207.00 FXStreet Market participants are evaluating the implications for the JPY interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "Will the ECB signal another hike in 2027?. Will the ECB signal another hike in 2027? FXStreet Market participants are evaluating the implications for the EUR interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
-        "Headline Development (FXStreet): GBP/JPY Price Forecast: Bears eye a break below year-long support at 207.00.",
-        "Policy & Yield Channel (JPY): Directly influences market pricing for the JPY central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (JPY • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 JPY crosses."
+        "Headline Development (FXStreet): Will the ECB signal another hike in 2027?.",
+        "Policy & Yield Channel (EUR): Directly influences market pricing for the EUR central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (EUR • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 EUR crosses."
       ],
-      "fullArticleText": "GBP/JPY Price Forecast: Bears eye a break below year-long support at 207.00 FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNNW5JczdFeUlDaTJTeWdMT0FtMVhHcnkzb0xDME92ZXB2QndsalM1VjBPdy04OEFZRVFNbnBQZElzMjF5aW5SVVVnS1FwOUZmOWRjb3JYSndaako3Sm5SbWd1VkY5bnphRklzcmxjLXBuaThMYnJTVWVMMHFtS2tyUUFsWHFLcXcya0FobmE4WUhvcWx2YWNJRXZfX09OVVRDMEdBb0VCQ210Y3E4bkdVNkRtbkJKSG8?oc=5"
+      "fullArticleText": "Will the ECB signal another hike in 2027? FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNOWxqZGo2M1IyY1B0Zzl6Zm55dV85c0l3eXhZckdzWnBSN1hXRGFWN3pJZkNXNFhMdjJwUkNTLXA0WVctOUJFQ05mRmZ0UWswZ1kzdC1lZllncGF5UE1ZdlJWX2FRS2d2TE5jQV9tNjJxT0VtOG9sZE9HbXJZdmRTNlFfenFuVzZNcXFUZ21qOEM?oc=5"
     },
     {
       "title": "New Zealand Dollar: Seen weaker against US Dollar - Rabobank",
@@ -9038,21 +9015,21 @@
       "title": "EUR/USD signs of downtrend exhaustion exhaustion, USD/JPY eyes 162.50, CHF weakens [Video]",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
-      "currency": "JPY",
+      "currency": "CHF",
       "dir": "BEARISH",
       "impact": "MEDIUM",
       "publishedAt": "2026-12-15T08:35:06Z",
       "currencyImpacts": [
         {
-          "code": "JPY",
+          "code": "CHF",
           "dir": "BEARISH"
         }
       ],
-      "summaryEn": "EUR/USD signs of downtrend exhaustion exhaustion, USD/JPY eyes 162.50, CHF weakens [Video]. EUR/USD signs of downtrend exhaustion exhaustion, USD/JPY eyes 162.50, CHF weakens [Video] FXStreet Market participants are evaluating the implications for the JPY interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "EUR/USD signs of downtrend exhaustion exhaustion, USD/JPY eyes 162.50, CHF weakens [Video]. EUR/USD signs of downtrend exhaustion exhaustion, USD/JPY eyes 162.50, CHF weakens [Video] FXStreet Market participants are evaluating the implications for the CHF interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "Headline Development (FXStreet): EUR/USD signs of downtrend exhaustion exhaustion, USD/JPY eyes 162.50, CHF weakens [Video].",
-        "Policy & Yield Channel (JPY): Directly influences market pricing for the JPY central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (JPY • BEARISH): Shifts institutional capital flows and short-term directional bias across major G8 JPY crosses."
+        "Policy & Yield Channel (CHF): Directly influences market pricing for the CHF central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (CHF • BEARISH): Shifts institutional capital flows and short-term directional bias across major G8 CHF crosses."
       ],
       "fullArticleText": "EUR/USD signs of downtrend exhaustion exhaustion, USD/JPY eyes 162.50, CHF weakens [Video] FXStreet",
       "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxORnVBeFJOVWhpMFdZVk9OaVlXQmtNZUJEU0ZET0RGRlVlS2taS2x2dXBLRW9tci1WY0Fhd1VaZndZSU5ueGVqRzNNak9FY2FQZjJQamlwZ2c2dzVhWG54Wml1b2wwWU1ReHRXU0xRblNSYlhZY1g3NVZQNUZITHpiYWJmY05Gc25FY1JHU1hZYmFFZlFwa3Nhc0pYOXQtaENsOFhNQVlWaFRjRmZxeWlvc0JHRzNQY2x5V2VpZTY1Y0wwNzZON2Q0TzRZRHg?oc=5"
@@ -10116,29 +10093,6 @@
       "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQNUIwZUlGRTduQjBJWEc1RWZZOW9BcjFjSjRtV3JhN3RPSGtULUdaX0F3OXdIbnFrM2FGMk41VGx1VWFWampOeU1fSm5ZbkRkUzlsb1JRT21iVUpzMEpvUjRWS1JsQ3NvZE9qWDRXX2l2dFo1UFJ1RG84M2VkM1MwUVU1ZEl0TWlEeHhEVy1MLXFBUTcxb1VNM19KRkhxemo2V0FNREx2V05TaGpaR1lfZWxnLXVYTWc?oc=5"
     },
     {
-      "title": "Brazil's Lula warns against weaponizing trade through discriminatory tariffs",
-      "source": "Reuters",
-      "category": "GEOPOLITICS",
-      "currency": "EUR",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "2026-12-14T18:11:54Z",
-      "currencyImpacts": [
-        {
-          "code": "EUR",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Brazil's Lula warns against weaponizing trade through discriminatory tariffs. Brazil's Lula warns against weaponizing trade through discriminatory tariffs Reuters Market participants are evaluating the implications for the EUR interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
-      "keyTakeaways": [
-        "Headline Development (Reuters): Brazil's Lula warns against weaponizing trade through discriminatory tariffs.",
-        "Policy & Yield Channel (EUR): Directly influences market pricing for the EUR central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (EUR • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 EUR crosses."
-      ],
-      "fullArticleText": "Brazil's Lula warns against weaponizing trade through discriminatory tariffs Reuters",
-      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPdWEta2NkRW1LZWJkQm9zVFQzQUkxR2xTQmZpajkydG55eEdFRkpSYjljTlVHRXVmZmZGQndpLVRnbUk4LTN0NGhzUC1qWm9lMGpLMGlJMXdQb2YzbkpmM0t5YlBOTk9ldXpLMXJPTE9KdWJPRm1aZ2d4cnAzSy1QYTNKbk9pM3ZBeWgtdVBOYVdEVmJJWmVSRnFQNWluclMybVZMOHJtVE9qWnd4VkhIdldCN3lNLXdHa0NicGE4YWhabm9v?oc=5"
-    },
-    {
       "title": "Australian Dollar Price Forecast: Running out of allies",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
@@ -10783,6 +10737,29 @@
       "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNTGVsWmpYYUdWeFZHenRTWE9odmMwbVJqT2NabERJZlVxSVpZU0xOUlFKbGFWbmlhd2FCamZQN3o2T25NcXEtUERxQVpqZFR4VnhHRU5vWUozd0xhUkhMVGx3LVFxZXFjeGxxUk1OWG9fZFJaU0dxNHlHd3J0Q0FyWTBmTVhKQVU0Q21KX29yUnJSNmduVElhZjV0cm14UW42aUwzQXhwMmM3ekFUMWl0Vg?oc=5"
     },
     {
+      "title": "Euro approaches 20-month lows near 1.0750 with a ECB rate hike priced in",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "EUR",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "2026-12-14T09:42:57Z",
+      "currencyImpacts": [
+        {
+          "code": "EUR",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Euro approaches 20-month lows near 1.0750 with a ECB rate hike priced in. Euro approaches 20-month lows near 1.0750 with a ECB rate hike priced in FXStreet Market participants are evaluating the implications for the EUR interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Headline Development (FXStreet): Euro approaches 20-month lows near 1.0750 with a ECB rate hike priced in.",
+        "Policy & Yield Channel (EUR): Directly influences market pricing for the EUR central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (EUR • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 EUR crosses."
+      ],
+      "fullArticleText": "Euro approaches 20-month lows near 1.0750 with a ECB rate hike priced in FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNMWVBMjluYXI2ZmV0T2g0M2xKcXhhUU1LczJ5WVhocUJHeE85SENZWFRUNHAwMFM4Z3ZudldwbGhOdEhyM1g0OFFSS2NPUm5IVHlTQXAyVU95cWxobnVIN2FsbENGZmpXSkVsaDBqYTFzQWtsN09DUVdKQnptV2o5TDhfRkpLMV9kUU9HdFd3TjJ4SHNIb2xpZm5pTVQxX3haLTZZSzUzb25MY05UZUI2NlBmWHM?oc=5"
+    },
+    {
       "title": "Treasury yields slide as equities fall again to start the week",
       "source": "CNBC",
       "category": "CENTRAL BANKS",
@@ -10875,6 +10852,29 @@
       "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPQW1OMjVFaGZIdllsNkZnd0EzZndqVWROYlFCbGlEV0dsN2FaMWhYRVVyc1VmZnVaVmkyUDV3YXNZZUlZdmpScGtwX0htSkt5OW9jOU1ZRnBIaFBUTDYwYnpTSmdqWk5zSVdXLU4wR283OVZPVzhjSzlIb29iMWlyYmhlTnJ3UjdxQ1JzMDJNcnZIWm1MODQxbnBUdTlydzl2WGFqSXpLWHNiOFdvU2FEN1ZIQ3dCbWQ4MUpEWWV1VFdudw?oc=5"
     },
     {
+      "title": "Silver Price Forecast: XAG/USD plummets below $43 as hawkish Fed bets remain in mainstream",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "JPY",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-14T08:32:27Z",
+      "currencyImpacts": [
+        {
+          "code": "JPY",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Silver Price Forecast: XAG/USD plummets below $43 as hawkish Fed bets remain in mainstream. Silver Price Forecast: XAG/USD plummets below $43 as hawkish Fed bets remain in mainstream FXStreet Market participants are evaluating the implications for the JPY interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Headline Development (FXStreet): Silver Price Forecast: XAG/USD plummets below $43 as hawkish Fed bets remain in mainstream.",
+        "Policy & Yield Channel (JPY): Directly influences market pricing for the JPY central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (JPY • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 JPY crosses."
+      ],
+      "fullArticleText": "Silver Price Forecast: XAG/USD plummets below $43 as hawkish Fed bets remain in mainstream FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPNUJWOEFYYWpoaG8yY3BhZWpPUzRRTU9VVGh1VWtVYldOZ0dYeU1hV0VOZElrN0VLZnM5MlRDeUFtVlZKVmxlalhDRXJLbGJycDRVTndCUmtkdnhXSVQ3R0pCR1ZGRXl3TlAteE1SOVlFb0QwYV9uTjBGeXo5Zi1hMk5xREx5aEQtMGszSkxRdDI5OE9GM1JMaVVITVRKMFZheno1d1BJbzFxLW9uVHo1SXJtalBRMzRjOVk4dzM4ZElKazRvUFdGNUNjYw?oc=5"
+    },
+    {
       "title": "USD/CAD Price Forecast: Rebounds near 1.4400, 21-month highs",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
@@ -10901,21 +10901,21 @@
       "title": "US Dollar Index Price Forecast: Rally looks extending beyond 106.00",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
-      "currency": "CHF",
+      "currency": "JPY",
       "dir": "BULLISH",
       "impact": "MEDIUM",
       "publishedAt": "2026-12-14T07:51:00Z",
       "currencyImpacts": [
         {
-          "code": "CHF",
+          "code": "JPY",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "US Dollar Index Price Forecast: Rally looks extending beyond 106.00. US Dollar Index Price Forecast: Rally looks extending beyond 106.00 FXStreet Market participants are evaluating the implications for the CHF interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "US Dollar Index Price Forecast: Rally looks extending beyond 106.00. US Dollar Index Price Forecast: Rally looks extending beyond 106.00 FXStreet Market participants are evaluating the implications for the JPY interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "Headline Development (FXStreet): US Dollar Index Price Forecast: Rally looks extending beyond 106.00.",
-        "Policy & Yield Channel (CHF): Directly influences market pricing for the CHF central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (CHF • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 CHF crosses."
+        "Policy & Yield Channel (JPY): Directly influences market pricing for the JPY central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (JPY • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 JPY crosses."
       ],
       "fullArticleText": "US Dollar Index Price Forecast: Rally looks extending beyond 106.00 FXStreet",
       "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNMzNkenJEaFQwLVg1UDgtVzFZQXpUaUl3MDBRQjFBUEYyZVdORDFGRW9yNWNlZVNuZU10NUhkN1ZGSHJJQXpQMjhNTHhaWkNpRldMaTdCaTVDMzRCWmczUU1MekhDNThjb0xpblJkUk1sb2p2YmpmN2dJN3FiandWc0ZvYktCUURhcngwMkhlOGZ3RWxKYjdkOEx1Q0R6WTROSEdaSWE5eC1PSXJ2?oc=5"
