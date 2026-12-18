@@ -973,7 +973,11 @@ def fetch_economic_calendar_90d(existing_scorecards=None):
         fred_rows = fred_series.get(ccy, [])
         prev_rows = (existing_scorecards or {}).get(ccy, [])
         # Toate evenimentele reale cu ACTUAL din TradingView (cele mai noi primele)
-        ccy_tv_released = [ev for ev in reversed(events) if ev["currency"] == ccy and ev.get("actual")]
+        ccy_tv_released = sorted(
+            [ev for ev in events if ev["currency"] == ccy and ev.get("actual")],
+            key=lambda x: x.get("timestampUtc", ""),
+            reverse=True,
+        )
         ccy_tv_upcoming = [ev for ev in events if ev["currency"] == ccy and not ev.get("actual") and not ev.get("isPassed")]
         print(f"[TV DEBUG] {ccy}: {len(ccy_tv_released)} released events with Actual")
 
