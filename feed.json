@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-18T21:01:31Z",
-  "lastAiSearchAt": "2026-12-18T21:01:31Z",
+  "updatedAt": "2026-12-18T21:31:13Z",
+  "lastAiSearchAt": "2026-12-18T21:31:13Z",
   "crossAsset": {
     "regime": "RISK-OFF",
     "vix": 20.4,
@@ -309,7 +309,7 @@
     },
     "EUR": {
       "bank": "European Central Bank (ECB)",
-      "score": 31,
+      "score": 30,
       "bias": "BEARISH",
       "stance": "Dovish Easing",
       "policy": 3.25,
@@ -321,9 +321,9 @@
       "reerDeviationPct": -0.5,
       "conviction": "Moderate Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 27,
+        "centralBankPolicy": 26,
         "yieldsAndCarry": 27,
-        "inflationDynamics": 29,
+        "inflationDynamics": 28,
         "laborAndMacroReleases": 35,
         "cftcInstitutionalFlows": 60,
         "reerAndRiskRegime": 26,
@@ -681,7 +681,7 @@
     },
     "JPY": {
       "bank": "Bank of Japan (BoJ)",
-      "score": 44,
+      "score": 46,
       "bias": "NEUTRAL",
       "stance": "Ultra-Gradual",
       "policy": 0.5,
@@ -693,9 +693,9 @@
       "reerDeviationPct": -11.4,
       "conviction": "Low Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 48,
+        "centralBankPolicy": 50,
         "yieldsAndCarry": 33,
-        "inflationDynamics": 42,
+        "inflationDynamics": 44,
         "laborAndMacroReleases": 55,
         "cftcInstitutionalFlows": 20,
         "reerAndRiskRegime": 44,
@@ -1033,7 +1033,7 @@
     },
     "AUD": {
       "bank": "Reserve Bank of Australia (RBA)",
-      "score": 53,
+      "score": 52,
       "bias": "NEUTRAL",
       "stance": "Cautious Hold",
       "policy": 4.6,
@@ -1045,9 +1045,9 @@
       "reerDeviationPct": -0.8,
       "conviction": "Moderate Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 57,
+        "centralBankPolicy": 56,
         "yieldsAndCarry": 70,
-        "inflationDynamics": 51,
+        "inflationDynamics": 50,
         "laborAndMacroReleases": 45,
         "cftcInstitutionalFlows": 30,
         "reerAndRiskRegime": 32,
@@ -1206,7 +1206,7 @@
     },
     "NZD": {
       "bank": "Reserve Bank of New Zealand (RBNZ)",
-      "score": 32,
+      "score": 27,
       "bias": "BEARISH",
       "stance": "Dovish Easing",
       "policy": 3.0,
@@ -1218,9 +1218,9 @@
       "reerDeviationPct": -3.5,
       "conviction": "Low Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 29,
+        "centralBankPolicy": 24,
         "yieldsAndCarry": 65,
-        "inflationDynamics": 30,
+        "inflationDynamics": 25,
         "laborAndMacroReleases": 50,
         "cftcInstitutionalFlows": 40,
         "reerAndRiskRegime": 32,
@@ -2114,6 +2114,29 @@
       "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPeGpTTG1OZWx6ZEFITlVIajU0UVhUTDVRLVVZQ0swLWNoTmJIX2NneHFPSzkyS1EwVTc4TXZfUDg4ckJxN3hMY2ZDajF3Um01TWFNMC02NTNXcExWbkpMblZQNlA0NC1Nd1Zzdno2NXpaaVhBc04xYWQyVXZnUG5QaG5rYTUwTVdwd2hyTjJJOGYwRFNrNnAzcnM2aDZUTGt4azZVa0lVMnRXdEdMNjdTNg?oc=5"
     },
     {
+      "title": "U.S. Growth Forecast Looks Rosier, CBO Says",
+      "source": "WSJ",
+      "category": "GROWTH",
+      "currency": "USD",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-18T17:49:00Z",
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "U.S. Growth Forecast Looks Rosier, CBO Says. U.S. Growth Forecast Looks Rosier, CBO Says WSJ From an institutional FX perspective, this growth update shapes near-term pricing for USD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "U.S. Growth Forecast Looks Rosier, CBO Says (WSJ) — reshapes near-term USD macro expectations across growth.",
+        "USD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "USD directional bias remains bullish pending confirmation from upcoming prints and volatility."
+      ],
+      "fullArticleText": "U.S. Growth Forecast Looks Rosier, CBO Says WSJ",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNX1VEbnlzYWVCSl9ncjlXUi1IeV9Jam9BOXBGb3FpdnE2eTJmaW42ekl4MUVRbl9DTzRHSzBFT3ZFaWRqVDJkeFJ6RDQ4OXV1UDlLenoxaEZKTWlCVXZtZkVQWFdTaHpzS2dCSUM0alJ4NmY4eW1UbWNwYWRmQ3NQTWE5MGk?oc=5"
+    },
+    {
       "title": "Trump to review White House report on Fed's Cook 'soon,' Hassett says",
       "source": "Reuters",
       "category": "CENTRAL BANKS",
@@ -2160,12 +2183,12 @@
       "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPMUVwSFRCbFF1T3dtZlliZG5IbFVQODl5YkIyOHQzV3pmbVFDb0IyUVBzTVlCeVRPZks4VXh1QmpLeV9TOW5MV1ZXZ2ZPOGhPbnVOaXZWQ09SWTZQaVpjQk12b0pCd3h4NzU3bmNnaGVSTllNQ3dqQmxXRGVtWVNzbEc4dEN0TEZHd1VaMXhLWHpYLTBiZzRJejdac1pYd2EtaDlXNmpKb19aTWd3Q2l5d3lTd0I2bl9USmprSXVQMzR1cFNHcnNPTi1R?oc=5"
     },
     {
-      "title": "Atlanta Fed Candidate Drops Out, Bank May Lose 2027 Vote",
-      "source": "Bloomberg",
+      "title": "Atlanta Fed Candidate Drops Out, Bank May Lose 2027 Rate Vote",
+      "source": "Bloomberg.com",
       "category": "CENTRAL BANKS",
       "currency": "USD",
       "dir": "BEARISH",
-      "impact": "MEDIUM",
+      "impact": "HIGH",
       "publishedAt": "2026-12-18T15:46:18Z",
       "currencyImpacts": [
         {
@@ -2173,13 +2196,13 @@
           "dir": "BEARISH"
         }
       ],
-      "summaryEn": "Atlanta Fed Candidate Drops Out, Bank May Lose 2027 Vote. Atlanta Fed Candidate Drops Out, Bank May Lose 2027 Vote Bloomberg From an institutional FX perspective, this central banks update shapes near-term pricing for USD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "summaryEn": "Atlanta Fed Candidate Drops Out, Bank May Lose 2027 Rate Vote. Atlanta Fed Candidate Drops Out, Bank May Lose 2027 Rate Vote Bloomberg.com From an institutional FX perspective, this central banks update shapes near-term pricing for USD interest rate differentials, real yields, and relative positioning against G8 peers.",
       "keyTakeaways": [
-        "Atlanta Fed Candidate Drops Out, Bank May Lose 2027 Vote (Bloomberg) — reshapes near-term USD macro expectations across central banks.",
+        "Atlanta Fed Candidate Drops Out, Bank May Lose 2027 Rate Vote (Bloomberg.com) — reshapes near-term USD macro expectations across central banks.",
         "USD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
         "USD directional bias remains bearish pending confirmation from upcoming prints and volatility."
       ],
-      "fullArticleText": "Atlanta Fed Candidate Drops Out, Bank May Lose 2027 Vote Bloomberg",
+      "fullArticleText": "Atlanta Fed Candidate Drops Out, Bank May Lose 2027 Rate Vote Bloomberg.com",
       "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPSzhJX0c5T3BJVzRmUGszLUprMjZmWS1vaE5FY2Y2VFlXUTUycUVEZkZNOTNBVzBHUHBOMWFJNzVrbUtIR1RVOXpyaTVZVHV3Um5rNV9taFFLdjYyTEJRcGJpNUFLdHluQWg3bGVmc1p0QnBxcnd0OEZMM29hblN3ODdpRjQ4TzU5OVJpWmtMV29LSjZLNDZiS0JMWkpxT2RsX3VIOWY3d1hGZ0ZXckxnRw?oc=5"
     },
     {
@@ -2641,29 +2664,6 @@
       ],
       "fullArticleText": "Euro: Limited scope for sustained gains against Sterling - OCBC FXStreet",
       "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQbWo1aWxVSUhJdXpORUlsRUxRQzZnUVhHNW5ETnhoRHBDU0FqcW9sdGZwd0FINXR3MFJqRUNpQklrRUVaSWhOblEySVUzcVN5LXhhSzd5RkVmbXZfLVplRGVBMnRHcDB4dFB5MFBVZHNsYjBPcXZYZHdLM3NxbThwc3oxVnZ5Z2pXME93R3d0SzZCR0VxRW80SWh3VWhkU3BQZmVqV0VR?oc=5"
-    },
-    {
-      "title": "Silver price today: falls on December 18",
-      "source": "FXStreet",
-      "category": "COMMODITIES",
-      "currency": "JPY",
-      "dir": "BEARISH",
-      "impact": "MEDIUM",
-      "publishedAt": "2026-12-18T09:30:13Z",
-      "currencyImpacts": [
-        {
-          "code": "JPY",
-          "dir": "BEARISH"
-        }
-      ],
-      "summaryEn": "Silver price today: falls on December 18. Silver price today: falls on December 18 FXStreet From an institutional FX perspective, this commodities update shapes near-term pricing for JPY interest rate differentials, real yields, and relative positioning against G8 peers.",
-      "keyTakeaways": [
-        "Silver price today: falls on December 18 (FXStreet) — reshapes near-term JPY macro expectations across commodities.",
-        "JPY front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
-        "JPY directional bias remains bearish pending confirmation from upcoming prints and volatility."
-      ],
-      "fullArticleText": "Silver price today: falls on December 18 FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQRjQ2a2Z6N1hUUmhtUjJYN0c2MDdselFPNmRvUlhCY0NzQjRLQ3lKRFlXYVhNMkpObS00OHA0Q1hQbFk5aEkyeXIxbE5jYVpxWHlGZG1CNHFlZ1B1dW5kT2phZ1gyN2hoSGxjMGF5U1YzZ0s4aUlBVTJJMHVwYjdJTzNub29aWmxyOUVKVDZuT3B3R29aQXdvSlBUVTl2ZW9qZ3hB?oc=5"
     },
     {
       "title": "Euro gives back early gains as US Dollar rebounds",
@@ -4553,7 +4553,7 @@
     },
     {
       "title": "ECB Will Hike Again to Tame Iran War Inflation: Decision Guide",
-      "source": "Bloomberg",
+      "source": "Bloomberg.com",
       "category": "GEOPOLITICS",
       "currency": "EUR",
       "dir": "BULLISH",
@@ -4565,13 +4565,13 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "ECB Will Hike Again to Tame Iran War Inflation: Decision Guide. ECB Will Hike Again to Tame Iran War Inflation: Decision Guide Bloomberg From an institutional FX perspective, this geopolitics update shapes near-term pricing for EUR interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "summaryEn": "ECB Will Hike Again to Tame Iran War Inflation: Decision Guide. ECB Will Hike Again to Tame Iran War Inflation: Decision Guide Bloomberg.com From an institutional FX perspective, this geopolitics update shapes near-term pricing for EUR interest rate differentials, real yields, and relative positioning against G8 peers.",
       "keyTakeaways": [
-        "ECB Will Hike Again to Tame Iran War Inflation: Decision Guide (Bloomberg) — reshapes near-term EUR macro expectations across geopolitics.",
+        "ECB Will Hike Again to Tame Iran War Inflation: Decision Guide (Bloomberg.com) — reshapes near-term EUR macro expectations across geopolitics.",
         "EUR front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
         "EUR directional bias remains bullish pending confirmation from upcoming prints and volatility."
       ],
-      "fullArticleText": "ECB Will Hike Again to Tame Iran War Inflation: Decision Guide Bloomberg",
+      "fullArticleText": "ECB Will Hike Again to Tame Iran War Inflation: Decision Guide Bloomberg.com",
       "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQWWRtX3hQUlZxZE40SjlWb3hwanZPNWJXNEtLZ3ZseXVEOGhvYXpfVEc0TGp4RXl0S0Z6S0xDemdOSDEzaV9XVjJDOHN2VGNFR3hRVFY3endGb3hCMGZ6RWNsQkRiU0tCSEs1Qm5yZjRZTHJ3ZFAyQzB3MjRKRWZadFVkNmt4WlpRSXM5TmxVbGUycEJpRFh1SC11dXBmRVVXN1MxMUxn?oc=5"
     },
     {
@@ -7565,6 +7565,29 @@
       "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPOEt1azBuVFA5S2Ryd3NmTnBmV0xhemx1VFpiVlAwT3pWc0JVaWN6VldsVmZ6SmtEWG1GS2dUYl82TllFMGowaWxSaG81UXJ2U2M3bEdTTm1maFlERE9Td1loNFA4SkMzTE1DRzdha0p1YXZ5Z29yZ2ZFZFlOdTdIOFBJNThuU2FNa21ta3JYWEpKTEFEQVZVelF6cmlxcWpOaS10Q1UzLXdZUlF4?oc=5"
     },
     {
+      "title": "Short-Term Treasuries Advance as S&P 500 Slide Spurs Haven Bids",
+      "source": "Bloomberg",
+      "category": "BONDS / YIELDS",
+      "currency": "USD",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-15T19:31:05Z",
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Short-Term Treasuries Advance as S&P 500 Slide Spurs Haven Bids. Short-Term Treasuries Advance as S&P 500 Slide Spurs Haven Bids Bloomberg From an institutional FX perspective, this bonds / yields update shapes near-term pricing for USD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Short-Term Treasuries Advance as S&P 500 Slide Spurs Haven Bids (Bloomberg) — reshapes near-term USD macro expectations across bonds / yields.",
+        "USD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "USD directional bias remains bullish pending confirmation from upcoming prints and volatility."
+      ],
+      "fullArticleText": "Short-Term Treasuries Advance as S&P 500 Slide Spurs Haven Bids Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPcHUycTdlenNydmVzcG9IMGVHMkFYMTA4VVVMOFkyd1VReE9SeTRWTFN3c3BzSzhDcXc3Sm03Szh1TDlfeEswdW9Jdzh2WUlGRHRCSGVjdlp4d2o1MDZEVUZUdWprRGY2M3VrTXlHQURqQnVEbTBaMUhvUUxCTzJaY1VvdzlmSkNnNzJuUlNqLWluRjJzNFRONnlpOEU5Rm5YQTk2bFZKR3VldUFEMUFmZ3ZBUlA?oc=5"
+    },
+    {
       "title": "Forex Today: It's PMI-day!... and UK inflation",
       "source": "FXStreet",
       "category": "INFLATION",
@@ -7956,6 +7979,29 @@
       "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNSnVPTkZzWmdrenluR0I2WkpfUUFPczlUTmRET0FOTU1mVk1BLUpFQ1NaazJaZWJBeWF4Z1UwNExjUkNVMGZGYXQ3ZUZXTjQ0bnRsWWNxN0ZraHN6VHAyX1NaX19QcHQ5Y2hDTXVIZlVfU1pGcGM2ckZ0VERqd0F3bXdHQjhkWnF2U0tQZWktU3FKVGNjaGdtTzllOC1vUlJZbEdRX2pPczNVUURROVdlODluMnpEWHAtSnRNU2EyUVJTWFN4UVFwcVUxbEpzOTE1M3YtNy12TdIB3AFBVV95cUxOcWd6V1BDN3RWS21kMW9CNDN0ZHlaVkZaTC11MzBJMVU0YzhXZEpvUHRQVS1hZmZLbTdlOTJBeWhVS0pRN1FITTliODlLamIzaWRZM09jQnhwd3paWnIwcS1VZjVRNTBvUWp5LTBDTHFEUnk0TUQ0MzRuZGNVOEJYZ0VxalNUaFM0R0NMQ3BOSXgza2VOVUw3dkFWa0FoSzVGUkZqZ2lTZUsza04weXZiRlFVOEdoWTB2c1Bud2xiN3dxdmtSc0w1NXFnazNuYnNnUlQ4ZHlCcmV1QkRN?oc=5"
     },
     {
+      "title": "US ADP Employment Change 4-week average increases to 1.25K",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "AUD",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-15T13:20:02Z",
+      "currencyImpacts": [
+        {
+          "code": "AUD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "US ADP Employment Change 4-week average increases to 1.25K. US ADP Employment Change 4-week average increases to 1.25K FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for AUD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "US ADP Employment Change 4-week average increases to 1.25K (FXStreet) — reshapes near-term AUD macro expectations across central banks.",
+        "AUD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "AUD directional bias remains bullish pending confirmation from upcoming prints and volatility."
+      ],
+      "fullArticleText": "US ADP Employment Change 4-week average increases to 1.25K FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNUDFZMEgydGtxWmU2TEMyd1VJLTZsM1EyUkQ5OXRQOFhvS3VqTHAycDJWc19lQnNsZUNwa3pHWk5JeE5JT2VVNjF4X2N4dUFVUGhlSTM4MlFic3hxTzNTSWxta0dHd21EbEc1eHRzSkZQQnVyMlRINXBnOUNpcV9RZ3lTdTQ5VFdIOERsY25Id2h2anUtaWRxNlo5T0JWcmVYbVhr?oc=5"
+    },
+    {
       "title": "GBP/JPY Price Forecast: Bears eye a break below year-long support at 207.00",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
@@ -8140,29 +8186,6 @@
       "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNWmlHdkI4T0RjYnRfcDJzdEZCUklwenRHOHN4dVNDV0U2bktVRHBQT1M0dGV1YzIzcW1JZGFVRlJweHVianFoeGhrVFVzSnF3OHk3MmlUb2RzbFRtbUd5dXNUSjVadmxERmZHMGtDbWRnMElZdC1PU3ZxNlZoVG53MlNveHAyb1JwVHdRT3ZmbG45TE85dHBlUkpOVUF0MlJEeDNkVTNFMEM5QUY4?oc=5"
     },
     {
-      "title": "US Dollar: Rally looks stretched but pullbacks likely shallow - BBH",
-      "source": "FXStreet",
-      "category": "CENTRAL BANKS",
-      "currency": "AUD",
-      "dir": "BULLISH",
-      "impact": "MEDIUM",
-      "publishedAt": "2026-12-15T11:36:36Z",
-      "currencyImpacts": [
-        {
-          "code": "AUD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "US Dollar: Rally looks stretched but pullbacks likely shallow - BBH. US Dollar: Rally looks stretched but pullbacks likely shallow - BBH FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for AUD interest rate differentials, real yields, and relative positioning against G8 peers.",
-      "keyTakeaways": [
-        "US Dollar: Rally looks stretched but pullbacks likely shallow - BBH (FXStreet) — reshapes near-term AUD macro expectations across central banks.",
-        "AUD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
-        "AUD directional bias remains bullish pending confirmation from upcoming prints and volatility."
-      ],
-      "fullArticleText": "US Dollar: Rally looks stretched but pullbacks likely shallow - BBH FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOUE5scXAwQkF6eExmZVM4VHBWbFRIWlN5MUdnanppS19SZFNrMnVadnVXc3NVMVJSMzBJWE91cjJxajVPQkRULTRjZENnUUtlNVNaMV9YWWNSd0NQa1g5ZDVGWTRCTmQzSG8tcjlCeU1hTk44OEN6bFB1NFpFUlN2dFYyOFlOUmQtZ2RsTXFNVU81VFRLQmxkV1N0VW02ODNpWURKdloyUFh4R28?oc=5"
-    },
-    {
       "title": "US Dollar Index near 106: Analyst says \"the rally is becoming increasingly stretched\"",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
@@ -8189,21 +8212,21 @@
       "title": "Indian Rupee hits a nine-month high below 92.00 as Oil prices slide",
       "source": "FXStreet",
       "category": "COMMODITIES",
-      "currency": "JPY",
+      "currency": "AUD",
       "dir": "BULLISH",
       "impact": "HIGH",
       "publishedAt": "2026-12-15T11:09:32Z",
       "currencyImpacts": [
         {
-          "code": "JPY",
+          "code": "AUD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Indian Rupee hits a nine-month high below 92.00 as Oil prices slide. Indian Rupee hits a nine-month high below 92.00 as Oil prices slide FXStreet From an institutional FX perspective, this commodities update shapes near-term pricing for JPY interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "summaryEn": "Indian Rupee hits a nine-month high below 92.00 as Oil prices slide. Indian Rupee hits a nine-month high below 92.00 as Oil prices slide FXStreet From an institutional FX perspective, this commodities update shapes near-term pricing for AUD interest rate differentials, real yields, and relative positioning against G8 peers.",
       "keyTakeaways": [
-        "Indian Rupee hits a nine-month high below 92.00 as Oil prices slide (FXStreet) — reshapes near-term JPY macro expectations across commodities.",
-        "JPY front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
-        "JPY directional bias remains bullish pending confirmation from upcoming prints and volatility."
+        "Indian Rupee hits a nine-month high below 92.00 as Oil prices slide (FXStreet) — reshapes near-term AUD macro expectations across commodities.",
+        "AUD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "AUD directional bias remains bullish pending confirmation from upcoming prints and volatility."
       ],
       "fullArticleText": "Indian Rupee hits a nine-month high below 92.00 as Oil prices slide FXStreet",
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNWjcyLS1RdTVTT3NZTXVTeVQ0X0FiNmFlSXJvS25PLXNVbURsanJJOHBxdzd6cmFMd3U5UmxZV0R0MTNXNG12ZzExZVVQMVdpa0xUVE1LaVFqVGt5a1ZGQ1BnOFZMZkpPamJpTFkyWm94enlQZjRzbEo0eEFHTlQ3eDYxak1OTFljbDVfVng2elFVRlRnLXVCUkZPNnluWXpsV2pwcWRucDc1SDZ1WDdLd1YwSQ?oc=5"
@@ -8235,21 +8258,21 @@
       "title": "Gold: Analyst says \"the price is likely to hold its November low\"",
       "source": "FXStreet",
       "category": "COMMODITIES",
-      "currency": "AUD",
+      "currency": "JPY",
       "dir": "BULLISH",
       "impact": "MEDIUM",
       "publishedAt": "2026-12-15T11:02:47Z",
       "currencyImpacts": [
         {
-          "code": "AUD",
+          "code": "JPY",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Gold: Analyst says \"the price is likely to hold its November low\". Gold: Analyst says \"the price is likely to hold its November low\" FXStreet From an institutional FX perspective, this commodities update shapes near-term pricing for AUD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "summaryEn": "Gold: Analyst says \"the price is likely to hold its November low\". Gold: Analyst says \"the price is likely to hold its November low\" FXStreet From an institutional FX perspective, this commodities update shapes near-term pricing for JPY interest rate differentials, real yields, and relative positioning against G8 peers.",
       "keyTakeaways": [
-        "Gold: Analyst says \"the price is likely to hold its November low\" (FXStreet) — reshapes near-term AUD macro expectations across commodities.",
-        "AUD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
-        "AUD directional bias remains bullish pending confirmation from upcoming prints and volatility."
+        "Gold: Analyst says \"the price is likely to hold its November low\" (FXStreet) — reshapes near-term JPY macro expectations across commodities.",
+        "JPY front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "JPY directional bias remains bullish pending confirmation from upcoming prints and volatility."
       ],
       "fullArticleText": "Gold: Analyst says \"the price is likely to hold its November low\" FXStreet",
       "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQMmhMQjJWdFQ1NW5pVDNLTk5yLVZBYndQMHF0djNFcDRwWkZfWHRUTGN6SVBIMVRtcVlxeVJpRjRraVZqVWtWOVlrNTFCLWN0MHFNQ0RoOFNZN1hXd1NYTDN4U1hOQ3I3X1hqZmRMUVU0YktaRElEQ0hQeTZSanU1OTdQOWswN3dhdndRRE9oNWxIRG5ES09hU3RzMXFKcjdPUXQ0R3dUM1F5ZTZjM3c?oc=5"
@@ -8509,7 +8532,7 @@
     },
     {
       "title": "Copper Falls to One-Year Low on AI Spending Doubts and Fed Hikes",
-      "source": "Bloomberg",
+      "source": "Bloomberg.com",
       "category": "COMMODITIES",
       "currency": "USD",
       "dir": "BEARISH",
@@ -8521,13 +8544,13 @@
           "dir": "BEARISH"
         }
       ],
-      "summaryEn": "Copper Falls to One-Year Low on AI Spending Doubts and Fed Hikes. Copper Falls to One-Year Low on AI Spending Doubts and Fed Hikes Bloomberg From an institutional FX perspective, this commodities update shapes near-term pricing for USD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "summaryEn": "Copper Falls to One-Year Low on AI Spending Doubts and Fed Hikes. Copper Falls to One-Year Low on AI Spending Doubts and Fed Hikes Bloomberg.com From an institutional FX perspective, this commodities update shapes near-term pricing for USD interest rate differentials, real yields, and relative positioning against G8 peers.",
       "keyTakeaways": [
-        "Copper Falls to One-Year Low on AI Spending Doubts and Fed Hikes (Bloomberg) — reshapes near-term USD macro expectations across commodities.",
+        "Copper Falls to One-Year Low on AI Spending Doubts and Fed Hikes (Bloomberg.com) — reshapes near-term USD macro expectations across commodities.",
         "USD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
         "USD directional bias remains bearish pending confirmation from upcoming prints and volatility."
       ],
-      "fullArticleText": "Copper Falls to One-Year Low on AI Spending Doubts and Fed Hikes Bloomberg",
+      "fullArticleText": "Copper Falls to One-Year Low on AI Spending Doubts and Fed Hikes Bloomberg.com",
       "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNVVJUOHBlZ0QzTi1IVXVfaktod05WUjdSRng2ZEtvek8waUNQUi1lQzl5bHg0OTlNMlRZdDJfODJvZWtERHl5Q0J4Y3R0ck9sR09Gcy1WdWNGQUFxWTlBTVJRWjNsSFJOQmVoRmlNRGhGb1pfeXJWSnlCMEJWaTZDYkJ1S0llT29wTEpHczA3LTNIUEpuVzdoTlgyMnVXWmdqc0ZkTGhZQmI2S0JPd3BnUw?oc=5"
     },
     {
@@ -8876,6 +8899,29 @@
       "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPOHlVZExDZjlXZEFpeHNoSmNHaUdQd0NQWEplcU9fRmFEcGlLTlNrSTJSNmd3cTc4a0ZiZFZXcGNPakpJVkpHY3EyN01yc2puOGJYVGsxaXd2Q2RrS1dVWDhHZTZ5M2xINExmTXJLUU5xU0syeXNUMFlkNEg1Z0ljRV9BQThSb3pSUy11LXFHSXVxdktodi1wdTY0cURuREg3Nmk2Y3RvNzBtazJ5dlprdWdIaWo4UVFkV053UEJESENkaHJSTjd3b2tR?oc=5"
     },
     {
+      "title": "Silver Price Forecast: XAG/USD edges higher to $42.00 as bearish bias persists",
+      "source": "FXStreet",
+      "category": "COMMODITIES",
+      "currency": "CAD",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-15T01:58:28Z",
+      "currencyImpacts": [
+        {
+          "code": "CAD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Silver Price Forecast: XAG/USD edges higher to $42.00 as bearish bias persists. Silver Price Forecast: XAG/USD edges higher to $42.00 as bearish bias persists FXStreet From an institutional FX perspective, this commodities update shapes near-term pricing for CAD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Silver Price Forecast: XAG/USD edges higher to $42.00 as bearish bias persists (FXStreet) — reshapes near-term CAD macro expectations across commodities.",
+        "CAD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "CAD directional bias remains bullish pending confirmation from upcoming prints and volatility."
+      ],
+      "fullArticleText": "Silver Price Forecast: XAG/USD edges higher to $42.00 as bearish bias persists FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPYUw5cjJtMDYtbW1rcW1OMFU0cVF1R3lhMnl1SU9yWE0zeG9QM09BVjJ6bTFhVVlDbkNUN3dFb1BRU0hKZ09zdVN0VVRDQnBDa1BBTVliclB0NG10TENDc0RjVlVwWTNoa1Raczl3WGxJTXkza3oyNEltaDR3YzhRbW43UTZ5b1pPWndBNFNvQ2tvVXE1cjNUb29iWmN0UmdGT0wxS1M1WE5UNE9scE1SYmRMdVRrWFN2ZFE?oc=5"
+    },
+    {
       "title": "British Pound declines as US Dollar gains on hawkish Fed outlook",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
@@ -9150,6 +9196,29 @@
       ],
       "fullArticleText": "Euro is on track for a fourth monthly fall, ECB hike or not FXStreet",
       "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQVDc1cHpaNGlUM0ZrZ1J6Zzd2d2wtNE5yUlB1bENlT3d6aXRUNVlGa0VESUtzNU41TTdFRFllSDl6SmFERlhGc1E4ZDhiRjRCOE9BMEE2al8yTTNpSFk1VTY1YjAwblRGT3JyV3VURnpOVUh5U0REZU93QkVHbFRyX2FHWjdraEdadFRSekpUV0tUMUpYaVFjQ2ladDIzNUpDNHRR?oc=5"
+    },
+    {
+      "title": "Oracle Credit Risk Gauge Eases After Revenue Tops Estimates",
+      "source": "Bloomberg.com",
+      "category": "BONDS / YIELDS",
+      "currency": "USD",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-14T22:16:20Z",
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Oracle Credit Risk Gauge Eases After Revenue Tops Estimates. Oracle Credit Risk Gauge Eases After Revenue Tops Estimates Bloomberg.com From an institutional FX perspective, this bonds / yields update shapes near-term pricing for USD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Oracle Credit Risk Gauge Eases After Revenue Tops Estimates (Bloomberg.com) — reshapes near-term USD macro expectations across bonds / yields.",
+        "USD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "USD directional bias remains bullish pending confirmation from upcoming prints and volatility."
+      ],
+      "fullArticleText": "Oracle Credit Risk Gauge Eases After Revenue Tops Estimates Bloomberg.com",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNMnNLRUxqN1NUQ3dORFZ3TmZoWFlRaFMwWF9uc28tcUg1T1ZqTDR1Mnh1T3N1ODdOOTFuaG1HNm5BUVp1aFN3OWNmS2o2a0hvdnIxMFY5YkxNbmt5bVFuZUp0S3p4eXMxRVhYNXk5c2FydWxJTVhtM1N0V19Ub3Y4UHc5Ty1oalQ0cENpdkVIQmhaY25QREpzTGdOaDV5ZjZLOGYxc3VEc3U3YkZQNHA4?oc=5"
     },
     {
       "title": "Emerging-Market Stocks Rebound on Tech Rally, Won Leads FX Gains",
@@ -9472,6 +9541,29 @@
       ],
       "fullArticleText": "Euro starts the week under pressure as ECB meeting looms FXStreet",
       "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPS3JjYWFiRFF0RVRRcklrTGNtRnktRjVNcnhQaGd5R3lCWVUwSjhoRm16WjZCZ3NudDRnZ3lKRGlDbWItMWNWeWxXM04xd19vYVUxSjNnblpmVXJWYVdUZlZhbllkX1RqUXhoa3c0WUM5emlCaWYwYnF1MGxRTXg5d2NqZzFMcEFQMHlMdldMb29WNlJGamphS3Y3bm5ra21D?oc=5"
+    },
+    {
+      "title": "US Stock Futures Rise as Fragile Recovery Holds: Markets Wrap",
+      "source": "Bloomberg",
+      "category": "BONDS / YIELDS",
+      "currency": "USD",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-14T14:59:32Z",
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "US Stock Futures Rise as Fragile Recovery Holds: Markets Wrap. US Stock Futures Rise as Fragile Recovery Holds: Markets Wrap Bloomberg From an institutional FX perspective, this bonds / yields update shapes near-term pricing for USD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "US Stock Futures Rise as Fragile Recovery Holds: Markets Wrap (Bloomberg) — reshapes near-term USD macro expectations across bonds / yields.",
+        "USD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "USD directional bias remains bullish pending confirmation from upcoming prints and volatility."
+      ],
+      "fullArticleText": "US Stock Futures Rise as Fragile Recovery Holds: Markets Wrap Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5nUGY3OW1oQm9vTnVTLXBiTWFGbnJ0UzZVUzNoRjZGeF9CWjFxZVBnVC13ZkRUWFo0WjU3S0p6VzBjQmRHOTczYTc0ZUFVbldsT2p2TUJEdlo?oc=5"
     },
     {
       "title": "Fed's Musalem tells CNBC that interest rates need to rise",
@@ -9817,6 +9909,29 @@
       ],
       "fullArticleText": "Treasury yields slide as equities fall again to start the week CNBC",
       "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE93QnpjY1pWUkRoRXN5cEozcjVWUmVmMm9QRHl6R0R0ckNydld0aDVLa01iVnYxbFM1SFRmeVNsbmZfXzBmeUFfOFRtbE9DNEQ0ZGFNTXFvU0NMZVhHQVNSRlVuMXNsM2RLbXdvajdhNNIBdEFVX3lxTE51WlNaNjJSZ3NzdzNGZ2hDQnVsaHBRMFJNNzdVN0w2X2xrQ2ZRUWFmQlg1SUdPOGxyVW5ndTYwVjV6ZzJkblRrSHFDZVU1Vk1nM1pwdzJpZVRRb2w1VWpzTURlc2tFSEJaY19USm5DaU9VTG80?oc=5"
+    },
+    {
+      "title": "Best brokerage account bonuses of December 2026: Get up to $10,000",
+      "source": "CNBC",
+      "category": "BONDS / YIELDS",
+      "currency": "USD",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-14T08:00:00Z",
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Best brokerage account bonuses of December 2026: Get up to $10,000. Best brokerage account bonuses of December 2026: Get up to $10,000 CNBC From an institutional FX perspective, this bonds / yields update shapes near-term pricing for USD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Best brokerage account bonuses of December 2026: Get up to $10,000 (CNBC) — reshapes near-term USD macro expectations across bonds / yields.",
+        "USD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "USD directional bias remains bullish pending confirmation from upcoming prints and volatility."
+      ],
+      "fullArticleText": "Best brokerage account bonuses of December 2026: Get up to $10,000 CNBC",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFAwakdyNDloVlVUckg2RE9qV3VEZ0p6bVl2Tk9iTk5wSmcwNklublhOVTczaUhJRWZKUWhueFJNUmx3cUt4YmNzTzM2cHFHa1pseW1iMklGN29OZ3FRVDYtQ1lHWUM5WGFIaEFR0gFwQVVfeXFMTnZBVGxVaVNPbDlRRDMzaGplYkl4bnl0T0U1aGZabVE2ODNTbWM2czZPbENZaXhfbWJYTXlwNHJfdzlJWnpBVlpmU3IxSXRmemZpakFqV2MxcjJ0RXhWVUlMbXZfTG92c0NnT3VfNG13OA?oc=5"
     },
     {
       "title": "US Dollar Index Price Forecast: Rally looks extending beyond 106.00",
