@@ -1,1397 +1,1663 @@
-import os
-import re
-import json
-import html
-import urllib.request
-import urllib.parse
-import xml.etree.ElementTree as ET
-from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import datetime, timezone, timedelta
-from email.utils import parsedate_to_datetime
-try:
-    from zoneinfo import ZoneInfo
-except Exception:
-    ZoneInfo = None
-
-G8_CURRENCIES = ["USD", "EUR", "GBP", "JPY", "CHF", "AUD", "NZD", "CAD"]
-
-MAIN_CURATED_INDICATORS = {
-    "USD": [
-        ("INFLATION", "HIGH", "Core PCE Price Index MoM"),
-        ("INFLATION", "HIGH", "Core PCE Price Index YoY"),
-        ("INFLATION", "HIGH", "Headline CPI MoM"),
-        ("INFLATION", "HIGH", "Headline CPI YoY"),
-        ("INFLATION", "HIGH", "Core CPI MoM"),
-        ("INFLATION", "HIGH", "Core CPI YoY"),
-        ("INFLATION", "HIGH", "Producer Price Index (PPI) MoM"),
-        ("INFLATION", "HIGH", "Core PPI MoM"),
-        ("INFLATION", "HIGH", "ISM Services Prices Paid"),
-        ("INFLATION", "HIGH", "University of Michigan 1Y Inflation Expectations"),
-        ("INFLATION", "MEDIUM", "Employment Cost Index (ECI) QoQ"),
-        ("INFLATION", "MEDIUM", "ISM Manufacturing Prices Paid"),
-        ("LABOR", "HIGH", "Nonfarm Payrolls (NFP)"),
-        ("LABOR", "HIGH", "Unemployment Rate (U-3)"),
-        ("LABOR", "HIGH", "Average Hourly Earnings MoM"),
-        ("LABOR", "HIGH", "Average Hourly Earnings YoY"),
-        ("LABOR", "HIGH", "JOLTS Job Openings"),
-        ("LABOR", "MEDIUM", "ADP Nonfarm Employment Change"),
-        ("LABOR", "MEDIUM", "Initial Jobless Claims"),
-        ("LABOR", "MEDIUM", "Continuing Jobless Claims"),
-        ("GROWTH", "HIGH", "Advance GDP QoQ"),
-        ("GROWTH", "HIGH", "Preliminary GDP QoQ"),
-        ("GROWTH", "HIGH", "Final GDP QoQ"),
-        ("GROWTH", "HIGH", "Advance Retail Sales MoM"),
-        ("GROWTH", "HIGH", "Core Retail Sales MoM"),
-        ("GROWTH", "HIGH", "ISM Manufacturing PMI"),
-        ("GROWTH", "HIGH", "ISM Services PMI"),
-        ("GROWTH", "MEDIUM", "Durable Goods Orders MoM"),
-        ("GROWTH", "MEDIUM", "Core Durable Goods Orders MoM"),
-        ("GROWTH", "MEDIUM", "Industrial Production MoM"),
-        ("GROWTH", "MEDIUM", "CB Consumer Confidence"),
-        ("GROWTH", "MEDIUM", "Building Permits"),
-        ("GROWTH", "MEDIUM", "Current Account"),
-        ("CENTRAL BANK", "HIGH", "FOMC Federal Funds Rate Decision"),
-        ("CENTRAL BANK", "HIGH", "FOMC Dot Plot Projections"),
-        ("CENTRAL BANK", "MEDIUM", "FOMC Meeting Minutes"),
-    ],
-    "EUR": [
-        ("INFLATION", "HIGH", "Eurozone Flash HICP Headline CPI YoY"),
-        ("INFLATION", "HIGH", "Eurozone Final HICP Headline CPI YoY"),
-        ("INFLATION", "HIGH", "Eurozone Core HICP CPI YoY"),
-        ("INFLATION", "HIGH", "German Preliminary CPI MoM"),
-        ("INFLATION", "HIGH", "German Preliminary CPI YoY"),
-        ("INFLATION", "MEDIUM", "Eurozone Producer Price Index (PPI) MoM"),
-        ("INFLATION", "MEDIUM", "Eurozone Producer Price Index (PPI) YoY"),
-        ("LABOR", "HIGH", "German Unemployment Change"),
-        ("LABOR", "HIGH", "German Unemployment Rate"),
-        ("LABOR", "MEDIUM", "Eurozone Unemployment Rate"),
-        ("LABOR", "MEDIUM", "Eurozone Negotiated Wage Growth QoQ"),
-        ("GROWTH", "HIGH", "HCOB Eurozone Flash Manufacturing PMI"),
-        ("GROWTH", "HIGH", "HCOB Eurozone Flash Services PMI"),
-        ("GROWTH", "HIGH", "HCOB German Flash Manufacturing PMI"),
-        ("GROWTH", "HIGH", "German IFO Business Climate"),
-        ("GROWTH", "HIGH", "Eurozone Flash GDP QoQ"),
-        ("GROWTH", "HIGH", "Eurozone Flash GDP YoY"),
-        ("GROWTH", "HIGH", "German ZEW Economic Sentiment"),
-        ("GROWTH", "MEDIUM", "Eurozone Retail Sales MoM"),
-        ("GROWTH", "MEDIUM", "German Industrial Production MoM"),
-        ("GROWTH", "MEDIUM", "Eurozone Current Account"),
-        ("CENTRAL BANK", "HIGH", "ECB Deposit Facility Rate Decision"),
-        ("CENTRAL BANK", "HIGH", "ECB Main Refinancing Rate Decision"),
-        ("CENTRAL BANK", "MEDIUM", "ECB Monetary Policy Meeting Accounts"),
-    ],
-    "GBP": [
-        ("INFLATION", "HIGH", "UK Headline CPI YoY"),
-        ("INFLATION", "HIGH", "UK Core CPI YoY"),
-        ("INFLATION", "HIGH", "UK Services CPI YoY"),
-        ("INFLATION", "MEDIUM", "UK PPI Output MoM"),
-        ("INFLATION", "MEDIUM", "UK PPI Input MoM"),
-        ("LABOR", "HIGH", "Average Earnings Index 3M/YoY"),
-        ("LABOR", "HIGH", "Average Earnings ex-Bonus 3M/YoY"),
-        ("LABOR", "HIGH", "Claimant Count Change"),
-        ("LABOR", "HIGH", "UK ILO Unemployment Rate"),
-        ("GROWTH", "HIGH", "UK GDP MoM"),
-        ("GROWTH", "HIGH", "UK GDP QoQ"),
-        ("GROWTH", "HIGH", "S&P Global UK Flash Manufacturing PMI"),
-        ("GROWTH", "HIGH", "S&P Global UK Flash Services PMI"),
-        ("GROWTH", "HIGH", "UK Retail Sales MoM"),
-        ("GROWTH", "HIGH", "UK Retail Sales YoY"),
-        ("GROWTH", "MEDIUM", "UK Current Account"),
-        ("CENTRAL BANK", "HIGH", "BoE Official Bank Rate Decision"),
-        ("CENTRAL BANK", "HIGH", "MPC Official Bank Rate Vote Split"),
-    ],
-    "JPY": [
-        ("INFLATION", "HIGH", "Tokyo Core CPI YoY"),
-        ("INFLATION", "HIGH", "National Core CPI YoY"),
-        ("INFLATION", "HIGH", "National Core-Core CPI YoY"),
-        ("INFLATION", "MEDIUM", "Japan Corporate Goods Price Index (PPI) YoY"),
-        ("LABOR", "HIGH", "Rengo Spring Shunto Wage Negotiation Tally"),
-        ("LABOR", "HIGH", "Japan Labor Cash Earnings YoY"),
-        ("LABOR", "MEDIUM", "Japan Unemployment Rate"),
-        ("GROWTH", "HIGH", "BoJ Tankan Large Manufacturers Index"),
-        ("GROWTH", "HIGH", "BoJ Tankan Large Non-Manufacturers Index"),
-        ("GROWTH", "HIGH", "Japan Preliminary GDP QoQ"),
-        ("GROWTH", "HIGH", "Japan Revised GDP QoQ"),
-        ("GROWTH", "MEDIUM", "Japan Retail Sales YoY"),
-        ("GROWTH", "MEDIUM", "Japan Industrial Production MoM"),
-        ("GROWTH", "MEDIUM", "Japan Current Account"),
-        ("CENTRAL BANK", "HIGH", "BoJ Overnight Call Rate Decision"),
-        ("CENTRAL BANK", "MEDIUM", "BoJ Summary of Opinions"),
-    ],
-    "CHF": [
-        ("INFLATION", "HIGH", "Swiss Headline CPI MoM"),
-        ("INFLATION", "HIGH", "Swiss Headline CPI YoY"),
-        ("INFLATION", "HIGH", "Swiss Core CPI YoY"),
-        ("INFLATION", "MEDIUM", "Swiss Producer & Import Prices MoM"),
-        ("LABOR", "MEDIUM", "Swiss Unemployment Rate"),
-        ("GROWTH", "HIGH", "Swiss GDP QoQ"),
-        ("GROWTH", "HIGH", "Swiss GDP YoY"),
-        ("GROWTH", "HIGH", "KOF Economic Barometer"),
-        ("GROWTH", "MEDIUM", "procure.ch Manufacturing PMI"),
-        ("GROWTH", "MEDIUM", "Swiss Current Account"),
-        ("CENTRAL BANK", "HIGH", "SNB Policy Rate Decision"),
-        ("CENTRAL BANK", "MEDIUM", "SNB Sight Deposits Weekly Data"),
-    ],
-    "AUD": [
-        ("INFLATION", "HIGH", "Australia Quarterly CPI QoQ"),
-        ("INFLATION", "HIGH", "Australia Quarterly CPI YoY"),
-        ("INFLATION", "HIGH", "Australia Trimmed Mean CPI QoQ"),
-        ("INFLATION", "HIGH", "Australia Trimmed Mean CPI YoY"),
-        ("INFLATION", "HIGH", "Australia Monthly CPI Indicator YoY"),
-        ("INFLATION", "MEDIUM", "Australia Wage Price Index QoQ"),
-        ("LABOR", "HIGH", "Australia Employment Change"),
-        ("LABOR", "HIGH", "Australia Unemployment Rate"),
-        ("LABOR", "MEDIUM", "NAB Business Confidence"),
-        ("GROWTH", "HIGH", "Australian GDP QoQ"),
-        ("GROWTH", "HIGH", "Australian GDP YoY"),
-        ("GROWTH", "HIGH", "Australia Retail Sales MoM"),
-        ("GROWTH", "MEDIUM", "Australia Trade Balance"),
-        ("GROWTH", "MEDIUM", "Australia Building Permits MoM"),
-        ("GROWTH", "MEDIUM", "Australia Current Account"),
-        ("CENTRAL BANK", "HIGH", "RBA Official Cash Rate Decision"),
-        ("CENTRAL BANK", "MEDIUM", "RBA Monetary Policy Meeting Minutes"),
-    ],
-    "NZD": [
-        ("INFLATION", "HIGH", "New Zealand Quarterly CPI QoQ"),
-        ("INFLATION", "HIGH", "New Zealand Quarterly CPI YoY"),
-        ("INFLATION", "HIGH", "New Zealand Non-Tradables CPI QoQ"),
-        ("INFLATION", "HIGH", "RBNZ 2-Year Inflation Expectations QoQ"),
-        ("LABOR", "HIGH", "New Zealand Quarterly Employment Change QoQ"),
-        ("LABOR", "HIGH", "New Zealand Unemployment Rate"),
-        ("LABOR", "HIGH", "New Zealand Labor Cost Index QoQ"),
-        ("GROWTH", "HIGH", "New Zealand Quarterly GDP QoQ"),
-        ("GROWTH", "HIGH", "New Zealand Quarterly GDP YoY"),
-        ("GROWTH", "HIGH", "Global Dairy Trade (GDT) Price Index"),
-        ("GROWTH", "MEDIUM", "ANZ Business Confidence"),
-        ("GROWTH", "MEDIUM", "New Zealand Building Permits MoM"),
-        ("GROWTH", "MEDIUM", "New Zealand Current Account"),
-        ("CENTRAL BANK", "HIGH", "RBNZ Official Cash Rate (OCR) Decision"),
-        ("CENTRAL BANK", "MEDIUM", "RBNZ Monetary Policy Review"),
-    ],
-    "CAD": [
-        ("INFLATION", "HIGH", "Canadian Headline CPI MoM"),
-        ("INFLATION", "HIGH", "Canadian Headline CPI YoY"),
-        ("INFLATION", "HIGH", "Canadian CPI-Trim YoY"),
-        ("INFLATION", "HIGH", "Canadian CPI-Median YoY"),
-        ("INFLATION", "MEDIUM", "BoC Business Outlook Survey Inflation Expectations"),
-        ("LABOR", "HIGH", "Canadian Employment Change"),
-        ("LABOR", "HIGH", "Canadian Unemployment Rate"),
-        ("LABOR", "HIGH", "Canadian Average Hourly Wages YoY"),
-        ("GROWTH", "HIGH", "Canadian Monthly GDP MoM"),
-        ("GROWTH", "HIGH", "Canadian Quarterly GDP QoQ"),
-        ("GROWTH", "HIGH", "Canada Retail Sales MoM"),
-        ("GROWTH", "HIGH", "Canada Core Retail Sales MoM"),
-        ("GROWTH", "HIGH", "Ivey PMI"),
-        ("GROWTH", "MEDIUM", "Canada Merchandise Trade Balance"),
-        ("GROWTH", "MEDIUM", "Canada Building Permits MoM"),
-        ("GROWTH", "MEDIUM", "Canada Current Account"),
-        ("CENTRAL BANK", "HIGH", "Bank of Canada Overnight Rate Decision"),
-        ("CENTRAL BANK", "MEDIUM", "BoC Summary of Deliberations"),
-    ],
-}
-
-
-def _detect_category(title, default_cat="CENTRAL BANKS"):
-    t = (title or "").lower()
-    if any(k in t for k in ("deficit", "debt", "fiscal", "budget", "stimulus", "spending bill", "shutdown", "bond supply", "treasury issuance", "austerity")):
-        return "FISCAL / DEBT"
-    if any(k in t for k in ("yield", "treasury", "bund", "gilt", "jgb", "bond", "10-year", "2-year", "spread", "sovereign")):
-        return "BONDS / YIELDS"
-    if any(k in t for k in ("oil", "crude", "wti", "brent", "opec", "gold", "silver", "copper", "commodity", "natural gas", "iron ore", "dairy")):
-        return "COMMODITIES"
-    if any(k in t for k in ("war", "sanction", "iran", "israel", "ukraine", "china", "geopolit", "middle east", "nato", "military")):
-        return "GEOPOLITICS"
-    if any(k in t for k in ("cpi", "pce", "ppi", "inflation", "prices")):
-        return "INFLATION"
-    if any(k in t for k in ("payroll", "nfp", "unemployment", "jobs", "wage", "earnings", "labor", "labour")):
-        return "LABOR"
-    if any(k in t for k in ("gdp", "pmi", "retail sales", "recession", "growth", "industrial")):
-        return "GROWTH"
-    if any(k in t for k in ("fed", "fomc", "ecb", "boe", "boj", "snb", "rba", "rbnz", "boc", "rate", "powell", "warsh", "lagarde", "bailey", "ueda", "bullock", "macklem")):
-        return "CENTRAL BANKS"
-    return default_cat
-
-
-def fetch_cross_asset_regime():
-    """Fetches genuine CBOE VIX, VIX3M, S&P 500, WTI Crude Oil and US HY Credit Spread from St. Louis Fed (FRED) in parallel."""
-    series_map = {
-        "vix": ("VIXCLS", 20.4),
-        "vix3m": ("VXVCLS", 21.8),
-        "sp500": ("SP500", 5892.4),
-        "wtiOil": ("DCOILWTICO", 79.85),
-        "hySpreadBps": ("BAMLH0A0HYM2", 3.42),
-    }
-
-    def _fetch_fred_latest(item):
-        key, (fred_id, default_val) = item
-        try:
-            url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={fred_id}"
-            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-            with urllib.request.urlopen(req, timeout=6) as resp:
-                lines = [ln.strip() for ln in resp.read().decode("utf-8", errors="ignore").splitlines() if ln.strip()]
-            pts = []
-            for ln in reversed(lines[1:]):
-                parts = ln.split(",")
-                if len(parts) >= 2 and parts[1] not in ("", "."):
-                    try:
-                        pts.append(float(parts[1]))
-                        if len(pts) == 2:
-                            break
-                    except ValueError:
-                        continue
-            if pts:
-                latest = pts[0]
-                prev = pts[1] if len(pts) > 1 else latest
-                return key, latest, prev
-        except Exception:
-            pass
-        return key, default_val, default_val
-
-    vals = {}
-    prevs = {}
-    with ThreadPoolExecutor(max_workers=5) as ex:
-        for key, latest, prev in ex.map(_fetch_fred_latest, series_map.items()):
-            vals[key] = latest
-            prevs[key] = prev
-
-    vix = round(float(vals["vix"]), 2)
-    vix3m = round(float(vals["vix3m"]), 2)
-    vix_term_spread = round(vix3m - vix, 2)
-    sp500 = round(float(vals["sp500"]), 2)
-    sp500_chg_pct = round(((sp500 - float(prevs["sp500"])) / float(prevs["sp500"])) * 100.0, 2) if prevs["sp500"] else 0.0
-    wti = round(float(vals["wtiOil"]), 2)
-    hy_bps = int(round(float(vals["hySpreadBps"]) * 100)) if vals["hySpreadBps"] < 25 else int(round(float(vals["hySpreadBps"])))
-
-    regime = "RISK-OFF" if (vix >= 19.0 or hy_bps >= 360 or vix_term_spread < 0) else "RISK-ON"
-
-    # Weighted Risk-On score (0–100): VIX level + HY credit spreads + VIX term structure (Contango vs Backwardation)
-    vix_component = max(0.0, min(100.0, 100.0 - (vix - 12.0) * 4.5))
-    hy_component = max(0.0, min(100.0, 100.0 - (hy_bps - 260) * 0.45))
-    term_bonus = 8.0 if vix_term_spread >= 1.5 else (0.0 if vix_term_spread >= 0 else -14.0)
-    risk_score = max(5, min(95, int(round(vix_component * 0.55 + hy_component * 0.45 + term_bonus))))
-    risk_off_pct = 100 - risk_score
-
-    return {
-        "regime": regime,
-        "vix": vix,
-        "vix3m": vix3m,
-        "vixTermSpread": vix_term_spread,
-        "sp500": sp500,
-        "sp500ChgPct": sp500_chg_pct,
-        "wtiOil": wti,
-        "hySpreadBps": hy_bps,
-        "riskSentimentScore": risk_score,
-        "riskOffIntensity": risk_off_pct,
-    }
-
-
-def fetch_cftc_cot_live():
-    """Fetches live CFTC Traders in Financial Futures (TFF) positioning for all G8 currencies via the official free CFTC Socrata API (no API key needed)."""
-    cftc_codes = {
-        "USD": ("098662", "USD INDEX - ICE FUTURES U.S."),
-        "EUR": ("099741", "EURO FX - CME"),
-        "GBP": ("096742", "BRITISH POUND - CME"),
-        "JPY": ("097741", "JAPANESE YEN - CME"),
-        "CHF": ("092741", "SWISS FRANC - CME"),
-        "AUD": ("232741", "AUSTRALIAN DOLLAR - CME"),
-        "NZD": ("112741", "NZ DOLLAR - CME"),
-        "CAD": ("090741", "CANADIAN DOLLAR - CME"),
-    }
-    cot_out = {}
-
-    def _fetch_one(item):
-        ccy, (code, label) = item
-        try:
-            params = urllib.parse.urlencode({
-                "cftc_contract_market_code": code,
-                "$order": "report_date_as_yyyy_mm_dd DESC",
-                "$limit": 52,
-            })
-            url = f"https://publicreporting.cftc.gov/resource/gpe5-46if.json?{params}"
-            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json"})
-            with urllib.request.urlopen(req, timeout=10) as resp:
-                rows = json.loads(resp.read().decode("utf-8", errors="ignore"))
-            if not isinstance(rows, list) or not rows:
-                return ccy, None
-
-            net_series = []
-            for r in rows:
-                am_l = float(r.get("asset_mgr_positions_long") or 0)
-                am_s = float(r.get("asset_mgr_positions_short") or 0)
-                lf_l = float(r.get("lev_money_positions_long") or 0)
-                lf_s = float(r.get("lev_money_positions_short") or 0)
-                net_series.append((am_l + lf_l) - (am_s + lf_s))
-
-            latest = rows[0]
-            prev_net = net_series[1] if len(net_series) > 1 else net_series[0]
-            am_long = float(latest.get("asset_mgr_positions_long") or 0)
-            am_short = float(latest.get("asset_mgr_positions_short") or 0)
-            lf_long = float(latest.get("lev_money_positions_long") or 0)
-            lf_short = float(latest.get("lev_money_positions_short") or 0)
-
-            long_total = int(round(am_long + lf_long))
-            short_total = int(round(am_short + lf_short))
-            net_total = long_total - short_total
-            weekly_chg = int(round(net_total - prev_net))
-            am_net = int(round(am_long - am_short))
-            lf_net = int(round(lf_long - lf_short))
-
-            min_n = min(net_series)
-            max_n = max(net_series)
-            span = (max_n - min_n) or 1.0
-            pct_52w = max(0, min(100, int(round(((net_total - min_n) / span) * 100.0))))
-
-            if pct_52w >= 85 and net_total > 0:
-                signal = "CROWDED LONG"
-            elif pct_52w <= 15 and net_total < 0:
-                signal = "CROWDED SHORT"
-            elif net_total < 0 and weekly_chg > 2500:
-                signal = "SHORT COVERING"
-            elif net_total > 0:
-                signal = "NET LONG"
-            elif net_total < 0:
-                signal = "NET SHORT"
-            else:
-                signal = "NEUTRAL"
-
-            report_date = str(latest.get("report_date_as_yyyy_mm_dd") or "")[:10]
-            summary = (
-                f"Live CFTC TFF report ({report_date}): {ccy} net institutional exposure sits at {net_total:+,} contracts "
-                f"({pct_52w}th percentile over 52 weeks, weekly change {weekly_chg:+,}). "
-                f"Leveraged Hedge Funds hold {lf_net:+,} net contracts and Asset Managers hold {am_net:+,} net contracts."
-            )
-            return ccy, {
-                "cftcCode": code,
-                "contractName": label,
-                "reportDate": report_date,
-                "netContracts": net_total,
-                "longContracts": long_total,
-                "shortContracts": short_total,
-                "leveragedFundsNet": lf_net,
-                "assetManagersNet": am_net,
-                "weeklyChange": weekly_chg,
-                "percentile52w": pct_52w,
-                "signal": signal,
-                "summary": summary,
-            }
-        except Exception as err:
-            print(f"[WARN] CFTC COT fetch failed for {ccy}: {err}")
-            return ccy, None
-
-    with ThreadPoolExecutor(max_workers=8) as ex:
-        for ccy, data in ex.map(_fetch_one, cftc_codes.items()):
-            if data:
-                cot_out[ccy] = data
-    print(f"[OK] Live CFTC COT/TFF positioning synced: {len(cot_out)}/8 G8 currencies.")
-    return cot_out
-
-
-def fetch_free_frankfurter_fx_rates():
-    """Fetches live G8 spot FX rates & 7-day percentage changes from ECB / Frankfurter API (100% free)."""
-    pairs = [
-        ("EUR", "USD"), ("GBP", "USD"), ("AUD", "USD"), ("NZD", "USD"),
-        ("USD", "JPY"), ("USD", "CHF"), ("USD", "CAD"),
-        ("EUR", "GBP"), ("EUR", "JPY"), ("EUR", "CHF"), ("EUR", "AUD"), ("EUR", "NZD"), ("EUR", "CAD"),
-        ("GBP", "JPY"), ("GBP", "CHF"), ("GBP", "AUD"), ("GBP", "NZD"), ("GBP", "CAD"),
-        ("AUD", "JPY"), ("AUD", "CHF"), ("AUD", "NZD"), ("AUD", "CAD"),
-        ("NZD", "JPY"), ("NZD", "CHF"), ("NZD", "CAD"),
-        ("CAD", "JPY"), ("CAD", "CHF"), ("CHF", "JPY"),
-    ]
-    rates_out = {}
-    try:
-        req = urllib.request.Request("https://api.frankfurter.app/latest?from=USD", headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req, timeout=8) as resp:
-            latest_data = json.loads(resp.read().decode("utf-8"))
-        usd_rates = latest_data.get("rates", {})
-        usd_rates["USD"] = 1.0
-
-        week_ago = (datetime.now(timezone.utc) - timedelta(days=7)).strftime("%Y-%m-%d")
-        req_w = urllib.request.Request(f"https://api.frankfurter.app/{week_ago}?from=USD", headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req_w, timeout=8) as resp_w:
-            prev_data = json.loads(resp_w.read().decode("utf-8"))
-        prev_usd = prev_data.get("rates", {})
-        prev_usd["USD"] = 1.0
-
-        for b, q in pairs:
-            if b in usd_rates and q in usd_rates:
-                spot = usd_rates[q] / usd_rates[b]
-                decimals = 2 if q == "JPY" else 4
-                chg_pct = 0.0
-                if b in prev_usd and q in prev_usd:
-                    prev_spot = prev_usd[q] / prev_usd[b]
-                    if prev_spot:
-                        chg_pct = round(((spot - prev_spot) / prev_spot) * 100.0, 2)
-                rates_out[f"{b}/{q}"] = {
-                    "spot": round(spot, decimals),
-                    "chg1wPct": chg_pct,
-                }
-        print(f"[OK] ECB / Frankfurter FX rates synced: {len(rates_out)} G8 pairs.")
-    except Exception as err:
-        print(f"[WARN] Frankfurter FX fetch issue: {err}")
-    return rates_out
-
-
-def fetch_live_news_wire():
-    """Fetches fresh (<= 5 days) English-only G8 headlines strictly from Tier-1 financial sources (Reuters, Bloomberg, Financial Times, WSJ, CNBC, MarketWatch, FXStreet)."""
-    now_utc = datetime.now(timezone.utc)
-    cutoff_dt = now_utc - timedelta(days=5)
-
-    ALLOWED_SOURCES = (
-        "reuters",
-        "bloomberg",
-        "financial times",
-        "wall street journal",
-        "wsj",
-        "cnbc",
-        "fxstreet",
-        "marketwatch",
-    )
-
-    def _is_english_ascii(text):
-        if not text:
-            return False
-        non_latin = sum(1 for ch in text if ord(ch) > 0x024F)
-        return non_latin == 0
-
-    queries = [
-        ("USD", "CENTRAL BANKS", "(site:reuters.com OR site:bloomberg.com OR site:cnbc.com OR site:ft.com OR site:wsj.com) Federal Reserve FOMC interest rates when:5d"),
-        ("USD", "INFLATION", "(site:reuters.com OR site:bloomberg.com OR site:cnbc.com OR site:wsj.com) US CPI PCE PPI inflation when:5d"),
-        ("USD", "LABOR", "(site:reuters.com OR site:bloomberg.com OR site:cnbc.com OR site:marketwatch.com) US payrolls NFP unemployment jobs when:5d"),
-        ("USD", "BONDS / YIELDS", "(site:reuters.com OR site:bloomberg.com OR site:cnbc.com OR site:ft.com) Treasury yields 10-year bond spread forex when:5d"),
-        ("USD", "COMMODITIES", "(site:reuters.com OR site:bloomberg.com OR site:cnbc.com OR site:marketwatch.com) crude oil WTI OPEC gold commodities forex when:5d"),
-        ("USD", "FISCAL / DEBT", "(site:reuters.com OR site:bloomberg.com OR site:ft.com OR site:wsj.com) US fiscal deficit debt budget Treasury issuance when:5d"),
-        ("USD", "GEOPOLITICS", "(site:reuters.com OR site:bloomberg.com OR site:ft.com OR site:cnbc.com) Middle East geopolitics sanctions forex when:5d"),
-        ("EUR", "CENTRAL BANKS", "(site:reuters.com OR site:bloomberg.com OR site:ft.com OR site:fxstreet.com) ECB Lagarde Eurozone inflation EUR when:5d"),
-        ("GBP", "CENTRAL BANKS", "(site:reuters.com OR site:bloomberg.com OR site:ft.com OR site:fxstreet.com) Bank of England BoE Bailey UK inflation GBP when:5d"),
-        ("JPY", "CENTRAL BANKS", "(site:reuters.com OR site:bloomberg.com OR site:cnbc.com OR site:fxstreet.com) Bank of Japan BoJ Ueda Yen JPY when:5d"),
-        ("CHF", "CENTRAL BANKS", "(site:reuters.com OR site:bloomberg.com OR site:fxstreet.com) Swiss National Bank SNB Swiss Franc CHF when:5d"),
-        ("AUD", "CENTRAL BANKS", "(site:reuters.com OR site:bloomberg.com OR site:fxstreet.com) Reserve Bank of Australia RBA AUD when:5d"),
-        ("NZD", "CENTRAL BANKS", "(site:reuters.com OR site:bloomberg.com OR site:fxstreet.com) Reserve Bank of New Zealand RBNZ NZD when:5d"),
-        ("CAD", "CENTRAL BANKS", "(site:reuters.com OR site:bloomberg.com OR site:fxstreet.com) Bank of Canada BoC CAD oil when:5d"),
-    ]
-
-    def _fetch_one(args):
-        ccy, default_cat, q = args
-        items_out = []
-        try:
-            rss_url = f"https://news.google.com/rss/search?q={urllib.parse.quote(q)}&hl=en-US&gl=US&ceid=US:en"
-            req = urllib.request.Request(rss_url, headers={"User-Agent": "Mozilla/5.0"})
-            with urllib.request.urlopen(req, timeout=6) as resp:
-                xml_bytes = resp.read()
-            root = ET.fromstring(xml_bytes)
-            for item in root.findall(".//item"):
-                raw_title = (item.findtext("title") or "").strip()
-                if not raw_title:
-                    continue
-                clean_title = re.sub(r"\s+-\s+[^-]+$", "", raw_title).strip() or raw_title
-                if not _is_english_ascii(clean_title):
-                    continue
-
-                pub_date_raw = (item.findtext("pubDate") or "").strip()
-                pub_dt = None
-                if pub_date_raw:
-                    try:
-                        pub_dt = parsedate_to_datetime(pub_date_raw).astimezone(timezone.utc)
-                        if pub_dt < cutoff_dt:
-                            continue
-                    except Exception:
-                        pub_dt = None
-
-                source_el = item.find("source")
-                source_name = (source_el.text if source_el is not None and source_el.text else "").strip()
-                source_clean = re.sub(r"^www\.", "", source_name, flags=re.IGNORECASE).strip()
-                src_low = source_clean.lower()
-                if not any(ok in src_low for ok in ALLOWED_SOURCES):
-                    continue
-
-                link = (item.findtext("link") or "").strip()
-                raw_desc = html.unescape((item.findtext("description") or "").strip())
-
-                li_matches = re.findall(r"<li[^>]*>(.*?)</li>", raw_desc, flags=re.DOTALL | re.IGNORECASE)
-                extracted_snippets = []
-                for li in li_matches:
-                    txt = re.sub(r"<[^>]+>", " ", li)
-                    txt = re.sub(r"\s+", " ", txt).strip()
-                    if txt and len(txt) > 18 and _is_english_ascii(txt) and txt not in extracted_snippets:
-                        extracted_snippets.append(txt)
-
-                plain_desc = re.sub(r"<[^>]+>", " ", raw_desc)
-                plain_desc = re.sub(r"\s+", " ", plain_desc).strip()
-                if not _is_english_ascii(plain_desc):
-                    plain_desc = ""
-
-                t_low = clean_title.lower()
-                is_bearish = any(w in t_low for w in ("cut", "dovish", "slump", "drop", "fall", "weak", "contraction", "slowdown", "recession", "disinflation", "miss", "pause"))
-                direction = "BEARISH" if is_bearish else "BULLISH"
-                category = _detect_category(clean_title, default_cat)
-                iso_pub = pub_dt.strftime("%Y-%m-%dT%H:%M:%SZ") if pub_dt else now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
-
-                if extracted_snippets:
-                    summary_en = (
-                        f"{clean_title}. "
-                        f"{' '.join(extracted_snippets[:12])} "
-                        f"Institutional macro desks are evaluating this {category.lower()} development for its direct impact on {ccy} policy rate expectations, sovereign yield curves, and cross-currency capital flows across G8 pairs."
-                    )
-                elif plain_desc and plain_desc.lower() not in clean_title.lower():
-                    summary_en = (
-                        f"{clean_title}. {plain_desc} "
-                        f"From an institutional FX perspective, this {category.lower()} update shapes near-term pricing for {ccy} interest rate differentials, real yields, and relative positioning against G8 peers."
-                    )
-                else:
-                    summary_en = (
-                        f"{clean_title}. "
-                        f"Reported by {source_clean} under {category.lower()}, this development influences market expectations for the {ccy} monetary policy trajectory, front-end sovereign bond yields, and institutional risk sentiment across major G8 currency pairs."
-                    )
-
-                takeaways = []
-                for snip in extracted_snippets:
-                    if snip not in takeaways:
-                        takeaways.append(snip)
-                if not takeaways and plain_desc and plain_desc.lower() != clean_title.lower():
-                    clean_desc = re.sub(rf"\s+{re.escape(source_clean)}\s*$", "", plain_desc, flags=re.IGNORECASE).strip()
-                    if clean_desc and clean_desc.lower() != clean_title.lower():
-                        takeaways.append(clean_desc)
-                # Forțăm exact 3 key takeaways detaliate pentru fiecare știre
-                fallback_takeaways = [
-                    f"Core Development ({source_clean}): {clean_title}. Markets are digesting how this shifts the macro narrative for {ccy} within the {category.lower()} theme.",
-                    f"Rates & Sovereign Yield Transmission: Repricing in {ccy} short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
-                    f"Institutional FX Bias ({ccy} • {direction}): With sentiment skewed {direction.lower()}, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure.",
-                ]
-                for fb in fallback_takeaways:
-                    if len(takeaways) >= 3:
-                        break
-                    if fb not in takeaways:
-                        takeaways.append(fb)
-                takeaways = takeaways[:3]
-
-                items_out.append({
-                    "title": clean_title,
-                    "source": source_clean,
-                    "category": category,
-                    "currency": ccy,
-                    "dir": direction,
-                    "impact": "HIGH" if any(k in t_low for k in ("rate", "fomc", "ecb", "boe", "boj", "snb", "rba", "rbnz", "boc", "cpi", "pce", "nfp", "payroll", "gdp", "war", "tariff", "oil")) else "MEDIUM",
-                    "publishedAt": iso_pub,
-                    "currencyImpacts": [{"code": ccy, "dir": direction}],
-                    "summaryEn": summary_en,
-                    "keyTakeaways": takeaways,
-                    "fullArticleText": " | ".join(extracted_snippets) if extracted_snippets else plain_desc,
-                    "url": link,
-                })
-        except Exception:
-            pass
-        return items_out
-
-    stories = []
-    seen_titles = set()
-    with ThreadPoolExecutor(max_workers=8) as ex:
-        for batch in ex.map(_fetch_one, queries):
-            for s in batch:
-                if s["title"] not in seen_titles:
-                    seen_titles.add(s["title"])
-                    stories.append(s)
-
-    stories.sort(key=lambda x: x.get("publishedAt", ""), reverse=True)
-    print(f"[OK] Live Tier-1 G8 news wire synced (<=5d): {len(stories)} English-only articles.")
-    return stories
-
-
-def fetch_fred_official_macro_series():
-    """Fetches genuine official macroeconomic time series & rolling 10-print history directly from FRED in parallel."""
-    series_catalog = {
-        "USD": [
-            {"id": "PCEPILFE", "title": "Core PCE Price Index MoM", "pillar": "INFLATION", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
-            {"id": "PCEPILFE", "title": "Core PCE Price Index YoY", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy", "unit": "%", "isMain": True},
-            {"id": "CPIAUCSL", "title": "Headline CPI MoM", "pillar": "INFLATION", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
-            {"id": "CPIAUCSL", "title": "Headline CPI YoY", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy", "unit": "%", "isMain": True},
-            {"id": "CPILFESL", "title": "Core CPI MoM", "pillar": "INFLATION", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
-            {"id": "CPILFESL", "title": "Core CPI YoY", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy", "unit": "%", "isMain": True},
-            {"id": "PPIACO", "title": "Producer Price Index (PPI) MoM", "pillar": "INFLATION", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
-            {"id": "PAYEMS", "title": "Nonfarm Payrolls (NFP)", "pillar": "LABOR", "impact": "HIGH", "mode": "diff", "unit": "K", "isMain": True},
-            {"id": "UNRATE", "title": "Unemployment Rate (U-3)", "pillar": "LABOR", "impact": "HIGH", "mode": "raw", "unit": "%", "isMain": True},
-            {"id": "CES0500000003", "title": "Average Hourly Earnings MoM", "pillar": "LABOR", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
-            {"id": "CES0500000003", "title": "Average Hourly Earnings YoY", "pillar": "LABOR", "impact": "HIGH", "mode": "yoy", "unit": "%", "isMain": True},
-            {"id": "ICSA", "title": "Initial Jobless Claims", "pillar": "LABOR", "impact": "MEDIUM", "mode": "raw", "unit": "", "isMain": True},
-            {"id": "RSAFS", "title": "Advance Retail Sales MoM", "pillar": "GROWTH", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
-            {"id": "INDPRO", "title": "Industrial Production MoM", "pillar": "GROWTH", "impact": "MEDIUM", "mode": "mom", "unit": "%", "isMain": True},
-            {"id": "A191RL1Q225SBEA", "title": "Advance GDP QoQ", "pillar": "GROWTH", "impact": "HIGH", "mode": "raw", "unit": "%", "isMain": True},
-            {"id": "A191RL1Q225SBEA", "title": "Preliminary GDP QoQ", "pillar": "GROWTH", "impact": "HIGH", "mode": "raw", "unit": "%", "isMain": True},
-            {"id": "A191RL1Q225SBEA", "title": "Final GDP QoQ", "pillar": "GROWTH", "impact": "HIGH", "mode": "raw", "unit": "%", "isMain": True},
-            {"id": "FEDFUNDS", "title": "FOMC Federal Funds Rate Decision", "pillar": "CENTRAL BANK", "impact": "HIGH", "mode": "raw", "unit": "%", "isMain": True},
-        ],
-        "EUR": [
-            {"id": "CP0000EZ19M086NEST", "title": "Eurozone Final HICP Headline CPI YoY", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy", "unit": "%", "isMain": True},
-            {"id": "LRHUTTTTEZM156S", "title": "Eurozone Unemployment Rate", "pillar": "LABOR", "impact": "MEDIUM", "mode": "raw", "unit": "%", "isMain": True},
-            {"id": "CLVMEURSCAB1GQEA19", "title": "Eurozone Flash GDP QoQ", "pillar": "GROWTH", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
-            {"id": "CLVMEURSCAB1GQEA19", "title": "Eurozone Flash GDP YoY", "pillar": "GROWTH", "impact": "HIGH", "mode": "yoy_q", "unit": "%", "isMain": True},
-            {"id": "EA19PRINTO01IXOBSAM", "title": "Eurozone Industrial Production MoM", "pillar": "GROWTH", "impact": "MEDIUM", "mode": "mom", "unit": "%", "isMain": True},
-            {"id": "ECBDFR", "title": "ECB Deposit Facility Rate Decision", "pillar": "CENTRAL BANK", "impact": "HIGH", "mode": "raw", "unit": "%", "isMain": True},
-        ],
-        "GBP": [
-            {"id": "GBRCPIALLMINMEI", "title": "UK Headline CPI YoY", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy", "unit": "%", "isMain": True},
-            {"id": "LMUNRRTTGBM156S", "title": "UK ILO Unemployment Rate", "pillar": "LABOR", "impact": "HIGH", "mode": "raw", "unit": "%", "isMain": True},
-            {"id": "UKNGDP", "title": "UK GDP QoQ", "pillar": "GROWTH", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
-            {"id": "GBRPROINDMISMEI", "title": "UK Industrial Production MoM", "pillar": "GROWTH", "impact": "MEDIUM", "mode": "mom", "unit": "%", "isMain": True},
-            {"id": "BOERUKM", "title": "BoE Official Bank Rate Decision", "pillar": "CENTRAL BANK", "impact": "HIGH", "mode": "raw", "unit": "%", "isMain": True},
-        ],
-        "JPY": [
-            {"id": "JPNCPIALLMINMEI", "title": "National Core CPI YoY", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy", "unit": "%", "isMain": True},
-            {"id": "LRUNTTTTJPM156S", "title": "Japan Unemployment Rate", "pillar": "LABOR", "impact": "MEDIUM", "mode": "raw", "unit": "%", "isMain": True},
-            {"id": "JPNRGDPEXP", "title": "Japan Preliminary GDP QoQ", "pillar": "GROWTH", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
-            {"id": "JPNRGDPEXP", "title": "Japan Revised GDP QoQ", "pillar": "GROWTH", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
-            {"id": "JPNPROINDMISMEI", "title": "Japan Industrial Production MoM", "pillar": "GROWTH", "impact": "MEDIUM", "mode": "mom", "unit": "%", "isMain": True},
-        ],
-        "CHF": [
-            {"id": "CHECPIALLMINMEI", "title": "Swiss Headline CPI MoM", "pillar": "INFLATION", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
-            {"id": "CHECPIALLMINMEI", "title": "Swiss Headline CPI YoY", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy", "unit": "%", "isMain": True},
-            {"id": "CLVMNACSCAB1GQCH", "title": "Swiss GDP QoQ", "pillar": "GROWTH", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
-            {"id": "CLVMNACSCAB1GQCH", "title": "Swiss GDP YoY", "pillar": "GROWTH", "impact": "HIGH", "mode": "yoy_q", "unit": "%", "isMain": True},
-        ],
-        "AUD": [
-            {"id": "AUSCPIALLQINMEI", "title": "Australia Quarterly CPI QoQ", "pillar": "INFLATION", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
-            {"id": "AUSCPIALLQINMEI", "title": "Australia Quarterly CPI YoY", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy_q", "unit": "%", "isMain": True},
-            {"id": "LRUNTTTTAUM156S", "title": "Australia Unemployment Rate", "pillar": "LABOR", "impact": "HIGH", "mode": "raw", "unit": "%", "isMain": True},
-        ],
-        "NZD": [
-            {"id": "NZLCPIALLQINMEI", "title": "New Zealand Quarterly CPI QoQ", "pillar": "INFLATION", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
-            {"id": "NZLCPIALLQINMEI", "title": "New Zealand Quarterly CPI YoY", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy_q", "unit": "%", "isMain": True},
-            {"id": "LRUNTTTTNZQ156S", "title": "New Zealand Unemployment Rate", "pillar": "LABOR", "impact": "HIGH", "mode": "raw", "unit": "%", "isMain": True},
-            {"id": "NAEXKP01NZQ189S", "title": "New Zealand Quarterly GDP QoQ", "pillar": "GROWTH", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
-            {"id": "NAEXKP01NZQ189S", "title": "New Zealand Quarterly GDP YoY", "pillar": "GROWTH", "impact": "HIGH", "mode": "yoy_q", "unit": "%", "isMain": True},
-        ],
-        "CAD": [
-            {"id": "CANCPIALLMINMEI", "title": "Canadian Headline CPI MoM", "pillar": "INFLATION", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
-            {"id": "CANCPIALLMINMEI", "title": "Canadian Headline CPI YoY", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy", "unit": "%", "isMain": True},
-            {"id": "LRUNTTTTCAM156S", "title": "Canadian Unemployment Rate", "pillar": "LABOR", "impact": "HIGH", "mode": "raw", "unit": "%", "isMain": True},
-            {"id": "NAEXKP01CAQ189S", "title": "Canadian Quarterly GDP QoQ", "pillar": "GROWTH", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
-            {"id": "CANSLRTTO02MLM", "title": "Canada Retail Sales MoM", "pillar": "GROWTH", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
-            {"id": "IRSTCB01CAM156N", "title": "Bank of Canada Overnight Rate Decision", "pillar": "CENTRAL BANK", "impact": "HIGH", "mode": "raw", "unit": "%", "isMain": True},
-        ],
-    }
-
-    tasks = [(ccy, spec) for ccy, items in series_catalog.items() for spec in items]
-    official_scorecards = {c: [] for c in G8_CURRENCIES}
-
-    def _fetch_series(pair):
-        ccy, spec = pair
-        try:
-            url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={spec['id']}"
-            req = urllib.request.Request(
-                url,
-                headers={
-                    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
-                    "Accept": "text/csv,*/*",
-                },
-            )
-            with urllib.request.urlopen(req, timeout=20) as resp:
-                lines = [ln.strip() for ln in resp.read().decode("utf-8", errors="ignore").splitlines() if ln.strip()]
-            pts = []
-            for ln in lines[1:]:
-                parts = ln.split(",")
-                if len(parts) >= 2 and parts[1] not in ("", "."):
-                    try:
-                        pts.append((parts[0], float(parts[1])))
-                    except ValueError:
-                        pass
-            if len(pts) < 5:
-                print(f"[FRED SKIP] {ccy} {spec['title']} ({spec['id']}): only {len(pts)} pts")
-                return None
-            vals = []
-            mode = spec["mode"]
-            unit = spec["unit"]
-            start_idx = 4 if mode == "yoy_q" else (1 if mode in ("raw", "diff", "mom") else 12)
-            for idx in range(min(start_idx, len(pts) - 1), len(pts)):
-                d_str, cur_v = pts[idx]
-                if mode == "raw":
-                    v = cur_v
-                elif mode == "diff":
-                    v = cur_v - pts[idx - 1][1]
-                elif mode == "mom":
-                    prev_v = pts[idx - 1][1]
-                    v = ((cur_v - prev_v) / prev_v) * 100.0 if prev_v else 0.0
-                elif mode == "yoy_q":
-                    base_v = pts[idx - 4][1] if idx >= 4 else pts[0][1]
-                    v = ((cur_v - base_v) / base_v) * 100.0 if base_v else 0.0
-                else:
-                    base_v = pts[idx - 12][1] if idx >= 12 else pts[0][1]
-                    v = ((cur_v - base_v) / base_v) * 100.0 if base_v else 0.0
-                fmt = f"{v:+.0f}{unit}" if mode == "diff" else f"{v:.2f}{unit}"
-                vals.append((d_str, fmt))
-            if len(vals) < 2:
-                return None
-            latest_date, latest_actual = vals[-1]
-            _, prev_actual = vals[-2]
-            hist = []
-            for h_idx in range(len(vals) - 1, max(0, len(vals) - 11), -1):
-                hd, ha = vals[h_idx]
-                hp = vals[h_idx - 1][1] if h_idx > 0 else "—"
-                hist.append({"date": hd, "actual": ha, "forecast": "—", "previous": hp})
-            print(f"[FRED OK] {ccy} {spec['title']} ({spec['id']}) = {latest_actual} ({latest_date})")
-            return (ccy, {
-                "pillar": spec["pillar"],
-                "impact": spec["impact"],
-                "isMain": True,
-                "title": spec["title"],
-                "actual": latest_actual,
-                "forecast": "—",
-                "previous": prev_actual,
-                "lastReleaseDate": latest_date,
-                "source": f"FRED Official ({spec['id']})",
-                "history": hist[:10],
-            })
-        except Exception as err:
-            print(f"[FRED FAIL] {ccy} {spec['title']} ({spec['id']}): {err}")
-            return None
-
-    with ThreadPoolExecutor(max_workers=3) as ex:
-        for res in ex.map(_fetch_series, tasks):
-            if res:
-                official_scorecards[res[0]].append(res[1])
-    return official_scorecards
-
-
-def _is_main_indicator(ccy, title):
-    t = (title or "").lower()
-    # 1. Exclude central bank decisions/speeches & noisy non-core releases
-    noise = (
-        "rate decision", "interest rate", "fomc", "ecb deposit", "ecb main",
-        "boe official", "mpc vote", "boj overnight", "summary of opinions",
-        "snb policy", "sight deposits", "rba official", "rba meeting minutes",
-        "monetary policy minutes", "monetary policy review", "rbnz ocr",
-        "official cash rate", "bank of canada overnight", "summary of deliberations",
-        "dot plot", "press conference", "speech", "auction", "bill", "bond",
-        "note", "redbook", "mba", "mortgage", "rig count", "baker hughes",
-        "eia", "api ", "natural gas", "crude oil", "gasoline", "distillate",
-        "dallas fed", "richmond fed", "kansas city", "philly fed", "empire state",
-        "chicago pmi", "nfib", "challenger", "jolts quits", "wholesale",
-        "business inventories", "pending home", "existing home", "new home",
-        "construction spending", "factory orders ex", "core pce prices qoq",
-        "gdp price index", "gdp sales", "real consumer spending",
-        "import prices", "export prices", "unit labour", "productivity",
-        "continuing jobless", "4-week average", "budget", "treasury",
-        "tic net", "foreign bond", "cftc", "consumer credit", "auto sales",
-        "car registrations", "house price", "halifax", "nationwide",
-        "rightmove", "cbi distributive", "brc ", "gfk ", "ecofin", "eurogroup",
-    )
-    if any(n in t for n in noise):
-        return False
-
-    # 2. Exact curated + MarketContext indicators per currency
-    exact_allow = {
-        "USD": (
-            "cpi mom", "cpi yoy", "core cpi mom", "core cpi yoy", "inflation rate mom", "inflation rate yoy", "core inflation rate",
-            "core pce", "pce price index",
-            "ppi mom", "ppi yoy", "core ppi", "producer price",
-            "ism manufacturing pmi", "ism services pmi", "ism manufacturing prices", "ism services prices",
-            "ism manufacturing new orders", "ism manufacturing employment",
-            "michigan inflation expectations", "michigan consumer sentiment", "consumer confidence", "cb consumer confidence",
-            "employment cost index", "non farm payrolls", "nonfarm payrolls",
-            "unemployment rate", "average hourly earnings", "jolts job openings",
-            "adp employment change", "initial jobless claims",
-            "gdp growth rate", "gdp qoq", "gdp yoy", "retail sales mom", "core retail sales",
-            "durable goods orders", "industrial production", "building permits",
-            "housing starts", "personal spending", "current account", "balance of trade",
-        ),
-        "EUR": (
-            "inflation rate yoy", "inflation rate flash", "hicp", "core inflation rate", "core cpi",
-            "ppi mom", "ppi yoy", "german cpi", "germany cpi",
-            "german unemployment", "unemployment rate", "wage growth", "employment change",
-            "manufacturing pmi", "services pmi", "ifo business climate", "zew economic sentiment",
-            "gdp growth rate", "gdp qoq", "gdp yoy", "retail sales", "industrial production",
-            "economic sentiment", "industrial sentiment", "services sentiment", "consumer confidence",
-            "current account", "balance of trade", "loans to households", "loans to companies",
-        ),
-        "GBP": (
-            "inflation rate yoy", "core inflation rate", "core cpi", "services inflation", "ppi output", "ppi input",
-            "average earnings", "claimant count", "unemployment rate",
-            "gdp mom", "gdp qoq", "gdp yoy", "gdp growth rate",
-            "manufacturing pmi", "services pmi", "retail sales", "industrial production",
-            "manufacturing production", "manufacturing output", "consumer confidence",
-            "factory orders", "current account", "balance of trade", "goods trade balance",
-        ),
-        "JPY": (
-            "tokyo core cpi", "tokyo cpi", "inflation rate yoy", "core cpi", "inflation rate ex-food",
-            "ppi mom", "ppi yoy", "corporate goods", "average cash earnings", "cash earnings",
-            "unemployment rate", "jobs/applications ratio", "tankan",
-            "gdp growth rate", "gdp qoq", "gdp yoy", "retail sales", "industrial production",
-            "consumer confidence", "machinery orders", "current account", "balance of trade", "exports yoy",
-        ),
-        "CHF": (
-            "inflation rate mom", "inflation rate yoy", "core cpi", "core inflation", "producer and import prices",
-            "unemployment rate", "gdp growth rate", "gdp qoq", "gdp yoy",
-            "kof leading", "kof economic", "manufacturing pmi", "procure.ch",
-            "consumer confidence", "current account", "retail sales", "balance of trade",
-        ),
-        "AUD": (
-            "inflation rate qoq", "inflation rate yoy", "monthly cpi", "trimmed mean cpi", "weighted median cpi",
-            "ppi qoq", "ppi yoy", "wage price index", "employment change", "full-time employment",
-            "unemployment rate", "nab business confidence", "business confidence", "consumer confidence",
-            "ai group manufacturing", "gdp growth rate", "gdp qoq", "gdp yoy",
-            "retail sales", "balance of trade", "trade balance", "building permits", "building approvals", "current account",
-        ),
-        "NZD": (
-            "inflation rate qoq", "inflation rate yoy", "business inflation expectations", "inflation expectations",
-            "employment change", "unemployment rate", "labour cost index", "labor cost index",
-            "gdp growth rate", "gdp qoq", "gdp yoy", "retail sales", "balance of trade", "trade balance",
-            "manufacturing pmi", "business confidence", "consumer confidence", "current account",
-            "global dairy trade", "gdt price index", "building permits",
-        ),
-        "CAD": (
-            "inflation rate mom", "inflation rate yoy", "core cpi", "cpi-trim", "cpi-median", "ppi mom", "ppi yoy",
-            "employment change", "unemployment rate", "average hourly wages",
-            "gdp mom", "gdp qoq", "gdp growth rate", "retail sales", "retail sales ex autos",
-            "ivey pmi", "business confidence", "housing starts", "building permits",
-            "balance of trade", "trade balance", "current account",
-        ),
-    }
-    return any(k in t for k in exact_allow.get(ccy, ()))
-
-
-def _classify_pillar(title):
-    t = (title or "").lower()
-    if any(k in t for k in ("cpi", "pce", "ppi", "inflation", "prices", "price index", "hicp", "trimmed mean", "weighted median", "corporate goods", "producer")):
-        return "INFLATION"
-    if any(k in t for k in ("payroll", "nfp", "unemployment", "jobless", "jolts", "adp", "earnings", "wage", "employment", "claimant", "jobs/applications", "labour cost", "labor cost", "eci")):
-        return "LABOR"
-    if any(k in t for k in ("rate decision", "interest rate", "fomc", "ecb deposit", "ecb main", "boe official", "mpc vote", "boj overnight", "summary of opinions", "snb policy", "sight deposits", "rba official", "rbnz ocr", "official cash rate", "bank of canada overnight", "summary of deliberations", "minutes", "press conference")):
-        return "CENTRAL BANK"
-    return "GROWTH"
-
-
-def fetch_economic_calendar_90d(existing_scorecards=None):
-    now_utc = datetime.now(timezone.utc)
-    start_dt = (now_utc - timedelta(days=120)).strftime("%Y-%m-%dT00:00:00.000Z")
-    end_dt = (now_utc + timedelta(days=35)).strftime("%Y-%m-%dT23:59:59.000Z")
-
-    country_to_ccy = {
-        "US": "USD",
-        "EU": "EUR",
-        "DE": "EUR",
-        "GB": "GBP",
-        "JP": "JPY",
-        "CH": "CHF",
-        "AU": "AUD",
-        "NZ": "NZD",
-        "CA": "CAD",
-    }
-
-    events = []
-    seen = set()
-
-    def _fmt_tv_val(val, unit, scale):
-        if val is None or val == "":
-            return ""
-        try:
-            num = float(val)
-            u = str(unit or "").strip()
-            sc = str(scale or "").strip().upper()
-            if u == "%":
-                return f"{num:.2f}%" if abs(num) < 10 else f"{num:.1f}%"
-            if sc in ("K", "M", "B", "T"):
-                return f"{num:.1f}{sc}"
-            if abs(num) >= 1000:
-                return f"{num:,.0f}"
-            return f"{num:.2f}" if num % 1 != 0 else f"{int(num)}"
-        except Exception:
-            return str(val).strip()
-
-    # Fetch SEPARATELY per country so TradingView's ~2,000-event cap never cuts off recent months!
-    country_batches = ["US", "EU,DE", "GB", "JP", "CH", "AU", "NZ", "CA"]
-    for c_batch in country_batches:
-        tv_url = (
-            f"https://economic-calendar.tradingview.com/events"
-            f"?from={urllib.parse.quote(start_dt)}&to={urllib.parse.quote(end_dt)}"
-            f"&countries={c_batch}"
-        )
-        try:
-            req = urllib.request.Request(
-                tv_url,
-                headers={
-                    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
-                    "Origin": "https://www.tradingview.com",
-                    "Referer": "https://www.tradingview.com/economic-calendar/",
-                    "Accept": "application/json",
-                },
-            )
-            with urllib.request.urlopen(req, timeout=12) as resp:
-                payload = json.loads(resp.read().decode("utf-8", errors="ignore"))
-            raw_items = payload.get("result", []) if isinstance(payload, dict) else []
-
-            for item in raw_items:
-                iso_country = str(item.get("country", "")).strip().upper()
-                ccy = country_to_ccy.get(iso_country)
-                if not ccy:
-                    continue
-                title = str(item.get("title") or item.get("indicator") or "").strip()
-                dt_raw = str(item.get("date") or "").strip()
-                if not title or not dt_raw:
-                    continue
-                try:
-                    ev_dt = datetime.fromisoformat(dt_raw.replace("Z", "+00:00")).astimezone(timezone.utc)
-                except Exception:
-                    continue
-
-                imp_num = int(item.get("importance") or 0)
-                impact = "HIGH" if imp_num >= 1 else ("MEDIUM" if imp_num == 0 else "LOW")
-
-                dedup_key = (ccy, title, ev_dt.strftime("%Y-%m-%d %H:%M"))
-                if dedup_key in seen:
-                    continue
-                seen.add(dedup_key)
-
-                unit = item.get("unit", "")
-                scale = item.get("scale", "")
-                actual_val = _fmt_tv_val(item.get("actual"), unit, scale)
-                forecast_val = _fmt_tv_val(item.get("forecast"), unit, scale)
-                prev_val = _fmt_tv_val(item.get("previous"), unit, scale)
-                is_passed = ev_dt <= now_utc
-
-                events.append({
-                    "date": ev_dt.strftime("%Y-%m-%d"),
-                    "dayLabel": ev_dt.strftime("%a, %b %d"),
-                    "time": ev_dt.strftime("%H:%M UTC"),
-                    "timestampUtc": ev_dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
-                    "currency": ccy,
-                    "pillar": _classify_pillar(title),
-                    "impact": impact,
-                    "isMain": impact in ("HIGH", "MEDIUM") and _is_main_indicator(ccy, title),
-                    "title": title,
-                    "actual": actual_val,
-                    "forecast": forecast_val,
-                    "previous": prev_val,
-                    "isPassed": is_passed,
-                    "source": "TradingView Official Calendar",
-                    "history": [],
-                })
-        except Exception as err:
-            print(f"[WARN] TradingView fetch issue for {c_batch}: {err}")
-
-    # Sursă secundară gratuită (ForexFactory thisweek XML) pentru datele care lipsesc sau întârzie pe TradingView
-    try:
-        ff_url = "https://nfs.faireconomy.media/ff_calendar_thisweek.xml"
-        req_ff = urllib.request.Request(ff_url, headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req_ff, timeout=10) as resp_ff:
-            ff_xml = resp_ff.read()
-        ff_root = ET.fromstring(ff_xml)
-        ny_tz = ZoneInfo("America/New_York") if ZoneInfo else timezone(timedelta(hours=-5))
-        for ev_el in ff_root.findall(".//event"):
-            ccy = (ev_el.findtext("country") or "").strip().upper()
-            if ccy not in G8_CURRENCIES:
-                continue
-            title = (ev_el.findtext("title") or "").strip()
-            actual_val = (ev_el.findtext("actual") or "").strip()
-            forecast_val = (ev_el.findtext("forecast") or "").strip()
-            prev_val = (ev_el.findtext("previous") or "").strip()
-            date_txt = (ev_el.findtext("date") or "").strip()
-            time_txt = (ev_el.findtext("time") or "").strip()
-            impact_txt = (ev_el.findtext("impact") or "MEDIUM").strip().upper()
-            if not title or not actual_val:
-                continue
-            ev_dt = None
-            for fmt in ("%m-%d-%Y %I:%M%p", "%m-%d-%Y %H:%M"):
-                try:
-                    naive_dt = datetime.strptime(f"{date_txt} {time_txt}", fmt)
-                    ev_dt = naive_dt.replace(tzinfo=ny_tz).astimezone(timezone.utc)
-                    break
-                except Exception:
-                    continue
-            if ev_dt is None:
-                try:
-                    ev_dt = datetime.strptime(date_txt, "%m-%d-%Y").replace(hour=12, tzinfo=timezone.utc)
-                except Exception:
-                    continue
-            dedup_key = (ccy, title, ev_dt.strftime("%Y-%m-%d %H:%M"))
-            if dedup_key in seen:
-                continue
-            seen.add(dedup_key)
-            events.append({
-                "date": ev_dt.strftime("%Y-%m-%d"),
-                "dayLabel": ev_dt.strftime("%a, %b %d"),
-                "time": ev_dt.strftime("%H:%M UTC"),
-                "timestampUtc": ev_dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
-                "currency": ccy,
-                "pillar": _classify_pillar(title),
-                "impact": "HIGH" if impact_txt == "HIGH" else ("MEDIUM" if impact_txt == "MEDIUM" else "LOW"),
-                "isMain": impact_txt in ("HIGH", "MEDIUM") and _is_main_indicator(ccy, title),
-                "title": title,
-                "actual": actual_val,
-                "forecast": forecast_val,
-                "previous": prev_val,
-                "isPassed": ev_dt <= now_utc,
-                "source": "ForexFactory Secondary Feed",
-                "history": [],
-            })
-        print("[OK] ForexFactory secondary calendar merged.")
-    except Exception as err:
-        print(f"[WARN] ForexFactory secondary fetch issue: {err}")
-
-    print(f"[OK] TradingView Economic Calendar synced (per-country): {len(events)} real G8 events.")
-
-    events.sort(key=lambda x: x["timestampUtc"])
-    fred_series = fetch_fred_official_macro_series()
-    scorecards = {c: [] for c in G8_CURRENCIES}
-
-    for ccy in G8_CURRENCIES:
-        fred_rows = fred_series.get(ccy, [])
-        prev_rows = (existing_scorecards or {}).get(ccy, [])
-        # Toate evenimentele reale cu ACTUAL din TradingView (cele mai noi primele)
-        ccy_tv_released = sorted(
-            [ev for ev in events if ev["currency"] == ccy and ev.get("actual")],
-            key=lambda x: x.get("timestampUtc", ""),
-            reverse=True,
-        )
-        ccy_tv_upcoming = [ev for ev in events if ev["currency"] == ccy and not ev.get("actual") and not ev.get("isPassed")]
-        print(f"[TV DEBUG] {ccy}: {len(ccy_tv_released)} released events with Actual")
-
-        grouped_by_title = {}
-        for ev in ccy_tv_released:
-            if ev["pillar"] == "CENTRAL BANK":
-                continue
-            raw_title = (ev.get("title") or "").strip()
-            if "gdp" in raw_title.lower():
-                print(f"[GDP DEBUG] {ccy} | title='{raw_title}' | actual='{ev.get('actual')}' | pass_main={_is_main_indicator(ccy, raw_title)} | pillar={ev.get('pillar')}")
-            if not raw_title or not _is_main_indicator(ccy, raw_title):
-                continue
-            # Grupăm după titlul curățat și normalizat (PPI / Retail Sales) ca să nu rămână pe o dată veche
-            norm_title = re.sub(r"\b(mom|yoy|qoq|nsa|sa|prel|preliminary|final|flash)\b", "", raw_title.lower())
-            key = re.sub(r"\s+", " ", norm_title).strip() or re.sub(r"\s+", " ", raw_title.lower()).strip()
-            if key not in grouped_by_title:
-                grouped_by_title[key] = {
-                    "latest": ev,
-                    "history": [],
-                }
-            elif ev.get("timestampUtc", "") > grouped_by_title[key]["latest"].get("timestampUtc", ""):
-                grouped_by_title[key]["latest"] = ev
-            entry = {
-                "date": ev["dayLabel"],
-                "actual": ev["actual"],
-                "forecast": ev["forecast"] or "—",
-                "previous": ev["previous"] or "—",
-            }
-            if not any(h["date"] == entry["date"] and h["actual"] == entry["actual"] for h in grouped_by_title[key]["history"]):
-                grouped_by_title[key]["history"].append(entry)
-
-        # Adăugăm toți indicatorii reali găsiți (zero Pending / zero "—")
-        seen_keys = set()
-        for key, bundle in grouped_by_title.items():
-            latest_ev = bundle["latest"]
-            title_low = latest_ev["title"].lower()
-            next_ev = next((u for u in ccy_tv_upcoming if u["title"].lower() == title_low), None)
-            seen_keys.add(key)
-            scorecards[ccy].append({
-                "pillar": latest_ev["pillar"],
-                "impact": latest_ev["impact"] if latest_ev["impact"] in ("HIGH", "MEDIUM") else "MEDIUM",
-                "isMain": True,
-                "title": latest_ev["title"],
-                "actual": latest_ev["actual"],
-                "forecast": latest_ev["forecast"] or "—",
-                "previous": latest_ev["previous"] or "—",
-                "lastReleaseDate": latest_ev["dayLabel"],
-                "lastReleaseUtc": latest_ev["timestampUtc"],
-                "nextReleaseDate": next_ev["dayLabel"] if next_ev else "Upcoming Cycle",
-                "source": "TradingView Live + 10M History",
-                "history": bundle["history"][:10],
-            })
-        # Bonus: adăugăm și seriile oficiale FRED DOAR dacă sunt proaspete (ultimele 100 de zile; 180 pentru GDP trimestrial)
-        for fr in fred_rows:
-            if fr["pillar"] == "CENTRAL BANK":
-                continue
-            is_gdp_q = "gdp" in fr.get("title", "").lower()
-            fr_cutoff = (now_utc - timedelta(days=180 if is_gdp_q else 100)).strftime("%Y-%m-%d")
-            if fr.get("lastReleaseDate", "") < fr_cutoff:
-                continue
-            fk = re.sub(r"\s+", " ", fr["title"].lower()).strip()
-            if fk in seen_keys:
-                continue
-            scorecards[ccy].append({
-                "pillar": fr["pillar"],
-                "impact": fr["impact"],
-                "isMain": True,
-                "title": fr["title"],
-                "actual": fr["actual"],
-                "forecast": fr["forecast"],
-                "previous": fr["previous"],
-                "lastReleaseDate": fr["lastReleaseDate"],
-                "nextReleaseDate": "Upcoming Cycle",
-                "source": fr["source"],
-                "history": fr.get("history", [])[:10],
-            })
-
-        # Sortăm: HIGH primele, apoi MEDIUM
-        scorecards[ccy].sort(key=lambda r: (0 if r["impact"] == "HIGH" else 1, r["pillar"], r["title"]))
-
-    return {
-        "windowStart": now_utc.strftime("%Y-%m-%d"),
-        "windowEnd": (now_utc + timedelta(days=35)).strftime("%Y-%m-%d"),
-        "events": events,
-        "scorecards": scorecards,
-    }
-
-
-def recalculate_dynamic_g8_profiles(existing_profiles, cross_asset, economic_calendar, stories, cot_live=None):
-    """Dynamic institutional scoring engine driven by live macro releases, news, speeches, VIX regime and live CFTC COT."""
-    profiles_out = {}
-    scorecards = economic_calendar.get("scorecards", {})
-    is_risk_off = cross_asset.get("regime") == "RISK-OFF"
-    wti_oil = float(cross_asset.get("wtiOil") or 0.0)
-
-    for ccy in G8_CURRENCIES:
-        prof = dict(existing_profiles.get(ccy) or {})
-        if cot_live and ccy in cot_live:
-            prof["cot"] = cot_live[ccy]
-
-        base_score = int(prof.get("score") or 50)
-        rows = scorecards.get(ccy, [])
-        beats = 0
-        misses = 0
-        for r in rows:
-            act_s = re.sub(r"[^0-9.\-+]", "", str(r.get("actual", "")))
-            fc_s = re.sub(r"[^0-9.\-+]", "", str(r.get("forecast", "")))
-            try:
-                a_v = float(act_s)
-                f_v = float(fc_s)
-                weight = 2 if r.get("impact") == "HIGH" else 1
-                if a_v > f_v:
-                    beats += weight
-                elif a_v < f_v:
-                    misses += weight
-            except ValueError:
-                pass
-        macro_delta = max(-7, min(7, beats - misses))
-
-        ccy_stories = [s for s in (stories or []) if (s.get("currency") or "").upper() == ccy]
-        news_bull = sum(1 for s in ccy_stories if (s.get("dir") or "").upper() == "BULLISH")
-        news_bear = sum(1 for s in ccy_stories if (s.get("dir") or "").upper() == "BEARISH")
-        hd_score = float((prof.get("hawkDove") or {}).get("score") or 0.0)
-        news_and_speech_delta = max(-5, min(5, (news_bull - news_bear) + int(round(hd_score / 2.5))))
-
-        cot = prof.get("cot") or {}
-        cot_net = float(cot.get("netContracts") or 0)
-        cot_chg = float(cot.get("weeklyChange") or 0)
-        cot_delta = (2 if cot_net > 10000 else (-2 if cot_net < -20000 else 0)) + (1 if cot_chg > 2000 else (-1 if cot_chg < -2000 else 0))
-        cot_delta = max(-3, min(3, cot_delta))
-
-        risk_geo_delta = 0
-        if is_risk_off:
-            if ccy in ("USD", "CHF"):
-                risk_geo_delta += 3
-            elif ccy in ("AUD", "NZD", "EUR"):
-                risk_geo_delta -= 3
-        else:
-            if ccy in ("AUD", "GBP", "CAD", "NZD"):
-                risk_geo_delta += 2
-            elif ccy in ("JPY", "CHF"):
-                risk_geo_delta -= 2
-        if wti_oil >= 78.0:
-            if ccy == "CAD":
-                risk_geo_delta += 2
-            elif ccy in ("EUR", "JPY"):
-                risk_geo_delta -= 1
-
-        new_score = max(12, min(96, base_score + macro_delta + news_and_speech_delta + cot_delta + risk_geo_delta))
-        prof["score"] = new_score
-        prof["bias"] = "BULLISH" if new_score >= 60 else ("BEARISH" if new_score <= 38 else "NEUTRAL")
-        prof["scoreBreakdown"] = {
-            "centralBankPolicy": min(96, max(15, new_score + int(round(hd_score)))),
-            "yieldsAndCarry": min(96, max(15, int(round(50 + float(prof.get("real10y") or 0) * 18)))),
-            "inflationDynamics": min(96, max(15, new_score - 2)),
-            "laborAndMacroReleases": min(96, max(15, 50 + macro_delta * 5)),
-            "cftcInstitutionalFlows": min(96, max(15, 50 + cot_delta * 10)),
-            "reerAndRiskRegime": min(96, max(15, 50 + risk_geo_delta * 6)),
-            "beatsCount": beats,
-            "missesCount": misses,
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AETHER G8 — Institutional FX Macro Terminal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
         }
-        profiles_out[ccy] = prof
-    return profiles_out
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #090d14;
+      color: #e2e8f0;
+      font-family: 'Inter', sans-serif;
+      transition: background-color 0.2s, color 0.2s;
+    }
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0f17;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+    /* LIGHT MODE CALD (CREAM / HÂRTIE) */
+    html.light body {
+      background-color: #f4f1ea !important;
+      color: #1e293b !important;
+    }
+    html.light header {
+      background-color: #fbf9f5f2 !important;
+      border-color: #ddd6c7 !important;
+    }
+    html.light .bg-\[\#0e1420\],
+    html.light .bg-\[\#0f1624\],
+    html.light .bg-\[\#0c121e\] {
+      background-color: #fbf9f5 !important;
+    }
+    html.light .bg-\[\#0a0f19\],
+    html.light .bg-\[\#080c14\],
+    html.light .bg-\[\#111827\] {
+      background-color: #efeae0 !important;
+    }
+    html.light .border-slate-800,
+    html.light .border-slate-800\/90,
+    html.light .border-slate-800\/70,
+    html.light .border-slate-700 {
+      border-color: #ddd6c7 !important;
+    }
+    html.light .text-white,
+    html.light .text-slate-100,
+    html.light .text-slate-200 {
+      color: #1e293b !important;
+    }
+    html.light .text-slate-300 {
+      color: #334155 !important;
+    }
+    html.light .text-slate-400,
+    html.light .text-slate-500 {
+      color: #64748b !important;
+    }
+    html.light .bg-blue-950\/40 {
+      background-color: #dbeafe !important;
+    }
+    html.light .bg-emerald-950\/75 {
+      background-color: #dcfce7 !important;
+    }
+    html.light .bg-rose-950\/75 {
+      background-color: #ffe4e6 !important;
+    }
+    @media print {
+      header, #btn-export-pdf, #btn-reset-desk, .desk-pil-btn, .desk-imp-btn, #desk-imp-all {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      .max-h-\[420px\] {
+        max-height: none !important;
+        overflow: visible !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#090d14] text-slate-200 selection:bg-blue-500/30">
+  <!-- TOP INSTITUTIONAL BAR -->
+  <header class="sticky top-0 z-30 border-b border-slate-800/90 bg-[#0b101b]/95 backdrop-blur">
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-3">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span class="font-bold tracking-wider text-sm sm:text-base text-white mono">AETHER <span class="text-blue-400">G8</span></span>
+        </div>
+        <span class="hidden md:inline-block text-[11px] px-2 py-0.5 rounded bg-slate-800/90 text-slate-400 border border-slate-700/70 mono" id="feed-status-badge">LIVE MACRO DESK</span>
+      </div>
 
+      <!-- G8 CURRENCY SELECTOR -->
+      <div class="flex flex-wrap items-center gap-1" id="ccy-bar"></div>
 
-def _call_gemini_json(prompt, api_key, timeout=45, temp=0.25):
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key={urllib.parse.quote(api_key)}"
-    body = {
-        "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {
-            "temperature": temp,
-            "responseMimeType": "application/json",
+      <div class="flex items-center gap-2 text-[11px] mono">
+        <button id="btn-theme-toggle" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold transition">
+          ☀️ Light
+        </button>
+        <button id="btn-export-pdf" class="px-2.5 py-1 rounded bg-emerald-600/90 hover:bg-emerald-500 text-white font-semibold border border-emerald-400/50 transition">
+          Export PDF
+        </button>
+      </div>
+    </div>
+
+    <!-- SUB-NAVIGATION TABS -->
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-5 border-t border-slate-800/70 flex items-center justify-between overflow-x-auto">
+      <nav class="flex items-center gap-1 py-1.5 text-xs mono" id="main-tabs">
+        <button data-tab="desk" class="tab-btn px-3 py-1.5 rounded font-semibold bg-blue-600 text-white">DESK</button>
+        <button data-tab="statement" class="tab-btn px-3 py-1.5 rounded font-semibold text-slate-400 hover:text-white hover:bg-slate-800/70">POLICY STATEMENT</button>
+        <button data-tab="allg8" class="tab-btn px-3 py-1.5 rounded font-semibold text-slate-400 hover:text-white hover:bg-slate-800/70">ALL G8</button>
+        <button data-tab="risk" class="tab-btn px-3 py-1.5 rounded font-semibold text-slate-400 hover:text-white hover:bg-slate-800/70">RISK REGIME</button>
+        <button data-tab="trade" class="tab-btn px-3 py-1.5 rounded font-semibold text-slate-400 hover:text-white hover:bg-slate-800/70">WHAT WE TRADE</button>
+        <button data-tab="calendar" class="tab-btn px-3 py-1.5 rounded font-semibold text-slate-400 hover:text-white hover:bg-slate-800/70">ECONOMIC CALENDAR</button>
+      </nav>
+      <div class="hidden lg:flex items-center gap-2 text-[11px] text-slate-400 mono">
+        <span id="last-updated-label">Synced: Live Feed</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="max-w-[1600px] mx-auto px-3 sm:px-5 py-4 space-y-4">
+    <!-- G8 LADDER STRIP -->
+    <section id="g8-ladder-section" class="bg-[#0e1420] border border-slate-800/90 rounded-lg p-3">
+      <div class="flex items-center justify-between mb-2">
+        <div class="flex items-center gap-2">
+          <span class="text-[11px] font-bold tracking-wider text-slate-300 mono">G8 FUNDAMENTAL STRENGTH LADDER (1–100)</span>
+          <span class="text-[10px] text-slate-500 mono">6-Pillar Auto-Scored (CB Policy, Real Yields, CPI, Labor/Releases, CFTC COT, BIS REER & VIX) • Click 2nd currency on DESK for Pair Mode</span>
+        </div>
+        <span class="text-[10px] text-blue-400 mono" id="active-selection-label">Active: USD</span>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2" id="g8-ladder-grid"></div>
+    </section>
+
+    <!-- DYNAMIC VIEWS -->
+    <section id="view-desk" class="space-y-4"></section>
+    <section id="view-pair" class="hidden space-y-4"></section>
+    <section id="view-statement" class="hidden space-y-4"></section>
+    <section id="view-calendar" class="hidden space-y-4"></section>
+    <section id="view-allg8" class="hidden space-y-4"></section>
+    <section id="view-risk" class="hidden space-y-4"></section>
+    <section id="view-trade" class="hidden space-y-4"></section>
+
+    <!-- BOTTOM FUNDAMENTAL DOSSIER (ONLY ON DESK SINGLE CCY) -->
+    <section id="bottom-analysis-wire" class="grid grid-cols-1 lg:grid-cols-12 gap-4 pt-1"></section>
+  </main>
+
+  <!-- STORY DETAIL MODAL (PUBLISHER CARD + KEY TAKEAWAYS) -->
+  <div id="story-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#0f1624] border border-slate-700 rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <span class="text-[11px] font-bold text-blue-400 mono">INSTITUTIONAL WIRE BRIEF & KEY TAKEAWAYS</span>
+        <button id="close-story-modal" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs mono">ESC / ✕</button>
+      </div>
+      <div class="space-y-4 text-xs sm:text-sm text-slate-300 leading-relaxed" id="story-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- CALENDAR EVENT HISTORY MODAL -->
+  <div id="calendar-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#0f1624] border border-slate-700 rounded-xl max-w-3xl w-full max-h-[88vh] overflow-y-auto p-5 shadow-2xl space-y-4">
+      <div class="flex items-start justify-between gap-3 border-b border-slate-800 pb-3">
+        <div>
+          <div class="flex items-center gap-2 text-[11px] mono mb-1" id="cal-modal-meta"></div>
+          <h3 class="text-base sm:text-lg font-bold text-white leading-snug" id="cal-modal-title"></h3>
+        </div>
+        <button id="close-cal-modal" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs mono">ESC / ✕</button>
+      </div>
+      <div class="space-y-3" id="cal-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- PAIR CASE MODAL -->
+  <div id="pair-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#0f1624] border border-slate-700 rounded-xl max-w-3xl w-full max-h-[88vh] overflow-y-auto p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h3 class="text-base sm:text-lg font-bold text-white mono" id="pair-modal-title"></h3>
+        <button id="close-pair-modal" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs mono">✕</button>
+      </div>
+      <div id="pair-modal-body" class="space-y-3 text-xs sm:text-sm text-slate-300 leading-relaxed"></div>
+    </div>
+  </div>
+
+  <script>
+    const G8 = ['USD', 'EUR', 'GBP', 'JPY', 'CHF', 'AUD', 'NZD', 'CAD'];
+    const STANDARD_G8_PAIRS = [
+      ['EUR', 'USD'], ['GBP', 'USD'], ['AUD', 'USD'], ['NZD', 'USD'],
+      ['USD', 'JPY'], ['USD', 'CHF'], ['USD', 'CAD'],
+      ['EUR', 'GBP'], ['EUR', 'JPY'], ['EUR', 'CHF'], ['EUR', 'AUD'], ['EUR', 'NZD'], ['EUR', 'CAD'],
+      ['GBP', 'JPY'], ['GBP', 'CHF'], ['GBP', 'AUD'], ['GBP', 'NZD'], ['GBP', 'CAD'],
+      ['AUD', 'JPY'], ['AUD', 'CHF'], ['AUD', 'NZD'], ['AUD', 'CAD'],
+      ['NZD', 'JPY'], ['NZD', 'CHF'], ['NZD', 'CAD'],
+      ['CAD', 'JPY'], ['CAD', 'CHF'], ['CHF', 'JPY']
+    ];
+
+    function normalizeFxPair(c1, c2) {
+      const found = STANDARD_G8_PAIRS.find(([b, q]) => (b === c1 && q === c2) || (b === c2 && q === c1));
+      return found ? { base: found[0], quote: found[1] } : { base: c1, quote: c2 };
+    }
+
+    function parseNumericVal(valStr) {
+      if (valStr === null || valStr === undefined) return null;
+      const s = String(valStr).trim().replace(/,/g, '');
+      if (!s || ['—', '-', 'Pending', 'N/A', 'Scheduled', 'Awaiting Print'].includes(s)) return null;
+      const m = s.match(/(-?\d+(?:\.\d+)?)/);
+      if (!m) return null;
+      let num = parseFloat(m[1]);
+      const low = s.toLowerCase();
+      if (low.endsWith('b')) num *= 1e9;
+      else if (low.endsWith('m')) num *= 1e6;
+      else if (low.endsWith('k')) num *= 1e3;
+      return num;
+    }
+
+    function computeRowStatus(actualStr, forecastStr, prevStr = '') {
+      const a = parseNumericVal(actualStr);
+      const f = parseNumericVal(forecastStr);
+      if (a !== null && f !== null) {
+        if (a > f) return 'BEAT';
+        if (a < f) return 'MISS';
+        return 'INLINE';
+      }
+      const p = parseNumericVal(prevStr);
+      if (a !== null && p !== null) {
+        if (a > p) return 'BEAT';
+        if (a < p) return 'MISS';
+        return 'INLINE';
+      }
+      return 'UPCOMING';
+    }
+
+    function isRecentRelease(dateStr) {
+      if (!dateStr) return false;
+      const s = String(dateStr).trim();
+      let dt = new Date(s);
+      if (Number.isNaN(dt.getTime())) {
+        dt = new Date(`${s} ${new Date().getFullYear()}`);
+      }
+      if (Number.isNaN(dt.getTime())) return false;
+      const diffDays = (Date.now() - dt.getTime()) / (1000 * 60 * 60 * 24);
+      return diffDays >= -1 && diffDays <= 7;
+    }
+
+    const DEFAULT_PROFILES = {
+      USD: {
+        bank: 'Federal Reserve (FOMC)',
+        score: 84,
+        bias: 'BULLISH',
+        conviction: 'High Conviction',
+        stance: 'Hawkish Hold',
+        voteSplit: '11-1 Hold',
+        hawkDove: {
+          score: 6.4,
+          label: 'STRONG HAWKISH',
+          headlinesScanned: 8,
+          rationale: 'Why +6.4 (STRONG HAWKISH): Under Chair Kevin Warsh, the Federal Reserve holds its policy target range at 4.00%–4.25% (effective 4.13%) while maintaining an inflation-adjusted real 10Y Treasury yield of +1.28% and shrinking the Fed balance sheet (QT). Sticky core services inflation combined with a resilient 4.0% unemployment rate prevents FOMC governors from committing to premature rate reductions.',
+          latestSpeeches: [
+            'Fed Chair Kevin Warsh Emphasizes Price Stability Mandate, Balance Sheet Discipline & Data-Dependent Rate Path',
+            'FOMC Minutes Highlight Resilient US GDP Expansion, Tight Labor Market & Upside Core Services Inflation Risks',
+            'Regional Fed Presidents Warn Neutral Rate (R-Star) Remains Structurally Higher Across the US Economy'
+          ]
         },
+        nextMeeting: 'Jan 29',
+        policy: 4.13,
+        y10: 4.96,
+        cpi: 3.68,
+        unemp: 4.0,
+        real10y: 1.28,
+        reerValuation: 'FAIR VALUE',
+        reerDeviationPct: 1.4,
+        cot: {
+          cftcCode: '098662',
+          contractName: 'USD INDEX - ICE FUTURES U.S.',
+          netContracts: 19450,
+          longContracts: 64800,
+          shortContracts: 45350,
+          leveragedFundsNet: 12400,
+          assetManagersNet: 16800,
+          weeklyChange: 3820,
+          percentile52w: 76,
+          signal: 'NET LONG',
+          summary: 'CFTC Legacy & Traders in Financial Futures (TFF) positioning confirms broad institutional accumulation of the US Dollar.'
+        },
+        correlations: { wti: 0.34, gold: -0.62, sp500: -0.41, vix: 0.58 },
+        theRead: 'At its latest policy meeting, the FOMC voted 11-1 to maintain the federal funds target range at 4.00%–4.25% (effective rate 4.13%) while continuing steady balance sheet runoff (QT).',
+        whatChanged: 'Removed language suggesting downside employment risks had increased, replacing it with balanced phrasing confirming labor market stability.',
+        rateTriggerGuidance: 'HIKE TRIGGER (+25 bps): Core PCE > 3.1% YoY alongside NFP > +250K. HOLD CONDITION: Core inflation 2.4%–2.9% YoY. CUT TRIGGER (-25 bps): Unemployment > 4.6% OR Core CPI < 2.3% YoY.',
+        committeeDynamics: '11-1 vote in favor of holding rates steady.',
+        views: {
+          inflation: 'Headline US CPI at 3.68% YoY and sticky supercore services inflation remain well above the 2.0% mandate.',
+          growth: 'US real GDP expansion continues to outperform all other G8 economies.',
+          labour: 'A 4.0% unemployment rate confirms a balanced and resilient US labor market.',
+          risk: 'With CBOE VIX holding above 20.0, USD retains its safe-haven liquidity advantage.'
+        },
+        thesisHeadline: 'US Growth Exceptionalism, Positive Real 10Y Carry (+1.28%) & Safe-Haven Liquidity Anchor USD',
+        thesisSummary: 'The US Dollar commands the #1 rank on the G8 Fundamental Strength Ladder (84/100), underpinned by superior domestic GDP growth, positive inflation-adjusted 10Y Treasury yields (+1.28%), and a Hawkish Hold FOMC posture.',
+        mostImportantDrivers: [
+          '10Y Real & Nominal Treasury Yield Advantage (+4.96% nominal / +1.28% real 10Y yield).',
+          'FOMC Hawkish Hold Policy Divergence vs active ECB/RBNZ easing.',
+          'Sticky Core Services CPI preventing premature rate cuts.',
+          'US Labor Market Resilience (4.0% unemployment rate).'
+        ],
+        reasons: [
+          'Highest positive inflation-adjusted real 10Y yield (+1.28%) among major G8 reserve currencies.',
+          'FOMC Hawkish Hold posture maintains wide 10Y yield spreads over EUR, JPY, and CHF.',
+          'Positive beta to CBOE VIX (+0.58) ensures USD acts as the primary global liquidity hedge.'
+        ],
+        bearishReasons: [
+          'High valuation & yield sensitivity to softer US payrolls.',
+          'Fiscal deficit & elevated Treasury issuance.'
+        ],
+        convictionNote: {
+          level: 'High',
+          persistencePct: 78,
+          horizon: 'Through the Jan 29 FOMC Rate Decision.',
+          sizingNote: 'Full standard institutional risk sizing favored on long USD against easing peers (EUR, NZD, JPY).',
+          refuteTrigger: 'US 10Y yields dropping below 4.45% or unemployment spiking above 4.6%.'
+        },
+        flipRisk: 'Nonfarm Payrolls dropping below +75K for two consecutive months or Core PCE plunging below 2.2% YoY.'
+      },
+      CHF: {
+        bank: 'Swiss National Bank (SNB)',
+        score: 76,
+        bias: 'BULLISH',
+        conviction: 'High Conviction',
+        stance: 'Defensive Floor',
+        voteSplit: 'Unanimous Hold',
+        hawkDove: {
+          score: -1.4,
+          label: 'BALANCED / NEUTRAL',
+          headlinesScanned: 5,
+          rationale: 'SNB policy rate stands at 0.00% with an extraordinarily high hurdle against returning to negative rates.',
+          latestSpeeches: ['SNB Signals Very High Threshold Before Negative Interest Rates']
+        },
+        nextMeeting: 'Mar 20',
+        policy: 0.00,
+        y10: 0.52,
+        cpi: 1.40,
+        unemp: 2.6,
+        real10y: -0.88,
+        reerValuation: 'FAIR VALUE',
+        reerDeviationPct: 1.8,
+        cot: {
+          cftcCode: '092741',
+          contractName: 'SWISS FRANC - CME',
+          netContracts: -14200,
+          longContracts: 21400,
+          shortContracts: 35600,
+          leveragedFundsNet: -8400,
+          assetManagersNet: -4200,
+          weeklyChange: 4650,
+          percentile52w: 62,
+          signal: 'SHORT COVERING',
+          summary: 'Active institutional short-covering in the Swiss Franc.'
+        },
+        correlations: { wti: -0.28, gold: 0.71, sp500: -0.54, vix: 0.66 },
+        theRead: 'The SNB held its policy rate steady at 0.00% and signaled a firm zero lower bound floor.',
+        whatChanged: 'Signaled the easing cycle has reached its terminal floor at 0.00%.',
+        rateTriggerGuidance: 'HIKE: CPI > 1.8%. HOLD: CPI 0.5%–1.5%. CUT: EUR/CHF < 0.9150 with deflation.',
+        committeeDynamics: 'Governing Board unanimous at 0.00%.',
+        views: {
+          inflation: 'Swiss CPI at 1.40% YoY stays anchored inside 0%–2%.',
+          growth: 'Massive ~8.0% of GDP current account surplus creates commercial CHF demand.',
+          labour: 'Tight 2.6% unemployment rate.',
+          risk: 'Premier European safe-haven (+0.66 VIX beta).'
+        },
+        thesisHeadline: 'SNB 0.00% Policy Floor, ~8% GDP Current Account Surplus & Safe-Haven Flows Propel CHF',
+        thesisSummary: 'The Swiss Franc ranks #2 on the G8 Fundamental Strength Ladder (76/100) as the premier European safe-haven currency.',
+        mostImportantDrivers: ['SNB 0.00% Zero Lower Bound Floor.', 'Massive ~8.0% Current Account Surplus.', 'Strong Safe-Haven VIX Beta (+0.66).'],
+        reasons: ['Compressing EUR–CHF policy spread as ECB cuts.', 'Strong safe-haven repatriation flows.'],
+        bearishReasons: ['Zero nominal carry makes CHF costly during calm Risk-On rallies.'],
+        convictionNote: { level: 'High', persistencePct: 74, horizon: 'Through Mar 20 SNB meeting.', sizingNote: 'Standard sizing favored on EUR/CHF shorts.', refuteTrigger: 'EUR/CHF closing above 0.9580.' },
+        flipRisk: 'Surprise SNB return to negative interest rates.'
+      },
+      GBP: {
+        bank: 'Bank of England (BoE)',
+        score: 64,
+        bias: 'BULLISH',
+        conviction: 'Moderate Conviction',
+        stance: 'Gradual Cut',
+        voteSplit: '7-2 Hold',
+        hawkDove: { score: 4.8, label: 'LEANING HAWKISH', headlinesScanned: 7, rationale: 'Bank Rate remains restrictive at 4.00% due to sticky UK services inflation.', latestSpeeches: ['BoE Warns Sticky Services Inflation Requires Gradual Approach'] },
+        nextMeeting: 'Feb 06',
+        policy: 4.00,
+        y10: 4.65,
+        cpi: 3.60,
+        unemp: 4.6,
+        real10y: 1.05,
+        reerValuation: 'FAIR VALUE',
+        reerDeviationPct: 1.2,
+        cot: { cftcCode: '096742', contractName: 'BRITISH POUND - CME', netContracts: 31200, longContracts: 78500, shortContracts: 47300, leveragedFundsNet: 18400, assetManagersNet: 14200, weeklyChange: 2150, percentile52w: 68, signal: 'NET LONG', summary: 'Institutional net longs accumulating on UK Gilt carry.' },
+        correlations: { wti: 0.12, gold: -0.18, sp500: 0.36, vix: -0.31 },
+        theRead: 'BoE voted 7-2 to maintain Bank Rate at 4.00%.',
+        whatChanged: 'Heavier emphasis on domestic wage persistence.',
+        rateTriggerGuidance: 'HIKE: Services CPI > 5.2%. HOLD: Services CPI > 4.2%. CUT: Services CPI < 3.8%.',
+        committeeDynamics: '7-2 vote split.',
+        views: { inflation: 'Sticky UK services CPI near 4.6% YoY.', growth: 'Resilient domestic services activity.', labour: 'Private-sector pay growth near 4.8% YoY.', risk: 'High-carry European currency.' },
+        thesisHeadline: 'Sticky UK Services Inflation & +191 bps 10Y Gilt Spread Over Bunds Support GBP',
+        thesisSummary: 'Sterling commands a restrictive 4.00% Bank Rate and +1.05% real 10Y Gilt yield.',
+        mostImportantDrivers: ['Restrictive 4.00% Bank Rate.', '+191 bps Gilt-Bund Spread.'],
+        reasons: ['Second highest real yield in G8.', 'Sticky UK services inflation.'],
+        bearishReasons: ['UK twin deficits.'],
+        convictionNote: { level: 'Moderate', persistencePct: 64, horizon: 'Through Feb 06 BoE MPC.', sizingNote: 'Slightly smaller sizing against safe-havens.', refuteTrigger: 'UK Services CPI < 3.6%.' },
+        flipRisk: 'Sharp slowdown in UK wage growth below 3.8%.'
+      },
+      CAD: {
+        bank: 'Bank of Canada (BoC)',
+        score: 54,
+        bias: 'NEUTRAL',
+        conviction: 'Moderate Conviction',
+        stance: 'Neutral Hold',
+        voteSplit: 'Unanimous Hold',
+        hawkDove: { score: 1.8, label: 'LEANING HAWKISH', headlinesScanned: 5, rationale: 'BoC shifted to a data-dependent neutral hold at 2.75%.', latestSpeeches: ['BoC Signals Gradual Data-Dependent Cadence'] },
+        nextMeeting: 'Jan 29',
+        policy: 2.75,
+        y10: 3.48,
+        cpi: 3.10,
+        unemp: 6.4,
+        real10y: 0.38,
+        reerValuation: 'UNDERVALUED',
+        reerDeviationPct: -3.2,
+        cot: { cftcCode: '090741', contractName: 'CANADIAN DOLLAR - CME', netContracts: -98400, longContracts: 34200, shortContracts: 132600, leveragedFundsNet: -54200, assetManagersNet: -41800, weeklyChange: 6400, percentile52w: 14, signal: 'CROWDED SHORT', summary: 'Crowded speculative shorts create short-squeeze potential.' },
+        correlations: { wti: 0.68, gold: 0.14, sp500: 0.42, vix: -0.35 },
+        theRead: 'BoC held its overnight rate at 2.75%.',
+        whatChanged: 'Dropped guidance for continuous 50 bps cuts.',
+        rateTriggerGuidance: 'HOLD: CPI 2.3%–3.1%. CUT: Unemployment > 6.9%.',
+        committeeDynamics: 'Governing Council unified.',
+        views: { inflation: 'Headline CPI at 3.10% YoY.', growth: 'Housing & consumption recovering.', labour: 'Unemployment at 6.4%.', risk: '+0.68 correlation with WTI crude oil.' },
+        thesisHeadline: 'Crude Oil Terms-of-Trade (+0.68 Beta), Undervalued BIS REER & BoC Hold Cushion CAD',
+        thesisSummary: 'Firm WTI oil and crowded shorts give CAD tactical strength against EUR and JPY.',
+        mostImportantDrivers: ['WTI Crude Oil (+0.68 beta).', 'Crowded CFTC shorts.'],
+        reasons: ['Energy export revenues.', 'BIS REER -3.2% undervalued.'],
+        bearishReasons: ['Elevated 6.4% unemployment.'],
+        convictionNote: { level: 'Low', persistencePct: 53, horizon: 'Through Jan 29 BoC.', sizingNote: 'Conservative sizing focused on crosses.', refuteTrigger: 'WTI oil < $68/bbl.' },
+        flipRisk: 'WTI oil collapsing below $68/bbl.'
+      },
+      AUD: {
+        bank: 'Reserve Bank of Australia (RBA)',
+        score: 48,
+        bias: 'NEUTRAL',
+        conviction: 'Low Conviction',
+        stance: 'Cautious Hold',
+        voteSplit: 'Unanimous Hold',
+        hawkDove: { score: 3.6, label: 'LEANING HAWKISH', headlinesScanned: 5, rationale: 'Highest nominal cash rate in G8 at 4.85%.', latestSpeeches: ['RBA Says Trimmed-Mean CPI Must Cool'] },
+        nextMeeting: 'Feb 18',
+        policy: 4.85,
+        y10: 4.78,
+        cpi: 4.90,
+        unemp: 4.9,
+        real10y: -0.12,
+        reerValuation: 'FAIR VALUE',
+        reerDeviationPct: -0.8,
+        cot: { cftcCode: '232741', contractName: 'AUSTRALIAN DOLLAR - CME', netContracts: -36800, longContracts: 48900, shortContracts: 85700, leveragedFundsNet: -21400, assetManagersNet: -14900, weeklyChange: -3100, percentile52w: 28, signal: 'NET SHORT', summary: 'Risk-Off VIX volatility weighs on AUD positioning.' },
+        correlations: { wti: 0.29, gold: 0.48, sp500: 0.64, vix: -0.61 },
+        theRead: 'RBA held the cash rate at 4.85%.',
+        whatChanged: 'Maintained vigilance on services inflation.',
+        rateTriggerGuidance: 'CUT: Trimmed-mean CPI < 2.9%.',
+        committeeDynamics: 'Board consensus favors patience.',
+        views: { inflation: 'Headline CPI at 4.90% YoY.', growth: 'Supported by public infrastructure and Asian demand.', labour: 'Unemployment at 4.9%.', risk: 'High negative beta (-0.61) to VIX.' },
+        thesisHeadline: 'Restrictive 4.85% RBA Cash Rate Clashes With Risk-Off VIX Headwinds',
+        thesisSummary: 'AUD outperforms NZD but faces VIX headwinds against USD and CHF.',
+        mostImportantDrivers: ['4.85% RBA Cash Rate.', 'Negative VIX Beta (-0.61).'],
+        reasons: ['+185 bps spread over RBNZ.'],
+        bearishReasons: ['Risk-Off selling pressure.'],
+        convictionNote: { level: 'Low', persistencePct: 52, horizon: 'Through Feb 18 RBA.', sizingNote: 'Favor AUD/NZD over AUD/USD.', refuteTrigger: 'VIX spiking above 25.' },
+        flipRisk: 'CBOE VIX spiking above 25.'
+      },
+      NZD: {
+        bank: 'Reserve Bank of New Zealand (RBNZ)',
+        score: 34,
+        bias: 'BEARISH',
+        conviction: 'High Conviction',
+        stance: 'Dovish Easing',
+        voteSplit: 'Unanimous Cut',
+        hawkDove: { score: -4.1, label: 'LEANING DOVISH', headlinesScanned: 5, rationale: 'RBNZ aggressively cut OCR to 3.00%.', latestSpeeches: ['RBNZ Projects Lower OCR Track'] },
+        nextMeeting: 'Feb 19',
+        policy: 3.00,
+        y10: 4.55,
+        cpi: 3.70,
+        unemp: 5.7,
+        real10y: 0.85,
+        reerValuation: 'UNDERVALUED',
+        reerDeviationPct: -3.5,
+        cot: { cftcCode: '112741', contractName: 'NZ DOLLAR - CME', netContracts: -44200, longContracts: 19800, shortContracts: 64000, leveragedFundsNet: -26500, assetManagersNet: -16200, weeklyChange: -5200, percentile52w: 18, signal: 'NET SHORT', summary: 'Funds expanded net NZD shorts.' },
+        correlations: { wti: 0.21, gold: 0.35, sp500: 0.68, vix: -0.65 },
+        theRead: 'RBNZ lowered the Official Cash Rate to 3.00%.',
+        whatChanged: 'Guided toward accommodative settings.',
+        rateTriggerGuidance: 'CUT: Unemployment > 6.0%.',
+        committeeDynamics: 'MPC unified.',
+        views: { inflation: 'Cooled enough for rapid easing.', growth: 'Cyclical contraction.', labour: 'Unemployment rose to 5.7%.', risk: 'Severe negative VIX beta (-0.65).' },
+        thesisHeadline: 'Front-Loaded RBNZ Easing & Rising Unemployment (5.7%) Weigh Heavily on NZD',
+        thesisSummary: 'Aggressive RBNZ cuts leave NZD structurally vulnerable against USD, CHF, GBP, and AUD.',
+        mostImportantDrivers: ['RBNZ Easing to 3.00%.', '5.7% Unemployment Rate.'],
+        reasons: ['Weak domestic spare capacity.'],
+        bearishReasons: ['-185 bps OCR discount vs RBA.'],
+        convictionNote: { level: 'High', persistencePct: 75, horizon: 'Through Feb 19 RBNZ.', sizingNote: 'Bearish bias favored.', refuteTrigger: 'NZD/USD closing above 0.6150.' },
+        flipRisk: 'Global Risk-On surge with VIX < 15.'
+      },
+      EUR: {
+        bank: 'European Central Bank (ECB)',
+        score: 30,
+        bias: 'BEARISH',
+        conviction: 'High Conviction',
+        stance: 'Dovish Easing',
+        voteSplit: 'Unanimous Cut',
+        hawkDove: { score: -5.6, label: 'STRONG DOVISH', headlinesScanned: 8, rationale: 'ECB cut deposit rate to 2.50% amid German industrial contraction.', latestSpeeches: ['ECB Lagarde Signals Downward Rate Path'] },
+        nextMeeting: 'Jan 30',
+        policy: 2.50,
+        y10: 2.74,
+        cpi: 3.70,
+        unemp: 6.6,
+        real10y: -0.96,
+        reerValuation: 'FAIR VALUE',
+        reerDeviationPct: -0.5,
+        cot: { cftcCode: '099741', contractName: 'EURO FX - CME', netContracts: -68500, longContracts: 152400, shortContracts: 220900, leveragedFundsNet: -48200, assetManagersNet: -19500, weeklyChange: -8900, percentile52w: 19, signal: 'NET SHORT', summary: 'Asset managers and hedge funds expanded net EUR shorts.' },
+        correlations: { wti: -0.46, gold: 0.22, sp500: 0.39, vix: -0.48 },
+        theRead: 'ECB lowered deposit rate to 2.50% and dropped restrictive pledge.',
+        whatChanged: 'Downgraded Eurozone GDP projections.',
+        rateTriggerGuidance: 'CUT: Composite PMI < 49.5.',
+        committeeDynamics: 'Doves dominate.',
+        views: { inflation: 'Negative real 10Y Bund yield (-0.96%).', growth: 'German industrial recession.', labour: '6.6% unemployment (highest in G8).', risk: 'Premier institutional funding short.' },
+        thesisHeadline: 'German Industrial Stagnation, -222 bps 10Y Spread & Dovish ECB Drive EUR Weakness',
+        thesisSummary: 'With -222 bps 10Y spread vs US Treasuries, EUR remains a core short against USD, CHF, and GBP.',
+        mostImportantDrivers: ['-222 bps Bund-Treasury Spread.', 'German industrial contraction.'],
+        reasons: ['Dovish ECB easing trajectory.'],
+        bearishReasons: ['Short-covering risk on German stimulus.'],
+        convictionNote: { level: 'High', persistencePct: 77, horizon: 'Through Jan 30 ECB.', sizingNote: 'Core short bias.', refuteTrigger: 'EUR/USD closing above 1.0780.' },
+        flipRisk: 'Major German fiscal stimulus.'
+      },
+      JPY: {
+        bank: 'Bank of Japan (BoJ)',
+        score: 26,
+        bias: 'BEARISH',
+        conviction: 'High Conviction',
+        stance: 'Ultra-Gradual',
+        voteSplit: '8-1 Hold',
+        hawkDove: { score: -3.2, label: 'LEANING DOVISH', headlinesScanned: 6, rationale: 'BoJ holds overnight call rate at 1.25% with negative real 10Y yields (-0.68%).', latestSpeeches: ['BoJ Ueda Stresses Patience Amid Trade Uncertainty'] },
+        nextMeeting: 'Jan 24',
+        policy: 1.25,
+        y10: 1.62,
+        cpi: 2.30,
+        unemp: 2.4,
+        real10y: -0.68,
+        reerValuation: 'UNDERVALUED',
+        reerDeviationPct: -11.4,
+        cot: { cftcCode: '097741', contractName: 'JAPANESE YEN - CME', netContracts: -49600, longContracts: 61200, shortContracts: 110800, leveragedFundsNet: -34800, assetManagersNet: -12400, weeklyChange: -4300, percentile52w: 32, signal: 'NET SHORT', summary: 'Non-commercial accounts expanded net short JPY exposure.' },
+        correlations: { wti: -0.58, gold: 0.31, sp500: -0.44, vix: 0.49 },
+        theRead: 'BoJ voted 8-1 to maintain the overnight call rate at 1.25%.',
+        whatChanged: 'Stressed patience while monitoring spring Shunto wage negotiations.',
+        rateTriggerGuidance: 'HIKE: Shunto wages > 5.0%. HOLD: Trade uncertainty. CUT: Severe global recession.',
+        committeeDynamics: '8-1 vote in favor of holding at 1.25%.',
+        views: { inflation: 'Negative real 10Y JGB yield (-0.68%).', growth: 'Modest and uneven GDP growth.', labour: 'Tight 2.4% unemployment rate.', risk: 'Primary carry funding currency while VIX < 25.' },
+        thesisHeadline: 'Negative Real Yields (-0.68%), -334 bps US Spread & Ultra-Gradual BoJ Keep JPY Soft',
+        thesisSummary: 'With a -334 bps 10Y spread vs US Treasuries, JPY remains a primary funding short while VIX stays below 25.0.',
+        mostImportantDrivers: ['-334 bps JGB-Treasury Spread.', 'Ultra-gradual BoJ policy normalization.'],
+        reasons: ['Lowest policy rate (1.25%) in G8.'],
+        bearishReasons: ['Extreme -11.4% BIS REER undervaluation and MoF intervention risk.'],
+        convictionNote: { level: 'Moderate', persistencePct: 68, horizon: 'Through Jan 24 BoJ.', sizingNote: 'Use disciplined stops above 158.00.', refuteTrigger: 'USD/JPY below 149.50 or VIX > 25.' },
+        flipRisk: 'VIX spiking above 25 or direct MoF/BoJ FX intervention.'
+      }
+    };
+
+    function buildStrictNewsTakeaways(story, primaryCcy) {
+      const fullRaw = (story.fullArticleText || story.summaryEn || '').replace(/\s+/g, ' ').trim();
+      const bullets = [];
+      if (Array.isArray(story.keyTakeaways) && story.keyTakeaways.length) {
+        story.keyTakeaways.forEach(item => {
+          const clean = String(item || '').trim();
+          if (clean && !clean.startsWith('Headline Development (') && !clean.startsWith('Policy & Yield Channel (') && !clean.startsWith('FX Positioning (') && !bullets.includes(clean)) {
+            bullets.push(clean);
+          }
+        });
+      }
+      if (!bullets.length && fullRaw) {
+        bullets.push(fullRaw.slice(0, 900));
+      }
+      return bullets.slice(0, 6);
     }
-    req = urllib.request.Request(
-        url,
-        data=json.dumps(body).encode("utf-8"),
-        headers={"Content-Type": "application/json"},
-        method="POST",
-    )
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        raw = json.loads(resp.read().decode("utf-8", errors="ignore"))
-    candidates = raw.get("candidates") or []
-    if not candidates:
-        return None
-    parts = candidates[0].get("content", {}).get("parts") or []
-    text = "".join(p.get("text", "") for p in parts).strip()
-    if not text:
-        return None
-    return json.loads(text)
 
+    const FALLBACK_STORIES = [
+      {
+        title: 'Federal Reserve Officials Signal Patience on Rate Cuts as Core Services Inflation Remains Sticky',
+        source: 'Federal Reserve Press',
+        category: 'CENTRAL BANKS',
+        currency: 'USD',
+        dir: 'BULLISH',
+        impact: 'HIGH',
+        currencyImpacts: [{ code: 'USD', dir: 'BULLISH' }, { code: 'EUR', dir: 'BEARISH' }],
+        summaryEn: 'Federal Reserve policymakers emphasized that resilient US economic growth, low 4.0% unemployment, and sticky core services inflation warrant holding rates steady.',
+        keyTakeaways: ['FOMC holds target range at 4.00%–4.25%.', 'Widens 10Y Treasury spread over German Bunds.'],
+        url: 'https://www.federalreserve.gov/'
+      }
+    ];
 
-def query_single_currency_gemini(ccy, prof, cross_asset, economic_calendar, stories, api_key):
-    today_str = datetime.now(timezone.utc).strftime("%B %d, %Y")
-    bank_names = {
-        "USD": "Federal Reserve (FOMC)",
-        "EUR": "European Central Bank (ECB)",
-        "GBP": "Bank of England (BoE)",
-        "JPY": "Bank of Japan (BoJ)",
-        "CHF": "Swiss National Bank (SNB)",
-        "AUD": "Reserve Bank of Australia (RBA)",
-        "NZD": "Reserve Bank of New Zealand (RBNZ)",
-        "CAD": "Bank of Canada (BoC)",
-    }
-    bank = bank_names.get(ccy, ccy)
-    ccy_stories = [s["title"] for s in stories if s.get("currency") == ccy][:4]
-    sc_rows = economic_calendar.get("scorecards", {}).get(ccy, [])[:8]
-    sc_summary = "; ".join(f"{r.get('title')}: Actual {r.get('actual')} vs Forecast {r.get('forecast')} (Prev {r.get('previous')})" for r in sc_rows)
+    const state = {
+      activeTab: 'desk',
+      selected: ['USD'],
+      deskPillarFilter: 'ALL',
+      deskImpacts: ['HIGH', 'MEDIUM'],
+      allG8SelectedCcys: [],
+      allG8Cat: 'ALL',
+      allG8Impacts: ['HIGH', 'MEDIUM'],
+      liveData: null
+    };
 
-    prompt = (
-        f"Today is {today_str}. You are a Senior Institutional FX Macro Strategist writing an exhaustive, deeply analytical institutional dossier for {ccy} ({bank}). "
-        f"Live Macro Inputs: Fundamental Score={prof.get('score')}/100 ({prof.get('bias')}), Policy Rate={prof.get('policy')}%, 10Y Yield={prof.get('y10')}%, Real 10Y Yield={prof.get('real10y')}%, CPI={prof.get('cpi')}%, Unemployment={prof.get('unemp')}%, BIS REER={prof.get('reerValuation')} ({prof.get('reerDeviationPct')}%), Global Regime={cross_asset.get('regime')} (VIX={cross_asset.get('vix')}, WTI Oil=${cross_asset.get('wtiOil')}, US HY Spread={cross_asset.get('hySpreadBps')} bps). "
-        f"Recent Releases: {sc_summary or 'Standard G8 release schedule'}. Live Headlines: {' | '.join(ccy_stories) or 'Central bank policy divergence'}. "
-        "CRITICAL: Write exceptionally thorough, deeply detailed institutional prose explaining EVERY single fundamental, monetary, yield-curve, inflation, labor, fiscal, geopolitical, commodity, CFTC positioning, and cross-asset reason. "
-        "Return ONLY valid JSON with these exact keys:\n"
-        "- 'headline': sharp institutional headline (1 sentence)\n"
-        "- 'summary': 5 rich, deeply detailed paragraphs separated by \\n\\n (28-34 sentences total) explaining ALL reasons why {ccy} is {prof.get('bias')}.\n"
-        "- 'theRead': 3 rich paragraphs separated by \\n\\n (15-20 sentences total) giving a complete deconstruction of the latest central bank policy statement.\n"
-        "- 'whatChanged': 6-7 sentences detailing exact wording shifts vs the previous meeting.\n"
-        "- 'rateTriggerGuidance': 6-7 sentences specifying exact quantitative triggers for a HIKE, HOLD, and CUT.\n"
-        "- 'committeeDynamics': 5-6 sentences analyzing internal voting splits.\n"
-        "- 'hawkDoveUpdate': object with 'score' (number -10 to +10), 'label' (string), 'rationale' (8-10 detailed sentences), and 'latestSpeeches' (array of 5 recent remarks).\n"
-        "- 'readabilityBrief': object with 'whatCentralBankIsDoing', 'whyItMovesCurrency', 'howDesksTradeIt' — EACH 6-7 detailed sentences.\n"
-        "- 'views': object with 'inflation', 'growth', 'labour', 'risk' — EACH 6-7 detailed sentences.\n"
-        "- 'mostImportantDrivers': array of 8 high-impact institutional drivers currently dictating {ccy} price action, each with a clear 1-2 sentence explanation.\n"
-        "- 'reasons': array of 12 comprehensive, multi-sentence bullet points enumerating BULLISH reasons supporting {ccy} with concrete macro explanations.\n"
-        "- 'bearishReasons': array of 8 comprehensive, multi-sentence bullet points enumerating BEARISH risk factors weighing on {ccy} with concrete macro explanations.\n"
-        "- 'convictionNote': object with 'level' ('High' | 'Moderate' | 'Low'), 'persistencePct' (number 45-85), 'horizon' (string), 'sizingNote' (3-4 sentences), and 'refuteTrigger' (3-4 sentences).\n"
-        "- 'flipRisk': 6-7 sentences detailing exact invalidation triggers."
-    )
-    return _call_gemini_json(prompt, api_key, timeout=45, temp=0.25)
-
-
-def generate_deep_g8_theses_with_ai(profiles, cross_asset, economic_calendar, stories, existing_theses, last_ai_search_at):
-    """Generates deep dossiers in parallel (12h cache per currency) to keep workflow under 1 minute."""
-    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if not api_key:
-        print("[WARN] GEMINI_API_KEY missing; skipping AI narrative enrichment.")
-        return existing_theses, last_ai_search_at
-
-    now_utc = datetime.now(timezone.utc)
-    theses_out = dict(existing_theses or {})
-    to_generate = []
-
-    for ccy in G8_CURRENCIES:
-        prev_entry = theses_out.get(ccy)
-        if isinstance(prev_entry, dict) and len(prev_entry.get("summary", "")) > 900 and len(prev_entry.get("reasons") or []) >= 8:
-            cached_ts = prev_entry.get("_updatedAt", "")
-            if cached_ts:
-                try:
-                    age_mins = (now_utc - datetime.fromisoformat(cached_ts.replace("Z", "+00:00"))).total_seconds() / 60.0
-                    if age_mins < 710.0:
-                        print(f"[AI CACHE] {ccy} deep dossier cached {int(age_mins)}m ago.")
-                        continue
-                except Exception:
-                    pass
-        to_generate.append(ccy)
-
-    if to_generate:
-        def _worker(ccy):
-            parsed = query_single_currency_gemini(ccy, profiles.get(ccy, {}), cross_asset, economic_calendar, stories, api_key)
-            return ccy, parsed
-
-        with ThreadPoolExecutor(max_workers=4) as ex:
-            futures = {ex.submit(_worker, ccy): ccy for ccy in to_generate}
-            for fut in as_completed(futures):
-                ccy = futures[fut]
-                try:
-                    _, parsed = fut.result()
-                    if isinstance(parsed, dict) and parsed.get("summary"):
-                        parsed["_updatedAt"] = now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
-                        theses_out[ccy] = parsed
-                        print(f"[AI OK] {ccy} deep institutional dossier generated.")
-                    else:
-                        print(f"[AI WARN] {ccy} returned empty JSON.")
-                except Exception as err:
-                    print(f"[AI WARN] {ccy} generation failed: {err}")
-
-    for ccy, parsed in theses_out.items():
-        if not isinstance(parsed, dict):
-            continue
-        if isinstance(parsed.get("headline"), str) and parsed["headline"].strip():
-            profiles[ccy]["thesisHeadline"] = parsed["headline"].strip()
-        if isinstance(parsed.get("summary"), str) and parsed["summary"].strip():
-            profiles[ccy]["thesisSummary"] = parsed["summary"].strip()
-        if isinstance(parsed.get("mostImportantDrivers"), list) and parsed["mostImportantDrivers"]:
-            profiles[ccy]["mostImportantDrivers"] = parsed["mostImportantDrivers"]
-        if isinstance(parsed.get("reasons"), list) and parsed["reasons"]:
-            profiles[ccy]["reasons"] = parsed["reasons"]
-        if isinstance(parsed.get("bearishReasons"), list) and parsed["bearishReasons"]:
-            profiles[ccy]["bearishReasons"] = parsed["bearishReasons"]
-        if isinstance(parsed.get("convictionNote"), dict):
-            profiles[ccy]["convictionNote"] = parsed["convictionNote"]
-        if isinstance(parsed.get("flipRisk"), str) and parsed["flipRisk"].strip():
-            profiles[ccy]["flipRisk"] = parsed["flipRisk"].strip()
-        if isinstance(parsed.get("theRead"), str) and parsed["theRead"].strip():
-            profiles[ccy]["theRead"] = parsed["theRead"].strip()
-        if isinstance(parsed.get("whatChanged"), str) and parsed["whatChanged"].strip():
-            profiles[ccy]["whatChanged"] = parsed["whatChanged"].strip()
-        if isinstance(parsed.get("rateTriggerGuidance"), str) and parsed["rateTriggerGuidance"].strip():
-            profiles[ccy]["rateTriggerGuidance"] = parsed["rateTriggerGuidance"].strip()
-        if isinstance(parsed.get("committeeDynamics"), str) and parsed["committeeDynamics"].strip():
-            profiles[ccy]["committeeDynamics"] = parsed["committeeDynamics"].strip()
-        if isinstance(parsed.get("hawkDoveUpdate"), dict):
-            profiles[ccy]["hawkDove"] = {**profiles[ccy].get("hawkDove", {}), **parsed["hawkDoveUpdate"]}
-        if isinstance(parsed.get("readabilityBrief"), dict):
-            profiles[ccy]["readabilityBrief"] = parsed["readabilityBrief"]
-        if isinstance(parsed.get("views"), dict):
-            profiles[ccy]["views"] = {**profiles[ccy].get("views", {}), **parsed["views"]}
-
-    return theses_out, now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
-
-
-def main():
-    existing = {}
-    if os.path.exists("feed.json"):
-        try:
-            with open("feed.json", "r", encoding="utf-8") as f:
-                existing = json.load(f)
-        except Exception:
-            existing = {}
-
-    cross_asset = fetch_cross_asset_regime()
-    fx_rates = fetch_free_frankfurter_fx_rates()
-    cot_live = fetch_cftc_cot_live()
-    stories = fetch_live_news_wire()
-    economic_calendar = fetch_economic_calendar_90d(existing.get("economicCalendar", {}).get("scorecards", {}))
-    updated_profiles = recalculate_dynamic_g8_profiles(existing.get("profiles", {}), cross_asset, economic_calendar, stories, cot_live=cot_live)
-    merged_theses, new_ai_ts = generate_deep_g8_theses_with_ai(
-        updated_profiles,
-        cross_asset,
-        economic_calendar,
-        stories,
-        existing.get("theses", {}),
-        existing.get("lastAiSearchAt", ""),
-    )
-
-    feed = {
-        "updatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "lastAiSearchAt": new_ai_ts,
-        "crossAsset": cross_asset,
-        "fxRates": fx_rates or existing.get("fxRates", {}),
-        "profiles": updated_profiles,
-        "theses": merged_theses,
-        "stories": stories if stories else existing.get("stories", []),
-        "economicCalendar": economic_calendar,
+    function getProfile(code) {
+      const base = DEFAULT_PROFILES[code] || DEFAULT_PROFILES.USD;
+      const liveProf = state.liveData?.profiles?.[code];
+      const merged = !liveProf ? { ...base } : {
+        ...base,
+        ...(liveProf || {}),
+        hawkDove: { ...(base.hawkDove || {}), ...(liveProf?.hawkDove || {}) },
+        convictionNote: liveProf?.convictionNote || base.convictionNote,
+        mostImportantDrivers: liveProf?.mostImportantDrivers || base.mostImportantDrivers,
+        readabilityBrief: liveProf?.readabilityBrief || base.readabilityBrief,
+        theRead: liveProf?.theRead || base.theRead,
+        whatChanged: liveProf?.whatChanged || base.whatChanged,
+        rateTriggerGuidance: liveProf?.rateTriggerGuidance || base.rateTriggerGuidance,
+        committeeDynamics: liveProf?.committeeDynamics || base.committeeDynamics,
+        views: { ...(base.views || {}), ...(liveProf?.views || {}) }
+      };
+      if (merged.real10y === undefined) {
+        merged.real10y = Number((Number(merged.y10 || 0) - Number(merged.cpi || 0)).toFixed(2));
+      }
+      if (!merged.reerValuation) {
+        merged.reerValuation = 'FAIR VALUE';
+        merged.reerDeviationPct = 0.0;
+      }
+      return merged;
     }
 
-    with open("feed.json", "w", encoding="utf-8") as f:
-        json.dump(feed, f, indent=2, ensure_ascii=False)
-    print("[OK] feed.json updated successfully.")
+    function getCrossAsset() {
+      const liveCa = state.liveData?.crossAsset;
+      const defaults = {
+        regime: 'RISK-OFF',
+        vix: 20.4,
+        vix3m: 21.8,
+        vixTermSpread: 1.4,
+        sp500: 5892.4,
+        sp500ChgPct: -0.64,
+        wtiOil: 79.85,
+        goldSpot: 2684.5,
+        hySpreadBps: 342,
+        riskSentimentScore: 34,
+        riskOffIntensity: 66
+      };
+      return liveCa ? { ...defaults, ...liveCa } : defaults;
+    }
 
+    function biasBadge(dir) {
+      const d = (dir || '').toUpperCase();
+      if (d === 'BULLISH') return 'bg-emerald-500/15 text-emerald-400 border-emerald-500/40';
+      if (d === 'BEARISH') return 'bg-rose-500/15 text-rose-400 border-rose-500/40';
+      return 'bg-amber-500/15 text-amber-300 border-amber-500/40';
+    }
 
-if __name__ == "__main__":
-    main()
+    function formatDynamicTimeAgo(isoOrFallback, indexOffset = 0) {
+      if (isoOrFallback) {
+        const ts = Date.parse(isoOrFallback);
+        if (!Number.isNaN(ts)) {
+          const diffSec = Math.max(60, Math.floor((Date.now() - ts) / 1000));
+          const diffMin = Math.floor(diffSec / 60);
+          const diffHr = Math.floor(diffMin / 60);
+          const diffDay = Math.floor(diffHr / 24);
+          if (diffMin < 60) return `${diffMin}m ago`;
+          if (diffHr < 24) return `${diffHr}h ago`;
+          if (diffDay < 7) return `${diffDay}d ago`;
+          return `${Math.floor(diffDay / 7)}w ago`;
+        }
+      }
+      const mins = 14 + indexOffset * 28;
+      if (mins < 60) return `${mins}m ago`;
+      const hrs = Math.floor(mins / 60);
+      return hrs < 24 ? `${hrs}h ago` : `${Math.floor(hrs / 24)}d ago`;
+    }
+
+    function getStories() {
+      const raw = Array.isArray(state.liveData?.stories) && state.liveData.stories.length
+        ? state.liveData.stories
+        : FALLBACK_STORIES;
+      return raw.map((s, idx) => {
+        const primaryCcy = (s.currency || s.currencyImpacts?.[0]?.code || 'USD').toUpperCase();
+        const dir = (s.dir || s.currencyImpacts?.[0]?.dir || 'BULLISH').toUpperCase();
+        const impacts = Array.isArray(s.currencyImpacts) && s.currencyImpacts.length
+          ? s.currencyImpacts
+          : [{ code: primaryCcy, dir }];
+        return {
+          ...s,
+          currency: primaryCcy,
+          dir,
+          impact: (s.impact || 'HIGH').toUpperCase(),
+          currencyImpacts: impacts,
+          timeAgo: formatDynamicTimeAgo(s.publishedAt, idx),
+          keyTakeaways: buildStrictNewsTakeaways(s, primaryCcy)
+        };
+      });
+    }
+
+    function openStoryModal(story) {
+      if (!story) return;
+      const bodyEl = document.getElementById('story-modal-body');
+      const impactsHtml = (story.currencyImpacts || []).map(imp => {
+        const isUp = (imp.dir || '').toUpperCase() === 'BULLISH';
+        return `<span class="px-2 py-0.5 rounded border text-[11px] font-bold mono ${biasBadge(imp.dir)}">${isUp ? '↗' : '↘'} ${imp.code}</span>`;
+      }).join('');
+      const srcUpper = (story.source || 'MACRO WIRE').toUpperCase();
+
+      bodyEl.innerHTML = `
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center gap-2 text-[11px] text-slate-400 mono">
+            <span class="font-bold text-slate-200">${srcUpper}</span>
+            <span>|</span>
+            <span>🕒 ${story.timeAgo || 'Latest'}</span>
+            <span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 text-[10px]">${story.category || 'CENTRAL BANKS'}</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">${impactsHtml}</div>
+          <h3 class="text-base sm:text-xl font-bold text-white leading-snug">${story.title}</h3>
+          <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${story.summaryEn || ''}</p>
+        </div>
+        <div class="bg-[#0a0f19] border border-slate-800 rounded-xl p-4 space-y-2.5">
+          <div class="text-[11px] font-bold tracking-wider text-slate-300 mono uppercase">KEY TAKEAWAYS (${(story.keyTakeaways || []).length} POINTS FROM REPORT)</div>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-slate-200">
+            ${(story.keyTakeaways || []).map(k => `<li class="flex items-start gap-2.5"><span class="text-blue-400 font-bold mt-0.5">⊙</span><span class="leading-relaxed">${k}</span></li>`).join('')}
+          </ul>
+        </div>
+        ${story.url ? `<div class="pt-1 flex justify-end"><a href="${story.url}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold mono">Open Full Source Report ↗</a></div>` : ''}
+      `;
+      document.getElementById('story-modal').classList.remove('hidden');
+    }
+
+    // GATEKEEPER 24 DE PUNCTE + SCOR % DIRECT DIN SCORURILE MONEDELOR
+    function evaluateInstitutionalGatekeeper(baseCode, quoteCode) {
+      const b = getProfile(baseCode);
+      const q = getProfile(quoteCode);
+      const ca = getCrossAsset();
+      const diff = b.score - q.score;
+      const isBuy = diff >= 0;
+      const strong = isBuy ? b : q;
+      const weak = isBuy ? q : b;
+      const strongCode = isBuy ? baseCode : quoteCode;
+      const weakCode = isBuy ? quoteCode : baseCode;
+      const absDiff = Math.abs(diff);
+
+      const totalScoreSum = Math.max(1, Number(b.score || 0) + Number(q.score || 0));
+      const convictionPct = Math.round((Math.max(Number(b.score || 0), Number(q.score || 0)) / totalScoreSum) * 100);
+
+      const policySpreadBps = Math.round((strong.policy - weak.policy) * 100);
+      const nomSpreadBps = Math.round((strong.y10 - weak.y10) * 100);
+      const realSpreadBps = Math.round((strong.real10y - weak.real10y) * 100);
+      const laborSpread = Number((weak.unemp - strong.unemp).toFixed(1));
+      const cotStrong = strong.cot || { percentile52w: 50, netContracts: 0, weeklyChange: 0, leveragedFundsNet: 0, assetManagersNet: 0 };
+      const cotWeak = weak.cot || { percentile52w: 50, netContracts: 0, weeklyChange: 0, leveragedFundsNet: 0, assetManagersNet: 0 };
+      const hdStrong = Number((strong.hawkDove || {}).score || 0);
+      const hdWeak = Number((weak.hawkDove || {}).score || 0);
+      const sbStrong = strong.scoreBreakdown || { centralBankPolicy: strong.score, yieldsAndCarry: strong.score, inflationDynamics: strong.score, laborAndMacroReleases: strong.score, cftcInstitutionalFlows: strong.score, reerAndRiskRegime: strong.score, beatsCount: 0, missesCount: 0 };
+      const sbWeak = weak.scoreBreakdown || { centralBankPolicy: weak.score, yieldsAndCarry: weak.score, inflationDynamics: weak.score, laborAndMacroReleases: weak.score, cftcInstitutionalFlows: weak.score, reerAndRiskRegime: weak.score, beatsCount: 0, missesCount: 0 };
+      const allStories = getStories();
+      const strongNewsNet = allStories.filter(s => s.currency === strongCode).reduce((acc, s) => acc + (s.dir === 'BULLISH' ? 1 : -1), 0);
+      const weakNewsNet = allStories.filter(s => s.currency === weakCode).reduce((acc, s) => acc + (s.dir === 'BULLISH' ? 1 : -1), 0);
+      const strongVixBeta = Number((strong.correlations || {}).vix || 0);
+      const weakVixBeta = Number((weak.correlations || {}).vix || 0);
+      const strongOilBeta = Number((strong.correlations || {}).wti || 0);
+      const weakOilBeta = Number((weak.correlations || {}).wti || 0);
+      const strongGoldBeta = Number((strong.correlations || {}).gold || 0);
+      const weakGoldBeta = Number((weak.correlations || {}).gold || 0);
+      const strongSpBeta = Number((strong.correlations || {}).sp500 || 0);
+      const weakSpBeta = Number((weak.correlations || {}).sp500 || 0);
+      const isRiskOff = ca.regime === 'RISK-OFF';
+      const strongNetBeats = Number(sbStrong.beatsCount || 0) - Number(sbStrong.missesCount || 0);
+      const weakNetBeats = Number(sbWeak.beatsCount || 0) - Number(sbWeak.missesCount || 0);
+
+      const checks = [
+        { label: '1. Fundamental Strength Score Divergence (>= 18 pts)', pass: absDiff >= 18, detail: `${absDiff} pts (${strongCode} ${strong.score} vs ${weakCode} ${weak.score})` },
+        { label: '2. Central Bank Monetary Policy Stance Divergence', pass: strong.bias !== weak.bias, detail: `${strongCode} ${strong.stance} (${strong.bias}) vs ${weakCode} ${weak.stance}` },
+        { label: '3. Central Bank Policy Rate Carry Differential', pass: policySpreadBps >= 0, detail: `${policySpreadBps >= 0 ? '+' : ''}${policySpreadBps} bps (${strong.policy.toFixed(2)}% vs ${weak.policy.toFixed(2)}%)` },
+        { label: '4. 10Y Nominal Sovereign Yield Spread (OECD)', pass: nomSpreadBps > 0, detail: `${nomSpreadBps >= 0 ? '+' : ''}${nomSpreadBps} bps (${strong.y10.toFixed(2)}% vs ${weak.y10.toFixed(2)}%)` },
+        { label: '5. Inflation-Adjusted Real 10Y Yield Edge', pass: realSpreadBps > 0, detail: `${realSpreadBps >= 0 ? '+' : ''}${realSpreadBps} bps (${strong.real10y.toFixed(2)}% vs ${weak.real10y.toFixed(2)}%)` },
+        { label: '6. Headline CPI & Price Stickiness Advantage', pass: strong.cpi >= weak.cpi, detail: `${strongCode} CPI ${strong.cpi.toFixed(2)}% vs ${weakCode} ${weak.cpi.toFixed(2)}%` },
+        { label: '7. Labor Market Tightness Differential (Unemployment)', pass: laborSpread >= 0, detail: `${strongCode} ${strong.unemp.toFixed(1)}% vs ${weakCode} ${weak.unemp.toFixed(1)}%` },
+        { label: '8. Macro Releases Surprise Balance (Beats − Misses)', pass: strongNetBeats >= weakNetBeats, detail: `${strongCode} ${strongNetBeats >= 0 ? '+' : ''}${strongNetBeats} vs ${weakCode} ${weakNetBeats >= 0 ? '+' : ''}${weakNetBeats}` },
+        { label: '9. Central Bank Speech Hawk-Dove Divergence', pass: hdStrong > hdWeak, detail: `${strongCode} ${hdStrong >= 0 ? '+' : ''}${hdStrong.toFixed(1)} vs ${weakCode} ${hdWeak >= 0 ? '+' : ''}${hdWeak.toFixed(1)}` },
+        { label: '10. Live Institutional News Wire Flow Alignment', pass: strongNewsNet >= weakNewsNet, detail: `${strongCode} net ${strongNewsNet >= 0 ? '+' : ''}${strongNewsNet} vs ${weakCode} ${weakNewsNet >= 0 ? '+' : ''}${weakNewsNet}` },
+        { label: '11. CB Policy Pillar Score Edge', pass: Number(sbStrong.centralBankPolicy || 0) >= Number(sbWeak.centralBankPolicy || 0), detail: `${strongCode} ${sbStrong.centralBankPolicy} vs ${weakCode} ${sbWeak.centralBankPolicy}` },
+        { label: '12. Yields & Carry Pillar Score Edge', pass: Number(sbStrong.yieldsAndCarry || 0) >= Number(sbWeak.yieldsAndCarry || 0), detail: `${strongCode} ${sbStrong.yieldsAndCarry} vs ${weakCode} ${sbWeak.yieldsAndCarry}` },
+        { label: '13. Inflation Dynamics Pillar Score Edge', pass: Number(sbStrong.inflationDynamics || 0) >= Number(sbWeak.inflationDynamics || 0), detail: `${strongCode} ${sbStrong.inflationDynamics} vs ${weakCode} ${sbWeak.inflationDynamics}` },
+        { label: '14. Labor & Releases Pillar Score Edge', pass: Number(sbStrong.laborAndMacroReleases || 0) >= Number(sbWeak.laborAndMacroReleases || 0), detail: `${strongCode} ${sbStrong.laborAndMacroReleases} vs ${weakCode} ${sbWeak.laborAndMacroReleases}` },
+        { label: '15. BIS REER Valuation Alignment', pass: strong.reerValuation !== 'OVERVALUED', detail: `${strongCode} REER: ${strong.reerValuation} (${strong.reerDeviationPct}%)` },
+        { label: '16. CFTC Long Leg Crowding Room (< 88th pct)', pass: Number(cotStrong.percentile52w || 50) < 88, detail: `${strongCode} COT ${cotStrong.percentile52w}th pct` },
+        { label: '17. CFTC Short Leg Positioning Confirmation', pass: Number(cotWeak.percentile52w || 50) <= 65, detail: `${weakCode} COT ${cotWeak.percentile52w}th pct` },
+        { label: '18. CFTC Weekly Institutional Flow Momentum', pass: Number(cotStrong.weeklyChange || 0) >= Number(cotWeak.weeklyChange || 0), detail: `${strongCode} ${Number(cotStrong.weeklyChange || 0).toLocaleString()} vs ${weakCode} ${Number(cotWeak.weeklyChange || 0).toLocaleString()}` },
+        { label: '19. TFF Hedge Funds Positioning Edge', pass: Number(cotStrong.leveragedFundsNet || 0) >= Number(cotWeak.leveragedFundsNet || 0), detail: `${strongCode} ${Number(cotStrong.leveragedFundsNet || 0).toLocaleString()} vs ${weakCode} ${Number(cotWeak.leveragedFundsNet || 0).toLocaleString()}` },
+        { label: '20. TFF Asset Managers Positioning Edge', pass: Number(cotStrong.assetManagersNet || 0) >= Number(cotWeak.assetManagersNet || 0), detail: `${strongCode} ${Number(cotStrong.assetManagersNet || 0).toLocaleString()} vs ${weakCode} ${Number(cotWeak.assetManagersNet || 0).toLocaleString()}` },
+        { label: '21. VIX Risk Regime & Safe-Haven Beta Alignment', pass: isRiskOff ? strongVixBeta >= weakVixBeta : strongVixBeta <= weakVixBeta, detail: `${ca.regime} (VIX ${ca.vix.toFixed(2)})` },
+        { label: '22. Geopolitical & Energy Terms-of-Trade (WTI Oil)', pass: ca.wtiOil >= 75 ? strongOilBeta >= weakOilBeta : true, detail: `WTI $${ca.wtiOil.toFixed(2)} • Beta ${strongOilBeta.toFixed(2)} vs ${weakOilBeta.toFixed(2)}` },
+        { label: '23. Safe-Haven Gold & Equity (S&P 500) Alignment', pass: isRiskOff ? strongGoldBeta >= weakGoldBeta : strongSpBeta >= weakSpBeta, detail: `Gold $${ca.goldSpot.toFixed(0)}` },
+        { label: '24. US High-Yield Credit Spread Stability (< 420 bps)', pass: Number(ca.hySpreadBps || 342) < 420, detail: `HY Spread: ${ca.hySpreadBps} bps` }
+      ];
+
+      const passed = checks.filter(c => c.pass).length;
+      const total = checks.length;
+      let verdict = `SELECTIVE (${convictionPct}%)`;
+      let verdictBadge = 'bg-amber-500/20 text-amber-300 border-amber-500/40';
+      if (convictionPct >= 68) {
+        verdict = `A+ INSTITUTIONAL (${convictionPct}%)`;
+        verdictBadge = 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40';
+      } else if (convictionPct >= 58) {
+        verdict = `STANDARD CONVICTION (${convictionPct}%)`;
+        verdictBadge = 'bg-blue-500/20 text-blue-300 border-blue-500/40';
+      } else if (absDiff < 10) {
+        verdict = `LOW EDGE / CHOP (${convictionPct}%)`;
+        verdictBadge = 'bg-rose-500/20 text-rose-400 border-rose-500/40';
+      }
+      return { passed, total, convictionPct, verdict, verdictBadge, checks, policySpreadBps, nomSpreadBps, realSpreadBps };
+    }
+
+    function openPairCaseModal(baseCode, quoteCode) {
+      const b = getProfile(baseCode);
+      const q = getProfile(quoteCode);
+      const diff = b.score - q.score;
+      const isBuy = diff >= 0;
+      const strongCode = isBuy ? baseCode : quoteCode;
+      const weakCode = isBuy ? quoteCode : baseCode;
+      const strong = isBuy ? b : q;
+      const weak = isBuy ? q : b;
+      const gate = evaluateInstitutionalGatekeeper(baseCode, quoteCode);
+      const fxInfo = state.liveData?.fxRates?.[`${baseCode}/${quoteCode}`];
+
+      document.getElementById('pair-modal-title').textContent =
+        `${baseCode}/${quoteCode} — ${isBuy ? `BUY ${baseCode}/${quoteCode}` : `SELL ${baseCode}/${quoteCode}`} (${gate.convictionPct}% ${isBuy ? 'BUY' : 'SELL'})`;
+      document.getElementById('pair-modal-body').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-[#0a0f19] border border-slate-800 rounded-lg p-3 mono text-xs">
+          <span>Spot: <strong class="text-white">${fxInfo ? fxInfo.spot : 'Live ECB'}</strong></span>
+          <span>Score Spread: <strong class="text-emerald-400">+${Math.abs(diff)} pts (${strongCode} ${strong.score} vs ${weakCode} ${weak.score})</strong></span>
+          <span class="px-2 py-0.5 rounded border font-bold ${gate.verdictBadge}">${gate.convictionPct}% ${isBuy ? 'BUY' : 'SELL'} • ${gate.passed}/${gate.total}</span>
+        </div>
+
+        <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3.5 space-y-2">
+          <div class="text-[10px] font-bold text-blue-400 mono">INSTITUTIONAL GATEKEEPER 24-POINT CHECKLIST (${gate.passed}/${gate.total} PASSED • SCORE CONVICTION: ${gate.convictionPct}%)</div>
+          <div class="space-y-1.5 text-xs">
+            ${gate.checks.map(c => `
+              <div class="flex items-center justify-between gap-2 border-b border-slate-800/60 pb-1">
+                <span class="text-slate-300">${c.pass ? '✅' : '⚠️'} ${c.label}</span>
+                <span class="mono text-[11px] ${c.pass ? 'text-emerald-400' : 'text-amber-300'}">${c.detail}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+      document.getElementById('pair-modal').classList.remove('hidden');
+    }
+
+    function renderHeaderAndLadder() {
+      const ca = getCrossAsset();
+      const regimePill = document.getElementById('btn-regime-pill');
+      if (regimePill) {
+        regimePill.textContent = `${ca.regime} • VIX ${ca.vix.toFixed(1)}`;
+        regimePill.className = ca.regime === 'RISK-OFF'
+          ? 'px-2.5 py-1 rounded border border-rose-500/40 bg-rose-500/10 text-rose-300 font-semibold hover:bg-rose-500/20 transition'
+          : 'px-2.5 py-1 rounded border border-emerald-500/40 bg-emerald-500/10 text-emerald-300 font-semibold hover:bg-emerald-500/20 transition';
+      }
+
+      const ccyBar = document.getElementById('ccy-bar');
+      if (ccyBar) {
+        ccyBar.innerHTML = G8.map(code => {
+          const isSelected = state.selected.includes(code);
+          return `<button data-top-ccy="${code}" class="top-ccy-btn px-2.5 py-1 rounded text-xs font-bold mono border transition ${
+            isSelected
+              ? 'bg-blue-600 text-white border-blue-400 shadow'
+              : 'bg-[#0e1420] text-slate-300 border-slate-800 hover:border-slate-600'
+          }">${code}</button>`;
+        }).join('');
+
+        document.querySelectorAll('.top-ccy-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const c = btn.dataset.topCcy;
+            if (state.activeTab === 'desk') {
+              if (state.selected.length === 1 && state.selected[0] !== c) {
+                state.selected = [state.selected[0], c];
+              } else {
+                state.selected = [c];
+              }
+            } else {
+              state.selected = [c];
+            }
+            render();
+          });
+        });
+      }
+
+      const ranked = G8.map(c => ({ code: c, ...getProfile(c) })).sort((a, b) => b.score - a.score);
+      const activeLbl = document.getElementById('active-selection-label');
+      if (activeLbl) {
+        activeLbl.textContent = state.selected.length === 2
+          ? `Pair Mode: ${state.selected[0]} vs ${state.selected[1]}`
+          : `Active: ${state.selected[0]}`;
+      }
+
+      const ladderGrid = document.getElementById('g8-ladder-grid');
+      if (ladderGrid) {
+        ladderGrid.innerHTML = ranked.map((item, idx) => {
+          const isSel = state.selected.includes(item.code);
+          return `
+            <button data-ladder-ccy="${item.code}" class="ladder-ccy-btn text-left p-2.5 rounded-lg border transition mono ${
+              isSel
+                ? 'bg-blue-950/50 border-blue-500 shadow'
+                : 'bg-[#0a0f19] border-slate-800/90 hover:border-slate-600'
+            }">
+              <div class="flex items-center justify-between text-xs mb-1">
+                <span class="font-bold text-white">#${idx + 1} ${item.code}</span>
+                <span class="font-bold ${item.score >= 60 ? 'text-emerald-400' : item.score <= 38 ? 'text-rose-400' : 'text-amber-300'}">${item.score}/100</span>
+              </div>
+              <div class="flex items-center justify-between text-[10px]">
+                <span class="px-1.5 py-0.5 rounded border font-bold ${biasBadge(item.bias)}">${item.bias}</span>
+                <span class="text-slate-400">${item.policy.toFixed(2)}%</span>
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        document.querySelectorAll('.ladder-ccy-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const c = btn.dataset.ladderCcy;
+            if (state.activeTab === 'desk') {
+              if (state.selected.length === 1 && state.selected[0] !== c) {
+                state.selected = [state.selected[0], c];
+              } else {
+                state.selected = [c];
+              }
+            } else {
+              state.selected = [c];
+            }
+            render();
+          });
+        });
+      }
+    }
+
+    function getCurrencyScorecard(code) {
+      const liveRows = state.liveData?.economicCalendar?.scorecards?.[code];
+      if (Array.isArray(liveRows) && liveRows.length) {
+        return liveRows.map(r => ({
+          ...r,
+          status: computeRowStatus(r.actual, r.forecast, r.previous)
+        }));
+      }
+      return [];
+    }
+
+    function toggleImpactSelection(arr, imp) {
+      if (arr.includes(imp)) {
+        return arr.length > 1 ? arr.filter(x => x !== imp) : arr;
+      }
+      return [...arr, imp];
+    }
+
+    function openCalendarEventModal(ev) {
+      if (!ev) return;
+      const prof = getProfile(ev.currency);
+      const impBadge = ev.impact === 'HIGH'
+        ? 'bg-rose-500/20 text-rose-400 border-rose-500/40'
+        : ev.impact === 'MEDIUM'
+          ? 'bg-amber-500/20 text-amber-300 border-amber-500/40'
+          : 'bg-slate-700/40 text-slate-300 border-slate-600';
+      const hist = Array.isArray(ev.history) ? ev.history : [];
+      const rowStatus = computeRowStatus(ev.actual, ev.forecast, ev.previous);
+
+      document.getElementById('cal-modal-meta').innerHTML = `
+        <span class="px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/40 font-bold">${ev.currency}</span>
+        ${ev.pillar ? `<span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700 font-bold">${ev.pillar}</span>` : ''}
+        <span class="px-2 py-0.5 rounded border font-bold ${impBadge}">${ev.impact} IMPACT</span>
+        <span class="text-slate-400">${ev.dayLabel || ev.lastReleaseDate || ''} • ${ev.source || 'Official Release'}</span>
+      `;
+      document.getElementById('cal-modal-title').textContent = ev.title;
+      document.getElementById('cal-modal-body').innerHTML = `
+        <div class="grid grid-cols-3 gap-2.5 mono text-xs">
+          <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3">
+            <div class="text-[10px] text-slate-400">LATEST ACTUAL</div>
+            <div class="text-sm font-bold ${rowStatus === 'BEAT' ? 'text-emerald-400' : rowStatus === 'MISS' ? 'text-rose-400' : ev.actual ? 'text-white' : 'text-slate-400'}">${ev.actual || ev.previous || '—'}</div>
+          </div>
+          <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3">
+            <div class="text-[10px] text-slate-400">FORECAST (CONSENSUS)</div>
+            <div class="text-sm font-bold text-white">${ev.forecast || '—'}</div>
+          </div>
+          <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3">
+            <div class="text-[10px] text-slate-400">PREVIOUS</div>
+            <div class="text-sm font-bold text-slate-300">${ev.previous || '—'}</div>
+          </div>
+        </div>
+
+        <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3.5 text-xs space-y-1.5">
+          <div class="text-[10px] font-bold text-blue-400 mono">INSTITUTIONAL MARKET IMPACT & ${ev.currency} DESK CONTEXT</div>
+          <p class="text-slate-200 leading-relaxed">
+            This <strong class="text-white">${ev.impact}-impact</strong> ${ev.pillar || 'macro'} release directly shapes <strong class="text-blue-300">${prof.bank}</strong> rate expectations (${prof.policy.toFixed(2)}% policy rate, ${prof.stance}).
+          </p>
+        </div>
+
+        <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3.5 space-y-2">
+          <div class="text-[10px] font-bold text-emerald-400 mono">ROLLING 10-PRINT HISTORICAL RELEASE LOG</div>
+          ${hist.length ? `
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs mono">
+                <thead class="text-slate-400 border-b border-slate-800">
+                  <tr>
+                    <th class="py-1.5 px-2">#</th>
+                    <th class="py-1.5 px-2">RELEASE DATE</th>
+                    <th class="py-1.5 px-2">ACTUAL</th>
+                    <th class="py-1.5 px-2">FORECAST</th>
+                    <th class="py-1.5 px-2">PREVIOUS</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-800/70">
+                  ${hist.slice(0, 10).map((h, hIdx) => `
+                    <tr>
+                      <td class="py-1.5 px-2 text-slate-500">${hIdx === 0 ? 'LATEST' : `#${hIdx + 1}`}</td>
+                      <td class="py-1.5 px-2 text-slate-300">${h.date}</td>
+                      <td class="py-1.5 px-2 font-bold text-white">${h.actual}</td>
+                      <td class="py-1.5 px-2 text-slate-400">${h.forecast || '—'}</td>
+                      <td class="py-1.5 px-2 text-slate-400">${h.previous || '—'}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          ` : `<p class="text-xs text-slate-400">Rolling 10-print history populates automatically as official releases are published.</p>`}
+        </div>
+      `;
+      document.getElementById('calendar-modal').classList.remove('hidden');
+    }
+
+    function renderCalendarView() {
+      document.getElementById('view-calendar').innerHTML = `
+        <div class="bg-[#0e1420] border border-slate-800/90 rounded-lg p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+            <div>
+              <div class="text-[11px] text-blue-400 font-bold mono">OFFICIAL LIVE ECONOMIC CALENDAR (FREE TRADINGVIEW WIDGET)</div>
+              <h2 class="text-base sm:text-lg font-bold text-white mono">TODAY & UPCOMING G8 MACRO RELEASES</h2>
+            </div>
+            <span class="px-2.5 py-1 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/40 text-[10px] font-bold mono">100% FREE • LIVE</span>
+          </div>
+          <div class="w-full rounded-xl overflow-hidden border border-slate-800 bg-[#0a0f19]" style="height: 680px;">
+            <iframe
+              src="https://www.tradingview-widget.com/embed-widget/events/?locale=en#%7B%22colorTheme%22%3A%22dark%22%2C%22isTransparent%22%3Atrue%2C%22width%22%3A%22100%25%22%2C%22height%22%3A%22100%25%22%2C%22importanceFilter%22%3A%22-1%2C0%2C1%22%2C%22countryFilter%22%3A%22us%2Ceu%2Cde%2Cgb%2Cjp%2Cch%2Cau%2Cnz%2Cca%22%7D"
+              style="width: 100%; height: 100%; border: 0;"
+              title="Live G8 Economic Calendar"
+              loading="lazy">
+            </iframe>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDeskView() {
+      const code = state.selected[0] || 'USD';
+      const p = getProfile(code);
+      const scorecardRows = getCurrencyScorecard(code);
+      const filteredScorecard = scorecardRows.filter(r => {
+        const pilOk = state.deskPillarFilter === 'ALL'
+          || (r.pillar || '').toUpperCase() === state.deskPillarFilter;
+        const impOk = state.deskImpacts.includes((r.impact || 'HIGH').toUpperCase());
+        return pilOk && impOk;
+      });
+      const pillarSections = [
+        { key: 'INFLATION', title: 'INFLATION' },
+        { key: 'GROWTH', title: 'GROWTH' },
+        { key: 'LABOR', title: 'LABOR' }
+      ];
+
+      const hd = p.hawkDove || { score: 0.0, label: 'BALANCED / NEUTRAL', rationale: '', latestSpeeches: [] };
+      const hdScore = Number(hd.score || 0);
+      const hdPct = Math.max(4, Math.min(96, Math.round(((hdScore + 10) / 20) * 100)));
+      const hdBadge = hdScore >= 1.5
+        ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/40'
+        : hdScore <= -1.5
+          ? 'bg-rose-500/15 text-rose-400 border-rose-500/40'
+          : 'bg-amber-500/15 text-amber-300 border-amber-500/40';
+
+      const sb = p.scoreBreakdown || { beatsCount: 0, missesCount: 0 };
+      const cot = p.cot || { netContracts: 0, longContracts: 45000, shortContracts: 45000, leveragedFundsNet: 0, assetManagersNet: 0, weeklyChange: 0, percentile52w: 50, signal: 'NEUTRAL', summary: '' };
+      const totalGross = Math.max(1, Number(cot.longContracts || 0) + Number(cot.shortContracts || 0));
+      const longPct = Math.round((Number(cot.longContracts || 0) / totalGross) * 100);
+      const shortPct = 100 - longPct;
+      const cotBadge = cot.signal?.includes('LONG')
+        ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/40'
+        : cot.signal?.includes('SHORT')
+          ? 'bg-rose-500/15 text-rose-400 border-rose-500/40'
+          : 'bg-amber-500/15 text-amber-300 border-amber-500/40';
+
+      const bullishList = Array.isArray(p.reasons) ? p.reasons : [];
+      const bearishList = Array.isArray(p.bearishReasons) ? p.bearishReasons : [p.flipRisk];
+
+      document.getElementById('view-desk').innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-12 bg-[#0e1420] border border-slate-800/90 rounded-lg p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold text-blue-400 mono">SPEECH HAWK-DOVE METER (${code})</span>
+                <span class="px-2 py-0.5 rounded border text-[10px] font-bold mono ${biasBadge(p.bias)}">${p.bias} • ${p.stance}</span>
+              </div>
+              <span class="text-[10px] text-slate-400 mono">${p.bank} • MAIN Releases: ${sb.beatsCount} Beats / ${sb.missesCount} Misses</span>
+            </div>
+            <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3.5 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2 mono">
+                <span class="text-xs font-bold text-slate-200">SPEECH METER SCORE: <strong class="${hdScore >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${hdScore >= 0 ? '+' : ''}${hdScore.toFixed(1)}</strong> / 10</span>
+                <span class="px-2 py-0.5 rounded border text-[10px] font-bold ${hdBadge}">${hd.label}</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-slate-900 overflow-hidden relative border border-slate-700">
+                <div style="width: ${hdPct}%" class="h-full ${hdScore >= 0 ? 'bg-emerald-500' : 'bg-rose-500'}"></div>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-200 leading-relaxed pt-2 border-t border-slate-800/80">${hd.rationale || ''}</p>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 border-t border-slate-800/80 text-xs">
+                <div class="bg-[#0e1420] border border-emerald-500/25 rounded p-2.5 space-y-1">
+                  <div class="text-[10px] font-bold text-emerald-400 mono">BULLISH DRIVERS</div>
+                  <p class="text-slate-300 leading-relaxed">${bullishList.slice(0, 2).join(' ')}</p>
+                </div>
+                <div class="bg-[#0e1420] border border-rose-500/25 rounded p-2.5 space-y-1">
+                  <div class="text-[10px] font-bold text-rose-400 mono">BEARISH COUNTER-WEIGHTS</div>
+                  <p class="text-slate-300 leading-relaxed">${bearishList.slice(0, 2).join(' ')}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STRUCTURED MAIN ECONOMIC RELEASES -->
+        <div class="w-full bg-[#0e1420] border border-blue-500/35 rounded-lg p-4 space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
+            <div>
+              <div class="text-[11px] text-blue-400 font-bold mono">${code} MAIN ECONOMIC RELEASES (${scorecardRows.length} INDICATORS • ALBASTRU NEW = ULTIMELE 7 ZILE)</div>
+              <h3 class="text-sm sm:text-base font-bold text-white mono">CLICK ANY RELEASE TO VIEW ROLLING 10-PRINT HISTORY</h3>
+            </div>
+            <div class="flex flex-wrap items-center gap-1 text-[11px] mono">
+              ${['ALL', 'INFLATION', 'GROWTH', 'LABOR'].map(pil => `
+                <button data-desk-pil="${pil}" class="desk-pil-btn px-2.5 py-1 rounded border ${state.deskPillarFilter === pil ? 'bg-blue-600 text-white border-blue-400 font-bold' : 'bg-[#0a0f19] text-slate-300 border-slate-800'}">${pil === 'ALL' ? '★ ALL MAIN' : pil}</button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] mono">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-slate-400 mr-1">Impact:</span>
+              ${['HIGH', 'MEDIUM'].map(imp => {
+                const active = state.deskImpacts.includes(imp);
+                const btnCls = active
+                  ? (imp === 'HIGH' ? 'bg-rose-600 text-white border-rose-400' : 'bg-amber-500 text-slate-950 border-amber-300 font-bold')
+                  : 'bg-[#0a0f19] text-slate-500 border-slate-800';
+                return `<button data-desk-imp="${imp}" class="desk-imp-btn px-2.5 py-0.5 rounded border ${btnCls}">${active ? '✓ ' : ''}${imp}</button>`;
+              }).join('')}
+              <button id="desk-imp-all" class="px-2.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">Both</button>
+            </div>
+            <span class="text-slate-400">Auto-rolling 10-print history on every release</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
+            ${pillarSections.map(sec => {
+              const rows = filteredScorecard.filter(r => (r.pillar || '').toUpperCase() === sec.key);
+              if (!rows.length) return '';
+              return `
+                <div class="bg-[#0a0f19] border border-slate-800 rounded-xl p-2.5 flex flex-col">
+                  <div class="flex items-center justify-between border-b border-slate-800 pb-1.5 mb-2">
+                    <span class="text-[11px] font-bold tracking-wider uppercase text-slate-300 mono">${sec.title}</span>
+                    <span class="text-[10px] text-slate-500 mono">${rows.length} rel.</span>
+                  </div>
+                  <div class="space-y-1 max-h-[420px] overflow-y-auto pr-1">
+                    ${rows.map(r => {
+                      const st = computeRowStatus(r.actual, r.forecast, r.previous);
+                      const isBeat = st === 'BEAT';
+                      const isMiss = st === 'MISS';
+                      const isNew = isRecentRelease(r.lastReleaseDate);
+                      const rightBoxCls = isBeat
+                        ? 'bg-emerald-950/75 text-emerald-400 border-l border-emerald-500/30'
+                        : isMiss
+                          ? 'bg-rose-950/75 text-rose-400 border-l border-rose-500/30'
+                          : 'bg-[#111827] text-slate-200 border-l border-slate-800';
+                      const arrowSymbol = isBeat ? '▲' : isMiss ? '▼' : '—';
+                      const rowCls = isNew
+                        ? 'bg-blue-950/40 border-blue-400/70 ring-1 ring-blue-500/40'
+                        : 'bg-[#0e1420] border-slate-800/90 hover:border-blue-500/60';
+                      return `
+                        <div data-sc-title="${encodeURIComponent(r.title)}" class="desk-sc-row cursor-pointer flex items-stretch justify-between border rounded-lg overflow-hidden transition ${rowCls}">
+                          <div class="px-2.5 py-1.5 flex-1 min-w-0 flex flex-col justify-center">
+                            <div class="flex items-center gap-1.5">
+                              <span class="text-[11px] font-bold text-white uppercase tracking-wide truncate" title="${r.title}">${r.title}</span>
+                              ${isNew ? `<span class="px-1.5 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-400/50 text-[8px] font-extrabold mono shrink-0">NEW</span>` : ''}
+                            </div>
+                            <div class="flex flex-wrap items-center gap-1.5 text-[9.5px] text-slate-400 mono">
+                              <span class="${r.impact === 'HIGH' ? 'text-rose-400 font-bold' : 'text-amber-300 font-bold'}">${r.impact}</span>
+                              <span>• F:<strong class="text-slate-200">${r.forecast}</strong></span>
+                              <span>• P:${r.previous}</span>
+                              <span class="${isNew ? 'text-blue-400 font-bold' : ''}">• ${r.lastReleaseDate}</span>
+                            </div>
+                          </div>
+                          <div class="px-2.5 py-1.5 min-w-[82px] flex flex-col items-end justify-center mono ${rightBoxCls}">
+                            <div class="text-xs font-bold whitespace-nowrap">${r.actual}${arrowSymbol}</div>
+                            <div class="text-[8.5px] opacity-80">Chart ↗</div>
+                          </div>
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        <!-- CFTC COT CARD -->
+        <div class="w-full bg-[#0e1420] border border-slate-800/90 rounded-lg p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
+            <span class="text-xs font-bold text-blue-400 mono">CFTC COMMITMENTS OF TRADERS (COT) & TFF FLOWS (${code})</span>
+            <span class="px-2.5 py-0.5 rounded border text-[10px] font-bold mono ${cotBadge}">${cot.signal || 'NEUTRAL'} • ${cot.percentile52w}TH PCT</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-6 gap-2.5 mono">
+            <div class="bg-[#0a0f19] border border-slate-800 rounded p-3">
+              <div class="text-[10px] text-slate-400">NET NON-COMMERCIAL</div>
+              <div class="text-sm font-bold ${Number(cot.netContracts) >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${Number(cot.netContracts) >= 0 ? '+' : ''}${Number(cot.netContracts).toLocaleString()}</div>
+            </div>
+            <div class="bg-[#0a0f19] border border-slate-800 rounded p-3">
+              <div class="text-[10px] text-slate-400">HEDGE FUNDS</div>
+              <div class="text-sm font-bold ${Number(cot.leveragedFundsNet || 0) >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${Number(cot.leveragedFundsNet || 0) >= 0 ? '+' : ''}${Number(cot.leveragedFundsNet || 0).toLocaleString()}</div>
+            </div>
+            <div class="bg-[#0a0f19] border border-slate-800 rounded p-3">
+              <div class="text-[10px] text-slate-400">ASSET MGRS</div>
+              <div class="text-sm font-bold ${Number(cot.assetManagersNet || 0) >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${Number(cot.assetManagersNet || 0) >= 0 ? '+' : ''}${Number(cot.assetManagersNet || 0).toLocaleString()}</div>
+            </div>
+            <div class="bg-[#0a0f19] border border-slate-800 rounded p-3">
+              <div class="text-[10px] text-slate-400">WEEKLY CHANGE</div>
+              <div class="text-sm font-bold ${Number(cot.weeklyChange) >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${Number(cot.weeklyChange) >= 0 ? '+' : ''}${Number(cot.weeklyChange).toLocaleString()}</div>
+            </div>
+            <div class="bg-[#0a0f19] border border-slate-800 rounded p-3">
+              <div class="text-[10px] text-slate-400">LONGS / SHORTS</div>
+              <div class="text-xs font-bold text-slate-200">${longPct}% L / ${shortPct}% S</div>
+            </div>
+            <div class="bg-[#0a0f19] border border-slate-800 rounded p-3">
+              <div class="text-[10px] text-slate-400">52W CROWDING</div>
+              <div class="text-sm font-bold text-amber-300">${cot.percentile52w}%</div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.querySelectorAll('.desk-pil-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.deskPillarFilter = btn.dataset.deskPil;
+          renderDeskView();
+        });
+      });
+      document.querySelectorAll('.desk-imp-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.deskImpacts = toggleImpactSelection(state.deskImpacts, btn.dataset.deskImp);
+          renderDeskView();
+        });
+      });
+      document.getElementById('desk-imp-all')?.addEventListener('click', () => {
+        state.deskImpacts = ['HIGH', 'MEDIUM'];
+        renderDeskView();
+      });
+      document.querySelectorAll('.desk-sc-row').forEach(row => {
+        row.addEventListener('click', () => {
+          const title = decodeURIComponent(row.dataset.scTitle || '');
+          const found = scorecardRows.find(x => x.title === title);
+          if (found) {
+            openCalendarEventModal({
+              currency: code,
+              pillar: found.pillar,
+              impact: found.impact,
+              title: found.title,
+              dayLabel: found.lastReleaseDate,
+              actual: found.actual,
+              forecast: found.forecast,
+              previous: found.previous,
+              source: found.source,
+              history: found.history
+            });
+          }
+        });
+      });
+    }
+
+    function renderPairView() {
+      const { base, quote } = normalizeFxPair(state.selected[0], state.selected[1]);
+      const b = getProfile(base);
+      const q = getProfile(quote);
+      const fxInfo = state.liveData?.fxRates?.[`${base}/${quote}`];
+      const diff = b.score - q.score;
+      const isBuy = diff >= 0;
+      const strongCode = isBuy ? base : quote;
+      const weakCode = isBuy ? quote : base;
+      const strong = isBuy ? b : q;
+      const weak = isBuy ? q : b;
+      const gate = evaluateInstitutionalGatekeeper(base, quote);
+
+      document.getElementById('view-pair').innerHTML = `
+        <div class="bg-[#0e1420] border border-blue-500/40 rounded-2xl p-5 sm:p-6 shadow-2xl space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-3">
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-white mono">${base}/${quote}</h2>
+              <span class="px-3 py-1 rounded-lg border text-xs font-bold mono ${isBuy ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/40' : 'bg-rose-500/15 text-rose-400 border-rose-500/40'}">${gate.convictionPct}% ${isBuy ? 'BUY' : 'SELL'}</span>
+              <span class="px-2.5 py-1 rounded border text-[10px] font-bold mono ${gate.verdictBadge}">${gate.passed}/${gate.total} CHECKS</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 text-xs mono">
+              <span class="text-slate-400">Spot: <strong class="text-white">${fxInfo ? fxInfo.spot : 'Live ECB'}</strong></span>
+              <button id="btn-clear-pair" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700">Exit Pair Mode</button>
+            </div>
+          </div>
+          <p class="text-sm text-slate-200 leading-relaxed">
+            <strong class="text-emerald-400">${strongCode} (${strong.score}/100)</strong> vs <strong class="text-rose-400">${weakCode} (${weak.score}/100)</strong> — raport scor: <strong>${gate.convictionPct}% ${isBuy ? 'BUY' : 'SELL'}</strong>.
+          </p>
+          <button data-case-b="${base}" data-case-q="${quote}" class="open-pair-case-btn px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold mono shrink-0">Open Full 24-Point Gatekeeper Checklist ↗</button>
+        </div>
+      `;
+
+      document.getElementById('btn-clear-pair')?.addEventListener('click', () => {
+        state.selected = [base];
+        render();
+      });
+      document.querySelectorAll('.open-pair-case-btn').forEach(btn => {
+        btn.addEventListener('click', () => openPairCaseModal(btn.dataset.caseB, btn.dataset.caseQ));
+      });
+    }
+
+    function renderStatementView() {
+      const code = state.selected[0] || 'USD';
+      const p = getProfile(code);
+      document.getElementById('view-statement').innerHTML = `
+        <div class="bg-[#0e1420] border border-slate-800/90 rounded-lg p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+            <h2 class="text-base sm:text-lg font-bold text-white mono">${p.bank} — ${p.stance} (${p.policy.toFixed(2)}% • ${p.voteSplit})</h2>
+            <span class="px-2.5 py-1 rounded border text-xs font-bold mono ${biasBadge(p.bias)}">${p.bias} • NEXT: ${p.nextMeeting}</span>
+          </div>
+          <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-4 space-y-1.5">
+            <div class="text-[10px] font-bold text-blue-400 mono">THE READ</div>
+            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed whitespace-pre-line">${p.theRead || ''}</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+            <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-4 space-y-1.5">
+              <div class="text-[10px] font-bold text-amber-300 mono">WHAT CHANGED</div>
+              <p class="text-slate-200 leading-relaxed">${p.whatChanged || ''}</p>
+            </div>
+            <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-4 space-y-1.5">
+              <div class="text-[10px] font-bold text-emerald-400 mono">COMMITTEE DYNAMICS</div>
+              <p class="text-slate-200 leading-relaxed">${p.committeeDynamics || ''}</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAllG8View() {
+      const allStories = getStories();
+      const cats = [
+        'ALL', 'CENTRAL BANKS', 'INFLATION', 'LABOR', 'GROWTH',
+        'GEOPOLITICS', 'BONDS / YIELDS', 'COMMODITIES', 'FISCAL / DEBT', 'TRADE / TARIFFS'
+      ];
+
+      const filtered = allStories.filter(s => {
+        const ccyOk = state.allG8SelectedCcys.length === 0 || state.allG8SelectedCcys.includes(s.currency);
+        const catOk = state.allG8Cat === 'ALL' || (s.category || 'CENTRAL BANKS').toUpperCase() === state.allG8Cat;
+        const impOk = state.allG8Impacts.includes((s.impact || 'HIGH').toUpperCase());
+        return ccyOk && catOk && impOk;
+      });
+
+      document.getElementById('view-allg8').innerHTML = `
+        <div class="bg-[#0e1420] border border-slate-800/90 rounded-lg p-4 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+            <div>
+              <div class="text-[11px] font-bold text-blue-400 mono">ALL G8 LIVE INSTITUTIONAL HEADLINES &amp; REPORT TAKEAWAYS</div>
+              <h2 class="text-base sm:text-lg font-bold text-white mono">CLICK ANY STORY FOR FULL SUMMARY &amp; KEY TAKEAWAYS (${filtered.length} ARTICLES)</h2>
+            </div>
+            <div class="flex flex-wrap items-center gap-1 text-[11px] mono">
+              ${G8.map(c => {
+                const act = state.allG8SelectedCcys.includes(c);
+                return `<button data-ag-ccy="${c}" class="ag-ccy-btn px-2 py-0.5 rounded border ${act ? 'bg-blue-600 text-white border-blue-400 font-bold' : 'bg-[#0a0f19] text-slate-400 border-slate-800'}">${c}</button>`;
+              }).join('')}
+              ${state.allG8SelectedCcys.length ? `<button id="ag-clear-ccy" class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">All G8</button>` : ''}
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] mono">
+            <div class="flex flex-wrap items-center gap-1">
+              <span class="text-slate-400 mr-1">Category:</span>
+              ${cats.map(cat => `
+                <button data-ag-cat="${cat}" class="ag-cat-btn px-2.5 py-0.5 rounded border ${state.allG8Cat === cat ? 'bg-emerald-600 text-white border-emerald-400 font-bold' : 'bg-[#0a0f19] text-slate-400 border-slate-800'}">${cat}</button>
+              `).join('')}
+            </div>
+            <div class="flex flex-wrap items-center gap-1">
+              <span class="text-slate-400 mr-1">Impact:</span>
+              ${['HIGH', 'MEDIUM'].map(imp => {
+                const active = state.allG8Impacts.includes(imp);
+                const btnCls = active
+                  ? (imp === 'HIGH' ? 'bg-rose-600 text-white border-rose-400' : 'bg-amber-500 text-slate-950 border-amber-300 font-bold')
+                  : 'bg-[#0a0f19] text-slate-500 border-slate-800';
+                return `<button data-ag-imp="${imp}" class="ag-imp-btn px-2.5 py-0.5 rounded border ${btnCls}">${active ? '✓ ' : ''}${imp}</button>`;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            ${filtered.length ? filtered.map((s, idx) => {
+              const isUp = (s.dir || '').toUpperCase() === 'BULLISH';
+              return `
+                <article data-story-idx="${idx}" class="ag-story-card cursor-pointer bg-[#0a0f19] border border-slate-800 hover:border-blue-500/60 rounded-xl p-4 flex flex-col justify-between gap-3 transition">
+                  <div class="space-y-2">
+                    <div class="flex items-center justify-between gap-2 text-[10px] mono">
+                      <span class="font-bold text-slate-300 uppercase truncate">${(s.source || 'MACRO WIRE').toUpperCase()} • ${s.timeAgo || 'Latest'}</span>
+                      <span class="px-2 py-0.5 rounded border font-bold shrink-0 ${biasBadge(s.dir)}">${isUp ? '↗' : '↘'} ${s.currency}</span>
+                    </div>
+                    <h3 class="text-sm font-bold text-white leading-snug">${s.title}</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">${s.summaryEn || ''}</p>
+                  </div>
+                  <div class="flex items-center justify-between pt-2 border-t border-slate-800/80 text-[10px] mono">
+                    <span class="text-slate-400">${s.category || 'CENTRAL BANKS'}</span>
+                    <span class="text-blue-400 font-bold">Read Report ↗</span>
+                  </div>
+                </article>
+              `;
+            }).join('') : `<div class="col-span-full py-8 text-center text-xs text-slate-400 mono">No stories match your current filters.</div>`}
+          </div>
+        </div>
+      `;
+
+      document.querySelectorAll('.ag-ccy-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const c = btn.dataset.agCcy;
+          state.allG8SelectedCcys = state.allG8SelectedCcys.includes(c)
+            ? state.allG8SelectedCcys.filter(x => x !== c)
+            : [...state.allG8SelectedCcys, c];
+          renderAllG8View();
+        });
+      });
+      document.getElementById('ag-clear-ccy')?.addEventListener('click', () => {
+        state.allG8SelectedCcys = [];
+        renderAllG8View();
+      });
+      document.querySelectorAll('.ag-cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.allG8Cat = btn.dataset.agCat;
+          renderAllG8View();
+        });
+      });
+      document.querySelectorAll('.ag-imp-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.allG8Impacts = toggleImpactSelection(state.allG8Impacts, btn.dataset.agImp);
+          renderAllG8View();
+        });
+      });
+      document.querySelectorAll('.ag-story-card').forEach(card => {
+        card.addEventListener('click', () => openStoryModal(filtered[Number(card.dataset.storyIdx)]));
+      });
+    }
+
+    function renderRiskView() {
+      const ca = getCrossAsset();
+      const isRiskOff = ca.regime === 'RISK-OFF';
+      const riskOffPct = Math.max(5, Math.min(95, Number(ca.riskOffIntensity ?? (100 - Number(ca.riskSentimentScore || 50)))));
+      const riskOnPct = 100 - riskOffPct;
+
+      document.getElementById('view-risk').innerHTML = `
+        <div class="bg-[#0e1420] border border-slate-800/90 rounded-lg p-5 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
+            <h2 class="text-lg sm:text-xl font-bold text-white mono">LIVE REGIME: <span class="${isRiskOff ? 'text-rose-400' : 'text-emerald-400'}">${ca.regime}</span> (${riskOffPct}% OFF / ${riskOnPct}% ON)</h2>
+            <span class="px-3 py-1 rounded border text-xs font-bold mono ${isRiskOff ? 'bg-rose-500/15 text-rose-400 border-rose-500/40' : 'bg-emerald-500/15 text-emerald-400 border-emerald-500/40'}">
+              VIX ${ca.vix.toFixed(2)} • HY ${ca.hySpreadBps} BPS
+            </span>
+          </div>
+          <div class="w-full h-5 rounded-full bg-slate-900 overflow-hidden flex border border-slate-700">
+            <div style="width: ${riskOffPct}%" class="bg-gradient-to-r from-rose-600 to-rose-400 h-full flex items-center justify-center text-[10px] font-extrabold text-white">${riskOffPct}% OFF</div>
+            <div style="width: ${riskOnPct}%" class="bg-gradient-to-r from-emerald-500 to-emerald-400 h-full flex items-center justify-center text-[10px] font-extrabold text-slate-950">${riskOnPct}% ON</div>
+          </div>
+          <div class="bg-[#0a0f19] border border-blue-500/30 rounded-xl p-4 space-y-2 text-xs sm:text-sm text-slate-200 leading-relaxed">
+            <p>
+              <strong class="text-amber-300">Why partially RISK-OFF (${riskOffPct}%) vs RISK-ON (${riskOnPct}%):</strong>
+              In calm markets with VIX below 19.0 and contained HY spreads, investors stay mostly Risk-On (${riskOnPct}%), funding higher-yielding currencies with low-yielders. However, residual Risk-Off caution (${riskOffPct}%) persists whenever inflation remains sticky, fiscal deficits push long-end yields higher, or geopolitical risks threaten energy prices — which is why safe-havens USD and CHF still retain selective demand on pullbacks.
+            </p>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTradeView() {
+      const pairs = STANDARD_G8_PAIRS.map(([b, q]) => {
+        const bp = getProfile(b);
+        const qp = getProfile(q);
+        const diff = bp.score - qp.score;
+        const isBuy = diff >= 0;
+        const gate = evaluateInstitutionalGatekeeper(b, q);
+        const fxInfo = state.liveData?.fxRates?.[`${b}/${q}`];
+        const sortKey = isBuy ? gate.convictionPct : -gate.convictionPct;
+        return { base: b, quote: q, diff, absDiff: Math.abs(diff), isBuy, gate, fxInfo, bp, qp, sortKey };
+      }).sort((a, z) => z.sortKey - a.sortKey);
+
+      document.getElementById('view-trade').innerHTML = `
+        <div class="bg-[#0e1420] border border-slate-800/90 rounded-lg p-4 space-y-3.5">
+          <div class="border-b border-slate-800 pb-3">
+            <div class="text-[11px] font-bold text-blue-400 mono">ALL 28 G8 CURRENCY PAIRS — TOP BUYS FIRST, STRONGEST SELLS AT BOTTOM</div>
+            <h2 class="text-base sm:text-lg font-bold text-white mono">WHAT WE TRADE (CLICK ANY PAIR FOR COMPLETE ANALYSIS &amp; 24-POINT CHECKLIST)</h2>
+            <p class="text-xs text-slate-300 mt-1 leading-relaxed">Every pair below is dynamically scored from <strong>feed.json</strong> using Central Bank policy divergence, 10Y nominal &amp; real sovereign yields, labor tightness, BIS REER valuation, CFTC COT positioning, and the live VIX risk regime.</p>
+          </div>
+          <div class="bg-[#0a0f19] border border-slate-800 rounded-xl overflow-x-auto">
+            <table class="w-full text-left text-xs mono">
+              <thead class="text-slate-400 border-b border-slate-800 bg-[#0c121e]">
+                <tr>
+                  <th class="py-2.5 px-3">PAIR</th>
+                  <th class="py-2.5 px-2">DIRECTION</th>
+                  <th class="py-2.5 px-2">SPOT</th>
+                  <th class="py-2.5 px-2">SCORE SPREAD</th>
+                  <th class="py-2.5 px-2">10Y SPREAD</th>
+                  <th class="py-2.5 px-2">CONVICTION (%)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800/70">
+                ${pairs.map(p => `
+                  <tr data-tb="${p.base}" data-tq="${p.quote}" class="trade-pair-row cursor-pointer hover:bg-slate-800/60 transition">
+                    <td class="py-2.5 px-3 font-bold text-white">${p.base}/${p.quote}</td>
+                    <td class="py-2.5 px-2"><span class="px-2 py-0.5 rounded border text-[10px] font-bold ${p.isBuy ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/40' : 'bg-rose-500/15 text-rose-400 border-rose-500/40'}">${p.isBuy ? 'BUY' : 'SELL'}</span></td>
+                    <td class="py-2.5 px-2 text-slate-200">${p.fxInfo ? p.fxInfo.spot : 'Live ECB'}</td>
+                    <td class="py-2.5 px-2 font-bold text-emerald-400">+${p.absDiff} pts (${p.bp.score} vs ${p.qp.score})</td>
+                    <td class="py-2.5 px-2 text-slate-200">${p.gate.nomSpreadBps >= 0 ? '+' : ''}${p.gate.nomSpreadBps} bps</td>
+                    <td class="py-2.5 px-2"><span class="px-2 py-0.5 rounded border text-[10px] font-bold ${p.isBuy ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/40' : 'bg-rose-500/15 text-rose-400 border-rose-500/40'}">${p.gate.convictionPct}% ${p.isBuy ? 'BUY' : 'SELL'}</span></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      document.querySelectorAll('.trade-pair-row').forEach(row => {
+        row.addEventListener('click', () => openPairCaseModal(row.dataset.tb, row.dataset.tq));
+      });
+    }
+
+    function renderBottomAnalysisAndWire() {
+      const el = document.getElementById('bottom-analysis-wire');
+      if (!el) return;
+      if (state.activeTab !== 'desk' || state.selected.length !== 1) {
+        el.innerHTML = '';
+        return;
+      }
+      const code = state.selected[0] || 'USD';
+      const p = getProfile(code);
+      el.innerHTML = `
+        <div class="lg:col-span-12 bg-[#0e1420] border border-slate-800/90 rounded-lg p-5 space-y-3">
+          <h3 class="text-base sm:text-lg font-bold text-white">${p.thesisHeadline || `${code} Macro Thesis`}</h3>
+          <p class="text-xs sm:text-sm text-slate-200 leading-relaxed whitespace-pre-line">${p.thesisSummary || ''}</p>
+        </div>
+      `;
+    }
+
+    function render() {
+      renderHeaderAndLadder();
+
+      const viewIds = ['desk', 'pair', 'statement', 'calendar', 'allg8', 'risk', 'trade'];
+      viewIds.forEach(id => {
+        const el = document.getElementById(`view-${id}`);
+        if (el) el.classList.add('hidden');
+      });
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        if (btn.dataset.tab === state.activeTab) {
+          btn.className = 'tab-btn px-3 py-1.5 rounded font-semibold bg-blue-600 text-white';
+        } else {
+          btn.className = 'tab-btn px-3 py-1.5 rounded font-semibold text-slate-400 hover:text-white hover:bg-slate-800/70';
+        }
+      });
+
+      if (state.activeTab === 'desk') {
+        if (state.selected.length === 2) {
+          document.getElementById('view-pair').classList.remove('hidden');
+          renderPairView();
+        } else {
+          document.getElementById('view-desk').classList.remove('hidden');
+          renderDeskView();
+        }
+      } else if (state.activeTab === 'statement') {
+        document.getElementById('view-statement').classList.remove('hidden');
+        renderStatementView();
+      } else if (state.activeTab === 'calendar') {
+        document.getElementById('view-calendar').classList.remove('hidden');
+        renderCalendarView();
+      } else if (state.activeTab === 'allg8') {
+        document.getElementById('view-allg8').classList.remove('hidden');
+        renderAllG8View();
+      } else if (state.activeTab === 'risk') {
+        document.getElementById('view-risk').classList.remove('hidden');
+        renderRiskView();
+      } else if (state.activeTab === 'trade') {
+        document.getElementById('view-trade').classList.remove('hidden');
+        renderTradeView();
+      }
+
+      renderBottomAnalysisAndWire();
+    }
+
+    async function loadLiveFeed() {
+      try {
+        const res = await fetch(`./feed.json?t=${Date.now()}`);
+        if (res.ok) {
+          state.liveData = await res.json();
+          const lbl = document.getElementById('last-updated-label');
+          if (lbl && state.liveData.updatedAt) {
+            lbl.textContent = `Synced: ${new Date(state.liveData.updatedAt).toLocaleString()}`;
+          }
+        }
+      } catch (err) {
+        console.warn('Live feed fetch warning:', err);
+      }
+      render();
+    }
+
+    // Light / Dark theme toggle with localStorage persistence
+    function applyTheme(mode) {
+      const html = document.documentElement;
+      const btn = document.getElementById('btn-theme-toggle');
+      const isLight = mode === 'light';
+      html.classList.toggle('light', isLight);
+      html.classList.toggle('dark', !isLight);
+      if (btn) btn.textContent = isLight ? '🌙 Dark' : '☀️ Light';
+      try { localStorage.setItem('aether-theme', mode); } catch (e) {}
+    }
+
+    document.getElementById('btn-theme-toggle')?.addEventListener('click', () => {
+      const isLight = document.documentElement.classList.contains('light');
+      applyTheme(isLight ? 'dark' : 'light');
+    });
+
+    window.onload = function () {
+      let saved = 'dark';
+      try { saved = localStorage.getItem('aether-theme') || 'dark'; } catch (e) {}
+      applyTheme(saved);
+      loadLiveFeed();
+    };
+  </script>
+</body>
+</html>
