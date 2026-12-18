@@ -190,8 +190,6 @@ MAIN_CURATED_INDICATORS = {
 
 def _detect_category(title, default_cat="CENTRAL BANKS"):
     t = (title or "").lower()
-    if any(k in t for k in ("tariff", "trade war", "customs", "duty", "import tax", "export ban", "wto", "protectionism")):
-        return "TRADE / TARIFFS"
     if any(k in t for k in ("deficit", "debt", "fiscal", "budget", "stimulus", "spending bill", "shutdown", "bond supply", "treasury issuance", "austerity")):
         return "FISCAL / DEBT"
     if any(k in t for k in ("yield", "treasury", "bund", "gilt", "jgb", "bond", "10-year", "2-year", "spread", "sovereign")):
@@ -459,7 +457,6 @@ def fetch_live_news_wire():
         ("USD", "BONDS / YIELDS", "(site:reuters.com OR site:bloomberg.com OR site:cnbc.com OR site:ft.com) Treasury yields 10-year bond spread forex when:5d"),
         ("USD", "COMMODITIES", "(site:reuters.com OR site:bloomberg.com OR site:cnbc.com OR site:marketwatch.com) crude oil WTI OPEC gold commodities forex when:5d"),
         ("USD", "FISCAL / DEBT", "(site:reuters.com OR site:bloomberg.com OR site:ft.com OR site:wsj.com) US fiscal deficit debt budget Treasury issuance when:5d"),
-        ("USD", "TRADE / TARIFFS", "(site:reuters.com OR site:bloomberg.com OR site:ft.com OR site:cnbc.com) tariffs trade war duties forex currency when:5d"),
         ("USD", "GEOPOLITICS", "(site:reuters.com OR site:bloomberg.com OR site:ft.com OR site:cnbc.com) Middle East geopolitics sanctions forex when:5d"),
         ("EUR", "CENTRAL BANKS", "(site:reuters.com OR site:bloomberg.com OR site:ft.com OR site:fxstreet.com) ECB Lagarde Eurozone inflation EUR when:5d"),
         ("GBP", "CENTRAL BANKS", "(site:reuters.com OR site:bloomberg.com OR site:ft.com OR site:fxstreet.com) Bank of England BoE Bailey UK inflation GBP when:5d"),
@@ -530,17 +527,17 @@ def fetch_live_news_wire():
                     summary_en = (
                         f"{clean_title}. "
                         f"{' '.join(extracted_snippets[:12])} "
-                        f"Institutional macro desks are translating these developments directly into {ccy} policy rate expectations, front-end sovereign bond yields, and cross-currency capital allocation."
+                        f"Institutional macro desks are evaluating this {category.lower()} development for its direct impact on {ccy} policy rate expectations, sovereign yield curves, and cross-currency capital flows across G8 pairs."
                     )
                 elif plain_desc and plain_desc.lower() not in clean_title.lower():
                     summary_en = (
                         f"{clean_title}. {plain_desc} "
-                        f"Market participants are evaluating the implications for the {ccy} interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs."
+                        f"From an institutional FX perspective, this {category.lower()} update shapes near-term pricing for {ccy} interest rate differentials, real yields, and relative positioning against G8 peers."
                     )
                 else:
                     summary_en = (
                         f"{clean_title}. "
-                        f"This development directly informs {ccy} central bank policy expectations, sovereign yield pricing, and institutional sentiment across major G8 currency pairs."
+                        f"Reported by {source_clean} under {category.lower()}, this development influences market expectations for the {ccy} monetary policy trajectory, front-end sovereign bond yields, and institutional risk sentiment across major G8 currency pairs."
                     )
 
                 takeaways = []
@@ -551,6 +548,18 @@ def fetch_live_news_wire():
                     clean_desc = re.sub(rf"\s+{re.escape(source_clean)}\s*$", "", plain_desc, flags=re.IGNORECASE).strip()
                     if clean_desc and clean_desc.lower() != clean_title.lower():
                         takeaways.append(clean_desc)
+                # Forțăm exact 3 key takeaways detaliate pentru fiecare știre
+                fallback_takeaways = [
+                    f"Core Development ({source_clean}): {clean_title}. Markets are digesting how this shifts the macro narrative for {ccy} within the {category.lower()} theme.",
+                    f"Rates & Sovereign Yield Transmission: Repricing in {ccy} short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
+                    f"Institutional FX Bias ({ccy} • {direction}): With sentiment skewed {direction.lower()}, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure.",
+                ]
+                for fb in fallback_takeaways:
+                    if len(takeaways) >= 3:
+                        break
+                    if fb not in takeaways:
+                        takeaways.append(fb)
+                takeaways = takeaways[:3]
 
                 items_out.append({
                     "title": clean_title,
@@ -1049,16 +1058,6 @@ def fetch_economic_calendar_90d(existing_scorecards=None):
     }
 
 
-def recalculate_dynamic_g8_profiles(existing_profiles, cross_asset, economic_calendar, stories):
-    """7-factor institutional scoring engine."""
-    base_defaults = {
-        "USD": {"bank": "Federal Reserve (FOMC)", "score": 80, "bias": "BULLISH", "stance": "Hawkish Hold", "policy": 4.13, "y10": 4.96, "cpi": 3.68, "unemp": 4.0, "real10y": 1.28, "reerValuation": "FAIR VALUE", "reerDeviationPct": 1.4},
-        "CHF": {"bank": "Swiss National Bank (SNB)", "score": 72, "bias": "BULLISH", "stance": "Defensive Floor", "policy": 0.00, "y10": 0.52, "cpi": 1.40, "unemp": 2.6, "real10y": -0.88, "reerValuation": "FAIR VALUE", "reerDeviationPct": 1.8},
-        "GBP": {"bank": "Bank of England (BoE)", "score": 62, "bias": "BULLISH", "stance": "Gradual Cut", "policy": 4.00, "y10": 4.65, "cpi": 3.60, "unemp": 4.6, "real10y": 1.05, "reerValuation": "FAIR VALUE", "reerDeviationPct": 1.2},
-        "CAD": {"bank": "Bank of Canada (BoC)", "score": 52, "bias": "NEUTRAL", "stance": "Neutral Hold", "policy": 2.75, "y10": 3.48, "cpi": 3.10, "unemp": 6.4, "real10y": 0.38, "reerValuation": "UNDERVALUED", "reerDeviationPct": -3.2},
-        "AUD": {"bank": "Reserve Bank of Australia (RBA)", "score": 48, "bias": "NEUTRAL", "stance": "Cautious Hold", "policy": 4.85, "y10": 4.78, "cpi": 4.90, "unemp": 4.9, "real10y": -0.12, "reerValuation": "FAIR VALUE", "reerDeviationPct": -0.8},
-        "NZD": {"bank": "Reserve Bank of New Zealand (RBNZ)", "score": 35, "bias": "BEARISH", "stance": "Dovish Easing", "policy": 3.00, "y10": 4.55, "cpi": 3.70, "unemp": 5.7, "real10y": 0.85, "reerValuation": "UNDERVALUED", "reerDeviationPct": -3.5},
-        "EUR": {"bank": "European Central Bank (ECB)", "score": 31, "bias": "BEARISH", "stance": "Dovish Easing", "policy": 2.50, "y10": 2.74, "cpi": 3.70, "unemp": 6.6, "real10y": -0.96, "reerValuation": "FAIR VALUE", "reerDeviationPct": -0.5},
 def recalculate_dynamic_g8_profiles(existing_profiles, cross_asset, economic_calendar, stories, cot_live=None):
     """Dynamic institutional scoring engine driven by live macro releases, news, speeches, VIX regime and live CFTC COT."""
     profiles_out = {}
