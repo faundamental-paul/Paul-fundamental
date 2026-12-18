@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-18T19:22:45Z",
-  "lastAiSearchAt": "2026-12-18T19:22:45Z",
+  "updatedAt": "2026-12-18T19:24:55Z",
+  "lastAiSearchAt": "2026-12-18T19:24:55Z",
   "crossAsset": {
     "regime": "RISK-OFF",
     "vix": 20.4,
@@ -309,7 +309,7 @@
     },
     "EUR": {
       "bank": "European Central Bank (ECB)",
-      "score": 31,
+      "score": 32,
       "bias": "BEARISH",
       "stance": "Dovish Easing",
       "policy": 3.25,
@@ -321,9 +321,9 @@
       "reerDeviationPct": -0.5,
       "conviction": "Moderate Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 27,
+        "centralBankPolicy": 28,
         "yieldsAndCarry": 27,
-        "inflationDynamics": 29,
+        "inflationDynamics": 30,
         "laborAndMacroReleases": 35,
         "cftcInstitutionalFlows": 80,
         "reerAndRiskRegime": 26,
@@ -681,7 +681,7 @@
     },
     "JPY": {
       "bank": "Bank of Japan (BoJ)",
-      "score": 36,
+      "score": 38,
       "bias": "BEARISH",
       "stance": "Ultra-Gradual",
       "policy": 0.5,
@@ -693,9 +693,9 @@
       "reerDeviationPct": -11.4,
       "conviction": "Low Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 40,
+        "centralBankPolicy": 42,
         "yieldsAndCarry": 33,
-        "inflationDynamics": 34,
+        "inflationDynamics": 36,
         "laborAndMacroReleases": 55,
         "cftcInstitutionalFlows": 20,
         "reerAndRiskRegime": 44,
@@ -1206,7 +1206,7 @@
     },
     "NZD": {
       "bank": "Reserve Bank of New Zealand (RBNZ)",
-      "score": 34,
+      "score": 35,
       "bias": "BEARISH",
       "stance": "Dovish Easing",
       "policy": 3.0,
@@ -1218,9 +1218,9 @@
       "reerDeviationPct": -3.5,
       "conviction": "Low Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 31,
+        "centralBankPolicy": 32,
         "yieldsAndCarry": 65,
-        "inflationDynamics": 32,
+        "inflationDynamics": 33,
         "laborAndMacroReleases": 50,
         "cftcInstitutionalFlows": 40,
         "reerAndRiskRegime": 32,
@@ -2919,6 +2919,29 @@
       "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQak5ubGEyMlZsTnJnN3NxMlh2ZmNhM0tOemlTM21DSWRhRnBQOTRqLTl4cU1YcGk5aFZuV2R1YW85a0lyS2ItZ1hFaF9vdXNabFBIRDZzSzNDZWEyRTMzMWZ6REljSHY2dUF3ZnFUdUx6dWJuRHFHMlc2bFlzcDlVLVNCenFFclMzbWxKNlp3YUpTMm5laHc?oc=5"
     },
     {
+      "title": "Jana Randow",
+      "source": "Bloomberg",
+      "category": "CENTRAL BANKS",
+      "currency": "EUR",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-18T07:11:38Z",
+      "currencyImpacts": [
+        {
+          "code": "EUR",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Jana Randow. Jana Randow Bloomberg From an institutional FX perspective, this central banks update shapes near-term pricing for EUR interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Core Development (Bloomberg): Jana Randow. Markets are digesting how this shifts the macro narrative for EUR within the central banks theme.",
+        "Rates & Sovereign Yield Transmission: Repricing in EUR short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
+        "Institutional FX Bias (EUR • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
+      ],
+      "fullArticleText": "Jana Randow Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5JbTd5R2ljcVR5SzlnM0V4R0pQTXFUZEVINUNNNHcxZ2NVSzlwYW5UWFNMQXR6MzR0ZnpCb2p1bXNWZVZMaG9WNEVSV0pTYUJGOE5ENzI5REx5SVJ5NW96eEk0aw?oc=5"
+    },
+    {
       "title": "Forex Today: Japanese Yen gathers strength after BoJ hike, US Dollar extends correction",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
@@ -3078,29 +3101,6 @@
       ],
       "fullArticleText": "Euro: Upside hinges on US Dollar weakness - Commerzbank FXStreet",
       "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNTXBCVWE4Q2RzcHYzaVg1OGFlNExOQnpUWUtMajRBUzFFaGwwaTVkYUNjLXUyLXBFdklERk1uSzhJckFJbmp5Yjk5TlQtSkhNN0I3NzlDUV9tenBRR2VyYUdmdEJCdWEtdkVEWkRtblhGb1RuRlhNTDJLNGttNkZPajQwN2o2Vm9Sc2lCdkZwLWQxeE13aVZ0cElVWQ?oc=5"
-    },
-    {
-      "title": "Jana Randow",
-      "source": "Bloomberg.com",
-      "category": "CENTRAL BANKS",
-      "currency": "EUR",
-      "dir": "BULLISH",
-      "impact": "MEDIUM",
-      "publishedAt": "2026-12-18T05:11:36Z",
-      "currencyImpacts": [
-        {
-          "code": "EUR",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Jana Randow. Jana Randow Bloomberg.com From an institutional FX perspective, this central banks update shapes near-term pricing for EUR interest rate differentials, real yields, and relative positioning against G8 peers.",
-      "keyTakeaways": [
-        "Core Development (Bloomberg.com): Jana Randow. Markets are digesting how this shifts the macro narrative for EUR within the central banks theme.",
-        "Rates & Sovereign Yield Transmission: Repricing in EUR short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
-        "Institutional FX Bias (EUR • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
-      ],
-      "fullArticleText": "Jana Randow Bloomberg.com",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5JbTd5R2ljcVR5SzlnM0V4R0pQTXFUZEVINUNNNHcxZ2NVSzlwYW5UWFNMQXR6MzR0ZnpCb2p1bXNWZVZMaG9WNEVSV0pTYUJGOE5ENzI5REx5SVJ5NW96eEk0aw?oc=5"
     },
     {
       "title": "The fragmenting G2 world",
@@ -6114,6 +6114,29 @@
       ],
       "fullArticleText": "COMMENTARY: Fed rate cuts in 2027 may be extremely under-priced Reuters",
       "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQY1RjaHk4OEEyZjFVYzhYcUl1enU5NGs3UmVsV1JTcHlwcEVGMXhSc3RvT3prUlcxYTRqRFJFZjJDLWtXbGt0aUpfWlRCSENGa2tzTUkwOEotalFfV1RoS2xoUGJJOWtETjJ5b3VyR1BpLXhyNVBxWlhoZVBKdUhXbUY5N2x0WDc2UFhPaGh4TnU1a0JsX2p1VXRpZTBtQUpkR0duRm9ZN2ZNU1FuVmhNUG5aQnU1al9ibUN5a0cxdDRmSWNW?oc=5"
+    },
+    {
+      "title": "Fed's Bowman: Important to give energy markets time to adjust",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "AUD",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-16T14:38:46Z",
+      "currencyImpacts": [
+        {
+          "code": "AUD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Fed's Bowman: Important to give energy markets time to adjust. Fed's Bowman: Important to give energy markets time to adjust FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for AUD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Core Development (FXStreet): Fed's Bowman: Important to give energy markets time to adjust. Markets are digesting how this shifts the macro narrative for AUD within the central banks theme.",
+        "Rates & Sovereign Yield Transmission: Repricing in AUD short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
+        "Institutional FX Bias (AUD • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
+      ],
+      "fullArticleText": "Fed's Bowman: Important to give energy markets time to adjust FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQekJ5YnFHRUh0ZDRlMXFaREhsaU14eEVqT3pSMzRtMjZkRWp0Z21aUUF5MFByVFhrTkMzcHVmVFBSSzZkYnNDalM4ZFdRWW5SWmZKTVYtdGhJTzZ3LUw2TEl4Q21GOTFyY0RYTjJab0pUbjh2TnhNZkNoUXBoemlsUzdUeGlUSW1kcC0xbWZsRDVQelFIRXpXeWo3VHN3U3hKODkyQQ?oc=5"
     },
     {
       "title": "Bank of England: Hold expected before final February hike - Societe Generale",
@@ -9497,6 +9520,29 @@
       "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQU2dXR3BoUjZEd1dleFlFM3VfaElQZ0N1VEZEd0F6RjIyZmx1dFRNNnNHbHhVY2IwVG5mWUs3V3FIVHZYN0NGVEwwRzBMYXRJenNqc2lqR3ZBZllQY0ZTZE92X2p3WWNiZ0x4V1RmNjI4UzdCNVhyTHJ3T0FvTWM4NllmU0ozN3FHd3dlNUZJaUx2S0h4V1A3bGJyZU41N1F0LWRGRnZ3?oc=5"
     },
     {
+      "title": "Ripple and Stellar outlook: XRP and XLM under pressure as bears loom",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "CAD",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-15T03:51:02Z",
+      "currencyImpacts": [
+        {
+          "code": "CAD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Ripple and Stellar outlook: XRP and XLM under pressure as bears loom. Ripple and Stellar outlook: XRP and XLM under pressure as bears loom FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for CAD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Core Development (FXStreet): Ripple and Stellar outlook: XRP and XLM under pressure as bears loom. Markets are digesting how this shifts the macro narrative for CAD within the central banks theme.",
+        "Rates & Sovereign Yield Transmission: Repricing in CAD short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
+        "Institutional FX Bias (CAD • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
+      ],
+      "fullArticleText": "Ripple and Stellar outlook: XRP and XLM under pressure as bears loom FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNcG1lUXZTRnB3ZUpNV1BiQTJDMUxhb2xMWE8xWklzQ2RZdXozYlVIaDNIMkFpdkdyZ2hxX1RoSE9Mb0dDV2pDUmsyRGpEVWgwdUZyN2k2RWx0cF9FYmNjYXEwcFg0eU12ZmYtY1Y4SWhGcS1ZNC0zQ3c2VE1id041b2JxaHlLQ2gxS1M1VWNpMkRJWmd6enhjWmMwN1NBbzRrNXIybHl0cERPSXdoaFFlUHB2NEpJR2RFV1IxZjVLRGZwOG9abUE?oc=5"
+    },
+    {
       "title": "Gold Price Forecast: XAU/USD buyers gain support from lower bond yields, ignore firm USD",
       "source": "FXStreet",
       "category": "BONDS / YIELDS",
@@ -9518,6 +9564,29 @@
       ],
       "fullArticleText": "Gold Price Forecast: XAU/USD buyers gain support from lower bond yields, ignore firm USD FXStreet",
       "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOZGYzTlZzTk9pNFdDbzBWTWlxd2NDcklkRkM2dVowdXBoLU5JcXVIVjRSbjFYbkMwamowVmRPdjFVcDB4aDhXUFZXNnZJWW00YWtMMFRQVTd3eEdMMzhLQkdJWkdrXzJxTzFZLXZlWTVOUWNnc0RYMTU0M1NEUzdNOUxoTFpDRlB4NnlUaFc2YVd4R3lKUnlQVXVnNzJfS0pXNXlzN0hQQm1GZ0ZBTGYtTldLM1B4OG45RWxiRzQtakNvbEgtR2pxSTFfbTVMUQ?oc=5"
+    },
+    {
+      "title": "United States Dollar Index hits 21-month highs amid hawkish Fed policy",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "JPY",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-15T03:34:56Z",
+      "currencyImpacts": [
+        {
+          "code": "JPY",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "United States Dollar Index hits 21-month highs amid hawkish Fed policy. United States Dollar Index hits 21-month highs amid hawkish Fed policy FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for JPY interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Core Development (FXStreet): United States Dollar Index hits 21-month highs amid hawkish Fed policy. Markets are digesting how this shifts the macro narrative for JPY within the central banks theme.",
+        "Rates & Sovereign Yield Transmission: Repricing in JPY short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
+        "Institutional FX Bias (JPY • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
+      ],
+      "fullArticleText": "United States Dollar Index hits 21-month highs amid hawkish Fed policy FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQZjlidDBWZDFrZ3RsMDJQVjNyRHMtMXNjOEJWUkZZQVlOTEk3ak1HNXRaQUhZSTZwWGtNT0RBZkpIX2MyUXJlLWkySE45WEMwRDhTaUs4RlZJamRxaWk0TDdVT1FfQ3hkT2VmckJ4LTd0aDdKMWwtRFg5SWdZcHh3N1NRaU5KWjFpUng3SEhzNzNYaHBOb19vZGdfUmtTVFhkcGFEZjNBdV80bU5sY2pudDl2NA?oc=5"
     },
     {
       "title": "Gold rises on bargain hunting; inflation fears keep Fed hike bets alive",
@@ -9981,7 +10050,7 @@
     },
     {
       "title": "Emerging-Market Stocks Rebound on Tech Rally, Won Leads FX Gains",
-      "source": "Bloomberg.com",
+      "source": "Bloomberg",
       "category": "CENTRAL BANKS",
       "currency": "USD",
       "dir": "BULLISH",
@@ -9993,13 +10062,13 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Emerging-Market Stocks Rebound on Tech Rally, Won Leads FX Gains. Emerging-Market Stocks Rebound on Tech Rally, Won Leads FX Gains Bloomberg.com From an institutional FX perspective, this central banks update shapes near-term pricing for USD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "summaryEn": "Emerging-Market Stocks Rebound on Tech Rally, Won Leads FX Gains. Emerging-Market Stocks Rebound on Tech Rally, Won Leads FX Gains Bloomberg From an institutional FX perspective, this central banks update shapes near-term pricing for USD interest rate differentials, real yields, and relative positioning against G8 peers.",
       "keyTakeaways": [
-        "Core Development (Bloomberg.com): Emerging-Market Stocks Rebound on Tech Rally, Won Leads FX Gains. Markets are digesting how this shifts the macro narrative for USD within the central banks theme.",
+        "Core Development (Bloomberg): Emerging-Market Stocks Rebound on Tech Rally, Won Leads FX Gains. Markets are digesting how this shifts the macro narrative for USD within the central banks theme.",
         "Rates & Sovereign Yield Transmission: Repricing in USD short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
         "Institutional FX Bias (USD • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
       ],
-      "fullArticleText": "Emerging-Market Stocks Rebound on Tech Rally, Won Leads FX Gains Bloomberg.com",
+      "fullArticleText": "Emerging-Market Stocks Rebound on Tech Rally, Won Leads FX Gains Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNTjdNVm9vbkY4dVVYeTZZRmZKY3FHbTRBLXFCRERrUE1lRFotTU5kdzRWSUNjSzJmZlZHT21nMU1jOWRISWpTRFRxXzJoamFwNVFvQUtwMHRVSHg3TUlSOHlvdGpYbmFYcGFVVE5Rc2dISFlqQ3dnRlBOeUhfNVFNSTdVMWFfQ2w0WDVHdHdmY1FKUFYxNEpQM0ZfTjRJTWFHYWs3dTlWYmlFUkw5SnhGSE9MV3g?oc=5"
     },
     {
