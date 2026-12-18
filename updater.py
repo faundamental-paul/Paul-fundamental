@@ -551,11 +551,10 @@ def fetch_live_news_wire():
                     clean_desc = re.sub(rf"\s+{re.escape(source_clean)}\s*$", "", plain_desc, flags=re.IGNORECASE).strip()
                     if clean_desc and clean_desc.lower() != clean_title.lower():
                         takeaways.append(clean_desc)
-                # Forțăm exact 3 key takeaways detaliate pentru fiecare știre
                 fallback_takeaways = [
-                    f"Core Development ({source_clean}): {clean_title}. Markets are digesting how this shifts the macro narrative for {ccy} within the {category.lower()} theme.",
-                    f"Rates & Sovereign Yield Transmission: Repricing in {ccy} short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
-                    f"Institutional FX Bias ({ccy} • {direction}): With sentiment skewed {direction.lower()}, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure.",
+                    f"{clean_title} ({source_clean}) — reshapes near-term {ccy} macro expectations across {category.lower()}.",
+                    f"{ccy} front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+                    f"{ccy} directional bias remains {direction.lower()} pending confirmation from upcoming prints and volatility.",
                 ]
                 for fb in fallback_takeaways:
                     if len(takeaways) >= 3:
@@ -1078,18 +1077,19 @@ def fetch_economic_calendar_90d(existing_scorecards=None):
             title_low = latest_ev["title"].lower()
             next_ev = next((u for u in ccy_tv_upcoming if u["title"].lower() == title_low), None)
             seen_keys.add(key)
+            latest_actual = latest_ev.get("actual") or (bundle["history"][0]["actual"] if bundle["history"] else "—")
             scorecards[ccy].append({
                 "pillar": latest_ev["pillar"],
                 "impact": latest_ev["impact"] if latest_ev["impact"] in ("HIGH", "MEDIUM") else "MEDIUM",
                 "isMain": True,
                 "title": latest_ev["title"],
-                "actual": latest_ev["actual"],
+                "actual": latest_actual,
                 "forecast": latest_ev["forecast"] or "—",
                 "previous": latest_ev["previous"] or "—",
                 "lastReleaseDate": latest_ev["dayLabel"],
                 "lastReleaseUtc": latest_ev["timestampUtc"],
                 "nextReleaseDate": next_ev["dayLabel"] if next_ev else "Upcoming Cycle",
-                "source": "TradingView Live + 10M History",
+                "source": latest_ev.get("source") or "TradingView Live + 10M History",
                 "history": bundle["history"][:10],
             })
         # Bonus: adăugăm și seriile oficiale FRED DOAR dacă sunt proaspete (ultimele 100 de zile; 180 pentru GDP trimestrial)
