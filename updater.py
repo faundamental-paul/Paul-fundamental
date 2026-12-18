@@ -869,6 +869,8 @@ def fetch_economic_calendar_90d(existing_scorecards=None):
             if ev["pillar"] == "CENTRAL BANK":
                 continue
             raw_title = (ev.get("title") or "").strip()
+            if "gdp" in raw_title.lower():
+                print(f"[GDP DEBUG] {ccy} | title='{raw_title}' | actual='{ev.get('actual')}' | pass_main={_is_main_indicator(ccy, raw_title)} | pillar={ev.get('pillar')}")
             if not raw_title or not _is_main_indicator(ccy, raw_title):
                 continue
             # Grupăm după titlul curățat ca să adunăm istoricul 10-Hist pentru același indicator
