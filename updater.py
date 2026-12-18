@@ -859,6 +859,41 @@ def fetch_economic_calendar_90d(existing_scorecards=None):
 
     print(f"[OK] TradingView Economic Calendar synced (per-country): {len(events)} real G8 events.")
 
+    # Backup calendar feed (ForexFactory XML) for missing/stale actuals on recent releases
+    ff_backup_by_ccy_title = {}
+    try:
+        ff_req = urllib.request.Request(
+            "https://nfs.faireconomy.media/ff_calendar_thisweek.xml",
+            headers={"User-Agent": "Mozilla/5.0"},
+        )
+        with urllib.request.urlopen(ff_req, timeout=6) as ff_resp:
+            ff_root = ET.fromstring(ff_resp.read())
+        ff_ccy_map = {"USD": "USD", "EUR": "EUR", "GBP": "GBP", "JPY": "JPY", "CHF": "CHF", "AUD": "AUD", "NZD": "NZD", "CAD": "CAD"}
+        for ev_node in ff_root.findall(".//event"):
+            c_raw = (ev_node.findtext("country") or "").strip().upper()
+            ccy = ff_ccy_map.get(c_raw)
+            title_raw = (ev_node.findtext("title") or "").strip()
+            actual_raw = (ev_node.findtext("actual") or "").strip()
+            date_raw = (ev_node.findtext("date") or "").strip()
+            if not ccy or not title_raw or not actual_raw:
+                continue
+            k = (ccy, re.sub(r"\s+", " ", title_raw.lower()).strip())
+            parsed_ff_iso = ""
+            if date_raw:
+                for fmt in ("%m-%d-%Y", "%Y-%m-%d", "%b %d, %Y"):
+                    try:
+                        parsed_ff_iso = datetime.strptime(date_raw, fmt).strftime("%Y-%m-%d")
+                        break
+                    except ValueError:
+                        pass
+            ff_backup_by_ccy_title[k] = {
+                "actual": actual_raw,
+                "date": date_raw,
+                "iso": parsed_ff_iso,
+            }
+    except Exception:
+        pass
+
     events.sort(key=lambda x: x["timestampUtc"])
     fred_series = fetch_fred_official_macro_series()
     scorecards = {c: [] for c in G8_CURRENCIES}
@@ -910,6 +945,17 @@ def fetch_economic_calendar_90d(existing_scorecards=None):
                 act_val = hist[0].get("actual") or "—"
             title_low = latest_ev["title"].lower()
             next_ev = next((u for u in ccy_tv_upcoming if u["title"].lower() == title_low), None)
+            ff_hit = ff_backup_by_ccy_title.get((ccy, key)) or ff_backup_by_ccy_title.get((ccy, re.sub(r"\s+", " ", title_low).strip()))
+            final_date = latest_ev["dayLabel"]
+            final_utc = latest_ev["timestampUtc"]
+            if ff_hit and ff_hit.get("actual"):
+                ff_iso = ff_hit.get("iso") or ""
+                if not ff_iso or ff_iso >= (final_utc or "")[:10]:
+                    act_val = ff_hit["actual"]
+                    if ff_hit.get("date"):
+                        final_date = ff_hit["date"]
+                    if ff_iso:
+                        final_utc = ff_iso
             seen_keys.add(key)
             scorecards[ccy].append({
                 "pillar": latest_ev["pillar"],
@@ -919,10 +965,10 @@ def fetch_economic_calendar_90d(existing_scorecards=None):
                 "actual": act_val,
                 "forecast": fc_val or "—",
                 "previous": prev_val or "—",
-                "lastReleaseDate": latest_ev["dayLabel"],
-                "lastReleaseUtc": latest_ev["timestampUtc"],
+                "lastReleaseDate": final_date,
+                "lastReleaseUtc": final_utc,
                 "nextReleaseDate": next_ev["dayLabel"] if next_ev else "Upcoming Cycle",
-                "source": "TradingView Live + 10M History",
+                "source": "TradingView Live + FF Backup",
                 "history": hist[:10],
             })
 
@@ -960,6 +1006,12 @@ def fetch_economic_calendar_90d(existing_scorecards=None):
             })
 
         scorecards[ccy].sort(key=lambda r: (0 if r["impact"] == "HIGH" else 1, r["pillar"], r["title"]))
+        if not scorecards[ccy] and isinstance(existing_scorecards, dict) and existing_scorecards.get(ccy):
+            scorecards[ccy] = existing_scorecards[ccy]
+        if ccy == "USD":
+            sample = [f"{r['title']}={r['actual']}({r['lastReleaseDate']})" for r in scorecards[ccy] if "retail sales" in r["title"].lower() or "cpi" in r["title"].lower()][:4]
+            if sample:
+                print("[DEBUG USD]", " | ".join(sample))
 
     return {
         "windowStart": now_utc.strftime("%Y-%m-%d"),
