@@ -1095,7 +1095,7 @@ def query_single_currency_gemini(ccy, prof, cross_asset, economic_calendar, stor
         "- 'hawkDoveUpdate': object with 'score' (number -10 to +10), 'label' (string), 'rationale' (8-10 detailed sentences), and 'latestSpeeches' (array of 5 recent remarks).\n"
         "- 'readabilityBrief': object with 'whatCentralBankIsDoing', 'whyItMovesCurrency', 'howDesksTradeIt' — EACH 6-7 detailed sentences.\n"
         "- 'views': object with 'inflation', 'growth', 'labour', 'risk' — EACH 6-7 detailed sentences.\n"
-        "- 'mostImportantDrivers': array of 8 high-impact institutional drivers currently dictating {ccy} price action, each written as 'Driver Name: clear 1-2 sentence explanation of why it moves {ccy}'.\n"
+        "- 'mostImportantDrivers': array of 8 high-impact institutional drivers currently dictating {ccy} price action, each with a clear 1-2 sentence explanation.\n"
         "- 'reasons': array of 12 comprehensive, multi-sentence bullet points enumerating BULLISH reasons supporting {ccy} with concrete macro explanations.\n"
         "- 'bearishReasons': array of 8 comprehensive, multi-sentence bullet points enumerating BEARISH risk factors weighing on {ccy} with concrete macro explanations.\n"
         "- 'convictionNote': object with 'level' ('High' | 'Moderate' | 'Low'), 'persistencePct' (number 45-85), 'horizon' (string), 'sizingNote' (3-4 sentences), and 'refuteTrigger' (3-4 sentences).\n"
