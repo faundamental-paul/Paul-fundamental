@@ -882,7 +882,11 @@ def fetch_economic_calendar_90d(existing_scorecards=None):
                 date_raw = (ev_node.findtext("date") or "").strip()
                 if not ccy or not title_raw or not actual_raw:
                     continue
-                k = (ccy, re.sub(r"\s+", " ", title_raw.lower()).strip())
+                norm_ff = re.sub(r"\bm/m\b", "mom", title_raw.lower())
+                norm_ff = re.sub(r"\by/y\b", "yoy", norm_ff)
+                norm_ff = re.sub(r"\bq/q\b", "qoq", norm_ff)
+                norm_ff = re.sub(r"\s+", " ", norm_ff).strip()
+                k = (ccy, norm_ff)
                 parsed_ff_iso = ""
                 if date_raw:
                     for fmt in ("%m-%d-%Y", "%Y-%m-%d", "%b %d, %Y"):
@@ -952,7 +956,12 @@ def fetch_economic_calendar_90d(existing_scorecards=None):
                 act_val = hist[0].get("actual") or "—"
             title_low = latest_ev["title"].lower()
             next_ev = next((u for u in ccy_tv_upcoming if u["title"].lower() == title_low), None)
-            ff_hit = ff_backup_by_ccy_title.get((ccy, key)) or ff_backup_by_ccy_title.get((ccy, re.sub(r"\s+", " ", title_low).strip()))
+            norm_title_key = re.sub(r"\b(mom|yoy|qoq)\b", lambda m: {"mom": "mom", "yoy": "yoy", "qoq": "qoq"}[m.group(0)], key)
+            ff_hit = (
+                ff_backup_by_ccy_title.get((ccy, key))
+                or ff_backup_by_ccy_title.get((ccy, norm_title_key))
+                or ff_backup_by_ccy_title.get((ccy, re.sub(r"\s+", " ", title_low).strip()))
+            )
             final_date = latest_ev["dayLabel"]
             final_utc = latest_ev["timestampUtc"]
             if ff_hit and ff_hit.get("actual"):
@@ -990,7 +999,8 @@ def fetch_economic_calendar_90d(existing_scorecards=None):
             fk = re.sub(r"\s+", " ", fr["title"].lower()).strip()
             existing_row = next((row for row in scorecards[ccy] if re.sub(r"\s+", " ", row["title"].lower()).strip() == fk), None)
             if existing_row:
-                if fr_date > (existing_row.get("lastReleaseUtc") or "")[:10]:
+                cur_utc = (existing_row.get("lastReleaseUtc") or "")[:10]
+                if fr_date > cur_utc and (not cur_utc or existing_row.get("source", "").startswith("FRED")):
                     existing_row["actual"] = fr["actual"]
                     existing_row["previous"] = fr["previous"]
                     existing_row["lastReleaseDate"] = fr_date
@@ -1032,6 +1042,10 @@ def fetch_economic_calendar_90d(existing_scorecards=None):
             sample = [f"{r['title']}={r['actual']}({r['lastReleaseDate']})" for r in scorecards[ccy] if "retail sales" in r["title"].lower() or "cpi" in r["title"].lower()][:4]
             if sample:
                 print("[DEBUG USD]", " | ".join(sample))
+            tv_rs = [f"{e['date']}={e['actual']}" for e in events if e["currency"] == "USD" and "retail sales" in e["title"].lower() and e.get("actual")][-3:]
+            ff_rs = [f"{k[1]}:{v['iso']}={v['actual']}" for k, v in ff_backup_by_ccy_title.items() if k[0] == "USD" and "retail" in k[1]][:3]
+            fr_rs = [f"{r['title']}:{r['lastReleaseDate']}={r['actual']}" for r in fred_rows if "retail" in r["title"].lower() or "cpi" in r["title"].lower()][:3]
+            print("[DEBUG SOURCES USD]", "TV=", tv_rs, "| FF=", ff_rs, "| FRED=", fr_rs)
 
     return {
         "windowStart": now_utc.strftime("%Y-%m-%d"),
