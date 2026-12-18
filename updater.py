@@ -713,7 +713,7 @@ def _is_main_indicator(ccy, title):
             "ppi qoq", "ppi yoy", "wage price index", "employment change", "full-time employment",
             "unemployment rate", "nab business confidence", "business confidence", "consumer confidence",
             "ai group manufacturing", "gdp growth rate", "gdp qoq", "gdp yoy",
-            "retail sales", "balance of trade", "trade balance", "building permits", "current account",
+            "retail sales", "balance of trade", "trade balance", "building permits", "building approvals", "current account",
         ),
         "NZD": (
             "inflation rate qoq", "inflation rate yoy", "business inflation expectations", "inflation expectations",
