@@ -900,13 +900,6 @@ def fetch_economic_calendar_90d(existing_scorecards=None):
                     }
         except Exception:
             pass
-            ff_backup_by_ccy_title[k] = {
-                "actual": actual_raw,
-                "date": date_raw,
-                "iso": parsed_ff_iso,
-            }
-    except Exception:
-        pass
 
     events.sort(key=lambda x: x["timestampUtc"])
     fred_series = fetch_fred_official_macro_series()
