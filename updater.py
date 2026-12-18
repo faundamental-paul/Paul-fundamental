@@ -611,7 +611,7 @@ def fetch_fred_official_macro_series():
             for h_idx in range(len(vals) - 1, max(0, len(vals) - 11), -1):
                 hd, ha = vals[h_idx]
                 hp = vals[h_idx - 1][1] if h_idx > 0 else "—"
-                hist.append({"date": hd, "actual": ha, "forecast": "Official", "previous": hp})
+                hist.append({"date": hd, "actual": ha, "forecast": "—", "previous": hp})
             print(f"[FRED OK] {ccy} {spec['title']} ({spec['id']}) = {latest_actual} ({latest_date})")
             return (ccy, {
                 "pillar": spec["pillar"],
@@ -619,7 +619,7 @@ def fetch_fred_official_macro_series():
                 "isMain": True,
                 "title": spec["title"],
                 "actual": latest_actual,
-                "forecast": "Official FRED",
+                "forecast": "—",
                 "previous": prev_actual,
                 "lastReleaseDate": latest_date,
                 "source": f"FRED Official ({spec['id']})",
@@ -897,6 +897,7 @@ def fetch_economic_calendar_90d(existing_scorecards=None):
             latest_ev = bundle["latest"]
             title_low = latest_ev["title"].lower()
             next_ev = next((u for u in ccy_tv_upcoming if u["title"].lower() == title_low), None)
+            seen_keys.add(key)
             scorecards[ccy].append({
                 "pillar": latest_ev["pillar"],
                 "impact": latest_ev["impact"] if latest_ev["impact"] in ("HIGH", "MEDIUM") else "MEDIUM",
