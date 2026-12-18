@@ -190,7 +190,15 @@ MAIN_CURATED_INDICATORS = {
 
 def _detect_category(title, default_cat="CENTRAL BANKS"):
     t = (title or "").lower()
-    if any(k in t for k in ("war", "tariff", "sanction", "iran", "israel", "ukraine", "china", "geopolit", "oil", "opec", "middle east")):
+    if any(k in t for k in ("tariff", "trade war", "customs", "duty", "import tax", "export ban", "wto", "protectionism")):
+        return "TRADE / TARIFFS"
+    if any(k in t for k in ("deficit", "debt", "fiscal", "budget", "stimulus", "spending bill", "shutdown", "bond supply", "treasury issuance", "austerity")):
+        return "FISCAL / DEBT"
+    if any(k in t for k in ("yield", "treasury", "bund", "gilt", "jgb", "bond", "10-year", "2-year", "spread", "sovereign")):
+        return "BONDS / YIELDS"
+    if any(k in t for k in ("oil", "crude", "wti", "brent", "opec", "gold", "silver", "copper", "commodity", "natural gas", "iron ore", "dairy")):
+        return "COMMODITIES"
+    if any(k in t for k in ("war", "sanction", "iran", "israel", "ukraine", "china", "geopolit", "middle east", "nato", "military")):
         return "GEOPOLITICS"
     if any(k in t for k in ("cpi", "pce", "ppi", "inflation", "prices")):
         return "INFLATION"
@@ -348,7 +356,11 @@ def fetch_live_news_wire():
         ("USD", "CENTRAL BANKS", "(site:reuters.com OR site:bloomberg.com OR site:cnbc.com OR site:ft.com OR site:wsj.com) Federal Reserve FOMC interest rates when:5d"),
         ("USD", "INFLATION", "(site:reuters.com OR site:bloomberg.com OR site:cnbc.com OR site:wsj.com) US CPI PCE PPI inflation when:5d"),
         ("USD", "LABOR", "(site:reuters.com OR site:bloomberg.com OR site:cnbc.com OR site:marketwatch.com) US payrolls NFP unemployment jobs when:5d"),
-        ("USD", "GEOPOLITICS", "(site:reuters.com OR site:bloomberg.com OR site:ft.com OR site:cnbc.com) tariffs oil Middle East geopolitics forex when:5d"),
+        ("USD", "BONDS / YIELDS", "(site:reuters.com OR site:bloomberg.com OR site:cnbc.com OR site:ft.com) Treasury yields 10-year bond spread forex when:5d"),
+        ("USD", "COMMODITIES", "(site:reuters.com OR site:bloomberg.com OR site:cnbc.com OR site:marketwatch.com) crude oil WTI OPEC gold commodities forex when:5d"),
+        ("USD", "FISCAL / DEBT", "(site:reuters.com OR site:bloomberg.com OR site:ft.com OR site:wsj.com) US fiscal deficit debt budget Treasury issuance when:5d"),
+        ("USD", "TRADE / TARIFFS", "(site:reuters.com OR site:bloomberg.com OR site:ft.com OR site:cnbc.com) tariffs trade war duties forex currency when:5d"),
+        ("USD", "GEOPOLITICS", "(site:reuters.com OR site:bloomberg.com OR site:ft.com OR site:cnbc.com) Middle East geopolitics sanctions forex when:5d"),
         ("EUR", "CENTRAL BANKS", "(site:reuters.com OR site:bloomberg.com OR site:ft.com OR site:fxstreet.com) ECB Lagarde Eurozone inflation EUR when:5d"),
         ("GBP", "CENTRAL BANKS", "(site:reuters.com OR site:bloomberg.com OR site:ft.com OR site:fxstreet.com) Bank of England BoE Bailey UK inflation GBP when:5d"),
         ("JPY", "CENTRAL BANKS", "(site:reuters.com OR site:bloomberg.com OR site:cnbc.com OR site:fxstreet.com) Bank of Japan BoJ Ueda Yen JPY when:5d"),
@@ -611,7 +623,7 @@ def fetch_fred_official_macro_series():
             for h_idx in range(len(vals) - 1, max(0, len(vals) - 11), -1):
                 hd, ha = vals[h_idx]
                 hp = vals[h_idx - 1][1] if h_idx > 0 else "—"
-                hist.append({"date": hd, "actual": ha, "forecast": "Official", "previous": hp})
+                hist.append({"date": hd, "actual": ha, "forecast": "—", "previous": hp})
             print(f"[FRED OK] {ccy} {spec['title']} ({spec['id']}) = {latest_actual} ({latest_date})")
             return (ccy, {
                 "pillar": spec["pillar"],
@@ -619,7 +631,7 @@ def fetch_fred_official_macro_series():
                 "isMain": True,
                 "title": spec["title"],
                 "actual": latest_actual,
-                "forecast": "Official FRED",
+                "forecast": "—",
                 "previous": prev_actual,
                 "lastReleaseDate": latest_date,
                 "source": f"FRED Official ({spec['id']})",
@@ -897,6 +909,7 @@ def fetch_economic_calendar_90d(existing_scorecards=None):
             latest_ev = bundle["latest"]
             title_low = latest_ev["title"].lower()
             next_ev = next((u for u in ccy_tv_upcoming if u["title"].lower() == title_low), None)
+            seen_keys.add(key)
             scorecards[ccy].append({
                 "pillar": latest_ev["pillar"],
                 "impact": latest_ev["impact"] if latest_ev["impact"] in ("HIGH", "MEDIUM") else "MEDIUM",
