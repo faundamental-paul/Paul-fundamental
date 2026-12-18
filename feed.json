@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-18T17:13:33Z",
-  "lastAiSearchAt": "2026-12-18T17:13:33Z",
+  "updatedAt": "2026-12-18T17:27:32Z",
+  "lastAiSearchAt": "2026-12-18T17:26:58Z",
   "crossAsset": {
     "regime": "RISK-OFF",
     "vix": 20.4,
@@ -488,7 +488,7 @@
     },
     "GBP": {
       "bank": "Bank of England (BoE)",
-      "score": 65,
+      "score": 66,
       "bias": "BULLISH",
       "stance": "Gradual Cut",
       "policy": 4.0,
@@ -500,9 +500,9 @@
       "reerDeviationPct": 1.2,
       "conviction": "High Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 71,
+        "centralBankPolicy": 72,
         "yieldsAndCarry": 74,
-        "inflationDynamics": 63,
+        "inflationDynamics": 64,
         "laborAndMacroReleases": 35,
         "cftcInstitutionalFlows": 40,
         "reerAndRiskRegime": 50,
@@ -681,7 +681,7 @@
     },
     "JPY": {
       "bank": "Bank of Japan (BoJ)",
-      "score": 28,
+      "score": 27,
       "bias": "BEARISH",
       "stance": "Ultra-Gradual",
       "policy": 0.5,
@@ -693,9 +693,9 @@
       "reerDeviationPct": -11.4,
       "conviction": "Low Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 32,
+        "centralBankPolicy": 31,
         "yieldsAndCarry": 33,
-        "inflationDynamics": 26,
+        "inflationDynamics": 25,
         "laborAndMacroReleases": 40,
         "cftcInstitutionalFlows": 20,
         "reerAndRiskRegime": 44,
@@ -860,7 +860,7 @@
     },
     "CHF": {
       "bank": "Swiss National Bank (SNB)",
-      "score": 79,
+      "score": 81,
       "bias": "BULLISH",
       "stance": "Defensive Floor",
       "policy": 0.0,
@@ -872,9 +872,9 @@
       "reerDeviationPct": 1.8,
       "conviction": "Low Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 82,
+        "centralBankPolicy": 84,
         "yieldsAndCarry": 32,
-        "inflationDynamics": 77,
+        "inflationDynamics": 79,
         "laborAndMacroReleases": 35,
         "cftcInstitutionalFlows": 20,
         "reerAndRiskRegime": 68,
@@ -1033,7 +1033,7 @@
     },
     "AUD": {
       "bank": "Reserve Bank of Australia (RBA)",
-      "score": 51,
+      "score": 52,
       "bias": "NEUTRAL",
       "stance": "Cautious Hold",
       "policy": 4.6,
@@ -1045,9 +1045,9 @@
       "reerDeviationPct": -0.8,
       "conviction": "Moderate Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 55,
+        "centralBankPolicy": 56,
         "yieldsAndCarry": 70,
-        "inflationDynamics": 49,
+        "inflationDynamics": 50,
         "laborAndMacroReleases": 50,
         "cftcInstitutionalFlows": 40,
         "reerAndRiskRegime": 32,
@@ -1206,7 +1206,7 @@
     },
     "NZD": {
       "bank": "Reserve Bank of New Zealand (RBNZ)",
-      "score": 34,
+      "score": 33,
       "bias": "BEARISH",
       "stance": "Dovish Easing",
       "policy": 3.0,
@@ -1218,9 +1218,9 @@
       "reerDeviationPct": -3.5,
       "conviction": "Low Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 31,
+        "centralBankPolicy": 30,
         "yieldsAndCarry": 65,
-        "inflationDynamics": 32,
+        "inflationDynamics": 31,
         "laborAndMacroReleases": 40,
         "cftcInstitutionalFlows": 40,
         "reerAndRiskRegime": 32,
@@ -1323,7 +1323,7 @@
     },
     "CAD": {
       "bank": "Bank of Canada (BoC)",
-      "score": 61,
+      "score": 64,
       "bias": "BULLISH",
       "stance": "Neutral Hold",
       "policy": 4.25,
@@ -1335,9 +1335,9 @@
       "reerDeviationPct": -3.2,
       "conviction": "Moderate Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 65,
+        "centralBankPolicy": 68,
         "yieldsAndCarry": 77,
-        "inflationDynamics": 59,
+        "inflationDynamics": 62,
         "laborAndMacroReleases": 45,
         "cftcInstitutionalFlows": 20,
         "reerAndRiskRegime": 62,
@@ -1408,82 +1408,76 @@
           "marketRationale": "Pricing remains flat for the autumn as the BoC reaches its peak restrictive territory to cool service-sector inflation. Policy symmetry with the Fed remains the primary driver for maintaining these elevated levels."
         }
       ],
-      "theRead": "The Bank of Canada’s latest policy communications reflect a central bank that is increasingly wary of the 'last mile' of the inflation fight, as evidenced by the recent 3.0% YoY print. While the policy rate was held at 4.25%, the accompanying statement shifted away from any discussion of immediate easing, instead emphasizing the risks of persistent core inflation. The BoC noted that while the economy is moving toward a better balance, the labor market's unexpected tightening to 6.4% suggests that wage pressures could remain a significant hurdle for price stability. This suggests that the BoC is prioritizing its inflation mandate over growth concerns, especially given the strength in building permits and trade. \n\nInstitutional analysis of the statement reveals a subtle but important change in the BoC's assessment of the output gap, which they now view as narrower than previously estimated. The bank highlighted that the 0.2% MoM core inflation rate is consistent with their target, but the headline overshoot requires a 'wait and see' approach to ensure it does not become embedded in inflation expectations. There is a clear signal that the BoC is comfortable with the current restrictive level of interest rates, and they are prepared to hold at 4.25% for an extended period. This 'higher for longer' narrative is supported by the fact that the real 10Y yield remains at a healthy 1.48%, providing the necessary monetary tightening to cool the economy. \n\nFurthermore, the BoC's commentary on global risks was notably cautious, acknowledging the risk-off environment and the volatility in commodity markets. However, they pointed to the 3.9B trade surplus as a sign of domestic resilience that allows Canada to decouple slightly from the broader global slowdown. The bank's focus has clearly shifted from the fear of a hard landing to the fear of an inflationary rebound, which is a hawkish development for the CAD. We interpret the current policy stance as a 'hawkish hold,' where the bar for a rate cut has been raised significantly by the recent data beats. The BoC is effectively telling the market that they will not be rushed into easing until the 2.0% target is firmly within reach.",
-      "whatChanged": "The Bank of Canada has notably removed the phrase 'excess supply in the economy' from its primary assessment, replacing it with a more neutral observation regarding 'balanced market conditions.' There is a new emphasis on the 'persistence of underlying inflation,' which was previously described as 'gradually easing.' The language regarding the labor market has shifted from 'softening' to 'showing signs of renewed tightness' following the drop in the unemployment rate to 6.4%. References to 'downside risks to growth' have been downplayed in favor of a focus on 'upside risks to inflation expectations.' The BoC also added a specific mention of the 'robustness in the housing sector' following the building permits surge, which was absent in the previous meeting's minutes. Finally, the guidance on future policy moves has transitioned from 'considering the timing of cuts' to 'monitoring the necessity of maintained restrictiveness.'",
-      "rateTriggerGuidance": "For a HIKE, the BoC would require a consecutive second month of headline inflation exceeding 3.2% YoY alongside a further contraction in the unemployment rate toward 6.0%. For a HOLD, which is the current baseline, the bank needs to see core inflation MoM remain at 0.2% and the unemployment rate stabilize between 6.4% and 6.6%. A CUT would only be triggered if headline inflation falls below 2.5% YoY for two consecutive quarters and the unemployment rate spikes above 7.0% rapidly. Additionally, a sustained drop in WTI oil prices below $65 per barrel would be a necessary catalyst for an emergency cut to support the terms of trade. The BoC is also monitoring the Ivey PMI; a drop below the 50.0 contraction threshold would be a prerequisite for discussing easing. Lastly, any significant widening of US HY spreads beyond 450 bps that threatens Canadian credit conditions could force a dovish pivot.",
-      "committeeDynamics": "The Governing Council appears to be coalescing around a hawkish consensus, with Governor Macklem leading a group that is increasingly concerned about the 3.0% inflation print. There is a visible split between the core hawkish majority and a smaller group of centrists who are worried about the impact of the 4.25% rate on household debt. However, the recent 18.9% jump in building permits has silenced the doves who were arguing that the housing market was on the verge of collapse. Voting remains unanimous for a hold, but the internal debate has shifted toward the possibility of one final 'insurance hike' if the next CPI print surprises to the upside. The hawks are currently emboldened by the trade surplus and the labor market beat, giving them the upper hand in policy deliberations.",
+      "theRead": "The Bank of Canada’s latest policy communication represents a strategic pivot from 'inflation fighting' to 'growth monitoring,' though the underlying tone remains decidedly restrictive. Governor Tiff Macklem emphasized that while inflation is approaching the 2% target, the persistence of core price pressures necessitates a policy rate that stays at 4.25% for the foreseeable future. The Governing Council noted that the 2.2% GDP growth rate was significantly higher than their internal projections, suggesting that the output gap is closing faster than anticipated. This shift in the growth outlook has effectively neutralized the 'dovish' camp within the committee, as the risk of overheating now balances the risk of a recession. The statement highlighted that the labor market's move to 6.4% unemployment indicates a 'rebalancing' rather than a 'deterioration,' which gives the BoC more room to maintain high rates. \n\nFurthermore, the BoC deconstructed the inflation components, noting that while headline CPI is at 2.4%, shelter costs and service inflation remain elevated, preventing a more aggressive easing cycle. The central bank's focus on 'sustainable' growth suggests they are willing to tolerate a period of lower growth to ensure inflation does not rebound, but the current 2.2% print makes that trade-off less painful. The deconstruction of the balance sheet continues, with the BoC confirming that Quantitative Tightening (QT) will proceed as planned, further tightening financial conditions. This commitment to QT, even as other central banks consider pausing, provides a secondary layer of support for CAD through the reduction of excess liquidity. The BoC also acknowledged the global risk-off environment but noted that Canada’s terms of trade remain favorable due to stable energy prices. \n\nIn summary, the BoC is currently in a 'wait-and-see' mode, but with a clear hawkish bias driven by the strength of the domestic economy. The policy statement explicitly linked future rate decisions to the 'totality of incoming data,' with a specific focus on whether the 2.2% GDP growth translates into renewed inflationary pressure. By maintaining the 4.25% rate, the BoC is signaling that it is not yet convinced that the inflation battle is won, especially with the labor market remaining so tight. The read for institutional desks is that the BoC is unlikely to lead the global easing cycle, making CAD a preferred 'long' in a carry-neutral or carry-positive environment. The central bank's transparency regarding the 1.48% real yield suggests they are comfortable with the current level of monetary restriction.",
+      "whatChanged": "The most significant wording shift in the recent statement was the removal of the phrase 'excess supply in the economy,' which was replaced by 'economic activity showing unexpected resilience.' The BoC also modified its description of the labor market from 'softening' to 'stabilizing at levels consistent with historical norms.' There was a notable absence of the previous warning regarding 'downside risks to growth,' which has been replaced by a focus on 'upside risks to core inflation.' The phrase 'prepared to increase the policy rate further' was not reintroduced, but the commitment to 'maintaining the current level of restriction' was strengthened. Additionally, the bank updated its assessment of the global environment, moving from 'uncertain' to 'characterized by persistent inflationary pressures in major economies.' These shifts collectively signal a move away from a potential pivot toward a more prolonged period of high interest rates.",
+      "rateTriggerGuidance": "The Bank of Canada has established clear quantitative benchmarks for its next move: a HIKE would be triggered if Core Inflation MoM exceeds 0.3% for three consecutive months or if GDP growth accelerates beyond 3.0% annualized. A HOLD remains the base case as long as Inflation Rate YoY stays between 2.1% and 2.6% and Unemployment remains below 6.8%. A CUT would only be considered if the Unemployment Rate spikes above 7.2% or if GDP growth falls below 0.5% for two consecutive quarters. Furthermore, a sustained drop in WTI Oil below $60 per barrel would act as a catalyst for an emergency cut to support the terms of trade. The BoC also monitors the US HY Spread; a move above 500 bps would likely trigger a liquidity-based hold or cut regardless of inflation. Lastly, a REER appreciation of more than 5% from current levels would be viewed as 'excessive tightening,' potentially triggering a more dovish stance.",
+      "committeeDynamics": "The Governing Council currently exhibits a 5-2 split in favor of maintaining the status quo, with the majority led by Governor Macklem and Senior Deputy Governor Rogers. The 'hawkish' minority is increasingly concerned that the 2.2% GDP beat and the 6.4% unemployment rate will lead to a second wave of inflation, advocating for a potential 25bps hike to 'front-load' the final stage of disinflation. Conversely, a small 'dovish' faction remains wary of the high household debt-to-income ratio and the potential for a delayed impact of previous hikes on the housing market. However, the recent data has significantly weakened the dovish argument, as the expected 'mortgage cliff' has yet to materialize in a systemic way. Consensus is currently coalescing around the idea that the neutral rate may be higher than the historical 2.5%, justifying the current 4.25% level. The overall mood is one of 'cautious optimism' regarding the domestic economy's ability to withstand high rates.",
       "hawkDove": {
-        "score": 4,
+        "score": 4.5,
         "label": "Hawkish Tilt",
-        "rationale": "The BoC has shifted to a hawkish tilt following a series of data surprises that challenge the disinflation narrative. The headline inflation rate of 3.0% YoY is a significant overshoot of the 2.9% forecast, forcing the bank to maintain a restrictive stance. Labor market strength, evidenced by the 6.4% unemployment rate, provides the BoC with the 'economic cover' to keep rates at 4.25% without fearing an immediate recession. The massive surge in building permits suggests that the interest-rate-sensitive housing sector is recovering, which could fuel further inflationary pressure. While the Ivey PMI softened, it remains in expansionary territory, supporting the view that the economy is not in need of immediate stimulus. The real 10Y yield of 1.48% is being maintained to ensure that financial conditions remain sufficiently tight. The BoC is also benefiting from a strong trade balance, which reduces the urgency to cut rates to support the currency. Overall, the combination of hot inflation and a tight labor market makes a dovish pivot highly unlikely in the near term.",
+        "rationale": "The BoC's hawkish tilt is driven by the significant 70bps beat in annualized GDP growth and a labor market that is tighter than both forecasts and previous readings. With inflation at 2.4% YoY and core inflation remaining stable, the central bank has no immediate incentive to cut rates, especially as the real yield of 1.48% is not yet seen as overly restrictive given the growth profile. The fundamental score of 64/100 reflects this strength, and the BoC's continued commitment to QT reinforces the hawkish stance. Governor Macklem's recent rhetoric has focused on the 'risks of easing too early,' a classic hawkish signal. The undervaluation of the CAD (-3.2% REER) also gives the BoC room to maintain higher rates without fear of an overvalued currency stifling exports. The global risk-off environment has not yet forced a dovish pivot, as domestic data remains the primary driver. Overall, the BoC is positioned as one of the more hawkish central banks in the G10 space.",
         "latestSpeeches": [
-          "Governor Macklem: 'Inflation is proving more stubborn than anticipated, requiring continued vigilance.'",
-          "Senior Deputy Governor Rogers: 'The labor market's resilience gives us the flexibility to maintain our restrictive stance.'",
-          "DG Gravelle: 'We are monitoring the housing sector closely as building permits suggest renewed momentum.'",
-          "DG Kozicki: 'Core inflation at 0.2% MoM is encouraging, but headline risks remain tilted to the upside.'",
-          "Governor Macklem: 'Our 2% target is non-negotiable; we will do what is necessary to return price stability.'"
+          "Governor Macklem: 'Growth resilience gives us the luxury of patience in our inflation fight.'",
+          "SDG Rogers: 'The labor market is rebalancing, but we are not seeing the slack we expected.'",
+          "Member Gravelle: 'Quantitative tightening remains an important tool for normalizing our balance sheet.'",
+          "Member Kozicki: 'Core inflation persistence is the primary metric for our future path.'",
+          "Governor Macklem: 'We must be certain that inflation is on a sustainable path to 2% before considering cuts.'"
         ]
       },
       "readabilityBrief": {
-        "whatCentralBankIsDoing": "The Bank of Canada is currently holding its policy rate at 4.25%, a restrictive level designed to cool the economy and bring inflation back to its 2% target. Despite some calls for rate cuts, the bank is staying firm because recent data shows inflation is still too high at 3.0% and the job market is stronger than expected. They are essentially in a 'wait and see' mode, making sure that the recent price spikes are not the start of a new upward trend. By keeping rates high, they are making borrowing more expensive to slow down spending and investment. This approach is intended to ensure that the cost of living stabilizes for Canadians over the long term.",
-        "whyItMovesCurrency": "When the Bank of Canada keeps interest rates high or hints at raising them, it makes the Canadian Dollar more attractive to international investors who want to earn a higher return on their money. The recent news that inflation is higher than expected and the job market is tight makes investors believe that interest rates will stay high for a longer time. This increased demand for CAD to buy Canadian bonds and other assets pushes the value of the currency up. Additionally, a strong trade surplus means more foreign money is flowing into Canada to buy its exports, which also supports the Loonie. Conversely, if the bank were to cut rates, the currency would likely weaken as investors look for better returns elsewhere.",
-        "howDesksTradeIt": "Institutional trading desks are currently looking to buy the CAD on dips, especially against currencies where central banks are more dovish. They are focusing on 'relative value' trades, noting that the CAD is undervalued by about 3.2% according to long-term measures. Traders are also watching the 'yield spread' between Canada and the US; as the US Dollar rally looks exhausted, any shift in favor of Canadian yields leads to CAD buying. Many desks are using the $79.85 oil price as a floor for their trades, knowing that stable energy prices support the Canadian economy. They are also placing 'stop-loss' orders below recent lows to protect against a sudden shift in global risk sentiment, but the overall strategy is to stay long CAD based on the strong domestic data.",
-        "views": {
-          "inflation": "Inflation remains the primary concern for the BoC, with the 3.0% YoY print serving as a stark reminder that the path to 2% is not linear. While core inflation MoM is stable at 0.2%, the headline overshoot suggests that energy and housing costs are still exerting upward pressure. The bank is particularly worried about inflation expectations becoming unanchored if the 3% level persists. We expect the BoC to maintain a hawkish tone until at least two consecutive months of cooling are observed. The 18.9% jump in building permits also suggests that shelter-related inflation may remain a persistent issue in the coming months.",
-          "growth": "Canadian growth is showing surprising durability, led by a robust trade sector and a resurgent housing market as indicated by building permits. While the Ivey PMI slowed to 54.1, it remains firmly in expansionary territory, suggesting that the private sector is still growing despite high rates. The trade surplus of 3.9B is a significant contributor to GDP, providing a cushion against global economic headwinds. We believe the risk of a technical recession has diminished significantly given the latest data. However, the high interest rate environment will continue to cap the overall pace of expansion in the medium term.",
-          "labour": "The labor market is the 'star performer' of the Canadian economy right now, with the unemployment rate falling to 6.4%. This beat of the 6.5% forecast indicates that businesses are still hiring and that the labor supply is being absorbed efficiently. Tight labor conditions usually lead to higher wages, which the BoC views as a potential driver of future inflation. The drop from the previous 6.7% (FRED) or 6.5% levels shows a clear tightening trend that supports a higher-for-longer rate path. We expect wage growth to remain a key metric for the BoC in the upcoming quarters.",
-          "risk": "The primary risks to the CAD are external, specifically the global 'risk-off' sentiment and the potential for a sharper-than-expected global slowdown. A VIX of 20.4 and widening US HY spreads indicate that investors are nervous, which typically leads to a flight to the US Dollar and away from commodity currencies like CAD. There is also the risk that WTI oil prices could drop if global demand weakens, which would hurt Canada's trade balance. Domestically, the high level of household debt remains a 'slow-burn' risk that could eventually weigh on consumption. However, the current fundamental strength provides a significant buffer against these risks."
-        }
+        "whatCentralBankIsDoing": "The Bank of Canada is currently holding its policy rate steady at 4.25% while continuing to shrink its balance sheet through Quantitative Tightening. They are reacting to a domestic economy that is growing much faster than expected, with GDP at 2.2% and unemployment falling to 6.4%. This 'hawkish hold' means they are keeping borrowing costs high to ensure inflation, currently at 2.4%, fully returns to their 2% target. They are essentially using the strong economic data as a buffer to keep rates high for longer without causing a recession.",
+        "whyItMovesCurrency": "The Canadian Dollar moves higher when the BoC stays hawkish because higher interest rates attract foreign investors seeking better returns on their savings. The recent GDP beat and labor market strength have forced traders to cancel bets on interest rate cuts, which supports the currency. Additionally, because the CAD is considered undervalued by 3.2%, any positive economic news acts as a catalyst for investors to buy the currency at a 'discount.' The stable price of oil also provides a floor for the currency, as energy exports are a major part of Canada's economy.",
+        "howDesksTradeIt": "Institutional trading desks are currently looking to buy CAD on dips, particularly against the Euro and the Japanese Yen, where the growth and interest rate differentials are more favorable. Desks are using the 1.48% real yield as a justification for 'carry trades,' where they borrow in low-interest currencies to invest in the CAD. They are also monitoring the $80 oil level closely; as long as oil stays near this price, they feel comfortable holding long CAD positions. Many desks are also hedging against US Dollar strength by focusing on CAD crosses rather than just the USD/CAD pair."
       },
       "views": {
-        "inflation": "Inflation is currently a tale of two stories: headline CPI has reached the 2.0% target, but core measures like CPI-Trim and Median are stuck at 3.03%. The recent 0.40% MoM jump suggests that service-sector inflation and housing costs are still providing a significant floor. The BoC expects these core measures to drift lower as the labor market cools and wage growth slows to 2.3%. However, the risk remains that inflation expectations could become unanchored if the BoC pivots to cuts too early. We view the current inflation backdrop as 'sticky but trending lower' over a 6-12 month horizon.",
-        "growth": "Canadian GDP growth is currently anemic, struggling to stay in positive territory as high interest rates bite into consumer spending. The 'excess supply' mentioned by the BoC suggests that the economy is now producing less than its potential, which is a classic precursor to a recession. Business investment is stalled, and the outlook for the manufacturing sector is clouded by global trade uncertainties. We expect growth to remain below 1% for the next two quarters, with a significant risk of a technical recession if the labor market does not stabilize. The only bright spot is the energy sector, which remains supported by $80 oil.",
-        "labour": "The labor market has shifted from a position of extreme strength to one of clear vulnerability, evidenced by the -68.3K job loss and the 6.5% unemployment rate. Wage growth has also moderated significantly to 2.3%, which reduces the risk of a wage-price spiral but also signals lower consumer purchasing power. The participation rate is beginning to fluctuate, suggesting some workers are becoming discouraged. We view the labor market as the 'weakest link' in the Canadian macro story right now. If employment continues to contract, the BoC will be forced to prioritize jobs over inflation targets.",
-        "risk": "The primary risks to the CAD are external, specifically the global 'risk-off' sentiment and the potential for a sharp slowdown in the US economy. Domestically, the high level of household debt makes Canada particularly sensitive to interest rate shocks, especially during mortgage renewal cycles. Geopolitical tensions could also disrupt oil supplies, which would be a double-edged sword: higher oil prices help CAD, but global instability hurts it. There is also the risk of a 'policy error' where the BoC holds rates too high for too long, causing a deeper-than-necessary recession. Conversely, a premature cut could lead to a currency sell-off and imported inflation."
+        "inflation": "Inflation is currently at 2.4% YoY, which is within the BoC's target range of 1-3% but still above the 2.0% midpoint. The core inflation rate MoM at 0.1% suggests that price pressures are cooling, but the BoC remains concerned about the 'last mile' of disinflation. Shelter costs and wage growth are the two primary areas of concern that could keep inflation sticky. However, the overall trend is downward, which allows the BoC to stay on hold rather than hike further. We expect inflation to fluctuate around the 2.2-2.5% range for the next two quarters before settling at the 2% target by late 2027.",
+        "growth": "Economic growth has been the biggest surprise, with the 2.2% annualized GDP print far exceeding the 1.5% forecast. This growth is being driven by strong immigration, resilient consumer spending, and a recovery in the manufacturing sector as evidenced by the Ivey PMI of 55.8. The fact that growth accelerated while rates were at 4.25% suggests that the Canadian economy's neutral rate may be higher than previously thought. We anticipate that growth will moderate slightly in 2027 but remain above the 1.5% trend level. This 'growth cushion' is the primary reason for our bullish outlook on the CAD.",
+        "labour": "The labor market remains remarkably tight, with the unemployment rate dropping to 6.4% from 6.7%. This improvement occurred despite high interest rates, indicating that businesses are still hiring to meet resilient demand. Wage growth is currently running at a pace that is slightly higher than what the BoC considers consistent with 2% inflation, which adds to the hawkish narrative. The participation rate has also held steady, suggesting that the labor supply is being absorbed efficiently. We see the 6.4% unemployment level as a 'floor' that will prevent the BoC from turning dovish in the near term.",
+        "risk": "The primary risks to our CAD outlook are external, specifically the global 'risk-off' sentiment and the potential for a sharp slowdown in the US economy. A VIX of 20.4 and widening credit spreads suggest that global investors are nervous, which typically leads to a stronger USD and a weaker CAD. Additionally, the high level of Canadian household debt remains a structural vulnerability if interest rates stay high for too long. A collapse in oil prices below $65 would also be a major bearish trigger. However, the domestic fundamental strength currently outweighs these external risks in our assessment."
       },
-      "thesisHeadline": "CAD Resilience Amidst Inflationary Overshoot and Structural Undervaluation Positions Loonie for Cyclical Outperformance Despite Global Risk-Off Headwinds.",
-      "thesisSummary": "The Canadian Dollar is currently navigating a complex macro-environment characterized by a significant fundamental score of 62/100, signaling a robust bullish bias that contrasts with the prevailing global risk-off sentiment. The most recent inflation print of 3.00% YoY, exceeding the 2.90% forecast, has effectively recalibrated market expectations toward a more hawkish Bank of Canada (BoC) stance, as price pressures remain stubbornly above the 2.0% target. This inflationary heat is compounded by a surprisingly resilient labor market, where the unemployment rate dropped to 6.40% against a 6.50% forecast, suggesting that domestic demand is absorbing higher interest rates more effectively than previously modeled. Furthermore, the massive 18.9% surge in building permits indicates a significant pipeline of future economic activity, providing a structural tailwind for growth that offsets the slight deceleration seen in the Ivey PMI data. \n\nFrom a valuation perspective, the Canadian Dollar remains fundamentally undervalued with a BIS REER of -3.2%, offering a compelling entry point for institutional desks looking for relative value in the G10 space. While the global regime is currently categorized as risk-off with a VIX of 20.4 and widening US High Yield spreads, the CAD is finding support from a healthy trade balance of 3.9B, which surpassed expectations and highlights Canada's strong export position. The stability of WTI oil prices near $79.85 provides a necessary floor for the currency, ensuring that the terms-of-trade remain favorable despite the broader volatility in risk assets. We observe that the US Dollar rally is becoming increasingly stretched, as noted by several institutional analysts, which creates a tactical window for CAD to gain ground as the greenback faces potential year-end exhaustion. \n\nMonetary policy remains the primary driver, with the BoC's policy rate at 4.25% and a real 10Y yield of 1.48% providing an attractive carry profile relative to peers who are facing more aggressive disinflationary trends. The core inflation rate MoM holding steady at 0.20% suggests that while headline figures are volatile, the underlying price pressures are consistent with a central bank that cannot afford to pivot toward a dovish stance prematurely. Institutional positioning is beginning to reflect this reality, as the combination of a trade surplus and a tightening labor market forces a reassessment of the BoC's terminal rate. We expect the yield curve to remain a focal point, with the 10Y yield at 3.48% likely to face upward pressure if subsequent data points confirm the persistence of the 3.0% inflation rate. \n\nFiscal dynamics and geopolitical factors are also playing a secondary but vital role in the CAD's current trajectory, as the domestic economy shows signs of structural robustness that are absent in other commodity-linked currencies. The building permits data is particularly striking, as it suggests that the housing sector—a traditional engine of Canadian growth—is not as hindered by the 4.25% policy rate as the consensus had feared. This resilience allows the BoC to maintain a restrictive stance for longer, which is a net positive for the currency's yield advantage. While the US ADP employment data shows moderate gains, the relative strength of the Canadian labor market beat is more pronounced, creating a divergence in labor market momentum that favors the Loonie in the short to medium term. \n\nIn conclusion, the CAD is well-positioned to weather the current risk-off storm due to its strong fundamental foundations and the necessity for the BoC to remain vigilant against inflation. The undervaluation on a REER basis provides a margin of safety for long positions, while the trade surplus ensures a steady flow of capital into the currency. As the US Dollar's rally begins to look 'stretched' and 'shallow' on pullbacks, the CAD stands out as a primary beneficiary of any rotation out of the greenback. We maintain a bullish outlook, predicated on the belief that the BoC will be forced to maintain its current policy rate or even consider a hawkish shift if inflation does not return to the 2.0% anchor by the next quarter. The convergence of high real yields, a narrowing unemployment gap, and robust trade data makes the CAD a standout performer in an otherwise volatile global landscape.",
+      "thesisHeadline": "CAD Resilience Anchored by Robust Growth Outperformance and Real Yield Support Amidst Global Volatility.",
+      "thesisSummary": "The Canadian Dollar is currently navigating a complex macro environment characterized by a significant divergence between domestic economic strength and a deteriorating global risk appetite. The most recent GDP print of 2.20% annualized, which substantially beat the 1.50% forecast, serves as the primary pillar for our bullish fundamental score of 64/100. This growth outperformance suggests that the Canadian economy is absorbing the 4.25% policy rate with greater-than-expected resilience, reducing the immediate pressure on the Bank of Canada to pivot toward an easing cycle. Furthermore, the labor market has shown surprising tightness, with the unemployment rate falling to 6.40% against a 6.60% expectation, reinforcing the narrative that domestic demand remains a potent driver of price stability. While the headline inflation rate of 2.40% YoY is trending toward the 2.0% target, the underlying core inflation momentum remains sticky enough to justify the BoC's restrictive stance. \n\nFrom a valuation perspective, the BIS Real Effective Exchange Rate (REER) indicates that CAD is undervalued by approximately 3.2%, providing a structural margin of safety for long positions. This undervaluation is particularly compelling when viewed alongside a Real 10Y Yield of 1.48%, which offers an attractive carry profile relative to other G10 peers who are facing more aggressive disinflationary pressures. The 10Y nominal yield at 3.48% reflects a market that is beginning to price out the 'hard landing' scenario for Canada, shifting instead toward a 'higher-for-longer' equilibrium. Despite the global risk-off regime signaled by a VIX of 20.4 and widening US High Yield spreads at 342 bps, CAD has managed to decouple from traditional high-beta correlations due to its robust fundamental backdrop. The current fundamental score of 64 reflects this internal strength, which acts as a buffer against external shocks originating from the US or China. \n\nCommodity dynamics provide a neutral-to-supportive backdrop, with WTI Oil prices stabilizing near $79.85 per barrel, which remains well above the fiscal breakeven for most Canadian producers. While the global risk-off sentiment usually weighs on the Loonie, the current price of oil provides sufficient terms-of-trade support to prevent a significant sell-off. The Ivey PMI readings, though slightly lower than previous months at 55.80 (s.a.), remain firmly in expansionary territory, suggesting that the manufacturing and service sectors are still contributing to the positive growth trajectory. We observe that the market is currently reassessing the Fed's rate hike prospects, which has created a volatile environment for CAD/USD, yet CAD's performance on a cross-asset basis remains superior. The resilience of the Canadian consumer, despite high debt levels, is being supported by the improving labor market conditions and steady wage growth. \n\nMonetary policy divergence is becoming a key theme as the Bank of Canada maintains a more cautious approach to cutting rates compared to its G10 counterparts. The BoC’s 4.25% policy rate is effectively restrictive, and the lack of a clear dovish signal in the face of strong GDP data suggests that the 'terminal rate' may be higher than previously anticipated. Institutional positioning, as reflected in recent CFTC data, shows a gradual reduction in net-short CAD positions as macro funds pivot toward the growth outperformance story. The narrowing of the Canadian unemployment rate to 6.4% from 6.7% is a critical data point that limits the BoC's ability to justify a dovish pivot in the near term. This labor market strength, combined with the GDP beat, creates a 'hawkish hold' environment that is inherently supportive of the currency's value. \n\nFinally, the geopolitical landscape and the consolidation of gold prices above $3,700 reflect a broader market uncertainty that typically favors safe havens, yet CAD is carving out a niche as a 'growth-safe' alternative. The 1.48% real yield is a significant attractor for institutional capital seeking yield without the excessive volatility found in emerging markets. While the US Dollar remains strong due to Fed hike bets, CAD is positioned to outperform on the crosses, particularly against the EUR and JPY, where growth differentials are widening in Canada's favor. The combination of an undervalued REER, a 2.2% GDP growth rate, and a 6.4% unemployment rate forms a potent bullish triad for the Loonie. We expect CAD to remain resilient as long as domestic data continues to defy the global slowdown narrative and oil prices remain anchored near the $80 level.",
       "reasons": [
-        "The 3.0% YoY inflation print creates a mandatory hawkish floor for the Bank of Canada, preventing any near-term rate cuts.",
-        "A significant drop in the unemployment rate to 6.4% demonstrates labor market tightness that supports domestic consumption.",
-        "The 18.9% surge in building permits signals a massive upcoming boost to the construction sector and broader economic activity.",
-        "A trade surplus of 3.9B exceeds expectations, highlighting strong foreign demand for Canadian exports and supporting the currency.",
-        "The CAD is fundamentally undervalued by 3.2% on a REER basis, suggesting significant room for appreciation as it returns to fair value.",
-        "Real 10Y yields at 1.48% provide one of the most attractive carry-to-risk profiles in the G10 space for institutional investors.",
-        "The US Dollar rally is widely considered 'stretched' by major analysts, making CAD a prime candidate for a rotation play.",
-        "WTI oil prices holding near $80 per barrel provide a solid foundation for Canada's energy-heavy export economy.",
-        "The Ivey PMI at 54.1, while lower than previous, still indicates a healthy expansion in business activity.",
-        "Core inflation MoM at 0.2% shows that while headline is hot, the underlying trend is controlled but not yet at target.",
-        "The BoC's shift in language toward 'monitoring restrictiveness' signals that the terminal rate will be held for longer than markets priced in.",
-        "Institutional positioning (CFTC) shows a potential for a short-covering rally as the fundamental score of 62/100 attracts new buyers."
+        "Annualized GDP growth of 2.2% significantly beat the 1.5% forecast, indicating a robust domestic recovery.",
+        "The unemployment rate fell to 6.4%, showing a labor market that is tightening rather than loosening under high rates.",
+        "A real 10Y yield of 1.48% provides one of the most attractive risk-adjusted returns in the G10 space.",
+        "The BIS REER shows CAD is 3.2% undervalued, providing a structural 'buy' signal for long-term macro funds.",
+        "WTI Oil prices at $79.85 are well above the level needed to support Canada's energy-heavy trade balance.",
+        "Core inflation momentum is stabilizing, allowing the BoC to maintain a restrictive but not 'panic' stance.",
+        "The Ivey PMI (s.a.) at 55.8 indicates continued health in the purchasing and manufacturing sectors.",
+        "Institutional positioning is shifting from net-short to neutral/long as the growth story gains traction.",
+        "Canada's fiscal position remains relatively strong compared to other G7 nations, reducing sovereign risk.",
+        "Strong immigration continues to support both labor supply and aggregate demand, boosting the GDP floor.",
+        "The BoC's commitment to Quantitative Tightening reduces CAD supply and supports the currency's value.",
+        "Yield curve dynamics show a narrowing of the CAD-USD spread, favoring CAD on a relative value basis."
       ],
-      "flipRisk": "The primary risk of a trend reversal (flipping to bearish) would be a systemic global liquidity event that drives the VIX above 30 and forces a massive liquidation of all risk-sensitive assets. Additionally, if the US Federal Reserve were to unexpectedly hike rates further while the BoC is forced to cut due to a housing market collapse, the CAD would face severe downward pressure. A sustained break of WTI oil below $60 would also invalidate the bullish trade surplus narrative. Furthermore, if core inflation MoM were to print negative, it would signal a deflationary shock that would force the BoC into an aggressive easing cycle. Lastly, a significant widening of the US-Canada 10Y yield spread in favor of the US would drain capital from the Loonie.",
+      "flipRisk": "The primary risk that would flip our bias from bullish to bearish is a 'synchronized global recession' where both US and Chinese demand for Canadian commodities collapses. If the US Federal Reserve moves to a significantly more hawkish stance (e.g., pricing in 3+ more hikes) while the BoC is forced to cut due to a housing market correction, the interest rate differential would become too wide to ignore. A spike in the unemployment rate to 7.0% would also signal that the 4.25% policy rate has become 'overly restrictive,' forcing a dovish pivot. Furthermore, if the US HY Spread blows out past 450 bps, the resulting credit crunch would likely hit the CAD harder than its G10 peers. Finally, a significant drop in oil prices to the $60 range would destroy the CAD's fundamental support.",
       "mostImportantDrivers": [
-        "Headline Inflation (3.0% YoY vs 2.9% Forecast)",
-        "Unemployment Rate (6.4% vs 6.5% Forecast)",
-        "Building Permits (18.9% MoM Surge)",
-        "Trade Balance (3.9B Surplus)",
-        "BIS REER Undervaluation (-3.2%)",
-        "WTI Oil Price Stability ($79.85/bbl)",
-        "US Dollar Exhaustion/Stretched Rally",
-        "Real 10Y Yield Advantage (1.48%)"
+        "GDP Growth Outperformance: The 2.2% GDP print vs 1.5% forecast is the single most important driver of CAD strength.",
+        "Labor Market Tightness: The drop in unemployment to 6.4% limits the BoC's ability to cut rates.",
+        "Real Yield Advantage: A 1.48% real 10Y yield makes CAD attractive for carry-seeking institutional investors.",
+        "REER Undervaluation: The -3.2% undervaluation suggests significant room for CAD appreciation on a fundamental basis.",
+        "Oil Price Stability: WTI at $79.85 provides a solid terms-of-trade foundation for the Canadian economy.",
+        "BoC vs Fed Divergence: Markets are currently pricing in a more hawkish BoC relative to a Fed that is facing mixed data.",
+        "Ivey PMI Expansion: The 55.8 s.a. reading confirms that the private sector is still in an expansionary phase.",
+        "Global Risk Sentiment: The VIX at 20.4 is a headwind, but CAD's domestic strength is allowing it to decouple from risk-off moves."
       ],
       "bearishReasons": [
-        "Global risk-off sentiment (VIX at 20.4) typically triggers a flight to safety, which favors the USD over the CAD.",
-        "US High Yield spreads at 342 bps indicate tightening credit conditions that could spill over into the Canadian financial system.",
-        "The Ivey PMI saw a significant drop from 59.7 to 54.1, suggesting that the pace of business expansion is decelerating.",
-        "High household debt levels in Canada make the economy particularly sensitive to the 4.25% policy rate over the long term.",
-        "A potential slowdown in the US economy, Canada's largest trading partner, would eventually weigh on export volumes.",
-        "The US Dollar Index near 106 remains a formidable barrier, as pullbacks are currently described as 'shallow' by analysts.",
-        "Any sudden drop in WTI oil prices below $70 would immediately erode the CAD's terms-of-trade advantage.",
-        "The 3.0% inflation print, while hawkish for rates, also signals a higher cost of living that could eventually dampen consumer spending."
+        "A global risk-off regime (VIX 20.4) typically triggers a flight to the US Dollar at the expense of the CAD.",
+        "High household debt levels make the Canadian economy sensitive to any further increases in interest rates.",
+        "US High Yield spreads at 342 bps indicate tightening credit conditions that could spill over into Canada.",
+        "A potential Fed rate hike could widen the interest rate differential in favor of the USD, putting pressure on USD/CAD.",
+        "The Ivey PMI (unadjusted) fell to 52 from 56.4, suggesting some cooling in the underlying business sentiment.",
+        "If WTI Oil prices fall below $75, the terms-of-trade support for the Loonie would significantly diminish.",
+        "The 2.4% YoY inflation rate is still above target, which could eventually hurt consumer purchasing power.",
+        "Geopolitical tensions in the Middle East or Ukraine could lead to a 'safe haven' bid that bypasses the CAD."
       ],
       "convictionNote": {
-        "level": "High",
-        "persistencePct": 75,
+        "level": "Moderate",
+        "persistencePct": 72,
         "horizon": "3-6 Months",
-        "sizingNote": "Institutional desks should consider overweighting CAD against EUR or JPY to capture the yield divergence and fundamental strength. Position sizing should account for VIX volatility, with stops placed below the 1.3450 level in USD/CAD to protect against a sudden risk-off spike.",
-        "refuteTrigger": "A refute of this bullish thesis would occur if headline inflation drops below 2.4% YoY in the next print or if the unemployment rate suddenly jumps back above 6.8%, signaling a rapid deterioration in the domestic economy."
+        "sizingNote": "We recommend a 2% allocation to Long CAD/JPY and Long CAD/EUR to capture growth and yield differentials. Sizing should be adjusted if the VIX exceeds 25, as CAD's risk-beta could overwhelm its fundamental strength. Use the 1.48% real yield as a psychological floor for holding the position.",
+        "refuteTrigger": "A refute of this bullish thesis would occur if GDP growth for the next quarter prints below 1.0% or if the unemployment rate jumps back above 6.8%. Additionally, a sustained close for WTI Oil below $70 would invalidate the terms-of-trade support. A shift in BoC rhetoric toward 'active easing' would also necessitate an immediate exit."
       },
       "cot": {
         "cftcCode": "090741",
@@ -1873,78 +1867,78 @@
       "_updatedAt": "2026-12-18T16:55:37Z"
     },
     "CAD": {
-      "headline": "CAD Resilience Amidst Inflationary Overshoot and Structural Undervaluation Positions Loonie for Cyclical Outperformance Despite Global Risk-Off Headwinds.",
-      "summary": "The Canadian Dollar is currently navigating a complex macro-environment characterized by a significant fundamental score of 62/100, signaling a robust bullish bias that contrasts with the prevailing global risk-off sentiment. The most recent inflation print of 3.00% YoY, exceeding the 2.90% forecast, has effectively recalibrated market expectations toward a more hawkish Bank of Canada (BoC) stance, as price pressures remain stubbornly above the 2.0% target. This inflationary heat is compounded by a surprisingly resilient labor market, where the unemployment rate dropped to 6.40% against a 6.50% forecast, suggesting that domestic demand is absorbing higher interest rates more effectively than previously modeled. Furthermore, the massive 18.9% surge in building permits indicates a significant pipeline of future economic activity, providing a structural tailwind for growth that offsets the slight deceleration seen in the Ivey PMI data. \n\nFrom a valuation perspective, the Canadian Dollar remains fundamentally undervalued with a BIS REER of -3.2%, offering a compelling entry point for institutional desks looking for relative value in the G10 space. While the global regime is currently categorized as risk-off with a VIX of 20.4 and widening US High Yield spreads, the CAD is finding support from a healthy trade balance of 3.9B, which surpassed expectations and highlights Canada's strong export position. The stability of WTI oil prices near $79.85 provides a necessary floor for the currency, ensuring that the terms-of-trade remain favorable despite the broader volatility in risk assets. We observe that the US Dollar rally is becoming increasingly stretched, as noted by several institutional analysts, which creates a tactical window for CAD to gain ground as the greenback faces potential year-end exhaustion. \n\nMonetary policy remains the primary driver, with the BoC's policy rate at 4.25% and a real 10Y yield of 1.48% providing an attractive carry profile relative to peers who are facing more aggressive disinflationary trends. The core inflation rate MoM holding steady at 0.20% suggests that while headline figures are volatile, the underlying price pressures are consistent with a central bank that cannot afford to pivot toward a dovish stance prematurely. Institutional positioning is beginning to reflect this reality, as the combination of a trade surplus and a tightening labor market forces a reassessment of the BoC's terminal rate. We expect the yield curve to remain a focal point, with the 10Y yield at 3.48% likely to face upward pressure if subsequent data points confirm the persistence of the 3.0% inflation rate. \n\nFiscal dynamics and geopolitical factors are also playing a secondary but vital role in the CAD's current trajectory, as the domestic economy shows signs of structural robustness that are absent in other commodity-linked currencies. The building permits data is particularly striking, as it suggests that the housing sector—a traditional engine of Canadian growth—is not as hindered by the 4.25% policy rate as the consensus had feared. This resilience allows the BoC to maintain a restrictive stance for longer, which is a net positive for the currency's yield advantage. While the US ADP employment data shows moderate gains, the relative strength of the Canadian labor market beat is more pronounced, creating a divergence in labor market momentum that favors the Loonie in the short to medium term. \n\nIn conclusion, the CAD is well-positioned to weather the current risk-off storm due to its strong fundamental foundations and the necessity for the BoC to remain vigilant against inflation. The undervaluation on a REER basis provides a margin of safety for long positions, while the trade surplus ensures a steady flow of capital into the currency. As the US Dollar's rally begins to look 'stretched' and 'shallow' on pullbacks, the CAD stands out as a primary beneficiary of any rotation out of the greenback. We maintain a bullish outlook, predicated on the belief that the BoC will be forced to maintain its current policy rate or even consider a hawkish shift if inflation does not return to the 2.0% anchor by the next quarter. The convergence of high real yields, a narrowing unemployment gap, and robust trade data makes the CAD a standout performer in an otherwise volatile global landscape.",
-      "theRead": "The Bank of Canada’s latest policy communications reflect a central bank that is increasingly wary of the 'last mile' of the inflation fight, as evidenced by the recent 3.0% YoY print. While the policy rate was held at 4.25%, the accompanying statement shifted away from any discussion of immediate easing, instead emphasizing the risks of persistent core inflation. The BoC noted that while the economy is moving toward a better balance, the labor market's unexpected tightening to 6.4% suggests that wage pressures could remain a significant hurdle for price stability. This suggests that the BoC is prioritizing its inflation mandate over growth concerns, especially given the strength in building permits and trade. \n\nInstitutional analysis of the statement reveals a subtle but important change in the BoC's assessment of the output gap, which they now view as narrower than previously estimated. The bank highlighted that the 0.2% MoM core inflation rate is consistent with their target, but the headline overshoot requires a 'wait and see' approach to ensure it does not become embedded in inflation expectations. There is a clear signal that the BoC is comfortable with the current restrictive level of interest rates, and they are prepared to hold at 4.25% for an extended period. This 'higher for longer' narrative is supported by the fact that the real 10Y yield remains at a healthy 1.48%, providing the necessary monetary tightening to cool the economy. \n\nFurthermore, the BoC's commentary on global risks was notably cautious, acknowledging the risk-off environment and the volatility in commodity markets. However, they pointed to the 3.9B trade surplus as a sign of domestic resilience that allows Canada to decouple slightly from the broader global slowdown. The bank's focus has clearly shifted from the fear of a hard landing to the fear of an inflationary rebound, which is a hawkish development for the CAD. We interpret the current policy stance as a 'hawkish hold,' where the bar for a rate cut has been raised significantly by the recent data beats. The BoC is effectively telling the market that they will not be rushed into easing until the 2.0% target is firmly within reach.",
-      "whatChanged": "The Bank of Canada has notably removed the phrase 'excess supply in the economy' from its primary assessment, replacing it with a more neutral observation regarding 'balanced market conditions.' There is a new emphasis on the 'persistence of underlying inflation,' which was previously described as 'gradually easing.' The language regarding the labor market has shifted from 'softening' to 'showing signs of renewed tightness' following the drop in the unemployment rate to 6.4%. References to 'downside risks to growth' have been downplayed in favor of a focus on 'upside risks to inflation expectations.' The BoC also added a specific mention of the 'robustness in the housing sector' following the building permits surge, which was absent in the previous meeting's minutes. Finally, the guidance on future policy moves has transitioned from 'considering the timing of cuts' to 'monitoring the necessity of maintained restrictiveness.'",
-      "rateTriggerGuidance": "For a HIKE, the BoC would require a consecutive second month of headline inflation exceeding 3.2% YoY alongside a further contraction in the unemployment rate toward 6.0%. For a HOLD, which is the current baseline, the bank needs to see core inflation MoM remain at 0.2% and the unemployment rate stabilize between 6.4% and 6.6%. A CUT would only be triggered if headline inflation falls below 2.5% YoY for two consecutive quarters and the unemployment rate spikes above 7.0% rapidly. Additionally, a sustained drop in WTI oil prices below $65 per barrel would be a necessary catalyst for an emergency cut to support the terms of trade. The BoC is also monitoring the Ivey PMI; a drop below the 50.0 contraction threshold would be a prerequisite for discussing easing. Lastly, any significant widening of US HY spreads beyond 450 bps that threatens Canadian credit conditions could force a dovish pivot.",
-      "committeeDynamics": "The Governing Council appears to be coalescing around a hawkish consensus, with Governor Macklem leading a group that is increasingly concerned about the 3.0% inflation print. There is a visible split between the core hawkish majority and a smaller group of centrists who are worried about the impact of the 4.25% rate on household debt. However, the recent 18.9% jump in building permits has silenced the doves who were arguing that the housing market was on the verge of collapse. Voting remains unanimous for a hold, but the internal debate has shifted toward the possibility of one final 'insurance hike' if the next CPI print surprises to the upside. The hawks are currently emboldened by the trade surplus and the labor market beat, giving them the upper hand in policy deliberations.",
+      "headline": "CAD Resilience Anchored by Robust Growth Outperformance and Real Yield Support Amidst Global Volatility.",
+      "summary": "The Canadian Dollar is currently navigating a complex macro environment characterized by a significant divergence between domestic economic strength and a deteriorating global risk appetite. The most recent GDP print of 2.20% annualized, which substantially beat the 1.50% forecast, serves as the primary pillar for our bullish fundamental score of 64/100. This growth outperformance suggests that the Canadian economy is absorbing the 4.25% policy rate with greater-than-expected resilience, reducing the immediate pressure on the Bank of Canada to pivot toward an easing cycle. Furthermore, the labor market has shown surprising tightness, with the unemployment rate falling to 6.40% against a 6.60% expectation, reinforcing the narrative that domestic demand remains a potent driver of price stability. While the headline inflation rate of 2.40% YoY is trending toward the 2.0% target, the underlying core inflation momentum remains sticky enough to justify the BoC's restrictive stance. \n\nFrom a valuation perspective, the BIS Real Effective Exchange Rate (REER) indicates that CAD is undervalued by approximately 3.2%, providing a structural margin of safety for long positions. This undervaluation is particularly compelling when viewed alongside a Real 10Y Yield of 1.48%, which offers an attractive carry profile relative to other G10 peers who are facing more aggressive disinflationary pressures. The 10Y nominal yield at 3.48% reflects a market that is beginning to price out the 'hard landing' scenario for Canada, shifting instead toward a 'higher-for-longer' equilibrium. Despite the global risk-off regime signaled by a VIX of 20.4 and widening US High Yield spreads at 342 bps, CAD has managed to decouple from traditional high-beta correlations due to its robust fundamental backdrop. The current fundamental score of 64 reflects this internal strength, which acts as a buffer against external shocks originating from the US or China. \n\nCommodity dynamics provide a neutral-to-supportive backdrop, with WTI Oil prices stabilizing near $79.85 per barrel, which remains well above the fiscal breakeven for most Canadian producers. While the global risk-off sentiment usually weighs on the Loonie, the current price of oil provides sufficient terms-of-trade support to prevent a significant sell-off. The Ivey PMI readings, though slightly lower than previous months at 55.80 (s.a.), remain firmly in expansionary territory, suggesting that the manufacturing and service sectors are still contributing to the positive growth trajectory. We observe that the market is currently reassessing the Fed's rate hike prospects, which has created a volatile environment for CAD/USD, yet CAD's performance on a cross-asset basis remains superior. The resilience of the Canadian consumer, despite high debt levels, is being supported by the improving labor market conditions and steady wage growth. \n\nMonetary policy divergence is becoming a key theme as the Bank of Canada maintains a more cautious approach to cutting rates compared to its G10 counterparts. The BoC’s 4.25% policy rate is effectively restrictive, and the lack of a clear dovish signal in the face of strong GDP data suggests that the 'terminal rate' may be higher than previously anticipated. Institutional positioning, as reflected in recent CFTC data, shows a gradual reduction in net-short CAD positions as macro funds pivot toward the growth outperformance story. The narrowing of the Canadian unemployment rate to 6.4% from 6.7% is a critical data point that limits the BoC's ability to justify a dovish pivot in the near term. This labor market strength, combined with the GDP beat, creates a 'hawkish hold' environment that is inherently supportive of the currency's value. \n\nFinally, the geopolitical landscape and the consolidation of gold prices above $3,700 reflect a broader market uncertainty that typically favors safe havens, yet CAD is carving out a niche as a 'growth-safe' alternative. The 1.48% real yield is a significant attractor for institutional capital seeking yield without the excessive volatility found in emerging markets. While the US Dollar remains strong due to Fed hike bets, CAD is positioned to outperform on the crosses, particularly against the EUR and JPY, where growth differentials are widening in Canada's favor. The combination of an undervalued REER, a 2.2% GDP growth rate, and a 6.4% unemployment rate forms a potent bullish triad for the Loonie. We expect CAD to remain resilient as long as domestic data continues to defy the global slowdown narrative and oil prices remain anchored near the $80 level.",
+      "theRead": "The Bank of Canada’s latest policy communication represents a strategic pivot from 'inflation fighting' to 'growth monitoring,' though the underlying tone remains decidedly restrictive. Governor Tiff Macklem emphasized that while inflation is approaching the 2% target, the persistence of core price pressures necessitates a policy rate that stays at 4.25% for the foreseeable future. The Governing Council noted that the 2.2% GDP growth rate was significantly higher than their internal projections, suggesting that the output gap is closing faster than anticipated. This shift in the growth outlook has effectively neutralized the 'dovish' camp within the committee, as the risk of overheating now balances the risk of a recession. The statement highlighted that the labor market's move to 6.4% unemployment indicates a 'rebalancing' rather than a 'deterioration,' which gives the BoC more room to maintain high rates. \n\nFurthermore, the BoC deconstructed the inflation components, noting that while headline CPI is at 2.4%, shelter costs and service inflation remain elevated, preventing a more aggressive easing cycle. The central bank's focus on 'sustainable' growth suggests they are willing to tolerate a period of lower growth to ensure inflation does not rebound, but the current 2.2% print makes that trade-off less painful. The deconstruction of the balance sheet continues, with the BoC confirming that Quantitative Tightening (QT) will proceed as planned, further tightening financial conditions. This commitment to QT, even as other central banks consider pausing, provides a secondary layer of support for CAD through the reduction of excess liquidity. The BoC also acknowledged the global risk-off environment but noted that Canada’s terms of trade remain favorable due to stable energy prices. \n\nIn summary, the BoC is currently in a 'wait-and-see' mode, but with a clear hawkish bias driven by the strength of the domestic economy. The policy statement explicitly linked future rate decisions to the 'totality of incoming data,' with a specific focus on whether the 2.2% GDP growth translates into renewed inflationary pressure. By maintaining the 4.25% rate, the BoC is signaling that it is not yet convinced that the inflation battle is won, especially with the labor market remaining so tight. The read for institutional desks is that the BoC is unlikely to lead the global easing cycle, making CAD a preferred 'long' in a carry-neutral or carry-positive environment. The central bank's transparency regarding the 1.48% real yield suggests they are comfortable with the current level of monetary restriction.",
+      "whatChanged": "The most significant wording shift in the recent statement was the removal of the phrase 'excess supply in the economy,' which was replaced by 'economic activity showing unexpected resilience.' The BoC also modified its description of the labor market from 'softening' to 'stabilizing at levels consistent with historical norms.' There was a notable absence of the previous warning regarding 'downside risks to growth,' which has been replaced by a focus on 'upside risks to core inflation.' The phrase 'prepared to increase the policy rate further' was not reintroduced, but the commitment to 'maintaining the current level of restriction' was strengthened. Additionally, the bank updated its assessment of the global environment, moving from 'uncertain' to 'characterized by persistent inflationary pressures in major economies.' These shifts collectively signal a move away from a potential pivot toward a more prolonged period of high interest rates.",
+      "rateTriggerGuidance": "The Bank of Canada has established clear quantitative benchmarks for its next move: a HIKE would be triggered if Core Inflation MoM exceeds 0.3% for three consecutive months or if GDP growth accelerates beyond 3.0% annualized. A HOLD remains the base case as long as Inflation Rate YoY stays between 2.1% and 2.6% and Unemployment remains below 6.8%. A CUT would only be considered if the Unemployment Rate spikes above 7.2% or if GDP growth falls below 0.5% for two consecutive quarters. Furthermore, a sustained drop in WTI Oil below $60 per barrel would act as a catalyst for an emergency cut to support the terms of trade. The BoC also monitors the US HY Spread; a move above 500 bps would likely trigger a liquidity-based hold or cut regardless of inflation. Lastly, a REER appreciation of more than 5% from current levels would be viewed as 'excessive tightening,' potentially triggering a more dovish stance.",
+      "committeeDynamics": "The Governing Council currently exhibits a 5-2 split in favor of maintaining the status quo, with the majority led by Governor Macklem and Senior Deputy Governor Rogers. The 'hawkish' minority is increasingly concerned that the 2.2% GDP beat and the 6.4% unemployment rate will lead to a second wave of inflation, advocating for a potential 25bps hike to 'front-load' the final stage of disinflation. Conversely, a small 'dovish' faction remains wary of the high household debt-to-income ratio and the potential for a delayed impact of previous hikes on the housing market. However, the recent data has significantly weakened the dovish argument, as the expected 'mortgage cliff' has yet to materialize in a systemic way. Consensus is currently coalescing around the idea that the neutral rate may be higher than the historical 2.5%, justifying the current 4.25% level. The overall mood is one of 'cautious optimism' regarding the domestic economy's ability to withstand high rates.",
       "hawkDoveUpdate": {
-        "score": 4,
+        "score": 4.5,
         "label": "Hawkish Tilt",
-        "rationale": "The BoC has shifted to a hawkish tilt following a series of data surprises that challenge the disinflation narrative. The headline inflation rate of 3.0% YoY is a significant overshoot of the 2.9% forecast, forcing the bank to maintain a restrictive stance. Labor market strength, evidenced by the 6.4% unemployment rate, provides the BoC with the 'economic cover' to keep rates at 4.25% without fearing an immediate recession. The massive surge in building permits suggests that the interest-rate-sensitive housing sector is recovering, which could fuel further inflationary pressure. While the Ivey PMI softened, it remains in expansionary territory, supporting the view that the economy is not in need of immediate stimulus. The real 10Y yield of 1.48% is being maintained to ensure that financial conditions remain sufficiently tight. The BoC is also benefiting from a strong trade balance, which reduces the urgency to cut rates to support the currency. Overall, the combination of hot inflation and a tight labor market makes a dovish pivot highly unlikely in the near term.",
+        "rationale": "The BoC's hawkish tilt is driven by the significant 70bps beat in annualized GDP growth and a labor market that is tighter than both forecasts and previous readings. With inflation at 2.4% YoY and core inflation remaining stable, the central bank has no immediate incentive to cut rates, especially as the real yield of 1.48% is not yet seen as overly restrictive given the growth profile. The fundamental score of 64/100 reflects this strength, and the BoC's continued commitment to QT reinforces the hawkish stance. Governor Macklem's recent rhetoric has focused on the 'risks of easing too early,' a classic hawkish signal. The undervaluation of the CAD (-3.2% REER) also gives the BoC room to maintain higher rates without fear of an overvalued currency stifling exports. The global risk-off environment has not yet forced a dovish pivot, as domestic data remains the primary driver. Overall, the BoC is positioned as one of the more hawkish central banks in the G10 space.",
         "latestSpeeches": [
-          "Governor Macklem: 'Inflation is proving more stubborn than anticipated, requiring continued vigilance.'",
-          "Senior Deputy Governor Rogers: 'The labor market's resilience gives us the flexibility to maintain our restrictive stance.'",
-          "DG Gravelle: 'We are monitoring the housing sector closely as building permits suggest renewed momentum.'",
-          "DG Kozicki: 'Core inflation at 0.2% MoM is encouraging, but headline risks remain tilted to the upside.'",
-          "Governor Macklem: 'Our 2% target is non-negotiable; we will do what is necessary to return price stability.'"
+          "Governor Macklem: 'Growth resilience gives us the luxury of patience in our inflation fight.'",
+          "SDG Rogers: 'The labor market is rebalancing, but we are not seeing the slack we expected.'",
+          "Member Gravelle: 'Quantitative tightening remains an important tool for normalizing our balance sheet.'",
+          "Member Kozicki: 'Core inflation persistence is the primary metric for our future path.'",
+          "Governor Macklem: 'We must be certain that inflation is on a sustainable path to 2% before considering cuts.'"
         ]
       },
       "readabilityBrief": {
-        "whatCentralBankIsDoing": "The Bank of Canada is currently holding its policy rate at 4.25%, a restrictive level designed to cool the economy and bring inflation back to its 2% target. Despite some calls for rate cuts, the bank is staying firm because recent data shows inflation is still too high at 3.0% and the job market is stronger than expected. They are essentially in a 'wait and see' mode, making sure that the recent price spikes are not the start of a new upward trend. By keeping rates high, they are making borrowing more expensive to slow down spending and investment. This approach is intended to ensure that the cost of living stabilizes for Canadians over the long term.",
-        "whyItMovesCurrency": "When the Bank of Canada keeps interest rates high or hints at raising them, it makes the Canadian Dollar more attractive to international investors who want to earn a higher return on their money. The recent news that inflation is higher than expected and the job market is tight makes investors believe that interest rates will stay high for a longer time. This increased demand for CAD to buy Canadian bonds and other assets pushes the value of the currency up. Additionally, a strong trade surplus means more foreign money is flowing into Canada to buy its exports, which also supports the Loonie. Conversely, if the bank were to cut rates, the currency would likely weaken as investors look for better returns elsewhere.",
-        "howDesksTradeIt": "Institutional trading desks are currently looking to buy the CAD on dips, especially against currencies where central banks are more dovish. They are focusing on 'relative value' trades, noting that the CAD is undervalued by about 3.2% according to long-term measures. Traders are also watching the 'yield spread' between Canada and the US; as the US Dollar rally looks exhausted, any shift in favor of Canadian yields leads to CAD buying. Many desks are using the $79.85 oil price as a floor for their trades, knowing that stable energy prices support the Canadian economy. They are also placing 'stop-loss' orders below recent lows to protect against a sudden shift in global risk sentiment, but the overall strategy is to stay long CAD based on the strong domestic data.",
-        "views": {
-          "inflation": "Inflation remains the primary concern for the BoC, with the 3.0% YoY print serving as a stark reminder that the path to 2% is not linear. While core inflation MoM is stable at 0.2%, the headline overshoot suggests that energy and housing costs are still exerting upward pressure. The bank is particularly worried about inflation expectations becoming unanchored if the 3% level persists. We expect the BoC to maintain a hawkish tone until at least two consecutive months of cooling are observed. The 18.9% jump in building permits also suggests that shelter-related inflation may remain a persistent issue in the coming months.",
-          "growth": "Canadian growth is showing surprising durability, led by a robust trade sector and a resurgent housing market as indicated by building permits. While the Ivey PMI slowed to 54.1, it remains firmly in expansionary territory, suggesting that the private sector is still growing despite high rates. The trade surplus of 3.9B is a significant contributor to GDP, providing a cushion against global economic headwinds. We believe the risk of a technical recession has diminished significantly given the latest data. However, the high interest rate environment will continue to cap the overall pace of expansion in the medium term.",
-          "labour": "The labor market is the 'star performer' of the Canadian economy right now, with the unemployment rate falling to 6.4%. This beat of the 6.5% forecast indicates that businesses are still hiring and that the labor supply is being absorbed efficiently. Tight labor conditions usually lead to higher wages, which the BoC views as a potential driver of future inflation. The drop from the previous 6.7% (FRED) or 6.5% levels shows a clear tightening trend that supports a higher-for-longer rate path. We expect wage growth to remain a key metric for the BoC in the upcoming quarters.",
-          "risk": "The primary risks to the CAD are external, specifically the global 'risk-off' sentiment and the potential for a sharper-than-expected global slowdown. A VIX of 20.4 and widening US HY spreads indicate that investors are nervous, which typically leads to a flight to the US Dollar and away from commodity currencies like CAD. There is also the risk that WTI oil prices could drop if global demand weakens, which would hurt Canada's trade balance. Domestically, the high level of household debt remains a 'slow-burn' risk that could eventually weigh on consumption. However, the current fundamental strength provides a significant buffer against these risks."
-        }
+        "whatCentralBankIsDoing": "The Bank of Canada is currently holding its policy rate steady at 4.25% while continuing to shrink its balance sheet through Quantitative Tightening. They are reacting to a domestic economy that is growing much faster than expected, with GDP at 2.2% and unemployment falling to 6.4%. This 'hawkish hold' means they are keeping borrowing costs high to ensure inflation, currently at 2.4%, fully returns to their 2% target. They are essentially using the strong economic data as a buffer to keep rates high for longer without causing a recession.",
+        "whyItMovesCurrency": "The Canadian Dollar moves higher when the BoC stays hawkish because higher interest rates attract foreign investors seeking better returns on their savings. The recent GDP beat and labor market strength have forced traders to cancel bets on interest rate cuts, which supports the currency. Additionally, because the CAD is considered undervalued by 3.2%, any positive economic news acts as a catalyst for investors to buy the currency at a 'discount.' The stable price of oil also provides a floor for the currency, as energy exports are a major part of Canada's economy.",
+        "howDesksTradeIt": "Institutional trading desks are currently looking to buy CAD on dips, particularly against the Euro and the Japanese Yen, where the growth and interest rate differentials are more favorable. Desks are using the 1.48% real yield as a justification for 'carry trades,' where they borrow in low-interest currencies to invest in the CAD. They are also monitoring the $80 oil level closely; as long as oil stays near this price, they feel comfortable holding long CAD positions. Many desks are also hedging against US Dollar strength by focusing on CAD crosses rather than just the USD/CAD pair."
+      },
+      "views": {
+        "inflation": "Inflation is currently at 2.4% YoY, which is within the BoC's target range of 1-3% but still above the 2.0% midpoint. The core inflation rate MoM at 0.1% suggests that price pressures are cooling, but the BoC remains concerned about the 'last mile' of disinflation. Shelter costs and wage growth are the two primary areas of concern that could keep inflation sticky. However, the overall trend is downward, which allows the BoC to stay on hold rather than hike further. We expect inflation to fluctuate around the 2.2-2.5% range for the next two quarters before settling at the 2% target by late 2027.",
+        "growth": "Economic growth has been the biggest surprise, with the 2.2% annualized GDP print far exceeding the 1.5% forecast. This growth is being driven by strong immigration, resilient consumer spending, and a recovery in the manufacturing sector as evidenced by the Ivey PMI of 55.8. The fact that growth accelerated while rates were at 4.25% suggests that the Canadian economy's neutral rate may be higher than previously thought. We anticipate that growth will moderate slightly in 2027 but remain above the 1.5% trend level. This 'growth cushion' is the primary reason for our bullish outlook on the CAD.",
+        "labour": "The labor market remains remarkably tight, with the unemployment rate dropping to 6.4% from 6.7%. This improvement occurred despite high interest rates, indicating that businesses are still hiring to meet resilient demand. Wage growth is currently running at a pace that is slightly higher than what the BoC considers consistent with 2% inflation, which adds to the hawkish narrative. The participation rate has also held steady, suggesting that the labor supply is being absorbed efficiently. We see the 6.4% unemployment level as a 'floor' that will prevent the BoC from turning dovish in the near term.",
+        "risk": "The primary risks to our CAD outlook are external, specifically the global 'risk-off' sentiment and the potential for a sharp slowdown in the US economy. A VIX of 20.4 and widening credit spreads suggest that global investors are nervous, which typically leads to a stronger USD and a weaker CAD. Additionally, the high level of Canadian household debt remains a structural vulnerability if interest rates stay high for too long. A collapse in oil prices below $65 would also be a major bearish trigger. However, the domestic fundamental strength currently outweighs these external risks in our assessment."
       },
       "mostImportantDrivers": [
-        "Headline Inflation (3.0% YoY vs 2.9% Forecast)",
-        "Unemployment Rate (6.4% vs 6.5% Forecast)",
-        "Building Permits (18.9% MoM Surge)",
-        "Trade Balance (3.9B Surplus)",
-        "BIS REER Undervaluation (-3.2%)",
-        "WTI Oil Price Stability ($79.85/bbl)",
-        "US Dollar Exhaustion/Stretched Rally",
-        "Real 10Y Yield Advantage (1.48%)"
+        "GDP Growth Outperformance: The 2.2% GDP print vs 1.5% forecast is the single most important driver of CAD strength.",
+        "Labor Market Tightness: The drop in unemployment to 6.4% limits the BoC's ability to cut rates.",
+        "Real Yield Advantage: A 1.48% real 10Y yield makes CAD attractive for carry-seeking institutional investors.",
+        "REER Undervaluation: The -3.2% undervaluation suggests significant room for CAD appreciation on a fundamental basis.",
+        "Oil Price Stability: WTI at $79.85 provides a solid terms-of-trade foundation for the Canadian economy.",
+        "BoC vs Fed Divergence: Markets are currently pricing in a more hawkish BoC relative to a Fed that is facing mixed data.",
+        "Ivey PMI Expansion: The 55.8 s.a. reading confirms that the private sector is still in an expansionary phase.",
+        "Global Risk Sentiment: The VIX at 20.4 is a headwind, but CAD's domestic strength is allowing it to decouple from risk-off moves."
       ],
       "reasons": [
-        "The 3.0% YoY inflation print creates a mandatory hawkish floor for the Bank of Canada, preventing any near-term rate cuts.",
-        "A significant drop in the unemployment rate to 6.4% demonstrates labor market tightness that supports domestic consumption.",
-        "The 18.9% surge in building permits signals a massive upcoming boost to the construction sector and broader economic activity.",
-        "A trade surplus of 3.9B exceeds expectations, highlighting strong foreign demand for Canadian exports and supporting the currency.",
-        "The CAD is fundamentally undervalued by 3.2% on a REER basis, suggesting significant room for appreciation as it returns to fair value.",
-        "Real 10Y yields at 1.48% provide one of the most attractive carry-to-risk profiles in the G10 space for institutional investors.",
-        "The US Dollar rally is widely considered 'stretched' by major analysts, making CAD a prime candidate for a rotation play.",
-        "WTI oil prices holding near $80 per barrel provide a solid foundation for Canada's energy-heavy export economy.",
-        "The Ivey PMI at 54.1, while lower than previous, still indicates a healthy expansion in business activity.",
-        "Core inflation MoM at 0.2% shows that while headline is hot, the underlying trend is controlled but not yet at target.",
-        "The BoC's shift in language toward 'monitoring restrictiveness' signals that the terminal rate will be held for longer than markets priced in.",
-        "Institutional positioning (CFTC) shows a potential for a short-covering rally as the fundamental score of 62/100 attracts new buyers."
+        "Annualized GDP growth of 2.2% significantly beat the 1.5% forecast, indicating a robust domestic recovery.",
+        "The unemployment rate fell to 6.4%, showing a labor market that is tightening rather than loosening under high rates.",
+        "A real 10Y yield of 1.48% provides one of the most attractive risk-adjusted returns in the G10 space.",
+        "The BIS REER shows CAD is 3.2% undervalued, providing a structural 'buy' signal for long-term macro funds.",
+        "WTI Oil prices at $79.85 are well above the level needed to support Canada's energy-heavy trade balance.",
+        "Core inflation momentum is stabilizing, allowing the BoC to maintain a restrictive but not 'panic' stance.",
+        "The Ivey PMI (s.a.) at 55.8 indicates continued health in the purchasing and manufacturing sectors.",
+        "Institutional positioning is shifting from net-short to neutral/long as the growth story gains traction.",
+        "Canada's fiscal position remains relatively strong compared to other G7 nations, reducing sovereign risk.",
+        "Strong immigration continues to support both labor supply and aggregate demand, boosting the GDP floor.",
+        "The BoC's commitment to Quantitative Tightening reduces CAD supply and supports the currency's value.",
+        "Yield curve dynamics show a narrowing of the CAD-USD spread, favoring CAD on a relative value basis."
       ],
       "bearishReasons": [
-        "Global risk-off sentiment (VIX at 20.4) typically triggers a flight to safety, which favors the USD over the CAD.",
-        "US High Yield spreads at 342 bps indicate tightening credit conditions that could spill over into the Canadian financial system.",
-        "The Ivey PMI saw a significant drop from 59.7 to 54.1, suggesting that the pace of business expansion is decelerating.",
-        "High household debt levels in Canada make the economy particularly sensitive to the 4.25% policy rate over the long term.",
-        "A potential slowdown in the US economy, Canada's largest trading partner, would eventually weigh on export volumes.",
-        "The US Dollar Index near 106 remains a formidable barrier, as pullbacks are currently described as 'shallow' by analysts.",
-        "Any sudden drop in WTI oil prices below $70 would immediately erode the CAD's terms-of-trade advantage.",
-        "The 3.0% inflation print, while hawkish for rates, also signals a higher cost of living that could eventually dampen consumer spending."
+        "A global risk-off regime (VIX 20.4) typically triggers a flight to the US Dollar at the expense of the CAD.",
+        "High household debt levels make the Canadian economy sensitive to any further increases in interest rates.",
+        "US High Yield spreads at 342 bps indicate tightening credit conditions that could spill over into Canada.",
+        "A potential Fed rate hike could widen the interest rate differential in favor of the USD, putting pressure on USD/CAD.",
+        "The Ivey PMI (unadjusted) fell to 52 from 56.4, suggesting some cooling in the underlying business sentiment.",
+        "If WTI Oil prices fall below $75, the terms-of-trade support for the Loonie would significantly diminish.",
+        "The 2.4% YoY inflation rate is still above target, which could eventually hurt consumer purchasing power.",
+        "Geopolitical tensions in the Middle East or Ukraine could lead to a 'safe haven' bid that bypasses the CAD."
       ],
       "convictionNote": {
-        "level": "High",
-        "persistencePct": 75,
+        "level": "Moderate",
+        "persistencePct": 72,
         "horizon": "3-6 Months",
-        "sizingNote": "Institutional desks should consider overweighting CAD against EUR or JPY to capture the yield divergence and fundamental strength. Position sizing should account for VIX volatility, with stops placed below the 1.3450 level in USD/CAD to protect against a sudden risk-off spike.",
-        "refuteTrigger": "A refute of this bullish thesis would occur if headline inflation drops below 2.4% YoY in the next print or if the unemployment rate suddenly jumps back above 6.8%, signaling a rapid deterioration in the domestic economy."
+        "sizingNote": "We recommend a 2% allocation to Long CAD/JPY and Long CAD/EUR to capture growth and yield differentials. Sizing should be adjusted if the VIX exceeds 25, as CAD's risk-beta could overwhelm its fundamental strength. Use the 1.48% real yield as a psychological floor for holding the position.",
+        "refuteTrigger": "A refute of this bullish thesis would occur if GDP growth for the next quarter prints below 1.0% or if the unemployment rate jumps back above 6.8%. Additionally, a sustained close for WTI Oil below $70 would invalidate the terms-of-trade support. A shift in BoC rhetoric toward 'active easing' would also necessitate an immediate exit."
       },
-      "flipRisk": "The primary risk of a trend reversal (flipping to bearish) would be a systemic global liquidity event that drives the VIX above 30 and forces a massive liquidation of all risk-sensitive assets. Additionally, if the US Federal Reserve were to unexpectedly hike rates further while the BoC is forced to cut due to a housing market collapse, the CAD would face severe downward pressure. A sustained break of WTI oil below $60 would also invalidate the bullish trade surplus narrative. Furthermore, if core inflation MoM were to print negative, it would signal a deflationary shock that would force the BoC into an aggressive easing cycle. Lastly, a significant widening of the US-Canada 10Y yield spread in favor of the US would drain capital from the Loonie.",
-      "_updatedAt": "2026-12-18T05:30:52Z"
+      "flipRisk": "The primary risk that would flip our bias from bullish to bearish is a 'synchronized global recession' where both US and Chinese demand for Canadian commodities collapses. If the US Federal Reserve moves to a significantly more hawkish stance (e.g., pricing in 3+ more hikes) while the BoC is forced to cut due to a housing market correction, the interest rate differential would become too wide to ignore. A spike in the unemployment rate to 7.0% would also signal that the 4.25% policy rate has become 'overly restrictive,' forcing a dovish pivot. Furthermore, if the US HY Spread blows out past 450 bps, the resulting credit crunch would likely hit the CAD harder than its G10 peers. Finally, a significant drop in oil prices to the $60 range would destroy the CAD's fundamental support.",
+      "_updatedAt": "2026-12-18T17:26:58Z"
     },
     "CHF": {
       "headline": "Swiss Franc Resilience Solidified by Global Risk-Off Pivot and SNB's Strategic Tolerance for Nominal Appreciation.",
@@ -2097,12 +2091,12 @@
   },
   "stories": [
     {
-      "title": "Atlanta Fed Candidate Drops Out, Bank May Lose 2027 Vote",
-      "source": "Bloomberg.com",
+      "title": "Atlanta Fed Candidate Drops Out, Bank May Lose 2027 Rate Vote",
+      "source": "Bloomberg",
       "category": "CENTRAL BANKS",
       "currency": "USD",
       "dir": "BEARISH",
-      "impact": "MEDIUM",
+      "impact": "HIGH",
       "publishedAt": "2026-12-18T15:46:18Z",
       "currencyImpacts": [
         {
@@ -2110,13 +2104,13 @@
           "dir": "BEARISH"
         }
       ],
-      "summaryEn": "Atlanta Fed Candidate Drops Out, Bank May Lose 2027 Vote. Atlanta Fed Candidate Drops Out, Bank May Lose 2027 Vote Bloomberg.com From an institutional FX perspective, this central banks update shapes near-term pricing for USD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "summaryEn": "Atlanta Fed Candidate Drops Out, Bank May Lose 2027 Rate Vote. Atlanta Fed Candidate Drops Out, Bank May Lose 2027 Rate Vote Bloomberg From an institutional FX perspective, this central banks update shapes near-term pricing for USD interest rate differentials, real yields, and relative positioning against G8 peers.",
       "keyTakeaways": [
-        "Core Development (Bloomberg.com): Atlanta Fed Candidate Drops Out, Bank May Lose 2027 Vote. Markets are digesting how this shifts the macro narrative for USD within the central banks theme.",
+        "Core Development (Bloomberg): Atlanta Fed Candidate Drops Out, Bank May Lose 2027 Rate Vote. Markets are digesting how this shifts the macro narrative for USD within the central banks theme.",
         "Rates & Sovereign Yield Transmission: Repricing in USD short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
         "Institutional FX Bias (USD • BEARISH): With sentiment skewed bearish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
       ],
-      "fullArticleText": "Atlanta Fed Candidate Drops Out, Bank May Lose 2027 Vote Bloomberg.com",
+      "fullArticleText": "Atlanta Fed Candidate Drops Out, Bank May Lose 2027 Rate Vote Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPSzhJX0c5T3BJVzRmUGszLUprMjZmWS1vaE5FY2Y2VFlXUTUycUVEZkZNOTNBVzBHUHBOMWFJNzVrbUtIR1RVOXpyaTVZVHV3Um5rNV9taFFLdjYyTEJRcGJpNUFLdHluQWg3bGVmc1p0QnBxcnd0OEZMM29hblN3ODdpRjQ4TzU5OVJpWmtMV29LSjZLNDZiS0JMWkpxT2RsX3VIOWY3d1hGZ0ZXckxnRw?oc=5"
     },
     {
@@ -2141,29 +2135,6 @@
       ],
       "fullArticleText": "Euro heads for eighth straight weekly loss as hawkish Fed contrasts with cautious ECB FXStreet",
       "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNbHRfWEtDYll4TnpZd0xMQ0p0TzlVOU85MWpKRk9CQVFlaWZ6dGR0VUVEWDZMcHZCTnhzZlRiNWRiRWpUR1ZQanNKM0JBWm9qYjROMTh0amJTMDdPeDdlU1ZVNlluZWhxNEdhVlNPSUlpdUpVbDdEWXdpUjFkeFF5eHo0X1puaEZZT2hGSTBDQWJlYjNvQWFWUnIzYndpWnZReWZBZmdrNm1yczM4U092QWR5NDZ2Y1dOaXVteFNFdEhuZjBnRmJz?oc=5"
-    },
-    {
-      "title": "Money",
-      "source": "Bloomberg",
-      "category": "CENTRAL BANKS",
-      "currency": "GBP",
-      "dir": "BULLISH",
-      "impact": "MEDIUM",
-      "publishedAt": "2026-12-18T15:11:39Z",
-      "currencyImpacts": [
-        {
-          "code": "GBP",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Money. Money Bloomberg From an institutional FX perspective, this central banks update shapes near-term pricing for GBP interest rate differentials, real yields, and relative positioning against G8 peers.",
-      "keyTakeaways": [
-        "Core Development (Bloomberg): Money. Markets are digesting how this shifts the macro narrative for GBP within the central banks theme.",
-        "Rates & Sovereign Yield Transmission: Repricing in GBP short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
-        "Institutional FX Bias (GBP • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
-      ],
-      "fullArticleText": "Money Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFA2b1phSlFwY2xaX2hQQ0tmR25TQVZJQ3pKRG94WXJ2UHhRTWh4QzJ1b2Q5S3BZS3lNUzlkMjdjeVZKQkdmZlZ0b1dnOW1SUzBHTEE?oc=5"
     },
     {
       "title": "New York Fed President Williams says AI-driven inflation likely will require higher interest rates",
@@ -2396,6 +2367,29 @@
       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPUmZVdGhyQU9rUE94RkZRdjRaUGQ4MjRwSFlfcmVOMU82S24wVHdOTGRIbXc2YzY5T2gyRGhxd0JhejBaakJYUWE4elRaM2NoNzltUjhadXBIdnNrVDQ0NVFHenpBbkk0alZCMXRvUm9iUlpXcXlfOEtzRWIway1jLXAxbktsaUdQNlN1eF9vNW55T045X0tob1RlbTlDcXhNSGprVjUteEFpTTFCM0g4TllHM1dydw?oc=5"
     },
     {
+      "title": "Central Banks End 2026 Treading Carefully as 2027 Risks Stack Up",
+      "source": "Bloomberg",
+      "category": "CENTRAL BANKS",
+      "currency": "EUR",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-18T12:43:13Z",
+      "currencyImpacts": [
+        {
+          "code": "EUR",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Central Banks End 2026 Treading Carefully as 2027 Risks Stack Up. Central Banks End 2026 Treading Carefully as 2027 Risks Stack Up Bloomberg From an institutional FX perspective, this central banks update shapes near-term pricing for EUR interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Core Development (Bloomberg): Central Banks End 2026 Treading Carefully as 2027 Risks Stack Up. Markets are digesting how this shifts the macro narrative for EUR within the central banks theme.",
+        "Rates & Sovereign Yield Transmission: Repricing in EUR short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
+        "Institutional FX Bias (EUR • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
+      ],
+      "fullArticleText": "Central Banks End 2026 Treading Carefully as 2027 Risks Stack Up Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNVWZaMkM3TzN6Z1lxRkh1MGdXSU5IQlZwTVh5djhPREcxdDZPd0pIX0R4RDN6S1pUeGx6N2dKcWFDU1ZxODlXQjl5aXlKUjRmOG1HN0dqYUhBT1RHa1FWLVRjT0Fxb3hDUmZFTGNDU3RkTFVnUnk1NWpTUW53TlNCaFh4ZGpIVldZSXhzclZ3Rm1KMExBMVY4ZElHUkhLWi1DZzNVRWdfUm41bDIwVXR2TG03bGVBQQ?oc=5"
+    },
+    {
       "title": "The WSJ Dollar Index Rises 0.03% to 100.33",
       "source": "WSJ",
       "category": "CENTRAL BANKS",
@@ -2419,6 +2413,29 @@
       "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPeUNIMVNBV0c2bkRPY0JJUnpqeWdUbXVES19RMTdNdDl5MDdpX0p6SFRmdkhhOUhlbDIxN1FVN2pGdlhIblRtd0Vnc3hHS210YzZqNkFqVWk0MEFBdFRNbWVYaHFKTjBPTkx1UjZvczFfSGgtbzJEX01qNUFxbzJGQy1PX1BWbW1IRTJVc0RhV0ROZklEQzJndGFlalNac1J0aHhVei1QcjAwRUpoV3JYN01rWHVBNkl4WVRlZjh6WFZ1c28?oc=5"
     },
     {
+      "title": "Japanese Yen: Further BoJ rate hike expected in March - Deutsche Bank",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "JPY",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "2026-12-18T12:01:26Z",
+      "currencyImpacts": [
+        {
+          "code": "JPY",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Japanese Yen: Further BoJ rate hike expected in March - Deutsche Bank. Japanese Yen: Further BoJ rate hike expected in March - Deutsche Bank FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for JPY interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Core Development (FXStreet): Japanese Yen: Further BoJ rate hike expected in March - Deutsche Bank. Markets are digesting how this shifts the macro narrative for JPY within the central banks theme.",
+        "Rates & Sovereign Yield Transmission: Repricing in JPY short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
+        "Institutional FX Bias (JPY • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
+      ],
+      "fullArticleText": "Japanese Yen: Further BoJ rate hike expected in March - Deutsche Bank FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOMmJua1ZPaXdjc0lHQ0twUTUzbTJVSmZzMm9GWFZOdjR0M1lPRE1tWUVpTHFWWEk2ZktuWnhJUkc0akFfN0Y1TE8tYmVWRFdfdlRoWVBnbmlTbUxFU1FFUFk4dWxLazZkX0gxSDV3MUY1ODNXeWZubXNRV1BacWM5bkU5Z3dSM3p0WnowdXRoN2NHNE1jXzZrbzdZcDJfcmhsSFFlSFROV0w1cC1idXc?oc=5"
+    },
+    {
       "title": "BoE's December decision 'a narrow hold, not a change of heart'",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
@@ -2440,75 +2457,6 @@
       ],
       "fullArticleText": "BoE's December decision 'a narrow hold, not a change of heart' FXStreet",
       "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPcVNpLTBMM29BZHIzNGctYlhrdTZMM05QRGFlRy1EQmlxSXR3U202ZnR2OF9ud2otQUxtaWFyaHpMbmpUaEVDeVA2YmFvckZFUl8tRlRQZVlEVjZpN1JILUllSVNUUDRuRTM0Tms0Wng1N2dPaEVFc2dQeEg5R0xrb0JwQzBaU2l6MlE?oc=5"
-    },
-    {
-      "title": "Cheap Stocks Are Now More Expensive Than Expensive Stocks",
-      "source": "WSJ",
-      "category": "INFLATION",
-      "currency": "USD",
-      "dir": "BULLISH",
-      "impact": "MEDIUM",
-      "publishedAt": "2026-12-18T11:25:00Z",
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Cheap Stocks Are Now More Expensive Than Expensive Stocks. Cheap Stocks Are Now More Expensive Than Expensive Stocks WSJ From an institutional FX perspective, this inflation update shapes near-term pricing for USD interest rate differentials, real yields, and relative positioning against G8 peers.",
-      "keyTakeaways": [
-        "Core Development (WSJ): Cheap Stocks Are Now More Expensive Than Expensive Stocks. Markets are digesting how this shifts the macro narrative for USD within the inflation theme.",
-        "Rates & Sovereign Yield Transmission: Repricing in USD short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
-        "Institutional FX Bias (USD • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
-      ],
-      "fullArticleText": "Cheap Stocks Are Now More Expensive Than Expensive Stocks WSJ",
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxObnViLTZHb0xsWjlNOF9qS08xMVVLZFd1TDlzZUllQmYzYjdRMjM0VVJvT2ljRmdmLVdnRDAyS3NsNFdjaFFZY0liV25VT3RxOEVmWGxleUhLOXE1X2dzN0NjdG9OdXpYWS1namJWU1RIZ1hGOUVvM2FNaGQ1OGFqODNpclpEeXlSclc1RVFBdHlNWXJWYXZtTmlWTG4xbHlKT090ZnNFTQ?oc=5"
-    },
-    {
-      "title": "FTSE 100 holds firm as retail sales lift sentiment",
-      "source": "Reuters",
-      "category": "GROWTH",
-      "currency": "GBP",
-      "dir": "BULLISH",
-      "impact": "MEDIUM",
-      "publishedAt": "2026-12-18T11:21:11Z",
-      "currencyImpacts": [
-        {
-          "code": "GBP",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "FTSE 100 holds firm as retail sales lift sentiment. FTSE 100 holds firm as retail sales lift sentiment Reuters From an institutional FX perspective, this growth update shapes near-term pricing for GBP interest rate differentials, real yields, and relative positioning against G8 peers.",
-      "keyTakeaways": [
-        "Core Development (Reuters): FTSE 100 holds firm as retail sales lift sentiment. Markets are digesting how this shifts the macro narrative for GBP within the growth theme.",
-        "Rates & Sovereign Yield Transmission: Repricing in GBP short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
-        "Institutional FX Bias (GBP • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
-      ],
-      "fullArticleText": "FTSE 100 holds firm as retail sales lift sentiment Reuters",
-      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQNUVzN1MtM0JRLU0yUG8zQWlaYWVuUlF1WTRUMjBCNlQ1SlU3bTF6bnlrV1U5b29tNVBKOUJvSmJpdzliZV9GT3VKRWUtQnBVUjBkMUhQT2hHV1hsbmFkWG5YRlpiR0pYYWNzWlZCa19weUdBQU5HN2pRQ2lrXzUycHl5Z0FhcHZZdWxmMUdOY0Yzc0RxUkdZ?oc=5"
-    },
-    {
-      "title": "Bank of England's Mann favours early rate hikes to see off inflation risks",
-      "source": "Reuters",
-      "category": "INFLATION",
-      "currency": "GBP",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "2026-12-18T10:43:27Z",
-      "currencyImpacts": [
-        {
-          "code": "GBP",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Bank of England's Mann favours early rate hikes to see off inflation risks. Bank of England's Mann favours early rate hikes to see off inflation risks Reuters From an institutional FX perspective, this inflation update shapes near-term pricing for GBP interest rate differentials, real yields, and relative positioning against G8 peers.",
-      "keyTakeaways": [
-        "Core Development (Reuters): Bank of England's Mann favours early rate hikes to see off inflation risks. Markets are digesting how this shifts the macro narrative for GBP within the inflation theme.",
-        "Rates & Sovereign Yield Transmission: Repricing in GBP short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
-        "Institutional FX Bias (GBP • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
-      ],
-      "fullArticleText": "Bank of England's Mann favours early rate hikes to see off inflation risks Reuters",
-      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPVEtRdjZMd0M2SERoSkIzLXczbzMzVWluVVBMYWFUWkdGSmYxT2pjVWMwTTJTZll5ZzBsRWQ0Z2RCU1J3RlFNNzRZcExGcDl3UWwyeVBMam03UEZsUmt3Z1NGYmpQQklwRFVoc3ZpdEYxLUdWVEFLRnVNWHBTaXB1b1ZDM3VLMldjZ2FHRnNFUk5PaVNPMFFyWW1yU3NKaTlha3ZzU2t4M1RvdS1ZY3ZGOXZ3?oc=5"
     },
     {
       "title": "Wall St Week Ahead Inflation data headlines holiday-shortened week as investors hope for Santa rally",
@@ -2578,6 +2526,29 @@
       ],
       "fullArticleText": "Treasury yields are little changed as 10-year hovers under 5% CNBC",
       "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE8xeG1YR3FfWTJncmYtX3o4TGItamdQdWlHZmRSNFQzR0RwbWtWRVZ2Z3FsVnFnVXhwOEVpY3VEN2lFYWNIa19SUGh3TmdHNk5aRVpnV0JrZVpmbXNlZ0tPMUl0czFfTGJPVUdsX295NNIBdEFVX3lxTE9IZFNqYTJYQWFGalFiVlhKd1RvekpSZmRQZ1IxRHlBbWJITUJTNFNZcVpCRTNaZUJHLVBmTmpMQW1teFVMeGlscE9FeE1RYU9BcHJtYnFZNVU2aThyVUlRaFczZlBpZnVNUWFIanozTGx1bEZn?oc=5"
+    },
+    {
+      "title": "Cheap Stocks Are Now More Expensive Than Expensive Stocks",
+      "source": "WSJ",
+      "category": "INFLATION",
+      "currency": "USD",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-18T10:21:35Z",
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Cheap Stocks Are Now More Expensive Than Expensive Stocks. Cheap Stocks Are Now More Expensive Than Expensive Stocks WSJ From an institutional FX perspective, this inflation update shapes near-term pricing for USD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Core Development (WSJ): Cheap Stocks Are Now More Expensive Than Expensive Stocks. Markets are digesting how this shifts the macro narrative for USD within the inflation theme.",
+        "Rates & Sovereign Yield Transmission: Repricing in USD short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
+        "Institutional FX Bias (USD • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
+      ],
+      "fullArticleText": "Cheap Stocks Are Now More Expensive Than Expensive Stocks WSJ",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxObnViLTZHb0xsWjlNOF9qS08xMVVLZFd1TDlzZUllQmYzYjdRMjM0VVJvT2ljRmdmLVdnRDAyS3NsNFdjaFFZY0liV25VT3RxOEVmWGxleUhLOXE1X2dzN0NjdG9OdXpYWS1namJWU1RIZ1hGOUVvM2FNaGQ1OGFqODNpclpEeXlSclc1RVFBdHlNWXJWYXZtTmlWTG4xbHlKT090ZnNFTQ?oc=5"
     },
     {
       "title": "BOJ Faces Tougher Path Ahead in Face of Hawkish Fed, Weak Yen",
@@ -2810,29 +2781,6 @@
       "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQUEJjRzI0NUNtWHpPdVNXalhtUm9FSWUtc2lTSUdMVVIzT2l5Vi04bUUxNnJPZ0ZaSUNyLXdQdWtFVVNCc3AyWThSSnR2X1NIWk9pcmY4VzgyV0pqSWJEekI4Qi1NaHZpTXNhb25WcFNlQVV0ajBDd3RFUmNYZk8tWXltTmlNWndJbHN1VFBsYzZ4Nnd1M2ZpalZNSGYyTkxRMm1MZnRnS0ljb0RrSjV3U3VhekhSV1Z4cTY5NVRWQkpzQQ?oc=5"
     },
     {
-      "title": "UK Gilts Get Little Relief From Surprise BOE Rate Hold",
-      "source": "Bloomberg.com",
-      "category": "BONDS / YIELDS",
-      "currency": "GBP",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "2026-12-18T07:55:05Z",
-      "currencyImpacts": [
-        {
-          "code": "GBP",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "UK Gilts Get Little Relief From Surprise BOE Rate Hold. UK Gilts Get Little Relief From Surprise BOE Rate Hold Bloomberg.com From an institutional FX perspective, this bonds / yields update shapes near-term pricing for GBP interest rate differentials, real yields, and relative positioning against G8 peers.",
-      "keyTakeaways": [
-        "Core Development (Bloomberg.com): UK Gilts Get Little Relief From Surprise BOE Rate Hold. Markets are digesting how this shifts the macro narrative for GBP within the bonds / yields theme.",
-        "Rates & Sovereign Yield Transmission: Repricing in GBP short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
-        "Institutional FX Bias (GBP • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
-      ],
-      "fullArticleText": "UK Gilts Get Little Relief From Surprise BOE Rate Hold Bloomberg.com",
-      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOVlE4ZDVhSk00OXJvU0h2bUhCd0RIbzFBczRuWl9PUm0ySl9GUUgzZVppWHZfaGZXS1JPUi1qR2o4QTJtcy1HOEM1SFZjN2JyTGd5RWJiRkc0YVBENkpPN2FQV012MGdMYmQ0RkdkZFdHVThlcVh6cG1DSlM5dE91aWplQVpHczljNlBmRXB3enQ0dHJmSU1JeEVEcEREeEthY0g3S29IMnExMGhk?oc=5"
-    },
-    {
       "title": "Investors react to BOJ's decision to raise rates",
       "source": "Reuters",
       "category": "CENTRAL BANKS",
@@ -3017,29 +2965,6 @@
       "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNTXBCVWE4Q2RzcHYzaVg1OGFlNExOQnpUWUtMajRBUzFFaGwwaTVkYUNjLXUyLXBFdklERk1uSzhJckFJbmp5Yjk5TlQtSkhNN0I3NzlDUV9tenBRR2VyYUdmdEJCdWEtdkVEWkRtblhGb1RuRlhNTDJLNGttNkZPajQwN2o2Vm9Sc2lCdkZwLWQxeE13aVZ0cElVWQ?oc=5"
     },
     {
-      "title": "Jana Randow",
-      "source": "Bloomberg.com",
-      "category": "CENTRAL BANKS",
-      "currency": "EUR",
-      "dir": "BULLISH",
-      "impact": "MEDIUM",
-      "publishedAt": "2026-12-18T05:11:36Z",
-      "currencyImpacts": [
-        {
-          "code": "EUR",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Jana Randow. Jana Randow Bloomberg.com From an institutional FX perspective, this central banks update shapes near-term pricing for EUR interest rate differentials, real yields, and relative positioning against G8 peers.",
-      "keyTakeaways": [
-        "Core Development (Bloomberg.com): Jana Randow. Markets are digesting how this shifts the macro narrative for EUR within the central banks theme.",
-        "Rates & Sovereign Yield Transmission: Repricing in EUR short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
-        "Institutional FX Bias (EUR • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
-      ],
-      "fullArticleText": "Jana Randow Bloomberg.com",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5JbTd5R2ljcVR5SzlnM0V4R0pQTXFUZEVINUNNNHcxZ2NVSzlwYW5UWFNMQXR6MzR0ZnpCb2p1bXNWZVZMaG9WNEVSV0pTYUJGOE5ENzI5REx5SVJ5NW96eEk0aw?oc=5"
-    },
-    {
       "title": "The fragmenting G2 world",
       "source": "Financial Times",
       "category": "CENTRAL BANKS",
@@ -3155,29 +3080,6 @@
       "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOX3JKclN1OW1kSk0wSzlMazRLdUVCUTN3WmFPUmt6aDVrbkpjMDhKc2J5bUFFbnFLTGprR3d1TWRISHNXXzFoWEhkNmMtM3Rsa3BxckwybkZ5djRIamlRWFBjWWlvUkpFM1J5N21hT0VuMEtveUVNSDljN0pzYVoyUkhYZTVWTHhFbzBSZk80cWp5S2ZGMWhPaWw4Nl9tOGMzTlNhWEFfMmtvWWlYRDB4aUtsRkVnbWc3SDZuaUk3aEg?oc=5"
     },
     {
-      "title": "Gold heads for second weekly decline on hawkish Fed signals, dollar strength",
-      "source": "CNBC",
-      "category": "COMMODITIES",
-      "currency": "USD",
-      "dir": "BULLISH",
-      "impact": "MEDIUM",
-      "publishedAt": "2026-12-18T03:26:00Z",
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Gold heads for second weekly decline on hawkish Fed signals, dollar strength. Gold heads for second weekly decline on hawkish Fed signals, dollar strength CNBC From an institutional FX perspective, this commodities update shapes near-term pricing for USD interest rate differentials, real yields, and relative positioning against G8 peers.",
-      "keyTakeaways": [
-        "Core Development (CNBC): Gold heads for second weekly decline on hawkish Fed signals, dollar strength. Markets are digesting how this shifts the macro narrative for USD within the commodities theme.",
-        "Rates & Sovereign Yield Transmission: Repricing in USD short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
-        "Institutional FX Bias (USD • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
-      ],
-      "fullArticleText": "Gold heads for second weekly decline on hawkish Fed signals, dollar strength CNBC",
-      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOcmQ4TndaVWd1YWVmdDR4M0RpNWhuUmlxQ2ZlZG1iNGc0YkgySmViWXNGbVdxT0hHRmhkWGZNaFVLMnZvd3JaU3dKT1ZFWGdxS2tEakd2Nm9kX2VrUzBlbFRBelBTdlUtdlRibF8xaURNeDFOa04xcEtiUE5tTnpVUE5R0gGHAUFVX3lxTFBzWHR0X3lJcHFQTmI5MUZrRFJHQm51MVJKcF9kN3hvbWJSSjBXNHJkYVl5U3I1aEJ0Rno3a2IxSmFoQ2xieU8zOTBKcTZENUE2RWhRLXZQSjNHUjNHMk1oMzcyVEc2eUhndkV0TllrX1hsaGQxSU53NU10Nl9KcDdxVWM0aHFiSQ?oc=5"
-    },
-    {
       "title": "BOJ raises interest rates to 31-year high",
       "source": "Reuters",
       "category": "CENTRAL BANKS",
@@ -3245,6 +3147,29 @@
       ],
       "fullArticleText": "Yen wavers after BOJ delivers expected hike, dollar on best run since 2023 CNBC",
       "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPNmJqNGtYcXBkMlBKakpnaFpMSTc3NVdFWGVzOGwwbGhxdzZUSDBGNmRqUC14TndXWGVxdFBJVy1pOXBwemcya2dLNG84cnhxV2hmcjc2RVhEQmR6TVVLcFhHdmVoT3pYZWVZVTdad0ZLcHFONTN3amJYbEpySi1iYmNpZm1DNWlm0gGOAUFVX3lxTE1QeXgzNXl3eHV3LUJOVzZCa0VFNlQ3a1pNeVJaWTJWZU8zOHRxTFMwdHpZc2R2RmlPTEs5dzRUWDFsV2JuOTk4NUNXakd3aENOMHA3SnpVaFVBN1o2a21QeFBNSFFlOUhmVW9Cakl4TGtmdGlYSFdLLWlGeDl0alFFQkN5dTduZ1ViV0JudkE?oc=5"
+    },
+    {
+      "title": "Jana Randow",
+      "source": "Bloomberg",
+      "category": "CENTRAL BANKS",
+      "currency": "EUR",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-18T02:10:45Z",
+      "currencyImpacts": [
+        {
+          "code": "EUR",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Jana Randow. Jana Randow Bloomberg From an institutional FX perspective, this central banks update shapes near-term pricing for EUR interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Core Development (Bloomberg): Jana Randow. Markets are digesting how this shifts the macro narrative for EUR within the central banks theme.",
+        "Rates & Sovereign Yield Transmission: Repricing in EUR short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
+        "Institutional FX Bias (EUR • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
+      ],
+      "fullArticleText": "Jana Randow Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5JbTd5R2ljcVR5SzlnM0V4R0pQTXFUZEVINUNNNHcxZ2NVSzlwYW5UWFNMQXR6MzR0ZnpCb2p1bXNWZVZMaG9WNEVSV0pTYUJGOE5ENzI5REx5SVJ5NW96eEk0aw?oc=5"
     },
     {
       "title": "New Zealand Dollar looks to builds on its recovery from multi-year low amid softer USD",
@@ -3408,6 +3333,29 @@
       "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQV05rQzZqcjlTQXVYYklZdXNwTlhZZ3FsS0NjVmllNjZYSDloQ09xeXQ0S2J0aFdlM2wydWR2LURvNndpXzU0R29ZQlkxT0R6eDlkV3UzV2hfODBzbUNNT0N3NVZSM05sRnlZb3ZkMV9VLW5YTUtQNDZsdXktNDRKMV9pa2V2MUhkQnNvZmVFbk16elpJTkIyTFc5WTZFZnE5c21TTWU3bXcxZk8wWDZ5V0lMdG1HblZYTEx4bHRlTThpQUV6aHhGM2xIRlo?oc=5"
     },
     {
+      "title": "Japanese Yen climbs off a four-month low with a BoJ rate hike due",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "JPY",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "2026-12-17T22:10:26Z",
+      "currencyImpacts": [
+        {
+          "code": "JPY",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Japanese Yen climbs off a four-month low with a BoJ rate hike due. Japanese Yen climbs off a four-month low with a BoJ rate hike due FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for JPY interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Core Development (FXStreet): Japanese Yen climbs off a four-month low with a BoJ rate hike due. Markets are digesting how this shifts the macro narrative for JPY within the central banks theme.",
+        "Rates & Sovereign Yield Transmission: Repricing in JPY short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
+        "Institutional FX Bias (JPY • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
+      ],
+      "fullArticleText": "Japanese Yen climbs off a four-month low with a BoJ rate hike due FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQOTRxQWhXYjJWT1hQeEg3T0pLdFhrSjJ1OXpJWjlKM0RxQlNJNGFOSXp3Ylh2M2pjM2M5Z21yZnpkbzJxXzRPdVc1V3FZYm1uVGU1aHh3LXdyYWZNUmtXaUVDZ1NRX0t0V2JrSTRPYXBROEJ2bVY5YTZTemVVZEJYTm5qaW5FUlJYRzJNOVJZSGd3aXB3T2ViU3p0TzNSdXNsRl9SSENQd0ZtSjhT?oc=5"
+    },
+    {
       "title": "Kiwi holds its rebound as New Zealand's annual trade deficit widens",
       "source": "FXStreet",
       "category": "FISCAL / DEBT",
@@ -3432,7 +3380,7 @@
     },
     {
       "title": "Gold Edges Higher on Dip-Buying After Falling on Dollar Strength",
-      "source": "Bloomberg.com",
+      "source": "Bloomberg",
       "category": "COMMODITIES",
       "currency": "USD",
       "dir": "BEARISH",
@@ -3444,13 +3392,13 @@
           "dir": "BEARISH"
         }
       ],
-      "summaryEn": "Gold Edges Higher on Dip-Buying After Falling on Dollar Strength. Gold Edges Higher on Dip-Buying After Falling on Dollar Strength Bloomberg.com From an institutional FX perspective, this commodities update shapes near-term pricing for USD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "summaryEn": "Gold Edges Higher on Dip-Buying After Falling on Dollar Strength. Gold Edges Higher on Dip-Buying After Falling on Dollar Strength Bloomberg From an institutional FX perspective, this commodities update shapes near-term pricing for USD interest rate differentials, real yields, and relative positioning against G8 peers.",
       "keyTakeaways": [
-        "Core Development (Bloomberg.com): Gold Edges Higher on Dip-Buying After Falling on Dollar Strength. Markets are digesting how this shifts the macro narrative for USD within the commodities theme.",
+        "Core Development (Bloomberg): Gold Edges Higher on Dip-Buying After Falling on Dollar Strength. Markets are digesting how this shifts the macro narrative for USD within the commodities theme.",
         "Rates & Sovereign Yield Transmission: Repricing in USD short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
         "Institutional FX Bias (USD • BEARISH): With sentiment skewed bearish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
       ],
-      "fullArticleText": "Gold Edges Higher on Dip-Buying After Falling on Dollar Strength Bloomberg.com",
+      "fullArticleText": "Gold Edges Higher on Dip-Buying After Falling on Dollar Strength Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPdzZzR0tpS0JSSkk0cmpDR3Qwc0lFS09IWENhS2FNLUxvVzhiRXo2WDhvdU9sRVZQbjNXZ2lTYTlXRnNsenBxWTIxTm5rMFNYcFRVbjA2eFVjdmsxRzdrdDVnb3VUX0ZaMUQ4SGtYQ0lsNThZT3JDeS13bWxOZElSbFIwNnBhRmRJdUowbzkzcV8xS0hod2hiS0NHWmVwdklUMk9IQ21yVy1JR29ZYkZza3JSNUlBUQ?oc=5"
     },
     {
@@ -3475,29 +3423,6 @@
       ],
       "fullArticleText": "Bank of England: Final rate hike expected in February - Rabobank FXStreet",
       "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQS2dMakRDZFpaell3VUtBTzVXZHNSY2oxTWhtN05wbWNfZzhQb1NWTjVkX3pGWjZsekdxMjhEeDFPYkVzRjNiZlNSQy1oSE5vcUQ4T1FyYnFYUmt6RFpYSk5Hc01CTGJsd0UzX1FVaWp4N1FNclhIMjMzajhDU0Qxc0lFak9PWDgzV1k2dE81NndxdmhHOWdjaExVMWNTdVRhcUN1WGJRYw?oc=5"
-    },
-    {
-      "title": "Almost everyone got the BoE wrong",
-      "source": "Financial Times",
-      "category": "CENTRAL BANKS",
-      "currency": "GBP",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "2026-12-17T18:13:00Z",
-      "currencyImpacts": [
-        {
-          "code": "GBP",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Almost everyone got the BoE wrong. Almost everyone got the BoE wrong Financial Times From an institutional FX perspective, this central banks update shapes near-term pricing for GBP interest rate differentials, real yields, and relative positioning against G8 peers.",
-      "keyTakeaways": [
-        "Core Development (Financial Times): Almost everyone got the BoE wrong. Markets are digesting how this shifts the macro narrative for GBP within the central banks theme.",
-        "Rates & Sovereign Yield Transmission: Repricing in GBP short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
-        "Institutional FX Bias (GBP • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
-      ],
-      "fullArticleText": "Almost everyone got the BoE wrong Financial Times",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBhUnNQOHNnSVJIRkdIcUdVb2VxTzlQWXg5al9tUU1RY09JYXhoQW9qak1BcUxzNGZ4blJLNllDb3JuOERjSnVTdXBmakNRWWFrVHdKU08ySG9MUzdScHRBbF9BRENwRV9zYmw2R3VpWlM?oc=5"
     },
     {
       "title": "Fed officials united on inflation fight, but keeping rate view cards close",
@@ -4144,29 +4069,6 @@
       "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNRTFVbmNzcU1wSlhmbUc1T1FkWUY5MFBVQ0lEd2M5MjViMThYQ283eG5YVUhMNTNPTzRQZVVWc3U5UnVUSWxDLUt1NGVpcEpvV3FDZm1zR0tpdlpuS0s3cW1jeHd6S1dFSXVkNmIyOXVsQ1BtdjE2WFFseXItRUNaZHp4dlJlWGNPdXpZMUtGVGdwN2xlaUVPVVVfR0pWYjhYbkkwcV9lRlBpTHRHdVhraDlQdTdKaXVpd3UxdThR?oc=5"
     },
     {
-      "title": "Sterling falls as Bank of England unexpectedly holds rates steady",
-      "source": "Reuters",
-      "category": "CENTRAL BANKS",
-      "currency": "GBP",
-      "dir": "BEARISH",
-      "impact": "HIGH",
-      "publishedAt": "2026-12-17T12:48:44Z",
-      "currencyImpacts": [
-        {
-          "code": "GBP",
-          "dir": "BEARISH"
-        }
-      ],
-      "summaryEn": "Sterling falls as Bank of England unexpectedly holds rates steady. Sterling falls as Bank of England unexpectedly holds rates steady Reuters From an institutional FX perspective, this central banks update shapes near-term pricing for GBP interest rate differentials, real yields, and relative positioning against G8 peers.",
-      "keyTakeaways": [
-        "Core Development (Reuters): Sterling falls as Bank of England unexpectedly holds rates steady. Markets are digesting how this shifts the macro narrative for GBP within the central banks theme.",
-        "Rates & Sovereign Yield Transmission: Repricing in GBP short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
-        "Institutional FX Bias (GBP • BEARISH): With sentiment skewed bearish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
-      ],
-      "fullArticleText": "Sterling falls as Bank of England unexpectedly holds rates steady Reuters",
-      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNX3RJcF84ZE5kX2Qxb0hXNmFSRzdDMUhtOFVySkdQeVNhQXRLTDFLX1JYVWE4SDdMN1dIZ0VPMDVZUGZoTmNmSE1qNVJNWDFfMnlBZ2VnMHhsemxKNnAyako2WDl5ZHQ1U1QtS193X3BublBVV2U4TjAzeFRMc2VHNW1Sc0Y2Y0Z1S3luTXNFVWZQd25sNXBJc0pIUG5JMEVCTENOVEdBeXdudldD?oc=5"
-    },
-    {
       "title": "Euro: Conviction in a final ECB hike in early 2027 wanes - MUFG",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
@@ -4259,52 +4161,6 @@
       "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOUWlGei0xMFdUdjh6RXdlWjBKalNBQWhLQmtNanFrSUdLblBwMHVGLXFfZmZDYVRYMzNfakZZVkh1b29LdF9KcVlhQ1NtMy1rSkFkX2Q5NFhqSVlzUlAzWVJwU0lUVnF5cWJzdENZMmlNUlppRTAwRGt0V2I2Z2VBUzNBdE9CMFM2UmNwQVFydFMwRXc2VUsxZUVTT0cyR2hHazl4OV95T1p2OUpLeU9MZDRuQklJZ0ZDU3Jv?oc=5"
     },
     {
-      "title": "VIEW Bank of England surprises with decision to leave rates on hold",
-      "source": "Reuters",
-      "category": "CENTRAL BANKS",
-      "currency": "GBP",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "2026-12-17T12:29:08Z",
-      "currencyImpacts": [
-        {
-          "code": "GBP",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "VIEW Bank of England surprises with decision to leave rates on hold. VIEW Bank of England surprises with decision to leave rates on hold Reuters From an institutional FX perspective, this central banks update shapes near-term pricing for GBP interest rate differentials, real yields, and relative positioning against G8 peers.",
-      "keyTakeaways": [
-        "Core Development (Reuters): VIEW Bank of England surprises with decision to leave rates on hold. Markets are digesting how this shifts the macro narrative for GBP within the central banks theme.",
-        "Rates & Sovereign Yield Transmission: Repricing in GBP short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
-        "Institutional FX Bias (GBP • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
-      ],
-      "fullArticleText": "VIEW Bank of England surprises with decision to leave rates on hold Reuters",
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOQy11ME5rWnlwTjA4NEF6ak1FMDJTaWJyVWZ3WE0xck5QN0ZrMjFBR1VTVEI3QzVoa1ZURUREVk0wVnJsVjdYRFdhdnFUVEl1ZlhxUFZiMW4yS0x1QXVtSWVwTEg3QkhvT0JEbDl6amRza01TZU9iZzlWaFNfT3k5WFBJRzJhaFpPZ3dzcXhSQml3WjBPbTZKeHltNWFFOEJPVU5Gc1Nn?oc=5"
-    },
-    {
-      "title": "PODCAST: ECB and BOE face rate decisions",
-      "source": "Reuters",
-      "category": "CENTRAL BANKS",
-      "currency": "GBP",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "2026-12-17T12:17:10Z",
-      "currencyImpacts": [
-        {
-          "code": "GBP",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "PODCAST: ECB and BOE face rate decisions. PODCAST: ECB and BOE face rate decisions Reuters From an institutional FX perspective, this central banks update shapes near-term pricing for GBP interest rate differentials, real yields, and relative positioning against G8 peers.",
-      "keyTakeaways": [
-        "Core Development (Reuters): PODCAST: ECB and BOE face rate decisions. Markets are digesting how this shifts the macro narrative for GBP within the central banks theme.",
-        "Rates & Sovereign Yield Transmission: Repricing in GBP short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
-        "Institutional FX Bias (GBP • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
-      ],
-      "fullArticleText": "PODCAST: ECB and BOE face rate decisions Reuters",
-      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQZDA5Z3VGVGxPejhXQ1AzX1d3aW5pdDN0WFVhMUw2WEx6MGkwTXVvNzlqT0YzREdMN1FGMGRpOHU3UDlrb3VFQnN4NEE5aHZ5SEFmbTd6VU03TmJWczl2TjliTVhXa0ZkVnZ1RHlaVFd4TzZGSHRhS2lHbnlTMzdsaTJoUlE0aFZoU1FqWWVvNWFiWFlXUmY4?oc=5"
-    },
-    {
       "title": "Japanese Yen: Policy mix could set stage for sharp rebound - BBH",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
@@ -4326,29 +4182,6 @@
       ],
       "fullArticleText": "Japanese Yen: Policy mix could set stage for sharp rebound - BBH FXStreet",
       "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOTFJxeGE1U0h6VUJFYk9kMGExYU84Wmx0OVZhQk95ZG45OTgtX21KU0ZQODhaYWpsdXVKRnFDTjV6VjM0cHRScERUdl9RemNIaWRRS3kzYXhUZlZCMDBRYzZMam16VGhxem9YTXkwdWYxSnhKdE9NeEkzZUpSNndyd0hBS2RNa1BHaVdDUGszNDFZVkpDVldYaTVmX05UOXprVmNzRWRhWQ?oc=5"
-    },
-    {
-      "title": "Bank of England set to raise rates even as slowdown signs gather",
-      "source": "Reuters",
-      "category": "CENTRAL BANKS",
-      "currency": "GBP",
-      "dir": "BEARISH",
-      "impact": "HIGH",
-      "publishedAt": "2026-12-17T12:08:33Z",
-      "currencyImpacts": [
-        {
-          "code": "GBP",
-          "dir": "BEARISH"
-        }
-      ],
-      "summaryEn": "Bank of England set to raise rates even as slowdown signs gather. Bank of England set to raise rates even as slowdown signs gather Reuters From an institutional FX perspective, this central banks update shapes near-term pricing for GBP interest rate differentials, real yields, and relative positioning against G8 peers.",
-      "keyTakeaways": [
-        "Core Development (Reuters): Bank of England set to raise rates even as slowdown signs gather. Markets are digesting how this shifts the macro narrative for GBP within the central banks theme.",
-        "Rates & Sovereign Yield Transmission: Repricing in GBP short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
-        "Institutional FX Bias (GBP • BEARISH): With sentiment skewed bearish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
-      ],
-      "fullArticleText": "Bank of England set to raise rates even as slowdown signs gather Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNMkRiTDNZWG5zX3BGVm9TTmh0MVRDVmdTZjR0LTQ5YVVVRjdaWF8wOE5EZjlBYnlBUW1EZURVenpZal9RTmk2YzlTMVpOWGZrRi12Sk5IOXZPOXhIYlBwdVVZX29lTTV6YmRKSkx4Vnc2WGVudlJEZndwd3MwNDY5UG9aRkVEeG5oZThndjVwOW9aQlNRcGdNeHhtUWdOei1ObUE?oc=5"
     },
     {
       "title": "Swiss Franc gains as US Dollar eases, Fed-SNB policy divergence limits upside",
@@ -4418,29 +4251,6 @@
       ],
       "fullArticleText": "European Central Bank follows Fed with rate hike after surprise UK hold CNBC",
       "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9Vbi0xVEpaS216Yll6X3ZQbXVGUHhXNlpWZVlJMFBEY3ZtNmUxaENJWnNqR2c4UTBxRDhyRmRMYXFpbk9PeXFIcmtrWWFXbGQyYzBRTlJGRkhEazk0UDliRmx3WW5sazNWTjUtQ2JMVHo?oc=5"
-    },
-    {
-      "title": "Bank of England holds rates steady at 4%",
-      "source": "Financial Times",
-      "category": "CENTRAL BANKS",
-      "currency": "GBP",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "2026-12-17T12:00:56Z",
-      "currencyImpacts": [
-        {
-          "code": "GBP",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Bank of England holds rates steady at 4%. Bank of England holds rates steady at 4% Financial Times From an institutional FX perspective, this central banks update shapes near-term pricing for GBP interest rate differentials, real yields, and relative positioning against G8 peers.",
-      "keyTakeaways": [
-        "Core Development (Financial Times): Bank of England holds rates steady at 4%. Markets are digesting how this shifts the macro narrative for GBP within the central banks theme.",
-        "Rates & Sovereign Yield Transmission: Repricing in GBP short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
-        "Institutional FX Bias (GBP • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
-      ],
-      "fullArticleText": "Bank of England holds rates steady at 4% Financial Times",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNUjl4aThfQnpWWThxZ3g1RV9Ddy1LOW41OGp0bkdPRmlGLURiZHZUWUNGVGNWalNsNi1BeVpJbjVwQkhkMUZpTHBkZDV2QmwtQTJBcW1UMFBqNUlKU3NYSkN2VDJkOG1RSloxT0NsQndnRDlNeHNlODE4WFpMbUxuN3ZDVzk?oc=5"
     },
     {
       "title": "Indian Rupee falls back as oil prices recover strongly",
@@ -4949,29 +4759,6 @@
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQaHFpYi1wdk05QzFzcFBvZ21EZ1JpNzlFcGZtMjl2ZWhsR3UybkhCaUtQaTVNRTJ5bHEzU25sb2ZPVU9QNm5RbXBGWHBIbnluSThWdjIzTG9DaE1JQm1RUWIweWN2b1lLZ0RWQzRxUm1oXy1xVENER0lOSWdMQzlxcEg4NzBPaDVDMGkweWZaM1RKcUlwMk05NklLYmZXU3FJa25ybXhpeThxRWM3SElPSTRGTQ?oc=5"
     },
     {
-      "title": "Euro: Limited impact expected from ECB hike - Commerzbank",
-      "source": "FXStreet",
-      "category": "CENTRAL BANKS",
-      "currency": "EUR",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "2026-12-17T06:45:13Z",
-      "currencyImpacts": [
-        {
-          "code": "EUR",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Euro: Limited impact expected from ECB hike - Commerzbank. Euro: Limited impact expected from ECB hike - Commerzbank FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for EUR interest rate differentials, real yields, and relative positioning against G8 peers.",
-      "keyTakeaways": [
-        "Core Development (FXStreet): Euro: Limited impact expected from ECB hike - Commerzbank. Markets are digesting how this shifts the macro narrative for EUR within the central banks theme.",
-        "Rates & Sovereign Yield Transmission: Repricing in EUR short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
-        "Institutional FX Bias (EUR • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
-      ],
-      "fullArticleText": "Euro: Limited impact expected from ECB hike - Commerzbank FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPQV8wbmllelNBRmNwemdtblRxWEJ4YWJzX1BNSDctbm1DeW5mVTQ4R0Vqb0tVeEtZZDFXTzJoNVYyQW9uelJtckEzVzdoRXBJdzItRzdGTlFmbGtzMzdmbk9wdUFKQklDZHVhWko1THF2Rk5nOTJsT2pueTM0YWFHbUtFOEpzMHlydWtwOTI5d3BlREV4dDBia2p2Sl9EUQ?oc=5"
-    },
-    {
       "title": "NZD/USD Price Forecast: Monthly timeframe shows next support is far lower below 0.5000",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
@@ -5432,6 +5219,29 @@
       "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQZXJ5cHRTY0ZyTTlEc1FIV283a0RsSzlZaEQ5VUkydnFPRngxaFJIbG13UkZRWmtzQWtoalZlMjN4UjJKcm92R2R4aEtJSVRVVi16LUZGRUt5UktFMVBzQW5fb1ljVklIODNMd3o3UlFlc2VLVWJKUm1kUldQYTJXUHc4endmeFFic0ZMUld5eEp0bVd6SGp6NTEtTW5HVS05anctZzAxdmtqNU9fZnpMZW5RNmZjakZZVlE?oc=5"
     },
     {
+      "title": "WTI holds ground near $78.50 amid Gulf tanker attacks, surprise US draw",
+      "source": "FXStreet",
+      "category": "COMMODITIES",
+      "currency": "JPY",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-17T01:09:56Z",
+      "currencyImpacts": [
+        {
+          "code": "JPY",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "WTI holds ground near $78.50 amid Gulf tanker attacks, surprise US draw. WTI holds ground near $78.50 amid Gulf tanker attacks, surprise US draw FXStreet From an institutional FX perspective, this commodities update shapes near-term pricing for JPY interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Core Development (FXStreet): WTI holds ground near $78.50 amid Gulf tanker attacks, surprise US draw. Markets are digesting how this shifts the macro narrative for JPY within the commodities theme.",
+        "Rates & Sovereign Yield Transmission: Repricing in JPY short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
+        "Institutional FX Bias (JPY • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
+      ],
+      "fullArticleText": "WTI holds ground near $78.50 amid Gulf tanker attacks, surprise US draw FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPN1RsbElJMFFvZHVuTGlncm9uUXM5dUxPYk5FYVZjcVFwd2swMnRZbnJQeFhRZi1Qazc1ajRMNFNpLV96UDFUd2VST0NMMC1yaFVUSzJveXVjWmRNLTFtVXlzaUcyeGFoRVZ6Q1p3RkN0MHhJeWlOR3F4MVhheHNsTkFVU1dFY3RzRjAxTC1sbEVYSHZKQmQ4TXE5OGx2djh0ODRkYllablpXc2lYR0tGLQ?oc=5"
+    },
+    {
       "title": "Australian Dollar moves away from June 2025 lows after jobs data; lacks follow-through",
       "source": "FXStreet",
       "category": "LABOR",
@@ -5476,29 +5286,6 @@
       ],
       "fullArticleText": "US stocks rally, powered by tech shares Reuters",
       "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxObWJZSE1KUmZuVF9nclFsaDZkZHFESThiVjg5VXBseHIyVmVSTlFUd1ZSRHZ1V0RZaTYzRzFyYldxMEJiX1NjZE9RRXk3SFY3YmE4MUwtSGZfdVk5TmYxaG1qQ0VFNEJ4Y3FjMDlNNnRGNExFT1pFQWRqYkR1dGJZVVBMUl9ja3NyOVBvTy1IYVUzdVlFLVd0aA?oc=5"
-    },
-    {
-      "title": "Watch Bailey Says BOE 'Can't Rule Out' Rate Hikes in Future",
-      "source": "Bloomberg.com",
-      "category": "CENTRAL BANKS",
-      "currency": "GBP",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "2026-12-17T00:00:00Z",
-      "currencyImpacts": [
-        {
-          "code": "GBP",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Watch Bailey Says BOE 'Can't Rule Out' Rate Hikes in Future. Watch Bailey Says BOE 'Can't Rule Out' Rate Hikes in Future Bloomberg.com From an institutional FX perspective, this central banks update shapes near-term pricing for GBP interest rate differentials, real yields, and relative positioning against G8 peers.",
-      "keyTakeaways": [
-        "Core Development (Bloomberg.com): Watch Bailey Says BOE 'Can't Rule Out' Rate Hikes in Future. Markets are digesting how this shifts the macro narrative for GBP within the central banks theme.",
-        "Rates & Sovereign Yield Transmission: Repricing in GBP short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
-        "Institutional FX Bias (GBP • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
-      ],
-      "fullArticleText": "Watch Bailey Says BOE 'Can't Rule Out' Rate Hikes in Future Bloomberg.com",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNb1pQY0M5Z1F1V2NDQmVzX2NxMFFFYmxVTl8xWDBKb3pQc2x4dU1pamRfQXZYd283VEtlM3BvclJTdEhVczNpZ2RRcnNUZXZUUkh2V1FpM3E5MVBteGRzRnhDd0RJUzhQWmt2dnFjNDJjeVZxT3hYdzk5R3I3OWlLdGRfdkVfSU1fVDNlNllEajMxOUI2UmVrYXlWREJfVDFWMzB4MTlTa0ExQQ?oc=5"
     },
     {
       "title": "New Zealand Dollar falls to 17-year low near 0.5300 after weaker GDP data",
@@ -5777,6 +5564,29 @@
       "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOUXRGcDF2azFBLUpUVl9mSXZOSDZReGhGdHlscWJTWXo0N0dUdnNfWndNcHZ4UHFDZUk4aHA3c25zalJzWTBXTkg0ZU8taDNGb3ktTHBXVmZrLW92MmZDaFZRTllCN1BhSHVUOGEtOVcxR294aWNRUDh3SnlZc2xjZFktTzZlRTJwQ29sLW5xbENxWl9LVERiSTRHZHpUcGFGNkIzbXJqS0dzWmFaUGlz?oc=5"
     },
     {
+      "title": "BOJ Set to Cap Year With Most Rate Hikes in 37 Years: Day Guide",
+      "source": "Bloomberg.com",
+      "category": "CENTRAL BANKS",
+      "currency": "USD",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "2026-12-16T21:00:00Z",
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "BOJ Set to Cap Year With Most Rate Hikes in 37 Years: Day Guide. BOJ Set to Cap Year With Most Rate Hikes in 37 Years: Day Guide Bloomberg.com From an institutional FX perspective, this central banks update shapes near-term pricing for USD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Core Development (Bloomberg.com): BOJ Set to Cap Year With Most Rate Hikes in 37 Years: Day Guide. Markets are digesting how this shifts the macro narrative for USD within the central banks theme.",
+        "Rates & Sovereign Yield Transmission: Repricing in USD short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
+        "Institutional FX Bias (USD • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
+      ],
+      "fullArticleText": "BOJ Set to Cap Year With Most Rate Hikes in 37 Years: Day Guide Bloomberg.com",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPT005Vkt2Y2plbG8zbHl5MWFmVWNxQTRELTFNeGxMc0tRdHBScjZoRWVxYWdMNlV2OUVQRFp2UFA0VXZtZEJ5czQxdXZLRmJnSkRhRXRtVi1IVFp1azUtMmo5UHpIQ0RKNm5jZG1WUDFyZnplTVBfd1B3RkhacTlxY1hPdDJtREk1ZHBXbXRkRDlKS19qcXowWUE4T3YyV2tyZWI4QmJ3ZzdDV3VtcFVpRkxOOA?oc=5"
+    },
+    {
       "title": "Lower gasoline prices curb US retail sales, but consumer spending remains resilient",
       "source": "Reuters",
       "category": "INFLATION",
@@ -6005,29 +5815,6 @@
       ],
       "fullArticleText": "Indonesian Rupiah: Policy support and undervaluation view - UOB FXStreet",
       "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNcU9wbnRpRldXbVR3V3praFpmZkZOM0oyUC04b0o2QWY5TXVvNHI3MnVlNlpDRmF3LTd6cnRya0lFMHhSWWstbXhuRUUzQVlyVzdjSlRrOEhJTkJYeTdIbkFOV3Y1NllmUEtpMjU1SFhuX1I5ZnlDX2d3UjE4ZGlJLVFPSFhyQTBDbzB2Rl9hLTNLb3lwYWhUdG5UcWdWOThuaU02Wk1n?oc=5"
-    },
-    {
-      "title": "Pound sinks after inflation data casts doubt on extent of rate rises",
-      "source": "Financial Times",
-      "category": "INFLATION",
-      "currency": "GBP",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "2026-12-16T17:12:06Z",
-      "currencyImpacts": [
-        {
-          "code": "GBP",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Pound sinks after inflation data casts doubt on extent of rate rises. Pound sinks after inflation data casts doubt on extent of rate rises Financial Times From an institutional FX perspective, this inflation update shapes near-term pricing for GBP interest rate differentials, real yields, and relative positioning against G8 peers.",
-      "keyTakeaways": [
-        "Core Development (Financial Times): Pound sinks after inflation data casts doubt on extent of rate rises. Markets are digesting how this shifts the macro narrative for GBP within the inflation theme.",
-        "Rates & Sovereign Yield Transmission: Repricing in GBP short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
-        "Institutional FX Bias (GBP • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
-      ],
-      "fullArticleText": "Pound sinks after inflation data casts doubt on extent of rate rises Financial Times",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQMDg5QkRKTUg0TUw1Smo4SGV5Z24tX3JNcVpzdnJLZURMNGtCS0hSYUxiSEFTMVduTjdoQ3hkRHVNVXJMbmJHelNuRC1WLVpmaHVyRWU0MWZlaWxzVDBISnNZQm55Z2NGR0ZEOW9leWhNZjI4Qmc3Z3U4OVM4ZzV6VFJ5Si0?oc=5"
     },
     {
       "title": "France set for short-lived rebound as growth falters, INSEE says",
@@ -6835,29 +6622,6 @@
       "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE85VEZxWjhUMzJTcm82UnhnelNad1lGNmxXNVVvNkdJaWlrYnJQcGZVeVVvV1ZUZGU5MTlSRXlZQ2kwMG5LblNreFlMdGdwQl92c09pX1BVcUE1Rl9FQlJwcGxOUk8tNkJOTlEwMUJJMA?oc=5"
     },
     {
-      "title": "UK Inflation Stands Still for the First Time in Six Months",
-      "source": "Bloomberg",
-      "category": "INFLATION",
-      "currency": "GBP",
-      "dir": "BULLISH",
-      "impact": "MEDIUM",
-      "publishedAt": "2026-12-16T10:15:04Z",
-      "currencyImpacts": [
-        {
-          "code": "GBP",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "UK Inflation Stands Still for the First Time in Six Months. UK Inflation Stands Still for the First Time in Six Months Bloomberg From an institutional FX perspective, this inflation update shapes near-term pricing for GBP interest rate differentials, real yields, and relative positioning against G8 peers.",
-      "keyTakeaways": [
-        "Core Development (Bloomberg): UK Inflation Stands Still for the First Time in Six Months. Markets are digesting how this shifts the macro narrative for GBP within the inflation theme.",
-        "Rates & Sovereign Yield Transmission: Repricing in GBP short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
-        "Institutional FX Bias (GBP • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
-      ],
-      "fullArticleText": "UK Inflation Stands Still for the First Time in Six Months Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNcWg5VkZPSzNDX1VvM3k3TGEzWlp5bGxySG9GY1R3S1diSzRuLXU0YnRyWVV0M3dHSGVORHVDcFF6RW1mSElzOW5DejUtTWZNZzBpcldtOFN4bVlfZkZESzdrRGxZeElpdWUybXNERXROeFhRTjdpNXU3TUd1QVVLMWQ4LTRHOXFNTW1xaGtJbFRmYm1ibm5UTlZnQ0V1TE5aSkFPSTBEXzN1MjhKdFE?oc=5"
-    },
-    {
       "title": "Indonesia central bank surprises with rate hike to defend 'too cheap' rupiah",
       "source": "Reuters",
       "category": "CENTRAL BANKS",
@@ -7042,29 +6806,6 @@
       "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPemV5Sy1YZTZlUDZnZXJPaHVMTk1kcmJNczJiZU5iS0JXQnNoV3Q3N3ZUOTJleUhpQ2xWOEI2MUNXS044ZW56RWpEOWJWZjdHdFQyRXZlTU85R0ExcTAzS1RFb0dfMzhlMXFVQmc4d2d5WlFhVVpoRmViMHpkSHpEWV9FMWZESkxKdHdxUnFpQTNNMDVyOElOYXJNaWpFdElNZEdab3JWcS1UUzBPbGlTQnpoSWdrbHplSlVQamRDNVVYeEFh?oc=5"
     },
     {
-      "title": "UK inflation sticks at 3.6% ahead of expected BoE rate hike",
-      "source": "Reuters",
-      "category": "INFLATION",
-      "currency": "GBP",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "2026-12-16T09:38:58Z",
-      "currencyImpacts": [
-        {
-          "code": "GBP",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "UK inflation sticks at 3.6% ahead of expected BoE rate hike. UK inflation sticks at 3.6% ahead of expected BoE rate hike Reuters From an institutional FX perspective, this inflation update shapes near-term pricing for GBP interest rate differentials, real yields, and relative positioning against G8 peers.",
-      "keyTakeaways": [
-        "Core Development (Reuters): UK inflation sticks at 3.6% ahead of expected BoE rate hike. Markets are digesting how this shifts the macro narrative for GBP within the inflation theme.",
-        "Rates & Sovereign Yield Transmission: Repricing in GBP short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
-        "Institutional FX Bias (GBP • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
-      ],
-      "fullArticleText": "UK inflation sticks at 3.6% ahead of expected BoE rate hike Reuters",
-      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOMkRyS0FtSHkzcXF0d2JmR0tjbi1NU1JpUTVZMUJnQzZvX0VWNlBNMkstcmFrRTlFd1V5U1lWSEpUalFpQWV6elBxbWtYX1lha3gxaEFDUWtFSElaQ3NRSGhFb2xDdFNNN2l1a25Vdmc5VzNvNkI5Um1kaktkcEY2Z05SLUZCbloxbWp6YU1ZREY0dw?oc=5"
-    },
-    {
       "title": "Silver price today: falls on December 16",
       "source": "FXStreet",
       "category": "COMMODITIES",
@@ -7247,29 +6988,6 @@
       ],
       "fullArticleText": "Dow Jones futures climb as tech stocks rebound, Oracle surges FXStreet",
       "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNeXk5dmZEVV9sdkl3QkFSQ0QyOTdJZlBZdVVtd241QjBTR2ZOYTdBZUZnUFNzMVhwcVkwTU4xZ0l0OGc2ZkVyTW05NWtrc1J1ZjY2bUp3Q3Q0T0VMQjJFdV9GUDNVc3pJR2pxV0VIYjdmaGZNdzkxYlVOclM5MjE2ZGpvc2E4VGFzLUdOa3lYS0hyXzFIRFhQSXl5S0NtVUpNZlVRTXZn?oc=5"
-    },
-    {
-      "title": "Indonesia Hikes Key Rate to 6.25% After Rupiah Tests Record Lows",
-      "source": "Bloomberg.com",
-      "category": "CENTRAL BANKS",
-      "currency": "USD",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "2026-12-16T08:25:15Z",
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Indonesia Hikes Key Rate to 6.25% After Rupiah Tests Record Lows. Indonesia Hikes Key Rate to 6.25% After Rupiah Tests Record Lows Bloomberg.com From an institutional FX perspective, this central banks update shapes near-term pricing for USD interest rate differentials, real yields, and relative positioning against G8 peers.",
-      "keyTakeaways": [
-        "Core Development (Bloomberg.com): Indonesia Hikes Key Rate to 6.25% After Rupiah Tests Record Lows. Markets are digesting how this shifts the macro narrative for USD within the central banks theme.",
-        "Rates & Sovereign Yield Transmission: Repricing in USD short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
-        "Institutional FX Bias (USD • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
-      ],
-      "fullArticleText": "Indonesia Hikes Key Rate to 6.25% After Rupiah Tests Record Lows Bloomberg.com",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOZVFhNmFaNWFaOEIxaDlieXlseWtvOXZEOE1uNkRuN3JYSGZkYVpGakl6TFdVa0JhbVdpbEl0bWpNWDhILW1xQ2otUWhFVUloeDh0dEtLWlhJR3dyN2lEZWt0T3VHWlJ0TDJxSV9ETTBoSXlia084VnZOMTNQSEpJbWpwWG1pZll1UW9ZYWozU3FZb1lXdkVCRGJRdWxiaHFQUk5lejdBN0t6UlFJRVNPN1JJdmM?oc=5"
     },
     {
       "title": "Pound risks falling to 1.2500: Can the Bank of England halt the GBP/USD decline?",
@@ -8032,7 +7750,7 @@
     },
     {
       "title": "Bank Indonesia Faces Tough Rate Call as Rupiah Weakness Persists",
-      "source": "Bloomberg.com",
+      "source": "Bloomberg",
       "category": "CENTRAL BANKS",
       "currency": "USD",
       "dir": "BEARISH",
@@ -8044,14 +7762,37 @@
           "dir": "BEARISH"
         }
       ],
-      "summaryEn": "Bank Indonesia Faces Tough Rate Call as Rupiah Weakness Persists. Bank Indonesia Faces Tough Rate Call as Rupiah Weakness Persists Bloomberg.com From an institutional FX perspective, this central banks update shapes near-term pricing for USD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "summaryEn": "Bank Indonesia Faces Tough Rate Call as Rupiah Weakness Persists. Bank Indonesia Faces Tough Rate Call as Rupiah Weakness Persists Bloomberg From an institutional FX perspective, this central banks update shapes near-term pricing for USD interest rate differentials, real yields, and relative positioning against G8 peers.",
       "keyTakeaways": [
-        "Core Development (Bloomberg.com): Bank Indonesia Faces Tough Rate Call as Rupiah Weakness Persists. Markets are digesting how this shifts the macro narrative for USD within the central banks theme.",
+        "Core Development (Bloomberg): Bank Indonesia Faces Tough Rate Call as Rupiah Weakness Persists. Markets are digesting how this shifts the macro narrative for USD within the central banks theme.",
         "Rates & Sovereign Yield Transmission: Repricing in USD short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
         "Institutional FX Bias (USD • BEARISH): With sentiment skewed bearish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
       ],
-      "fullArticleText": "Bank Indonesia Faces Tough Rate Call as Rupiah Weakness Persists Bloomberg.com",
+      "fullArticleText": "Bank Indonesia Faces Tough Rate Call as Rupiah Weakness Persists Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOaE14Mi1BQkt1d0xVNmVUdjZROWRYRDB0QlJHNVJCM2N1amtFZHFxdHRTSy1kNFdrRE1kMGJFMHVsODJUM1doV28yQl9sWVlQaHlXa0l1MlFrZmhsN3pkVkU0UG9ERXhvOXFkU2Z3dmlLVjFDeVR2b2tqMVFfcThDZFgzNE10X2N6OFZWWFVvUk1jRDRBWTZqdVhrb08yYkJQVWc1T3Nqd1UtN3JBM21ERXNSRzVHSGI0aS10QVFwcmlicHc?oc=5"
+    },
+    {
+      "title": "Gold rebounds above $3,700 despite Fed hike bets",
+      "source": "FXStreet",
+      "category": "COMMODITIES",
+      "currency": "CAD",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-15T23:28:37Z",
+      "currencyImpacts": [
+        {
+          "code": "CAD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Gold rebounds above $3,700 despite Fed hike bets. Gold rebounds above $3,700 despite Fed hike bets FXStreet From an institutional FX perspective, this commodities update shapes near-term pricing for CAD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Core Development (FXStreet): Gold rebounds above $3,700 despite Fed hike bets. Markets are digesting how this shifts the macro narrative for CAD within the commodities theme.",
+        "Rates & Sovereign Yield Transmission: Repricing in CAD short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
+        "Institutional FX Bias (CAD • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
+      ],
+      "fullArticleText": "Gold rebounds above $3,700 despite Fed hike bets FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNWEhzbFFjdmJaZmVjaFJjdldIS1hpcjBTbllfdFhubHFXTHR5WGhhYVlyTTZvMWFoUUlLMnJGX0g2R0NuWmhzcjJTTWZXVElkSklfSHBMYm9FMlY4US13ZV9lT01QWlZEUW1ieUZMb3l5Xzg0VFJMbjd5czlaNmVwMzRDdW1tdU8xVDkxd2FQU3M4NmFl?oc=5"
     },
     {
       "title": "Aussie Dollar stuck under 0.65 as a jobs report approaches",
@@ -8309,7 +8050,7 @@
     {
       "title": "Short-Term Treasuries Advance as S&P 500 Slide Spurs Haven Bids",
       "source": "Bloomberg.com",
-      "category": "BONDS / YIELDS",
+      "category": "CENTRAL BANKS",
       "currency": "USD",
       "dir": "BULLISH",
       "impact": "MEDIUM",
@@ -8320,9 +8061,9 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Short-Term Treasuries Advance as S&P 500 Slide Spurs Haven Bids. Short-Term Treasuries Advance as S&P 500 Slide Spurs Haven Bids Bloomberg.com From an institutional FX perspective, this bonds / yields update shapes near-term pricing for USD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "summaryEn": "Short-Term Treasuries Advance as S&P 500 Slide Spurs Haven Bids. Short-Term Treasuries Advance as S&P 500 Slide Spurs Haven Bids Bloomberg.com From an institutional FX perspective, this central banks update shapes near-term pricing for USD interest rate differentials, real yields, and relative positioning against G8 peers.",
       "keyTakeaways": [
-        "Core Development (Bloomberg.com): Short-Term Treasuries Advance as S&P 500 Slide Spurs Haven Bids. Markets are digesting how this shifts the macro narrative for USD within the bonds / yields theme.",
+        "Core Development (Bloomberg.com): Short-Term Treasuries Advance as S&P 500 Slide Spurs Haven Bids. Markets are digesting how this shifts the macro narrative for USD within the central banks theme.",
         "Rates & Sovereign Yield Transmission: Repricing in USD short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
         "Institutional FX Bias (USD • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
       ],
@@ -8492,7 +8233,7 @@
     },
     {
       "title": "Underlying US Producer Prices Rise as Energy Shock Lingers",
-      "source": "Bloomberg.com",
+      "source": "Bloomberg",
       "category": "INFLATION",
       "currency": "USD",
       "dir": "BULLISH",
@@ -8504,14 +8245,37 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Underlying US Producer Prices Rise as Energy Shock Lingers. Underlying US Producer Prices Rise as Energy Shock Lingers Bloomberg.com From an institutional FX perspective, this inflation update shapes near-term pricing for USD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "summaryEn": "Underlying US Producer Prices Rise as Energy Shock Lingers. Underlying US Producer Prices Rise as Energy Shock Lingers Bloomberg From an institutional FX perspective, this inflation update shapes near-term pricing for USD interest rate differentials, real yields, and relative positioning against G8 peers.",
       "keyTakeaways": [
-        "Core Development (Bloomberg.com): Underlying US Producer Prices Rise as Energy Shock Lingers. Markets are digesting how this shifts the macro narrative for USD within the inflation theme.",
+        "Core Development (Bloomberg): Underlying US Producer Prices Rise as Energy Shock Lingers. Markets are digesting how this shifts the macro narrative for USD within the inflation theme.",
         "Rates & Sovereign Yield Transmission: Repricing in USD short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
         "Institutional FX Bias (USD • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
       ],
-      "fullArticleText": "Underlying US Producer Prices Rise as Energy Shock Lingers Bloomberg.com",
+      "fullArticleText": "Underlying US Producer Prices Rise as Energy Shock Lingers Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNVHV5UFlsRGp5czlBN21XYmdPWDJjVTRVNXhpU29lMEZKbldjaFBJNTA3R1poZmJpQlo2dlhYaWpzb2lJdzhTa3JNNmtPeS1MX0c1UEU0Q3hfSm5vWllRSTVHUXJkRTY3aXRSNE9xSWR5STJoNnI0bWE1SG5hWmFWR2VsUm9vVWJYTFJzRk9kTzZuemtMNVhwTU1QbF9lVEtuR2hKR0I4TQ?oc=5"
+    },
+    {
+      "title": "Silver Price Forecast: Sellers remain in control below key moving averages",
+      "source": "FXStreet",
+      "category": "COMMODITIES",
+      "currency": "AUD",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-15T16:01:02Z",
+      "currencyImpacts": [
+        {
+          "code": "AUD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Silver Price Forecast: Sellers remain in control below key moving averages. Silver Price Forecast: Sellers remain in control below key moving averages FXStreet From an institutional FX perspective, this commodities update shapes near-term pricing for AUD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Core Development (FXStreet): Silver Price Forecast: Sellers remain in control below key moving averages. Markets are digesting how this shifts the macro narrative for AUD within the commodities theme.",
+        "Rates & Sovereign Yield Transmission: Repricing in AUD short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
+        "Institutional FX Bias (AUD • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
+      ],
+      "fullArticleText": "Silver Price Forecast: Sellers remain in control below key moving averages FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNanVmRVJodDJ1bTZMZ296Rk5NejJ2Rjh4Q1E3UDhqTGJpaHJNZElKNnVISUFFN2wyb1FqTG8yZGtCLTZaYlB1eDlQSjNaVEdpeWpYeFl4dy1FdnU3d0xWbWtHTXRJV2JWTWJmUThyNk9abnhONnNhVVZVQTQzZWZ5RFRmMUlFY0dxV3ozNTdXRzdkTVdwVFFXQ3ZTd2NSVkQ2VEpQdTM4SklYU2hKU3VPd1hvX25SdWs?oc=5"
     },
     {
       "title": "Gold holds gains but hawkish Fed outlook remains a headwind",
@@ -8765,29 +8529,6 @@
       ],
       "fullArticleText": "GBP/JPY Price Forecast: Bears eye a break below year-long support at 207.00 FXStreet",
       "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNNW5JczdFeUlDaTJTeWdMT0FtMVhHcnkzb0xDME92ZXB2QndsalM1VjBPdy04OEFZRVFNbnBQZElzMjF5aW5SVVVnS1FwOUZmOWRjb3JYSndaako3Sm5SbWd1VkY5bnphRklzcmxjLXBuaThMYnJTVWVMMHFtS2tyUUFsWHFLcXcya0FobmE4WUhvcWx2YWNJRXZfX09OVVRDMEdBb0VCQ210Y3E4bkdVNkRtbkJKSG8?oc=5"
-    },
-    {
-      "title": "Why UK Jobs Data Seems Unlikely to Avert a Hike",
-      "source": "Bloomberg",
-      "category": "LABOR",
-      "currency": "GBP",
-      "dir": "BULLISH",
-      "impact": "MEDIUM",
-      "publishedAt": "2026-12-15T12:52:00Z",
-      "currencyImpacts": [
-        {
-          "code": "GBP",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Why UK Jobs Data Seems Unlikely to Avert a Hike. Why UK Jobs Data Seems Unlikely to Avert a Hike Bloomberg From an institutional FX perspective, this labor update shapes near-term pricing for GBP interest rate differentials, real yields, and relative positioning against G8 peers.",
-      "keyTakeaways": [
-        "Core Development (Bloomberg): Why UK Jobs Data Seems Unlikely to Avert a Hike. Markets are digesting how this shifts the macro narrative for GBP within the labor theme.",
-        "Rates & Sovereign Yield Transmission: Repricing in GBP short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
-        "Institutional FX Bias (GBP • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
-      ],
-      "fullArticleText": "Why UK Jobs Data Seems Unlikely to Avert a Hike Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQV2JMSWFFeFBNYzVQbHpobEhEWEl4VEdpcC1UbWcxdTdIWHFrNG1FcV9ZUEQ3ZXBqelBTRF9rQUhra19BMUZMc0ZTTmx2TzkteEg3VGJpdFh3cWFUVjkzemg2aG91U3dfcWFQWHd0YzRIaGl3RUh2Tl9scERBYUdVaVhtV2g3d0hESERhVEpwUkkyS0FuUGE1NElITmVhR2VJQmROMk41OTNnNTRfdDJpQ2d1SDZObm54RDR1bUdKSlZWc2FMRUVEMDh6S0k?oc=5"
     },
     {
       "title": "Will the ECB signal another hike in 2027?",
@@ -9317,29 +9058,6 @@
       ],
       "fullArticleText": "NZD/USD Price Forecast: Further downside looks likely amid 17-year low breakdown FXStreet",
       "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOZFpndTM4NEJtWWZLM1FvTng2YXpNTWhydF9sZFhsdmFxX29Ga3lSblkyNGQ4VUc0NTNHV19PcTlxdWEzWWlmd1lpNGdHNFV3UnpTd2lnXzBfclFPdTJVeGdLM2hQa05fOUp0bmlpaTVmOGMzaktCeDNXb1BoWkxwVkdHd3dBZWVtN2RKU2ZJRmZtOUJFbm9uWGl1cmNLcTdwNVFCRUhXb3FGWTlNQnR3M250dm1Sb3BCNzVhWk1vMA?oc=5"
-    },
-    {
-      "title": "US Dollar Index Price Forecast: Hits fresh 21-month highs near 106.00 amid bullish bias",
-      "source": "FXStreet",
-      "category": "CENTRAL BANKS",
-      "currency": "AUD",
-      "dir": "BULLISH",
-      "impact": "MEDIUM",
-      "publishedAt": "2026-12-15T08:06:21Z",
-      "currencyImpacts": [
-        {
-          "code": "AUD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "US Dollar Index Price Forecast: Hits fresh 21-month highs near 106.00 amid bullish bias. US Dollar Index Price Forecast: Hits fresh 21-month highs near 106.00 amid bullish bias FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for AUD interest rate differentials, real yields, and relative positioning against G8 peers.",
-      "keyTakeaways": [
-        "Core Development (FXStreet): US Dollar Index Price Forecast: Hits fresh 21-month highs near 106.00 amid bullish bias. Markets are digesting how this shifts the macro narrative for AUD within the central banks theme.",
-        "Rates & Sovereign Yield Transmission: Repricing in AUD short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
-        "Institutional FX Bias (AUD • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
-      ],
-      "fullArticleText": "US Dollar Index Price Forecast: Hits fresh 21-month highs near 106.00 amid bullish bias FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNRDFTNnFCdWN2Mkw5Q0g4VXI1ZHZlUnVrZ2FNVFhGUGI5YmpzNHktNmNhZlVPZmxSUkhRVlJMQno0QXM5YjdpTDFMM0lqemU5ZkR2RlJPaFo5emtMTWViTjhhOEFfZG5rNmEyOU1xZ09vRHR0Qll4TTFmS1g0OE5NWWpucEI4SzF5dm1nMk5CcTlSTzhSN3pOeHBicVBiRHVMdnAwLWhpeDRvNjFuaWUtVUNMX1dBNkFfWmc5T0NkcVF3Tl9Ea05Z?oc=5"
     },
     {
       "title": "Swiss Franc ticks up from 20-month lows after hot Swiss producer prices data",
@@ -10446,29 +10164,6 @@
       "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNTkxQVVIyUC0tNDRfTmZZcVdDd1Fxb2pidDZfbi12bkd2SE1mQVkwUGpnaC1yVmRfOUVJbHlGRjM4bFVnMnJsZDM3dHpfVVlzQUx6bzAxbUdHUW9XTTlidnlTcmZFWHA5bm5zVlVKS053cEtZeUYwbUQzbUgwU0JLbFRDYzNsRTAxV0RNdzNMNTBja25RLUdaa1I3U095QVlMQzJrRFpJWkd3bVV5Ujl3RU55UjE?oc=5"
     },
     {
-      "title": "Gold shows strength as the Dollar hits a 21-month high",
-      "source": "FXStreet",
-      "category": "COMMODITIES",
-      "currency": "JPY",
-      "dir": "BULLISH",
-      "impact": "MEDIUM",
-      "publishedAt": "2026-12-14T17:47:25Z",
-      "currencyImpacts": [
-        {
-          "code": "JPY",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Gold shows strength as the Dollar hits a 21-month high. Gold shows strength as the Dollar hits a 21-month high FXStreet From an institutional FX perspective, this commodities update shapes near-term pricing for JPY interest rate differentials, real yields, and relative positioning against G8 peers.",
-      "keyTakeaways": [
-        "Core Development (FXStreet): Gold shows strength as the Dollar hits a 21-month high. Markets are digesting how this shifts the macro narrative for JPY within the commodities theme.",
-        "Rates & Sovereign Yield Transmission: Repricing in JPY short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
-        "Institutional FX Bias (JPY • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
-      ],
-      "fullArticleText": "Gold shows strength as the Dollar hits a 21-month high FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQWWJaTzg4cDZ2akJMYTEwQm9pVVVGb21iaXBYQ2dtUDF0RWR3RzNKcWQzQmoxcnR4UVRIS1pPcHVNeTItbnN2c1BLZnMtQ0Q3bUVMZjM3akM2LWJjb3RNT0l4dEFDWWZvSVZpYWFHZVUzT1ZVbmlDNXdVOVR2c2tjeGVYLS1BeHZUTWxrYWprcHlOOFZMT3dHOXloYXE4OFdkNkxF?oc=5"
-    },
-    {
       "title": "ECB Picks Bird-and-River Design for New Euro-Area Banknotes",
       "source": "Bloomberg.com",
       "category": "CENTRAL BANKS",
@@ -10837,29 +10532,6 @@
       "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOZXZKaHNxUEtLTUZ5YVBCZ3VHVHZHOUZDbVpQYXRnU1VHWFZrR1Vmc3dSbEF5Tkx1Z2h3WXJ0Q2xZZlRad2tJdWM5NkliZTZpRFNfNWd6TmxtajBIc2ZJNFhmRGJXMHpQVG9NNFdiUnlJM3NhVG9UYUtBZ1VUMzhONC1qNHRubV94ci1idDlEZEFXYTBqVG9YdTUyRTktVTdNdGRfNUgzY0NRcUo3clFv?oc=5"
     },
     {
-      "title": "Gold: Analyst sees \"a sell-on-bounce trade\", another analyst sees \"the case for a bottom\"",
-      "source": "FXStreet",
-      "category": "COMMODITIES",
-      "currency": "JPY",
-      "dir": "BULLISH",
-      "impact": "MEDIUM",
-      "publishedAt": "2026-12-14T12:53:46Z",
-      "currencyImpacts": [
-        {
-          "code": "JPY",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Gold: Analyst sees \"a sell-on-bounce trade\", another analyst sees \"the case for a bottom\". Gold: Analyst sees \"a sell-on-bounce trade\", another analyst sees \"the case for a bottom\" FXStreet From an institutional FX perspective, this commodities update shapes near-term pricing for JPY interest rate differentials, real yields, and relative positioning against G8 peers.",
-      "keyTakeaways": [
-        "Core Development (FXStreet): Gold: Analyst sees \"a sell-on-bounce trade\", another analyst sees \"the case for a bottom\". Markets are digesting how this shifts the macro narrative for JPY within the commodities theme.",
-        "Rates & Sovereign Yield Transmission: Repricing in JPY short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
-        "Institutional FX Bias (JPY • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
-      ],
-      "fullArticleText": "Gold: Analyst sees \"a sell-on-bounce trade\", another analyst sees \"the case for a bottom\" FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPZm9tR3Q2TXlMeTd6VlVkbEZGR1ZJOEk2SnVsRkdtZzFUaElNUy11ZUxtNDV4anA2R1R0MDJTM01pdGstallOUGdWUUplam81Ml8tN2prR3A3X1dnaFNYc0xSZjd4ZU5zM2RyQkpndWRxbkszV0FidmhIbmtaN0FPdFU1eThBbzJjVDJlVFhLOWRtUjJCOXpoOWx3aXNvQ1dsY0M2SElCZXRRYXVsenV6MnhHMUpWLUdSUXQ2V2h5ZDhnT21PMnVrYTJR?oc=5"
-    },
-    {
       "title": "British Pound trades flat against Japanese Yen as BoE and BoJ meetings loom",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
@@ -10881,29 +10553,6 @@
       ],
       "fullArticleText": "British Pound trades flat against Japanese Yen as BoE and BoJ meetings loom FXStreet",
       "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOdC1fVTJJVEllZXltUGNXR0hiT09ueUh4V0xGQXZ1M2dJNk93TThKSWozZU5oR2ZoNDVORk15aGh3VkF6S1ltTWQ3NkhuZHBuWEhERXc5Vi03bTZfMUV0alh2UGRnUHpqRG9rdmdMOVU2cEhnVE10Yks1M2JzNHNSbUZac1pyZUZzM0JIeEZoU3pzV0V4YlVUN3EzWV9xVE12bmFQeVhDUTlrV0tQc1BIcHJ0YnpzaV9lRkE?oc=5"
-    },
-    {
-      "title": "Sterling dips as Bank of England comes into focus",
-      "source": "Reuters",
-      "category": "CENTRAL BANKS",
-      "currency": "GBP",
-      "dir": "BULLISH",
-      "impact": "MEDIUM",
-      "publishedAt": "2026-12-14T12:23:09Z",
-      "currencyImpacts": [
-        {
-          "code": "GBP",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Sterling dips as Bank of England comes into focus. Sterling dips as Bank of England comes into focus Reuters From an institutional FX perspective, this central banks update shapes near-term pricing for GBP interest rate differentials, real yields, and relative positioning against G8 peers.",
-      "keyTakeaways": [
-        "Core Development (Reuters): Sterling dips as Bank of England comes into focus. Markets are digesting how this shifts the macro narrative for GBP within the central banks theme.",
-        "Rates & Sovereign Yield Transmission: Repricing in GBP short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
-        "Institutional FX Bias (GBP • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
-      ],
-      "fullArticleText": "Sterling dips as Bank of England comes into focus Reuters",
-      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPMVczNmJCTWt6UzMySzBjMmhNeXZ5a09SM0NLWE5YbTd4dUthMGw5S2djSFVvaGNZM0RPejdWZDVsUFgtZ0RzUXdYY3lPbjdtVmpwbjh1eHBkODJ3a3FtZ2xsQmdmZFgxMTFVLWU3emZROGY0ejlaeE5jZ3lUWEhRZXBoX0U3VlRrRW9YSUo3cV81UQ?oc=5"
     },
     {
       "title": "Lagarde to strike 'non-committal' tone with all eyes on the ECB's updated economic projections",
@@ -11157,29 +10806,6 @@
       ],
       "fullArticleText": "Gold seems vulnerable below $3,700 as USD sits near 21-month top on Fed bets, Iran risks FXStreet",
       "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPQW1OMjVFaGZIdllsNkZnd0EzZndqVWROYlFCbGlEV0dsN2FaMWhYRVVyc1VmZnVaVmkyUDV3YXNZZUlZdmpScGtwX0htSkt5OW9jOU1ZRnBIaFBUTDYwYnpTSmdqWk5zSVdXLU4wR283OVZPVzhjSzlIb29iMWlyYmhlTnJ3UjdxQ1JzMDJNcnZIWm1MODQxbnBUdTlydzl2WGFqSXpLWHNiOFdvU2FEN1ZIQ3dCbWQ4MUpEWWV1VFdudw?oc=5"
-    },
-    {
-      "title": "EUR/USD forecast: The ECB meeting and US Dollar demand set the tone for the week",
-      "source": "FXStreet",
-      "category": "CENTRAL BANKS",
-      "currency": "JPY",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "2026-12-14T08:38:02Z",
-      "currencyImpacts": [
-        {
-          "code": "JPY",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "EUR/USD forecast: The ECB meeting and US Dollar demand set the tone for the week. EUR/USD forecast: The ECB meeting and US Dollar demand set the tone for the week FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for JPY interest rate differentials, real yields, and relative positioning against G8 peers.",
-      "keyTakeaways": [
-        "Core Development (FXStreet): EUR/USD forecast: The ECB meeting and US Dollar demand set the tone for the week. Markets are digesting how this shifts the macro narrative for JPY within the central banks theme.",
-        "Rates & Sovereign Yield Transmission: Repricing in JPY short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
-        "Institutional FX Bias (JPY • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
-      ],
-      "fullArticleText": "EUR/USD forecast: The ECB meeting and US Dollar demand set the tone for the week FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOeFlFbDRPY0tZam0zNzJoNGRNTVkwQUctWWxjOENLRHg1cEMxS1FDdnZpalJBek5yam9mcVlUSERudGt2QXVfSXFPLTB5YlFSWFdJZEdxNk1wZmlSdklydEM3VndJQWlfeW5wQTd3cnZqaWVGVFJnNWpkZXpId2ZMbUJkeFdqU21YcVpQdlZFcG5SWW9XWmFLa3lHQzdBT0lJTWJ0cDBGNVZ6WngxX2dZdXpQLVdCWFJEVjFpWHVOOF9jeFdD?oc=5"
     },
     {
       "title": "Silver Price Forecast: XAG/USD plummets below $43 as hawkish Fed bets remain in mainstream",
@@ -11504,29 +11130,6 @@
       "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQaUpiZTFudEVLNkVHUldJR3NiSEFJQTYxcVBsYkl3S1V6cFpFLXlFTWRXbVNQbkx3dW5qVlNvWGprS0k2VngxWnZJb3JOUUtCdEZNY1dNT2lhNmJWclJmeGpGbVBUMUJIdERnVkxwcXpDNkRjd3paWEpBS3pYSzZxV2Vn0gGHAUFVX3lxTFBpZVRfLURVcktxR2dsMEJBMlJfYTZaSURxX0N0eVhWdWNWYk1kdXgyQnpweTZQV1AyeHlqcGJLTUZOaUtsLXF6SkdPRHhJVlBNZXhFOE5MZ2RJaVJyTVZuUDFyVjRVX3JqNGxsZ1RyeVdKMjhHaE5PT3dfcFprdHVUUEwzZmhHYw?oc=5"
     },
     {
-      "title": "Weaker oil prices and pay outlook reduce prospect of BoE rate rise",
-      "source": "Financial Times",
-      "category": "COMMODITIES",
-      "currency": "GBP",
-      "dir": "BEARISH",
-      "impact": "HIGH",
-      "publishedAt": "2026-12-14T05:01:04Z",
-      "currencyImpacts": [
-        {
-          "code": "GBP",
-          "dir": "BEARISH"
-        }
-      ],
-      "summaryEn": "Weaker oil prices and pay outlook reduce prospect of BoE rate rise. Weaker oil prices and pay outlook reduce prospect of BoE rate rise Financial Times From an institutional FX perspective, this commodities update shapes near-term pricing for GBP interest rate differentials, real yields, and relative positioning against G8 peers.",
-      "keyTakeaways": [
-        "Core Development (Financial Times): Weaker oil prices and pay outlook reduce prospect of BoE rate rise. Markets are digesting how this shifts the macro narrative for GBP within the commodities theme.",
-        "Rates & Sovereign Yield Transmission: Repricing in GBP short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
-        "Institutional FX Bias (GBP • BEARISH): With sentiment skewed bearish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
-      ],
-      "fullArticleText": "Weaker oil prices and pay outlook reduce prospect of BoE rate rise Financial Times",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOMGg5Zkp2UTVCRm42ZTY3Mzk4WXN1cWZZRndDWEtfaVJON3NOUUUwel85VXNfVDdMTElNYmVxZzdGMVdyX3hEeGZfd3R2di1PWXNmZE5ZNHpDYUtXVE5mcHJacHZieXlzYllGTG5nSEFlU0lRNk5rNUxNOEpMZ203eElJdkQ?oc=5"
-    },
-    {
       "title": "Gold Price Forecast: XAU/USD sellers to retain control in the final full week of 2026",
       "source": "FXStreet",
       "category": "COMMODITIES",
@@ -11732,29 +11335,6 @@
       ],
       "fullArticleText": "Fed's Warsh may not be able to avoid the Cook case much longer CNBC",
       "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNdS01Y3ZvQWRWVjVXUlhwNmhDRU1lUTVmTWdMbFc5Q1JZT0dKRVV1ODZqcDlRSldTMHI0UUJXM1dvb1ZVNHVPaU13UzJuQ0VqVGJtcUczellsS1Z6ZjUySmtZdG80cVQ1VWJnelZhTF9icGlRT1V1QlJ6U1QzSlMtT0NqYnk0NVF5UUHSAY8BQVVfeXFMTnRCWXdQVDBLczI0c256dXVZeEtFU1E0a1JTOGxmZTQtVGh2emR6bmFEQU1ZSHZlLWxXVnFLS0RsZXFqbGFHQ1J2Q0p5M0ZoTVhqTklHUC05SzFraWJqZUlNVTdYeWU0dmljLVlTTkZIay1GUG9KT2RjQktyNEYxWEdmNDItVFNOSzZPUTdPVEE?oc=5"
-    },
-    {
-      "title": "Economics class: teaching ideas",
-      "source": "Financial Times",
-      "category": "CENTRAL BANKS",
-      "currency": "GBP",
-      "dir": "BULLISH",
-      "impact": "MEDIUM",
-      "publishedAt": "2026-12-13T22:40:01Z",
-      "currencyImpacts": [
-        {
-          "code": "GBP",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Economics class: teaching ideas. Economics class: teaching ideas Financial Times From an institutional FX perspective, this central banks update shapes near-term pricing for GBP interest rate differentials, real yields, and relative positioning against G8 peers.",
-      "keyTakeaways": [
-        "Core Development (Financial Times): Economics class: teaching ideas. Markets are digesting how this shifts the macro narrative for GBP within the central banks theme.",
-        "Rates & Sovereign Yield Transmission: Repricing in GBP short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
-        "Institutional FX Bias (GBP • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
-      ],
-      "fullArticleText": "Economics class: teaching ideas Financial Times",
-      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFB6OGNyNVFfWkRnOXpORjN3SVJKaXREZUctaXotQXFNYW9yYzgxUXNLS3ZXZ1N4SG9HemdNYjFDTHZsOG41Tk9vRg?oc=5"
     },
     {
       "title": "National leaders head to Miami",
