@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-18T22:01:11Z",
-  "lastAiSearchAt": "2026-12-18T22:01:11Z",
+  "updatedAt": "2026-12-18T22:14:04Z",
+  "lastAiSearchAt": "2026-12-18T22:14:04Z",
   "crossAsset": {
     "regime": "RISK-OFF",
     "vix": 20.4,
@@ -309,7 +309,7 @@
     },
     "EUR": {
       "bank": "European Central Bank (ECB)",
-      "score": 29,
+      "score": 28,
       "bias": "BEARISH",
       "stance": "Dovish Easing",
       "policy": 3.25,
@@ -321,9 +321,9 @@
       "reerDeviationPct": -0.5,
       "conviction": "Moderate Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 25,
+        "centralBankPolicy": 24,
         "yieldsAndCarry": 27,
-        "inflationDynamics": 27,
+        "inflationDynamics": 26,
         "laborAndMacroReleases": 35,
         "cftcInstitutionalFlows": 60,
         "reerAndRiskRegime": 26,
@@ -681,7 +681,7 @@
     },
     "JPY": {
       "bank": "Bank of Japan (BoJ)",
-      "score": 48,
+      "score": 50,
       "bias": "NEUTRAL",
       "stance": "Ultra-Gradual",
       "policy": 0.5,
@@ -693,9 +693,9 @@
       "reerDeviationPct": -11.4,
       "conviction": "Low Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 52,
+        "centralBankPolicy": 54,
         "yieldsAndCarry": 33,
-        "inflationDynamics": 46,
+        "inflationDynamics": 48,
         "laborAndMacroReleases": 55,
         "cftcInstitutionalFlows": 20,
         "reerAndRiskRegime": 44,
@@ -1033,7 +1033,7 @@
     },
     "AUD": {
       "bank": "Reserve Bank of Australia (RBA)",
-      "score": 51,
+      "score": 50,
       "bias": "NEUTRAL",
       "stance": "Cautious Hold",
       "policy": 4.6,
@@ -1045,9 +1045,9 @@
       "reerDeviationPct": -0.8,
       "conviction": "Moderate Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 55,
+        "centralBankPolicy": 54,
         "yieldsAndCarry": 70,
-        "inflationDynamics": 49,
+        "inflationDynamics": 48,
         "laborAndMacroReleases": 45,
         "cftcInstitutionalFlows": 30,
         "reerAndRiskRegime": 32,
@@ -1206,7 +1206,7 @@
     },
     "NZD": {
       "bank": "Reserve Bank of New Zealand (RBNZ)",
-      "score": 28,
+      "score": 29,
       "bias": "BEARISH",
       "stance": "Dovish Easing",
       "policy": 3.0,
@@ -1218,9 +1218,9 @@
       "reerDeviationPct": -3.5,
       "conviction": "Low Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 25,
+        "centralBankPolicy": 26,
         "yieldsAndCarry": 65,
-        "inflationDynamics": 26,
+        "inflationDynamics": 27,
         "laborAndMacroReleases": 50,
         "cftcInstitutionalFlows": 40,
         "reerAndRiskRegime": 32,
@@ -2091,6 +2091,29 @@
   },
   "stories": [
     {
+      "title": "U.S. Treasury Yields Little Changed, European Bond Yields Fall",
+      "source": "WSJ",
+      "category": "BONDS / YIELDS",
+      "currency": "USD",
+      "dir": "BEARISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-18T21:34:00Z",
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BEARISH"
+        }
+      ],
+      "summaryEn": "U.S. Treasury Yields Little Changed, European Bond Yields Fall. U.S. Treasury Yields Little Changed, European Bond Yields Fall WSJ From an institutional FX perspective, this bonds / yields update shapes near-term pricing for USD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "U.S. Treasury Yields Little Changed, European Bond Yields Fall (WSJ) — reshapes near-term USD macro expectations across bonds / yields.",
+        "USD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "USD directional bias remains bearish pending confirmation from upcoming prints and volatility."
+      ],
+      "fullArticleText": "U.S. Treasury Yields Little Changed, European Bond Yields Fall WSJ",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOeXZyY1k5YnZLQkNYX0dsU0hkbTg4amlWQTFGbWtrSm1SeTlKbzF2T2FvNThHVFk1RVZOb045ZC16RFkxVGd4UmswaDcxQUZYdHliQUtQenRGYzU0SXQzX1dQN1phSUtwallSVHV2Y2NCQlplVlB5VVdHeTJ0ZUtwX0p0N3kteW5VRXMzS0gtZnZsanlqMV9rTllwMVBBeFNjVG1mRUY4VG9ucTA?oc=5"
+    },
+    {
       "title": "BOJ Faces Tougher Path Ahead in Face of Hawkish Fed, Weak Yen",
       "source": "Bloomberg.com",
       "category": "CENTRAL BANKS",
@@ -2574,6 +2597,29 @@
       "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE8xeG1YR3FfWTJncmYtX3o4TGItamdQdWlHZmRSNFQzR0RwbWtWRVZ2Z3FsVnFnVXhwOEVpY3VEN2lFYWNIa19SUGh3TmdHNk5aRVpnV0JrZVpmbXNlZ0tPMUl0czFfTGJPVUdsX295NNIBdEFVX3lxTE9IZFNqYTJYQWFGalFiVlhKd1RvekpSZmRQZ1IxRHlBbWJITUJTNFNZcVpCRTNaZUJHLVBmTmpMQW1teFVMeGlscE9FeE1RYU9BcHJtYnFZNVU2aThyVUlRaFczZlBpZnVNUWFIanozTGx1bEZn?oc=5"
     },
     {
+      "title": "Jana Randow",
+      "source": "Bloomberg.com",
+      "category": "CENTRAL BANKS",
+      "currency": "EUR",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-18T10:09:57Z",
+      "currencyImpacts": [
+        {
+          "code": "EUR",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Jana Randow. Jana Randow Bloomberg.com From an institutional FX perspective, this central banks update shapes near-term pricing for EUR interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Jana Randow (Bloomberg.com) — reshapes near-term EUR macro expectations across central banks.",
+        "EUR front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "EUR directional bias remains bullish pending confirmation from upcoming prints and volatility."
+      ],
+      "fullArticleText": "Jana Randow Bloomberg.com",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5JbTd5R2ljcVR5SzlnM0V4R0pQTXFUZEVINUNNNHcxZ2NVSzlwYW5UWFNMQXR6MzR0ZnpCb2p1bXNWZVZMaG9WNEVSV0pTYUJGOE5ENzI5REx5SVJ5NW96eEk0aw?oc=5"
+    },
+    {
       "title": "ECB policymakers divided over higher inflation projections - Reuters",
       "source": "FXStreet",
       "category": "INFLATION",
@@ -2618,29 +2664,6 @@
       ],
       "fullArticleText": "EUR/USD and Dollar Index ripe for correction, USD/JPY pulls back [Video] FXStreet",
       "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNaDFRLU11NzZ2cndQX3V2M2RWVGMwc2NzR05mWVpOdnc3bG9NbVU2NWQ2TmJLdUVydW9aZXdCWTBtdEo2eWRjVjV4MmwwSlVrOU9uYTY1QzVDeG94a2x0OUZyd1RYaUJQZURwbUZYdXZTVjQyMkRHQmoyaFFUSjBQMXoyMzgtQkJCczRfTUtQOHctU0p5Z2c0WklKeUtzejB0OExxR3FveTRrLTdkTEJOTmFlTGl1Tmc?oc=5"
-    },
-    {
-      "title": "U.S. Treasury Yields Little Changed, European Bond Yields Fall",
-      "source": "WSJ",
-      "category": "BONDS / YIELDS",
-      "currency": "USD",
-      "dir": "BEARISH",
-      "impact": "MEDIUM",
-      "publishedAt": "2026-12-18T09:59:00Z",
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BEARISH"
-        }
-      ],
-      "summaryEn": "U.S. Treasury Yields Little Changed, European Bond Yields Fall. U.S. Treasury Yields Little Changed, European Bond Yields Fall WSJ From an institutional FX perspective, this bonds / yields update shapes near-term pricing for USD interest rate differentials, real yields, and relative positioning against G8 peers.",
-      "keyTakeaways": [
-        "U.S. Treasury Yields Little Changed, European Bond Yields Fall (WSJ) — reshapes near-term USD macro expectations across bonds / yields.",
-        "USD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
-        "USD directional bias remains bearish pending confirmation from upcoming prints and volatility."
-      ],
-      "fullArticleText": "U.S. Treasury Yields Little Changed, European Bond Yields Fall WSJ",
-      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOeXZyY1k5YnZLQkNYX0dsU0hkbTg4amlWQTFGbWtrSm1SeTlKbzF2T2FvNThHVFk1RVZOb045ZC16RFkxVGd4UmswaDcxQUZYdHliQUtQenRGYzU0SXQzX1dQN1phSUtwallSVHV2Y2NCQlplVlB5VVdHeTJ0ZUtwX0p0N3kteW5VRXMzS0gtZnZsanlqMV9rTllwMVBBeFNjVG1mRUY4VG9ucTA?oc=5"
     },
     {
       "title": "Euro: Limited scope for sustained gains against Sterling - OCBC",
@@ -2689,6 +2712,29 @@
       "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQRjQ2a2Z6N1hUUmhtUjJYN0c2MDdselFPNmRvUlhCY0NzQjRLQ3lKRFlXYVhNMkpObS00OHA0Q1hQbFk5aEkyeXIxbE5jYVpxWHlGZG1CNHFlZ1B1dW5kT2phZ1gyN2hoSGxjMGF5U1YzZ0s4aUlBVTJJMHVwYjdJTzNub29aWmxyOUVKVDZuT3B3R29aQXdvSlBUVTl2ZW9qZ3hB?oc=5"
     },
     {
+      "title": "Euro gives back early gains as US Dollar rebounds",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "EUR",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-18T09:24:53Z",
+      "currencyImpacts": [
+        {
+          "code": "EUR",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Euro gives back early gains as US Dollar rebounds. Euro gives back early gains as US Dollar rebounds FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for EUR interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Euro gives back early gains as US Dollar rebounds (FXStreet) — reshapes near-term EUR macro expectations across central banks.",
+        "EUR front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "EUR directional bias remains bullish pending confirmation from upcoming prints and volatility."
+      ],
+      "fullArticleText": "Euro gives back early gains as US Dollar rebounds FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNUTEtdmxVZlRDa1hTNG15TDNZZVNkUklCR1RZdzFITFc0a1FKbDBtZ2xJc0d6aE5tZkxBWkZsUk5qSm5XMW9KWXBKMUVzaDI4SlBienhXWkkwcWF2MFEzTGhuMDV1TlBQQVZpRXFtSU5IcU4xSElMQkkwYUp4SWh5ZlhPLTFyemZHYUZxczBuOG9rMjlHc2o0?oc=5"
+    },
+    {
       "title": "Gold on Track for Weekly Loss on Fed Rate-Hike Outlook",
       "source": "WSJ",
       "category": "COMMODITIES",
@@ -2733,29 +2779,6 @@
       ],
       "fullArticleText": "Gold heads into 2027 nearly 40% below its record high: Is the worst over? FXStreet",
       "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPX24xenFDYkJVUWhoWkljWVpQbVVCT0RkSFJwb2xoTElxd1dDN1ZXdmJPZUtiVlBDTmlRNzVHLWZ4YW9Qajk2SE1hczZOb1RXRWgwdVJJaXEtRWNaNlhQYm5SZnROajdiMUlXRklwNVIzY29WeVUwdGIzTEhUXzB5VDFlc3dCTk1lNUpOM1pzeE9sYklkV2xGc0ZRdWdGSGQyNGZEY1ZKRkJienJLcmVIUjhrTnlWU3I5VVphX3V6UmVFVFBNbTNR?oc=5"
-    },
-    {
-      "title": "Jana Randow",
-      "source": "Bloomberg",
-      "category": "CENTRAL BANKS",
-      "currency": "EUR",
-      "dir": "BULLISH",
-      "impact": "MEDIUM",
-      "publishedAt": "2026-12-18T09:10:24Z",
-      "currencyImpacts": [
-        {
-          "code": "EUR",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Jana Randow. Jana Randow Bloomberg From an institutional FX perspective, this central banks update shapes near-term pricing for EUR interest rate differentials, real yields, and relative positioning against G8 peers.",
-      "keyTakeaways": [
-        "Jana Randow (Bloomberg) — reshapes near-term EUR macro expectations across central banks.",
-        "EUR front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
-        "EUR directional bias remains bullish pending confirmation from upcoming prints and volatility."
-      ],
-      "fullArticleText": "Jana Randow Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5JbTd5R2ljcVR5SzlnM0V4R0pQTXFUZEVINUNNNHcxZ2NVSzlwYW5UWFNMQXR6MzR0ZnpCb2p1bXNWZVZMaG9WNEVSV0pTYUJGOE5ENzI5REx5SVJ5NW96eEk0aw?oc=5"
     },
     {
       "title": "BOJ Hikes Rate to Highest Since 1995, Signals More Coming",
@@ -4690,6 +4713,29 @@
       "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNOWhobDdiak43cWZOWVZ4U2xWaUtXM21jQjBrLWtDdDU4TUpGdmdhTEUtLW5pMFlScW5XWVJMQW0weTdBY3pGdkM4UnRLbHVoSVMtS1RyVTExTzZMcTNZMjBTQTI1cGtlbG4yMmhNYjJqQTdpb1VVeTZkOENqR0JuRllHWVdYcWlwa09acTA0UjlBNU1vWUh2QkwzUVpFTmJOeThCdzZHclhFSC01eVBxYVI4Vmc2RjlSZmJ4d3RR?oc=5"
     },
     {
+      "title": "There is no dynamism in the US labour market",
+      "source": "FXStreet",
+      "category": "LABOR",
+      "currency": "NZD",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-17T08:13:05Z",
+      "currencyImpacts": [
+        {
+          "code": "NZD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "There is no dynamism in the US labour market. There is no dynamism in the US labour market FXStreet From an institutional FX perspective, this labor update shapes near-term pricing for NZD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "There is no dynamism in the US labour market (FXStreet) — reshapes near-term NZD macro expectations across labor.",
+        "NZD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "NZD directional bias remains bullish pending confirmation from upcoming prints and volatility."
+      ],
+      "fullArticleText": "There is no dynamism in the US labour market FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPaWQ4RlJzakUxYVpqOWdMa3YwbDdEUGFLZl96Rm9CZ1lrSnJkRHp5Vm9KTlRlaDJzMWNOOUxZWjlmdU8ybVB2M2pMd2dLd0pGcE54NVBqa3h5TEFQNUlqdUF0TjNkc09iOEZUTDV1bnhKTENteGZyNjBzdGJDUTNkT0d1eFJoNUc1WHI1UU9Eanc5OWNmZ2c?oc=5"
+    },
+    {
       "title": "Gold: Rebounds remain fragile amid Fed tightening expectations - OCBC",
       "source": "FXStreet",
       "category": "COMMODITIES",
@@ -4826,6 +4872,29 @@
       ],
       "fullArticleText": "The global AI IPO race continues, Micron earnings due post NY close FXStreet",
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQaHFpYi1wdk05QzFzcFBvZ21EZ1JpNzlFcGZtMjl2ZWhsR3UybkhCaUtQaTVNRTJ5bHEzU25sb2ZPVU9QNm5RbXBGWHBIbnluSThWdjIzTG9DaE1JQm1RUWIweWN2b1lLZ0RWQzRxUm1oXy1xVENER0lOSWdMQzlxcEg4NzBPaDVDMGkweWZaM1RKcUlwMk05NklLYmZXU3FJa25ybXhpeThxRWM3SElPSTRGTQ?oc=5"
+    },
+    {
+      "title": "Euro: Limited impact expected from ECB hike - Commerzbank",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "EUR",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "2026-12-17T06:45:13Z",
+      "currencyImpacts": [
+        {
+          "code": "EUR",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Euro: Limited impact expected from ECB hike - Commerzbank. Euro: Limited impact expected from ECB hike - Commerzbank FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for EUR interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Euro: Limited impact expected from ECB hike - Commerzbank (FXStreet) — reshapes near-term EUR macro expectations across central banks.",
+        "EUR front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "EUR directional bias remains bullish pending confirmation from upcoming prints and volatility."
+      ],
+      "fullArticleText": "Euro: Limited impact expected from ECB hike - Commerzbank FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPQV8wbmllelNBRmNwemdtblRxWEJ4YWJzX1BNSDctbm1DeW5mVTQ4R0Vqb0tVeEtZZDFXTzJoNVYyQW9uelJtckEzVzdoRXBJdzItRzdGTlFmbGtzMzdmbk9wdUFKQklDZHVhWko1THF2Rk5nOTJsT2pueTM0YWFHbUtFOEpzMHlydWtwOTI5d3BlREV4dDBia2p2Sl9EUQ?oc=5"
     },
     {
       "title": "NZD/USD Price Forecast: Monthly timeframe shows next support is far lower below 0.5000",
@@ -5542,7 +5611,7 @@
     },
     {
       "title": "US Treasuries Slip on Data as Yield Curve Extends Steepening",
-      "source": "Bloomberg.com",
+      "source": "Bloomberg",
       "category": "BONDS / YIELDS",
       "currency": "USD",
       "dir": "BULLISH",
@@ -5554,13 +5623,13 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "US Treasuries Slip on Data as Yield Curve Extends Steepening. US Treasuries Slip on Data as Yield Curve Extends Steepening Bloomberg.com From an institutional FX perspective, this bonds / yields update shapes near-term pricing for USD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "summaryEn": "US Treasuries Slip on Data as Yield Curve Extends Steepening. US Treasuries Slip on Data as Yield Curve Extends Steepening Bloomberg From an institutional FX perspective, this bonds / yields update shapes near-term pricing for USD interest rate differentials, real yields, and relative positioning against G8 peers.",
       "keyTakeaways": [
-        "US Treasuries Slip on Data as Yield Curve Extends Steepening (Bloomberg.com) — reshapes near-term USD macro expectations across bonds / yields.",
+        "US Treasuries Slip on Data as Yield Curve Extends Steepening (Bloomberg) — reshapes near-term USD macro expectations across bonds / yields.",
         "USD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
         "USD directional bias remains bullish pending confirmation from upcoming prints and volatility."
       ],
-      "fullArticleText": "US Treasuries Slip on Data as Yield Curve Extends Steepening Bloomberg.com",
+      "fullArticleText": "US Treasuries Slip on Data as Yield Curve Extends Steepening Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPNjh0U08tTkFzdmI0V2tTV3ZPZXhfTDh1NkJJbEVkcEhMTFZkbjVTSkFuR3lEb180d2ZfSEhBLW4wWmpLTndRZmtubC1JYy1FNUh3QmpXN09OOHJ5T1VJVjR1eHVJTklibFZFaFQ2eTc2R0VKeFpxME5ha1hMd081M05hQXBpOUhnLWlRZFJBSGZjRmpKQjNFX2JPR0lWZ2E0ZkZrRERUQ1RLMndZOFJ1VQ?oc=5"
     },
     {
@@ -6645,29 +6714,6 @@
       "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE85VEZxWjhUMzJTcm82UnhnelNad1lGNmxXNVVvNkdJaWlrYnJQcGZVeVVvV1ZUZGU5MTlSRXlZQ2kwMG5LblNreFlMdGdwQl92c09pX1BVcUE1Rl9FQlJwcGxOUk8tNkJOTlEwMUJJMA?oc=5"
     },
     {
-      "title": "Indonesia central bank surprises with rate hike to defend 'too cheap' rupiah",
-      "source": "Reuters",
-      "category": "CENTRAL BANKS",
-      "currency": "USD",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "2026-12-16T10:10:35Z",
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Indonesia central bank surprises with rate hike to defend 'too cheap' rupiah. Indonesia central bank surprises with rate hike to defend 'too cheap' rupiah Reuters From an institutional FX perspective, this central banks update shapes near-term pricing for USD interest rate differentials, real yields, and relative positioning against G8 peers.",
-      "keyTakeaways": [
-        "Indonesia central bank surprises with rate hike to defend 'too cheap' rupiah (Reuters) — reshapes near-term USD macro expectations across central banks.",
-        "USD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
-        "USD directional bias remains bullish pending confirmation from upcoming prints and volatility."
-      ],
-      "fullArticleText": "Indonesia central bank surprises with rate hike to defend 'too cheap' rupiah Reuters",
-      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPNUl2UWYtQVdHVG9DWGxWMC1HVl94OG0wenpiVWNjT1JzX3c3Wi1ROXhKWHFITmZIcWwxbFRIVjhldG93OENNeWdfWUpWaVZOeWIwLWhBZWVlekZQVE10T1JEV3lmdWN2VjNpTGxEWnd4cF9fNTZabFpLUkNHUDkxSVptcEZhY1NQQUZYOWo5QXdSeXRoTWg1VlJqRTAxR2dIZnZNRU52a0d3RGhRLTlv?oc=5"
-    },
-    {
       "title": "British Pound: BoE hike call holds but pause risk rises - Nomura",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
@@ -7726,29 +7772,6 @@
       "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPUG5JNzFkbFhhZEVHU3lERkpkR21DcGQzSm9WZ1ZIbk1yY1NEQ2l6bS1uR3NsSWpKZi1fNzgzWjd5WndwSVI2NTFCWUN0cmwtQmQ1LVNVUktuVFJOYVR6cURUY19PMGI3WUNJV0p5SDR2Uk5obGNtYjdTTEdfM08yeWlENEFWNks1VTRLcGtRU3NCb0Vld3pvNkl5Z2hPR3pfRUw2NmtBTmZobm9HZXNGaGFn?oc=5"
     },
     {
-      "title": "Letter: Europe is fortunate to have such central bankers",
-      "source": "Financial Times",
-      "category": "CENTRAL BANKS",
-      "currency": "EUR",
-      "dir": "BULLISH",
-      "impact": "MEDIUM",
-      "publishedAt": "2026-12-16T01:28:52Z",
-      "currencyImpacts": [
-        {
-          "code": "EUR",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Letter: Europe is fortunate to have such central bankers. Letter: Europe is fortunate to have such central bankers Financial Times From an institutional FX perspective, this central banks update shapes near-term pricing for EUR interest rate differentials, real yields, and relative positioning against G8 peers.",
-      "keyTakeaways": [
-        "Letter: Europe is fortunate to have such central bankers (Financial Times) — reshapes near-term EUR macro expectations across central banks.",
-        "EUR front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
-        "EUR directional bias remains bullish pending confirmation from upcoming prints and volatility."
-      ],
-      "fullArticleText": "Letter: Europe is fortunate to have such central bankers Financial Times",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1oR1BUY0xKMC1OTmlmcnZnYVVSUlljejlHcUdIeEgyZ20wa2lmOW1YRjFmZGcta3RMRExTUTRQQnZkNC15QUhYX2VfNWtuYmZKWFVjZXFLdUEwU3JsMW1haEtyUUZPbXNYNm5tdFJ6VXU?oc=5"
-    },
-    {
       "title": "PBOC sets USD/CNY reference rate at 6.7061 vs. 6.7066 previous",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
@@ -8373,21 +8396,21 @@
       "title": "Silver Price Forecast: Sellers remain in control below key moving averages",
       "source": "FXStreet",
       "category": "COMMODITIES",
-      "currency": "AUD",
+      "currency": "JPY",
       "dir": "BULLISH",
       "impact": "MEDIUM",
       "publishedAt": "2026-12-15T16:01:02Z",
       "currencyImpacts": [
         {
-          "code": "AUD",
+          "code": "JPY",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Silver Price Forecast: Sellers remain in control below key moving averages. Silver Price Forecast: Sellers remain in control below key moving averages FXStreet From an institutional FX perspective, this commodities update shapes near-term pricing for AUD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "summaryEn": "Silver Price Forecast: Sellers remain in control below key moving averages. Silver Price Forecast: Sellers remain in control below key moving averages FXStreet From an institutional FX perspective, this commodities update shapes near-term pricing for JPY interest rate differentials, real yields, and relative positioning against G8 peers.",
       "keyTakeaways": [
-        "Silver Price Forecast: Sellers remain in control below key moving averages (FXStreet) — reshapes near-term AUD macro expectations across commodities.",
-        "AUD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
-        "AUD directional bias remains bullish pending confirmation from upcoming prints and volatility."
+        "Silver Price Forecast: Sellers remain in control below key moving averages (FXStreet) — reshapes near-term JPY macro expectations across commodities.",
+        "JPY front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "JPY directional bias remains bullish pending confirmation from upcoming prints and volatility."
       ],
       "fullArticleText": "Silver Price Forecast: Sellers remain in control below key moving averages FXStreet",
       "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNanVmRVJodDJ1bTZMZ296Rk5NejJ2Rjh4Q1E3UDhqTGJpaHJNZElKNnVISUFFN2wyb1FqTG8yZGtCLTZaYlB1eDlQSjNaVEdpeWpYeFl4dy1FdnU3d0xWbWtHTXRJV2JWTWJmUThyNk9abnhONnNhVVZVQTQzZWZ5RFRmMUlFY0dxV3ozNTdXRzdkTVdwVFFXQ3ZTd2NSVkQ2VEpQdTM4SklYU2hKU3VPd1hvX25SdWs?oc=5"
@@ -9658,6 +9681,29 @@
       "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPOHlVZExDZjlXZEFpeHNoSmNHaUdQd0NQWEplcU9fRmFEcGlLTlNrSTJSNmd3cTc4a0ZiZFZXcGNPakpJVkpHY3EyN01yc2puOGJYVGsxaXd2Q2RrS1dVWDhHZTZ5M2xINExmTXJLUU5xU0syeXNUMFlkNEg1Z0ljRV9BQThSb3pSUy11LXFHSXVxdktodi1wdTY0cURuREg3Nmk2Y3RvNzBtazJ5dlprdWdIaWo4UVFkV053UEJESENkaHJSTjd3b2tR?oc=5"
     },
     {
+      "title": "Silver Price Forecast: XAG/USD edges higher to $42.00 as bearish bias persists",
+      "source": "FXStreet",
+      "category": "COMMODITIES",
+      "currency": "AUD",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-15T01:58:28Z",
+      "currencyImpacts": [
+        {
+          "code": "AUD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Silver Price Forecast: XAG/USD edges higher to $42.00 as bearish bias persists. Silver Price Forecast: XAG/USD edges higher to $42.00 as bearish bias persists FXStreet From an institutional FX perspective, this commodities update shapes near-term pricing for AUD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Silver Price Forecast: XAG/USD edges higher to $42.00 as bearish bias persists (FXStreet) — reshapes near-term AUD macro expectations across commodities.",
+        "AUD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "AUD directional bias remains bullish pending confirmation from upcoming prints and volatility."
+      ],
+      "fullArticleText": "Silver Price Forecast: XAG/USD edges higher to $42.00 as bearish bias persists FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPYUw5cjJtMDYtbW1rcW1OMFU0cVF1R3lhMnl1SU9yWE0zeG9QM09BVjJ6bTFhVVlDbkNUN3dFb1BRU0hKZ09zdVN0VVRDQnBDa1BBTVliclB0NG10TENDc0RjVlVwWTNoa1Raczl3WGxJTXkza3oyNEltaDR3YzhRbW43UTZ5b1pPWndBNFNvQ2tvVXE1cjNUb29iWmN0UmdGT0wxS1M1WE5UNE9scE1SYmRMdVRrWFN2ZFE?oc=5"
+    },
+    {
       "title": "British Pound declines as US Dollar gains on hawkish Fed outlook",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
@@ -10165,7 +10211,7 @@
     },
     {
       "title": "Goldman Sachs Cuts 2027 US Growth Forecast After Market Wobbles",
-      "source": "Bloomberg.com",
+      "source": "Bloomberg",
       "category": "COMMODITIES",
       "currency": "USD",
       "dir": "BEARISH",
@@ -10177,37 +10223,14 @@
           "dir": "BEARISH"
         }
       ],
-      "summaryEn": "Goldman Sachs Cuts 2027 US Growth Forecast After Market Wobbles. Goldman Sachs Cuts 2027 US Growth Forecast After Market Wobbles Bloomberg.com From an institutional FX perspective, this commodities update shapes near-term pricing for USD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "summaryEn": "Goldman Sachs Cuts 2027 US Growth Forecast After Market Wobbles. Goldman Sachs Cuts 2027 US Growth Forecast After Market Wobbles Bloomberg From an institutional FX perspective, this commodities update shapes near-term pricing for USD interest rate differentials, real yields, and relative positioning against G8 peers.",
       "keyTakeaways": [
-        "Goldman Sachs Cuts 2027 US Growth Forecast After Market Wobbles (Bloomberg.com) — reshapes near-term USD macro expectations across commodities.",
+        "Goldman Sachs Cuts 2027 US Growth Forecast After Market Wobbles (Bloomberg) — reshapes near-term USD macro expectations across commodities.",
         "USD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
         "USD directional bias remains bearish pending confirmation from upcoming prints and volatility."
       ],
-      "fullArticleText": "Goldman Sachs Cuts 2027 US Growth Forecast After Market Wobbles Bloomberg.com",
+      "fullArticleText": "Goldman Sachs Cuts 2027 US Growth Forecast After Market Wobbles Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNTkxQVVIyUC0tNDRfTmZZcVdDd1Fxb2pidDZfbi12bkd2SE1mQVkwUGpnaC1yVmRfOUVJbHlGRjM4bFVnMnJsZDM3dHpfVVlzQUx6bzAxbUdHUW9XTTlidnlTcmZFWHA5bm5zVlVKS053cEtZeUYwbUQzbUgwU0JLbFRDYzNsRTAxV0RNdzNMNTBja25RLUdaa1I3U095QVlMQzJrRFpJWkd3bVV5Ujl3RU55UjE?oc=5"
-    },
-    {
-      "title": "Silver Price Forecast: Bears eye a retest of $40.00 as momentum fades",
-      "source": "FXStreet",
-      "category": "COMMODITIES",
-      "currency": "JPY",
-      "dir": "BULLISH",
-      "impact": "MEDIUM",
-      "publishedAt": "2026-12-14T15:54:46Z",
-      "currencyImpacts": [
-        {
-          "code": "JPY",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Silver Price Forecast: Bears eye a retest of $40.00 as momentum fades. Silver Price Forecast: Bears eye a retest of $40.00 as momentum fades FXStreet From an institutional FX perspective, this commodities update shapes near-term pricing for JPY interest rate differentials, real yields, and relative positioning against G8 peers.",
-      "keyTakeaways": [
-        "Silver Price Forecast: Bears eye a retest of $40.00 as momentum fades (FXStreet) — reshapes near-term JPY macro expectations across commodities.",
-        "JPY front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
-        "JPY directional bias remains bullish pending confirmation from upcoming prints and volatility."
-      ],
-      "fullArticleText": "Silver Price Forecast: Bears eye a retest of $40.00 as momentum fades FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNQkJoTHRqdDI0U19TZ05WdUlISmg0bEhLN2FybFBGanVVOXJFdHZEREgwN0tvTmFIa3hoY2tvbEhIcnZKYUlvaGxNZnpFRDFTV1lHM1pxS09nVWpxY2tRNGYwVzgtNVJERmdoYWNXaWN5cC1qdDNrQ1FuUW85V3ZGakszYjd2N1pULVZlRmdRV09HSGh2NTN1Q3p3c2wxMzNHXzdWYzF5dHNNNU9PTFE?oc=5"
     },
     {
       "title": "ECB Endorses De Cos to Take Over From Lagarde as President",
@@ -10254,29 +10277,6 @@
       ],
       "fullArticleText": "Dollar edges higher as traders await spate of key central bank decisions Reuters",
       "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPM1ZuUGYwSEtEc3d3RUtreXp1YmpsSEZWYzUxT0p2azQ2Sm5PVWdZR3pPUmlOR3ZZMVJORGF4N3BfZXBQTWVrRmo3Zk1xeEVYQTF1WTlzTTA5WXFSYzdpLU9xUnJLTXVSUWlaUF9ObHZwVlZndm9LTDlXTmFrTlVuS1o0X3dscGZ1OEk5c1NPRHVuT29qN1ZFT1dUNkx2VkVaT1ZEOTd4SGdEdlE?oc=5"
-    },
-    {
-      "title": "Pound Sterling slides to fresh 20-month lows ahead of key data",
-      "source": "FXStreet",
-      "category": "CENTRAL BANKS",
-      "currency": "JPY",
-      "dir": "BULLISH",
-      "impact": "MEDIUM",
-      "publishedAt": "2026-12-14T15:22:35Z",
-      "currencyImpacts": [
-        {
-          "code": "JPY",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Pound Sterling slides to fresh 20-month lows ahead of key data. Pound Sterling slides to fresh 20-month lows ahead of key data FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for JPY interest rate differentials, real yields, and relative positioning against G8 peers.",
-      "keyTakeaways": [
-        "Pound Sterling slides to fresh 20-month lows ahead of key data (FXStreet) — reshapes near-term JPY macro expectations across central banks.",
-        "JPY front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
-        "JPY directional bias remains bullish pending confirmation from upcoming prints and volatility."
-      ],
-      "fullArticleText": "Pound Sterling slides to fresh 20-month lows ahead of key data FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQbnlIMnlMbGRJSlV5Vk5QbW4tdDNqb3U0amdXb0FsZzZSTWxUa0x6TVQ3MGp3THc0NkRzQUtXRDB1UndydmtEektDcnlSUHBUbkd6V2RKT1FpekljTkYxOTkwOEU2SjRXSlBYMzUyLXBzQlMxV0l5ZUFCYkZ1S0pNazd4OENCYk1hUldBU3IxT0NpTEpwX20wRjd5WXE1aHJuUXhlTHNDeEs?oc=5"
     },
     {
       "title": "Euro starts the week under pressure as ECB meeting looms",
@@ -10806,29 +10806,6 @@
       ],
       "fullArticleText": "USD/CAD Price Forecast: Rebounds near 1.4400, 21-month highs FXStreet",
       "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNODBFNGdLSHFzR19iWUJIV01DYnQ1b3FkOW1aMHhtTENlVGtXNDVlczVVU01HVnl4WlpiRFpOaklmSkhrMzJyREhTWVJYM1VTM3BTNGJBb0NkMWd2SEVzb2ZfeGx3MkVHWDl5WVV4YU9WNGFLaDVoZ2l6NnhpYTVXMWtuNDN2ekhETmJwc3VtOVI2R3NJWjRQMjg3eWpUSHliVVE?oc=5"
-    },
-    {
-      "title": "CEE FX: Forint favoured as NBH and CNB expected to hold rates - ING",
-      "source": "FXStreet",
-      "category": "CENTRAL BANKS",
-      "currency": "NZD",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "2026-12-14T08:23:48Z",
-      "currencyImpacts": [
-        {
-          "code": "NZD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "CEE FX: Forint favoured as NBH and CNB expected to hold rates - ING. CEE FX: Forint favoured as NBH and CNB expected to hold rates - ING FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for NZD interest rate differentials, real yields, and relative positioning against G8 peers.",
-      "keyTakeaways": [
-        "CEE FX: Forint favoured as NBH and CNB expected to hold rates - ING (FXStreet) — reshapes near-term NZD macro expectations across central banks.",
-        "NZD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
-        "NZD directional bias remains bullish pending confirmation from upcoming prints and volatility."
-      ],
-      "fullArticleText": "CEE FX: Forint favoured as NBH and CNB expected to hold rates - ING FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPYXVTaXotNDhBU3doTzNFek8xaS0xaVJzM2x2U0VuYVFvSnhKUjVrengwUXpvRmhDcTBWSllSWWQ4UjV5SFZ0YlNHWGRKZkVPd05wUGw0MmJWLUI4OUZtckwxWU40b0NqRFVKaS1oS2QwVFZweWcyQlFTVFgwQ1hXOVpjSmRFLW02QVM2X2FTNm1yR0VCSXlSd0tTS0hZSzlFSWkxMUFQSDZIUFU?oc=5"
     },
     {
       "title": "Best brokerage account bonuses of December 2026: Get up to $10,000",
@@ -81830,80 +81807,6 @@
           "pillar": "GROWTH",
           "impact": "HIGH",
           "isMain": true,
-          "title": "Advance Retail Sales MoM",
-          "actual": "0.01%",
-          "forecast": "—",
-          "previous": "0.29%",
-          "lastReleaseDate": "2026-11-01",
-          "nextReleaseDate": "Upcoming Cycle",
-          "source": "FRED Official (RSAFS)",
-          "history": [
-            {
-              "date": "2026-11-01",
-              "actual": "0.01%",
-              "forecast": "—",
-              "previous": "0.29%"
-            },
-            {
-              "date": "2026-10-01",
-              "actual": "0.29%",
-              "forecast": "—",
-              "previous": "0.82%"
-            },
-            {
-              "date": "2026-09-01",
-              "actual": "0.82%",
-              "forecast": "—",
-              "previous": "1.45%"
-            },
-            {
-              "date": "2026-08-01",
-              "actual": "1.45%",
-              "forecast": "—",
-              "previous": "-0.41%"
-            },
-            {
-              "date": "2026-07-01",
-              "actual": "-0.41%",
-              "forecast": "—",
-              "previous": "0.20%"
-            },
-            {
-              "date": "2026-06-01",
-              "actual": "0.20%",
-              "forecast": "—",
-              "previous": "1.04%"
-            },
-            {
-              "date": "2026-05-01",
-              "actual": "1.04%",
-              "forecast": "—",
-              "previous": "0.59%"
-            },
-            {
-              "date": "2026-04-01",
-              "actual": "0.59%",
-              "forecast": "—",
-              "previous": "1.66%"
-            },
-            {
-              "date": "2026-03-01",
-              "actual": "1.66%",
-              "forecast": "—",
-              "previous": "0.87%"
-            },
-            {
-              "date": "2026-02-01",
-              "actual": "0.87%",
-              "forecast": "—",
-              "previous": "-0.62%"
-            }
-          ]
-        },
-        {
-          "pillar": "GROWTH",
-          "impact": "HIGH",
-          "isMain": true,
           "title": "Durable Goods Orders MoM",
           "actual": "0.20%",
           "forecast": "0.60%",
@@ -82266,80 +82169,6 @@
           "pillar": "GROWTH",
           "impact": "HIGH",
           "isMain": true,
-          "title": "Preliminary GDP QoQ",
-          "actual": "4.30%",
-          "forecast": "—",
-          "previous": "2.20%",
-          "lastReleaseDate": "2026-07-01",
-          "nextReleaseDate": "Upcoming Cycle",
-          "source": "FRED Official (A191RL1Q225SBEA)",
-          "history": [
-            {
-              "date": "2026-07-01",
-              "actual": "4.30%",
-              "forecast": "—",
-              "previous": "2.20%"
-            },
-            {
-              "date": "2026-04-01",
-              "actual": "2.20%",
-              "forecast": "—",
-              "previous": "2.50%"
-            },
-            {
-              "date": "2026-01-01",
-              "actual": "2.50%",
-              "forecast": "—",
-              "previous": "0.20%"
-            },
-            {
-              "date": "2025-10-01",
-              "actual": "0.20%",
-              "forecast": "—",
-              "previous": "3.90%"
-            },
-            {
-              "date": "2025-07-01",
-              "actual": "3.90%",
-              "forecast": "—",
-              "previous": "4.00%"
-            },
-            {
-              "date": "2025-04-01",
-              "actual": "4.00%",
-              "forecast": "—",
-              "previous": "0.10%"
-            },
-            {
-              "date": "2025-01-01",
-              "actual": "0.10%",
-              "forecast": "—",
-              "previous": "2.40%"
-            },
-            {
-              "date": "2024-10-01",
-              "actual": "2.40%",
-              "forecast": "—",
-              "previous": "3.20%"
-            },
-            {
-              "date": "2024-07-01",
-              "actual": "3.20%",
-              "forecast": "—",
-              "previous": "3.60%"
-            },
-            {
-              "date": "2024-04-01",
-              "actual": "3.60%",
-              "forecast": "—",
-              "previous": "1.40%"
-            }
-          ]
-        },
-        {
-          "pillar": "GROWTH",
-          "impact": "HIGH",
-          "isMain": true,
           "title": "Retail Sales MoM",
           "actual": "0.30%",
           "forecast": "0.20%",
@@ -82366,80 +82195,6 @@
               "actual": "1.50%",
               "forecast": "0.80%",
               "previous": "-0.40%"
-            }
-          ]
-        },
-        {
-          "pillar": "INFLATION",
-          "impact": "HIGH",
-          "isMain": true,
-          "title": "Core CPI MoM",
-          "actual": "0.24%",
-          "forecast": "—",
-          "previous": "0.30%",
-          "lastReleaseDate": "2026-11-01",
-          "nextReleaseDate": "Upcoming Cycle",
-          "source": "FRED Official (CPILFESL)",
-          "history": [
-            {
-              "date": "2026-11-01",
-              "actual": "0.24%",
-              "forecast": "—",
-              "previous": "0.30%"
-            },
-            {
-              "date": "2026-10-01",
-              "actual": "0.30%",
-              "forecast": "—",
-              "previous": "0.33%"
-            },
-            {
-              "date": "2026-09-01",
-              "actual": "0.33%",
-              "forecast": "—",
-              "previous": "0.29%"
-            },
-            {
-              "date": "2026-08-01",
-              "actual": "0.29%",
-              "forecast": "—",
-              "previous": "0.22%"
-            },
-            {
-              "date": "2026-07-01",
-              "actual": "0.22%",
-              "forecast": "—",
-              "previous": "-0.02%"
-            },
-            {
-              "date": "2026-06-01",
-              "actual": "-0.02%",
-              "forecast": "—",
-              "previous": "0.21%"
-            },
-            {
-              "date": "2026-05-01",
-              "actual": "0.21%",
-              "forecast": "—",
-              "previous": "0.38%"
-            },
-            {
-              "date": "2026-04-01",
-              "actual": "0.38%",
-              "forecast": "—",
-              "previous": "0.20%"
-            },
-            {
-              "date": "2026-03-01",
-              "actual": "0.20%",
-              "forecast": "—",
-              "previous": "0.22%"
-            },
-            {
-              "date": "2026-02-01",
-              "actual": "0.22%",
-              "forecast": "—",
-              "previous": "0.30%"
             }
           ]
         },
@@ -82633,80 +82388,6 @@
               "actual": "0.40%",
               "forecast": "—",
               "previous": "0.32%"
-            }
-          ]
-        },
-        {
-          "pillar": "INFLATION",
-          "impact": "HIGH",
-          "isMain": true,
-          "title": "Core PCE Price Index YoY",
-          "actual": "3.26%",
-          "forecast": "—",
-          "previous": "3.14%",
-          "lastReleaseDate": "2026-10-01",
-          "nextReleaseDate": "Upcoming Cycle",
-          "source": "FRED Official (PCEPILFE)",
-          "history": [
-            {
-              "date": "2026-10-01",
-              "actual": "3.26%",
-              "forecast": "—",
-              "previous": "3.14%"
-            },
-            {
-              "date": "2026-09-01",
-              "actual": "3.14%",
-              "forecast": "—",
-              "previous": "3.05%"
-            },
-            {
-              "date": "2026-08-01",
-              "actual": "3.05%",
-              "forecast": "—",
-              "previous": "3.00%"
-            },
-            {
-              "date": "2026-07-01",
-              "actual": "3.00%",
-              "forecast": "—",
-              "previous": "3.04%"
-            },
-            {
-              "date": "2026-06-01",
-              "actual": "3.04%",
-              "forecast": "—",
-              "previous": "3.16%"
-            },
-            {
-              "date": "2026-05-01",
-              "actual": "3.16%",
-              "forecast": "—",
-              "previous": "3.08%"
-            },
-            {
-              "date": "2026-04-01",
-              "actual": "3.08%",
-              "forecast": "—",
-              "previous": "3.11%"
-            },
-            {
-              "date": "2026-03-01",
-              "actual": "3.11%",
-              "forecast": "—",
-              "previous": "2.96%"
-            },
-            {
-              "date": "2026-02-01",
-              "actual": "2.96%",
-              "forecast": "—",
-              "previous": "2.94%"
-            },
-            {
-              "date": "2026-01-01",
-              "actual": "2.94%",
-              "forecast": "—",
-              "previous": "2.87%"
             }
           ]
         },
@@ -82969,80 +82650,6 @@
               "actual": "5.50%",
               "forecast": "5.30%",
               "previous": "4.90%"
-            }
-          ]
-        },
-        {
-          "pillar": "INFLATION",
-          "impact": "HIGH",
-          "isMain": true,
-          "title": "Producer Price Index (PPI) MoM",
-          "actual": "-1.52%",
-          "forecast": "—",
-          "previous": "0.19%",
-          "lastReleaseDate": "2026-11-01",
-          "nextReleaseDate": "Upcoming Cycle",
-          "source": "FRED Official (PPIACO)",
-          "history": [
-            {
-              "date": "2026-11-01",
-              "actual": "-1.52%",
-              "forecast": "—",
-              "previous": "0.19%"
-            },
-            {
-              "date": "2026-10-01",
-              "actual": "0.19%",
-              "forecast": "—",
-              "previous": "2.47%"
-            },
-            {
-              "date": "2026-09-01",
-              "actual": "2.47%",
-              "forecast": "—",
-              "previous": "0.98%"
-            },
-            {
-              "date": "2026-08-01",
-              "actual": "0.98%",
-              "forecast": "—",
-              "previous": "-0.31%"
-            },
-            {
-              "date": "2026-07-01",
-              "actual": "-0.31%",
-              "forecast": "—",
-              "previous": "-1.55%"
-            },
-            {
-              "date": "2026-06-01",
-              "actual": "-1.55%",
-              "forecast": "—",
-              "previous": "2.67%"
-            },
-            {
-              "date": "2026-05-01",
-              "actual": "2.67%",
-              "forecast": "—",
-              "previous": "2.40%"
-            },
-            {
-              "date": "2026-04-01",
-              "actual": "2.40%",
-              "forecast": "—",
-              "previous": "2.44%"
-            },
-            {
-              "date": "2026-03-01",
-              "actual": "2.44%",
-              "forecast": "—",
-              "previous": "2.25%"
-            },
-            {
-              "date": "2026-02-01",
-              "actual": "2.25%",
-              "forecast": "—",
-              "previous": "0.87%"
             }
           ]
         },
@@ -83804,80 +83411,6 @@
               "actual": "1.31%",
               "forecast": "—",
               "previous": "0.96%"
-            }
-          ]
-        },
-        {
-          "pillar": "GROWTH",
-          "impact": "MEDIUM",
-          "isMain": true,
-          "title": "Industrial Production MoM",
-          "actual": "-0.12%",
-          "forecast": "—",
-          "previous": "-0.39%",
-          "lastReleaseDate": "2026-11-01",
-          "nextReleaseDate": "Upcoming Cycle",
-          "source": "FRED Official (INDPRO)",
-          "history": [
-            {
-              "date": "2026-11-01",
-              "actual": "-0.12%",
-              "forecast": "—",
-              "previous": "-0.39%"
-            },
-            {
-              "date": "2026-10-01",
-              "actual": "-0.39%",
-              "forecast": "—",
-              "previous": "0.57%"
-            },
-            {
-              "date": "2026-09-01",
-              "actual": "0.57%",
-              "forecast": "—",
-              "previous": "-0.02%"
-            },
-            {
-              "date": "2026-08-01",
-              "actual": "-0.02%",
-              "forecast": "—",
-              "previous": "0.29%"
-            },
-            {
-              "date": "2026-07-01",
-              "actual": "0.29%",
-              "forecast": "—",
-              "previous": "0.17%"
-            },
-            {
-              "date": "2026-06-01",
-              "actual": "0.17%",
-              "forecast": "—",
-              "previous": "0.14%"
-            },
-            {
-              "date": "2026-05-01",
-              "actual": "0.14%",
-              "forecast": "—",
-              "previous": "0.47%"
-            },
-            {
-              "date": "2026-04-01",
-              "actual": "0.47%",
-              "forecast": "—",
-              "previous": "0.14%"
-            },
-            {
-              "date": "2026-03-01",
-              "actual": "0.14%",
-              "forecast": "—",
-              "previous": "0.69%"
-            },
-            {
-              "date": "2026-02-01",
-              "actual": "0.69%",
-              "forecast": "—",
-              "previous": "-0.37%"
             }
           ]
         },
@@ -84691,154 +84224,6 @@
           "pillar": "GROWTH",
           "impact": "HIGH",
           "isMain": true,
-          "title": "Eurozone Flash GDP QoQ",
-          "actual": "0.38%",
-          "forecast": "—",
-          "previous": "0.66%",
-          "lastReleaseDate": "2026-07-01",
-          "nextReleaseDate": "Upcoming Cycle",
-          "source": "FRED Official (CLVMEURSCAB1GQEA19)",
-          "history": [
-            {
-              "date": "2026-07-01",
-              "actual": "0.38%",
-              "forecast": "—",
-              "previous": "0.66%"
-            },
-            {
-              "date": "2026-04-01",
-              "actual": "0.66%",
-              "forecast": "—",
-              "previous": "-0.01%"
-            },
-            {
-              "date": "2026-01-01",
-              "actual": "-0.01%",
-              "forecast": "—",
-              "previous": "0.23%"
-            },
-            {
-              "date": "2025-10-01",
-              "actual": "0.23%",
-              "forecast": "—",
-              "previous": "0.31%"
-            },
-            {
-              "date": "2025-07-01",
-              "actual": "0.31%",
-              "forecast": "—",
-              "previous": "0.03%"
-            },
-            {
-              "date": "2025-04-01",
-              "actual": "0.03%",
-              "forecast": "—",
-              "previous": "0.48%"
-            },
-            {
-              "date": "2025-01-01",
-              "actual": "0.48%",
-              "forecast": "—",
-              "previous": "0.29%"
-            },
-            {
-              "date": "2024-10-01",
-              "actual": "0.29%",
-              "forecast": "—",
-              "previous": "0.55%"
-            },
-            {
-              "date": "2024-07-01",
-              "actual": "0.55%",
-              "forecast": "—",
-              "previous": "0.24%"
-            },
-            {
-              "date": "2024-04-01",
-              "actual": "0.24%",
-              "forecast": "—",
-              "previous": "0.47%"
-            }
-          ]
-        },
-        {
-          "pillar": "GROWTH",
-          "impact": "HIGH",
-          "isMain": true,
-          "title": "Eurozone Flash GDP YoY",
-          "actual": "1.27%",
-          "forecast": "—",
-          "previous": "1.19%",
-          "lastReleaseDate": "2026-07-01",
-          "nextReleaseDate": "Upcoming Cycle",
-          "source": "FRED Official (CLVMEURSCAB1GQEA19)",
-          "history": [
-            {
-              "date": "2026-07-01",
-              "actual": "1.27%",
-              "forecast": "—",
-              "previous": "1.19%"
-            },
-            {
-              "date": "2026-04-01",
-              "actual": "1.19%",
-              "forecast": "—",
-              "previous": "0.56%"
-            },
-            {
-              "date": "2026-01-01",
-              "actual": "0.56%",
-              "forecast": "—",
-              "previous": "1.05%"
-            },
-            {
-              "date": "2025-10-01",
-              "actual": "1.05%",
-              "forecast": "—",
-              "previous": "1.11%"
-            },
-            {
-              "date": "2025-07-01",
-              "actual": "1.11%",
-              "forecast": "—",
-              "previous": "1.36%"
-            },
-            {
-              "date": "2025-04-01",
-              "actual": "1.36%",
-              "forecast": "—",
-              "previous": "1.57%"
-            },
-            {
-              "date": "2025-01-01",
-              "actual": "1.57%",
-              "forecast": "—",
-              "previous": "1.56%"
-            },
-            {
-              "date": "2024-10-01",
-              "actual": "1.56%",
-              "forecast": "—",
-              "previous": "1.30%"
-            },
-            {
-              "date": "2024-07-01",
-              "actual": "1.30%",
-              "forecast": "—",
-              "previous": "0.96%"
-            },
-            {
-              "date": "2024-04-01",
-              "actual": "0.96%",
-              "forecast": "—",
-              "previous": "0.92%"
-            }
-          ]
-        },
-        {
-          "pillar": "GROWTH",
-          "impact": "HIGH",
-          "isMain": true,
           "title": "Ifo Business Climate",
           "actual": "90.70",
           "forecast": "90.70",
@@ -84916,80 +84301,6 @@
               "actual": "34.70",
               "forecast": "40",
               "previous": "34.20"
-            }
-          ]
-        },
-        {
-          "pillar": "INFLATION",
-          "impact": "HIGH",
-          "isMain": true,
-          "title": "Eurozone Final HICP Headline CPI YoY",
-          "actual": "3.63%",
-          "forecast": "—",
-          "previous": "4.01%",
-          "lastReleaseDate": "2026-11-01",
-          "nextReleaseDate": "Upcoming Cycle",
-          "source": "FRED Official (CP0000EZ19M086NEST)",
-          "history": [
-            {
-              "date": "2026-11-01",
-              "actual": "3.63%",
-              "forecast": "—",
-              "previous": "4.01%"
-            },
-            {
-              "date": "2026-10-01",
-              "actual": "4.01%",
-              "forecast": "—",
-              "previous": "3.76%"
-            },
-            {
-              "date": "2026-09-01",
-              "actual": "3.76%",
-              "forecast": "—",
-              "previous": "3.23%"
-            },
-            {
-              "date": "2026-08-01",
-              "actual": "3.23%",
-              "forecast": "—",
-              "previous": "2.93%"
-            },
-            {
-              "date": "2026-07-01",
-              "actual": "2.93%",
-              "forecast": "—",
-              "previous": "2.73%"
-            },
-            {
-              "date": "2026-06-01",
-              "actual": "2.73%",
-              "forecast": "—",
-              "previous": "3.14%"
-            },
-            {
-              "date": "2026-05-01",
-              "actual": "3.14%",
-              "forecast": "—",
-              "previous": "3.00%"
-            },
-            {
-              "date": "2026-04-01",
-              "actual": "3.00%",
-              "forecast": "—",
-              "previous": "2.53%"
-            },
-            {
-              "date": "2026-03-01",
-              "actual": "2.53%",
-              "forecast": "—",
-              "previous": "1.87%"
-            },
-            {
-              "date": "2026-02-01",
-              "actual": "1.87%",
-              "forecast": "—",
-              "previous": "1.64%"
             }
           ]
         },
@@ -87569,80 +86880,6 @@
           "pillar": "GROWTH",
           "impact": "HIGH",
           "isMain": true,
-          "title": "Japan Preliminary GDP QoQ",
-          "actual": "-0.02%",
-          "forecast": "—",
-          "previous": "0.43%",
-          "lastReleaseDate": "2026-07-01",
-          "nextReleaseDate": "Upcoming Cycle",
-          "source": "FRED Official (JPNRGDPEXP)",
-          "history": [
-            {
-              "date": "2026-07-01",
-              "actual": "-0.02%",
-              "forecast": "—",
-              "previous": "0.43%"
-            },
-            {
-              "date": "2026-04-01",
-              "actual": "0.43%",
-              "forecast": "—",
-              "previous": "0.47%"
-            },
-            {
-              "date": "2026-01-01",
-              "actual": "0.47%",
-              "forecast": "—",
-              "previous": "0.27%"
-            },
-            {
-              "date": "2025-10-01",
-              "actual": "0.27%",
-              "forecast": "—",
-              "previous": "-0.38%"
-            },
-            {
-              "date": "2025-07-01",
-              "actual": "-0.38%",
-              "forecast": "—",
-              "previous": "0.19%"
-            },
-            {
-              "date": "2025-04-01",
-              "actual": "0.19%",
-              "forecast": "—",
-              "previous": "0.52%"
-            },
-            {
-              "date": "2025-01-01",
-              "actual": "0.52%",
-              "forecast": "—",
-              "previous": "0.29%"
-            },
-            {
-              "date": "2024-10-01",
-              "actual": "0.29%",
-              "forecast": "—",
-              "previous": "0.87%"
-            },
-            {
-              "date": "2024-07-01",
-              "actual": "0.87%",
-              "forecast": "—",
-              "previous": "-0.07%"
-            },
-            {
-              "date": "2024-04-01",
-              "actual": "-0.07%",
-              "forecast": "—",
-              "previous": "-0.09%"
-            }
-          ]
-        },
-        {
-          "pillar": "GROWTH",
-          "impact": "HIGH",
-          "isMain": true,
           "title": "Japan Revised GDP QoQ",
           "actual": "-0.02%",
           "forecast": "—",
@@ -89004,80 +88241,6 @@
           "pillar": "LABOR",
           "impact": "MEDIUM",
           "isMain": true,
-          "title": "Japan Unemployment Rate",
-          "actual": "2.40%",
-          "forecast": "—",
-          "previous": "2.40%",
-          "lastReleaseDate": "2026-10-01",
-          "nextReleaseDate": "Upcoming Cycle",
-          "source": "FRED Official (LRUNTTTTJPM156S)",
-          "history": [
-            {
-              "date": "2026-10-01",
-              "actual": "2.40%",
-              "forecast": "—",
-              "previous": "2.40%"
-            },
-            {
-              "date": "2026-09-01",
-              "actual": "2.40%",
-              "forecast": "—",
-              "previous": "2.50%"
-            },
-            {
-              "date": "2026-08-01",
-              "actual": "2.50%",
-              "forecast": "—",
-              "previous": "2.40%"
-            },
-            {
-              "date": "2026-07-01",
-              "actual": "2.40%",
-              "forecast": "—",
-              "previous": "2.50%"
-            },
-            {
-              "date": "2026-06-01",
-              "actual": "2.50%",
-              "forecast": "—",
-              "previous": "2.50%"
-            },
-            {
-              "date": "2026-05-01",
-              "actual": "2.50%",
-              "forecast": "—",
-              "previous": "2.50%"
-            },
-            {
-              "date": "2026-04-01",
-              "actual": "2.50%",
-              "forecast": "—",
-              "previous": "2.70%"
-            },
-            {
-              "date": "2026-03-01",
-              "actual": "2.70%",
-              "forecast": "—",
-              "previous": "2.60%"
-            },
-            {
-              "date": "2026-02-01",
-              "actual": "2.60%",
-              "forecast": "—",
-              "previous": "2.70%"
-            },
-            {
-              "date": "2026-01-01",
-              "actual": "2.70%",
-              "forecast": "—",
-              "previous": "2.60%"
-            }
-          ]
-        },
-        {
-          "pillar": "LABOR",
-          "impact": "MEDIUM",
-          "isMain": true,
           "title": "Jobs/applications ratio",
           "actual": "1.19",
           "forecast": "1.19",
@@ -89154,154 +88317,6 @@
         }
       ],
       "CHF": [
-        {
-          "pillar": "GROWTH",
-          "impact": "HIGH",
-          "isMain": true,
-          "title": "Swiss GDP QoQ",
-          "actual": "-0.06%",
-          "forecast": "—",
-          "previous": "1.67%",
-          "lastReleaseDate": "2026-07-01",
-          "nextReleaseDate": "Upcoming Cycle",
-          "source": "FRED Official (CLVMNACSCAB1GQCH)",
-          "history": [
-            {
-              "date": "2026-07-01",
-              "actual": "-0.06%",
-              "forecast": "—",
-              "previous": "1.67%"
-            },
-            {
-              "date": "2026-04-01",
-              "actual": "1.67%",
-              "forecast": "—",
-              "previous": "0.49%"
-            },
-            {
-              "date": "2026-01-01",
-              "actual": "0.49%",
-              "forecast": "—",
-              "previous": "0.48%"
-            },
-            {
-              "date": "2025-10-01",
-              "actual": "0.48%",
-              "forecast": "—",
-              "previous": "-0.35%"
-            },
-            {
-              "date": "2025-07-01",
-              "actual": "-0.35%",
-              "forecast": "—",
-              "previous": "0.00%"
-            },
-            {
-              "date": "2025-04-01",
-              "actual": "0.00%",
-              "forecast": "—",
-              "previous": "0.89%"
-            },
-            {
-              "date": "2025-01-01",
-              "actual": "0.89%",
-              "forecast": "—",
-              "previous": "0.37%"
-            },
-            {
-              "date": "2024-10-01",
-              "actual": "0.37%",
-              "forecast": "—",
-              "previous": "0.53%"
-            },
-            {
-              "date": "2024-07-01",
-              "actual": "0.53%",
-              "forecast": "—",
-              "previous": "0.92%"
-            },
-            {
-              "date": "2024-04-01",
-              "actual": "0.92%",
-              "forecast": "—",
-              "previous": "-0.05%"
-            }
-          ]
-        },
-        {
-          "pillar": "GROWTH",
-          "impact": "HIGH",
-          "isMain": true,
-          "title": "Swiss GDP YoY",
-          "actual": "2.60%",
-          "forecast": "—",
-          "previous": "2.30%",
-          "lastReleaseDate": "2026-07-01",
-          "nextReleaseDate": "Upcoming Cycle",
-          "source": "FRED Official (CLVMNACSCAB1GQCH)",
-          "history": [
-            {
-              "date": "2026-07-01",
-              "actual": "2.60%",
-              "forecast": "—",
-              "previous": "2.30%"
-            },
-            {
-              "date": "2026-04-01",
-              "actual": "2.30%",
-              "forecast": "—",
-              "previous": "0.62%"
-            },
-            {
-              "date": "2026-01-01",
-              "actual": "0.62%",
-              "forecast": "—",
-              "previous": "1.02%"
-            },
-            {
-              "date": "2025-10-01",
-              "actual": "1.02%",
-              "forecast": "—",
-              "previous": "0.91%"
-            },
-            {
-              "date": "2025-07-01",
-              "actual": "0.91%",
-              "forecast": "—",
-              "previous": "1.81%"
-            },
-            {
-              "date": "2025-04-01",
-              "actual": "1.81%",
-              "forecast": "—",
-              "previous": "2.74%"
-            },
-            {
-              "date": "2025-01-01",
-              "actual": "2.74%",
-              "forecast": "—",
-              "previous": "1.77%"
-            },
-            {
-              "date": "2024-10-01",
-              "actual": "1.77%",
-              "forecast": "—",
-              "previous": "1.96%"
-            },
-            {
-              "date": "2024-07-01",
-              "actual": "1.96%",
-              "forecast": "—",
-              "previous": "1.78%"
-            },
-            {
-              "date": "2024-04-01",
-              "actual": "1.78%",
-              "forecast": "—",
-              "previous": "0.53%"
-            }
-          ]
-        },
         {
           "pillar": "GROWTH",
           "impact": "MEDIUM",
@@ -89886,80 +88901,6 @@
               "actual": "3.90%",
               "forecast": "3.90%",
               "previous": "3.90%"
-            }
-          ]
-        },
-        {
-          "pillar": "LABOR",
-          "impact": "HIGH",
-          "isMain": true,
-          "title": "Australia Unemployment Rate",
-          "actual": "4.86%",
-          "forecast": "—",
-          "previous": "4.74%",
-          "lastReleaseDate": "2026-10-01",
-          "nextReleaseDate": "Upcoming Cycle",
-          "source": "FRED Official (LRUNTTTTAUM156S)",
-          "history": [
-            {
-              "date": "2026-10-01",
-              "actual": "4.86%",
-              "forecast": "—",
-              "previous": "4.74%"
-            },
-            {
-              "date": "2026-09-01",
-              "actual": "4.74%",
-              "forecast": "—",
-              "previous": "4.67%"
-            },
-            {
-              "date": "2026-08-01",
-              "actual": "4.67%",
-              "forecast": "—",
-              "previous": "4.50%"
-            },
-            {
-              "date": "2026-07-01",
-              "actual": "4.50%",
-              "forecast": "—",
-              "previous": "4.45%"
-            },
-            {
-              "date": "2026-06-01",
-              "actual": "4.45%",
-              "forecast": "—",
-              "previous": "4.40%"
-            },
-            {
-              "date": "2026-05-01",
-              "actual": "4.40%",
-              "forecast": "—",
-              "previous": "4.50%"
-            },
-            {
-              "date": "2026-04-01",
-              "actual": "4.50%",
-              "forecast": "—",
-              "previous": "4.29%"
-            },
-            {
-              "date": "2026-03-01",
-              "actual": "4.29%",
-              "forecast": "—",
-              "previous": "4.30%"
-            },
-            {
-              "date": "2026-02-01",
-              "actual": "4.30%",
-              "forecast": "—",
-              "previous": "4.08%"
-            },
-            {
-              "date": "2026-01-01",
-              "actual": "4.08%",
-              "forecast": "—",
-              "previous": "4.11%"
             }
           ]
         },
@@ -91260,80 +90201,6 @@
               "actual": "0.20%",
               "forecast": "—",
               "previous": "0.20%"
-            }
-          ]
-        },
-        {
-          "pillar": "LABOR",
-          "impact": "HIGH",
-          "isMain": true,
-          "title": "Canadian Unemployment Rate",
-          "actual": "6.40%",
-          "forecast": "—",
-          "previous": "6.70%",
-          "lastReleaseDate": "2026-11-01",
-          "nextReleaseDate": "Upcoming Cycle",
-          "source": "FRED Official (LRUNTTTTCAM156S)",
-          "history": [
-            {
-              "date": "2026-11-01",
-              "actual": "6.40%",
-              "forecast": "—",
-              "previous": "6.70%"
-            },
-            {
-              "date": "2026-10-01",
-              "actual": "6.70%",
-              "forecast": "—",
-              "previous": "6.50%"
-            },
-            {
-              "date": "2026-09-01",
-              "actual": "6.50%",
-              "forecast": "—",
-              "previous": "6.40%"
-            },
-            {
-              "date": "2026-08-01",
-              "actual": "6.40%",
-              "forecast": "—",
-              "previous": "6.40%"
-            },
-            {
-              "date": "2026-07-01",
-              "actual": "6.40%",
-              "forecast": "—",
-              "previous": "6.50%"
-            },
-            {
-              "date": "2026-06-01",
-              "actual": "6.50%",
-              "forecast": "—",
-              "previous": "6.60%"
-            },
-            {
-              "date": "2026-05-01",
-              "actual": "6.60%",
-              "forecast": "—",
-              "previous": "6.90%"
-            },
-            {
-              "date": "2026-04-01",
-              "actual": "6.90%",
-              "forecast": "—",
-              "previous": "6.70%"
-            },
-            {
-              "date": "2026-03-01",
-              "actual": "6.70%",
-              "forecast": "—",
-              "previous": "6.70%"
-            },
-            {
-              "date": "2026-02-01",
-              "actual": "6.70%",
-              "forecast": "—",
-              "previous": "6.50%"
             }
           ]
         },
