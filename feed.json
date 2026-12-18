@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-18T00:01:08Z",
-  "lastAiSearchAt": "2026-12-18T00:01:08Z",
+  "updatedAt": "2026-12-18T00:31:25Z",
+  "lastAiSearchAt": "2026-12-18T00:31:25Z",
   "crossAsset": {
     "regime": "RISK-OFF",
     "vix": 20.4,
@@ -449,7 +449,7 @@
     },
     "GBP": {
       "bank": "Bank of England (BoE)",
-      "score": 72,
+      "score": 74,
       "bias": "BULLISH",
       "stance": "Gradual Cut",
       "policy": 4.0,
@@ -461,9 +461,9 @@
       "reerDeviationPct": 1.2,
       "conviction": "High Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 80,
+        "centralBankPolicy": 82,
         "yieldsAndCarry": 74,
-        "inflationDynamics": 70,
+        "inflationDynamics": 72,
         "laborAndMacroReleases": 85,
         "cftcInstitutionalFlows": 50,
         "reerAndRiskRegime": 50,
@@ -946,7 +946,7 @@
     },
     "AUD": {
       "bank": "Reserve Bank of Australia (RBA)",
-      "score": 40,
+      "score": 44,
       "bias": "NEUTRAL",
       "stance": "Cautious Hold",
       "policy": 4.6,
@@ -958,9 +958,9 @@
       "reerDeviationPct": -0.8,
       "conviction": "Moderate Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 42,
+        "centralBankPolicy": 46,
         "yieldsAndCarry": 70,
-        "inflationDynamics": 38,
+        "inflationDynamics": 42,
         "laborAndMacroReleases": 20,
         "cftcInstitutionalFlows": 50,
         "reerAndRiskRegime": 32,
@@ -1967,21 +1967,21 @@
       "title": "Pound loses its BoE rate hike by a single vote and rises anyway",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
-      "currency": "NZD",
+      "currency": "GBP",
       "dir": "BULLISH",
       "impact": "HIGH",
       "publishedAt": "2026-12-17T23:00:00Z",
       "currencyImpacts": [
         {
-          "code": "NZD",
+          "code": "GBP",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Pound loses its BoE rate hike by a single vote and rises anyway. Pound loses its BoE rate hike by a single vote and rises anyway FXStreet Market participants are evaluating the implications for the NZD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "Pound loses its BoE rate hike by a single vote and rises anyway. Pound loses its BoE rate hike by a single vote and rises anyway FXStreet Market participants are evaluating the implications for the GBP interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "Headline Development (FXStreet): Pound loses its BoE rate hike by a single vote and rises anyway.",
-        "Policy & Yield Channel (NZD): Directly influences market pricing for the NZD central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (NZD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 NZD crosses."
+        "Policy & Yield Channel (GBP): Directly influences market pricing for the GBP central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (GBP • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 GBP crosses."
       ],
       "fullArticleText": "Pound loses its BoE rate hike by a single vote and rises anyway FXStreet",
       "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQSW44ZDdfS3h0eE9vVWVyVng2bWJrRlVlcWIwQldLNl9odXp0bG5XeTZHaDdIMEI4ZnRSazUtb21lNHY5clphNEk4RDlEYzFmcXNuS0tuZk1ZRmNFSlhhT19vWEl5WGNBTDRuNk1sNHVhd3RYRDQxNHVRazE4Rndzc3lnY1RyOWk0RW9FNkc3V0tfU3JaUTVvSy1CX1g4c1pZa3N2Umk3ejN4QQ?oc=5"
@@ -2077,6 +2077,29 @@
       ],
       "fullArticleText": "Aussie Dollar rallies off 18-month low on jobs data and US stocks FXStreet",
       "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNRWlFcDJfSGxDSFpCZGhUeE9pZGNyUjRTNTBNdU85YjJhbmxVajJzMHIzMkRaN2I0eThiajdMSXF6SlotQmFKR3dQRjM0NVVPd1pXOXJyMUQ2R29EaElJbG13QWpXVlFnQTl0WGFhU2RiY2s4Z2FoaXdiRGo4VjhmNG16dFRmUWROanJ1WDQwbnoxa2pVYVhjT2UweEFrYnFKbUNva3BTY1lUVkRy?oc=5"
+    },
+    {
+      "title": "Trump 'disappointed so far' with Fed's Warsh, says rate cuts could help pay down debt",
+      "source": "Reuters",
+      "category": "GEOPOLITICS",
+      "currency": "USD",
+      "dir": "BEARISH",
+      "impact": "HIGH",
+      "publishedAt": "2026-12-17T22:16:06Z",
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BEARISH"
+        }
+      ],
+      "summaryEn": "Trump 'disappointed so far' with Fed's Warsh, says rate cuts could help pay down debt. Trump 'disappointed so far' with Fed's Warsh, says rate cuts could help pay down debt Reuters Market participants are evaluating the implications for the USD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Headline Development (Reuters): Trump 'disappointed so far' with Fed's Warsh, says rate cuts could help pay down debt.",
+        "Policy & Yield Channel (USD): Directly influences market pricing for the USD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (USD • BEARISH): Shifts institutional capital flows and short-term directional bias across major G8 USD crosses."
+      ],
+      "fullArticleText": "Trump 'disappointed so far' with Fed's Warsh, says rate cuts could help pay down debt Reuters",
+      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQV05rQzZqcjlTQXVYYklZdXNwTlhZZ3FsS0NjVmllNjZYSDloQ09xeXQ0S2J0aFdlM2wydWR2LURvNndpXzU0R29ZQlkxT0R6eDlkV3UzV2hfODBzbUNNT0N3NVZSM05sRnlZb3ZkMV9VLW5YTUtQNDZsdXktNDRKMV9pa2V2MUhkQnNvZmVFbk16elpJTkIyTFc5WTZFZnE5c21TTWU3bXcxZk8wWDZ5V0lMdG1HblZYTEx4bHRlTThpQUV6aHhGM2xIRlo?oc=5"
     },
     {
       "title": "Japanese Yen climbs off a four-month low with a BoJ rate hike due",
@@ -2194,27 +2217,50 @@
       "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQbHNEWTVaUVY5Mk5qZERPdDhPVXVXalN4NWNTem5odGVkVFJ5MXBtVVMxdS1PQmdUb2JjZ0l0cHQwR3pCV281TkdoejhnMGlPVnNsYlNFc2hXay12QnNnQmR4Qy1BVWNaTE5SVTZFSUJ6ZFN2aEIwT2xOakZUbmlJN09YU1NtZXZUNlR4Ml80V3Y0azZ4SnQ0NHlDLXNibHFhSWk4dnJKU1pDR3A5U2VkT3BB?oc=5"
     },
     {
-      "title": "Trump 'disappointed so far' with Fed's Warsh, says rate cuts could help pay down debt",
+      "title": "Bank of Japan to raise rates to 31-year high, signal more hikes",
       "source": "Reuters",
-      "category": "GEOPOLITICS",
+      "category": "CENTRAL BANKS",
       "currency": "USD",
-      "dir": "BEARISH",
+      "dir": "BULLISH",
       "impact": "HIGH",
-      "publishedAt": "2026-12-17T20:28:56Z",
+      "publishedAt": "2026-12-17T21:03:07Z",
       "currencyImpacts": [
         {
           "code": "USD",
-          "dir": "BEARISH"
+          "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Trump 'disappointed so far' with Fed's Warsh, says rate cuts could help pay down debt. Trump 'disappointed so far' with Fed's Warsh, says rate cuts could help pay down debt Reuters Market participants are evaluating the implications for the USD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "Bank of Japan to raise rates to 31-year high, signal more hikes. Bank of Japan to raise rates to 31-year high, signal more hikes Reuters Market participants are evaluating the implications for the USD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
-        "Headline Development (Reuters): Trump 'disappointed so far' with Fed's Warsh, says rate cuts could help pay down debt.",
+        "Headline Development (Reuters): Bank of Japan to raise rates to 31-year high, signal more hikes.",
         "Policy & Yield Channel (USD): Directly influences market pricing for the USD central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (USD • BEARISH): Shifts institutional capital flows and short-term directional bias across major G8 USD crosses."
+        "FX Positioning (USD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 USD crosses."
       ],
-      "fullArticleText": "Trump 'disappointed so far' with Fed's Warsh, says rate cuts could help pay down debt Reuters",
-      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQV05rQzZqcjlTQXVYYklZdXNwTlhZZ3FsS0NjVmllNjZYSDloQ09xeXQ0S2J0aFdlM2wydWR2LURvNndpXzU0R29ZQlkxT0R6eDlkV3UzV2hfODBzbUNNT0N3NVZSM05sRnlZb3ZkMV9VLW5YTUtQNDZsdXktNDRKMV9pa2V2MUhkQnNvZmVFbk16elpJTkIyTFc5WTZFZnE5c21TTWU3bXcxZk8wWDZ5V0lMdG1HblZYTEx4bHRlTThpQUV6aHhGM2xIRlo?oc=5"
+      "fullArticleText": "Bank of Japan to raise rates to 31-year high, signal more hikes Reuters",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNcUZ2RDNfcXZPbkpRem55UzRlSEpneTh0T3JTem02dnRpcXJRMmllY2FlZGc4RG9yeWhzenFocERYdUc5X1h0ZnhaU0hsay1lUFV0UHcxYnhLWFdWMWZBUWd2ZjNTQ09vcXRITVVVYm9pWGMzZW5kNDQzZXpYcmpzM3Q5RlhJTS1FU2NhVU5uTmFmQjFDVjBTWW0yMk5fUzQ?oc=5"
+    },
+    {
+      "title": "Bank of England: Final rate hike expected in February - Rabobank",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "GBP",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "2026-12-17T19:08:17Z",
+      "currencyImpacts": [
+        {
+          "code": "GBP",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Bank of England: Final rate hike expected in February - Rabobank. Bank of England: Final rate hike expected in February - Rabobank FXStreet Market participants are evaluating the implications for the GBP interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Headline Development (FXStreet): Bank of England: Final rate hike expected in February - Rabobank.",
+        "Policy & Yield Channel (GBP): Directly influences market pricing for the GBP central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (GBP • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 GBP crosses."
+      ],
+      "fullArticleText": "Bank of England: Final rate hike expected in February - Rabobank FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQS2dMakRDZFpaell3VUtBTzVXZHNSY2oxTWhtN05wbWNfZzhQb1NWTjVkX3pGWjZsekdxMjhEeDFPYkVzRjNiZlNSQy1oSE5vcUQ4T1FyYnFYUmt6RFpYSk5Hc01CTGJsd0UzX1FVaWp4N1FNclhIMjMzajhDU0Qxc0lFak9PWDgzV1k2dE81NndxdmhHOWdjaExVMWNTdVRhcUN1WGJRYw?oc=5"
     },
     {
       "title": "Indonesian Rupiah: Recovery may be limited against US Dollar - OCBC",
@@ -2312,21 +2358,21 @@
       "title": "Gold struggles below $3,700 as hawkish Fed outlook caps upside",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
-      "currency": "NZD",
+      "currency": "AUD",
       "dir": "BULLISH",
       "impact": "MEDIUM",
       "publishedAt": "2026-12-17T17:17:08Z",
       "currencyImpacts": [
         {
-          "code": "NZD",
+          "code": "AUD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Gold struggles below $3,700 as hawkish Fed outlook caps upside. Gold struggles below $3,700 as hawkish Fed outlook caps upside FXStreet Market participants are evaluating the implications for the NZD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "Gold struggles below $3,700 as hawkish Fed outlook caps upside. Gold struggles below $3,700 as hawkish Fed outlook caps upside FXStreet Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "Headline Development (FXStreet): Gold struggles below $3,700 as hawkish Fed outlook caps upside.",
-        "Policy & Yield Channel (NZD): Directly influences market pricing for the NZD central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (NZD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 NZD crosses."
+        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (AUD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
       ],
       "fullArticleText": "Gold struggles below $3,700 as hawkish Fed outlook caps upside FXStreet",
       "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOcW00N200Yk8xWUN1aGl2dnljRVpoSkl0YkFZWlFzS1lRa3M5Mng4RmIzVnhKUDNTY0V3UVNaRWZzajlVZHd4UjZnaHBpTW9vN0EwbEdySFcyLXlJY0x3RG9hcUFWVm8xVkJBUUVuZl9MY1FlTEk1SkVGeHpKU1NnN0RnUTR3bGRfX2xDUlB0aDZXYXNGTmFlRUVVR1JWZHE3VVNzaXphX19GYXFoRVE?oc=5"
@@ -2818,24 +2864,47 @@
       "title": "Gold prices consolidate as markets assess Fed rate hike prospects",
       "source": "FXStreet",
       "category": "INFLATION",
-      "currency": "CAD",
+      "currency": "AUD",
       "dir": "BULLISH",
       "impact": "HIGH",
       "publishedAt": "2026-12-17T12:36:36Z",
       "currencyImpacts": [
         {
-          "code": "CAD",
+          "code": "AUD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Gold prices consolidate as markets assess Fed rate hike prospects. Gold prices consolidate as markets assess Fed rate hike prospects FXStreet Market participants are evaluating the implications for the CAD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "Gold prices consolidate as markets assess Fed rate hike prospects. Gold prices consolidate as markets assess Fed rate hike prospects FXStreet Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "Headline Development (FXStreet): Gold prices consolidate as markets assess Fed rate hike prospects.",
-        "Policy & Yield Channel (CAD): Directly influences market pricing for the CAD central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (CAD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 CAD crosses."
+        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (AUD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
       ],
       "fullArticleText": "Gold prices consolidate as markets assess Fed rate hike prospects FXStreet",
       "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQZ2Y1RXEyYVFkNmZWRlpCSjdGRGszNHVNNGJoWi1Delh3LWxNUjliVmt6YW9SaS1JNFljUnZqcUNGSWhlUEs3ZFg2NkpGVmNPMkM5UXl2SVE3QWNPY0NlREU2aW5tYU9BODRHZzFHV2kwUUhVUUYtM2RGRkloamFNSjA0ckUwdDc1dnNNRnRXVVVhb1lOV1pEZFpIbTFNY3pYZXZxdG4yYXZwRU1VdGF1ZVF3?oc=5"
+    },
+    {
+      "title": "The buyers return, chips explode, MU reports after the bell",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "GBP",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-17T12:35:22Z",
+      "currencyImpacts": [
+        {
+          "code": "GBP",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "The buyers return, chips explode, MU reports after the bell. The buyers return, chips explode, MU reports after the bell FXStreet Market participants are evaluating the implications for the GBP interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Headline Development (FXStreet): The buyers return, chips explode, MU reports after the bell.",
+        "Policy & Yield Channel (GBP): Directly influences market pricing for the GBP central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (GBP • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 GBP crosses."
+      ],
+      "fullArticleText": "The buyers return, chips explode, MU reports after the bell FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOQzhIR21ZNUR0ZjNmRGJFWHEyMTRqRUtmTXl6ajZKV0R0b3gwaklqNFVCaWh5MFJkaWd4Q2RxbmpLMUVrOUdvZ3RQSXBuUU1OYURiamRXWElUclpqeTlfX0NDdVBGVHpTaWozeFJjRjFtUzhqeDBHYzNnQWFBQVpLdExhU19MTFlFZkZEQl90TkJWZUl3R3ZobnRHa3ktM09lVWVQVVF5Zw?oc=5"
     },
     {
       "title": "Euro climbs against British Pound after surprise BoE hold, ECB decision looms",
@@ -2907,27 +2976,27 @@
       "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNTHdCTUFkTmRJZG10YURyUnl3U3NScDItcEgwdnBpMm1qVTdPalJiWGE5dWxNcF9qbDNXWHlwVkF1NndpY2s5czdFajdiWUVlWU52RXRrNlcxVjRva0Z1d3B1cWdvZTRTTTNxOG5uSnFHUzRhdUhqaXdHT3RaZHM1YXE0anpGUE9KM2dkdE1VbFNsZlhuTHdwWFRNQjFhd3MxU2JlNkRqaXU0V0NBZlVDSlNrVndjVWRT?oc=5"
     },
     {
-      "title": "PODCAST: ECB and BOE face rate decisions",
-      "source": "Reuters",
+      "title": "Japanese Yen: Policy mix could set stage for sharp rebound - BBH",
+      "source": "FXStreet",
       "category": "CENTRAL BANKS",
-      "currency": "EUR",
+      "currency": "AUD",
       "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "2026-12-17T12:17:10Z",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-17T12:11:14Z",
       "currencyImpacts": [
         {
-          "code": "EUR",
+          "code": "AUD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "PODCAST: ECB and BOE face rate decisions. PODCAST: ECB and BOE face rate decisions Reuters Market participants are evaluating the implications for the EUR interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "Japanese Yen: Policy mix could set stage for sharp rebound - BBH. Japanese Yen: Policy mix could set stage for sharp rebound - BBH FXStreet Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
-        "Headline Development (Reuters): PODCAST: ECB and BOE face rate decisions.",
-        "Policy & Yield Channel (EUR): Directly influences market pricing for the EUR central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (EUR • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 EUR crosses."
+        "Headline Development (FXStreet): Japanese Yen: Policy mix could set stage for sharp rebound - BBH.",
+        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (AUD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
       ],
-      "fullArticleText": "PODCAST: ECB and BOE face rate decisions Reuters",
-      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQZDA5Z3VGVGxPejhXQ1AzX1d3aW5pdDN0WFVhMUw2WEx6MGkwTXVvNzlqT0YzREdMN1FGMGRpOHU3UDlrb3VFQnN4NEE5aHZ5SEFmbTd6VU03TmJWczl2TjliTVhXa0ZkVnZ1RHlaVFd4TzZGSHRhS2lHbnlTMzdsaTJoUlE0aFZoU1FqWWVvNWFiWFlXUmY4?oc=5"
+      "fullArticleText": "Japanese Yen: Policy mix could set stage for sharp rebound - BBH FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOTFJxeGE1U0h6VUJFYk9kMGExYU84Wmx0OVZhQk95ZG45OTgtX21KU0ZQODhaYWpsdXVKRnFDTjV6VjM0cHRScERUdl9RemNIaWRRS3kzYXhUZlZCMDBRYzZMam16VGhxem9YTXkwdWYxSnhKdE9NeEkzZUpSNndyd0hBS2RNa1BHaVdDUGszNDFZVkpDVldYaTVmX05UOXprVmNzRWRhWQ?oc=5"
     },
     {
       "title": "Bank of England set to raise rates even as slowdown signs gather",
@@ -2974,6 +3043,29 @@
       ],
       "fullArticleText": "Swiss Franc gains as US Dollar eases, Fed-SNB policy divergence limits upside FXStreet",
       "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNQmlDdUIxbnotMTBvX2dhcnoxMTFWTDNldEZvb1RMeDJMZzBTeE5QR1RSRnVyTGtvYzRMVWlHODE2VDFVSkxQLVA4YkM1NVZVSnBxVFFjS2g1YTdlZEZHU3dUNHB1OFp3UlFZZElQYXg1ODl4QkdMZnhkTFZ1dTRlREs5aHVJdk9oTW5FT0RFV09PbnhNYXdYb0NFX0wwM0JRWXYtMkNxSm5kNlZEWF82dk00WUR1a0JDS2F3?oc=5"
+    },
+    {
+      "title": "Breaking: Bank of England holds interest rate unchanged at 4% vs. 4.25% expected",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "GBP",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "2026-12-17T12:07:42Z",
+      "currencyImpacts": [
+        {
+          "code": "GBP",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Breaking: Bank of England holds interest rate unchanged at 4% vs. 4.25% expected. Breaking: Bank of England holds interest rate unchanged at 4% vs. 4.25% expected FXStreet Market participants are evaluating the implications for the GBP interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Headline Development (FXStreet): Breaking: Bank of England holds interest rate unchanged at 4% vs. 4.25% expected.",
+        "Policy & Yield Channel (GBP): Directly influences market pricing for the GBP central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (GBP • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 GBP crosses."
+      ],
+      "fullArticleText": "Breaking: Bank of England holds interest rate unchanged at 4% vs. 4.25% expected FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNU3dFT3J1cGhnajBaUU1uU3BJOHc2RjBHYkhCZElQVlhRckpmZE95bHZNX1dhMU5oUWZpOE56azZqQkFmczdiVlg0UzVwMVlCOXIzaXJKS1ZPRVNnVDJuWk82Q0doVE1Ld2QyZ1g0N0VITEYzR1g0SmtvbnBpYUpZUEg5YXVJRUdSWFBYQ214N2RJSGJBTzlNYVlWMW0zY0RySndhOC1lZFREYjVZMkNYN2pWZnlMbHM?oc=5"
     },
     {
       "title": "European Central Bank follows Fed with rate hike after surprise UK hold",
@@ -3025,21 +3117,21 @@
       "title": "EUR/USD Price Forecast: Euro bulls are likely to find resistance around 1.0725",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
-      "currency": "NZD",
+      "currency": "AUD",
       "dir": "BULLISH",
       "impact": "MEDIUM",
       "publishedAt": "2026-12-17T11:25:48Z",
       "currencyImpacts": [
         {
-          "code": "NZD",
+          "code": "AUD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "EUR/USD Price Forecast: Euro bulls are likely to find resistance around 1.0725. EUR/USD Price Forecast: Euro bulls are likely to find resistance around 1.0725 FXStreet Market participants are evaluating the implications for the NZD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "EUR/USD Price Forecast: Euro bulls are likely to find resistance around 1.0725. EUR/USD Price Forecast: Euro bulls are likely to find resistance around 1.0725 FXStreet Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "Headline Development (FXStreet): EUR/USD Price Forecast: Euro bulls are likely to find resistance around 1.0725.",
-        "Policy & Yield Channel (NZD): Directly influences market pricing for the NZD central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (NZD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 NZD crosses."
+        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (AUD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
       ],
       "fullArticleText": "EUR/USD Price Forecast: Euro bulls are likely to find resistance around 1.0725 FXStreet",
       "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQWWM2LWI0cUR2THlLZkY1TnFJdkp2WUZ0TDNHeHV4QlpOek9qYkZNQ2ZrQUhQZHFGajc3THk4YmdGcTRIQjVOcl9ud0NDQUpCOXpRVGp0dWcxd1pUTmkwTFdYMzBNaDhUZDN2RHNUNmZyMnc5QjUyRnd6UmszWUd2WEd5TlJsM3R2OUQxWnhQZ3lLeUZZRE5rR09WMWx5M2RxazVMTllqWV9xQUhDamI3Z2ZfVVljbGR2X1lJ?oc=5"
@@ -3278,21 +3370,21 @@
       "title": "Silver price today: rises on December 17",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
-      "currency": "CAD",
+      "currency": "AUD",
       "dir": "BULLISH",
       "impact": "MEDIUM",
       "publishedAt": "2026-12-17T09:31:07Z",
       "currencyImpacts": [
         {
-          "code": "CAD",
+          "code": "AUD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Silver price today: rises on December 17. Silver price today: rises on December 17 FXStreet Market participants are evaluating the implications for the CAD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "Silver price today: rises on December 17. Silver price today: rises on December 17 FXStreet Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "Headline Development (FXStreet): Silver price today: rises on December 17.",
-        "Policy & Yield Channel (CAD): Directly influences market pricing for the CAD central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (CAD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 CAD crosses."
+        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (AUD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
       ],
       "fullArticleText": "Silver price today: rises on December 17 FXStreet",
       "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPM3Q2bzVJa1JRclVINlhyTzlmcGh5RDZKVjNFNHR5c0JqZkhWcVltUDFNMUE1c3lsd0pPZldpUGNCSkhteGMwUWRfZnFPeVE2TnNjX3VmbGEzSjBGcHpVOUZVbkNrZUhKeTZYQUxEYnlMRzF0SHVyZ1Q5QlUyRk5mZERqMldSU3h4dm5QUmI5b3JSNC1XRm5HWlRBVjNZby1BX1Bv?oc=5"
@@ -3321,24 +3413,47 @@
       "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPMFowcS1CVHRFZ01KQ1RrV3FQRXNWUE5haWIwa3g0dFJ1TlNRUmZuaVl1T25QVGRnNzB3dWxFVjFBUWNteXJjNEk0NmJZRy1VLUxQOTl0bjJkc252UGhSNFJHWFpGN29yWHpmWkJnZGlVQ2xZVGlkd1dJYVAtMzBQRXRQaEFrdnZrRXNqMDlXWGEyeU5Na3JLcE5ZbkFFdTN4ekQ2U1dZSjBMSFJyLXhycXJWOF95aGJLcFZNaEtUaXljYllZZkFn?oc=5"
     },
     {
+      "title": "Inflation - Latest News and Updates",
+      "source": "WSJ",
+      "category": "INFLATION",
+      "currency": "USD",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-17T09:15:57Z",
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Inflation - Latest News and Updates. Inflation - Latest News and Updates WSJ Market participants are evaluating the implications for the USD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Headline Development (WSJ): Inflation - Latest News and Updates.",
+        "Policy & Yield Channel (USD): Directly influences market pricing for the USD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (USD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 USD crosses."
+      ],
+      "fullArticleText": "Inflation - Latest News and Updates WSJ",
+      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBhYlJvM0VMN29QT3RCeTUxd29lZjdFMFVnWnY1d1NuaURCdmQ2cUVBYlZERGN5M1hPY0ZpOW5wX3hRNTdvU0kyNjJlbjFDcHpPWlhLOENQbw?oc=5"
+    },
+    {
       "title": "Gold sticks to modest gains on softer USD; remains below $3,700 amid Fed hike bets",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
-      "currency": "CAD",
+      "currency": "AUD",
       "dir": "BULLISH",
       "impact": "MEDIUM",
       "publishedAt": "2026-12-17T09:06:56Z",
       "currencyImpacts": [
         {
-          "code": "CAD",
+          "code": "AUD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Gold sticks to modest gains on softer USD; remains below $3,700 amid Fed hike bets. Gold sticks to modest gains on softer USD; remains below $3,700 amid Fed hike bets FXStreet Market participants are evaluating the implications for the CAD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "Gold sticks to modest gains on softer USD; remains below $3,700 amid Fed hike bets. Gold sticks to modest gains on softer USD; remains below $3,700 amid Fed hike bets FXStreet Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "Headline Development (FXStreet): Gold sticks to modest gains on softer USD; remains below $3,700 amid Fed hike bets.",
-        "Policy & Yield Channel (CAD): Directly influences market pricing for the CAD central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (CAD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 CAD crosses."
+        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (AUD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
       ],
       "fullArticleText": "Gold sticks to modest gains on softer USD; remains below $3,700 amid Fed hike bets FXStreet",
       "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOb2pzaThzSXlpWGt2WXBtMXNXeXpHYTF6NmJ2SjM0M2c1RWRMM0M5akV1ZlFVR3V4bF8xdm5XZWNnWjZlRXlDZ09jMWZOdjR0SEhrQlZyQnNLZUV4YXhxTlg1eVFBMmhrRW9veS1BM1Yzay1GYk9WelRsQm5FYVBDYXpRSkROci1kMnFaeEMwWk4xeWx1RWg5MXkxRkVRT1dDU0tXeHVZeDhoUkh3QWI0Q3QzNlNUdFJRTU5PZU9WTFY3NWc?oc=5"
@@ -3367,27 +3482,27 @@
       "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNOWhobDdiak43cWZOWVZ4U2xWaUtXM21jQjBrLWtDdDU4TUpGdmdhTEUtLW5pMFlScW5XWVJMQW0weTdBY3pGdkM4UnRLbHVoSVMtS1RyVTExTzZMcTNZMjBTQTI1cGtlbG4yMmhNYjJqQTdpb1VVeTZkOENqR0JuRllHWVdYcWlwa09acTA0UjlBNU1vWUh2QkwzUVpFTmJOeThCdzZHclhFSC01eVBxYVI4Vmc2RjlSZmJ4d3RR?oc=5"
     },
     {
-      "title": "There is no dynamism in the US labour market",
+      "title": "Gold: Rebounds remain fragile amid Fed tightening expectations - OCBC",
       "source": "FXStreet",
-      "category": "LABOR",
-      "currency": "NZD",
+      "category": "CENTRAL BANKS",
+      "currency": "AUD",
       "dir": "BULLISH",
       "impact": "MEDIUM",
-      "publishedAt": "2026-12-17T08:13:05Z",
+      "publishedAt": "2026-12-17T07:53:50Z",
       "currencyImpacts": [
         {
-          "code": "NZD",
+          "code": "AUD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "There is no dynamism in the US labour market. There is no dynamism in the US labour market FXStreet Market participants are evaluating the implications for the NZD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "Gold: Rebounds remain fragile amid Fed tightening expectations - OCBC. Gold: Rebounds remain fragile amid Fed tightening expectations - OCBC FXStreet Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
-        "Headline Development (FXStreet): There is no dynamism in the US labour market.",
-        "Policy & Yield Channel (NZD): Directly influences market pricing for the NZD central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (NZD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 NZD crosses."
+        "Headline Development (FXStreet): Gold: Rebounds remain fragile amid Fed tightening expectations - OCBC.",
+        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (AUD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
       ],
-      "fullArticleText": "There is no dynamism in the US labour market FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPaWQ4RlJzakUxYVpqOWdMa3YwbDdEUGFLZl96Rm9CZ1lrSnJkRHp5Vm9KTlRlaDJzMWNOOUxZWjlmdU8ybVB2M2pMd2dLd0pGcE54NVBqa3h5TEFQNUlqdUF0TjNkc09iOEZUTDV1bnhKTENteGZyNjBzdGJDUTNkT0d1eFJoNUc1WHI1UU9Eanc5OWNmZ2c?oc=5"
+      "fullArticleText": "Gold: Rebounds remain fragile amid Fed tightening expectations - OCBC FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNak1Kbl9ZWDZSc2VMVXhqWEd6R0w3NEtJN0RhU0RPRFpDOWpRdUFsNzd2c1JEcmxpMTB5MmpLUVoxWU45ZlhYaFRJM1F0MlYxeUlZaXpSc0pXcnVoaTNGb2IzOTgwTXppdkViWXpiRUZWTEc1Ymp1UGd3SFhIcFdhUkRheUI3SFRsR2d1dENDbzNtSlpjdFdxNzNIVzJtQVhvdHhpYXFnSU9vRUNrM2c?oc=5"
     },
     {
       "title": "Swiss Franc consolidates losses at 20-month lows as Swiss trade surplus narrows",
@@ -3462,21 +3577,21 @@
       "title": "Santa rally in doubt, BoE and ECB take centre stage",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
-      "currency": "NZD",
+      "currency": "GBP",
       "dir": "BULLISH",
       "impact": "HIGH",
       "publishedAt": "2026-12-17T07:12:06Z",
       "currencyImpacts": [
         {
-          "code": "NZD",
+          "code": "GBP",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Santa rally in doubt, BoE and ECB take centre stage. Santa rally in doubt, BoE and ECB take centre stage FXStreet Market participants are evaluating the implications for the NZD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "Santa rally in doubt, BoE and ECB take centre stage. Santa rally in doubt, BoE and ECB take centre stage FXStreet Market participants are evaluating the implications for the GBP interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "Headline Development (FXStreet): Santa rally in doubt, BoE and ECB take centre stage.",
-        "Policy & Yield Channel (NZD): Directly influences market pricing for the NZD central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (NZD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 NZD crosses."
+        "Policy & Yield Channel (GBP): Directly influences market pricing for the GBP central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (GBP • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 GBP crosses."
       ],
       "fullArticleText": "Santa rally in doubt, BoE and ECB take centre stage FXStreet",
       "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOR2h0Q0VZLUFvN2hEazRVdjUzaWprMTVLN1pENktDUDQxZ0xDbFJuUEdpY1BHVnlYZGVoZ3JnVDVwUklUdFZTd081enpzOWF2cEhzRzRFaUpwZ0Z5amwwNUJIVUpMdHN5XzVtNkU5MkgtZ1BwNHdQb3VMR0NtZmJKUW55NVhUZnNfM25GZFNObnZSTmJaT0JOamp2ekVkQQ?oc=5"
@@ -3485,21 +3600,21 @@
       "title": "USD/JPY Price Forecast: Upside bias persists as 20-day EMA slopes higher, BoJ in focus",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
-      "currency": "CAD",
+      "currency": "AUD",
       "dir": "BULLISH",
       "impact": "HIGH",
       "publishedAt": "2026-12-17T07:10:57Z",
       "currencyImpacts": [
         {
-          "code": "CAD",
+          "code": "AUD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "USD/JPY Price Forecast: Upside bias persists as 20-day EMA slopes higher, BoJ in focus. USD/JPY Price Forecast: Upside bias persists as 20-day EMA slopes higher, BoJ in focus FXStreet Market participants are evaluating the implications for the CAD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "USD/JPY Price Forecast: Upside bias persists as 20-day EMA slopes higher, BoJ in focus. USD/JPY Price Forecast: Upside bias persists as 20-day EMA slopes higher, BoJ in focus FXStreet Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "Headline Development (FXStreet): USD/JPY Price Forecast: Upside bias persists as 20-day EMA slopes higher, BoJ in focus.",
-        "Policy & Yield Channel (CAD): Directly influences market pricing for the CAD central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (CAD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 CAD crosses."
+        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (AUD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
       ],
       "fullArticleText": "USD/JPY Price Forecast: Upside bias persists as 20-day EMA slopes higher, BoJ in focus FXStreet",
       "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPa2d5TVpsWmpoMXhGR0lQcWlyb3pwLWxRUXRVdnNyaUxaUjE2VlJ0WUFpYVVVNUlLYml6cHVsTFV2OE9LbkdiVW9LSEZGS1hMUDk2VHl0aXh0Y0g1NVE2czJWM2xQZTlSMjdyWW1QMHprLWJaaDJrMThHSWlMMlNreE44SFhJcGZISDA5YmhiWEtXWm01RHZDUl9yQWF3WEVuQWs4c3daLTlhZlpVN01uOERKQ2dtUFB5VWhYcE44R1hiRV9xQkE?oc=5"
@@ -3669,21 +3784,21 @@
       "title": "AUD/USD Price Forecast: Trades around 0.6400 after rebounding from 19-month lows",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
-      "currency": "NZD",
+      "currency": "AUD",
       "dir": "BULLISH",
       "impact": "MEDIUM",
       "publishedAt": "2026-12-17T04:52:24Z",
       "currencyImpacts": [
         {
-          "code": "NZD",
+          "code": "AUD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "AUD/USD Price Forecast: Trades around 0.6400 after rebounding from 19-month lows. AUD/USD Price Forecast: Trades around 0.6400 after rebounding from 19-month lows FXStreet Market participants are evaluating the implications for the NZD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "AUD/USD Price Forecast: Trades around 0.6400 after rebounding from 19-month lows. AUD/USD Price Forecast: Trades around 0.6400 after rebounding from 19-month lows FXStreet Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "Headline Development (FXStreet): AUD/USD Price Forecast: Trades around 0.6400 after rebounding from 19-month lows.",
-        "Policy & Yield Channel (NZD): Directly influences market pricing for the NZD central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (NZD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 NZD crosses."
+        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (AUD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
       ],
       "fullArticleText": "AUD/USD Price Forecast: Trades around 0.6400 after rebounding from 19-month lows FXStreet",
       "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNN1JXenM3V090a3VyamJXYXAxaWV1T0ZaMzR6aUhvUjgtX0Y1WkZUeXVST2ZEbWJHd0RpSF9neGtFM0lyQUF1amJzUVZzUkhvd19rYXEwbzk1MjR3WUxpQ2t1aUY1ckJBQTFjRTlYN0pMaUc1Nmx2Q0poNlFZbnlkMXQtUlg4OWI4R0FVdGpKOUZCZ1JkTWR6UnZsNzgtRldVTVNEbTQtTGgycXpYQ2poMGktR2l1RDVMZk5nbVdR?oc=5"
@@ -3692,21 +3807,21 @@
       "title": "GBP/USD Price Forecast: Rebound stays limited near 1.2750 as BoE hike looms, bearish bias persists",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
-      "currency": "CAD",
+      "currency": "AUD",
       "dir": "BULLISH",
       "impact": "HIGH",
       "publishedAt": "2026-12-17T04:45:12Z",
       "currencyImpacts": [
         {
-          "code": "CAD",
+          "code": "AUD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "GBP/USD Price Forecast: Rebound stays limited near 1.2750 as BoE hike looms, bearish bias persists. GBP/USD Price Forecast: Rebound stays limited near 1.2750 as BoE hike looms, bearish bias persists FXStreet Market participants are evaluating the implications for the CAD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "GBP/USD Price Forecast: Rebound stays limited near 1.2750 as BoE hike looms, bearish bias persists. GBP/USD Price Forecast: Rebound stays limited near 1.2750 as BoE hike looms, bearish bias persists FXStreet Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "Headline Development (FXStreet): GBP/USD Price Forecast: Rebound stays limited near 1.2750 as BoE hike looms, bearish bias persists.",
-        "Policy & Yield Channel (CAD): Directly influences market pricing for the CAD central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (CAD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 CAD crosses."
+        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (AUD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
       ],
       "fullArticleText": "GBP/USD Price Forecast: Rebound stays limited near 1.2750 as BoE hike looms, bearish bias persists FXStreet",
       "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOeGVOQ2ZnckxVaE1kVkphVnF0WEVpRDZwUG4za2kxZDNpNHhGSlctelpPbkQtUzZlTlRmRHZYaW5Da0EtR2Zxc3k5QzU4OEFBM0tsdmdLVFNkVlZLZGFGMXJlS2Zwd0UyemRoQkRVV3pUY3J5QUZmNDlNcUJES1pBcGlJZ3E2N25KRFpXYlYtTXVUQUZjTjk1aWVfOVhBU3kzYm1CelpIUFlOMzNsUF9HZzVkTUxlX3p4MzV0M21kQVQwOGtlT0RFSkdvMTRoZFVLeXY0Mg?oc=5"
@@ -3715,21 +3830,21 @@
       "title": "Gold price in India: Rates on December 17",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
-      "currency": "CAD",
+      "currency": "AUD",
       "dir": "BULLISH",
       "impact": "HIGH",
       "publishedAt": "2026-12-17T04:35:11Z",
       "currencyImpacts": [
         {
-          "code": "CAD",
+          "code": "AUD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Gold price in India: Rates on December 17. Gold price in India: Rates on December 17 FXStreet Market participants are evaluating the implications for the CAD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "Gold price in India: Rates on December 17. Gold price in India: Rates on December 17 FXStreet Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "Headline Development (FXStreet): Gold price in India: Rates on December 17.",
-        "Policy & Yield Channel (CAD): Directly influences market pricing for the CAD central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (CAD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 CAD crosses."
+        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (AUD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
       ],
       "fullArticleText": "Gold price in India: Rates on December 17 FXStreet",
       "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPaWw3ZVE5NkxhM3NoemNfTmRjV2FONkppc1FKd2RzbWg1aXpwdlVBZG1wRnZSUU4xWEgya3ktSDZrTDh5N3ZvREN0SW90d2REZmVLRGtxNDJ6RHBENlF2TUF2LUZQWlFXTnJFQWREQTR2aU4tQUdXOXI0czM3RnR5d2JKajBJSjZTTXhrRUd5cWt4dUdXLVBjNnJqemE4ZURwRHRxT2ZB?oc=5"
@@ -3830,21 +3945,21 @@
       "title": "United States Dollar Index pulls back after reaching fresh 21-month highs",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
-      "currency": "CAD",
+      "currency": "AUD",
       "dir": "BULLISH",
       "impact": "MEDIUM",
       "publishedAt": "2026-12-17T02:36:16Z",
       "currencyImpacts": [
         {
-          "code": "CAD",
+          "code": "AUD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "United States Dollar Index pulls back after reaching fresh 21-month highs. United States Dollar Index pulls back after reaching fresh 21-month highs FXStreet Market participants are evaluating the implications for the CAD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "United States Dollar Index pulls back after reaching fresh 21-month highs. United States Dollar Index pulls back after reaching fresh 21-month highs FXStreet Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "Headline Development (FXStreet): United States Dollar Index pulls back after reaching fresh 21-month highs.",
-        "Policy & Yield Channel (CAD): Directly influences market pricing for the CAD central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (CAD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 CAD crosses."
+        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (AUD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
       ],
       "fullArticleText": "United States Dollar Index pulls back after reaching fresh 21-month highs FXStreet",
       "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxONFU0am9WbTIzSlFub0RtSmpQQjkxNHBlblpmTXlwc29xYWlPTWFfQTlFbHpUMGdndVJvMm44WUVRVjh6MS1rV1RKWHdsUnctTEpvMDZsLVF3Q2dMN1BMbVFMU0p2Nk1XTl9tTXdJQ0VSYnF4a1o2WmZVc0N3V3lqOFpUdXN6b1RRSEo0SEJmTlFZX0xsS1hicElaaEJ4c2VnWHpoN3VQRHMyeGdZVms4Q1J6aW1ZYU0?oc=5"
@@ -3871,6 +3986,29 @@
       ],
       "fullArticleText": "Fed tightening is 'better late than never' with inflation at nearly twice the 2% target, says expert CNBC",
       "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOa0NtUV9tUC0yTkdpb0IzekhheEh2dDE2N2FWYm5hQzVtX2JnT01lTWowOGtPekJuQ0NZTnpIeHdsLVF0N2I2QmpQNWVpbXNjTWs4NVVrSVdoc0hLRXB1SUFWMkx0ZGNPeDlRMHY5c21Ud080SVJodzQ0Z1E3RnBVbHQxYlF6eDhSaXAtRnpmMUZpS3RGTWtOZkdlbW9KYVVvT1ZlU0RnYXlKN1JmNE9qMw?oc=5"
+    },
+    {
+      "title": "Aussie to Resume Slide Despite Jobs Surprise, Strategists Say",
+      "source": "Bloomberg.com",
+      "category": "LABOR",
+      "currency": "AUD",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "2026-12-17T01:59:00Z",
+      "currencyImpacts": [
+        {
+          "code": "AUD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Aussie to Resume Slide Despite Jobs Surprise, Strategists Say. Aussie to Resume Slide Despite Jobs Surprise, Strategists Say Bloomberg.com Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Headline Development (Bloomberg.com): Aussie to Resume Slide Despite Jobs Surprise, Strategists Say.",
+        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (AUD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
+      ],
+      "fullArticleText": "Aussie to Resume Slide Despite Jobs Surprise, Strategists Say Bloomberg.com",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQaWF0ck55TXZfMnd3bEY1MnhWYVZya3NnejB2OHVYY3hGaEZGX05YWWczbXIwbUcxRFQ1N094cERicWhhbjFxa1ItSVUxSWdURXowR0FiaE5XSV9ucTA0d0U3TVVpVk5iMlVBSkdyLVFVTlpPSTVHcnpBM3pHVE90dFlCV0R4XzhoQ3hWWEMxb3ZLWUlKWTB6WV9ZVVdVdmVHR3plNEsxSVRzLUszd2pUdg?oc=5"
     },
     {
       "title": "Euro gathers strength above 1.0650 ahead of ECB rate decicion",
@@ -4037,21 +4175,21 @@
       "title": "Australian Dollar drops to an 18-month low ahead of Australian jobs data",
       "source": "FXStreet",
       "category": "LABOR",
-      "currency": "CAD",
+      "currency": "AUD",
       "dir": "BEARISH",
       "impact": "MEDIUM",
       "publishedAt": "2026-12-16T22:34:39Z",
       "currencyImpacts": [
         {
-          "code": "CAD",
+          "code": "AUD",
           "dir": "BEARISH"
         }
       ],
-      "summaryEn": "Australian Dollar drops to an 18-month low ahead of Australian jobs data. Australian Dollar drops to an 18-month low ahead of Australian jobs data FXStreet Market participants are evaluating the implications for the CAD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "Australian Dollar drops to an 18-month low ahead of Australian jobs data. Australian Dollar drops to an 18-month low ahead of Australian jobs data FXStreet Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "Headline Development (FXStreet): Australian Dollar drops to an 18-month low ahead of Australian jobs data.",
-        "Policy & Yield Channel (CAD): Directly influences market pricing for the CAD central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (CAD • BEARISH): Shifts institutional capital flows and short-term directional bias across major G8 CAD crosses."
+        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (AUD • BEARISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
       ],
       "fullArticleText": "Australian Dollar drops to an 18-month low ahead of Australian jobs data FXStreet",
       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQNnBJbDZwcWVya002SjhvdnBsVWYzQ3FncURUY0twYk84VDU0cWozbzRNZzJZSG4tY2RIX2pVa1dDRTI2TmNiUDFVTDh6amVZLWc0UzhGTVdvMGxjNm9wZDdmTHAzX21BX3JCVlFDdUxlajlCSDg3dVZYWU03MmlwV0VaQXlIcXpCVTNub1Q3c3dXRUlZUEdQLW5MZk96Z2g0c1F0b3pYS2VRQXQyc3U4QkJHZ1VhUQ?oc=5"
@@ -4218,6 +4356,29 @@
       "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPNjh0U08tTkFzdmI0V2tTV3ZPZXhfTDh1NkJJbEVkcEhMTFZkbjVTSkFuR3lEb180d2ZfSEhBLW4wWmpLTndRZmtubC1JYy1FNUh3QmpXN09OOHJ5T1VJVjR1eHVJTklibFZFaFQ2eTc2R0VKeFpxME5ha1hMd081M05hQXBpOUhnLWlRZFJBSGZjRmpKQjNFX2JPR0lWZ2E0ZkZrRERUQ1RLMndZOFJ1VQ?oc=5"
     },
     {
+      "title": "Hedge Funds Bet on Deeper Slide in Aussie From 18-Month Low",
+      "source": "Bloomberg.com",
+      "category": "CENTRAL BANKS",
+      "currency": "AUD",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-16T21:13:47Z",
+      "currencyImpacts": [
+        {
+          "code": "AUD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Hedge Funds Bet on Deeper Slide in Aussie From 18-Month Low. Hedge Funds Bet on Deeper Slide in Aussie From 18-Month Low Bloomberg.com Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Headline Development (Bloomberg.com): Hedge Funds Bet on Deeper Slide in Aussie From 18-Month Low.",
+        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (AUD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
+      ],
+      "fullArticleText": "Hedge Funds Bet on Deeper Slide in Aussie From 18-Month Low Bloomberg.com",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOUXRGcDF2azFBLUpUVl9mSXZOSDZReGhGdHlscWJTWXo0N0dUdnNfWndNcHZ4UHFDZUk4aHA3c25zalJzWTBXTkg0ZU8taDNGb3ktTHBXVmZrLW92MmZDaFZRTllCN1BhSHVUOGEtOVcxR294aWNRUDh3SnlZc2xjZFktTzZlRTJwQ29sLW5xbENxWl9LVERiSTRHZHpUcGFGNkIzbXJqS0dzWmFaUGlz?oc=5"
+    },
+    {
       "title": "BOJ Set to Cap Year With Most Rate Hikes in 37 Years: Day Guide",
       "source": "Bloomberg.com",
       "category": "CENTRAL BANKS",
@@ -4336,21 +4497,21 @@
       "title": "Forex Today: The ECB will hike rates. Will the BoE?",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
-      "currency": "CAD",
+      "currency": "AUD",
       "dir": "BULLISH",
       "impact": "HIGH",
       "publishedAt": "2026-12-16T18:25:50Z",
       "currencyImpacts": [
         {
-          "code": "CAD",
+          "code": "AUD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Forex Today: The ECB will hike rates. Will the BoE?. Forex Today: The ECB will hike rates. Will the BoE? FXStreet Market participants are evaluating the implications for the CAD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "Forex Today: The ECB will hike rates. Will the BoE?. Forex Today: The ECB will hike rates. Will the BoE? FXStreet Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "Headline Development (FXStreet): Forex Today: The ECB will hike rates. Will the BoE?.",
-        "Policy & Yield Channel (CAD): Directly influences market pricing for the CAD central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (CAD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 CAD crosses."
+        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (AUD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
       ],
       "fullArticleText": "Forex Today: The ECB will hike rates. Will the BoE? FXStreet",
       "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNOVB4UEdDd25yNURyQThVNWc3aDc5ZmF5cDJjbEF2N0VVQ0V5NXE1cEZnZGZfNTY5UVNwRGgxRHlldUpNRDBZQ1JHZ2w4bGRqVTBtX0lsYUsxdHVxZzJTbFVkLVIwWFRmSmlHUTJDdVVxWUhwb1N4YUJfWDZjOXRWUnA2NnlCMkNxb21PRzl5VWFRWlN6QlE?oc=5"
@@ -4359,21 +4520,21 @@
       "title": "Australian Dollar Price Forecast: Oversold, under siege and running out of excuses",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
-      "currency": "CAD",
+      "currency": "AUD",
       "dir": "BULLISH",
       "impact": "MEDIUM",
       "publishedAt": "2026-12-16T18:22:40Z",
       "currencyImpacts": [
         {
-          "code": "CAD",
+          "code": "AUD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Australian Dollar Price Forecast: Oversold, under siege and running out of excuses. Australian Dollar Price Forecast: Oversold, under siege and running out of excuses FXStreet Market participants are evaluating the implications for the CAD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "Australian Dollar Price Forecast: Oversold, under siege and running out of excuses. Australian Dollar Price Forecast: Oversold, under siege and running out of excuses FXStreet Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "Headline Development (FXStreet): Australian Dollar Price Forecast: Oversold, under siege and running out of excuses.",
-        "Policy & Yield Channel (CAD): Directly influences market pricing for the CAD central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (CAD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 CAD crosses."
+        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (AUD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
       ],
       "fullArticleText": "Australian Dollar Price Forecast: Oversold, under siege and running out of excuses FXStreet",
       "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOa3B1c29JelVRanlGVUZWRk1xV1BGYzI5R1dacjNUNWROeEdZTC1LMjdhMEU0allCUWVyVU9kLUNFSjRSUS13clRKdmg4N0ZqOFZNT1ptZ0Jvb2pVN3U5bDR3b3E0Q0c0ZlM5SnhkYzRXNUFpcDBJOTk3TUZrZ3ZTV20xdHdtbkhxdWhNYlBtN0IxXzhGdmJHaVBvd2V5STctS3Atc3ZVVWx3VWpqNUFROXJaM0xPRDdOZU9zNGQzRTE4emNlM1E?oc=5"
@@ -4382,21 +4543,21 @@
       "title": "Australian Dollar heads into 2027 with markets betting the RBA's next move is a cut",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
-      "currency": "CAD",
+      "currency": "AUD",
       "dir": "BEARISH",
       "impact": "HIGH",
       "publishedAt": "2026-12-16T18:18:51Z",
       "currencyImpacts": [
         {
-          "code": "CAD",
+          "code": "AUD",
           "dir": "BEARISH"
         }
       ],
-      "summaryEn": "Australian Dollar heads into 2027 with markets betting the RBA's next move is a cut. Australian Dollar heads into 2027 with markets betting the RBA's next move is a cut FXStreet Market participants are evaluating the implications for the CAD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "Australian Dollar heads into 2027 with markets betting the RBA's next move is a cut. Australian Dollar heads into 2027 with markets betting the RBA's next move is a cut FXStreet Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "Headline Development (FXStreet): Australian Dollar heads into 2027 with markets betting the RBA's next move is a cut.",
-        "Policy & Yield Channel (CAD): Directly influences market pricing for the CAD central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (CAD • BEARISH): Shifts institutional capital flows and short-term directional bias across major G8 CAD crosses."
+        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (AUD • BEARISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
       ],
       "fullArticleText": "Australian Dollar heads into 2027 with markets betting the RBA's next move is a cut FXStreet",
       "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQVG9YdlpjU1VWOFRVZDU3YmhERHAwZjlzcWFRZV9NX25ZaV9haXhFVDY3WjU2M19vNnhWRTF4NHZyWHduendhQVdrY1BuLV81TnN1SDR4TUxfNGtZRjJQNXZGcjdDR3ZrcVozaHczV0YwQmZ3TV9VV04wNnpTNTRndzBKXzFvZ1VaOFVqckdZR0o0UEdBRWU1U3FnemVFY09SQktIR1Q0eVlmM0pxM0pQWXJ3SEtYODhXREhGOEM5ZTdJY21WRzhIUQ?oc=5"
@@ -4428,21 +4589,21 @@
       "title": "Gold: Headwinds ease, with a turn expected in 2027",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
-      "currency": "CAD",
+      "currency": "AUD",
       "dir": "BULLISH",
       "impact": "MEDIUM",
       "publishedAt": "2026-12-16T16:39:46Z",
       "currencyImpacts": [
         {
-          "code": "CAD",
+          "code": "AUD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Gold: Headwinds ease, with a turn expected in 2027. Gold: Headwinds ease, with a turn expected in 2027 FXStreet Market participants are evaluating the implications for the CAD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "Gold: Headwinds ease, with a turn expected in 2027. Gold: Headwinds ease, with a turn expected in 2027 FXStreet Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "Headline Development (FXStreet): Gold: Headwinds ease, with a turn expected in 2027.",
-        "Policy & Yield Channel (CAD): Directly influences market pricing for the CAD central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (CAD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 CAD crosses."
+        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (AUD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
       ],
       "fullArticleText": "Gold: Headwinds ease, with a turn expected in 2027 FXStreet",
       "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQdDVfdEdfMHZ4TVdkY3J2dl9VTTVNUlNRMk0zOU1xZnFDWmdMM1pZb2tjVGhaSXJibmxNMjRQaUJXOXBiLXNVSXp6eFFNdC1LVTNockk4ZWpWcGlvVkxzRThSSkF1N2hzM0ZhaFN1NnRhZ3prRE4zVFBEaDQyUmI4RlpkR2xpZEVIY3pjTkYybzJsRjNZZzFxN0Iwcw?oc=5"
@@ -4520,21 +4681,21 @@
       "title": "Gold slips below $3,650 as hawkish Fed outlook fuels US Dollar rally",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
-      "currency": "CAD",
+      "currency": "AUD",
       "dir": "BULLISH",
       "impact": "MEDIUM",
       "publishedAt": "2026-12-16T15:27:05Z",
       "currencyImpacts": [
         {
-          "code": "CAD",
+          "code": "AUD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Gold slips below $3,650 as hawkish Fed outlook fuels US Dollar rally. Gold slips below $3,650 as hawkish Fed outlook fuels US Dollar rally FXStreet Market participants are evaluating the implications for the CAD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "Gold slips below $3,650 as hawkish Fed outlook fuels US Dollar rally. Gold slips below $3,650 as hawkish Fed outlook fuels US Dollar rally FXStreet Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "Headline Development (FXStreet): Gold slips below $3,650 as hawkish Fed outlook fuels US Dollar rally.",
-        "Policy & Yield Channel (CAD): Directly influences market pricing for the CAD central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (CAD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 CAD crosses."
+        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (AUD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
       ],
       "fullArticleText": "Gold slips below $3,650 as hawkish Fed outlook fuels US Dollar rally FXStreet",
       "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPQ2JBWDBkSVd3eW5BY3dCQkE5VEM0Q1RuLTJFdEg2MlpielJkODNyU0t1dnYzcWtXemN0OUNRazNkdXpsbnJKRHJ5UTVqWnFzT3ZhZ3lndmdpVEtrckt3Z0ZNN0dpVzM5ZE8zajh4MUI1ekhSSENWeXRWZnRyT1o0bm5wSXNPQ2hSOFFXQmF0dVVjSDVtakhWNC1Sd0REdE0?oc=5"
@@ -4543,21 +4704,21 @@
       "title": "Breaking: US S&P Global Manufacturing PMI declines to 52.2 in December, Services PMI falls to 51.7",
       "source": "FXStreet",
       "category": "GROWTH",
-      "currency": "NZD",
+      "currency": "AUD",
       "dir": "BEARISH",
       "impact": "MEDIUM",
       "publishedAt": "2026-12-16T14:52:32Z",
       "currencyImpacts": [
         {
-          "code": "NZD",
+          "code": "AUD",
           "dir": "BEARISH"
         }
       ],
-      "summaryEn": "Breaking: US S&P Global Manufacturing PMI declines to 52.2 in December, Services PMI falls to 51.7. Breaking: US S&P Global Manufacturing PMI declines to 52.2 in December, Services PMI falls to 51.7 FXStreet Market participants are evaluating the implications for the NZD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "Breaking: US S&P Global Manufacturing PMI declines to 52.2 in December, Services PMI falls to 51.7. Breaking: US S&P Global Manufacturing PMI declines to 52.2 in December, Services PMI falls to 51.7 FXStreet Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "Headline Development (FXStreet): Breaking: US S&P Global Manufacturing PMI declines to 52.2 in December, Services PMI falls to 51.7.",
-        "Policy & Yield Channel (NZD): Directly influences market pricing for the NZD central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (NZD • BEARISH): Shifts institutional capital flows and short-term directional bias across major G8 NZD crosses."
+        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (AUD • BEARISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
       ],
       "fullArticleText": "Breaking: US S&P Global Manufacturing PMI declines to 52.2 in December, Services PMI falls to 51.7 FXStreet",
       "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOVmZwWGU3MzY1bWdldnRBbS1iQnc2S2ZIa192RnhWWTkyWlZDN09LRTJFQk9hdXpsVnAxYTllM3FFcmJhMWZlTWFOMHVrVElMYXFzQVhybllhQXkzZDViY0M5ZWxnXzRXWGwydGtNeEhtZzlrWW93eFpVRmVCazd4TDAySWJ1RDVOVzVIRG42NDhVTEx2MEdjNkpETDFIUmFQaEJwTENmc3Zjbk9N?oc=5"
@@ -4635,21 +4796,21 @@
       "title": "United States Retail Sales virtually unchanged at $748.7 billion in November",
       "source": "FXStreet",
       "category": "GROWTH",
-      "currency": "CAD",
+      "currency": "AUD",
       "dir": "BULLISH",
       "impact": "MEDIUM",
       "publishedAt": "2026-12-16T13:36:46Z",
       "currencyImpacts": [
         {
-          "code": "CAD",
+          "code": "AUD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "United States Retail Sales virtually unchanged at $748.7 billion in November. United States Retail Sales virtually unchanged at $748.7 billion in November FXStreet Market participants are evaluating the implications for the CAD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "United States Retail Sales virtually unchanged at $748.7 billion in November. United States Retail Sales virtually unchanged at $748.7 billion in November FXStreet Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "Headline Development (FXStreet): United States Retail Sales virtually unchanged at $748.7 billion in November.",
-        "Policy & Yield Channel (CAD): Directly influences market pricing for the CAD central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (CAD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 CAD crosses."
+        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (AUD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
       ],
       "fullArticleText": "United States Retail Sales virtually unchanged at $748.7 billion in November FXStreet",
       "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNb2NnYXNnNlhOb3l0azRRSVJjNGE2cjUydzdWZVpqY2xJOWgtRW5vd250UTRVYmJLRzIwM0R3anNoZ2IyMUJpbXFTaU5haHNabWxHS2dXVEdhTlVoeF9ZdnNYRTE5aEVPbURhcUlNTGJ6ZVBpZk1mNDBPRWMxUllZb0pScHJDN2s0d1g2UkQ2V1BZRDN2R3BRN19FbVVtT3BzakxjUmRsUTlUV2RoSkpnTFBXQWdVVFlV?oc=5"
@@ -4658,21 +4819,21 @@
       "title": "Gold slips back below $3,700 as the US Dollar returns to a 21-month record high",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
-      "currency": "CAD",
+      "currency": "AUD",
       "dir": "BULLISH",
       "impact": "MEDIUM",
       "publishedAt": "2026-12-16T13:19:36Z",
       "currencyImpacts": [
         {
-          "code": "CAD",
+          "code": "AUD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Gold slips back below $3,700 as the US Dollar returns to a 21-month record high. Gold slips back below $3,700 as the US Dollar returns to a 21-month record high FXStreet Market participants are evaluating the implications for the CAD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "Gold slips back below $3,700 as the US Dollar returns to a 21-month record high. Gold slips back below $3,700 as the US Dollar returns to a 21-month record high FXStreet Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "Headline Development (FXStreet): Gold slips back below $3,700 as the US Dollar returns to a 21-month record high.",
-        "Policy & Yield Channel (CAD): Directly influences market pricing for the CAD central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (CAD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 CAD crosses."
+        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (AUD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
       ],
       "fullArticleText": "Gold slips back below $3,700 as the US Dollar returns to a 21-month record high FXStreet",
       "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNOXdvTTkzRGM0RmVvX3A1d1A4VnY4WnlSeHMwSnZwU2dNYXJ4MzAySlZNay0yM1RKRWV2U2RnWFJXMmlVa2kzS1RqMUVrWHpmSWpYekVMMGl3UGgtZlgxQjdDQUZza29iN1hpSFF6enhBZEozRHJQUURWVWFQYkNvVEJrMDM5RzIwc2FPN1dJbm44dmQ5dkk0M1JqaFFNRkgwLU5qQzJhNzQzdURnMFJGci1mTFJzNnV1NXg1LWJwNmEzNlE?oc=5"
@@ -4931,6 +5092,29 @@
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPNGNPUlE0MFY2Y09BQ2RHNVJYRzQ3amJYUm5DVFRwb1UzSFBBZjJBSV8xRkpYZTRvZlNuZUJTTVdOaWlDLVlaYkUtbXpVTnduMzZ3a1Zfbm9iVi1uTXpTQk1weW9KYTBEOVlXWkJTY2JZeDBqQnNxRmlzUC1GVDFCMW9wb3FRUV9xU0xma3JLSFgwcmRRTHVIbThHQXlwSGpsdTkzbFYxUWNYVHdBR05hVFZIZw?oc=5"
     },
     {
+      "title": "JD Vance Backs Companies Giving Workers Ownership Stakes to Build Wealth",
+      "source": "WSJ",
+      "category": "INFLATION",
+      "currency": "USD",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-16T11:31:00Z",
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "JD Vance Backs Companies Giving Workers Ownership Stakes to Build Wealth. JD Vance Backs Companies Giving Workers Ownership Stakes to Build Wealth WSJ Market participants are evaluating the implications for the USD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Headline Development (WSJ): JD Vance Backs Companies Giving Workers Ownership Stakes to Build Wealth.",
+        "Policy & Yield Channel (USD): Directly influences market pricing for the USD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (USD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 USD crosses."
+      ],
+      "fullArticleText": "JD Vance Backs Companies Giving Workers Ownership Stakes to Build Wealth WSJ",
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOOHVnMWdYcFFWVGVzQmR1YURrWUNnd2xMSlRzQllEQkJLOU1kV3FjVlZCZGwxUUltMjFMOTJfMzdVaXVUX3BQMGhTS2d6RTlyeFZEWDN1cjJMc19QUUh1Y2x6SG9oSXZVaVNxSG8yMHVDeWI4UzhuajZQcmZVVmtaaUc0MW9TWjhIbjhXOTNfdy01cWg4SUExdmsya0FmcjNGQV8xdHkyVVNKZ0V5WFFfeVA2QWVaWUJJUWp3?oc=5"
+    },
+    {
       "title": "Sterling slips as soft economic data dampens BoE rate hike bets",
       "source": "Reuters",
       "category": "CENTRAL BANKS",
@@ -4980,47 +5164,24 @@
       "title": "PMIs disappoint",
       "source": "FXStreet",
       "category": "GROWTH",
-      "currency": "NZD",
+      "currency": "GBP",
       "dir": "BULLISH",
       "impact": "MEDIUM",
       "publishedAt": "2026-12-16T10:36:08Z",
       "currencyImpacts": [
         {
-          "code": "NZD",
+          "code": "GBP",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "PMIs disappoint. PMIs disappoint FXStreet Market participants are evaluating the implications for the NZD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "PMIs disappoint. PMIs disappoint FXStreet Market participants are evaluating the implications for the GBP interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "Headline Development (FXStreet): PMIs disappoint.",
-        "Policy & Yield Channel (NZD): Directly influences market pricing for the NZD central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (NZD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 NZD crosses."
+        "Policy & Yield Channel (GBP): Directly influences market pricing for the GBP central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (GBP • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 GBP crosses."
       ],
       "fullArticleText": "PMIs disappoint FXStreet",
       "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE85VEZxWjhUMzJTcm82UnhnelNad1lGNmxXNVVvNkdJaWlrYnJQcGZVeVVvV1ZUZGU5MTlSRXlZQ2kwMG5LblNreFlMdGdwQl92c09pX1BVcUE1Rl9FQlJwcGxOUk8tNkJOTlEwMUJJMA?oc=5"
-    },
-    {
-      "title": "British Pound: BoE hike call holds but pause risk rises - Nomura",
-      "source": "FXStreet",
-      "category": "CENTRAL BANKS",
-      "currency": "NZD",
-      "dir": "BEARISH",
-      "impact": "HIGH",
-      "publishedAt": "2026-12-16T10:05:11Z",
-      "currencyImpacts": [
-        {
-          "code": "NZD",
-          "dir": "BEARISH"
-        }
-      ],
-      "summaryEn": "British Pound: BoE hike call holds but pause risk rises - Nomura. British Pound: BoE hike call holds but pause risk rises - Nomura FXStreet Market participants are evaluating the implications for the NZD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
-      "keyTakeaways": [
-        "Headline Development (FXStreet): British Pound: BoE hike call holds but pause risk rises - Nomura.",
-        "Policy & Yield Channel (NZD): Directly influences market pricing for the NZD central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (NZD • BEARISH): Shifts institutional capital flows and short-term directional bias across major G8 NZD crosses."
-      ],
-      "fullArticleText": "British Pound: BoE hike call holds but pause risk rises - Nomura FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPMUFYNll0dWxjSExiX2VGc092REVtZW5IaGlidlpaRU1DMzdEcHBieVNQamlQcmU3UlhoRUdTdjBUbTY0aC1OcTVZMkQ3d0kxaURURElvRmtXanJQUUFJX1dQVENNM1QtOXNsSHRIODFnZW5nR3hicGtqWnBrWkRyZjZ1cWpTUVBjYTdYUFV5Rm8wNjNwOEtGOTR4VzFERmpUU0hFeDRFRQ?oc=5"
     },
     {
       "title": "Euro: Hawkish ECB could trigger recovery against US Dollar - ABN AMRO",
@@ -5049,21 +5210,21 @@
       "title": "Euro dives to fresh 21-month lows following soft Eurozone Flash PMI data",
       "source": "FXStreet",
       "category": "GROWTH",
-      "currency": "NZD",
+      "currency": "AUD",
       "dir": "BULLISH",
       "impact": "MEDIUM",
       "publishedAt": "2026-12-16T09:48:28Z",
       "currencyImpacts": [
         {
-          "code": "NZD",
+          "code": "AUD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Euro dives to fresh 21-month lows following soft Eurozone Flash PMI data. Euro dives to fresh 21-month lows following soft Eurozone Flash PMI data FXStreet Market participants are evaluating the implications for the NZD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "Euro dives to fresh 21-month lows following soft Eurozone Flash PMI data. Euro dives to fresh 21-month lows following soft Eurozone Flash PMI data FXStreet Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "Headline Development (FXStreet): Euro dives to fresh 21-month lows following soft Eurozone Flash PMI data.",
-        "Policy & Yield Channel (NZD): Directly influences market pricing for the NZD central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (NZD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 NZD crosses."
+        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (AUD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
       ],
       "fullArticleText": "Euro dives to fresh 21-month lows following soft Eurozone Flash PMI data FXStreet",
       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOVEhUQ01Wa1dLaG5rMzJYR1FIWFQ1VG5ZeDdVUS1jbTVINEFQcVVXZi1IbWZaY0xaT0dTaGVjNFZBek5COG5hU0NfQTRfZDEwX29pZzVrTHRTQXNpSGNzOFlSZ3JVM2dnbUtpYzFsZU9JOV81UUhJWjAzbzhxd1hDeXZaVkZjU19uWnRJRkZwVHJ3QnVSRnBWY1ZnQjI1NDlaZXYtNHFWbVB4WDNFMnlUaWxwdkhMQQ?oc=5"
@@ -5113,6 +5274,29 @@
       ],
       "fullArticleText": "Bank Indonesia Tightens Again as Fed Rates, Dollar Pressure Rupiah WSJ",
       "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPendXdmpEN3NveTdrUkh0ZlFlZTlIa0hybms3aFZSbzVfMjFsN3RkMkwzckZ2QnNUYkpFaHI2bXMxaE5QMC1lUWE1QXFCVTFaeUQtTzRfREpzajliaWV5Y0dwN012eDgzNGhIWmpLUHI1bU1ITXM4ekduM1h6UkRFaHlrSjRpT0IyUGhNR1RxdUcxQ0V3MnFnbmdmRFJUYVd0cVdxazVJRTZQaUR6ekNnOEZTc1Z3RWRIbmc?oc=5"
+    },
+    {
+      "title": "BoE rate decision remains 'on a knife-edge' as wage growth eases and unemployment rises",
+      "source": "FXStreet",
+      "category": "LABOR",
+      "currency": "GBP",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "2026-12-16T09:40:00Z",
+      "currencyImpacts": [
+        {
+          "code": "GBP",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "BoE rate decision remains 'on a knife-edge' as wage growth eases and unemployment rises. BoE rate decision remains 'on a knife-edge' as wage growth eases and unemployment rises FXStreet Market participants are evaluating the implications for the GBP interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Headline Development (FXStreet): BoE rate decision remains 'on a knife-edge' as wage growth eases and unemployment rises.",
+        "Policy & Yield Channel (GBP): Directly influences market pricing for the GBP central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (GBP • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 GBP crosses."
+      ],
+      "fullArticleText": "BoE rate decision remains 'on a knife-edge' as wage growth eases and unemployment rises FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOSkRoY0paSVp0aC0tNEoxXzBiY1JmN2txTjNEdjdmMVJyZ1JaaHNpOVk2T3NmYmJEbllvRlhqc0VmbnlwMF9iRUtwQ1RkTmV6RU1Xem16WkxyNEdXWkU0ZDRtOG5vYU5FWUcxb2FzZnFsU1Uxc0tOM2hGWTVDQ3dKXzltd1JwcU9BVVNMVW9JVmZ6cHlHYjZXUkgzRzgyZFlBbHhQNlpyYmJLaDlBTWVrczlqcmtwWnB2Z1hGaVJRdUJTamVod1JKcGRSZW8?oc=5"
     },
     {
       "title": "Gold seems vulnerable as USD rally remains uninterrupted amid Fed bets, Iran risks",
@@ -5210,21 +5394,21 @@
       "title": "Forex Today: British Pound drops to 20-month low on soft inflation reading, focus shifts to PMI data",
       "source": "FXStreet",
       "category": "INFLATION",
-      "currency": "CAD",
+      "currency": "AUD",
       "dir": "BEARISH",
       "impact": "MEDIUM",
       "publishedAt": "2026-12-16T07:35:03Z",
       "currencyImpacts": [
         {
-          "code": "CAD",
+          "code": "AUD",
           "dir": "BEARISH"
         }
       ],
-      "summaryEn": "Forex Today: British Pound drops to 20-month low on soft inflation reading, focus shifts to PMI data. Forex Today: British Pound drops to 20-month low on soft inflation reading, focus shifts to PMI data FXStreet Market participants are evaluating the implications for the CAD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "Forex Today: British Pound drops to 20-month low on soft inflation reading, focus shifts to PMI data. Forex Today: British Pound drops to 20-month low on soft inflation reading, focus shifts to PMI data FXStreet Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "Headline Development (FXStreet): Forex Today: British Pound drops to 20-month low on soft inflation reading, focus shifts to PMI data.",
-        "Policy & Yield Channel (CAD): Directly influences market pricing for the CAD central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (CAD • BEARISH): Shifts institutional capital flows and short-term directional bias across major G8 CAD crosses."
+        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (AUD • BEARISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
       ],
       "fullArticleText": "Forex Today: British Pound drops to 20-month low on soft inflation reading, focus shifts to PMI data FXStreet",
       "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQeTJnRTBvRFZtaE9VSU9uUVlnRVhySnRVQS15MlRUWWw0dHZESERoZTBVZWFkaExqWjdXdF9sWUtQRUFLVEV6N2M5Xy1zckpqckQwRE8wWlV4d0tQcWxUdDZsR3ZJeHlpbjlBRzFFc0hYVWtPd1BibUJsd2Y3cU9Dbi14bGtwQnFWMGg3cHVMLU1tTWtycjJRTDVMczBiamJGOFBGbmZ0RHNQbjg0ZmdLLWc0MVRYMmdrRmRWU1VRRFpRdV83UjBkdndvZVktX2dmTm50LXczT0o?oc=5"
@@ -5256,21 +5440,21 @@
       "title": "Breaking: United Kingdom CPI inflation stays unchanged at 3.6% YoY in November, misses estimates",
       "source": "FXStreet",
       "category": "INFLATION",
-      "currency": "CAD",
+      "currency": "AUD",
       "dir": "BEARISH",
       "impact": "HIGH",
       "publishedAt": "2026-12-16T07:01:33Z",
       "currencyImpacts": [
         {
-          "code": "CAD",
+          "code": "AUD",
           "dir": "BEARISH"
         }
       ],
-      "summaryEn": "Breaking: United Kingdom CPI inflation stays unchanged at 3.6% YoY in November, misses estimates. Breaking: United Kingdom CPI inflation stays unchanged at 3.6% YoY in November, misses estimates FXStreet Market participants are evaluating the implications for the CAD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "Breaking: United Kingdom CPI inflation stays unchanged at 3.6% YoY in November, misses estimates. Breaking: United Kingdom CPI inflation stays unchanged at 3.6% YoY in November, misses estimates FXStreet Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "Headline Development (FXStreet): Breaking: United Kingdom CPI inflation stays unchanged at 3.6% YoY in November, misses estimates.",
-        "Policy & Yield Channel (CAD): Directly influences market pricing for the CAD central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (CAD • BEARISH): Shifts institutional capital flows and short-term directional bias across major G8 CAD crosses."
+        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (AUD • BEARISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
       ],
       "fullArticleText": "Breaking: United Kingdom CPI inflation stays unchanged at 3.6% YoY in November, misses estimates FXStreet",
       "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNVFZWLUhVSFp5TWpsUEEwUEFpUjlkWnR3eW1yaWhhZ0RORXROMUtaNE9XbFdSZlItX1V5ZUFsUFFiZmluYnNiYUx3Y3k1XzlCOW95eFRjUXQ1VzJXWWhQOWxfUmFvZlhCZXlHRlAzM0FUQjg0OTdVaEE3Q1VId3hSNk14VlVZVzA4UnBDRHh6MndGRDhtS1ZPYW5PRFRKWEJlTm5oU0FTT3ZRTTJMRnd2Wk55RVV1Tmg1WXRBVGxNa21sTngzLWtIRS1BUi0xeDlu?oc=5"
@@ -5325,21 +5509,21 @@
       "title": "USD/JPY Price Forecast: Rally might extend on decisive break above 162.14",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
-      "currency": "CAD",
+      "currency": "AUD",
       "dir": "BULLISH",
       "impact": "MEDIUM",
       "publishedAt": "2026-12-16T05:31:46Z",
       "currencyImpacts": [
         {
-          "code": "CAD",
+          "code": "AUD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "USD/JPY Price Forecast: Rally might extend on decisive break above 162.14. USD/JPY Price Forecast: Rally might extend on decisive break above 162.14 FXStreet Market participants are evaluating the implications for the CAD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "USD/JPY Price Forecast: Rally might extend on decisive break above 162.14. USD/JPY Price Forecast: Rally might extend on decisive break above 162.14 FXStreet Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "Headline Development (FXStreet): USD/JPY Price Forecast: Rally might extend on decisive break above 162.14.",
-        "Policy & Yield Channel (CAD): Directly influences market pricing for the CAD central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (CAD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 CAD crosses."
+        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (AUD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
       ],
       "fullArticleText": "USD/JPY Price Forecast: Rally might extend on decisive break above 162.14 FXStreet",
       "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNYWlmSE1jakk4aDhCWXc4aHd2OTh1WjRWY0o2bUxKMWppaEN2SFRJX2hWUU0tSGhsSGViTzJJQlpNRS03M0pUX1ZMY0gwbkxPREJIT3RURTlPTUNPX1l0WF9NbVRrV3ozVUxCWjF3ek5udzdKLUJVa3h5bDBoSmdBbE5QRGlWNUpfbmQtY2lzMnFXVnJLNkFFSjEyOUR2Z1cxNzRzMUFsX2FaYzNWdXNHY3UtdnU?oc=5"
@@ -5394,21 +5578,21 @@
       "title": "China, US agree to cooperate on chips in Xi-Trump meetings",
       "source": "FXStreet",
       "category": "GEOPOLITICS",
-      "currency": "CAD",
+      "currency": "AUD",
       "dir": "BULLISH",
       "impact": "HIGH",
       "publishedAt": "2026-12-16T04:53:21Z",
       "currencyImpacts": [
         {
-          "code": "CAD",
+          "code": "AUD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "China, US agree to cooperate on chips in Xi-Trump meetings. China, US agree to cooperate on chips in Xi-Trump meetings FXStreet Market participants are evaluating the implications for the CAD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "China, US agree to cooperate on chips in Xi-Trump meetings. China, US agree to cooperate on chips in Xi-Trump meetings FXStreet Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "Headline Development (FXStreet): China, US agree to cooperate on chips in Xi-Trump meetings.",
-        "Policy & Yield Channel (CAD): Directly influences market pricing for the CAD central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (CAD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 CAD crosses."
+        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (AUD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
       ],
       "fullArticleText": "China, US agree to cooperate on chips in Xi-Trump meetings FXStreet",
       "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQSjJuRlF0WU54MzhIallORUttT2tPX1BFZ1ZwbVo3SkhrZUpTYmJQb0E5WEhOWHkzV3FEU0tfcnBVaFJWdjNKQ1kxNkl4YVphcE8wMHdxSllZanhlTnFhZXdVZ041UmVNbmdILXNnUU15SFhrZ0lFdld4c0Q1VmpyT0hkNkp2aEVCSnVPMVllbmttZHJIR2l1ZXJuYkdHY0N2YVE?oc=5"
@@ -5483,6 +5667,29 @@
       "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNRHdBa1hyemdZS0gtMGQtTElmRl83WUFGdXUzYk1uR1owaU1mUnY2SzZWbDk3TjlUaVBrWFJITTZZZDJCVHNkdEE4LXRQTmZ0ZU9RVVRjalI0V3FYZmQxaUF3SHptWHlQU0hicGxqT0ZqUjlYQlNhVFZ4dkg2LVRjTGFxV09KWTl2X2dhQXd0MVM0TEthUmRRZVgxVzlteXlybEZLTWJPTHNkTS0ybG9aaWVRWElQUmlLalRIUW9QVFo?oc=5"
     },
     {
+      "title": "Indonesian Rupiah moves little ahead of BI interest rate decision",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "AUD",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "2026-12-16T03:49:04Z",
+      "currencyImpacts": [
+        {
+          "code": "AUD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Indonesian Rupiah moves little ahead of BI interest rate decision. Indonesian Rupiah moves little ahead of BI interest rate decision FXStreet Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Headline Development (FXStreet): Indonesian Rupiah moves little ahead of BI interest rate decision.",
+        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (AUD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
+      ],
+      "fullArticleText": "Indonesian Rupiah moves little ahead of BI interest rate decision FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNQV9SNFlmb3NyNFM1MW1YbTVlOVh3TlpvSTB1QklPQ01YYTVJOFVyNl9KN24ta3laV2ZYejdacnlUaFc2bTlMVl83ajVWaUFycWFLVUVvbktQWE9CS1BwM1pfejRCajgyWmk4SzAxOWxIVUoweU9tNjFlR09jS095V1FvU3dkTnZRN1VIdEVXQ0dmQlB4V1dsVVcxVGQ1Qm0zNEZDS2VNZlJ1bDBH?oc=5"
+    },
+    {
       "title": "Gold dips to two-week low as dollar, yields rise; Fed hike concerns loom",
       "source": "CNBC",
       "category": "CENTRAL BANKS",
@@ -5509,21 +5716,21 @@
       "title": "$3,650: Has Gold found a temporary floor?",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
-      "currency": "CAD",
+      "currency": "AUD",
       "dir": "BULLISH",
       "impact": "MEDIUM",
       "publishedAt": "2026-12-16T03:45:01Z",
       "currencyImpacts": [
         {
-          "code": "CAD",
+          "code": "AUD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "$3,650: Has Gold found a temporary floor?. $3,650: Has Gold found a temporary floor? FXStreet Market participants are evaluating the implications for the CAD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "$3,650: Has Gold found a temporary floor?. $3,650: Has Gold found a temporary floor? FXStreet Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "Headline Development (FXStreet): $3,650: Has Gold found a temporary floor?.",
-        "Policy & Yield Channel (CAD): Directly influences market pricing for the CAD central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (CAD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 CAD crosses."
+        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (AUD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
       ],
       "fullArticleText": "$3,650: Has Gold found a temporary floor? FXStreet",
       "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQN04tUWVhVHJtZk5NWEZhN2tKYVU0dkV4NHRBeU5VVFoxa29CT2E5QUZhUjRXN252dEpQT0gteVBGTTFmbEhKclFZcGdqRmNrOVZKVmJRdjBsWHFLZ05rN0szZXZoY2lMQUZXbm84bEpHYURYZlNyX3lOMk1Hb0tsNDJoUEtXZVhFdlZDZGJn?oc=5"
@@ -5578,44 +5785,67 @@
       "title": "Australian Dollar softens below 0.6450 on hawkish Fed stance",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
-      "currency": "CAD",
+      "currency": "AUD",
       "dir": "BULLISH",
       "impact": "MEDIUM",
       "publishedAt": "2026-12-16T02:45:44Z",
       "currencyImpacts": [
         {
-          "code": "CAD",
+          "code": "AUD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Australian Dollar softens below 0.6450 on hawkish Fed stance. Australian Dollar softens below 0.6450 on hawkish Fed stance FXStreet Market participants are evaluating the implications for the CAD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "Australian Dollar softens below 0.6450 on hawkish Fed stance. Australian Dollar softens below 0.6450 on hawkish Fed stance FXStreet Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "Headline Development (FXStreet): Australian Dollar softens below 0.6450 on hawkish Fed stance.",
-        "Policy & Yield Channel (CAD): Directly influences market pricing for the CAD central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (CAD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 CAD crosses."
+        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (AUD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
       ],
       "fullArticleText": "Australian Dollar softens below 0.6450 on hawkish Fed stance FXStreet",
       "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQZFBqdWwtS3NnTDBFQ1dVUFlsTFZWYUZPVlZkdFFYQl9kNXpGdG8xZW5IM2QyVjBrcV92RUllc1hDcXhtbEVEczJyZ0s3UlhZRkk2a2ZncEFjSjMtcmNDRU1KMG82M0tsbmdvZnZNY243aGp5ZldzQ1JvSnZIbUE0bXIzNHF2LXBWVUcyeGFiZVJmSGZCMVNFLXBqbDllVVRTNzJaZw?oc=5"
     },
     {
+      "title": "United States Dollar Index gains as hot core inflation reinforces Fed rate hike bets",
+      "source": "FXStreet",
+      "category": "INFLATION",
+      "currency": "AUD",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "2026-12-16T02:25:46Z",
+      "currencyImpacts": [
+        {
+          "code": "AUD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "United States Dollar Index gains as hot core inflation reinforces Fed rate hike bets. United States Dollar Index gains as hot core inflation reinforces Fed rate hike bets FXStreet Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Headline Development (FXStreet): United States Dollar Index gains as hot core inflation reinforces Fed rate hike bets.",
+        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (AUD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
+      ],
+      "fullArticleText": "United States Dollar Index gains as hot core inflation reinforces Fed rate hike bets FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQWTJIOE9EOElRcmlqOTJ4b2UtM21KaHNId0tMblgtb21rM3Z0V2dSY1RXNVc1LTEwSFl3LTBEMUhqMlZRa2dQcldIRzVGbmNQaVRTVTZJVXVLZlRlY0VIY3NETW1tVFZPdzdHN2l3am4yMDNIT2VtelpISm1GSHFfQ1FtZ2JjTEZUcDUyTUNDYm9YZzQwdWtEODk0ZzVzSWluTUV6M3BvWTNtTG1ORGYtcFNpRkJiWE9EODJFcVM1cHVpSzB3alE?oc=5"
+    },
+    {
       "title": "Silver Price Forecast: XAG/USD retests $42.00; seems vulnerable while below 200-SMA on H4",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
-      "currency": "CAD",
+      "currency": "AUD",
       "dir": "BULLISH",
       "impact": "MEDIUM",
       "publishedAt": "2026-12-16T02:25:29Z",
       "currencyImpacts": [
         {
-          "code": "CAD",
+          "code": "AUD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Silver Price Forecast: XAG/USD retests $42.00; seems vulnerable while below 200-SMA on H4. Silver Price Forecast: XAG/USD retests $42.00; seems vulnerable while below 200-SMA on H4 FXStreet Market participants are evaluating the implications for the CAD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "Silver Price Forecast: XAG/USD retests $42.00; seems vulnerable while below 200-SMA on H4. Silver Price Forecast: XAG/USD retests $42.00; seems vulnerable while below 200-SMA on H4 FXStreet Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "Headline Development (FXStreet): Silver Price Forecast: XAG/USD retests $42.00; seems vulnerable while below 200-SMA on H4.",
-        "Policy & Yield Channel (CAD): Directly influences market pricing for the CAD central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (CAD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 CAD crosses."
+        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (AUD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
       ],
       "fullArticleText": "Silver Price Forecast: XAG/USD retests $42.00; seems vulnerable while below 200-SMA on H4 FXStreet",
       "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNcjJXM0tmQlhVeEdJcVFmc0JOanJYVm5GU1M0ZE4tUF9GTjhOay1XMG9PZUlQdVo2SHBJdGR5VlVQR3VnVThXMzVhbW5ITzc3ZVp0dndhVV9paThFaUxoNUhJSUNvWk5LT1poMDR2RHVidDFzeWxLLV9KQXc5NGZkUG1uR0dITWtCRWhqcFlEMFF5dHptQlljcEE4THNzRDh0c0tjZTYwUFpWOElMVWJlUzRBS1FyVE1YUlVpdEg1ei15SGpUVld3?oc=5"
@@ -5670,21 +5900,21 @@
       "title": "New Zealand Dollar slides as QoQ Current Account deficit widens in Q3",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
-      "currency": "NZD",
+      "currency": "AUD",
       "dir": "BULLISH",
       "impact": "MEDIUM",
       "publishedAt": "2026-12-16T01:48:02Z",
       "currencyImpacts": [
         {
-          "code": "NZD",
+          "code": "AUD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "New Zealand Dollar slides as QoQ Current Account deficit widens in Q3. New Zealand Dollar slides as QoQ Current Account deficit widens in Q3 FXStreet Market participants are evaluating the implications for the NZD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "New Zealand Dollar slides as QoQ Current Account deficit widens in Q3. New Zealand Dollar slides as QoQ Current Account deficit widens in Q3 FXStreet Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "Headline Development (FXStreet): New Zealand Dollar slides as QoQ Current Account deficit widens in Q3.",
-        "Policy & Yield Channel (NZD): Directly influences market pricing for the NZD central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (NZD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 NZD crosses."
+        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (AUD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
       ],
       "fullArticleText": "New Zealand Dollar slides as QoQ Current Account deficit widens in Q3 FXStreet",
       "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPUG5JNzFkbFhhZEVHU3lERkpkR21DcGQzSm9WZ1ZIbk1yY1NEQ2l6bS1uR3NsSWpKZi1fNzgzWjd5WndwSVI2NTFCWUN0cmwtQmQ1LVNVUktuVFJOYVR6cURUY19PMGI3WUNJV0p5SDR2Uk5obGNtYjdTTEdfM08yeWlENEFWNks1VTRLcGtRU3NCb0Vld3pvNkl5Z2hPR3pfRUw2NmtBTmZobm9HZXNGaGFn?oc=5"
@@ -5831,21 +6061,21 @@
       "title": "Gold rebounds above $3,700 despite Fed hike bets",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
-      "currency": "CAD",
+      "currency": "AUD",
       "dir": "BULLISH",
       "impact": "MEDIUM",
       "publishedAt": "2026-12-15T23:28:37Z",
       "currencyImpacts": [
         {
-          "code": "CAD",
+          "code": "AUD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Gold rebounds above $3,700 despite Fed hike bets. Gold rebounds above $3,700 despite Fed hike bets FXStreet Market participants are evaluating the implications for the CAD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "Gold rebounds above $3,700 despite Fed hike bets. Gold rebounds above $3,700 despite Fed hike bets FXStreet Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "Headline Development (FXStreet): Gold rebounds above $3,700 despite Fed hike bets.",
-        "Policy & Yield Channel (CAD): Directly influences market pricing for the CAD central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (CAD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 CAD crosses."
+        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (AUD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
       ],
       "fullArticleText": "Gold rebounds above $3,700 despite Fed hike bets FXStreet",
       "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNWEhzbFFjdmJaZmVjaFJjdldIS1hpcjBTbllfdFhubHFXTHR5WGhhYVlyTTZvMWFoUUlLMnJGX0g2R0NuWmhzcjJTTWZXVElkSklfSHBMYm9FMlY4US13ZV9lT01QWlZEUW1ieUZMb3l5Xzg0VFJMbjd5czlaNmVwMzRDdW1tdU8xVDkxd2FQU3M4NmFl?oc=5"
@@ -5900,21 +6130,21 @@
       "title": "Pound sets a new low on doubtful pay data ahead of the BoE",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
-      "currency": "NZD",
+      "currency": "AUD",
       "dir": "BULLISH",
       "impact": "HIGH",
       "publishedAt": "2026-12-15T22:25:58Z",
       "currencyImpacts": [
         {
-          "code": "NZD",
+          "code": "AUD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Pound sets a new low on doubtful pay data ahead of the BoE. Pound sets a new low on doubtful pay data ahead of the BoE FXStreet Market participants are evaluating the implications for the NZD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "Pound sets a new low on doubtful pay data ahead of the BoE. Pound sets a new low on doubtful pay data ahead of the BoE FXStreet Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "Headline Development (FXStreet): Pound sets a new low on doubtful pay data ahead of the BoE.",
-        "Policy & Yield Channel (NZD): Directly influences market pricing for the NZD central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (NZD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 NZD crosses."
+        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (AUD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
       ],
       "fullArticleText": "Pound sets a new low on doubtful pay data ahead of the BoE FXStreet",
       "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQSnZCYmh1NXdpb1lqekVsOElCMXpWR29jeWNvd1J5SVZ1cWNGMzJPQ0NSWnN2di1TSWplRF9xS2hNTEhWaTE0c1hfWlBmeHdBc3JpSUZqVlY2TlBja052S3U3RGZINVRDZHFYZUhsYzZtNExwM0p6bGpsNU9kaVFmdGgzdVc0VXdWajk2UzhWckMzYldJdVhfZDFyd1RQWnI0Nzlj?oc=5"
@@ -5966,6 +6196,29 @@
       "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPeUNIMVNBV0c2bkRPY0JJUnpqeWdUbXVES19RMTdNdDl5MDdpX0p6SFRmdkhhOUhlbDIxN1FVN2pGdlhIblRtd0Vnc3hHS210YzZqNkFqVWk0MEFBdFRNbWVYaHFKTjBPTkx1UjZvczFfSGgtbzJEX01qNUFxbzJGQy1PX1BWbW1IRTJVc0RhV0ROZklEQzJndGFlalNac1J0aHhVei1QcjAwRUpoV3JYN01rWHVBNkl4WVRlZjh6WFZ1c28?oc=5"
     },
     {
+      "title": "Nvidia leads the Dow Jones Industrial Average to a loss for 2026",
+      "source": "FXStreet",
+      "category": "GROWTH",
+      "currency": "AUD",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-15T21:56:01Z",
+      "currencyImpacts": [
+        {
+          "code": "AUD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Nvidia leads the Dow Jones Industrial Average to a loss for 2026. Nvidia leads the Dow Jones Industrial Average to a loss for 2026 FXStreet Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Headline Development (FXStreet): Nvidia leads the Dow Jones Industrial Average to a loss for 2026.",
+        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (AUD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
+      ],
+      "fullArticleText": "Nvidia leads the Dow Jones Industrial Average to a loss for 2026 FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxORnp4eG5SbjdLVWRrcThVRWFybGtmQjdncWtVVWMtX3RBcWEtdThOMXl3a0VVUERpSzdKejE2MldTbkpEOWFUV0ctcHFEV1RKbnhZWHU2dlpma3hubW5pMUhkV0JNQ3ZlSVV5M0JuOEVaYk9LSGdQVTl3QlBfSi1uTnVwaExZX0NtbWZnY0RmWXUycm9FaGpFWkRKa0FzSC1nQXhnT0hwUlJ3T0U?oc=5"
+    },
+    {
       "title": "Dollar hovers around one-year high ahead of central bank meetings",
       "source": "Reuters",
       "category": "CENTRAL BANKS",
@@ -6015,21 +6268,21 @@
       "title": "Canadian Dollar rises from a 21-month low with no help from Canada",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
-      "currency": "NZD",
+      "currency": "AUD",
       "dir": "BULLISH",
       "impact": "MEDIUM",
       "publishedAt": "2026-12-15T20:24:59Z",
       "currencyImpacts": [
         {
-          "code": "NZD",
+          "code": "AUD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Canadian Dollar rises from a 21-month low with no help from Canada. Canadian Dollar rises from a 21-month low with no help from Canada FXStreet Market participants are evaluating the implications for the NZD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "Canadian Dollar rises from a 21-month low with no help from Canada. Canadian Dollar rises from a 21-month low with no help from Canada FXStreet Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "Headline Development (FXStreet): Canadian Dollar rises from a 21-month low with no help from Canada.",
-        "Policy & Yield Channel (NZD): Directly influences market pricing for the NZD central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (NZD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 NZD crosses."
+        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (AUD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
       ],
       "fullArticleText": "Canadian Dollar rises from a 21-month low with no help from Canada FXStreet",
       "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOdFRlTkNGdUs4d3lzRnlyd29XV0g4TkVyRDRnY0lpNGticzRkWmhtVHVOTy1KMzJfeVo2cXc0UGhlWnJGcmVKQ2pyc1FubmhTUlVPMkJLUndLTnlTV05xNE8wTUNyb20wUHMtNk1pNnFTVFJ0YmljZjh4b09oNUowOHBMMWFtYVpIXzJrRGFfRThnLWZUQ0ozeGZGaVVBTDU0TExZd1NHS2FxZ19WaGc?oc=5"
@@ -6107,21 +6360,21 @@
       "title": "Forex Today: It's PMI-day!... and UK inflation",
       "source": "FXStreet",
       "category": "INFLATION",
-      "currency": "NZD",
+      "currency": "AUD",
       "dir": "BULLISH",
       "impact": "MEDIUM",
       "publishedAt": "2026-12-15T19:13:28Z",
       "currencyImpacts": [
         {
-          "code": "NZD",
+          "code": "AUD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Forex Today: It's PMI-day!... and UK inflation. Forex Today: It's PMI-day!... and UK inflation FXStreet Market participants are evaluating the implications for the NZD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "Forex Today: It's PMI-day!... and UK inflation. Forex Today: It's PMI-day!... and UK inflation FXStreet Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "Headline Development (FXStreet): Forex Today: It's PMI-day!... and UK inflation.",
-        "Policy & Yield Channel (NZD): Directly influences market pricing for the NZD central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (NZD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 NZD crosses."
+        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (AUD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
       ],
       "fullArticleText": "Forex Today: It's PMI-day!... and UK inflation FXStreet",
       "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOWnRXaWxNcWU2c1JBaUQtTHZxMGJCRGN6OEo2RjZYdklOY0tZS01hcnVhdlA3SDE2TWItU3RLemNVMUVjUG1aZFkyRkM0QWNfUUhNZ2FqSElRTDZPOEhEQTV1Z2xFQmVKX3BZbUg1OWJfeGJXUi1lV2ExRFpMQmlGTGh3OXRySVpNOFhtVnZ3?oc=5"
@@ -6245,21 +6498,21 @@
       "title": "US Dollar: What the Fed's 2027 dot plot means for the Greenback's 21-month record high",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
-      "currency": "CAD",
+      "currency": "AUD",
       "dir": "BULLISH",
       "impact": "MEDIUM",
       "publishedAt": "2026-12-15T17:18:56Z",
       "currencyImpacts": [
         {
-          "code": "CAD",
+          "code": "AUD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "US Dollar: What the Fed's 2027 dot plot means for the Greenback's 21-month record high. US Dollar: What the Fed's 2027 dot plot means for the Greenback's 21-month record high FXStreet Market participants are evaluating the implications for the CAD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "US Dollar: What the Fed's 2027 dot plot means for the Greenback's 21-month record high. US Dollar: What the Fed's 2027 dot plot means for the Greenback's 21-month record high FXStreet Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "Headline Development (FXStreet): US Dollar: What the Fed's 2027 dot plot means for the Greenback's 21-month record high.",
-        "Policy & Yield Channel (CAD): Directly influences market pricing for the CAD central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (CAD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 CAD crosses."
+        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (AUD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
       ],
       "fullArticleText": "US Dollar: What the Fed's 2027 dot plot means for the Greenback's 21-month record high FXStreet",
       "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOb1laODBQNnZFTVNmYXlJZ1A0dUFmNUZkbGRBd0VLdXhNVS1PN3BsdkRhQUpIN3ZTMW9Vcks4RERlN0tDU2xJblphMDFrU1dFLXdKSU11dTMxN3RvY0otek1lcmxSVEFEUTRnaEliekdfOVRDdkN0cVlyRk5xZDRTVTJuS05PMGdGNkFpRTRSVkpzRXVSWVI4VERNS3FpVkRaR1A3OFBseWFsbDhYem5oOFF2WFBkZVlWNmJSYzd5QjUycjVCMFE2NF9R?oc=5"
@@ -6314,21 +6567,21 @@
       "title": "Gold holds gains but hawkish Fed outlook remains a headwind",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
-      "currency": "CAD",
+      "currency": "AUD",
       "dir": "BULLISH",
       "impact": "MEDIUM",
       "publishedAt": "2026-12-15T15:37:12Z",
       "currencyImpacts": [
         {
-          "code": "CAD",
+          "code": "AUD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Gold holds gains but hawkish Fed outlook remains a headwind. Gold holds gains but hawkish Fed outlook remains a headwind FXStreet Market participants are evaluating the implications for the CAD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "Gold holds gains but hawkish Fed outlook remains a headwind. Gold holds gains but hawkish Fed outlook remains a headwind FXStreet Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "Headline Development (FXStreet): Gold holds gains but hawkish Fed outlook remains a headwind.",
-        "Policy & Yield Channel (CAD): Directly influences market pricing for the CAD central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (CAD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 CAD crosses."
+        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (AUD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
       ],
       "fullArticleText": "Gold holds gains but hawkish Fed outlook remains a headwind FXStreet",
       "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPMHJoaHJpUHU3M25DaWdTWGpPdjNtbF9TdVF5cS1YYUNjQW13eEZNMldScmVKLW5idjdwOTFHbVAyN0p2VFFhamNmOEQ5R1JMY0tZVHdwWFhaSnVfXzBSMXpjbWVKWVlEdWJ4ekVKVzZiVHRHc0gtdVl1TExwQkxjVG54UEVCWV9wQ0NyYkpoVmpGRnZD?oc=5"
@@ -6355,6 +6608,29 @@
       ],
       "fullArticleText": "Direct Lending Stress Seen Growing as Fed Hikes Rates, ZCG Says Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNQmdSY29LXzFsc2hnaXBJVjMzaERDdF8tWTRvWHd6OTdqM1FQRlZWR2ZSekU1YnpMZFB5X0JsYXNhRHRINTJfaGFUbTJhYkF4RkZtMTJoSDBnaXlIdHdtcFFiamd2QjNPTlhrZU93SnVRaldPT0c2YjhIWmZuOVc1X0ZiQ1VacmdiUGZOcG9SeXhKNVc2ald5MHIwX1k1WXZjTmhxd3d5TTI1NWdxRHJpU3cxRQ?oc=5"
+    },
+    {
+      "title": "British Pound struggles for traction ahead of UK inflation and BoE decision",
+      "source": "FXStreet",
+      "category": "INFLATION",
+      "currency": "AUD",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "2026-12-15T15:22:14Z",
+      "currencyImpacts": [
+        {
+          "code": "AUD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "British Pound struggles for traction ahead of UK inflation and BoE decision. British Pound struggles for traction ahead of UK inflation and BoE decision FXStreet Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Headline Development (FXStreet): British Pound struggles for traction ahead of UK inflation and BoE decision.",
+        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (AUD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
+      ],
+      "fullArticleText": "British Pound struggles for traction ahead of UK inflation and BoE decision FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNaTk4cFoxMmtUTHk0b3YxTVhVWnEtaEtWaU1ld1FwV3RKRmNCcm9lSTZFZ2M1TEM2Q0xpZ3NFcDZKMWl3RWVsZnYwMmM1Ump1UDBUTzYtTmhKS0l1Mndnb0xwQnIzeVZQTnlidGhzXy1reG5WemdOckw1QmlOWGhEdXl5akxwMHZvdUFwWWx4djdWbUhjOWF2WUJyekNlM3RhQkdQWnRybzlWOGFPR2JvODlZUlFfdGlhb0tJRkJ1Z28?oc=5"
     },
     {
       "title": "Global strategy 1Q 2027",
@@ -6426,6 +6702,29 @@
       "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9oeExJNUlGSDhva0NPcjBZa1IxY0lvbU5jc3JRXy0yYmNlNmVkNkpYV2VTd0lkRjlJM1lMd0tuZ1d0QkoxdEVRcmlRZ0hPbjQ2eHk3anJYM3NUNk8xVXZ4NjRNZENEclVfYjhZRnU1eFdtamFJRmFCNk1jUU50UlE?oc=5"
     },
     {
+      "title": "Federal Reserve: Markets see two hikes in first half of 2027 - BNY",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "AUD",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-15T14:22:16Z",
+      "currencyImpacts": [
+        {
+          "code": "AUD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Federal Reserve: Markets see two hikes in first half of 2027 - BNY. Federal Reserve: Markets see two hikes in first half of 2027 - BNY FXStreet Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Headline Development (FXStreet): Federal Reserve: Markets see two hikes in first half of 2027 - BNY.",
+        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (AUD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
+      ],
+      "fullArticleText": "Federal Reserve: Markets see two hikes in first half of 2027 - BNY FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOY1JMYjBJbnpNZkhUT042SVl2YzB1ZnRQdElDUTBnVzJCRlFOTUlZVVFpUnU2QWxIYTJZOUY3dksxbkZKclhWRklwVThnQXkzTTh4dXBNWjlaeW9DQ1RSblM1OTJ1dzYwNDJ5aWlzMlpFeE5ZYzVHQWxSajdzeExZbHpGZTRRUTZpU3VUM0R3X0taRHdGbG1DMEdkVnZKdE9kRUp2dUwxalRIdw?oc=5"
+    },
+    {
       "title": "Swiss Franc: Further weakness against US Dollar possible - UOB",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
@@ -6470,6 +6769,29 @@
       ],
       "fullArticleText": "US Producer Price Index rises 5.7% YoY in November vs. 5.9% expected FXStreet",
       "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNUmtlMXBJRExJQnJjWHVKOFJrNzZvNVl1WFJ3X1k2b0FyTFBac2NIeFM3QzJqdENDLVF3MUJ6SEY0U0dWRFdCOEt3bGwwelBiWHllRGRoWXNCRzRJYVZlZzVjMHNnb055aDNDSXB5eWJ6YXNSODZwNWtrNWV3bEV1czJ1aE1Lc0xNbEZSR0liMmVUbG51TTU2ZzdjUkVtVFRjSkpwSVFEVU1DQQ?oc=5"
+    },
+    {
+      "title": "Wholesale prices fell 0.1% in November, but core excluding food and energy rose 0.4%",
+      "source": "CNBC",
+      "category": "INFLATION",
+      "currency": "USD",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-15T13:33:42Z",
+      "currencyImpacts": [
+        {
+          "code": "USD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Wholesale prices fell 0.1% in November, but core excluding food and energy rose 0.4%. Wholesale prices fell 0.1% in November, but core excluding food and energy rose 0.4% CNBC Market participants are evaluating the implications for the USD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Headline Development (CNBC): Wholesale prices fell 0.1% in November, but core excluding food and energy rose 0.4%.",
+        "Policy & Yield Channel (USD): Directly influences market pricing for the USD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (USD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 USD crosses."
+      ],
+      "fullArticleText": "Wholesale prices fell 0.1% in November, but core excluding food and energy rose 0.4% CNBC",
+      "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNSnVPTkZzWmdrenluR0I2WkpfUUFPczlUTmRET0FOTU1mVk1BLUpFQ1NaazJaZWJBeWF4Z1UwNExjUkNVMGZGYXQ3ZUZXTjQ0bnRsWWNxN0ZraHN6VHAyX1NaX19QcHQ5Y2hDTXVIZlVfU1pGcGM2ckZ0VERqd0F3bXdHQjhkWnF2U0tQZWktU3FKVGNjaGdtTzllOC1vUlJZbEdRX2pPczNVUURROVdlODluMnpEWHAtSnRNU2EyUVJTWFN4UVFwcVUxbEpzOTE1M3YtNy12TdIB3AFBVV95cUxOcWd6V1BDN3RWS21kMW9CNDN0ZHlaVkZaTC11MzBJMVU0YzhXZEpvUHRQVS1hZmZLbTdlOTJBeWhVS0pRN1FITTliODlLamIzaWRZM09jQnhwd3paWnIwcS1VZjVRNTBvUWp5LTBDTHFEUnk0TUQ0MzRuZGNVOEJYZ0VxalNUaFM0R0NMQ3BOSXgza2VOVUw3dkFWa0FoSzVGUkZqZ2lTZUsza04weXZiRlFVOEdoWTB2c1Bud2xiN3dxdmtSc0w1NXFnazNuYnNnUlQ4ZHlCcmV1QkRN?oc=5"
     },
     {
       "title": "US Dollar: Could extend gains before year-end - ING",
@@ -6544,21 +6866,21 @@
       "title": "New Zealand Dollar: Seen weaker against US Dollar - Rabobank",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
-      "currency": "NZD",
+      "currency": "AUD",
       "dir": "BEARISH",
       "impact": "MEDIUM",
       "publishedAt": "2026-12-15T12:50:03Z",
       "currencyImpacts": [
         {
-          "code": "NZD",
+          "code": "AUD",
           "dir": "BEARISH"
         }
       ],
-      "summaryEn": "New Zealand Dollar: Seen weaker against US Dollar - Rabobank. New Zealand Dollar: Seen weaker against US Dollar - Rabobank FXStreet Market participants are evaluating the implications for the NZD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "New Zealand Dollar: Seen weaker against US Dollar - Rabobank. New Zealand Dollar: Seen weaker against US Dollar - Rabobank FXStreet Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "Headline Development (FXStreet): New Zealand Dollar: Seen weaker against US Dollar - Rabobank.",
-        "Policy & Yield Channel (NZD): Directly influences market pricing for the NZD central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (NZD • BEARISH): Shifts institutional capital flows and short-term directional bias across major G8 NZD crosses."
+        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (AUD • BEARISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
       ],
       "fullArticleText": "New Zealand Dollar: Seen weaker against US Dollar - Rabobank FXStreet",
       "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOdS1SVmZxUGxOTmd4LXhtVFF2eUpNOWtZUlpqbU9CRlh4emtLdEpLZFB6NUFjcTZGQm9NTGIyXzlZRU1FUjVUN2JpTXNydUJEZlMwWk91R0lkLTR4T0pKYThRS2JWdndSOWRqUTBtejlzQTFfaC1hdWNkREhzcDU3UEFyelkwLTdUSEk2NGlUUWhXZjFucnpmTDZVWVROTHJGVVE?oc=5"
@@ -6590,21 +6912,21 @@
       "title": "162.00 under threat: Japanese Yen dips further and boosts intervention risks",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
-      "currency": "CAD",
+      "currency": "AUD",
       "dir": "BULLISH",
       "impact": "MEDIUM",
       "publishedAt": "2026-12-15T12:26:47Z",
       "currencyImpacts": [
         {
-          "code": "CAD",
+          "code": "AUD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "162.00 under threat: Japanese Yen dips further and boosts intervention risks. 162.00 under threat: Japanese Yen dips further and boosts intervention risks FXStreet Market participants are evaluating the implications for the CAD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "162.00 under threat: Japanese Yen dips further and boosts intervention risks. 162.00 under threat: Japanese Yen dips further and boosts intervention risks FXStreet Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "Headline Development (FXStreet): 162.00 under threat: Japanese Yen dips further and boosts intervention risks.",
-        "Policy & Yield Channel (CAD): Directly influences market pricing for the CAD central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (CAD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 CAD crosses."
+        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (AUD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
       ],
       "fullArticleText": "162.00 under threat: Japanese Yen dips further and boosts intervention risks FXStreet",
       "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOd3gxVVNscWNrQ1YxcVVxQWxHNnppQ2tFTzR6RXdES2hjMUlPd1VBOTlJYzRBWlExWEl2UXlnczc2T1cydTIzN2VhWFBWRUUycGczOXYyNnpydTduMGpSYzVlbWt3dFFoOFBaUGQwZ2FHZUNaeUJOWmxWcFdxMk5kRHBDOUdScUMzN3c1YkNuTWF5ZTYxNUdSc19qc0d4QWRwV3dQSGV0V1FhTEdqMkxlZHd5bTFCY1E0?oc=5"
@@ -6659,21 +6981,21 @@
       "title": "Indian Rupee gains as US-India deal outweighs firm US Dollar",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
-      "currency": "NZD",
+      "currency": "AUD",
       "dir": "BULLISH",
       "impact": "MEDIUM",
       "publishedAt": "2026-12-15T11:42:03Z",
       "currencyImpacts": [
         {
-          "code": "NZD",
+          "code": "AUD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Indian Rupee gains as US-India deal outweighs firm US Dollar. Indian Rupee gains as US-India deal outweighs firm US Dollar FXStreet Market participants are evaluating the implications for the NZD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "Indian Rupee gains as US-India deal outweighs firm US Dollar. Indian Rupee gains as US-India deal outweighs firm US Dollar FXStreet Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "Headline Development (FXStreet): Indian Rupee gains as US-India deal outweighs firm US Dollar.",
-        "Policy & Yield Channel (NZD): Directly influences market pricing for the NZD central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (NZD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 NZD crosses."
+        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (AUD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
       ],
       "fullArticleText": "Indian Rupee gains as US-India deal outweighs firm US Dollar FXStreet",
       "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxORnhRT0U3eHV1S1Fqb2ExaWY5bWc4Uy1fWVdkc2FudENUWUVDdU1pTXQ2UFcxenNHbzEtaGtDbm1kM1hSSFI0MWNPcE9oYW9hUXY3U2t6bldHai1fWE8wd0pxWnZsUThxN0x6bWFjMzY0ei1MVGtyeWctRU50RkpGNnZpMFBvMzBFOTF3cEpIb3FkSld6aUdfakh5UE01eUdQZkUzVE01dw?oc=5"
@@ -6751,21 +7073,21 @@
       "title": "Indian Rupee hits a nine-month high below 92.00 as Oil prices slide",
       "source": "FXStreet",
       "category": "GEOPOLITICS",
-      "currency": "CAD",
+      "currency": "AUD",
       "dir": "BULLISH",
       "impact": "HIGH",
       "publishedAt": "2026-12-15T11:09:32Z",
       "currencyImpacts": [
         {
-          "code": "CAD",
+          "code": "AUD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Indian Rupee hits a nine-month high below 92.00 as Oil prices slide. Indian Rupee hits a nine-month high below 92.00 as Oil prices slide FXStreet Market participants are evaluating the implications for the CAD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "Indian Rupee hits a nine-month high below 92.00 as Oil prices slide. Indian Rupee hits a nine-month high below 92.00 as Oil prices slide FXStreet Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "Headline Development (FXStreet): Indian Rupee hits a nine-month high below 92.00 as Oil prices slide.",
-        "Policy & Yield Channel (CAD): Directly influences market pricing for the CAD central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (CAD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 CAD crosses."
+        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (AUD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
       ],
       "fullArticleText": "Indian Rupee hits a nine-month high below 92.00 as Oil prices slide FXStreet",
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNWjcyLS1RdTVTT3NZTXVTeVQ0X0FiNmFlSXJvS25PLXNVbURsanJJOHBxdzd6cmFMd3U5UmxZV0R0MTNXNG12ZzExZVVQMVdpa0xUVE1LaVFqVGt5a1ZGQ1BnOFZMZkpPamJpTFkyWm94enlQZjRzbEo0eEFHTlQ3eDYxak1OTFljbDVfVng2elFVRlRnLXVCUkZPNnluWXpsV2pwcWRucDc1SDZ1WDdLd1YwSQ?oc=5"
@@ -6840,6 +7162,29 @@
       "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPZ2x0M3l5S19zdlZYNlhNTVpVb3BfcWtYYUFIWGdfWjJqeU9KV2pWX1JTRE5IR3JjTTU0QS16WGo3OWJWT2tMX1hsaFlGb3VnSHRLM0ktZjlVUmQ1aWwzUG9FZFoyQXNNTGxNaTZSbVZVM0d1QWtUZzVnWFhNdHEzdVJ1LXkzOW5mSGwwS0x3b2dKaklabWVva2FpR19wcU1wWXc?oc=5"
     },
     {
+      "title": "BoE faces 'one of its hardest calls in years'",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "GBP",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "2026-12-15T09:36:39Z",
+      "currencyImpacts": [
+        {
+          "code": "GBP",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "BoE faces 'one of its hardest calls in years'. BoE faces 'one of its hardest calls in years' FXStreet Market participants are evaluating the implications for the GBP interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Headline Development (FXStreet): BoE faces 'one of its hardest calls in years'.",
+        "Policy & Yield Channel (GBP): Directly influences market pricing for the GBP central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (GBP • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 GBP crosses."
+      ],
+      "fullArticleText": "BoE faces 'one of its hardest calls in years' FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPS0w3eEJEbHF5RlBVbExKbGN3YWxseVBaeUt3RTdySF9VM2J0NTNLQzY3OEYtUThFcm9GS0lacW5pWVZmY3M3Z3Y3RkFzbUlhV2p1dWVIQ3lBUnU4U3l6S2xneEd1X3V1blJ3cjB2LXNnSHMtbUpGSGR2VUFCTmJRX1pDWDFJRGpRaHBTVTBjbkdfWVBL?oc=5"
+    },
+    {
       "title": "USD/JPY: Interest rate differential supports a rise towards 162.32 as intervention risk persists",
       "source": "FXStreet",
       "category": "GEOPOLITICS",
@@ -6861,6 +7206,52 @@
       ],
       "fullArticleText": "USD/JPY: Interest rate differential supports a rise towards 162.32 as intervention risk persists FXStreet",
       "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQaUJNdU5UbEs5dVk5aks1cUZ2akFiYnJ1aEw0eDlWYU52OFVBTUJ3d1dCaTRjeEZZWVlGRk9nNmExMzB4eXB4a1phRTNWbGEtWE5PLW84NEtyMDU0bTJteHJkTHZIZjNaVTlKX3BsRzRlLVZXNlJqZl9HSzVWN3pmYi0yZnJMUlpkN3NMNkNJNXBKVHNVN05RdVBjcEk5Rno5bk9jMm4zNEJ5WlJTUXctbW1RckV1QzhtaHJSTFBXQW5oNFZDZjVRS01NanZsWWxvcFN6OS1ZQ0g?oc=5"
+    },
+    {
+      "title": "Silver price today: rises on December 15",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "AUD",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-15T09:30:05Z",
+      "currencyImpacts": [
+        {
+          "code": "AUD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Silver price today: rises on December 15. Silver price today: rises on December 15 FXStreet Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Headline Development (FXStreet): Silver price today: rises on December 15.",
+        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (AUD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
+      ],
+      "fullArticleText": "Silver price today: rises on December 15 FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOMVB4bHc3Rjd5VU9kQzJ0a2FPSy02ajBFYkhVSkNpQzZfUGRwQndETXcyUktkNWZod1ZiMFZmZDlod2JTbmc2VzVXVTIxT0ZvWVA3WEJ4MWl3X2k0UjFDa3JzM2pTaWJmUmpadmtUZ0p4ZzNwVXpMM3dSR25yNThBYmZWMmprZnlEQkNxa0xoMjdPckRmeElZbXZQel9neEE4ZEw4?oc=5"
+    },
+    {
+      "title": "WTI Oil remains stalled near $77.00 with oversupply concerns holding rallies",
+      "source": "FXStreet",
+      "category": "GEOPOLITICS",
+      "currency": "AUD",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "2026-12-15T09:29:21Z",
+      "currencyImpacts": [
+        {
+          "code": "AUD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "WTI Oil remains stalled near $77.00 with oversupply concerns holding rallies. WTI Oil remains stalled near $77.00 with oversupply concerns holding rallies FXStreet Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Headline Development (FXStreet): WTI Oil remains stalled near $77.00 with oversupply concerns holding rallies.",
+        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (AUD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
+      ],
+      "fullArticleText": "WTI Oil remains stalled near $77.00 with oversupply concerns holding rallies FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNbDM5STNoZ0EyZkdScHJKNFBxYS1pT05kZkdEZjhTeHIyWmxxUkNPbndGbWd4czI4SWdUREN2NXgzQmU4UWRqWk1WQ3ptQm1pNTd6bm9kUlBOcE5XN3NlVjFIQ3NtemZ6OGo1OEhpcGhpRWUwUEc2VDBldzJSc0pTemJyeTVNTmJCR1F4Rk1UeTJ2dFk0LS1OVmJqSzhMMUE4ckY1dXJSU19MUzdVNVBnbW94Sm90cTJr?oc=5"
     },
     {
       "title": "Sterling steady after mixed UK employment data",
@@ -6935,24 +7326,93 @@
       "title": "USD/CAD Price Forecast: Trades firmly near 21-month high of 1.4450",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
-      "currency": "CAD",
+      "currency": "AUD",
       "dir": "BULLISH",
       "impact": "MEDIUM",
       "publishedAt": "2026-12-15T08:56:17Z",
       "currencyImpacts": [
         {
-          "code": "CAD",
+          "code": "AUD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "USD/CAD Price Forecast: Trades firmly near 21-month high of 1.4450. USD/CAD Price Forecast: Trades firmly near 21-month high of 1.4450 FXStreet Market participants are evaluating the implications for the CAD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "USD/CAD Price Forecast: Trades firmly near 21-month high of 1.4450. USD/CAD Price Forecast: Trades firmly near 21-month high of 1.4450 FXStreet Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "Headline Development (FXStreet): USD/CAD Price Forecast: Trades firmly near 21-month high of 1.4450.",
-        "Policy & Yield Channel (CAD): Directly influences market pricing for the CAD central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (CAD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 CAD crosses."
+        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (AUD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
       ],
       "fullArticleText": "USD/CAD Price Forecast: Trades firmly near 21-month high of 1.4450 FXStreet",
       "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNTW1qZlBOS21XMGxaTTBnVExqMjNkNFdrNFlvSXlVZWFkcm8xUjdKVWpweFVVdWVYbDV6cUMyY1hXUm54RF93OFhacmdoU2pxSGpPUDFqVXBQQW9lOHdwU2pPRE85T2pGdTc0X2I2WWowVVdxN245UFphYXRnQkFRMk1lQXRIa3NlRGEzMkZ4LWFXVzBPUEl1NzBsWGZUbVA4eXZLZnVCbXZubFk?oc=5"
+    },
+    {
+      "title": "Gold bulls seem uncommitted near $3,700 amid Fed hike bets, stronger USD",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "NZD",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-15T08:52:17Z",
+      "currencyImpacts": [
+        {
+          "code": "NZD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Gold bulls seem uncommitted near $3,700 amid Fed hike bets, stronger USD. Gold bulls seem uncommitted near $3,700 amid Fed hike bets, stronger USD FXStreet Market participants are evaluating the implications for the NZD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Headline Development (FXStreet): Gold bulls seem uncommitted near $3,700 amid Fed hike bets, stronger USD.",
+        "Policy & Yield Channel (NZD): Directly influences market pricing for the NZD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (NZD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 NZD crosses."
+      ],
+      "fullArticleText": "Gold bulls seem uncommitted near $3,700 amid Fed hike bets, stronger USD FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNeVAwTkk2YllnMGVlQjZhbFJabG5tYUZsZ1VtWmJOSGpCZnlpalpWeEFHdjRkckFQQnpIUTdWWFhYUFVSenVHN3hSb0dvYmtjcTBHcmxrVmJ1YzB3Nkg1eE9nQ2NiTEZrdlRadks4OUtXNktqNGF5ZG84bE8yUDJacDJnWFVNZjJwd3ItWVNzTEUwRXo4bkhaWVhwYlZISGp5VVFONHV2MmJ5WXo1OHgzRFIzcW1kbjc3Mnk5djdiZG8waU5V?oc=5"
+    },
+    {
+      "title": "Indian Rupee: Bucks US Dollar strength on trade deal and inflows - MUFG",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "AUD",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-15T08:48:18Z",
+      "currencyImpacts": [
+        {
+          "code": "AUD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Indian Rupee: Bucks US Dollar strength on trade deal and inflows - MUFG. Indian Rupee: Bucks US Dollar strength on trade deal and inflows - MUFG FXStreet Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Headline Development (FXStreet): Indian Rupee: Bucks US Dollar strength on trade deal and inflows - MUFG.",
+        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (AUD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
+      ],
+      "fullArticleText": "Indian Rupee: Bucks US Dollar strength on trade deal and inflows - MUFG FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQMzQ2ejFIbXVRZTF1aHNkcUV3Q2hRbGExZjA2azFBS1NuUDVybkstLTRjLXlLQlg2WDVnVm5BY3FXUVM1TWlkX1dHLVdReUtKNnZvdGxvT1VQb0JqTzVPQVhtblNMM1phdEkxVXR4NEtRM0Y0ZEs2cEhyRzVaT1JEX1A0OHJrQ2g4R2h2US1JM0ZOVkUyRndFQnRJckNQRG9jRlkwaGg3QWlwWjloZlczMQ?oc=5"
+    },
+    {
+      "title": "Euro consolidates losses below 1.0750 with the US Dollar buoyed in risk-off markets",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "AUD",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-15T08:44:18Z",
+      "currencyImpacts": [
+        {
+          "code": "AUD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Euro consolidates losses below 1.0750 with the US Dollar buoyed in risk-off markets. Euro consolidates losses below 1.0750 with the US Dollar buoyed in risk-off markets FXStreet Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Headline Development (FXStreet): Euro consolidates losses below 1.0750 with the US Dollar buoyed in risk-off markets.",
+        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (AUD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
+      ],
+      "fullArticleText": "Euro consolidates losses below 1.0750 with the US Dollar buoyed in risk-off markets FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPR3FRSzFtd212QTloQUpMVG14NTRubVd2QXdYaW94T1VmSFB3NWVtQjhEOC1uZHdpbTFsSlZ5ZDFWYkRESXVGaVJhUUtsaUtyajYzU1lUVDJRajV2QzlwOWlfeHBBcFlGSy1DUVBBOW9WUW10bHpXRDJiRVZjaXJhQVVNVW9MN3NkYWNmc1liYzE1NzdYUXA1bzM0bG9DaHZxZkcyckpuNHRlNkE4U25JRmpQNUJIQkdFT1RuLWpFazZkMTg?oc=5"
     },
     {
       "title": "NZD/USD Price Forecast: Further downside looks likely amid 17-year low breakdown",
@@ -6981,21 +7441,21 @@
       "title": "US Dollar Index Price Forecast: Hits fresh 21-month highs near 106.00 amid bullish bias",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
-      "currency": "CAD",
+      "currency": "AUD",
       "dir": "BULLISH",
       "impact": "MEDIUM",
       "publishedAt": "2026-12-15T08:06:21Z",
       "currencyImpacts": [
         {
-          "code": "CAD",
+          "code": "AUD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "US Dollar Index Price Forecast: Hits fresh 21-month highs near 106.00 amid bullish bias. US Dollar Index Price Forecast: Hits fresh 21-month highs near 106.00 amid bullish bias FXStreet Market participants are evaluating the implications for the CAD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "US Dollar Index Price Forecast: Hits fresh 21-month highs near 106.00 amid bullish bias. US Dollar Index Price Forecast: Hits fresh 21-month highs near 106.00 amid bullish bias FXStreet Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "Headline Development (FXStreet): US Dollar Index Price Forecast: Hits fresh 21-month highs near 106.00 amid bullish bias.",
-        "Policy & Yield Channel (CAD): Directly influences market pricing for the CAD central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (CAD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 CAD crosses."
+        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (AUD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
       ],
       "fullArticleText": "US Dollar Index Price Forecast: Hits fresh 21-month highs near 106.00 amid bullish bias FXStreet",
       "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNRDFTNnFCdWN2Mkw5Q0g4VXI1ZHZlUnVrZ2FNVFhGUGI5YmpzNHktNmNhZlVPZmxSUkhRVlJMQno0QXM5YjdpTDFMM0lqemU5ZkR2RlJPaFo5emtMTWViTjhhOEFfZG5rNmEyOU1xZ09vRHR0Qll4TTFmS1g0OE5NWWpucEI4SzF5dm1nMk5CcTlSTzhSN3pOeHBicVBiRHVMdnAwLWhpeDRvNjFuaWUtVUNMX1dBNkFfWmc5T0NkcVF3Tl9Ea05Z?oc=5"
@@ -7027,21 +7487,21 @@
       "title": "Forex Today: US Dollar extends rally to 21-month high ahead of producer inflation data",
       "source": "FXStreet",
       "category": "INFLATION",
-      "currency": "CAD",
+      "currency": "AUD",
       "dir": "BULLISH",
       "impact": "MEDIUM",
       "publishedAt": "2026-12-15T07:58:30Z",
       "currencyImpacts": [
         {
-          "code": "CAD",
+          "code": "AUD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Forex Today: US Dollar extends rally to 21-month high ahead of producer inflation data. Forex Today: US Dollar extends rally to 21-month high ahead of producer inflation data FXStreet Market participants are evaluating the implications for the CAD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "Forex Today: US Dollar extends rally to 21-month high ahead of producer inflation data. Forex Today: US Dollar extends rally to 21-month high ahead of producer inflation data FXStreet Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "Headline Development (FXStreet): Forex Today: US Dollar extends rally to 21-month high ahead of producer inflation data.",
-        "Policy & Yield Channel (CAD): Directly influences market pricing for the CAD central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (CAD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 CAD crosses."
+        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (AUD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
       ],
       "fullArticleText": "Forex Today: US Dollar extends rally to 21-month high ahead of producer inflation data FXStreet",
       "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOaWhMLWVGTGFEU09zUlAySjYzUkpiSHpEY2dVLXVRRHN6Y18xVjVRZFdHZU9XU1hEOU1EQXREX3pybWh0Zk1ON0F3WVVEc0I5TVExTVMxUG5XVDFLempZcVlJS1FpNnYwc1RhSDNQNDhvRV9aMFl1MW4zbHpnNUZIUHBMOXI1aWJEcWZXaFlvajBPNl9NYV8yNE1rUDVxZXZhek9CRTNLNUpmeEtiSWZlWmNUc3VzV1Jub2VQV2Y1WjM1dzl4bUNN?oc=5"
@@ -7208,24 +7668,47 @@
       "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQT0l5aU9YX3RTR0dZNVdZUWpXYVlXOXE2dEV5aHVNUGFRMG1OaHRuWHhMRjI0OTBCZElnQVVwazlDeXRsRHdHVUVRcTIxS2FqbU91LXR3aTkzY1NtU3RwNzIzMlVLNi1ENG5CeG8ycGJESlhMR0h4YnlWdHhGaW5ZQTZyUndLVnlYbGUxQ1pIOERncG8taExfUTJPZGVNRXpBeDNCZ29qbFUwNWQyVFJRTTVjcEZRWEY1?oc=5"
     },
     {
+      "title": "Morning Bid: Nvidia's China pullback clouds Oracle's AI cheer",
+      "source": "Reuters",
+      "category": "GEOPOLITICS",
+      "currency": "EUR",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-15T06:13:00Z",
+      "currencyImpacts": [
+        {
+          "code": "EUR",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Morning Bid: Nvidia's China pullback clouds Oracle's AI cheer. Morning Bid: Nvidia's China pullback clouds Oracle's AI cheer Reuters Market participants are evaluating the implications for the EUR interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Headline Development (Reuters): Morning Bid: Nvidia's China pullback clouds Oracle's AI cheer.",
+        "Policy & Yield Channel (EUR): Directly influences market pricing for the EUR central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (EUR • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 EUR crosses."
+      ],
+      "fullArticleText": "Morning Bid: Nvidia's China pullback clouds Oracle's AI cheer Reuters",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9vbU1JRWtiMUNPZ3FiZkRkS0plZDR6amgzLVFmM3l3V3N0RW1Bc0FyM2RrU0w1UTdwNS0tNVBuSTRyLTFYX1lzdnpNMHVESi1ER21JMmhXSlluWWliUWNZdkU4NktSbUdlWGlfRW9LMGNSc0FnVUVVQkhYSzhoUkE?oc=5"
+    },
+    {
       "title": "AUD/USD Price Forecast: Steadies near 0.6450, with bearish bias intact below 100-day SMA",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
-      "currency": "CAD",
+      "currency": "AUD",
       "dir": "BULLISH",
       "impact": "MEDIUM",
       "publishedAt": "2026-12-15T06:12:44Z",
       "currencyImpacts": [
         {
-          "code": "CAD",
+          "code": "AUD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "AUD/USD Price Forecast: Steadies near 0.6450, with bearish bias intact below 100-day SMA. AUD/USD Price Forecast: Steadies near 0.6450, with bearish bias intact below 100-day SMA FXStreet Market participants are evaluating the implications for the CAD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "AUD/USD Price Forecast: Steadies near 0.6450, with bearish bias intact below 100-day SMA. AUD/USD Price Forecast: Steadies near 0.6450, with bearish bias intact below 100-day SMA FXStreet Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "Headline Development (FXStreet): AUD/USD Price Forecast: Steadies near 0.6450, with bearish bias intact below 100-day SMA.",
-        "Policy & Yield Channel (CAD): Directly influences market pricing for the CAD central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (CAD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 CAD crosses."
+        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (AUD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
       ],
       "fullArticleText": "AUD/USD Price Forecast: Steadies near 0.6450, with bearish bias intact below 100-day SMA FXStreet",
       "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOcTZxblUwQ0NJX3pLbmYzNHN2Uk5UNlV1em5OaFBUSmNOd2x4Y1RPQUR6dXVzTFhJRFR3MDY0eGE2R2d2Zi1mWExMdmxyaVl0bVplbmprMUlGd1RiLWc0YzJuNFF2Y3kxTDUwd2o1Y0l3aWNvZlhvNTVtOUxyWGhvbzJsSXBjbUN3S1VjWkZqZkhLQlBEZ2QtaGVNRjhKR3hkdzN6dXh5VVJnY1FDOHY3OHh5ekt2dEtKc19qVTZRb3BQODZMQjFJ?oc=5"
@@ -7234,21 +7717,21 @@
       "title": "Indonesian Rupiah hits fresh record lows due to foreign equity outflows",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
-      "currency": "CAD",
+      "currency": "AUD",
       "dir": "BULLISH",
       "impact": "MEDIUM",
       "publishedAt": "2026-12-15T06:00:04Z",
       "currencyImpacts": [
         {
-          "code": "CAD",
+          "code": "AUD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Indonesian Rupiah hits fresh record lows due to foreign equity outflows. Indonesian Rupiah hits fresh record lows due to foreign equity outflows FXStreet Market participants are evaluating the implications for the CAD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "Indonesian Rupiah hits fresh record lows due to foreign equity outflows. Indonesian Rupiah hits fresh record lows due to foreign equity outflows FXStreet Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "Headline Development (FXStreet): Indonesian Rupiah hits fresh record lows due to foreign equity outflows.",
-        "Policy & Yield Channel (CAD): Directly influences market pricing for the CAD central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (CAD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 CAD crosses."
+        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (AUD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
       ],
       "fullArticleText": "Indonesian Rupiah hits fresh record lows due to foreign equity outflows FXStreet",
       "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQT0k1MUhyUG1ZT2hVYWd6TXRCam9sZ0JZdDNrclQ3MjU2bDllSVJuSXZsellzYkJmdFpUakM3ZVl5b3Y5c25RLTNFOEQzejdwQzVMSzcxWnZQemt3MHUtOXlIYlB5aFhRUGRxSlBIYVJYVnFjaWJaTThJelEzSnZWRV8yWmFSRW8taDNZRjBoQjVONjh2U051STN4U2lOWjkxdks2Mi1mQUFobW1uZG1tS0xYaUY?oc=5"
@@ -7436,6 +7919,29 @@
       ],
       "fullArticleText": "Ripple and Stellar outlook: XRP and XLM under pressure as bears loom FXStreet",
       "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNcG1lUXZTRnB3ZUpNV1BiQTJDMUxhb2xMWE8xWklzQ2RZdXozYlVIaDNIMkFpdkdyZ2hxX1RoSE9Mb0dDV2pDUmsyRGpEVWgwdUZyN2k2RWx0cF9FYmNjYXEwcFg0eU12ZmYtY1Y4SWhGcS1ZNC0zQ3c2VE1id041b2JxaHlLQ2gxS1M1VWNpMkRJWmd6enhjWmMwN1NBbzRrNXIybHl0cERPSXdoaFFlUHB2NEpJR2RFV1IxZjVLRGZwOG9abUE?oc=5"
+    },
+    {
+      "title": "Gold Price Forecast: XAU/USD buyers gain support from lower bond yields, ignore firm USD",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "AUD",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-15T03:38:30Z",
+      "currencyImpacts": [
+        {
+          "code": "AUD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Gold Price Forecast: XAU/USD buyers gain support from lower bond yields, ignore firm USD. Gold Price Forecast: XAU/USD buyers gain support from lower bond yields, ignore firm USD FXStreet Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Headline Development (FXStreet): Gold Price Forecast: XAU/USD buyers gain support from lower bond yields, ignore firm USD.",
+        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (AUD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
+      ],
+      "fullArticleText": "Gold Price Forecast: XAU/USD buyers gain support from lower bond yields, ignore firm USD FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOZGYzTlZzTk9pNFdDbzBWTWlxd2NDcklkRkM2dVowdXBoLU5JcXVIVjRSbjFYbkMwamowVmRPdjFVcDB4aDhXUFZXNnZJWW00YWtMMFRQVTd3eEdMMzhLQkdJWkdrXzJxTzFZLXZlWTVOUWNnc0RYMTU0M1NEUzdNOUxoTFpDRlB4NnlUaFc2YVd4R3lKUnlQVXVnNzJfS0pXNXlzN0hQQm1GZ0ZBTGYtTldLM1B4OG45RWxiRzQtakNvbEgtR2pxSTFfbTVMUQ?oc=5"
     },
     {
       "title": "United States Dollar Index hits 21-month highs amid hawkish Fed policy",
@@ -7737,6 +8243,29 @@
       "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQREYxSWtsYkhRZFRlaHhQTjBQNWZMb2d4cDY5LURMTVZtQmdQM0JkYVNpcWxGZUNPXzlySzRzUm04VTU2aS1iVmFYcUFsX0hEWVF3X3hPdDhOYm0xekQxOFM4ZjVDTlRMVTRJalRzSC1QeE1ndWpFaWpZaFV4Z0xySlVKRHRNOUZLNHd2RFFyTmlrZVRfQjh3WDJBZkZSUTRsQjd0a2x3VThzQklN?oc=5"
     },
     {
+      "title": "China now has world's third-largest official Gold reserves",
+      "source": "FXStreet",
+      "category": "GEOPOLITICS",
+      "currency": "AUD",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-14T23:03:09Z",
+      "currencyImpacts": [
+        {
+          "code": "AUD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "China now has world's third-largest official Gold reserves. China now has world's third-largest official Gold reserves FXStreet Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Headline Development (FXStreet): China now has world's third-largest official Gold reserves.",
+        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (AUD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
+      ],
+      "fullArticleText": "China now has world's third-largest official Gold reserves FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNUlVRTVR5Zm1KaHJ2c0RPbkdfb2RhRDBqa0c0MlpHdEtnc0toZ0N2b3l4aDh3YV8zWW1YV0pGZVNKUnZfZHNDTUJDcXNGX2NjZ1ZTaEgzQ184UW5TN19TQlEyd3FHM3NhY0duNFFLdHRPVC1tWXBkaGxibGh4MlFUOTZxOVZwQmE3bHhZVjBRSE5sNjRKTXRMRnlJNE0xYzgxUXBPZ1JDbw?oc=5"
+    },
+    {
       "title": "New Zealand Dollar falls to a 2009 low five days after a rate hike",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
@@ -7878,21 +8407,21 @@
       "title": "Australian Dollar goes through 0.65 to a 13-month low",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
-      "currency": "NZD",
+      "currency": "AUD",
       "dir": "BULLISH",
       "impact": "MEDIUM",
       "publishedAt": "2026-12-14T22:18:29Z",
       "currencyImpacts": [
         {
-          "code": "NZD",
+          "code": "AUD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Australian Dollar goes through 0.65 to a 13-month low. Australian Dollar goes through 0.65 to a 13-month low FXStreet Market participants are evaluating the implications for the NZD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "Australian Dollar goes through 0.65 to a 13-month low. Australian Dollar goes through 0.65 to a 13-month low FXStreet Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "Headline Development (FXStreet): Australian Dollar goes through 0.65 to a 13-month low.",
-        "Policy & Yield Channel (NZD): Directly influences market pricing for the NZD central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (NZD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 NZD crosses."
+        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (AUD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
       ],
       "fullArticleText": "Australian Dollar goes through 0.65 to a 13-month low FXStreet",
       "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNYWV1cjNfNmlaU0M2ZWJKMkpPaUMwNVZoQkR5S0w0YlpKZmZCWXI3V05Qbm9LblJNdlgwbHZDU1NveXd1RWFvMnRvX3luMTBpNGdVVFRfbkFYMVcwUFRadi0xYkdSQlRfckJ6TVljUHdpNk01NTBlN2k4S0dlUmVpSXEtZ016YTN6YlNlTmUzdnVuSUtjU3lrdDFjaw?oc=5"
@@ -8036,6 +8565,29 @@
       "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPdWEta2NkRW1LZWJkQm9zVFQzQUkxR2xTQmZpajkydG55eEdFRkpSYjljTlVHRXVmZmZGQndpLVRnbUk4LTN0NGhzUC1qWm9lMGpLMGlJMXdQb2YzbkpmM0t5YlBOTk9ldXpLMXJPTE9KdWJPRm1aZ2d4cnAzSy1QYTNKbk9pM3ZBeWgtdVBOYVdEVmJJWmVSRnFQNWluclMybVZMOHJtVE9qWnd4VkhIdldCN3lNLXdHa0NicGE4YWhabm9v?oc=5"
     },
     {
+      "title": "Australian Dollar Price Forecast: Running out of allies",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "AUD",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-14T18:08:58Z",
+      "currencyImpacts": [
+        {
+          "code": "AUD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Australian Dollar Price Forecast: Running out of allies. Australian Dollar Price Forecast: Running out of allies FXStreet Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Headline Development (FXStreet): Australian Dollar Price Forecast: Running out of allies.",
+        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (AUD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
+      ],
+      "fullArticleText": "Australian Dollar Price Forecast: Running out of allies FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQM19MZDJKelVwRVp0RzItLWtLaUdGLVh1UG1Scmh6RE05RTRLQnllUW9hQjV0SWE3NkV6aVVyMlVOTDZfY1dzZXRBOVNZNXBZNHR6VkxOYWdwbUV0V1lmYUVfOVQ1b2RmYUxUZHcxb09Nbk8xNTdlWE15SnY3Q0FaYUhiWnRiWEs4Vm96d2ItMHh0LU82dTRXWkFQamJvNG4yeGNv?oc=5"
+    },
+    {
       "title": "Federal Reserve: Rate hikes seen in January and March - Deutsche Bank",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
@@ -8080,6 +8632,29 @@
       ],
       "fullArticleText": "Fed's Cook not under DOJ investigation, White House economic adviser says Reuters",
       "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQb3hWUFN4MTRBS1l1N1ZHdWpMUmJMeG5uNk5SbW04RVZKLXJGZjhhOWR2X3NNM0VScnNadXQxREVOU1gzZ2t5Ym1PLUhMeHB0S19YNVpzck1ReUZoU3ZkNG93OGt0NUpSOTMwNUlNemIzbmlQUTJ4ZHc0WEJlZWxxMjRpbUJjR2RiVDZ2NjVSRGpHNjVsRDdTQkhuNjRXdHk0d0x1c0hDZWxlXzhsaHhOYVVBOWZQS055YkVrbTZicFJYOVJHN1FMQlU2RQ?oc=5"
+    },
+    {
+      "title": "Australian Dollar slides to 13-month low as Fed and RBA outlooks diverge",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "AUD",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "2026-12-14T17:49:33Z",
+      "currencyImpacts": [
+        {
+          "code": "AUD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Australian Dollar slides to 13-month low as Fed and RBA outlooks diverge. Australian Dollar slides to 13-month low as Fed and RBA outlooks diverge FXStreet Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Headline Development (FXStreet): Australian Dollar slides to 13-month low as Fed and RBA outlooks diverge.",
+        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (AUD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
+      ],
+      "fullArticleText": "Australian Dollar slides to 13-month low as Fed and RBA outlooks diverge FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPX0M4NVRHcENna1hyZ3pvNXhPa01zYzdrRDREcXZxdG9pdHJZdVYzSGwwdlpGQ0gyS3A4UHVMTlhnSjNDc05maFlUMllWWDhET2hPalJaX1RmZHh3REYtSGZyWUhhcTVlU3J2aFlFMmZPUW5aQU9nOENGV1FIdy1MR2xDWDJ3SDhkTjhJenNXSGJNZ0Q4TU52UUttM3NkT1B2bDFOSFhTUmljVkN0R0loUW5HUThTZw?oc=5"
     },
     {
       "title": "Goldman Sachs Cuts 2027 US Growth Forecast After Market Wobbles",
@@ -8195,6 +8770,29 @@
       ],
       "fullArticleText": "Gold remains under pressure as US Dollar hits fresh 21-month high FXStreet",
       "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQM1hNZVZtMVRDUVdGZ1A3QmN5LTNTdktMc0dEc2dQQlZ0TUlSb2YtT2RVemxSa3VZVEdzQzBjUmc2dFhiQ0FRR2dlc3BlSE5LTzNhR245UHFwXy0wbldfZVlrV05lOS1HbXZBSHFGZzdERWFrSHFwZW9rUFdURTAxSXdiVGMtS1R2N1NYOWFNUklaSE5oNUUxWUZFRkNvejJlbFdMX1ZCOGZNalp0N0J2S2tWZWFTY2NV?oc=5"
+    },
+    {
+      "title": "Silver Price Forecast: Bears eye a retest of $40.00 as momentum fades",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "AUD",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-14T15:54:46Z",
+      "currencyImpacts": [
+        {
+          "code": "AUD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Silver Price Forecast: Bears eye a retest of $40.00 as momentum fades. Silver Price Forecast: Bears eye a retest of $40.00 as momentum fades FXStreet Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Headline Development (FXStreet): Silver Price Forecast: Bears eye a retest of $40.00 as momentum fades.",
+        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (AUD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
+      ],
+      "fullArticleText": "Silver Price Forecast: Bears eye a retest of $40.00 as momentum fades FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNQkJoTHRqdDI0U19TZ05WdUlISmg0bEhLN2FybFBGanVVOXJFdHZEREgwN0tvTmFIa3hoY2tvbEhIcnZKYUlvaGxNZnpFRDFTV1lHM1pxS09nVWpxY2tRNGYwVzgtNVJERmdoYWNXaWN5cC1qdDNrQ1FuUW85V3ZGakszYjd2N1pULVZlRmdRV09HSGh2NTN1Q3p3c2wxMzNHXzdWYzF5dHNNNU9PTFE?oc=5"
     },
     {
       "title": "Canadian Dollar Faces Further Weakness After Cooling Inflation",
@@ -8384,21 +8982,21 @@
       "title": "Canadian Dollar underperforms as softer inflation strengthens case for BoC pause",
       "source": "FXStreet",
       "category": "INFLATION",
-      "currency": "CAD",
+      "currency": "NZD",
       "dir": "BEARISH",
       "impact": "HIGH",
       "publishedAt": "2026-12-14T14:12:37Z",
       "currencyImpacts": [
         {
-          "code": "CAD",
+          "code": "NZD",
           "dir": "BEARISH"
         }
       ],
-      "summaryEn": "Canadian Dollar underperforms as softer inflation strengthens case for BoC pause. Canadian Dollar underperforms as softer inflation strengthens case for BoC pause FXStreet Market participants are evaluating the implications for the CAD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "summaryEn": "Canadian Dollar underperforms as softer inflation strengthens case for BoC pause. Canadian Dollar underperforms as softer inflation strengthens case for BoC pause FXStreet Market participants are evaluating the implications for the NZD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
       "keyTakeaways": [
         "Headline Development (FXStreet): Canadian Dollar underperforms as softer inflation strengthens case for BoC pause.",
-        "Policy & Yield Channel (CAD): Directly influences market pricing for the CAD central bank rate path and front-end sovereign bond yields.",
-        "FX Positioning (CAD • BEARISH): Shifts institutional capital flows and short-term directional bias across major G8 CAD crosses."
+        "Policy & Yield Channel (NZD): Directly influences market pricing for the NZD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (NZD • BEARISH): Shifts institutional capital flows and short-term directional bias across major G8 NZD crosses."
       ],
       "fullArticleText": "Canadian Dollar underperforms as softer inflation strengthens case for BoC pause FXStreet",
       "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQLV9vMGRiZkVuQkliWlNTU2ZJSUk1UFNzMkxmanEtMVJkQm12TE1wbGktVmRSM0hJSFlQeERoWFJBdjdlTDU5V3RNVnQxUlJva0RlbHo2UTg3Y0h3NVczOXE3Mm9oV3JmN0x0WWZNbmIyWWx5RVlrdU1xQllyV3BmcHk1NWkzYmRCSWpFTkgzY0kwbEo0T1JESHN3c3p3cERKMjF3MjZBcW9VTWpPajc3SjU0dVl6NWM1bEtNUUN1T08?oc=5"
@@ -9439,6 +10037,29 @@
       "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNMUI3Wnk0a1U1SFNWYmtWRTIzWXBEaG5oT3czZDFERXB6dXFkTWNzY05DdEg4Y0pLWVBwTHl1aHhHTVFFX3N6aEpkYXp3cUZoMVRHNmpSdjB4YXZ6RjZpSmd4dS1nU2J3ZktUajhMYkV3MTZ1MVM4aTRNSTdPcU1UYVFXek5VVVMwTDZOdFJOemVUa1djNGtraUZBX2xUSjJ2VDBxcGQyMHk?oc=5"
     },
     {
+      "title": "US official plays down prospects for major China negotiations",
+      "source": "FXStreet",
+      "category": "GEOPOLITICS",
+      "currency": "AUD",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-14T00:54:55Z",
+      "currencyImpacts": [
+        {
+          "code": "AUD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "US official plays down prospects for major China negotiations. US official plays down prospects for major China negotiations FXStreet Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Headline Development (FXStreet): US official plays down prospects for major China negotiations.",
+        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (AUD • BULLISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
+      ],
+      "fullArticleText": "US official plays down prospects for major China negotiations FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNOFpLRGtENk5NM3FYejBRM3lIU0lmaFAxbE5jU1ltUHJXZHhieFhkQ1RlUVJCU1ljM2xINDEwbHp1akctZnBRaVY3bzlOQlBvOVN0bldtZ3hMSC1RZjBhRlZqMVVBbk51LWtXZW50OE5VX0l1MXdBSnhxV2otckpFcnAwMWt0NG8xdVBpMEdXV1pBOU9VNmJpQ1VwdzVJRjlhdXBRMUpOMA?oc=5"
+    },
+    {
       "title": "Euro gains ground on ECB rate hike odds",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
@@ -9460,6 +10081,29 @@
       ],
       "fullArticleText": "Euro gains ground on ECB rate hike odds FXStreet",
       "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPZmo1d210YjBkRHZkdzhPUE1vTWRFanpxZzFpNmp2cHFNSjFIVmo3Q2o4MjRodzBLZFN0cmEzZ2E5ZGcwT3I4STY5MXp4d1FkV3VrdWVKNDdtN0pKX3VyMjViWk9jWlJmbVd3UjJjN2JIQW45VGFzdWNGWTlDRXZGdkRWeU1LMl9vZ1E?oc=5"
+    },
+    {
+      "title": "NAB Sees RBA Cutting Rates to 3.85% Next Year, Starting in May",
+      "source": "Bloomberg.com",
+      "category": "CENTRAL BANKS",
+      "currency": "AUD",
+      "dir": "BEARISH",
+      "impact": "HIGH",
+      "publishedAt": "2026-12-14T00:48:00Z",
+      "currencyImpacts": [
+        {
+          "code": "AUD",
+          "dir": "BEARISH"
+        }
+      ],
+      "summaryEn": "NAB Sees RBA Cutting Rates to 3.85% Next Year, Starting in May. NAB Sees RBA Cutting Rates to 3.85% Next Year, Starting in May Bloomberg.com Market participants are evaluating the implications for the AUD interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs.",
+      "keyTakeaways": [
+        "Headline Development (Bloomberg.com): NAB Sees RBA Cutting Rates to 3.85% Next Year, Starting in May.",
+        "Policy & Yield Channel (AUD): Directly influences market pricing for the AUD central bank rate path and front-end sovereign bond yields.",
+        "FX Positioning (AUD • BEARISH): Shifts institutional capital flows and short-term directional bias across major G8 AUD crosses."
+      ],
+      "fullArticleText": "NAB Sees RBA Cutting Rates to 3.85% Next Year, Starting in May Bloomberg.com",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQSEVBUUNFOXVoY1JUMFRwTzYzWjBXbV9KVTV0bmcxUTNCUTJxbk9SVWVKaDRWaXZwdnJLaElrQmVkektDWlFja0pTUXRWZHRUR0tOYnFhTGRXWEM2RGZGUnBfdVNNTk04V3ZsSkdEd0Q2OTg3MFMzNUdrUmZNRTl6VTZTaEMxcFhLSVUyWnZGdlUwRHRxQ3I2NzAwNHRnYlhKV2U3eW1iemk2V3ZqTmlwTw?oc=5"
     },
     {
       "title": "China's Xi says EU's trade diversification push should not mean excluding China",
