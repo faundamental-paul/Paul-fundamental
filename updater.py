@@ -752,7 +752,7 @@ def _classify_pillar(title):
 
 def fetch_economic_calendar_90d(existing_scorecards=None):
     now_utc = datetime.now(timezone.utc)
-    start_dt = (now_utc - timedelta(days=120)).strftime("%Y-%m-%dT00:00:00.000Z")
+    start_dt = (now_utc - timedelta(days=180)).strftime("%Y-%m-%dT00:00:00.000Z")
     end_dt = (now_utc + timedelta(days=35)).strftime("%Y-%m-%dT23:59:59.000Z")
 
     country_to_ccy = {
@@ -857,6 +857,62 @@ def fetch_economic_calendar_90d(existing_scorecards=None):
         except Exception as err:
             print(f"[WARN] TradingView fetch issue for {c_batch}: {err}")
 
+    # Backup 1B: TradingView wider lookback (180d) for delayed/quarterly prints
+    wide_start = (now_utc - timedelta(days=180)).strftime("%Y-%m-%dT00:00:00.000Z")
+    for c_batch in ("US", "EU,DE", "GB", "JP", "CH", "AU", "NZ", "CA"):
+        try:
+            tv_wide = (
+                f"https://economic-calendar.tradingview.com/events"
+                f"?from={urllib.parse.quote(wide_start)}&to={urllib.parse.quote(end_dt)}"
+                f"&countries={c_batch}"
+            )
+            req_w = urllib.request.Request(
+                tv_wide,
+                headers={
+                    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+                    "Origin": "https://www.tradingview.com",
+                    "Referer": "https://www.tradingview.com/economic-calendar/",
+                    "Accept": "application/json",
+                },
+            )
+            with urllib.request.urlopen(req_w, timeout=7) as resp_w:
+                payload_w = json.loads(resp_w.read().decode("utf-8", errors="ignore"))
+            for item in (payload_w.get("result", []) if isinstance(payload_w, dict) else []):
+                ccy = country_to_ccy.get(str(item.get("country", "")).strip().upper())
+                title = str(item.get("title") or item.get("indicator") or "").strip()
+                dt_raw = str(item.get("date") or "").strip()
+                if not ccy or not title or not dt_raw:
+                    continue
+                try:
+                    ev_dt = datetime.fromisoformat(dt_raw.replace("Z", "+00:00")).astimezone(timezone.utc)
+                except Exception:
+                    continue
+                dedup_key = (ccy, title, ev_dt.strftime("%Y-%m-%d %H:%M"))
+                if dedup_key in seen:
+                    continue
+                seen.add(dedup_key)
+                imp_num = int(item.get("importance") or 0)
+                impact = "HIGH" if imp_num >= 1 else ("MEDIUM" if imp_num == 0 else "LOW")
+                events.append({
+                    "date": ev_dt.strftime("%Y-%m-%d"),
+                    "dayLabel": ev_dt.strftime("%a, %b %d"),
+                    "time": ev_dt.strftime("%H:%M UTC"),
+                    "timestampUtc": ev_dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                    "currency": ccy,
+                    "pillar": _classify_pillar(title),
+                    "impact": impact,
+                    "isMain": impact in ("HIGH", "MEDIUM") and _is_main_indicator(ccy, title),
+                    "title": title,
+                    "actual": _fmt_tv_val(item.get("actual"), item.get("unit", ""), item.get("scale", "")),
+                    "forecast": _fmt_tv_val(item.get("forecast"), item.get("unit", ""), item.get("scale", "")),
+                    "previous": _fmt_tv_val(item.get("previous"), item.get("unit", ""), item.get("scale", "")),
+                    "isPassed": ev_dt <= now_utc,
+                    "source": "TradingView 180d",
+                    "history": [],
+                })
+        except Exception:
+            pass
+
     print(f"[OK] TradingView Economic Calendar synced (per-country): {len(events)} real G8 events.")
 
     # Backup calendar feed (ForexFactory XML) for missing/stale actuals on recent releases
@@ -902,6 +958,57 @@ def fetch_economic_calendar_90d(existing_scorecards=None):
                         "date": date_raw,
                         "iso": parsed_ff_iso,
                     }
+        except Exception:
+            pass
+
+    # Lightweight RSS/XML backup (Investing.com / MarketWatch / Trading Economics)
+    rss_backup_urls = (
+        "https://www.investing.com/rss/news_14.rss",
+        "https://feeds.marketwatch.com/marketwatch/economy-politics/",
+        "https://tradingeconomics.com/rss/",
+    )
+    ccy_keywords = {
+        "USD": ("us ", "u.s.", "fed ", "nonfarm", "retail sales", "cpi", "pce"),
+        "EUR": ("eurozone", "ecb", "german", "hicp"),
+        "GBP": ("uk ", "u.k.", "boe", "britain"),
+        "JPY": ("japan", "boj", "tokyo"),
+        "CHF": ("swiss", "snb"),
+        "AUD": ("australia", "rba"),
+        "NZD": ("new zealand", "rbnz"),
+        "CAD": ("canada", "boc"),
+    }
+    for rss_url in rss_backup_urls:
+        try:
+            req = urllib.request.Request(rss_url, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=5) as resp:
+                root = ET.fromstring(resp.read())
+            for item in root.findall(".//item")[:40]:
+                t_raw = (item.findtext("title") or "").strip()
+                if not t_raw:
+                    continue
+                t_low = re.sub(r"\s+", " ", t_raw.lower()).strip()
+                val_match = re.search(r"([+-]?\d+(?:\.\d+)?\s*%|[+-]?\d+(?:\.\d+)?[KMB])", t_raw)
+                if not val_match:
+                    continue
+                pub_raw = (item.findtext("pubDate") or "").strip()
+                iso_d = now_utc.strftime("%Y-%m-%d")
+                if pub_raw:
+                    try:
+                        iso_d = parsedate_to_datetime(pub_raw).astimezone(timezone.utc).strftime("%Y-%m-%d")
+                    except Exception:
+                        pass
+                for ccy, kws in ccy_keywords.items():
+                    if any(kw in t_low for kw in kws):
+                        for ind in ("retail sales mom", "retail sales", "cpi mom", "cpi yoy", "ppi mom", "gdp qoq", "unemployment rate"):
+                            if ind in t_low:
+                                k = (ccy, ind)
+                                prev_hit = ff_backup_by_ccy_title.get(k)
+                                if not prev_hit or iso_d >= (prev_hit.get("iso") or ""):
+                                    ff_backup_by_ccy_title[k] = {
+                                        "actual": val_match.group(1).strip(),
+                                        "date": iso_d,
+                                        "iso": iso_d,
+                                    }
         except Exception:
             pass
 
@@ -1032,10 +1139,15 @@ def fetch_economic_calendar_90d(existing_scorecards=None):
             for row in scorecards[ccy]:
                 rk = re.sub(r"\s+", " ", (row.get("title") or "").lower()).strip()
                 old_row = prev_map.get(rk)
-                if old_row and old_row.get("actual") and (not row.get("actual") or row.get("actual") == "—"):
-                    row["actual"] = old_row["actual"]
-                    row["lastReleaseDate"] = old_row.get("lastReleaseDate", row.get("lastReleaseDate"))
-                    row["lastReleaseUtc"] = old_row.get("lastReleaseUtc", row.get("lastReleaseUtc"))
+                if old_row and old_row.get("actual"):
+                    old_utc = (old_row.get("lastReleaseUtc") or "")[:10]
+                    cur_utc = (row.get("lastReleaseUtc") or "")[:10]
+                    if (not row.get("actual") or row.get("actual") == "—") or (old_utc and cur_utc and old_utc > cur_utc):
+                        row["actual"] = old_row["actual"]
+                        row["previous"] = old_row.get("previous", row.get("previous"))
+                        row["lastReleaseDate"] = old_row.get("lastReleaseDate", row.get("lastReleaseDate"))
+                        row["lastReleaseUtc"] = old_row.get("lastReleaseUtc", row.get("lastReleaseUtc"))
+                        row["source"] = old_row.get("source", row.get("source"))
             if not scorecards[ccy]:
                 scorecards[ccy] = existing_scorecards[ccy]
         if ccy == "USD":
@@ -1053,6 +1165,46 @@ def fetch_economic_calendar_90d(existing_scorecards=None):
         "events": events,
         "scorecards": scorecards,
     }
+
+
+def fetch_rss_calendar_fallback(ccy):
+    """Lightweight RSS fallback (Investing / MarketWatch / TradingEconomics) for recent actuals."""
+    feeds = (
+        "https://www.investing.com/rss/news_25.rss",
+        "https://feeds.marketwatch.com/marketwatch/economy-politics/",
+        "https://tradingeconomics.com/rss/news.rss",
+    )
+    out = []
+    ccy_hints = {
+        "USD": ("us ", "u.s.", "fed", "fomc", "cpi", "retail sales", "nfp", "payrolls"),
+        "EUR": ("eurozone", "ecb", "german", "hicp"),
+        "GBP": ("uk ", "britain", "boe", "bank of england"),
+        "JPY": ("japan", "boj", "tokyo"),
+        "CHF": ("swiss", "snb"),
+        "AUD": ("australia", "rba"),
+        "NZD": ("new zealand", "rbnz"),
+        "CAD": ("canada", "boc"),
+    }
+    hints = ccy_hints.get(ccy, ())
+    for url in feeds:
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=5) as resp:
+                root = ET.fromstring(resp.read())
+            for item in root.findall(".//item"):
+                title = (item.findtext("title") or "").strip()
+                t_low = title.lower()
+                if not title or not any(h in t_low for h in hints):
+                    continue
+                m = re.search(r"([+\-]?\d+(?:\.\d+)?\s*%|[+\-]?\d+(?:\.\d+)?[KMB])", title)
+                if m:
+                    out.append({
+                        "key": re.sub(r"\s+", " ", t_low).strip(),
+                        "actual": m.group(1).replace(" ", ""),
+                    })
+        except Exception:
+            continue
+    return out
 
 
 def recalculate_dynamic_g8_profiles(existing_profiles, cross_asset, economic_calendar, stories):
@@ -1303,6 +1455,25 @@ def main():
     fx_rates = fetch_free_frankfurter_fx_rates()
     stories = fetch_live_news_wire()
     economic_calendar = fetch_economic_calendar_90d(existing.get("economicCalendar", {}).get("scorecards", {}))
+
+    # Optional manual overrides file (overrides.json) applied on top of scorecards
+    if os.path.exists("overrides.json"):
+        try:
+            with open("overrides.json", "r", encoding="utf-8") as ovf:
+                overrides = json.load(ovf)
+            if isinstance(overrides, dict):
+                sc_map = economic_calendar.get("scorecards", {})
+                for ccy, rows_ov in overrides.items():
+                    if ccy not in sc_map or not isinstance(rows_ov, dict):
+                        continue
+                    for row in sc_map[ccy]:
+                        rk = re.sub(r"\s+", " ", (row.get("title") or "").lower()).strip()
+                        if rk in rows_ov and isinstance(rows_ov[rk], dict):
+                            row.update({k: v for k, v in rows_ov[rk].items() if v is not None})
+                            row["source"] = "Manual Override"
+        except Exception as err:
+            print(f"[WARN] overrides.json apply issue: {err}")
+
     updated_profiles = recalculate_dynamic_g8_profiles(existing.get("profiles", {}), cross_asset, economic_calendar, stories)
     merged_theses, new_ai_ts = generate_deep_g8_theses_with_ai(
         updated_profiles,
