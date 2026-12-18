@@ -45,7 +45,6 @@
     ::-webkit-scrollbar-thumb:hover {
       background: #334155;
     }
-
     /* LIGHT MODE CALD (CREAM / HÂRTIE — odihnitor pentru ochi) */
     html.light body {
       background-color: #f4f1ea !important;
@@ -98,7 +97,6 @@
     html.light .bg-rose-950\/75 {
       background-color: #ffe4e6 !important;
     }
-
     @media print {
       header, #btn-export-pdf, #btn-reset-desk, .desk-pil-btn, .desk-imp-btn, #desk-imp-all {
         display: none !important;
@@ -133,14 +131,8 @@
         <button id="btn-theme-toggle" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold transition">
           ☀️ Light
         </button>
-        <button id="btn-regime-pill" class="px-2.5 py-1 rounded border border-rose-500/40 bg-rose-500/10 text-rose-300 font-semibold hover:bg-rose-500/20 transition">
-          RISK-OFF • VIX 20.4
-        </button>
         <button id="btn-export-pdf" class="px-2.5 py-1 rounded bg-emerald-600/90 hover:bg-emerald-500 text-white font-semibold border border-emerald-400/50 transition">
           Export PDF
-        </button>
-        <button id="btn-reset-desk" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">
-          Reset USD
         </button>
       </div>
     </div>
@@ -272,7 +264,6 @@
       return 'UPCOMING';
     }
 
-    // Verifică dacă un release economic este din ultimele 7 zile (pentru evidențierea albastră NEW)
     function isRecentRelease(dateStr) {
       if (!dateStr) return false;
       const s = String(dateStr).trim();
@@ -768,7 +759,7 @@
       const weakCode = isBuy ? quoteCode : baseCode;
       const absDiff = Math.abs(diff);
 
-      // Scorul % calculat DIRECT din scorurile celor două monede (ex: USD=80, CHF=20 => 80/(80+20) = 80% BUY)
+      // Scorul % calculat DIRECT din scorurile celor două monede (ex: USD=80, CHF=20 => 80% BUY)
       const totalScoreSum = Math.max(1, Number(b.score || 0) + Number(q.score || 0));
       const convictionPct = Math.round((Math.max(Number(b.score || 0), Number(q.score || 0)) / totalScoreSum) * 100);
 
@@ -1507,7 +1498,6 @@
         const isBuy = diff >= 0;
         const gate = evaluateInstitutionalGatekeeper(b, q);
         const fxInfo = state.liveData?.fxRates?.[`${b}/${q}`];
-        // Sort key: cele mai puternice BUY-uri sus (+%), cele mai puternice SELL-uri jos (-%)
         const sortKey = isBuy ? gate.convictionPct : -gate.convictionPct;
         return { base: b, quote: q, diff, absDiff: Math.abs(diff), isBuy, gate, fxInfo, bp, qp, sortKey };
       }).sort((a, z) => z.sortKey - a.sortKey);
@@ -1516,8 +1506,8 @@
         <div class="bg-[#0e1420] border border-slate-800/90 rounded-lg p-4 space-y-3.5">
           <div class="border-b border-slate-800 pb-3">
             <div class="text-[11px] font-bold text-blue-400 mono">ALL 28 G8 CURRENCY PAIRS — TOP BUYS FIRST, STRONGEST SELLS AT BOTTOM</div>
-            <h2 class="text-base sm:text-lg font-bold text-white mono">WHAT WE TRADE (CLICK ANY PAIR FOR COMPLETE 24-POINT INSTITUTIONAL CHECKLIST)</h2>
-            <p class="text-xs text-slate-300 mt-1 leading-relaxed">Procentajul este calculat direct din scorurile celor două monede (ex: <strong>80 / (80+20) = 80% BUY</strong>). Tabelul începe cu cele mai bune <strong>BUY-uri</strong> sus și coboară până la cele mai bune <strong>SELL-uri</strong> jos.</p>
+            <h2 class="text-base sm:text-lg font-bold text-white mono">WHAT WE TRADE (CLICK ANY PAIR FOR COMPLETE ANALYSIS &amp; 24-POINT CHECKLIST)</h2>
+            <p class="text-xs text-slate-300 mt-1 leading-relaxed">Every pair below is dynamically scored from <strong>feed.json</strong> using Central Bank policy divergence, 10Y nominal &amp; real sovereign yields, labor tightness, BIS REER valuation, CFTC COT positioning, and the live VIX risk regime.</p>
           </div>
           <div class="bg-[#0a0f19] border border-slate-800 rounded-xl overflow-x-auto">
             <table class="w-full text-left text-xs mono">
@@ -1645,37 +1635,6 @@
     document.getElementById('btn-theme-toggle')?.addEventListener('click', () => {
       const isLight = document.documentElement.classList.contains('light');
       applyTheme(isLight ? 'dark' : 'light');
-    });
-
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        state.activeTab = btn.dataset.tab;
-        render();
-      });
-    });
-
-    document.getElementById('btn-regime-pill')?.addEventListener('click', () => {
-      state.activeTab = 'risk';
-      render();
-    });
-
-    document.getElementById('btn-export-pdf')?.addEventListener('click', () => window.print());
-    document.getElementById('btn-reset-desk')?.addEventListener('click', () => {
-      state.activeTab = 'desk';
-      state.selected = ['USD'];
-      render();
-    });
-
-    document.getElementById('close-story-modal')?.addEventListener('click', () => document.getElementById('story-modal').classList.add('hidden'));
-    document.getElementById('close-cal-modal')?.addEventListener('click', () => document.getElementById('calendar-modal').classList.add('hidden'));
-    document.getElementById('close-pair-modal')?.addEventListener('click', () => document.getElementById('pair-modal').classList.add('hidden'));
-
-    window.addEventListener('keydown', e => {
-      if (e.key === 'Escape') {
-        document.getElementById('story-modal').classList.add('hidden');
-        document.getElementById('calendar-modal').classList.add('hidden');
-        document.getElementById('pair-modal').classList.add('hidden');
-      }
     });
 
     window.onload = function () {
