@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-18T17:31:04Z",
-  "lastAiSearchAt": "2026-12-18T17:31:04Z",
+  "updatedAt": "2026-12-18T17:37:26Z",
+  "lastAiSearchAt": "2026-12-18T17:37:26Z",
   "crossAsset": {
     "regime": "RISK-OFF",
     "vix": 20.4,
@@ -488,7 +488,7 @@
     },
     "GBP": {
       "bank": "Bank of England (BoE)",
-      "score": 67,
+      "score": 68,
       "bias": "BULLISH",
       "stance": "Gradual Cut",
       "policy": 4.0,
@@ -500,9 +500,9 @@
       "reerDeviationPct": 1.2,
       "conviction": "High Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 73,
+        "centralBankPolicy": 74,
         "yieldsAndCarry": 74,
-        "inflationDynamics": 65,
+        "inflationDynamics": 66,
         "laborAndMacroReleases": 35,
         "cftcInstitutionalFlows": 40,
         "reerAndRiskRegime": 50,
@@ -681,7 +681,7 @@
     },
     "JPY": {
       "bank": "Bank of Japan (BoJ)",
-      "score": 26,
+      "score": 25,
       "bias": "BEARISH",
       "stance": "Ultra-Gradual",
       "policy": 0.5,
@@ -693,9 +693,9 @@
       "reerDeviationPct": -11.4,
       "conviction": "Low Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 30,
+        "centralBankPolicy": 29,
         "yieldsAndCarry": 33,
-        "inflationDynamics": 24,
+        "inflationDynamics": 23,
         "laborAndMacroReleases": 40,
         "cftcInstitutionalFlows": 20,
         "reerAndRiskRegime": 44,
@@ -860,7 +860,7 @@
     },
     "CHF": {
       "bank": "Swiss National Bank (SNB)",
-      "score": 83,
+      "score": 85,
       "bias": "BULLISH",
       "stance": "Defensive Floor",
       "policy": 0.0,
@@ -872,9 +872,9 @@
       "reerDeviationPct": 1.8,
       "conviction": "Low Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 86,
+        "centralBankPolicy": 88,
         "yieldsAndCarry": 32,
-        "inflationDynamics": 81,
+        "inflationDynamics": 83,
         "laborAndMacroReleases": 35,
         "cftcInstitutionalFlows": 20,
         "reerAndRiskRegime": 68,
@@ -1033,7 +1033,7 @@
     },
     "AUD": {
       "bank": "Reserve Bank of Australia (RBA)",
-      "score": 53,
+      "score": 54,
       "bias": "NEUTRAL",
       "stance": "Cautious Hold",
       "policy": 4.6,
@@ -1045,9 +1045,9 @@
       "reerDeviationPct": -0.8,
       "conviction": "Moderate Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 57,
+        "centralBankPolicy": 58,
         "yieldsAndCarry": 70,
-        "inflationDynamics": 51,
+        "inflationDynamics": 52,
         "laborAndMacroReleases": 50,
         "cftcInstitutionalFlows": 40,
         "reerAndRiskRegime": 32,
@@ -1206,7 +1206,7 @@
     },
     "NZD": {
       "bank": "Reserve Bank of New Zealand (RBNZ)",
-      "score": 32,
+      "score": 31,
       "bias": "BEARISH",
       "stance": "Dovish Easing",
       "policy": 3.0,
@@ -1218,9 +1218,9 @@
       "reerDeviationPct": -3.5,
       "conviction": "Low Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 29,
+        "centralBankPolicy": 28,
         "yieldsAndCarry": 65,
-        "inflationDynamics": 30,
+        "inflationDynamics": 29,
         "laborAndMacroReleases": 40,
         "cftcInstitutionalFlows": 40,
         "reerAndRiskRegime": 32,
@@ -1323,7 +1323,7 @@
     },
     "CAD": {
       "bank": "Bank of Canada (BoC)",
-      "score": 67,
+      "score": 70,
       "bias": "BULLISH",
       "stance": "Neutral Hold",
       "policy": 4.25,
@@ -1335,9 +1335,9 @@
       "reerDeviationPct": -3.2,
       "conviction": "Moderate Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 71,
+        "centralBankPolicy": 74,
         "yieldsAndCarry": 77,
-        "inflationDynamics": 65,
+        "inflationDynamics": 68,
         "laborAndMacroReleases": 45,
         "cftcInstitutionalFlows": 20,
         "reerAndRiskRegime": 62,
@@ -2252,29 +2252,6 @@
       "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNcjlVa2JrbWYzc01TV3V5TFdMcEpxZ1kyMDQ4MWp2dFJqUHRWRm0yVE5RNkJkMGlDLV9OTEtGN0F0RWVDaU4zNi1qMGNrNVJfZ1NZVmFGTVYwekFMekRQV2lweDdTbUZ6MmdwU2dkVjN4N0ZpaDdEaXJZVTBOb0gyWHpIVlUwOU9NRU13QlZkQjV6UWpzZTBsWldSQmpQNjJJXzg2RFFJV2dSVlB0QjV2bVVXQS1fdnk0TzBFNDRMREU?oc=5"
     },
     {
-      "title": "CNBC Latest International Video News Clips on the Stock Market",
-      "source": "CNBC",
-      "category": "BONDS / YIELDS",
-      "currency": "USD",
-      "dir": "BULLISH",
-      "impact": "MEDIUM",
-      "publishedAt": "2026-12-18T13:57:39Z",
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "CNBC Latest International Video News Clips on the Stock Market. CNBC Latest International Video News Clips on the Stock Market CNBC From an institutional FX perspective, this bonds / yields update shapes near-term pricing for USD interest rate differentials, real yields, and relative positioning against G8 peers.",
-      "keyTakeaways": [
-        "Core Development (CNBC): CNBC Latest International Video News Clips on the Stock Market. Markets are digesting how this shifts the macro narrative for USD within the bonds / yields theme.",
-        "Rates & Sovereign Yield Transmission: Repricing in USD short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
-        "Institutional FX Bias (USD • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
-      ],
-      "fullArticleText": "CNBC Latest International Video News Clips on the Stock Market CNBC",
-      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBUdU1qSU1xRE42RmNqdDNodm85MjVYSTFCSGNwdGJqMmN4a3dwREpuVjdJSWwxekpXcHF3NWRlVXFiRm5rM3JjVA?oc=5"
-    },
-    {
       "title": "Treasuries Trail Cash in Worst Stretch in More Than Four Decades",
       "source": "Bloomberg",
       "category": "CENTRAL BANKS",
@@ -2391,25 +2368,25 @@
     },
     {
       "title": "Central Banks End 2026 Treading Carefully as 2027 Risks Stack Up",
-      "source": "Bloomberg",
+      "source": "Bloomberg.com",
       "category": "CENTRAL BANKS",
-      "currency": "EUR",
+      "currency": "USD",
       "dir": "BULLISH",
       "impact": "MEDIUM",
       "publishedAt": "2026-12-18T12:43:13Z",
       "currencyImpacts": [
         {
-          "code": "EUR",
+          "code": "USD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Central Banks End 2026 Treading Carefully as 2027 Risks Stack Up. Central Banks End 2026 Treading Carefully as 2027 Risks Stack Up Bloomberg From an institutional FX perspective, this central banks update shapes near-term pricing for EUR interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "summaryEn": "Central Banks End 2026 Treading Carefully as 2027 Risks Stack Up. Central Banks End 2026 Treading Carefully as 2027 Risks Stack Up Bloomberg.com From an institutional FX perspective, this central banks update shapes near-term pricing for USD interest rate differentials, real yields, and relative positioning against G8 peers.",
       "keyTakeaways": [
-        "Core Development (Bloomberg): Central Banks End 2026 Treading Carefully as 2027 Risks Stack Up. Markets are digesting how this shifts the macro narrative for EUR within the central banks theme.",
-        "Rates & Sovereign Yield Transmission: Repricing in EUR short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
-        "Institutional FX Bias (EUR • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
+        "Core Development (Bloomberg.com): Central Banks End 2026 Treading Carefully as 2027 Risks Stack Up. Markets are digesting how this shifts the macro narrative for USD within the central banks theme.",
+        "Rates & Sovereign Yield Transmission: Repricing in USD short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
+        "Institutional FX Bias (USD • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
       ],
-      "fullArticleText": "Central Banks End 2026 Treading Carefully as 2027 Risks Stack Up Bloomberg",
+      "fullArticleText": "Central Banks End 2026 Treading Carefully as 2027 Risks Stack Up Bloomberg.com",
       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNVWZaMkM3TzN6Z1lxRkh1MGdXSU5IQlZwTVh5djhPREcxdDZPd0pIX0R4RDN6S1pUeGx6N2dKcWFDU1ZxODlXQjl5aXlKUjRmOG1HN0dqYUhBT1RHa1FWLVRjT0Fxb3hDUmZFTGNDU3RkTFVnUnk1NWpTUW53TlNCaFh4ZGpIVldZSXhzclZ3Rm1KMExBMVY4ZElHUkhLWi1DZzNVRWdfUm41bDIwVXR2TG03bGVBQQ?oc=5"
     },
     {
@@ -2965,6 +2942,29 @@
       "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNTXBCVWE4Q2RzcHYzaVg1OGFlNExOQnpUWUtMajRBUzFFaGwwaTVkYUNjLXUyLXBFdklERk1uSzhJckFJbmp5Yjk5TlQtSkhNN0I3NzlDUV9tenBRR2VyYUdmdEJCdWEtdkVEWkRtblhGb1RuRlhNTDJLNGttNkZPajQwN2o2Vm9Sc2lCdkZwLWQxeE13aVZ0cElVWQ?oc=5"
     },
     {
+      "title": "Jana Randow",
+      "source": "Bloomberg.com",
+      "category": "CENTRAL BANKS",
+      "currency": "EUR",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-18T05:11:36Z",
+      "currencyImpacts": [
+        {
+          "code": "EUR",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Jana Randow. Jana Randow Bloomberg.com From an institutional FX perspective, this central banks update shapes near-term pricing for EUR interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Core Development (Bloomberg.com): Jana Randow. Markets are digesting how this shifts the macro narrative for EUR within the central banks theme.",
+        "Rates & Sovereign Yield Transmission: Repricing in EUR short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
+        "Institutional FX Bias (EUR • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
+      ],
+      "fullArticleText": "Jana Randow Bloomberg.com",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5JbTd5R2ljcVR5SzlnM0V4R0pQTXFUZEVINUNNNHcxZ2NVSzlwYW5UWFNMQXR6MzR0ZnpCb2p1bXNWZVZMaG9WNEVSV0pTYUJGOE5ENzI5REx5SVJ5NW96eEk0aw?oc=5"
+    },
+    {
       "title": "The fragmenting G2 world",
       "source": "Financial Times",
       "category": "CENTRAL BANKS",
@@ -3078,29 +3078,6 @@
       ],
       "fullArticleText": "EUR/USD Price Forecast: Holds gains above 1.0700, but technical bias stays negative FXStreet",
       "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOX3JKclN1OW1kSk0wSzlMazRLdUVCUTN3WmFPUmt6aDVrbkpjMDhKc2J5bUFFbnFLTGprR3d1TWRISHNXXzFoWEhkNmMtM3Rsa3BxckwybkZ5djRIamlRWFBjWWlvUkpFM1J5N21hT0VuMEtveUVNSDljN0pzYVoyUkhYZTVWTHhFbzBSZk80cWp5S2ZGMWhPaWw4Nl9tOGMzTlNhWEFfMmtvWWlYRDB4aUtsRkVnbWc3SDZuaUk3aEg?oc=5"
-    },
-    {
-      "title": "Jana Randow",
-      "source": "Bloomberg.com",
-      "category": "CENTRAL BANKS",
-      "currency": "EUR",
-      "dir": "BULLISH",
-      "impact": "MEDIUM",
-      "publishedAt": "2026-12-18T04:11:45Z",
-      "currencyImpacts": [
-        {
-          "code": "EUR",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Jana Randow. Jana Randow Bloomberg.com From an institutional FX perspective, this central banks update shapes near-term pricing for EUR interest rate differentials, real yields, and relative positioning against G8 peers.",
-      "keyTakeaways": [
-        "Core Development (Bloomberg.com): Jana Randow. Markets are digesting how this shifts the macro narrative for EUR within the central banks theme.",
-        "Rates & Sovereign Yield Transmission: Repricing in EUR short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
-        "Institutional FX Bias (EUR • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
-      ],
-      "fullArticleText": "Jana Randow Bloomberg.com",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5JbTd5R2ljcVR5SzlnM0V4R0pQTXFUZEVINUNNNHcxZ2NVSzlwYW5UWFNMQXR6MzR0ZnpCb2p1bXNWZVZMaG9WNEVSV0pTYUJGOE5ENzI5REx5SVJ5NW96eEk0aw?oc=5"
     },
     {
       "title": "BOJ raises interest rates to 31-year high",
@@ -3331,6 +3308,29 @@
       ],
       "fullArticleText": "Trump 'disappointed so far' with Fed's Warsh, says rate cuts could help pay down debt Reuters",
       "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQV05rQzZqcjlTQXVYYklZdXNwTlhZZ3FsS0NjVmllNjZYSDloQ09xeXQ0S2J0aFdlM2wydWR2LURvNndpXzU0R29ZQlkxT0R6eDlkV3UzV2hfODBzbUNNT0N3NVZSM05sRnlZb3ZkMV9VLW5YTUtQNDZsdXktNDRKMV9pa2V2MUhkQnNvZmVFbk16elpJTkIyTFc5WTZFZnE5c21TTWU3bXcxZk8wWDZ5V0lMdG1HblZYTEx4bHRlTThpQUV6aHhGM2xIRlo?oc=5"
+    },
+    {
+      "title": "Japanese Yen climbs off a four-month low with a BoJ rate hike due",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "JPY",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "2026-12-17T22:10:26Z",
+      "currencyImpacts": [
+        {
+          "code": "JPY",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Japanese Yen climbs off a four-month low with a BoJ rate hike due. Japanese Yen climbs off a four-month low with a BoJ rate hike due FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for JPY interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Core Development (FXStreet): Japanese Yen climbs off a four-month low with a BoJ rate hike due. Markets are digesting how this shifts the macro narrative for JPY within the central banks theme.",
+        "Rates & Sovereign Yield Transmission: Repricing in JPY short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
+        "Institutional FX Bias (JPY • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
+      ],
+      "fullArticleText": "Japanese Yen climbs off a four-month low with a BoJ rate hike due FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQOTRxQWhXYjJWT1hQeEg3T0pLdFhrSjJ1OXpJWjlKM0RxQlNJNGFOSXp3Ylh2M2pjM2M5Z21yZnpkbzJxXzRPdVc1V3FZYm1uVGU1aHh3LXdyYWZNUmtXaUVDZ1NRX0t0V2JrSTRPYXBROEJ2bVY5YTZTemVVZEJYTm5qaW5FUlJYRzJNOVJZSGd3aXB3T2ViU3p0TzNSdXNsRl9SSENQd0ZtSjhT?oc=5"
     },
     {
       "title": "Kiwi holds its rebound as New Zealand's annual trade deficit widens",
@@ -4734,29 +4734,6 @@
       ],
       "fullArticleText": "The global AI IPO race continues, Micron earnings due post NY close FXStreet",
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQaHFpYi1wdk05QzFzcFBvZ21EZ1JpNzlFcGZtMjl2ZWhsR3UybkhCaUtQaTVNRTJ5bHEzU25sb2ZPVU9QNm5RbXBGWHBIbnluSThWdjIzTG9DaE1JQm1RUWIweWN2b1lLZ0RWQzRxUm1oXy1xVENER0lOSWdMQzlxcEg4NzBPaDVDMGkweWZaM1RKcUlwMk05NklLYmZXU3FJa25ybXhpeThxRWM3SElPSTRGTQ?oc=5"
-    },
-    {
-      "title": "Euro: Limited impact expected from ECB hike - Commerzbank",
-      "source": "FXStreet",
-      "category": "CENTRAL BANKS",
-      "currency": "EUR",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "2026-12-17T06:45:13Z",
-      "currencyImpacts": [
-        {
-          "code": "EUR",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Euro: Limited impact expected from ECB hike - Commerzbank. Euro: Limited impact expected from ECB hike - Commerzbank FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for EUR interest rate differentials, real yields, and relative positioning against G8 peers.",
-      "keyTakeaways": [
-        "Core Development (FXStreet): Euro: Limited impact expected from ECB hike - Commerzbank. Markets are digesting how this shifts the macro narrative for EUR within the central banks theme.",
-        "Rates & Sovereign Yield Transmission: Repricing in EUR short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
-        "Institutional FX Bias (EUR • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
-      ],
-      "fullArticleText": "Euro: Limited impact expected from ECB hike - Commerzbank FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPQV8wbmllelNBRmNwemdtblRxWEJ4YWJzX1BNSDctbm1DeW5mVTQ4R0Vqb0tVeEtZZDFXTzJoNVYyQW9uelJtckEzVzdoRXBJdzItRzdGTlFmbGtzMzdmbk9wdUFKQklDZHVhWko1THF2Rk5nOTJsT2pueTM0YWFHbUtFOEpzMHlydWtwOTI5d3BlREV4dDBia2p2Sl9EUQ?oc=5"
     },
     {
       "title": "NZD/USD Price Forecast: Monthly timeframe shows next support is far lower below 0.5000",
@@ -7821,21 +7798,21 @@
       "title": "Pound sets a new low on doubtful pay data ahead of the BoE",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
-      "currency": "JPY",
+      "currency": "NZD",
       "dir": "BULLISH",
       "impact": "HIGH",
       "publishedAt": "2026-12-15T22:25:58Z",
       "currencyImpacts": [
         {
-          "code": "JPY",
+          "code": "NZD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Pound sets a new low on doubtful pay data ahead of the BoE. Pound sets a new low on doubtful pay data ahead of the BoE FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for JPY interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "summaryEn": "Pound sets a new low on doubtful pay data ahead of the BoE. Pound sets a new low on doubtful pay data ahead of the BoE FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for NZD interest rate differentials, real yields, and relative positioning against G8 peers.",
       "keyTakeaways": [
-        "Core Development (FXStreet): Pound sets a new low on doubtful pay data ahead of the BoE. Markets are digesting how this shifts the macro narrative for JPY within the central banks theme.",
-        "Rates & Sovereign Yield Transmission: Repricing in JPY short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
-        "Institutional FX Bias (JPY • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
+        "Core Development (FXStreet): Pound sets a new low on doubtful pay data ahead of the BoE. Markets are digesting how this shifts the macro narrative for NZD within the central banks theme.",
+        "Rates & Sovereign Yield Transmission: Repricing in NZD short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
+        "Institutional FX Bias (NZD • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
       ],
       "fullArticleText": "Pound sets a new low on doubtful pay data ahead of the BoE FXStreet",
       "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQSnZCYmh1NXdpb1lqekVsOElCMXpWR29jeWNvd1J5SVZ1cWNGMzJPQ0NSWnN2di1TSWplRF9xS2hNTEhWaTE0c1hfWlBmeHdBc3JpSUZqVlY2TlBja052S3U3RGZINVRDZHFYZUhsYzZtNExwM0p6bGpsNU9kaVFmdGgzdVc0VXdWajk2UzhWckMzYldJdVhfZDFyd1RQWnI0Nzlj?oc=5"
@@ -8554,29 +8531,6 @@
       "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOdS1SVmZxUGxOTmd4LXhtVFF2eUpNOWtZUlpqbU9CRlh4emtLdEpLZFB6NUFjcTZGQm9NTGIyXzlZRU1FUjVUN2JpTXNydUJEZlMwWk91R0lkLTR4T0pKYThRS2JWdndSOWRqUTBtejlzQTFfaC1hdWNkREhzcDU3UEFyelkwLTdUSEk2NGlUUWhXZjFucnpmTDZVWVROTHJGVVE?oc=5"
     },
     {
-      "title": "If you own Silver, watch what is leaving New York's vaults",
-      "source": "FXStreet",
-      "category": "COMMODITIES",
-      "currency": "JPY",
-      "dir": "BULLISH",
-      "impact": "MEDIUM",
-      "publishedAt": "2026-12-15T12:31:43Z",
-      "currencyImpacts": [
-        {
-          "code": "JPY",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "If you own Silver, watch what is leaving New York's vaults. If you own Silver, watch what is leaving New York's vaults FXStreet From an institutional FX perspective, this commodities update shapes near-term pricing for JPY interest rate differentials, real yields, and relative positioning against G8 peers.",
-      "keyTakeaways": [
-        "Core Development (FXStreet): If you own Silver, watch what is leaving New York's vaults. Markets are digesting how this shifts the macro narrative for JPY within the commodities theme.",
-        "Rates & Sovereign Yield Transmission: Repricing in JPY short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
-        "Institutional FX Bias (JPY • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
-      ],
-      "fullArticleText": "If you own Silver, watch what is leaving New York's vaults FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNc2VTTkkxbDlfQ3NFSTB6Z1BZNk1RSzNBeGtadE1saG1IUVNuNDFGS2tMV3locFNfNzhqM1MyeTRhMU5VQV9QYndkQWJVSzAzYXJhLXBhVHVpbFJqcTMtanc2RmdlZV83bHRnWDl5VUQzTkZHanNucGJ2cHhnQnZLVElGZWF0TE1jbkZXS3MyOUNfYmJ6S2xNbWZRRjdSYXhPWmZ5bElB?oc=5"
-    },
-    {
       "title": "Federal Reserve independence triumphs over Donald Trump",
       "source": "Financial Times",
       "category": "CENTRAL BANKS",
@@ -8782,6 +8736,29 @@
       ],
       "fullArticleText": "Soft UK jobs data pares BoE hike odds FXStreet",
       "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPbk5tYUR3dVRJZlNFMG5yVU1rVEZrYzN0WlZVWG9rWU1ZajdwamxrVWc4MU9nVnVybnFDcVJHcW9sUV9PMlhHUkRWNmxEcDJSYzdDWW9xN0JoRFJlbjd2dlZONlRhaXB5SEVCbVltNzcyNGw4SVRyYk5DLTIwd0FnYUtNUVFlN1BYb1JvZw?oc=5"
+    },
+    {
+      "title": "Gold: Analyst says \"the price is likely to hold its November low\"",
+      "source": "FXStreet",
+      "category": "COMMODITIES",
+      "currency": "AUD",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-15T11:02:47Z",
+      "currencyImpacts": [
+        {
+          "code": "AUD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Gold: Analyst says \"the price is likely to hold its November low\". Gold: Analyst says \"the price is likely to hold its November low\" FXStreet From an institutional FX perspective, this commodities update shapes near-term pricing for AUD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Core Development (FXStreet): Gold: Analyst says \"the price is likely to hold its November low\". Markets are digesting how this shifts the macro narrative for AUD within the commodities theme.",
+        "Rates & Sovereign Yield Transmission: Repricing in AUD short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
+        "Institutional FX Bias (AUD • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
+      ],
+      "fullArticleText": "Gold: Analyst says \"the price is likely to hold its November low\" FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQMmhMQjJWdFQ1NW5pVDNLTk5yLVZBYndQMHF0djNFcDRwWkZfWHRUTGN6SVBIMVRtcVlxeVJpRjRraVZqVWtWOVlrNTFCLWN0MHFNQ0RoOFNZN1hXd1NYTDN4U1hOQ3I3X1hqZmRMUVU0YktaRElEQ0hQeTZSanU1OTdQOWswN3dhdndRRE9oNWxIRG5ES09hU3RzMXFKcjdPUXQ0R3dUM1F5ZTZjM3c?oc=5"
     },
     {
       "title": "Japanese Yen: Downside risks persist against US Dollar - UOB",
@@ -9750,6 +9727,29 @@
       "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNLTV4MFNkcll3aU9KTjVWZXE3R1NKdGc2ZXVlOUZFbkNCelRZN3NnZU5KRHdla0FtTE1yc0FWZDNoZUJyUUVfZW8zLUFZMTF6N2VBN1NKY2VUa1ZuN0Q5cE5oUzVyOVdBSmo1N05DTGtTQTd4aUpSNGZfVzBJWnBTZU5Rdm90UGNkQ1ZQaG9HUEUycVIxVWFwSTE2RW9HS25fRFBWSGlJSQ?oc=5"
     },
     {
+      "title": "Commodity price forecast 2027: Eight catalysts that could ignite the hard asset decade [Video]",
+      "source": "FXStreet",
+      "category": "COMMODITIES",
+      "currency": "JPY",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-14T22:37:44Z",
+      "currencyImpacts": [
+        {
+          "code": "JPY",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Commodity price forecast 2027: Eight catalysts that could ignite the hard asset decade [Video]. Commodity price forecast 2027: Eight catalysts that could ignite the hard asset decade [Video] FXStreet From an institutional FX perspective, this commodities update shapes near-term pricing for JPY interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Core Development (FXStreet): Commodity price forecast 2027: Eight catalysts that could ignite the hard asset decade [Video]. Markets are digesting how this shifts the macro narrative for JPY within the commodities theme.",
+        "Rates & Sovereign Yield Transmission: Repricing in JPY short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
+        "Institutional FX Bias (JPY • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
+      ],
+      "fullArticleText": "Commodity price forecast 2027: Eight catalysts that could ignite the hard asset decade [Video] FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNOUNGd0dGYWtmT2V3V3NrZUE4ZWRzaUVsRjJCMWJma080T3dPYzBVWk5hLVFIRG1PVzU4QmxjcW9XcHV5UkFUa1ItYl9rcFVvRTFJWHdrQ2FNdVRVVzU2OWNJQWJEaUx2Skh0dmNhbTBXTUNuYl85ZEJWcUtrODZ6WF82TFRyek40MDljZjdNOVF0TjVmaDhiQkdWWkJzeGhibWpnRk45WWotNE5vOTNXX1A1NkFpcFQ4YTY1RWxCdEplRmQ2RG50T2xvZS1IU3NlVndmbw?oc=5"
+    },
+    {
       "title": "Pound Sterling makes a second 20-month low in one session",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
@@ -10116,29 +10116,6 @@
       ],
       "fullArticleText": "Goldman Sachs Cuts 2027 US Growth Forecast After Market Wobbles Bloomberg.com",
       "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNTkxQVVIyUC0tNDRfTmZZcVdDd1Fxb2pidDZfbi12bkd2SE1mQVkwUGpnaC1yVmRfOUVJbHlGRjM4bFVnMnJsZDM3dHpfVVlzQUx6bzAxbUdHUW9XTTlidnlTcmZFWHA5bm5zVlVKS053cEtZeUYwbUQzbUgwU0JLbFRDYzNsRTAxV0RNdzNMNTBja25RLUdaa1I3U095QVlMQzJrRFpJWkd3bVV5Ujl3RU55UjE?oc=5"
-    },
-    {
-      "title": "Gold shows strength as the Dollar hits a 21-month high",
-      "source": "FXStreet",
-      "category": "COMMODITIES",
-      "currency": "JPY",
-      "dir": "BULLISH",
-      "impact": "MEDIUM",
-      "publishedAt": "2026-12-14T17:47:25Z",
-      "currencyImpacts": [
-        {
-          "code": "JPY",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Gold shows strength as the Dollar hits a 21-month high. Gold shows strength as the Dollar hits a 21-month high FXStreet From an institutional FX perspective, this commodities update shapes near-term pricing for JPY interest rate differentials, real yields, and relative positioning against G8 peers.",
-      "keyTakeaways": [
-        "Core Development (FXStreet): Gold shows strength as the Dollar hits a 21-month high. Markets are digesting how this shifts the macro narrative for JPY within the commodities theme.",
-        "Rates & Sovereign Yield Transmission: Repricing in JPY short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
-        "Institutional FX Bias (JPY • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
-      ],
-      "fullArticleText": "Gold shows strength as the Dollar hits a 21-month high FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQWWJaTzg4cDZ2akJMYTEwQm9pVVVGb21iaXBYQ2dtUDF0RWR3RzNKcWQzQmoxcnR4UVRIS1pPcHVNeTItbnN2c1BLZnMtQ0Q3bUVMZjM3akM2LWJjb3RNT0l4dEFDWWZvSVZpYWFHZVUzT1ZVbmlDNXdVOVR2c2tjeGVYLS1BeHZUTWxrYWprcHlOOFZMT3dHOXloYXE4OFdkNkxF?oc=5"
     },
     {
       "title": "ECB Picks Bird-and-River Design for New Euro-Area Banknotes",
@@ -10995,21 +10972,21 @@
       "title": "NZD/USD Price Forecast: Downward-sloping 20-day EMA backs further downside",
       "source": "FXStreet",
       "category": "GEOPOLITICS",
-      "currency": "NZD",
+      "currency": "JPY",
       "dir": "BULLISH",
       "impact": "HIGH",
       "publishedAt": "2026-12-14T06:41:42Z",
       "currencyImpacts": [
         {
-          "code": "NZD",
+          "code": "JPY",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "NZD/USD Price Forecast: Downward-sloping 20-day EMA backs further downside. NZD/USD Price Forecast: Downward-sloping 20-day EMA backs further downside FXStreet From an institutional FX perspective, this geopolitics update shapes near-term pricing for NZD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "summaryEn": "NZD/USD Price Forecast: Downward-sloping 20-day EMA backs further downside. NZD/USD Price Forecast: Downward-sloping 20-day EMA backs further downside FXStreet From an institutional FX perspective, this geopolitics update shapes near-term pricing for JPY interest rate differentials, real yields, and relative positioning against G8 peers.",
       "keyTakeaways": [
-        "Core Development (FXStreet): NZD/USD Price Forecast: Downward-sloping 20-day EMA backs further downside. Markets are digesting how this shifts the macro narrative for NZD within the geopolitics theme.",
-        "Rates & Sovereign Yield Transmission: Repricing in NZD short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
-        "Institutional FX Bias (NZD • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
+        "Core Development (FXStreet): NZD/USD Price Forecast: Downward-sloping 20-day EMA backs further downside. Markets are digesting how this shifts the macro narrative for JPY within the geopolitics theme.",
+        "Rates & Sovereign Yield Transmission: Repricing in JPY short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
+        "Institutional FX Bias (JPY • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
       ],
       "fullArticleText": "NZD/USD Price Forecast: Downward-sloping 20-day EMA backs further downside FXStreet",
       "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOZnN1RVBYMG0xcFB0NExzQmZJcFpEVWo1Wld2dGN4eTJ5V19sNzNhWktoTE1aR0M4S2xYRVhnaEpHUlZ0YWZwVWNWQy13RG1zdlg4TUJOMUQzZm9zMS1aZ2hseDlER2ZkNS1aTHJXbWVRWFhLTDR4ZTRHcnNyZlN1TVJxVXJMd3BLZEFGNnpQVFB4alpULUllZVRzTmp5SDlLVXBYNnVJRFY0VmNhSDA3Ympnc0stLVk?oc=5"
@@ -11381,29 +11358,6 @@
       ],
       "fullArticleText": "National leaders head to Miami Financial Times",
       "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPQWt1Q3hNVjB4RW14ek5JTFIyS3BMSGxYTkd2dWFSelJaWHBYdHA5ZllHQXE4N0xva3VKa2wwdjBZZzAySG5VM2kycUJjOTYxZ0xlbXBEd3dvREpZWUI4WnZfN24waUh1MUoxeVVPNmF6anY1VEROYXBjLW1SMDhMTjZ1ZHg?oc=5"
-    },
-    {
-      "title": "Warsh killed the Fed put. Here's how that changes our approach to stocks",
-      "source": "CNBC",
-      "category": "GEOPOLITICS",
-      "currency": "USD",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "2026-12-13T17:33:08Z",
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Warsh killed the Fed put. Here's how that changes our approach to stocks. Warsh killed the Fed put. Here's how that changes our approach to stocks CNBC From an institutional FX perspective, this geopolitics update shapes near-term pricing for USD interest rate differentials, real yields, and relative positioning against G8 peers.",
-      "keyTakeaways": [
-        "Core Development (CNBC): Warsh killed the Fed put. Here's how that changes our approach to stocks. Markets are digesting how this shifts the macro narrative for USD within the geopolitics theme.",
-        "Rates & Sovereign Yield Transmission: Repricing in USD short-end interest rate expectations and 10Y bond yields alters carry differentials versus major G8 counterparts.",
-        "Institutional FX Bias (USD • BULLISH): With sentiment skewed bullish, desks monitor follow-through in upcoming data releases and cross-asset volatility before adding exposure."
-      ],
-      "fullArticleText": "Warsh killed the Fed put. Here's how that changes our approach to stocks CNBC",
-      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOeTZyZnhqbExjdVRnM2ZJVnhaNkgxZ3JNSmdkTnZFcTZYazNEOTVUZ1RRazAzZ2VIdnE4aWtWM1lZV0h5QkNSZG8tZEp2NTNjRFhLMWZMd3ZMRThqNVRsU1lRdVZRSGVrSHlsaTRhYWotYXVfTkx6dDhxZ1kyYVRlRlNCR0ZPZU50NWNkN2lyc2JYdHBKbDN2c0w1MDFmVThLbnZKQXBmVWFOWVBWcENYYUZVUkg2blRDdVg4R3dZaw?oc=5"
     }
   ],
   "economicCalendar": {
@@ -81984,6 +81938,7 @@
           "forecast": "1.4M",
           "previous": "1.4M",
           "lastReleaseDate": "Wed, Nov 18",
+          "lastReleaseUtc": "2026-11-18T13:30:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -82016,6 +81971,7 @@
           "forecast": "0.60%",
           "previous": "1.80%",
           "lastReleaseDate": "Wed, Nov 25",
+          "lastReleaseUtc": "2026-11-25T13:30:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -82128,6 +82084,7 @@
           "forecast": "3.50%",
           "previous": "1.50%",
           "lastReleaseDate": "Wed, Nov 25",
+          "lastReleaseUtc": "2026-11-25T13:30:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -82154,6 +82111,7 @@
           "forecast": "3.20%",
           "previous": "1.50%",
           "lastReleaseDate": "Thu, Oct 29",
+          "lastReleaseUtc": "2026-10-29T12:30:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -82174,6 +82132,7 @@
           "forecast": "1.50%",
           "previous": "2.10%",
           "lastReleaseDate": "Wed, Sep 30",
+          "lastReleaseUtc": "2026-09-30T12:30:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -82194,6 +82153,7 @@
           "forecast": "1.2M",
           "previous": "1.2M",
           "lastReleaseDate": "Wed, Nov 18",
+          "lastReleaseUtc": "2026-11-18T13:30:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -82226,6 +82186,7 @@
           "forecast": "54.50",
           "previous": "54.50",
           "lastReleaseDate": "Mon, Nov 02",
+          "lastReleaseUtc": "2026-11-02T15:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -82258,6 +82219,7 @@
           "forecast": "54.80",
           "previous": "54.90",
           "lastReleaseDate": "Wed, Nov 04",
+          "lastReleaseUtc": "2026-11-04T15:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -82290,6 +82252,7 @@
           "forecast": "48",
           "previous": "46.30",
           "lastReleaseDate": "Fri, Nov 06",
+          "lastReleaseUtc": "2026-11-06T15:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -82322,6 +82285,7 @@
           "forecast": "0.40%",
           "previous": "0.60%",
           "lastReleaseDate": "Wed, Nov 25",
+          "lastReleaseUtc": "2026-11-25T13:30:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -82434,6 +82398,7 @@
           "forecast": "0.20%",
           "previous": "0.80%",
           "lastReleaseDate": "Tue, Nov 17",
+          "lastReleaseUtc": "2026-11-17T13:30:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -82614,6 +82579,7 @@
           "forecast": "0.20%",
           "previous": "0.50%",
           "lastReleaseDate": "Tue, Nov 10",
+          "lastReleaseUtc": "2026-11-10T13:30:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -82646,6 +82612,7 @@
           "forecast": "2.50%",
           "previous": "2.40%",
           "lastReleaseDate": "Wed, Oct 14",
+          "lastReleaseUtc": "2026-10-14T12:30:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -82672,6 +82639,7 @@
           "forecast": "0.30%",
           "previous": "0.30%",
           "lastReleaseDate": "Wed, Nov 25",
+          "lastReleaseUtc": "2026-11-25T13:30:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -82858,6 +82826,7 @@
           "forecast": "0.30%",
           "previous": "0.60%",
           "lastReleaseDate": "Tue, Nov 10",
+          "lastReleaseUtc": "2026-11-10T13:30:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -82890,6 +82859,7 @@
           "forecast": "3.60%",
           "previous": "3.40%",
           "lastReleaseDate": "Wed, Oct 14",
+          "lastReleaseUtc": "2026-10-14T12:30:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -82916,6 +82886,7 @@
           "forecast": "0.40%",
           "previous": "1.40%",
           "lastReleaseDate": "Fri, Nov 13",
+          "lastReleaseUtc": "2026-11-13T13:30:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -83022,6 +82993,7 @@
           "forecast": "7.1M",
           "previous": "7.2M",
           "lastReleaseDate": "Tue, Nov 03",
+          "lastReleaseUtc": "2026-11-03T15:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -83054,6 +83026,7 @@
           "forecast": "65.0K",
           "previous": "3.0K",
           "lastReleaseDate": "Fri, Nov 06",
+          "lastReleaseUtc": "2026-11-06T13:30:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -83160,6 +83133,7 @@
           "forecast": "4.20%",
           "previous": "4.20%",
           "lastReleaseDate": "Fri, Nov 06",
+          "lastReleaseUtc": "2026-11-06T13:30:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -83266,6 +83240,7 @@
           "forecast": "-108.0B",
           "previous": "-105.3B",
           "lastReleaseDate": "Wed, Nov 04",
+          "lastReleaseUtc": "2026-11-04T13:30:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -83298,6 +83273,7 @@
           "forecast": "—",
           "previous": "1.4M",
           "lastReleaseDate": "Wed, Nov 25",
+          "lastReleaseUtc": "2026-11-25T13:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -83336,6 +83312,7 @@
           "forecast": "—",
           "previous": "-0.40%",
           "lastReleaseDate": "Wed, Nov 25",
+          "lastReleaseUtc": "2026-11-25T13:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -83374,6 +83351,7 @@
           "forecast": "—",
           "previous": "-0.20%",
           "lastReleaseDate": "Wed, Nov 18",
+          "lastReleaseUtc": "2026-11-18T13:30:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -83406,6 +83384,7 @@
           "forecast": "92.50",
           "previous": "91.90",
           "lastReleaseDate": "Tue, Nov 24",
+          "lastReleaseUtc": "2026-11-24T15:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -83444,6 +83423,7 @@
           "forecast": "-255.0B",
           "previous": "-212.6B",
           "lastReleaseDate": "Thu, Sep 24",
+          "lastReleaseUtc": "2026-09-24T12:30:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -83464,6 +83444,7 @@
           "forecast": "—",
           "previous": "0.10%",
           "lastReleaseDate": "Tue, Nov 03",
+          "lastReleaseUtc": "2026-11-03T15:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -83496,6 +83477,7 @@
           "forecast": "0.50%",
           "previous": "0.50%",
           "lastReleaseDate": "Wed, Nov 25",
+          "lastReleaseUtc": "2026-11-25T13:30:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -83534,6 +83516,7 @@
           "forecast": "—",
           "previous": "0.30%",
           "lastReleaseDate": "Tue, Nov 03",
+          "lastReleaseUtc": "2026-11-03T15:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -83566,6 +83549,7 @@
           "forecast": "—",
           "previous": "2.20%",
           "lastReleaseDate": "Wed, Nov 25",
+          "lastReleaseUtc": "2026-11-25T13:30:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -83604,6 +83588,7 @@
           "forecast": "—",
           "previous": "0.30%",
           "lastReleaseDate": "Tue, Nov 03",
+          "lastReleaseUtc": "2026-11-03T15:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -83636,6 +83621,7 @@
           "forecast": "—",
           "previous": "2.19%",
           "lastReleaseDate": "Thu, Oct 29",
+          "lastReleaseUtc": "2026-10-29T12:30:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -83656,6 +83642,7 @@
           "forecast": "—",
           "previous": "-6.50%",
           "lastReleaseDate": "Wed, Nov 18",
+          "lastReleaseUtc": "2026-11-18T13:30:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -83688,6 +83675,7 @@
           "forecast": "—",
           "previous": "55.30",
           "lastReleaseDate": "Mon, Nov 02",
+          "lastReleaseUtc": "2026-11-02T15:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -83720,6 +83708,7 @@
           "forecast": "0.10%",
           "previous": "0.60%",
           "lastReleaseDate": "Tue, Nov 17",
+          "lastReleaseUtc": "2026-11-17T14:15:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -83752,6 +83741,7 @@
           "forecast": "—",
           "previous": "1.81%",
           "lastReleaseDate": "Tue, Nov 17",
+          "lastReleaseUtc": "2026-11-17T14:15:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -83784,6 +83774,7 @@
           "forecast": "51.50",
           "previous": "48",
           "lastReleaseDate": "Fri, Nov 20",
+          "lastReleaseUtc": "2026-11-20T15:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -83822,6 +83813,7 @@
           "forecast": "—",
           "previous": "0.10%",
           "lastReleaseDate": "Wed, Nov 25",
+          "lastReleaseUtc": "2026-11-25T13:30:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -83860,6 +83852,7 @@
           "forecast": "—",
           "previous": "0.20%",
           "lastReleaseDate": "Tue, Nov 10",
+          "lastReleaseUtc": "2026-11-10T16:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -83892,6 +83885,7 @@
           "forecast": "3.20%",
           "previous": "3.10%",
           "lastReleaseDate": "Wed, Nov 25",
+          "lastReleaseUtc": "2026-11-25T13:30:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -83930,6 +83924,7 @@
           "forecast": "0.30%",
           "previous": "0.80%",
           "lastReleaseDate": "Fri, Nov 13",
+          "lastReleaseUtc": "2026-11-13T13:30:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -83962,6 +83957,7 @@
           "forecast": "5.00%",
           "previous": "5.10%",
           "lastReleaseDate": "Fri, Nov 13",
+          "lastReleaseUtc": "2026-11-13T13:30:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -83994,6 +83990,7 @@
           "forecast": "77.50",
           "previous": "77.90",
           "lastReleaseDate": "Mon, Nov 02",
+          "lastReleaseUtc": "2026-11-02T15:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -84026,6 +84023,7 @@
           "forecast": "—",
           "previous": "74",
           "lastReleaseDate": "Wed, Nov 04",
+          "lastReleaseUtc": "2026-11-04T15:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -84058,6 +84056,7 @@
           "forecast": "—",
           "previous": "0.59%",
           "lastReleaseDate": "Tue, Nov 10",
+          "lastReleaseUtc": "2026-11-10T13:30:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -84090,6 +84089,7 @@
           "forecast": "—",
           "previous": "4.70%",
           "lastReleaseDate": "Fri, Nov 20",
+          "lastReleaseUtc": "2026-11-20T15:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -84128,6 +84128,7 @@
           "forecast": "—",
           "previous": "4.70%",
           "lastReleaseDate": "Fri, Nov 06",
+          "lastReleaseUtc": "2026-11-06T15:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -84160,6 +84161,7 @@
           "forecast": "0.30%",
           "previous": "0.50%",
           "lastReleaseDate": "Wed, Nov 25",
+          "lastReleaseUtc": "2026-11-25T13:30:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -84198,6 +84200,7 @@
           "forecast": "3.80%",
           "previous": "3.70%",
           "lastReleaseDate": "Wed, Nov 25",
+          "lastReleaseUtc": "2026-11-25T13:30:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -84236,6 +84239,7 @@
           "forecast": "6.60%",
           "previous": "6.30%",
           "lastReleaseDate": "Fri, Nov 13",
+          "lastReleaseUtc": "2026-11-13T13:30:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -84268,6 +84272,7 @@
           "forecast": "69.0K",
           "previous": "86.0K",
           "lastReleaseDate": "Wed, Nov 04",
+          "lastReleaseUtc": "2026-11-04T13:15:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -84300,6 +84305,7 @@
           "forecast": "—",
           "previous": "23,000",
           "lastReleaseDate": "Tue, Nov 24",
+          "lastReleaseUtc": "2026-11-24T13:15:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -84374,6 +84380,7 @@
           "forecast": "0.30%",
           "previous": "0.30%",
           "lastReleaseDate": "Fri, Nov 06",
+          "lastReleaseUtc": "2026-11-06T13:30:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -84406,6 +84413,7 @@
           "forecast": "2.90%",
           "previous": "3.20%",
           "lastReleaseDate": "Fri, Nov 06",
+          "lastReleaseUtc": "2026-11-06T13:30:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -84438,6 +84446,7 @@
           "forecast": "0.80%",
           "previous": "0.90%",
           "lastReleaseDate": "Fri, Oct 30",
+          "lastReleaseUtc": "2026-10-30T12:30:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -84458,6 +84467,7 @@
           "forecast": "52",
           "previous": "51.20",
           "lastReleaseDate": "Mon, Nov 02",
+          "lastReleaseUtc": "2026-11-02T15:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -84490,6 +84500,7 @@
           "forecast": "200.0K",
           "previous": "202.0K",
           "lastReleaseDate": "Wed, Nov 25",
+          "lastReleaseUtc": "2026-11-25T13:30:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -84564,6 +84575,7 @@
           "forecast": "—",
           "previous": "-911.0K",
           "lastReleaseDate": "Fri, Aug 28",
+          "lastReleaseUtc": "2026-08-28T14:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -84584,6 +84596,7 @@
           "forecast": "64.0K",
           "previous": "21.0K",
           "lastReleaseDate": "Fri, Nov 06",
+          "lastReleaseUtc": "2026-11-06T13:30:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -84616,6 +84629,7 @@
           "forecast": "—",
           "previous": "7.60%",
           "lastReleaseDate": "Fri, Nov 06",
+          "lastReleaseUtc": "2026-11-06T13:30:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -84798,6 +84812,7 @@
           "forecast": "0.20%",
           "previous": "0.40%",
           "lastReleaseDate": "Fri, Oct 30",
+          "lastReleaseUtc": "2026-10-30T10:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -84824,6 +84839,7 @@
           "forecast": "1.10%",
           "previous": "1.00%",
           "lastReleaseDate": "Fri, Oct 30",
+          "lastReleaseUtc": "2026-10-30T10:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -84850,6 +84866,7 @@
           "forecast": "1.20%",
           "previous": "0.90%",
           "lastReleaseDate": "Fri, Oct 30",
+          "lastReleaseUtc": "2026-10-30T09:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -84870,6 +84887,7 @@
           "forecast": "90.70",
           "previous": "90.60",
           "lastReleaseDate": "Thu, Dec 17",
+          "lastReleaseUtc": "2026-12-17T09:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -84914,6 +84932,7 @@
           "forecast": "30.80",
           "previous": "35.60",
           "lastReleaseDate": "Tue, Dec 15",
+          "lastReleaseUtc": "2026-12-15T10:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -85026,6 +85045,7 @@
           "forecast": "3.90%",
           "previous": "4.00%",
           "lastReleaseDate": "Tue, Dec 01",
+          "lastReleaseUtc": "2026-12-01T10:00:00Z",
           "nextReleaseDate": "Wed, Jan 06",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -85064,6 +85084,7 @@
           "forecast": "2.70%",
           "previous": "2.80%",
           "lastReleaseDate": "Mon, Nov 30",
+          "lastReleaseUtc": "2026-11-30T13:00:00Z",
           "nextReleaseDate": "Tue, Jan 05",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -85102,6 +85123,7 @@
           "forecast": "—",
           "previous": "-10.9B",
           "lastReleaseDate": "Wed, Dec 16",
+          "lastReleaseUtc": "2026-12-16T10:00:00Z",
           "nextReleaseDate": "Fri, Jan 08",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -85164,6 +85186,7 @@
           "forecast": "—",
           "previous": "-10.5B",
           "lastReleaseDate": "Wed, Dec 16",
+          "lastReleaseUtc": "2026-12-16T10:00:00Z",
           "nextReleaseDate": "Fri, Jan 15",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -85202,6 +85225,7 @@
           "forecast": "-16.90",
           "previous": "-17.90",
           "lastReleaseDate": "Fri, Nov 27",
+          "lastReleaseUtc": "2026-11-27T10:00:00Z",
           "nextReleaseDate": "Thu, Jan 07",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -85240,6 +85264,7 @@
           "forecast": "-18",
           "previous": "-17.90",
           "lastReleaseDate": "Fri, Nov 20",
+          "lastReleaseUtc": "2026-11-20T15:00:00Z",
           "nextReleaseDate": "Mon, Dec 21",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -85278,6 +85303,7 @@
           "forecast": "—",
           "previous": "27.5B",
           "lastReleaseDate": "Fri, Dec 18",
+          "lastReleaseUtc": "2026-12-18T09:00:00Z",
           "nextReleaseDate": "Tue, Jan 12",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -85340,6 +85366,7 @@
           "forecast": "—",
           "previous": "12.5B",
           "lastReleaseDate": "Fri, Dec 18",
+          "lastReleaseUtc": "2026-12-18T09:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -85378,6 +85405,7 @@
           "forecast": "97.20",
           "previous": "96.50",
           "lastReleaseDate": "Fri, Nov 27",
+          "lastReleaseUtc": "2026-11-27T10:00:00Z",
           "nextReleaseDate": "Thu, Jan 07",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -85416,6 +85444,7 @@
           "forecast": "0.40%",
           "previous": "0.40%",
           "lastReleaseDate": "Fri, Nov 13",
+          "lastReleaseUtc": "2026-11-13T10:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -85436,6 +85465,7 @@
           "forecast": "0.40%",
           "previous": "0.60%",
           "lastReleaseDate": "Mon, Dec 07",
+          "lastReleaseUtc": "2026-12-07T10:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -85462,6 +85492,7 @@
           "forecast": "0.20%",
           "previous": "0.30%",
           "lastReleaseDate": "Wed, Nov 25",
+          "lastReleaseUtc": "2026-11-25T07:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -85482,6 +85513,7 @@
           "forecast": "1.30%",
           "previous": "1.00%",
           "lastReleaseDate": "Fri, Nov 13",
+          "lastReleaseUtc": "2026-11-13T10:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -85502,6 +85534,7 @@
           "forecast": "1.30%",
           "previous": "1.20%",
           "lastReleaseDate": "Mon, Dec 07",
+          "lastReleaseUtc": "2026-12-07T10:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -85528,6 +85561,7 @@
           "forecast": "1.20%",
           "previous": "1.00%",
           "lastReleaseDate": "Wed, Nov 25",
+          "lastReleaseUtc": "2026-11-25T07:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -85548,6 +85582,7 @@
           "forecast": "1.30%",
           "previous": "1.00%",
           "lastReleaseDate": "Wed, Nov 25",
+          "lastReleaseUtc": "2026-11-25T07:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -85568,6 +85603,7 @@
           "forecast": "-0.10%",
           "previous": "0.30%",
           "lastReleaseDate": "Tue, Dec 15",
+          "lastReleaseUtc": "2026-12-15T10:00:00Z",
           "nextReleaseDate": "Mon, Jan 11",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -85630,6 +85666,7 @@
           "forecast": "-1.20%",
           "previous": "-1.50%",
           "lastReleaseDate": "Tue, Dec 15",
+          "lastReleaseUtc": "2026-12-15T10:00:00Z",
           "nextReleaseDate": "Mon, Jan 11",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -85692,6 +85729,7 @@
           "forecast": "-3.30",
           "previous": "-3.60",
           "lastReleaseDate": "Fri, Nov 27",
+          "lastReleaseUtc": "2026-11-27T10:00:00Z",
           "nextReleaseDate": "Thu, Jan 07",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -85730,6 +85768,7 @@
           "forecast": "—",
           "previous": "4.20%",
           "lastReleaseDate": "Thu, Nov 26",
+          "lastReleaseUtc": "2026-11-26T09:00:00Z",
           "nextReleaseDate": "Wed, Dec 30",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -85768,6 +85807,7 @@
           "forecast": "—",
           "previous": "3.10%",
           "lastReleaseDate": "Thu, Nov 26",
+          "lastReleaseUtc": "2026-11-26T09:00:00Z",
           "nextReleaseDate": "Wed, Dec 30",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -85806,6 +85846,7 @@
           "forecast": "0.40%",
           "previous": "-0.70%",
           "lastReleaseDate": "Fri, Dec 04",
+          "lastReleaseUtc": "2026-12-04T10:00:00Z",
           "nextReleaseDate": "Fri, Jan 08",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -85844,6 +85885,7 @@
           "forecast": "1.50%",
           "previous": "-1.50%",
           "lastReleaseDate": "Mon, Nov 30",
+          "lastReleaseUtc": "2026-11-30T07:00:00Z",
           "nextReleaseDate": "Thu, Jan 07",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -85882,6 +85924,7 @@
           "forecast": "0.40%",
           "previous": "0.20%",
           "lastReleaseDate": "Fri, Dec 04",
+          "lastReleaseUtc": "2026-12-04T10:00:00Z",
           "nextReleaseDate": "Thu, Jan 07",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -85944,6 +85987,7 @@
           "forecast": "5",
           "previous": "4.80",
           "lastReleaseDate": "Fri, Nov 27",
+          "lastReleaseUtc": "2026-11-27T10:00:00Z",
           "nextReleaseDate": "Thu, Jan 07",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -85982,6 +86026,7 @@
           "forecast": "-0.70%",
           "previous": "0.30%",
           "lastReleaseDate": "Thu, Dec 17",
+          "lastReleaseUtc": "2026-12-17T10:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -86020,6 +86065,7 @@
           "forecast": "—",
           "previous": "0.30%",
           "lastReleaseDate": "Tue, Dec 01",
+          "lastReleaseUtc": "2026-12-01T10:00:00Z",
           "nextReleaseDate": "Wed, Jan 06",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -86058,6 +86104,7 @@
           "forecast": "2.40%",
           "previous": "2.60%",
           "lastReleaseDate": "Thu, Dec 17",
+          "lastReleaseUtc": "2026-12-17T10:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -86096,6 +86143,7 @@
           "forecast": "2.60%",
           "previous": "2.50%",
           "lastReleaseDate": "Tue, Dec 01",
+          "lastReleaseUtc": "2026-12-01T10:00:00Z",
           "nextReleaseDate": "Wed, Jan 06",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -86134,6 +86182,7 @@
           "forecast": "—",
           "previous": "104.78",
           "lastReleaseDate": "Thu, Dec 17",
+          "lastReleaseUtc": "2026-12-17T10:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -86172,6 +86221,7 @@
           "forecast": "—",
           "previous": "104.78",
           "lastReleaseDate": "Thu, Dec 17",
+          "lastReleaseUtc": "2026-12-17T10:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -86210,6 +86260,7 @@
           "forecast": "—",
           "previous": "4.00%",
           "lastReleaseDate": "Thu, Dec 17",
+          "lastReleaseUtc": "2026-12-17T10:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -86248,6 +86299,7 @@
           "forecast": "—",
           "previous": "103.80",
           "lastReleaseDate": "Thu, Dec 10",
+          "lastReleaseUtc": "2026-12-10T07:00:00Z",
           "nextReleaseDate": "Tue, Jan 05",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -86286,6 +86338,7 @@
           "forecast": "—",
           "previous": "103.80",
           "lastReleaseDate": "Mon, Nov 30",
+          "lastReleaseUtc": "2026-11-30T13:00:00Z",
           "nextReleaseDate": "Tue, Jan 05",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -86324,6 +86377,7 @@
           "forecast": "—",
           "previous": "0.30%",
           "lastReleaseDate": "Thu, Dec 17",
+          "lastReleaseUtc": "2026-12-17T10:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -86362,6 +86416,7 @@
           "forecast": "2.10%",
           "previous": "2.20%",
           "lastReleaseDate": "Thu, Dec 17",
+          "lastReleaseUtc": "2026-12-17T10:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -86400,6 +86455,7 @@
           "forecast": "2.20%",
           "previous": "2.20%",
           "lastReleaseDate": "Tue, Dec 01",
+          "lastReleaseUtc": "2026-12-01T10:00:00Z",
           "nextReleaseDate": "Wed, Jan 06",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -86438,6 +86494,7 @@
           "forecast": "—",
           "previous": "2.80%",
           "lastReleaseDate": "Thu, Dec 10",
+          "lastReleaseUtc": "2026-12-10T07:00:00Z",
           "nextReleaseDate": "Tue, Jan 05",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -86476,6 +86533,7 @@
           "forecast": "2.70%",
           "previous": "2.80%",
           "lastReleaseDate": "Mon, Nov 30",
+          "lastReleaseUtc": "2026-11-30T13:00:00Z",
           "nextReleaseDate": "Tue, Jan 05",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -86514,6 +86572,7 @@
           "forecast": "3.70%",
           "previous": "4.00%",
           "lastReleaseDate": "Thu, Dec 17",
+          "lastReleaseUtc": "2026-12-17T10:00:00Z",
           "nextReleaseDate": "Tue, Jan 05",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -86576,6 +86635,7 @@
           "forecast": "-0.20%",
           "previous": "1.40%",
           "lastReleaseDate": "Fri, Dec 18",
+          "lastReleaseUtc": "2026-12-18T07:00:00Z",
           "nextReleaseDate": "Thu, Jan 07",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -86644,6 +86704,7 @@
           "forecast": "8.00%",
           "previous": "8.10%",
           "lastReleaseDate": "Fri, Dec 18",
+          "lastReleaseUtc": "2026-12-18T07:00:00Z",
           "nextReleaseDate": "Thu, Jan 07",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -86712,6 +86773,7 @@
           "forecast": "—",
           "previous": "0.10%",
           "lastReleaseDate": "Mon, Dec 07",
+          "lastReleaseUtc": "2026-12-07T10:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -86738,6 +86800,7 @@
           "forecast": "0.10%",
           "previous": "0.10%",
           "lastReleaseDate": "Fri, Nov 13",
+          "lastReleaseUtc": "2026-11-13T10:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -86758,6 +86821,7 @@
           "forecast": "—",
           "previous": "0.50%",
           "lastReleaseDate": "Mon, Dec 07",
+          "lastReleaseUtc": "2026-12-07T10:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -86784,6 +86848,7 @@
           "forecast": "0.40%",
           "previous": "0.50%",
           "lastReleaseDate": "Fri, Nov 13",
+          "lastReleaseUtc": "2026-11-13T10:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -86804,6 +86869,7 @@
           "forecast": "4.0K",
           "previous": "4.0K",
           "lastReleaseDate": "Fri, Nov 27",
+          "lastReleaseUtc": "2026-11-27T08:55:00Z",
           "nextReleaseDate": "Tue, Jan 05",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -86842,6 +86908,7 @@
           "forecast": "6.50%",
           "previous": "6.50%",
           "lastReleaseDate": "Wed, Dec 02",
+          "lastReleaseUtc": "2026-12-02T10:00:00Z",
           "nextReleaseDate": "Tue, Jan 05",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -86904,6 +86971,7 @@
           "forecast": "—",
           "previous": "3.00%",
           "lastReleaseDate": "Thu, Dec 17",
+          "lastReleaseUtc": "2026-12-17T10:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -86932,6 +87000,7 @@
           "forecast": "0.70%",
           "previous": "0.40%",
           "lastReleaseDate": "Thu, Nov 12",
+          "lastReleaseUtc": "2026-11-12T07:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -86952,6 +87021,7 @@
           "forecast": "1.90%",
           "previous": "1.20%",
           "lastReleaseDate": "Thu, Nov 12",
+          "lastReleaseUtc": "2026-11-12T07:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -86972,6 +87042,7 @@
           "forecast": "0.10%",
           "previous": "0.20%",
           "lastReleaseDate": "Fri, Dec 11",
+          "lastReleaseUtc": "2026-12-11T07:00:00Z",
           "nextReleaseDate": "Fri, Jan 15",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -87010,6 +87081,7 @@
           "forecast": "-0.20%",
           "previous": "0.60%",
           "lastReleaseDate": "Fri, Dec 18",
+          "lastReleaseUtc": "2026-12-18T07:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -87054,6 +87126,7 @@
           "forecast": "-0.10%",
           "previous": "0.30%",
           "lastReleaseDate": "Wed, Dec 16",
+          "lastReleaseUtc": "2026-12-16T07:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -87092,6 +87165,7 @@
           "forecast": "3.70%",
           "previous": "3.60%",
           "lastReleaseDate": "Wed, Dec 16",
+          "lastReleaseUtc": "2026-12-16T07:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -87130,6 +87204,7 @@
           "forecast": "4.60%",
           "previous": "4.60%",
           "lastReleaseDate": "Tue, Dec 15",
+          "lastReleaseUtc": "2026-12-15T07:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -87168,6 +87243,7 @@
           "forecast": "—",
           "previous": "-5.1B",
           "lastReleaseDate": "Fri, Dec 11",
+          "lastReleaseUtc": "2026-12-11T07:00:00Z",
           "nextReleaseDate": "Fri, Jan 15",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -87206,6 +87282,7 @@
           "forecast": "-21",
           "previous": "-22",
           "lastReleaseDate": "Fri, Dec 18",
+          "lastReleaseUtc": "2026-12-18T00:01:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -87250,6 +87327,7 @@
           "forecast": "-24.7B",
           "previous": "-21.1B",
           "lastReleaseDate": "Wed, Sep 30",
+          "lastReleaseUtc": "2026-09-30T06:00:00Z",
           "nextReleaseDate": "Tue, Dec 22",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -87270,6 +87348,7 @@
           "forecast": "0.40%",
           "previous": "0.60%",
           "lastReleaseDate": "Wed, Sep 30",
+          "lastReleaseUtc": "2026-09-30T06:00:00Z",
           "nextReleaseDate": "Tue, Dec 22",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -87290,6 +87369,7 @@
           "forecast": "1.20%",
           "previous": "0.80%",
           "lastReleaseDate": "Wed, Sep 30",
+          "lastReleaseUtc": "2026-09-30T06:00:00Z",
           "nextReleaseDate": "Tue, Dec 22",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -87310,6 +87390,7 @@
           "forecast": "2.40%",
           "previous": "2.10%",
           "lastReleaseDate": "Fri, Dec 11",
+          "lastReleaseUtc": "2026-12-11T07:00:00Z",
           "nextReleaseDate": "Fri, Jan 15",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -87348,6 +87429,7 @@
           "forecast": "-20.9B",
           "previous": "-22.3B",
           "lastReleaseDate": "Fri, Dec 11",
+          "lastReleaseUtc": "2026-12-11T07:00:00Z",
           "nextReleaseDate": "Fri, Jan 15",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -87386,6 +87468,7 @@
           "forecast": "—",
           "previous": "-9.0B",
           "lastReleaseDate": "Fri, Dec 11",
+          "lastReleaseUtc": "2026-12-11T07:00:00Z",
           "nextReleaseDate": "Fri, Jan 15",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -87424,6 +87507,7 @@
           "forecast": "0.00%",
           "previous": "0.30%",
           "lastReleaseDate": "Fri, Dec 11",
+          "lastReleaseUtc": "2026-12-11T07:00:00Z",
           "nextReleaseDate": "Fri, Jan 15",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -87462,6 +87546,7 @@
           "forecast": "1.40%",
           "previous": "3.10%",
           "lastReleaseDate": "Fri, Dec 11",
+          "lastReleaseUtc": "2026-12-11T07:00:00Z",
           "nextReleaseDate": "Fri, Jan 15",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -87500,6 +87585,7 @@
           "forecast": "-0.10%",
           "previous": "0.70%",
           "lastReleaseDate": "Fri, Dec 11",
+          "lastReleaseUtc": "2026-12-11T07:00:00Z",
           "nextReleaseDate": "Fri, Jan 15",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -87538,6 +87624,7 @@
           "forecast": "3.90%",
           "previous": "4.40%",
           "lastReleaseDate": "Fri, Dec 11",
+          "lastReleaseUtc": "2026-12-11T07:00:00Z",
           "nextReleaseDate": "Fri, Jan 15",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -87576,6 +87663,7 @@
           "forecast": "2.40%",
           "previous": "1.90%",
           "lastReleaseDate": "Fri, Dec 18",
+          "lastReleaseUtc": "2026-12-18T07:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -87620,6 +87708,7 @@
           "forecast": "-0.50%",
           "previous": "0.90%",
           "lastReleaseDate": "Fri, Dec 18",
+          "lastReleaseUtc": "2026-12-18T07:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -87664,6 +87753,7 @@
           "forecast": "2.70%",
           "previous": "2.10%",
           "lastReleaseDate": "Fri, Dec 18",
+          "lastReleaseUtc": "2026-12-18T07:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -87708,6 +87798,7 @@
           "forecast": "2.90%",
           "previous": "2.80%",
           "lastReleaseDate": "Wed, Dec 16",
+          "lastReleaseUtc": "2026-12-16T07:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -87746,6 +87837,7 @@
           "forecast": "—",
           "previous": "2.40%",
           "lastReleaseDate": "Wed, Dec 16",
+          "lastReleaseUtc": "2026-12-16T07:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -87784,6 +87876,7 @@
           "forecast": "—",
           "previous": "11.0%",
           "lastReleaseDate": "Wed, Dec 16",
+          "lastReleaseUtc": "2026-12-16T07:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -87822,6 +87915,7 @@
           "forecast": "—",
           "previous": "0.40%",
           "lastReleaseDate": "Wed, Dec 16",
+          "lastReleaseUtc": "2026-12-16T07:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -87860,6 +87954,7 @@
           "forecast": "—",
           "previous": "5.10%",
           "lastReleaseDate": "Wed, Dec 16",
+          "lastReleaseUtc": "2026-12-16T07:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -87898,6 +87993,7 @@
           "forecast": "-0.10%",
           "previous": "0.20%",
           "lastReleaseDate": "Wed, Dec 16",
+          "lastReleaseUtc": "2026-12-16T07:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -87936,6 +88032,7 @@
           "forecast": "3.80%",
           "previous": "3.70%",
           "lastReleaseDate": "Wed, Dec 16",
+          "lastReleaseUtc": "2026-12-16T07:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -87974,6 +88071,7 @@
           "forecast": "3.40%",
           "previous": "3.60%",
           "lastReleaseDate": "Tue, Dec 15",
+          "lastReleaseUtc": "2026-12-15T07:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -88012,6 +88110,7 @@
           "forecast": "3.40%",
           "previous": "3.70%",
           "lastReleaseDate": "Tue, Dec 15",
+          "lastReleaseUtc": "2026-12-15T07:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -88050,6 +88149,7 @@
           "forecast": "—",
           "previous": "-0.3K",
           "lastReleaseDate": "Tue, Dec 15",
+          "lastReleaseUtc": "2026-12-15T07:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -88090,6 +88190,7 @@
           "forecast": "-602.1B",
           "previous": "-480.7B",
           "lastReleaseDate": "Tue, Dec 15",
+          "lastReleaseUtc": "2026-12-15T23:50:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -88128,6 +88229,7 @@
           "forecast": "—",
           "previous": "35",
           "lastReleaseDate": "Wed, Dec 02",
+          "lastReleaseUtc": "2026-12-02T05:00:00Z",
           "nextReleaseDate": "Wed, Jan 06",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -88166,6 +88268,7 @@
           "forecast": "0.10%",
           "previous": "0.30%",
           "lastReleaseDate": "Sun, Nov 15",
+          "lastReleaseUtc": "2026-11-15T23:50:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -88334,6 +88437,7 @@
           "forecast": "26",
           "previous": "24",
           "lastReleaseDate": "Sun, Dec 13",
+          "lastReleaseUtc": "2026-12-13T23:50:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -88360,6 +88464,7 @@
           "forecast": "—",
           "previous": "2.30%",
           "lastReleaseDate": "Thu, Dec 17",
+          "lastReleaseUtc": "2026-12-17T23:30:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -88404,6 +88509,7 @@
           "forecast": "—",
           "previous": "-701.9B",
           "lastReleaseDate": "Mon, Dec 07",
+          "lastReleaseUtc": "2026-12-07T23:50:00Z",
           "nextReleaseDate": "Mon, Jan 11",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -88442,6 +88548,7 @@
           "forecast": "2769.1B",
           "previous": "2372.3B",
           "lastReleaseDate": "Mon, Dec 07",
+          "lastReleaseUtc": "2026-12-07T23:50:00Z",
           "nextReleaseDate": "Mon, Jan 11",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -88480,6 +88587,7 @@
           "forecast": "—",
           "previous": "-187.5B",
           "lastReleaseDate": "Mon, Dec 07",
+          "lastReleaseUtc": "2026-12-07T23:50:00Z",
           "nextReleaseDate": "Mon, Jan 11",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -88518,6 +88626,7 @@
           "forecast": "—",
           "previous": "1817.7B",
           "lastReleaseDate": "Mon, Dec 07",
+          "lastReleaseUtc": "2026-12-07T23:50:00Z",
           "nextReleaseDate": "Mon, Jan 11",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -88556,6 +88665,7 @@
           "forecast": "15.1%",
           "previous": "20.5%",
           "lastReleaseDate": "Tue, Dec 15",
+          "lastReleaseUtc": "2026-12-15T23:50:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -88594,6 +88704,7 @@
           "forecast": "0.00%",
           "previous": "0.60%",
           "lastReleaseDate": "Mon, Dec 07",
+          "lastReleaseUtc": "2026-12-07T23:50:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -88620,6 +88731,7 @@
           "forecast": "—",
           "previous": "5.10%",
           "lastReleaseDate": "Sun, Nov 29",
+          "lastReleaseUtc": "2026-11-29T23:50:00Z",
           "nextReleaseDate": "Sun, Dec 27",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -88658,6 +88770,7 @@
           "forecast": "—",
           "previous": "0.80%",
           "lastReleaseDate": "Sun, Nov 29",
+          "lastReleaseUtc": "2026-11-29T23:50:00Z",
           "nextReleaseDate": "Sun, Dec 27",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -88696,6 +88809,7 @@
           "forecast": "—",
           "previous": "2.00%",
           "lastReleaseDate": "Mon, Dec 14",
+          "lastReleaseUtc": "2026-12-14T04:30:00Z",
           "nextReleaseDate": "Mon, Jan 18",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -88734,6 +88848,7 @@
           "forecast": "2.20%",
           "previous": "2.20%",
           "lastReleaseDate": "Sun, Nov 29",
+          "lastReleaseUtc": "2026-11-29T23:50:00Z",
           "nextReleaseDate": "Sun, Dec 27",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -88772,6 +88887,7 @@
           "forecast": "—",
           "previous": "2.90%",
           "lastReleaseDate": "Mon, Dec 14",
+          "lastReleaseUtc": "2026-12-14T04:30:00Z",
           "nextReleaseDate": "Mon, Jan 18",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -88810,6 +88926,7 @@
           "forecast": "—",
           "previous": "3.10%",
           "lastReleaseDate": "Sun, Nov 29",
+          "lastReleaseUtc": "2026-11-29T23:50:00Z",
           "nextReleaseDate": "Sun, Dec 27",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -88848,6 +88965,7 @@
           "forecast": "1.30%",
           "previous": "-0.30%",
           "lastReleaseDate": "Tue, Dec 15",
+          "lastReleaseUtc": "2026-12-15T23:50:00Z",
           "nextReleaseDate": "Sun, Jan 17",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -88886,6 +89004,7 @@
           "forecast": "9.50%",
           "previous": "13.4%",
           "lastReleaseDate": "Tue, Dec 15",
+          "lastReleaseUtc": "2026-12-15T23:50:00Z",
           "nextReleaseDate": "Sun, Jan 17",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -88924,6 +89043,7 @@
           "forecast": "2.70%",
           "previous": "2.40%",
           "lastReleaseDate": "Sun, Nov 29",
+          "lastReleaseUtc": "2026-11-29T23:50:00Z",
           "nextReleaseDate": "Sun, Dec 27",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -88962,6 +89082,7 @@
           "forecast": "—",
           "previous": "27",
           "lastReleaseDate": "Tue, Dec 08",
+          "lastReleaseUtc": "2026-12-08T23:00:00Z",
           "nextReleaseDate": "Tue, Jan 12",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -89000,6 +89121,7 @@
           "forecast": "—",
           "previous": "35",
           "lastReleaseDate": "Tue, Dec 08",
+          "lastReleaseUtc": "2026-12-08T23:00:00Z",
           "nextReleaseDate": "Tue, Jan 12",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -89038,6 +89160,7 @@
           "forecast": "11.5%",
           "previous": "11.3%",
           "lastReleaseDate": "Sun, Dec 13",
+          "lastReleaseUtc": "2026-12-13T23:50:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -89064,6 +89187,7 @@
           "forecast": "23",
           "previous": "21",
           "lastReleaseDate": "Sun, Dec 13",
+          "lastReleaseUtc": "2026-12-13T23:50:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -89090,6 +89214,7 @@
           "forecast": "35",
           "previous": "35",
           "lastReleaseDate": "Sun, Dec 13",
+          "lastReleaseUtc": "2026-12-13T23:50:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -89116,6 +89241,7 @@
           "forecast": "29",
           "previous": "30",
           "lastReleaseDate": "Sun, Dec 13",
+          "lastReleaseUtc": "2026-12-13T23:50:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -89142,6 +89268,7 @@
           "forecast": "-1.80%",
           "previous": "-4.70%",
           "lastReleaseDate": "Sun, Dec 13",
+          "lastReleaseUtc": "2026-12-13T23:50:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -89168,6 +89295,7 @@
           "forecast": "15",
           "previous": "14",
           "lastReleaseDate": "Sun, Dec 13",
+          "lastReleaseUtc": "2026-12-13T23:50:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -89194,6 +89322,7 @@
           "forecast": "12",
           "previous": "12",
           "lastReleaseDate": "Sun, Dec 13",
+          "lastReleaseUtc": "2026-12-13T23:50:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -89220,6 +89349,7 @@
           "forecast": "14",
           "previous": "15",
           "lastReleaseDate": "Sun, Dec 13",
+          "lastReleaseUtc": "2026-12-13T23:50:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -89246,6 +89376,7 @@
           "forecast": "9",
           "previous": "10",
           "lastReleaseDate": "Sun, Dec 13",
+          "lastReleaseUtc": "2026-12-13T23:50:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -89272,6 +89403,7 @@
           "forecast": "2.60%",
           "previous": "2.20%",
           "lastReleaseDate": "Thu, Dec 17",
+          "lastReleaseUtc": "2026-12-17T23:30:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -89316,6 +89448,7 @@
           "forecast": "—",
           "previous": "2.20%",
           "lastReleaseDate": "Thu, Dec 17",
+          "lastReleaseUtc": "2026-12-17T23:30:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -89360,6 +89493,7 @@
           "forecast": "0.40%",
           "previous": "1.00%",
           "lastReleaseDate": "Wed, Dec 09",
+          "lastReleaseUtc": "2026-12-09T23:50:00Z",
           "nextReleaseDate": "Wed, Jan 13",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -89398,6 +89532,7 @@
           "forecast": "7.20%",
           "previous": "7.40%",
           "lastReleaseDate": "Wed, Dec 09",
+          "lastReleaseUtc": "2026-12-09T23:50:00Z",
           "nextReleaseDate": "Wed, Jan 13",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -89436,6 +89571,7 @@
           "forecast": "—",
           "previous": "3.80%",
           "lastReleaseDate": "Tue, Nov 24",
+          "lastReleaseUtc": "2026-11-24T23:50:00Z",
           "nextReleaseDate": "Wed, Dec 23",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -89474,6 +89610,7 @@
           "forecast": "—",
           "previous": "2.60%",
           "lastReleaseDate": "Thu, Nov 26",
+          "lastReleaseUtc": "2026-11-26T23:30:00Z",
           "nextReleaseDate": "Thu, Dec 24",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -89512,6 +89649,7 @@
           "forecast": "—",
           "previous": "2.70%",
           "lastReleaseDate": "Thu, Nov 26",
+          "lastReleaseUtc": "2026-11-26T23:30:00Z",
           "nextReleaseDate": "Thu, Dec 24",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -89550,6 +89688,7 @@
           "forecast": "—",
           "previous": "0.60%",
           "lastReleaseDate": "Thu, Nov 26",
+          "lastReleaseUtc": "2026-11-26T23:30:00Z",
           "nextReleaseDate": "Thu, Dec 24",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -89588,6 +89727,7 @@
           "forecast": "—",
           "previous": "2.40%",
           "lastReleaseDate": "Thu, Nov 26",
+          "lastReleaseUtc": "2026-11-26T23:30:00Z",
           "nextReleaseDate": "Thu, Dec 24",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -89626,6 +89766,7 @@
           "forecast": "3.00%",
           "previous": "2.60%",
           "lastReleaseDate": "Thu, Nov 26",
+          "lastReleaseUtc": "2026-11-26T23:30:00Z",
           "nextReleaseDate": "Thu, Dec 24",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -89664,6 +89805,7 @@
           "forecast": "—",
           "previous": "4.40%",
           "lastReleaseDate": "Mon, Dec 07",
+          "lastReleaseUtc": "2026-12-07T23:30:00Z",
           "nextReleaseDate": "Wed, Jan 06",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -89776,6 +89918,7 @@
           "forecast": "1.19",
           "previous": "1.19",
           "lastReleaseDate": "Mon, Nov 30",
+          "lastReleaseUtc": "2026-11-30T23:30:00Z",
           "nextReleaseDate": "Thu, Dec 24",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -89814,6 +89957,7 @@
           "forecast": "2.40%",
           "previous": "2.40%",
           "lastReleaseDate": "Mon, Nov 30",
+          "lastReleaseUtc": "2026-11-30T23:30:00Z",
           "nextReleaseDate": "Thu, Dec 24",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -90002,6 +90146,7 @@
           "forecast": "—",
           "previous": "4001.0M",
           "lastReleaseDate": "Thu, Dec 17",
+          "lastReleaseUtc": "2026-12-17T07:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -90046,6 +90191,7 @@
           "forecast": "—",
           "previous": "-33",
           "lastReleaseDate": "Fri, Nov 06",
+          "lastReleaseUtc": "2026-11-06T08:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -90066,6 +90212,7 @@
           "forecast": "—",
           "previous": "-34.52",
           "lastReleaseDate": "Fri, Nov 06",
+          "lastReleaseUtc": "2026-11-06T08:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -90086,6 +90233,7 @@
           "forecast": "0.20%",
           "previous": "1.70%",
           "lastReleaseDate": "Mon, Nov 30",
+          "lastReleaseUtc": "2026-11-30T08:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -90112,6 +90260,7 @@
           "forecast": "—",
           "previous": "1.50%",
           "lastReleaseDate": "Mon, Nov 30",
+          "lastReleaseUtc": "2026-11-30T08:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -90138,6 +90287,7 @@
           "forecast": "—",
           "previous": "1.50%",
           "lastReleaseDate": "Mon, Nov 16",
+          "lastReleaseUtc": "2026-11-16T08:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -90158,6 +90308,7 @@
           "forecast": "3.20%",
           "previous": "2.50%",
           "lastReleaseDate": "Mon, Nov 30",
+          "lastReleaseUtc": "2026-11-30T08:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -90184,6 +90335,7 @@
           "forecast": "108",
           "previous": "107.60",
           "lastReleaseDate": "Mon, Nov 30",
+          "lastReleaseUtc": "2026-11-30T08:00:00Z",
           "nextReleaseDate": "Wed, Dec 30",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -90222,6 +90374,7 @@
           "forecast": "—",
           "previous": "-0.70%",
           "lastReleaseDate": "Tue, Dec 01",
+          "lastReleaseUtc": "2026-12-01T07:30:00Z",
           "nextReleaseDate": "Tue, Jan 05",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -90260,6 +90413,7 @@
           "forecast": "—",
           "previous": "2.00%",
           "lastReleaseDate": "Tue, Dec 01",
+          "lastReleaseUtc": "2026-12-01T07:30:00Z",
           "nextReleaseDate": "Fri, Jan 01",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -90298,6 +90452,7 @@
           "forecast": "56.60",
           "previous": "56.70",
           "lastReleaseDate": "Tue, Dec 01",
+          "lastReleaseUtc": "2026-12-01T08:30:00Z",
           "nextReleaseDate": "Mon, Jan 04",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -90336,6 +90491,7 @@
           "forecast": "-0.20%",
           "previous": "0.20%",
           "lastReleaseDate": "Wed, Dec 02",
+          "lastReleaseUtc": "2026-12-02T07:30:00Z",
           "nextReleaseDate": "Tue, Jan 05",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -90374,6 +90530,7 @@
           "forecast": "1.40%",
           "previous": "1.50%",
           "lastReleaseDate": "Wed, Dec 02",
+          "lastReleaseUtc": "2026-12-02T07:30:00Z",
           "nextReleaseDate": "Tue, Jan 05",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -90412,6 +90569,7 @@
           "forecast": "—",
           "previous": "3.00%",
           "lastReleaseDate": "Mon, Dec 07",
+          "lastReleaseUtc": "2026-12-07T08:00:00Z",
           "nextReleaseDate": "Tue, Jan 05",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -90450,6 +90608,7 @@
           "forecast": "3.10%",
           "previous": "3.10%",
           "lastReleaseDate": "Mon, Dec 07",
+          "lastReleaseUtc": "2026-12-07T08:00:00Z",
           "nextReleaseDate": "Tue, Jan 05",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -90490,6 +90649,7 @@
           "forecast": "1.6B",
           "previous": "2.8B",
           "lastReleaseDate": "Thu, Dec 03",
+          "lastReleaseUtc": "2026-12-03T00:30:00Z",
           "nextReleaseDate": "Mon, Jan 11",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -90528,6 +90688,7 @@
           "forecast": "0.50%",
           "previous": "0.50%",
           "lastReleaseDate": "Wed, Dec 02",
+          "lastReleaseUtc": "2026-12-02T00:30:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -90554,6 +90715,7 @@
           "forecast": "—",
           "previous": "-15",
           "lastReleaseDate": "Tue, Dec 08",
+          "lastReleaseUtc": "2026-12-08T00:30:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -90592,6 +90754,7 @@
           "forecast": "1.20%",
           "previous": "0.60%",
           "lastReleaseDate": "Wed, Oct 28",
+          "lastReleaseUtc": "2026-10-28T00:30:00Z",
           "nextReleaseDate": "Wed, Jan 06",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -90612,6 +90775,7 @@
           "forecast": "3.90%",
           "previous": "3.90%",
           "lastReleaseDate": "Wed, Oct 28",
+          "lastReleaseUtc": "2026-10-28T00:30:00Z",
           "nextReleaseDate": "Wed, Jan 06",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -90706,6 +90870,7 @@
           "forecast": "—",
           "previous": "-19.90",
           "lastReleaseDate": "Tue, Dec 01",
+          "lastReleaseUtc": "2026-12-01T22:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -90738,6 +90903,7 @@
           "forecast": "-3.30%",
           "previous": "3.40%",
           "lastReleaseDate": "Tue, Dec 01",
+          "lastReleaseUtc": "2026-12-01T00:30:00Z",
           "nextReleaseDate": "Mon, Jan 11",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -90776,6 +90942,7 @@
           "forecast": "—",
           "previous": "16.0%",
           "lastReleaseDate": "Tue, Dec 01",
+          "lastReleaseUtc": "2026-12-01T00:30:00Z",
           "nextReleaseDate": "Mon, Jan 11",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -90814,6 +90981,7 @@
           "forecast": "—",
           "previous": "-2.70%",
           "lastReleaseDate": "Mon, Dec 14",
+          "lastReleaseUtc": "2026-12-14T23:30:00Z",
           "nextReleaseDate": "Mon, Jan 11",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -90852,6 +91020,7 @@
           "forecast": "-24.9B",
           "previous": "-27.2B",
           "lastReleaseDate": "Tue, Dec 01",
+          "lastReleaseUtc": "2026-12-01T00:30:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -90878,6 +91047,7 @@
           "forecast": "2.10%",
           "previous": "2.00%",
           "lastReleaseDate": "Wed, Dec 02",
+          "lastReleaseUtc": "2026-12-02T00:30:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -90904,6 +91074,7 @@
           "forecast": "4.80%",
           "previous": "4.30%",
           "lastReleaseDate": "Wed, Nov 25",
+          "lastReleaseUtc": "2026-11-25T00:30:00Z",
           "nextReleaseDate": "Wed, Jan 06",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -90942,6 +91113,7 @@
           "forecast": "—",
           "previous": "1.30%",
           "lastReleaseDate": "Fri, Oct 30",
+          "lastReleaseUtc": "2026-10-30T00:30:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -90962,6 +91134,7 @@
           "forecast": "—",
           "previous": "3.60%",
           "lastReleaseDate": "Fri, Oct 30",
+          "lastReleaseUtc": "2026-10-30T00:30:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -90982,6 +91155,7 @@
           "forecast": "1.00%",
           "previous": "0.80%",
           "lastReleaseDate": "Wed, Oct 28",
+          "lastReleaseUtc": "2026-10-28T00:30:00Z",
           "nextReleaseDate": "Wed, Jan 06",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -91002,6 +91176,7 @@
           "forecast": "3.60%",
           "previous": "3.60%",
           "lastReleaseDate": "Wed, Oct 28",
+          "lastReleaseUtc": "2026-10-28T00:30:00Z",
           "nextReleaseDate": "Wed, Jan 06",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -91022,6 +91197,7 @@
           "forecast": "0.30%",
           "previous": "0.30%",
           "lastReleaseDate": "Wed, Nov 25",
+          "lastReleaseUtc": "2026-11-25T00:30:00Z",
           "nextReleaseDate": "Wed, Jan 06",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -91060,6 +91236,7 @@
           "forecast": "3.60%",
           "previous": "3.60%",
           "lastReleaseDate": "Wed, Nov 25",
+          "lastReleaseUtc": "2026-11-25T00:30:00Z",
           "nextReleaseDate": "Wed, Jan 06",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -91098,6 +91275,7 @@
           "forecast": "—",
           "previous": "0.20%",
           "lastReleaseDate": "Wed, Nov 25",
+          "lastReleaseUtc": "2026-11-25T00:30:00Z",
           "nextReleaseDate": "Wed, Jan 06",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -91136,6 +91314,7 @@
           "forecast": "—",
           "previous": "3.40%",
           "lastReleaseDate": "Wed, Nov 25",
+          "lastReleaseUtc": "2026-11-25T00:30:00Z",
           "nextReleaseDate": "Wed, Jan 06",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -91174,6 +91353,7 @@
           "forecast": "0.90%",
           "previous": "0.70%",
           "lastReleaseDate": "Wed, Nov 18",
+          "lastReleaseUtc": "2026-11-18T00:30:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -91194,6 +91374,7 @@
           "forecast": "25.0K",
           "previous": "-43.9K",
           "lastReleaseDate": "Thu, Dec 17",
+          "lastReleaseUtc": "2026-12-17T00:30:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -91238,6 +91419,7 @@
           "forecast": "4.90%",
           "previous": "4.90%",
           "lastReleaseDate": "Thu, Dec 17",
+          "lastReleaseUtc": "2026-12-17T00:30:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -91284,6 +91466,7 @@
           "forecast": "—",
           "previous": "57",
           "lastReleaseDate": "Fri, Dec 18",
+          "lastReleaseUtc": "2026-12-18T00:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -91328,6 +91511,7 @@
           "forecast": "—",
           "previous": "-2.8B",
           "lastReleaseDate": "Thu, Dec 17",
+          "lastReleaseUtc": "2026-12-17T21:45:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -91372,6 +91556,7 @@
           "forecast": "—",
           "previous": "-7.5B",
           "lastReleaseDate": "Thu, Dec 17",
+          "lastReleaseUtc": "2026-12-17T21:45:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -91416,6 +91601,7 @@
           "forecast": "—",
           "previous": "-8.00%",
           "lastReleaseDate": "Tue, Dec 01",
+          "lastReleaseUtc": "2026-12-01T21:45:00Z",
           "nextReleaseDate": "Tue, Jan 12",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -91454,6 +91640,7 @@
           "forecast": "-9.5B",
           "previous": "-1.7B",
           "lastReleaseDate": "Tue, Dec 15",
+          "lastReleaseUtc": "2026-12-15T21:45:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -91480,6 +91667,7 @@
           "forecast": "-17.3B",
           "previous": "-14.6B",
           "lastReleaseDate": "Tue, Dec 15",
+          "lastReleaseUtc": "2026-12-15T21:45:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -91506,6 +91694,7 @@
           "forecast": "-3.70%",
           "previous": "-3.20%",
           "lastReleaseDate": "Tue, Dec 15",
+          "lastReleaseUtc": "2026-12-15T21:45:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -91532,6 +91721,7 @@
           "forecast": "0.50%",
           "previous": "0.00%",
           "lastReleaseDate": "Wed, Dec 16",
+          "lastReleaseUtc": "2026-12-16T21:45:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -91558,6 +91748,7 @@
           "forecast": "2.10%",
           "previous": "2.30%",
           "lastReleaseDate": "Wed, Dec 16",
+          "lastReleaseUtc": "2026-12-16T21:45:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -91584,6 +91775,7 @@
           "forecast": "—",
           "previous": "4,020",
           "lastReleaseDate": "Tue, Dec 15",
+          "lastReleaseUtc": "2026-12-15T12:00:00Z",
           "nextReleaseDate": "Tue, Jan 05",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -91646,6 +91838,7 @@
           "forecast": "—",
           "previous": "8",
           "lastReleaseDate": "Mon, Oct 05",
+          "lastReleaseUtc": "2026-10-05T21:00:00Z",
           "nextReleaseDate": "Thu, Dec 31",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -91666,6 +91859,7 @@
           "forecast": "—",
           "previous": "-0.40%",
           "lastReleaseDate": "Sun, Nov 22",
+          "lastReleaseUtc": "2026-11-22T21:45:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -91692,6 +91886,7 @@
           "forecast": "—",
           "previous": "3.30%",
           "lastReleaseDate": "Sun, Nov 22",
+          "lastReleaseUtc": "2026-11-22T21:45:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -91718,6 +91913,7 @@
           "forecast": "—",
           "previous": "89.50",
           "lastReleaseDate": "Sun, Dec 20",
+          "lastReleaseUtc": "2026-12-20T20:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -91744,6 +91940,7 @@
           "forecast": "—",
           "previous": "2.34%",
           "lastReleaseDate": "Tue, Nov 17",
+          "lastReleaseUtc": "2026-11-17T02:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -91764,6 +91961,7 @@
           "forecast": "—",
           "previous": "-3.60%",
           "lastReleaseDate": "Tue, Dec 15",
+          "lastReleaseUtc": "2026-12-15T12:00:00Z",
           "nextReleaseDate": "Tue, Jan 05",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -91826,6 +92024,7 @@
           "forecast": "0.80%",
           "previous": "1.50%",
           "lastReleaseDate": "Wed, Oct 21",
+          "lastReleaseUtc": "2026-10-21T21:45:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -91846,6 +92045,7 @@
           "forecast": "3.80%",
           "previous": "4.10%",
           "lastReleaseDate": "Wed, Oct 21",
+          "lastReleaseUtc": "2026-10-21T21:45:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -91866,6 +92066,7 @@
           "forecast": "—",
           "previous": "2.60%",
           "lastReleaseDate": "Tue, Nov 17",
+          "lastReleaseUtc": "2026-11-17T02:00:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -91886,6 +92087,7 @@
           "forecast": "0.40%",
           "previous": "0.30%",
           "lastReleaseDate": "Tue, Nov 03",
+          "lastReleaseUtc": "2026-11-03T21:45:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -91906,6 +92108,7 @@
           "forecast": "5.50%",
           "previous": "5.60%",
           "lastReleaseDate": "Tue, Nov 03",
+          "lastReleaseUtc": "2026-11-03T21:45:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -91928,6 +92131,7 @@
           "forecast": "1.50%",
           "previous": "4.10%",
           "lastReleaseDate": "Mon, Nov 30",
+          "lastReleaseUtc": "2026-11-30T13:30:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -91954,6 +92158,7 @@
           "forecast": "—",
           "previous": "1.00%",
           "lastReleaseDate": "Mon, Nov 30",
+          "lastReleaseUtc": "2026-11-30T13:30:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -91980,6 +92185,7 @@
           "forecast": "—",
           "previous": "56.40",
           "lastReleaseDate": "Fri, Dec 04",
+          "lastReleaseUtc": "2026-12-04T15:00:00Z",
           "nextReleaseDate": "Thu, Jan 07",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -92018,6 +92224,7 @@
           "forecast": "—",
           "previous": "58.30",
           "lastReleaseDate": "Fri, Dec 04",
+          "lastReleaseUtc": "2026-12-04T15:00:00Z",
           "nextReleaseDate": "Thu, Jan 07",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -92056,6 +92263,7 @@
           "forecast": "—",
           "previous": "0.10%",
           "lastReleaseDate": "Mon, Dec 14",
+          "lastReleaseUtc": "2026-12-14T13:30:00Z",
           "nextReleaseDate": "Mon, Jan 18",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -92094,6 +92302,7 @@
           "forecast": "2.60%",
           "previous": "3.10%",
           "lastReleaseDate": "Mon, Dec 14",
+          "lastReleaseUtc": "2026-12-14T13:30:00Z",
           "nextReleaseDate": "Mon, Jan 18",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -92206,6 +92415,7 @@
           "forecast": "6.60%",
           "previous": "6.70%",
           "lastReleaseDate": "Fri, Dec 04",
+          "lastReleaseUtc": "2026-12-04T13:30:00Z",
           "nextReleaseDate": "Fri, Jan 08",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -92244,6 +92454,7 @@
           "forecast": "5.0B",
           "previous": "5.7B",
           "lastReleaseDate": "Tue, Dec 08",
+          "lastReleaseUtc": "2026-12-08T13:30:00Z",
           "nextReleaseDate": "Thu, Jan 07",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -92282,6 +92493,7 @@
           "forecast": "—",
           "previous": "-7.60%",
           "lastReleaseDate": "Fri, Dec 11",
+          "lastReleaseUtc": "2026-12-11T13:30:00Z",
           "nextReleaseDate": "Fri, Jan 15",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -92320,6 +92532,7 @@
           "forecast": "—",
           "previous": "6.1B",
           "lastReleaseDate": "Fri, Nov 27",
+          "lastReleaseUtc": "2026-11-27T13:30:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -92346,6 +92559,7 @@
           "forecast": "250.0K",
           "previous": "243.4K",
           "lastReleaseDate": "Tue, Dec 15",
+          "lastReleaseUtc": "2026-12-15T13:15:00Z",
           "nextReleaseDate": "Fri, Jan 15",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -92384,6 +92598,7 @@
           "forecast": "-0.10%",
           "previous": "0.00%",
           "lastReleaseDate": "Mon, Nov 30",
+          "lastReleaseUtc": "2026-11-30T13:30:00Z",
           "nextReleaseDate": "Wed, Dec 23",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -92422,6 +92637,7 @@
           "forecast": "-0.90%",
           "previous": "0.90%",
           "lastReleaseDate": "Fri, Dec 18",
+          "lastReleaseUtc": "2026-12-18T13:30:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -92466,6 +92682,7 @@
           "forecast": "-1.50%",
           "previous": "0.70%",
           "lastReleaseDate": "Fri, Dec 18",
+          "lastReleaseUtc": "2026-12-18T13:30:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -92510,6 +92727,7 @@
           "forecast": "—",
           "previous": "7.50%",
           "lastReleaseDate": "Fri, Dec 18",
+          "lastReleaseUtc": "2026-12-18T13:30:00Z",
           "nextReleaseDate": "Fri, Jan 22",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -92554,6 +92772,7 @@
           "forecast": "—",
           "previous": "0.40%",
           "lastReleaseDate": "Mon, Dec 14",
+          "lastReleaseUtc": "2026-12-14T13:30:00Z",
           "nextReleaseDate": "Mon, Jan 18",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -92592,6 +92811,7 @@
           "forecast": "—",
           "previous": "2.00%",
           "lastReleaseDate": "Mon, Dec 14",
+          "lastReleaseUtc": "2026-12-14T13:30:00Z",
           "nextReleaseDate": "Mon, Jan 18",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -92630,6 +92850,7 @@
           "forecast": "-0.40%",
           "previous": "0.20%",
           "lastReleaseDate": "Mon, Dec 14",
+          "lastReleaseUtc": "2026-12-14T13:30:00Z",
           "nextReleaseDate": "Mon, Jan 18",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -92668,6 +92889,7 @@
           "forecast": "—",
           "previous": "0.10%",
           "lastReleaseDate": "Mon, Dec 14",
+          "lastReleaseUtc": "2026-12-14T13:30:00Z",
           "nextReleaseDate": "Mon, Jan 18",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -92706,6 +92928,7 @@
           "forecast": "—",
           "previous": "3.03%",
           "lastReleaseDate": "Mon, Dec 14",
+          "lastReleaseUtc": "2026-12-14T13:30:00Z",
           "nextReleaseDate": "Mon, Jan 18",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -92744,6 +92967,7 @@
           "forecast": "—",
           "previous": "0.40%",
           "lastReleaseDate": "Thu, Dec 17",
+          "lastReleaseUtc": "2026-12-17T13:30:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -92788,6 +93012,7 @@
           "forecast": "—",
           "previous": "12.7%",
           "lastReleaseDate": "Thu, Dec 17",
+          "lastReleaseUtc": "2026-12-17T13:30:00Z",
           "nextReleaseDate": "Upcoming Cycle",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -92832,6 +93057,7 @@
           "forecast": "—",
           "previous": "2.00%",
           "lastReleaseDate": "Fri, Dec 04",
+          "lastReleaseUtc": "2026-12-04T13:30:00Z",
           "nextReleaseDate": "Fri, Jan 08",
           "source": "TradingView Live + 10M History",
           "history": [
@@ -92870,6 +93096,7 @@
           "forecast": "20.0K",
           "previous": "-4.7K",
           "lastReleaseDate": "Fri, Dec 04",
+          "lastReleaseUtc": "2026-12-04T13:30:00Z",
           "nextReleaseDate": "Fri, Jan 08",
           "source": "TradingView Live + 10M History",
           "history": [
