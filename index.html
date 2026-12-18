@@ -263,15 +263,10 @@
       const s = String(dateStr).trim();
       let dt = new Date(s);
       if (Number.isNaN(dt.getTime())) {
-        const cleaned = s.replace(/^[A-Za-z]{3},\s*/, '');
-        dt = new Date(`${cleaned} ${new Date().getFullYear()}`);
+        dt = new Date(`${s} ${new Date().getFullYear()}`);
       }
       if (Number.isNaN(dt.getTime())) return false;
-      const now = new Date();
-      if (dt.getTime() - now.getTime() > 1000 * 60 * 60 * 24 * 60) {
-        dt.setFullYear(dt.getFullYear() - 1);
-      }
-      const diffDays = (now.getTime() - dt.getTime()) / (1000 * 60 * 60 * 24);
+      const diffDays = (Date.now() - dt.getTime()) / (1000 * 60 * 60 * 24);
       return diffDays >= -1 && diffDays <= 7;
     }
 
@@ -606,8 +601,7 @@
         summaryEn: 'Federal Reserve policymakers emphasized that resilient US economic growth, low 4.0% unemployment, and sticky core services inflation warrant holding the federal funds target range steady at 4.00%–4.25%.',
         keyTakeaways: [
           'Federal Reserve policymakers signaled patience on rate reductions, holding the target range at 4.00%–4.25%.',
-          'Resilient 4.0% US unemployment widens US 10Y Treasury yield spreads over German Bunds (+222 bps).',
-          'Higher-for-longer front-end yields reinforce institutional long USD positioning against lower-yielding European peers.'
+          'Resilient 4.0% US unemployment widens US 10Y Treasury yield spreads over German Bunds (+222 bps).'
         ],
         url: 'https://www.federalreserve.gov/'
       },
@@ -622,8 +616,7 @@
         summaryEn: 'The Swiss National Bank maintained its policy rate at 0.00%, signaling a very high threshold before reconsidering negative interest rates.',
         keyTakeaways: [
           'SNB maintained its policy rate at 0.00% with a high hurdle against negative rates.',
-          'Swiss CPI anchored at 1.40% YoY alongside a ~8% GDP current account surplus.',
-          'Policy divergence against an easing ECB keeps sustained downward pressure on EUR/CHF.'
+          'Swiss CPI anchored at 1.40% YoY alongside a ~8% GDP current account surplus.'
         ],
         url: 'https://www.snb.ch/'
       },
@@ -638,8 +631,7 @@
         summaryEn: 'ECB policymakers emphasized downside Eurozone growth risks as German factory orders and manufacturing PMIs remained in contraction.',
         keyTakeaways: [
           'ECB officials highlighted worsening German industrial contraction and soft growth momentum.',
-          'Negative real 10Y German Bund yields (-0.96%) continue to weigh on EUR.',
-          'Reinforces bearish institutional bias across EUR/USD, EUR/CHF, and EUR/GBP.'
+          'Negative real 10Y German Bund yields (-0.96%) continue to weigh on EUR.'
         ],
         url: 'https://www.ecb.europa.eu/'
       },
@@ -654,8 +646,7 @@
         summaryEn: 'Elevated shipping risk premiums support WTI crude oil near $80/bbl, bolstering Canadian terms of trade while pressuring energy importers.',
         keyTakeaways: [
           'WTI crude oil elevated near $80/bbl boosts Canadian energy export revenues.',
-          'Supports tactical upside in CAD/JPY while Bank of Canada holds at 2.75%.',
-          'Energy-importing Japan faces imported trade-balance drag on JPY.'
+          'Supports tactical upside in CAD/JPY while Bank of Canada holds at 2.75%.'
         ],
         url: 'https://www.eia.gov/'
       }
@@ -1258,8 +1249,7 @@
                       const st = computeRowStatus(r.actual, r.forecast, r.previous);
                       const isBeat = st === 'BEAT';
                       const isMiss = st === 'MISS';
-                      const latestDate = r.lastReleaseDate || r.history?.[0]?.date || '';
-                      const isNew = isRecentRelease(latestDate);
+                      const isNew = isRecentRelease(r.lastReleaseDate);
                       const rightBoxCls = isBeat
                         ? 'bg-emerald-950/75 text-emerald-400 border-l border-emerald-500/30'
                         : isMiss
@@ -1280,7 +1270,7 @@
                               <span class="${r.impact === 'HIGH' ? 'text-rose-400 font-bold' : 'text-amber-300 font-bold'}">${r.impact}</span>
                               <span>• F:<strong class="text-slate-200">${r.forecast}</strong></span>
                               <span>• P:${r.previous}</span>
-                              <span class="${isNew ? 'text-cyan-400 font-bold' : ''}">• ${latestDate}</span>
+                              <span class="${isNew ? 'text-cyan-400 font-bold' : ''}">• ${r.lastReleaseDate}</span>
                             </div>
                           </div>
                           <div class="px-2.5 py-1.5 min-w-[82px] flex flex-col items-end justify-center mono ${rightBoxCls}">
