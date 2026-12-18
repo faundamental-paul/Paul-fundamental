@@ -1652,6 +1652,35 @@
       applyTheme(isLight ? 'dark' : 'light');
     });
 
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.activeTab = btn.dataset.tab;
+        render();
+      });
+    });
+
+    document.getElementById('btn-export-pdf')?.addEventListener('click', () => {
+      window.print();
+    });
+
+    document.getElementById('close-story-modal')?.addEventListener('click', () => {
+      document.getElementById('story-modal').classList.add('hidden');
+    });
+    document.getElementById('close-cal-modal')?.addEventListener('click', () => {
+      document.getElementById('calendar-modal').classList.add('hidden');
+    });
+    document.getElementById('close-pair-modal')?.addEventListener('click', () => {
+      document.getElementById('pair-modal').classList.add('hidden');
+    });
+
+    window.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        document.getElementById('story-modal').classList.add('hidden');
+        document.getElementById('calendar-modal').classList.add('hidden');
+        document.getElementById('pair-modal').classList.add('hidden');
+      }
+    });
+
     window.onload = function () {
       let saved = 'dark';
       try { saved = localStorage.getItem('aether-theme') || 'dark'; } catch (e) {}
