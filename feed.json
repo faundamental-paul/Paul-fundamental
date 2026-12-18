@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-18T21:31:13Z",
-  "lastAiSearchAt": "2026-12-18T21:31:13Z",
+  "updatedAt": "2026-12-18T22:01:11Z",
+  "lastAiSearchAt": "2026-12-18T22:01:11Z",
   "crossAsset": {
     "regime": "RISK-OFF",
     "vix": 20.4,
@@ -309,7 +309,7 @@
     },
     "EUR": {
       "bank": "European Central Bank (ECB)",
-      "score": 30,
+      "score": 29,
       "bias": "BEARISH",
       "stance": "Dovish Easing",
       "policy": 3.25,
@@ -321,9 +321,9 @@
       "reerDeviationPct": -0.5,
       "conviction": "Moderate Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 26,
+        "centralBankPolicy": 25,
         "yieldsAndCarry": 27,
-        "inflationDynamics": 28,
+        "inflationDynamics": 27,
         "laborAndMacroReleases": 35,
         "cftcInstitutionalFlows": 60,
         "reerAndRiskRegime": 26,
@@ -681,7 +681,7 @@
     },
     "JPY": {
       "bank": "Bank of Japan (BoJ)",
-      "score": 46,
+      "score": 48,
       "bias": "NEUTRAL",
       "stance": "Ultra-Gradual",
       "policy": 0.5,
@@ -693,9 +693,9 @@
       "reerDeviationPct": -11.4,
       "conviction": "Low Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 50,
+        "centralBankPolicy": 52,
         "yieldsAndCarry": 33,
-        "inflationDynamics": 44,
+        "inflationDynamics": 46,
         "laborAndMacroReleases": 55,
         "cftcInstitutionalFlows": 20,
         "reerAndRiskRegime": 44,
@@ -1033,7 +1033,7 @@
     },
     "AUD": {
       "bank": "Reserve Bank of Australia (RBA)",
-      "score": 52,
+      "score": 51,
       "bias": "NEUTRAL",
       "stance": "Cautious Hold",
       "policy": 4.6,
@@ -1045,9 +1045,9 @@
       "reerDeviationPct": -0.8,
       "conviction": "Moderate Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 56,
+        "centralBankPolicy": 55,
         "yieldsAndCarry": 70,
-        "inflationDynamics": 50,
+        "inflationDynamics": 49,
         "laborAndMacroReleases": 45,
         "cftcInstitutionalFlows": 30,
         "reerAndRiskRegime": 32,
@@ -1206,7 +1206,7 @@
     },
     "NZD": {
       "bank": "Reserve Bank of New Zealand (RBNZ)",
-      "score": 27,
+      "score": 28,
       "bias": "BEARISH",
       "stance": "Dovish Easing",
       "policy": 3.0,
@@ -1218,9 +1218,9 @@
       "reerDeviationPct": -3.5,
       "conviction": "Low Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 24,
+        "centralBankPolicy": 25,
         "yieldsAndCarry": 65,
-        "inflationDynamics": 25,
+        "inflationDynamics": 26,
         "laborAndMacroReleases": 50,
         "cftcInstitutionalFlows": 40,
         "reerAndRiskRegime": 32,
@@ -2114,29 +2114,6 @@
       "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPeGpTTG1OZWx6ZEFITlVIajU0UVhUTDVRLVVZQ0swLWNoTmJIX2NneHFPSzkyS1EwVTc4TXZfUDg4ckJxN3hMY2ZDajF3Um01TWFNMC02NTNXcExWbkpMblZQNlA0NC1Nd1Zzdno2NXpaaVhBc04xYWQyVXZnUG5QaG5rYTUwTVdwd2hyTjJJOGYwRFNrNnAzcnM2aDZUTGt4azZVa0lVMnRXdEdMNjdTNg?oc=5"
     },
     {
-      "title": "U.S. Growth Forecast Looks Rosier, CBO Says",
-      "source": "WSJ",
-      "category": "GROWTH",
-      "currency": "USD",
-      "dir": "BULLISH",
-      "impact": "MEDIUM",
-      "publishedAt": "2026-12-18T17:49:00Z",
-      "currencyImpacts": [
-        {
-          "code": "USD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "U.S. Growth Forecast Looks Rosier, CBO Says. U.S. Growth Forecast Looks Rosier, CBO Says WSJ From an institutional FX perspective, this growth update shapes near-term pricing for USD interest rate differentials, real yields, and relative positioning against G8 peers.",
-      "keyTakeaways": [
-        "U.S. Growth Forecast Looks Rosier, CBO Says (WSJ) — reshapes near-term USD macro expectations across growth.",
-        "USD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
-        "USD directional bias remains bullish pending confirmation from upcoming prints and volatility."
-      ],
-      "fullArticleText": "U.S. Growth Forecast Looks Rosier, CBO Says WSJ",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNX1VEbnlzYWVCSl9ncjlXUi1IeV9Jam9BOXBGb3FpdnE2eTJmaW42ekl4MUVRbl9DTzRHSzBFT3ZFaWRqVDJkeFJ6RDQ4OXV1UDlLenoxaEZKTWlCVXZtZkVQWFdTaHpzS2dCSUM0alJ4NmY4eW1UbWNwYWRmQ3NQTWE5MGk?oc=5"
-    },
-    {
       "title": "Trump to review White House report on Fed's Cook 'soon,' Hassett says",
       "source": "Reuters",
       "category": "CENTRAL BANKS",
@@ -2206,7 +2183,7 @@
       "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPSzhJX0c5T3BJVzRmUGszLUprMjZmWS1vaE5FY2Y2VFlXUTUycUVEZkZNOTNBVzBHUHBOMWFJNzVrbUtIR1RVOXpyaTVZVHV3Um5rNV9taFFLdjYyTEJRcGJpNUFLdHluQWg3bGVmc1p0QnBxcnd0OEZMM29hblN3ODdpRjQ4TzU5OVJpWmtMV29LSjZLNDZiS0JMWkpxT2RsX3VIOWY3d1hGZ0ZXckxnRw?oc=5"
     },
     {
-      "title": "Euro heads for eighth straight weekly loss as hawkish Fed contrasts with cautious ECB",
+      "title": "Euro eyes eighth straight weekly loss as hawkish Fed contrasts with cautious ECB",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
       "currency": "EUR",
@@ -2219,13 +2196,13 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Euro heads for eighth straight weekly loss as hawkish Fed contrasts with cautious ECB. Euro heads for eighth straight weekly loss as hawkish Fed contrasts with cautious ECB FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for EUR interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "summaryEn": "Euro eyes eighth straight weekly loss as hawkish Fed contrasts with cautious ECB. Euro eyes eighth straight weekly loss as hawkish Fed contrasts with cautious ECB FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for EUR interest rate differentials, real yields, and relative positioning against G8 peers.",
       "keyTakeaways": [
-        "Euro heads for eighth straight weekly loss as hawkish Fed contrasts with cautious ECB (FXStreet) — reshapes near-term EUR macro expectations across central banks.",
+        "Euro eyes eighth straight weekly loss as hawkish Fed contrasts with cautious ECB (FXStreet) — reshapes near-term EUR macro expectations across central banks.",
         "EUR front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
         "EUR directional bias remains bullish pending confirmation from upcoming prints and volatility."
       ],
-      "fullArticleText": "Euro heads for eighth straight weekly loss as hawkish Fed contrasts with cautious ECB FXStreet",
+      "fullArticleText": "Euro eyes eighth straight weekly loss as hawkish Fed contrasts with cautious ECB FXStreet",
       "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNbHRfWEtDYll4TnpZd0xMQ0p0TzlVOU85MWpKRk9CQVFlaWZ6dGR0VUVEWDZMcHZCTnhzZlRiNWRiRWpUR1ZQanNKM0JBWm9qYjROMTh0amJTMDdPeDdlU1ZVNlluZWhxNEdhVlNPSUlpdUpVbDdEWXdpUjFkeFF5eHo0X1puaEZZT2hGSTBDQWJlYjNvQWFWUnIzYndpWnZReWZBZmdrNm1yczM4U092QWR5NDZ2Y1dOaXVteFNFdEhuZjBnRmJz?oc=5"
     },
     {
@@ -2597,6 +2574,29 @@
       "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE8xeG1YR3FfWTJncmYtX3o4TGItamdQdWlHZmRSNFQzR0RwbWtWRVZ2Z3FsVnFnVXhwOEVpY3VEN2lFYWNIa19SUGh3TmdHNk5aRVpnV0JrZVpmbXNlZ0tPMUl0czFfTGJPVUdsX295NNIBdEFVX3lxTE9IZFNqYTJYQWFGalFiVlhKd1RvekpSZmRQZ1IxRHlBbWJITUJTNFNZcVpCRTNaZUJHLVBmTmpMQW1teFVMeGlscE9FeE1RYU9BcHJtYnFZNVU2aThyVUlRaFczZlBpZnVNUWFIanozTGx1bEZn?oc=5"
     },
     {
+      "title": "ECB policymakers divided over higher inflation projections - Reuters",
+      "source": "FXStreet",
+      "category": "INFLATION",
+      "currency": "JPY",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "2026-12-18T10:09:01Z",
+      "currencyImpacts": [
+        {
+          "code": "JPY",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "ECB policymakers divided over higher inflation projections - Reuters. ECB policymakers divided over higher inflation projections - Reuters FXStreet From an institutional FX perspective, this inflation update shapes near-term pricing for JPY interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "ECB policymakers divided over higher inflation projections - Reuters (FXStreet) — reshapes near-term JPY macro expectations across inflation.",
+        "JPY front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "JPY directional bias remains bullish pending confirmation from upcoming prints and volatility."
+      ],
+      "fullArticleText": "ECB policymakers divided over higher inflation projections - Reuters FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNVWN1Q0tCTFJhTGZUUlZfWnRoYzNNcGJGVDM1akwtRFk2cFZPR0FvY2o5dkxIOEE2Ni1TV1R3cHZJMEEzWTVzbmtxSU1uRnBHNzUtQXRnZGFyeGFlMy03LVUyem1PRVVRTjZ4eFVnd0dXd2hXaU9aUVZKdURSeTE1NFRKS1FwMkpLLXBXUjIzSXNOTmVXbng0dlZaXy1WWjBtUktnMUZSVkFFUjRvOXJEOWNQYw?oc=5"
+    },
+    {
       "title": "EUR/USD and Dollar Index ripe for correction, USD/JPY pulls back [Video]",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
@@ -2666,27 +2666,27 @@
       "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQbWo1aWxVSUhJdXpORUlsRUxRQzZnUVhHNW5ETnhoRHBDU0FqcW9sdGZwd0FINXR3MFJqRUNpQklrRUVaSWhOblEySVUzcVN5LXhhSzd5RkVmbXZfLVplRGVBMnRHcDB4dFB5MFBVZHNsYjBPcXZYZHdLM3NxbThwc3oxVnZ5Z2pXME93R3d0SzZCR0VxRW80SWh3VWhkU3BQZmVqV0VR?oc=5"
     },
     {
-      "title": "Euro gives back early gains as US Dollar rebounds",
+      "title": "Silver price today: falls on December 18",
       "source": "FXStreet",
-      "category": "CENTRAL BANKS",
-      "currency": "EUR",
-      "dir": "BULLISH",
+      "category": "COMMODITIES",
+      "currency": "JPY",
+      "dir": "BEARISH",
       "impact": "MEDIUM",
-      "publishedAt": "2026-12-18T09:24:53Z",
+      "publishedAt": "2026-12-18T09:30:13Z",
       "currencyImpacts": [
         {
-          "code": "EUR",
-          "dir": "BULLISH"
+          "code": "JPY",
+          "dir": "BEARISH"
         }
       ],
-      "summaryEn": "Euro gives back early gains as US Dollar rebounds. Euro gives back early gains as US Dollar rebounds FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for EUR interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "summaryEn": "Silver price today: falls on December 18. Silver price today: falls on December 18 FXStreet From an institutional FX perspective, this commodities update shapes near-term pricing for JPY interest rate differentials, real yields, and relative positioning against G8 peers.",
       "keyTakeaways": [
-        "Euro gives back early gains as US Dollar rebounds (FXStreet) — reshapes near-term EUR macro expectations across central banks.",
-        "EUR front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
-        "EUR directional bias remains bullish pending confirmation from upcoming prints and volatility."
+        "Silver price today: falls on December 18 (FXStreet) — reshapes near-term JPY macro expectations across commodities.",
+        "JPY front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "JPY directional bias remains bearish pending confirmation from upcoming prints and volatility."
       ],
-      "fullArticleText": "Euro gives back early gains as US Dollar rebounds FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNUTEtdmxVZlRDa1hTNG15TDNZZVNkUklCR1RZdzFITFc0a1FKbDBtZ2xJc0d6aE5tZkxBWkZsUk5qSm5XMW9KWXBKMUVzaDI4SlBienhXWkkwcWF2MFEzTGhuMDV1TlBQQVZpRXFtSU5IcU4xSElMQkkwYUp4SWh5ZlhPLTFyemZHYUZxczBuOG9rMjlHc2o0?oc=5"
+      "fullArticleText": "Silver price today: falls on December 18 FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQRjQ2a2Z6N1hUUmhtUjJYN0c2MDdselFPNmRvUlhCY0NzQjRLQ3lKRFlXYVhNMkpObS00OHA0Q1hQbFk5aEkyeXIxbE5jYVpxWHlGZG1CNHFlZ1B1dW5kT2phZ1gyN2hoSGxjMGF5U1YzZ0s4aUlBVTJJMHVwYjdJTzNub29aWmxyOUVKVDZuT3B3R29aQXdvSlBUVTl2ZW9qZ3hB?oc=5"
     },
     {
       "title": "Gold on Track for Weekly Loss on Fed Rate-Hike Outlook",
@@ -2735,8 +2735,31 @@
       "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPX24xenFDYkJVUWhoWkljWVpQbVVCT0RkSFJwb2xoTElxd1dDN1ZXdmJPZUtiVlBDTmlRNzVHLWZ4YW9Qajk2SE1hczZOb1RXRWgwdVJJaXEtRWNaNlhQYm5SZnROajdiMUlXRklwNVIzY29WeVUwdGIzTEhUXzB5VDFlc3dCTk1lNUpOM1pzeE9sYklkV2xGc0ZRdWdGSGQyNGZEY1ZKRkJienJLcmVIUjhrTnlWU3I5VVphX3V6UmVFVFBNbTNR?oc=5"
     },
     {
-      "title": "BOJ Hikes Rate to Highest Since 1995, Signals More Coming",
+      "title": "Jana Randow",
       "source": "Bloomberg",
+      "category": "CENTRAL BANKS",
+      "currency": "EUR",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-18T09:10:24Z",
+      "currencyImpacts": [
+        {
+          "code": "EUR",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Jana Randow. Jana Randow Bloomberg From an institutional FX perspective, this central banks update shapes near-term pricing for EUR interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Jana Randow (Bloomberg) — reshapes near-term EUR macro expectations across central banks.",
+        "EUR front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "EUR directional bias remains bullish pending confirmation from upcoming prints and volatility."
+      ],
+      "fullArticleText": "Jana Randow Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5JbTd5R2ljcVR5SzlnM0V4R0pQTXFUZEVINUNNNHcxZ2NVSzlwYW5UWFNMQXR6MzR0ZnpCb2p1bXNWZVZMaG9WNEVSV0pTYUJGOE5ENzI5REx5SVJ5NW96eEk0aw?oc=5"
+    },
+    {
+      "title": "BOJ Hikes Rate to Highest Since 1995, Signals More Coming",
+      "source": "Bloomberg.com",
       "category": "CENTRAL BANKS",
       "currency": "USD",
       "dir": "BULLISH",
@@ -2748,13 +2771,13 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "BOJ Hikes Rate to Highest Since 1995, Signals More Coming. BOJ Hikes Rate to Highest Since 1995, Signals More Coming Bloomberg From an institutional FX perspective, this central banks update shapes near-term pricing for USD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "summaryEn": "BOJ Hikes Rate to Highest Since 1995, Signals More Coming. BOJ Hikes Rate to Highest Since 1995, Signals More Coming Bloomberg.com From an institutional FX perspective, this central banks update shapes near-term pricing for USD interest rate differentials, real yields, and relative positioning against G8 peers.",
       "keyTakeaways": [
-        "BOJ Hikes Rate to Highest Since 1995, Signals More Coming (Bloomberg) — reshapes near-term USD macro expectations across central banks.",
+        "BOJ Hikes Rate to Highest Since 1995, Signals More Coming (Bloomberg.com) — reshapes near-term USD macro expectations across central banks.",
         "USD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
         "USD directional bias remains bullish pending confirmation from upcoming prints and volatility."
       ],
-      "fullArticleText": "BOJ Hikes Rate to Highest Since 1995, Signals More Coming Bloomberg",
+      "fullArticleText": "BOJ Hikes Rate to Highest Since 1995, Signals More Coming Bloomberg.com",
       "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPSDd1MEducnAwdXZYVHRYQ2JQUkkwRE1ES1FOQjlMX0l5SlNwRTk1RThuM0NlQVdtSjJQdU5fR3k1YkdhSzNGNlV0OWpSNnBsQ0MwN1dJMmxvU3VxMFdUcjVVTFpSVklJdlRldERkTXoxUHRYRjB3R05QWWxUOW1kbU8zQ00yN3JJa3JFUGgzNXhPcm15MEhPdGJSdmFHZEl1RTF4RFUwNFJFQ0E?oc=5"
     },
     {
@@ -2825,29 +2848,6 @@
       ],
       "fullArticleText": "Euro: Rebounds against US Dollar as risk sentiment improves - Danske Bank FXStreet",
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQZXNmc3ZlZW5yU3pzUUdoR0FrNEd2WnF3Uk5WSDJ6MTdPcHZJZDViVGFDR1FVT3pXdlp4cUVFeE1YSUwzUjl2Y2F3YzRGSTRTT21ZbDJSXzBaLUhHNFd5eFpDbGZCMENzWjVPUTIwcENNM2dMa1R4MkdKTWdtQmpDM1FYeExUYlYzb2owQ2lTcjZWOURzUy1uYi1ldzgyOVd0dTd5QUFQSVRCYzNXRG9haGZnWQ?oc=5"
-    },
-    {
-      "title": "Jana Randow",
-      "source": "Bloomberg",
-      "category": "CENTRAL BANKS",
-      "currency": "EUR",
-      "dir": "BULLISH",
-      "impact": "MEDIUM",
-      "publishedAt": "2026-12-18T08:10:21Z",
-      "currencyImpacts": [
-        {
-          "code": "EUR",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Jana Randow. Jana Randow Bloomberg From an institutional FX perspective, this central banks update shapes near-term pricing for EUR interest rate differentials, real yields, and relative positioning against G8 peers.",
-      "keyTakeaways": [
-        "Jana Randow (Bloomberg) — reshapes near-term EUR macro expectations across central banks.",
-        "EUR front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
-        "EUR directional bias remains bullish pending confirmation from upcoming prints and volatility."
-      ],
-      "fullArticleText": "Jana Randow Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5JbTd5R2ljcVR5SzlnM0V4R0pQTXFUZEVINUNNNHcxZ2NVSzlwYW5UWFNMQXR6MzR0ZnpCb2p1bXNWZVZMaG9WNEVSV0pTYUJGOE5ENzI5REx5SVJ5NW96eEk0aw?oc=5"
     },
     {
       "title": "Gold seems vulnerable below $3,700 as Fed hike bets and geopolitical risks favor USD bulls",
@@ -2988,6 +2988,52 @@
       "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPWExoZDgyeVY3dFkxQW40akRBdXpObHZZTWRTalNMV2xVcWI5dUNwNlV0YTNsckE0X1lGQ1VBXzZKbS0yZnNmVWJfNFRKSmphNlJYNnhnZk9GQ2V3cUl1OUNPZUZ5YzBtS0VsM3lWVEIxTXZROVA2OUFnVS01T2RQejYzRlh2Z2dxVUkzblJZb1BGcEpRR1BMVmlMaXpXR0pUUDI0Wk9yeUl5RXFpQzlv?oc=5"
     },
     {
+      "title": "BoJ delivered dovish rate hike and affirmed forward guidance",
+      "source": "FXStreet",
+      "category": "GEOPOLITICS",
+      "currency": "NZD",
+      "dir": "BEARISH",
+      "impact": "HIGH",
+      "publishedAt": "2026-12-18T06:57:15Z",
+      "currencyImpacts": [
+        {
+          "code": "NZD",
+          "dir": "BEARISH"
+        }
+      ],
+      "summaryEn": "BoJ delivered dovish rate hike and affirmed forward guidance. BoJ delivered dovish rate hike and affirmed forward guidance FXStreet From an institutional FX perspective, this geopolitics update shapes near-term pricing for NZD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "BoJ delivered dovish rate hike and affirmed forward guidance (FXStreet) — reshapes near-term NZD macro expectations across geopolitics.",
+        "NZD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "NZD directional bias remains bearish pending confirmation from upcoming prints and volatility."
+      ],
+      "fullArticleText": "BoJ delivered dovish rate hike and affirmed forward guidance FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOWXA1Z3ZuRkxMdTlSTEdkNjRKQmQ5bE1GUUdrdHZKVDFXbDlHNEFGcXBsd1BvWHVaUDNPNGFlZVUyanQ5Y1laMDVWR0VNcU14N2xyNHgtYnJ1YUZNR0V4ckpHZEhrd3pWcU4yNlhlTUwzUjFEYjFWUjdFN2JJdWt4dUUtc195OTZGUkE5NTRibzV5M2h1cUlUalhmY1FIZ1hwOWR4S1ZiRnhoUlU?oc=5"
+    },
+    {
+      "title": "NZD/USD Pricer Forecast: Recovery extends to near 0.5365 as US Dollar falls back",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "NZD",
+      "dir": "BEARISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-18T06:56:30Z",
+      "currencyImpacts": [
+        {
+          "code": "NZD",
+          "dir": "BEARISH"
+        }
+      ],
+      "summaryEn": "NZD/USD Pricer Forecast: Recovery extends to near 0.5365 as US Dollar falls back. NZD/USD Pricer Forecast: Recovery extends to near 0.5365 as US Dollar falls back FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for NZD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "NZD/USD Pricer Forecast: Recovery extends to near 0.5365 as US Dollar falls back (FXStreet) — reshapes near-term NZD macro expectations across central banks.",
+        "NZD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "NZD directional bias remains bearish pending confirmation from upcoming prints and volatility."
+      ],
+      "fullArticleText": "NZD/USD Pricer Forecast: Recovery extends to near 0.5365 as US Dollar falls back FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQNmh5aWt0bTVfbVdmX0N0WWtKakY3NWpUNk9KMFNvSW4zM3Z3eG41eTFseUFjaW9PMlk2ZkIzQWdQb2RJcVhWcXlsb1FvQU1fZVJJQ1c1TkZYUDdOSHo1czBTcWNiRG9jOXlmbThNeGZDUEk3NHcybW1fYmZDd2hkR2lOZUo5RmVjRHdGT2R2amVtazlJa1lSajNTUTRsb1B6ZDlhdEE2WWliMDZ6U3ZLOE5OWjRRbmVBU3JlQzRR?oc=5"
+    },
+    {
       "title": "Euro: Upside hinges on US Dollar weakness - Commerzbank",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
@@ -3017,7 +3063,7 @@
       "currency": "EUR",
       "dir": "BULLISH",
       "impact": "MEDIUM",
-      "publishedAt": "2026-12-18T05:03:36Z",
+      "publishedAt": "2026-12-18T05:00:23Z",
       "currencyImpacts": [
         {
           "code": "EUR",
@@ -3218,6 +3264,29 @@
       "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPNmJqNGtYcXBkMlBKakpnaFpMSTc3NVdFWGVzOGwwbGhxdzZUSDBGNmRqUC14TndXWGVxdFBJVy1pOXBwemcya2dLNG84cnhxV2hmcjc2RVhEQmR6TVVLcFhHdmVoT3pYZWVZVTdad0ZLcHFONTN3amJYbEpySi1iYmNpZm1DNWlm0gGOAUFVX3lxTE1QeXgzNXl3eHV3LUJOVzZCa0VFNlQ3a1pNeVJaWTJWZU8zOHRxTFMwdHpZc2R2RmlPTEs5dzRUWDFsV2JuOTk4NUNXakd3aENOMHA3SnpVaFVBN1o2a21QeFBNSFFlOUhmVW9Cakl4TGtmdGlYSFdLLWlGeDl0alFFQkN5dTduZ1ViV0JudkE?oc=5"
     },
     {
+      "title": "New Zealand Dollar looks to builds on its recovery from multi-year low amid softer USD",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "NZD",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-18T01:49:01Z",
+      "currencyImpacts": [
+        {
+          "code": "NZD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "New Zealand Dollar looks to builds on its recovery from multi-year low amid softer USD. New Zealand Dollar looks to builds on its recovery from multi-year low amid softer USD FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for NZD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "New Zealand Dollar looks to builds on its recovery from multi-year low amid softer USD (FXStreet) — reshapes near-term NZD macro expectations across central banks.",
+        "NZD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "NZD directional bias remains bullish pending confirmation from upcoming prints and volatility."
+      ],
+      "fullArticleText": "New Zealand Dollar looks to builds on its recovery from multi-year low amid softer USD FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPVXl1TEExNzM0MkNHMjJSaHNUX3RpaUY3QkcxM1JGbHJNNHo5WUJ6YkRERTVSaW53ME84dkhyRV9NQ195Q3lDbi1Ya1NVUnphM2dZaFVuY3RTVTBSdHhvS1g2NV9MOEIzcjJYZXlOTkVnUkU4bGpPOFZCd1U0Wk03U2M2cFhwUnBHZ1ZuZ2JKb2drTVJCRkd3aEUtb3JLZVVGM2c4a1FFelFZVDBXWTlkSC1VOXRoOEcwT3dDLUF3UzdPXzRCMXRTVQ?oc=5"
+    },
+    {
       "title": "Euro extends hawkish ECB-inspired recovery from YTD low vs retreating USD",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
@@ -3356,8 +3425,31 @@
       "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQV05rQzZqcjlTQXVYYklZdXNwTlhZZ3FsS0NjVmllNjZYSDloQ09xeXQ0S2J0aFdlM2wydWR2LURvNndpXzU0R29ZQlkxT0R6eDlkV3UzV2hfODBzbUNNT0N3NVZSM05sRnlZb3ZkMV9VLW5YTUtQNDZsdXktNDRKMV9pa2V2MUhkQnNvZmVFbk16elpJTkIyTFc5WTZFZnE5c21TTWU3bXcxZk8wWDZ5V0lMdG1HblZYTEx4bHRlTThpQUV6aHhGM2xIRlo?oc=5"
     },
     {
+      "title": "Kiwi holds its rebound as New Zealand's annual trade deficit widens",
+      "source": "FXStreet",
+      "category": "FISCAL / DEBT",
+      "currency": "NZD",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-17T21:58:39Z",
+      "currencyImpacts": [
+        {
+          "code": "NZD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Kiwi holds its rebound as New Zealand's annual trade deficit widens. Kiwi holds its rebound as New Zealand's annual trade deficit widens FXStreet From an institutional FX perspective, this fiscal / debt update shapes near-term pricing for NZD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Kiwi holds its rebound as New Zealand's annual trade deficit widens (FXStreet) — reshapes near-term NZD macro expectations across fiscal / debt.",
+        "NZD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "NZD directional bias remains bullish pending confirmation from upcoming prints and volatility."
+      ],
+      "fullArticleText": "Kiwi holds its rebound as New Zealand's annual trade deficit widens FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQYjZwdENCX05MdTl6ejEtZWl1ZGM0cXczQ09PNjhaSm9paHgxWDctaG04cE9VRlpMYjNqWVlMWnBSSXg3RXA2bnZBMC1mclUwaU9iOFpiYjl4MWlURzZ2bmFTS014b09Ccl9vUUk5dWNhTWc4c29ReHlob3pla254dEtGQW40NWFacnRjOTYzMTRFSkh6NTEzTWwtU3Z4SG8?oc=5"
+    },
+    {
       "title": "Gold Edges Higher on Dip-Buying After Falling on Dollar Strength",
-      "source": "Bloomberg",
+      "source": "Bloomberg.com",
       "category": "COMMODITIES",
       "currency": "USD",
       "dir": "BEARISH",
@@ -3369,13 +3461,13 @@
           "dir": "BEARISH"
         }
       ],
-      "summaryEn": "Gold Edges Higher on Dip-Buying After Falling on Dollar Strength. Gold Edges Higher on Dip-Buying After Falling on Dollar Strength Bloomberg From an institutional FX perspective, this commodities update shapes near-term pricing for USD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "summaryEn": "Gold Edges Higher on Dip-Buying After Falling on Dollar Strength. Gold Edges Higher on Dip-Buying After Falling on Dollar Strength Bloomberg.com From an institutional FX perspective, this commodities update shapes near-term pricing for USD interest rate differentials, real yields, and relative positioning against G8 peers.",
       "keyTakeaways": [
-        "Gold Edges Higher on Dip-Buying After Falling on Dollar Strength (Bloomberg) — reshapes near-term USD macro expectations across commodities.",
+        "Gold Edges Higher on Dip-Buying After Falling on Dollar Strength (Bloomberg.com) — reshapes near-term USD macro expectations across commodities.",
         "USD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
         "USD directional bias remains bearish pending confirmation from upcoming prints and volatility."
       ],
-      "fullArticleText": "Gold Edges Higher on Dip-Buying After Falling on Dollar Strength Bloomberg",
+      "fullArticleText": "Gold Edges Higher on Dip-Buying After Falling on Dollar Strength Bloomberg.com",
       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPdzZzR0tpS0JSSkk0cmpDR3Qwc0lFS09IWENhS2FNLUxvVzhiRXo2WDhvdU9sRVZQbjNXZ2lTYTlXRnNsenBxWTIxTm5rMFNYcFRVbjA2eFVjdmsxRzdrdDVnb3VUX0ZaMUQ4SGtYQ0lsNThZT3JDeS13bWxOZElSbFIwNnBhRmRJdUowbzkzcV8xS0hod2hiS0NHWmVwdklUMk9IQ21yVy1JR29ZYkZza3JSNUlBUQ?oc=5"
     },
     {
@@ -3540,6 +3632,29 @@
       "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNSVBCZlBFYy14Z0FaZE1JM0U1cl9leDNWS1lacmZUOE10X1ZrNWg4NGR5dkR2cDJZSHYtUkZxTmF2WHFzM2VsVzkzcWg4TmUyejg2aUlyUjB5blF4RDdONm94UHpMaENCRWY5Y1lLVFBoSmwyUnBoSDEyNTQ0dnBCQnhabmdpaVMzUTExMkd4NlVnR216Yllxd2xtNWloeDJsMzZjM3dNRlQzSkdEUjRibVhMSXpfZjhHb0xRd0x4c3ZKendIRktOZXdWV1lQVFFROXNLYlJhcm1YcGs?oc=5"
     },
     {
+      "title": "New Zealand Dollar hits a fresh 17-year record low near 0.5300 after weak GDP",
+      "source": "FXStreet",
+      "category": "GROWTH",
+      "currency": "NZD",
+      "dir": "BEARISH",
+      "impact": "HIGH",
+      "publishedAt": "2026-12-17T16:31:28Z",
+      "currencyImpacts": [
+        {
+          "code": "NZD",
+          "dir": "BEARISH"
+        }
+      ],
+      "summaryEn": "New Zealand Dollar hits a fresh 17-year record low near 0.5300 after weak GDP. New Zealand Dollar hits a fresh 17-year record low near 0.5300 after weak GDP FXStreet From an institutional FX perspective, this growth update shapes near-term pricing for NZD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "New Zealand Dollar hits a fresh 17-year record low near 0.5300 after weak GDP (FXStreet) — reshapes near-term NZD macro expectations across growth.",
+        "NZD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "NZD directional bias remains bearish pending confirmation from upcoming prints and volatility."
+      ],
+      "fullArticleText": "New Zealand Dollar hits a fresh 17-year record low near 0.5300 after weak GDP FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPZV9qZkpQTHFULVBZdVExTjQwRTBrcUdpejRSRlJkdllzUkFtNjZQVTRmNzE0eUxjaktnNXNUbDdEQ3VKbWJpT3lkd05UemhuMzY0TXVZUUdZeGh5MHhsTUJTdDY3OEVUY0NWX193VXhkZmp0VEpKZy1PRkJwdmJBcVlBZVpMTTcteVcwbkN0c1J4RkZiLVBUaUpHMHNjUi15cEJRTEFvNldrRDJSZEJqcDRSR0dDZlFzSFR2OGtlT24?oc=5"
+    },
+    {
       "title": "Japanese Yen outperforms major peers as bond yields surge, BoJ decision looms",
       "source": "FXStreet",
       "category": "BONDS / YIELDS",
@@ -3564,7 +3679,7 @@
     },
     {
       "title": "ECB Officials Weigh Further Tightening on Sticky Inflation",
-      "source": "Bloomberg",
+      "source": "Bloomberg.com",
       "category": "INFLATION",
       "currency": "EUR",
       "dir": "BULLISH",
@@ -3576,13 +3691,13 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "ECB Officials Weigh Further Tightening on Sticky Inflation. ECB Officials Weigh Further Tightening on Sticky Inflation Bloomberg From an institutional FX perspective, this inflation update shapes near-term pricing for EUR interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "summaryEn": "ECB Officials Weigh Further Tightening on Sticky Inflation. ECB Officials Weigh Further Tightening on Sticky Inflation Bloomberg.com From an institutional FX perspective, this inflation update shapes near-term pricing for EUR interest rate differentials, real yields, and relative positioning against G8 peers.",
       "keyTakeaways": [
-        "ECB Officials Weigh Further Tightening on Sticky Inflation (Bloomberg) — reshapes near-term EUR macro expectations across inflation.",
+        "ECB Officials Weigh Further Tightening on Sticky Inflation (Bloomberg.com) — reshapes near-term EUR macro expectations across inflation.",
         "EUR front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
         "EUR directional bias remains bullish pending confirmation from upcoming prints and volatility."
       ],
-      "fullArticleText": "ECB Officials Weigh Further Tightening on Sticky Inflation Bloomberg",
+      "fullArticleText": "ECB Officials Weigh Further Tightening on Sticky Inflation Bloomberg.com",
       "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOVDBzeVk4cDcyRi1PMUhLbWRLU3F1LXVCY2hkaU5kdVA1R2h0dGNoeGM1U2tDVkdzSVNkeU10aGVkNFVkTk9aS3dFX05rNEN1YmFLRVJUeVh2MlpyZFVNLWpHdWlnSTg1eXVVd2tLbzdrY012bHFyZmpZVzlqVlBaZ3ZvMGhuRjdkNWZXV013NkRDQVllQ2pzaXNlWVlsTDh6cjdCLVZYTk9JM2tRWnc?oc=5"
     },
     {
@@ -3630,6 +3745,52 @@
       ],
       "fullArticleText": "Japanese Yen gains against Euro on rising bond yields despite ECB rate hike FXStreet",
       "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPeUtlU3A3MHoxLUhhWlItYzVYZURNTGVhZ2VOalo3enRZSGxoQm5iS3BSZk1UcDg1ZFFtTDl6M3E1UG0yTEZpcDFOS2NEcHpWSlFiR0lQTUJXcGZ0NjhGaHdSZXFsTV9KX0ZOd3cxR3JCZ2RQclV3b2ZCYzhkcUx1dzdYLWZ1S0xtbnRrTjZDWGtobXlwWUxUUlRBSU1sejJkZ1hxRkZoSE9RZG4tZTA1WHlHM3FZOE1QWWc?oc=5"
+    },
+    {
+      "title": "Pound Sterling Price News and Forecast: GBP hits lows near 1.2700",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "NZD",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-17T14:52:21Z",
+      "currencyImpacts": [
+        {
+          "code": "NZD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Pound Sterling Price News and Forecast: GBP hits lows near 1.2700. Pound Sterling Price News and Forecast: GBP hits lows near 1.2700 FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for NZD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Pound Sterling Price News and Forecast: GBP hits lows near 1.2700 (FXStreet) — reshapes near-term NZD macro expectations across central banks.",
+        "NZD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "NZD directional bias remains bullish pending confirmation from upcoming prints and volatility."
+      ],
+      "fullArticleText": "Pound Sterling Price News and Forecast: GBP hits lows near 1.2700 FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPbGQzeHRrMldVbHRKclh3X1ptMnFOY2JaOTIwRlpXR0d1UF81aEwwdm5kT0FxOHhzZHJfRUhkaFJkSE5UaDhrSnlja253RTNZUWtzLXJPVndveU5qT0pxaUswbUVnZEJLN2ZKd29XM0JUQTl3dTVfQXFtVWxpdEdzRXFrei1lNWd6d1FXanE0SjU1aVdhNjRWT3hzb21UUmdQRXozTmZQVjFoQQ?oc=5"
+    },
+    {
+      "title": "China: Further policy support expected in 2027 - ABN AMRO",
+      "source": "FXStreet",
+      "category": "GEOPOLITICS",
+      "currency": "NZD",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-17T14:48:10Z",
+      "currencyImpacts": [
+        {
+          "code": "NZD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "China: Further policy support expected in 2027 - ABN AMRO. China: Further policy support expected in 2027 - ABN AMRO FXStreet From an institutional FX perspective, this geopolitics update shapes near-term pricing for NZD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "China: Further policy support expected in 2027 - ABN AMRO (FXStreet) — reshapes near-term NZD macro expectations across geopolitics.",
+        "NZD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "NZD directional bias remains bullish pending confirmation from upcoming prints and volatility."
+      ],
+      "fullArticleText": "China: Further policy support expected in 2027 - ABN AMRO FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPcTBUbEdDV0RJdEJhUWNYYnoxMk9SWk5rYkQxY29Rb3locHBVUVRvemNoY0dMNmRORmkxTTFOQ3RsRk1tcUdCWWp5RE52MlFfRDFYUU5SSDJxcEdBa1ZhSkoxeUxtci03dzRUWnc5Tk4tRGdSSGh4RHFqQUJyMXlwb001d0hGYXVWQ1RzbUpIYWY2Nl9IS1VGWDhBeEZqZw?oc=5"
     },
     {
       "title": "Lagarde comments at ECB press conference",
@@ -3724,6 +3885,29 @@
       "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQMGtlT3BDd2l3eVJxcWpNeGM4TVpQVWlhVjNpc1hjWDRfQmg2WXJ6Z1hZNXRKMkpPYkFPakVDNXNIOFpkcWpWS3ptRVNWZnQtdmZNdEdjNTZLU3hGTmk5Skd2R2xTTTNJdUZsc3prejBiMTU5NzQyTTdLNFdpcS1NVnF4TURSenB5OHptMHFQTnVnWHJSU0owYkhnZjJZV1I1Nnk4T21ybURzSzdvc1lSdUtMS2E3NU0?oc=5"
     },
     {
+      "title": "ECB: December rate hike may be the last in this cycle - ING",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "NZD",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "2026-12-17T14:15:30Z",
+      "currencyImpacts": [
+        {
+          "code": "NZD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "ECB: December rate hike may be the last in this cycle - ING. ECB: December rate hike may be the last in this cycle - ING FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for NZD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "ECB: December rate hike may be the last in this cycle - ING (FXStreet) — reshapes near-term NZD macro expectations across central banks.",
+        "NZD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "NZD directional bias remains bullish pending confirmation from upcoming prints and volatility."
+      ],
+      "fullArticleText": "ECB: December rate hike may be the last in this cycle - ING FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPTnRIanZpcFpHRUMtc0k1RUx0dVFSSEhZdFY3R3VNdmZqYUpRd3BlQW9xbmw4OVRndUpra3JjYmJ4d2ZQamVRTkRnMXpfNnFIVlNXZklvZTl2a2d6UldUYVM2TTVCaFR5UmlsakZxdjlQVVM4VUxGcWZFOEdWSVlULUpFVXB3dnQ3WWQ5X092WTFUMFktRWN6bU0tZzJnR2FI?oc=5"
+    },
+    {
       "title": "Lagarde speech: Should stick to a measured approach",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
@@ -3793,6 +3977,52 @@
       "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQUHVoNlY4SnRVSHBuaWExc0NveGh3emx5VzNpX0JrRF9oQV9lNzlfSGZHX0hIYWthS1Fyb3A5dDg5WllYaHlYN3RkR0dYUnZpenRhcVlaM1Bwb3d1Vko5VDZJd01DQXl0UERZbjlaaTItZjkxbUxTVUtKaU1oOVJ6Z1YwLTA5SlRuWGJYQzE1OTJlTi1BcWFJdFc0ZDA2SlQzbjVNUUhzWEVSaGptN2tEdE4yUkY3aTdn?oc=5"
     },
     {
+      "title": "Fed's Goolsbee: AI-related price pressure overheating must be watched",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "NZD",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-17T13:50:52Z",
+      "currencyImpacts": [
+        {
+          "code": "NZD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Fed's Goolsbee: AI-related price pressure overheating must be watched. Fed's Goolsbee: AI-related price pressure overheating must be watched FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for NZD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Fed's Goolsbee: AI-related price pressure overheating must be watched (FXStreet) — reshapes near-term NZD macro expectations across central banks.",
+        "NZD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "NZD directional bias remains bullish pending confirmation from upcoming prints and volatility."
+      ],
+      "fullArticleText": "Fed's Goolsbee: AI-related price pressure overheating must be watched FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPMnUzSTh3dmRPSUZvWWlLX3E5QmpwTVVyZkpja2N3M3lCTjZjTS1BX1MtcTdVRmJsS3FFOC10ZW9rMnpaQ1BUT2s2Ymd6aUNGeVp4cDJSR25saWltcFBpOWlyMGwyNjR3VEhqTmxqNy1lbXg2M2RTQ1ZORnpZS290RmNZam5HUUxLT044VzhBVzhsbG5obU5RcmtJRlRTTE5VRUwtUTg1TDFrMzktaDFj?oc=5"
+    },
+    {
+      "title": "Bank of England: Final rate hike expected in February - ING",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "NZD",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "2026-12-17T13:48:26Z",
+      "currencyImpacts": [
+        {
+          "code": "NZD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Bank of England: Final rate hike expected in February - ING. Bank of England: Final rate hike expected in February - ING FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for NZD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Bank of England: Final rate hike expected in February - ING (FXStreet) — reshapes near-term NZD macro expectations across central banks.",
+        "NZD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "NZD directional bias remains bullish pending confirmation from upcoming prints and volatility."
+      ],
+      "fullArticleText": "Bank of England: Final rate hike expected in February - ING FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOQ3QxOGwyYjVRdnRmVFZUN3NvSEZ6dTJHY1FUTTVXN21la01IQVRHZFZNai1JVGIzNGNaNENsZkZGRmdOR01Yc1g4WVhnd0p2dFhFaUlJNU12QjNVa2ItNTFadjZpR1BLWGZZbHA2NmVITlJJMUJZQ0t6RDlmX2Q1Sk84alA1czlBZkZIME1RSDFTY1BkMzZLNmo2VFhSWkFX?oc=5"
+    },
+    {
       "title": "VIEW ECB raises rates for third time this year",
       "source": "Reuters",
       "category": "CENTRAL BANKS",
@@ -3814,6 +4044,29 @@
       ],
       "fullArticleText": "VIEW ECB raises rates for third time this year Reuters",
       "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPSXdHQnlIRFlHUzRUdmpkeWpSWUpBaW5LX21ZTzZ6NDk0amVKMXdBVXAteE1rMWk3STBsaXFFYVN4QU9MemZmdGhzaTVoRldNT2Y0aGZ0QVgwMXVfNWlIRVpoOE10aDRaOHIwLVdIRHQ4bUtYNmtvaWZ2NTQybVZybUhCTWVaalRLeHBJN1VQVzBaXzlYdFQzNw?oc=5"
+    },
+    {
+      "title": "United States weekly Initial Jobless Claims decline to 181K vs. 194K expected",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "NZD",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-17T13:33:37Z",
+      "currencyImpacts": [
+        {
+          "code": "NZD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "United States weekly Initial Jobless Claims decline to 181K vs. 194K expected. United States weekly Initial Jobless Claims decline to 181K vs. 194K expected FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for NZD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "United States weekly Initial Jobless Claims decline to 181K vs. 194K expected (FXStreet) — reshapes near-term NZD macro expectations across central banks.",
+        "NZD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "NZD directional bias remains bullish pending confirmation from upcoming prints and volatility."
+      ],
+      "fullArticleText": "United States weekly Initial Jobless Claims decline to 181K vs. 194K expected FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOWHBIZzE5T0FPal8xYjY0N2pBNW5zZEU5S2ZuZS02VjU3UTFIY2lLWHpFMFR2WUNrMzdQOVNldjV5UUZxRGxpemlfckg1b3JVWGRaSnd4eW9TNXlUZ2g2dmQyRDdjLUU1ckpuTm1IY0dtUzk0eHlBeTNlTFYtS3F4NjlZcXpEUkp5WjBGeF8yMzNRZGJLQ3ZNVV9aNDBRTm14UnlIU2lnUUl4NkdKUk4tRG9WeUppUjVyRy1F?oc=5"
     },
     {
       "title": "ECB raises key inflation projection",
@@ -4184,6 +4437,29 @@
       "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQclh1QUxHaDExaDRpVFBYM1hadUc1ZTlIdExMeHBxUVB1anpfQ0VWblBLRGRLRUpyeXBkckZaVk5kWmhJM1ZmTTZfMzJ3SGNWZDl5TVh1X25NZzZKd0FhXzY1bUpVWHc5bWlQaENtc3VvX3hSaUZLX0Jnc3J6MWZMdzFrVk1iVlp4Q0d0dmhoZU9PQkhvaXlSZ1JnRWg3d1ZuajlfemJPWFZJNUYwNFJGaWdJUjU2RVN2aTdraXpaXzV2VGxEeUl0b2Vvb1B3SVlRemVPVFZ3?oc=5"
     },
     {
+      "title": "Japanese Yen returns below 162.00 as markets brace for another BoJ rate hike",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "NZD",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "2026-12-17T10:28:43Z",
+      "currencyImpacts": [
+        {
+          "code": "NZD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Japanese Yen returns below 162.00 as markets brace for another BoJ rate hike. Japanese Yen returns below 162.00 as markets brace for another BoJ rate hike FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for NZD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Japanese Yen returns below 162.00 as markets brace for another BoJ rate hike (FXStreet) — reshapes near-term NZD macro expectations across central banks.",
+        "NZD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "NZD directional bias remains bullish pending confirmation from upcoming prints and volatility."
+      ],
+      "fullArticleText": "Japanese Yen returns below 162.00 as markets brace for another BoJ rate hike FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQMFh5ajJBb1JSTkQyYXVMZkJncXlkeTJwcGNyRWZOeVItWXdVLUNLQWJNYmFBUnJYeVI1d1FidjZMc0xfTm9sVUZmRFhfTWlfdWcyZDR2d0ZTNWtvUFNVVE8wQnUxOTNoazV0Wk1pWFZtaUxfX1Etemd4YlozVXpWRTV0TWpqWTVaaWZlWlJNNEg5VlRmUGRNNmdtWVhqSFpTZkZIU0ZfNmNRbmdiSW5ORDZTQ2dnNUtJYlE?oc=5"
+    },
+    {
       "title": "Indian rupee edges down, volatility expectations dampen",
       "source": "Reuters",
       "category": "CENTRAL BANKS",
@@ -4228,6 +4504,52 @@
       ],
       "fullArticleText": "Treasury yields edge higher Friday as traders consider equities rebound, consumer sentiment data CNBC",
       "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1CQkVVbVo3ODgzYjhOd2JwcGRjaVJqTzVhU3ZKZkJYY3NJYVFYTmptYjZTdks4UUI5TWVsN1VQbm1OSGFRRlViRzYyUEhXTUhMNzluNXpISE54bHMyWmg0eDJuLW94MktrVHR6TmF1QdIBdEFVX3lxTE1OZFlZMVpNYTFkeFBBZExhZVo4MTlaMFlVcWRMSEdlOVFJMGdDS0JqdVZGTzdVNWJrUHJadTdKRVpiQm5ycXYzSzlmUHZQUE5uWEFOOUt1OGxYSGdkc0VfWGR3Zmc5eVRNb0xiTXduWTIzNklo?oc=5"
+    },
+    {
+      "title": "Czech Koruna: Limited scope for rebound against Euro - Commerzbank",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "NZD",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-17T09:58:34Z",
+      "currencyImpacts": [
+        {
+          "code": "NZD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Czech Koruna: Limited scope for rebound against Euro - Commerzbank. Czech Koruna: Limited scope for rebound against Euro - Commerzbank FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for NZD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Czech Koruna: Limited scope for rebound against Euro - Commerzbank (FXStreet) — reshapes near-term NZD macro expectations across central banks.",
+        "NZD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "NZD directional bias remains bullish pending confirmation from upcoming prints and volatility."
+      ],
+      "fullArticleText": "Czech Koruna: Limited scope for rebound against Euro - Commerzbank FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOTjI3SnJTYVhVRjgxTWlmWklhcjI4cE9zY2ZubkFuM0FZUk1adk54MUpVU2NaQ2ZBLUowY1pCSlY4dk5IV2dId1RFdVBEWGRFVTJ3R19vd2R5QUtvQlBPcmwwcGVVd0U1OGlRdkNlSnFjU1d3VDJIZ2JPVjRCY210RGZuRFozM212bm96U3hLODk0cjZ5bTRwenk0QldybU0zNFk5ZzV6cFZYUQ?oc=5"
+    },
+    {
+      "title": "New Zealand Dollar: OCR expected to remain at 3.00% - UOB",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "NZD",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-17T09:43:46Z",
+      "currencyImpacts": [
+        {
+          "code": "NZD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "New Zealand Dollar: OCR expected to remain at 3.00% - UOB. New Zealand Dollar: OCR expected to remain at 3.00% - UOB FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for NZD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "New Zealand Dollar: OCR expected to remain at 3.00% - UOB (FXStreet) — reshapes near-term NZD macro expectations across central banks.",
+        "NZD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "NZD directional bias remains bullish pending confirmation from upcoming prints and volatility."
+      ],
+      "fullArticleText": "New Zealand Dollar: OCR expected to remain at 3.00% - UOB FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPVVF6V24xc3BxWGstTVR6NVFCZS1EOEx2RTAtVkJDNzQ1VDVOM3M1X0h5SUpheWQ0cl83WmtjQjdfMER6YXZTTEcyMXVKREc4dXdId1IxSUNnbDR1UmdYY1h4NWxJaEtqNndxYVdMQVF2U2U5eU0xMHpwZUpfajNxUnJadjlybTJXNThYMXBJMFYzYlRHenB0djM0aw?oc=5"
     },
     {
       "title": "ECB set to lift rates to 2.75% in third hike as Euro weakens",
@@ -4299,6 +4621,29 @@
       "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPM3Q2bzVJa1JRclVINlhyTzlmcGh5RDZKVjNFNHR5c0JqZkhWcVltUDFNMUE1c3lsd0pPZldpUGNCSkhteGMwUWRfZnFPeVE2TnNjX3VmbGEzSjBGcHpVOUZVbkNrZUhKeTZYQUxEYnlMRzF0SHVyZ1Q5QlUyRk5mZERqMldSU3h4dm5QUmI5b3JSNC1XRm5HWlRBVjNZby1BX1Bv?oc=5"
     },
     {
+      "title": "Euro holds ground against Canadian Dollar following German IFO data, ECB decision eyed",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "NZD",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "2026-12-17T09:19:11Z",
+      "currencyImpacts": [
+        {
+          "code": "NZD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Euro holds ground against Canadian Dollar following German IFO data, ECB decision eyed. Euro holds ground against Canadian Dollar following German IFO data, ECB decision eyed FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for NZD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Euro holds ground against Canadian Dollar following German IFO data, ECB decision eyed (FXStreet) — reshapes near-term NZD macro expectations across central banks.",
+        "NZD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "NZD directional bias remains bullish pending confirmation from upcoming prints and volatility."
+      ],
+      "fullArticleText": "Euro holds ground against Canadian Dollar following German IFO data, ECB decision eyed FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPMFowcS1CVHRFZ01KQ1RrV3FQRXNWUE5haWIwa3g0dFJ1TlNRUmZuaVl1T25QVGRnNzB3dWxFVjFBUWNteXJjNEk0NmJZRy1VLUxQOTl0bjJkc252UGhSNFJHWFpGN29yWHpmWkJnZGlVQ2xZVGlkd1dJYVAtMzBQRXRQaEFrdnZrRXNqMDlXWGEyeU5Na3JLcE5ZbkFFdTN4ekQ2U1dZSjBMSFJyLXhycXJWOF95aGJLcFZNaEtUaXljYllZZkFn?oc=5"
+    },
+    {
       "title": "Gold sticks to modest gains on softer USD; remains below $3,700 amid Fed hike bets",
       "source": "FXStreet",
       "category": "COMMODITIES",
@@ -4320,6 +4665,29 @@
       ],
       "fullArticleText": "Gold sticks to modest gains on softer USD; remains below $3,700 amid Fed hike bets FXStreet",
       "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOb2pzaThzSXlpWGt2WXBtMXNXeXpHYTF6NmJ2SjM0M2c1RWRMM0M5akV1ZlFVR3V4bF8xdm5XZWNnWjZlRXlDZ09jMWZOdjR0SEhrQlZyQnNLZUV4YXhxTlg1eVFBMmhrRW9veS1BM1Yzay1GYk9WelRsQm5FYVBDYXpRSkROci1kMnFaeEMwWk4xeWx1RWg5MXkxRkVRT1dDU0tXeHVZeDhoUkh3QWI0Q3QzNlNUdFJRTU5PZU9WTFY3NWc?oc=5"
+    },
+    {
+      "title": "US Dollar Index Price Forecast: Slips to near106.50 after hitting 21-month highs",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "NZD",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-17T08:13:06Z",
+      "currencyImpacts": [
+        {
+          "code": "NZD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "US Dollar Index Price Forecast: Slips to near106.50 after hitting 21-month highs. US Dollar Index Price Forecast: Slips to near106.50 after hitting 21-month highs FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for NZD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "US Dollar Index Price Forecast: Slips to near106.50 after hitting 21-month highs (FXStreet) — reshapes near-term NZD macro expectations across central banks.",
+        "NZD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "NZD directional bias remains bullish pending confirmation from upcoming prints and volatility."
+      ],
+      "fullArticleText": "US Dollar Index Price Forecast: Slips to near106.50 after hitting 21-month highs FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNOWhobDdiak43cWZOWVZ4U2xWaUtXM21jQjBrLWtDdDU4TUpGdmdhTEUtLW5pMFlScW5XWVJMQW0weTdBY3pGdkM4UnRLbHVoSVMtS1RyVTExTzZMcTNZMjBTQTI1cGtlbG4yMmhNYjJqQTdpb1VVeTZkOENqR0JuRllHWVdYcWlwa09acTA0UjlBNU1vWUh2QkwzUVpFTmJOeThCdzZHclhFSC01eVBxYVI4Vmc2RjlSZmJ4d3RR?oc=5"
     },
     {
       "title": "Gold: Rebounds remain fragile amid Fed tightening expectations - OCBC",
@@ -4437,27 +4805,50 @@
       "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPa2d5TVpsWmpoMXhGR0lQcWlyb3pwLWxRUXRVdnNyaUxaUjE2VlJ0WUFpYVVVNUlLYml6cHVsTFV2OE9LbkdiVW9LSEZGS1hMUDk2VHl0aXh0Y0g1NVE2czJWM2xQZTlSMjdyWW1QMHprLWJaaDJrMThHSWlMMlNreE44SFhJcGZISDA5YmhiWEtXWm01RHZDUl9yQWF3WEVuQWs4c3daLTlhZlpVN01uOERKQ2dtUFB5VWhYcE44R1hiRV9xQkE?oc=5"
     },
     {
-      "title": "Euro: Limited impact expected from ECB hike - Commerzbank",
+      "title": "The global AI IPO race continues, Micron earnings due post NY close",
       "source": "FXStreet",
-      "category": "CENTRAL BANKS",
-      "currency": "EUR",
+      "category": "LABOR",
+      "currency": "NZD",
       "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "2026-12-17T06:45:13Z",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-17T07:07:25Z",
       "currencyImpacts": [
         {
-          "code": "EUR",
+          "code": "NZD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Euro: Limited impact expected from ECB hike - Commerzbank. Euro: Limited impact expected from ECB hike - Commerzbank FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for EUR interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "summaryEn": "The global AI IPO race continues, Micron earnings due post NY close. The global AI IPO race continues, Micron earnings due post NY close FXStreet From an institutional FX perspective, this labor update shapes near-term pricing for NZD interest rate differentials, real yields, and relative positioning against G8 peers.",
       "keyTakeaways": [
-        "Euro: Limited impact expected from ECB hike - Commerzbank (FXStreet) — reshapes near-term EUR macro expectations across central banks.",
-        "EUR front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
-        "EUR directional bias remains bullish pending confirmation from upcoming prints and volatility."
+        "The global AI IPO race continues, Micron earnings due post NY close (FXStreet) — reshapes near-term NZD macro expectations across labor.",
+        "NZD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "NZD directional bias remains bullish pending confirmation from upcoming prints and volatility."
       ],
-      "fullArticleText": "Euro: Limited impact expected from ECB hike - Commerzbank FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPQV8wbmllelNBRmNwemdtblRxWEJ4YWJzX1BNSDctbm1DeW5mVTQ4R0Vqb0tVeEtZZDFXTzJoNVYyQW9uelJtckEzVzdoRXBJdzItRzdGTlFmbGtzMzdmbk9wdUFKQklDZHVhWko1THF2Rk5nOTJsT2pueTM0YWFHbUtFOEpzMHlydWtwOTI5d3BlREV4dDBia2p2Sl9EUQ?oc=5"
+      "fullArticleText": "The global AI IPO race continues, Micron earnings due post NY close FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQaHFpYi1wdk05QzFzcFBvZ21EZ1JpNzlFcGZtMjl2ZWhsR3UybkhCaUtQaTVNRTJ5bHEzU25sb2ZPVU9QNm5RbXBGWHBIbnluSThWdjIzTG9DaE1JQm1RUWIweWN2b1lLZ0RWQzRxUm1oXy1xVENER0lOSWdMQzlxcEg4NzBPaDVDMGkweWZaM1RKcUlwMk05NklLYmZXU3FJa25ybXhpeThxRWM3SElPSTRGTQ?oc=5"
+    },
+    {
+      "title": "NZD/USD Price Forecast: Monthly timeframe shows next support is far lower below 0.5000",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "NZD",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-17T06:16:20Z",
+      "currencyImpacts": [
+        {
+          "code": "NZD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "NZD/USD Price Forecast: Monthly timeframe shows next support is far lower below 0.5000. NZD/USD Price Forecast: Monthly timeframe shows next support is far lower below 0.5000 FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for NZD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "NZD/USD Price Forecast: Monthly timeframe shows next support is far lower below 0.5000 (FXStreet) — reshapes near-term NZD macro expectations across central banks.",
+        "NZD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "NZD directional bias remains bullish pending confirmation from upcoming prints and volatility."
+      ],
+      "fullArticleText": "NZD/USD Price Forecast: Monthly timeframe shows next support is far lower below 0.5000 FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNRzV1TTl6OFk1WEZScjMwZUE4T1FNaVdUN1M4OW1oZ2dKcVR2NFRXWjJLMFItY1hpbTNUQnhMVzI1dnhyWDFwRkhtZER1Z19jczN6eUNnaU5zamRjMl9lTGdkRE5HdTM3ZElyaUlKbmR3eWFOVGNaZWl5aWFpY3hCSmVRbkQwSm81NkprdFc2N1huRkFwQy14eHY4Q0w5SWhPOUNTd2VqNWs5U0Q5N3V1VTVPRHFfa0JhZFlZc2wxa2lpSzBWWmc?oc=5"
     },
     {
       "title": "Morning Bid: Four central banks, three growth scares, but few nervous doves",
@@ -4897,6 +5288,52 @@
       "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPN1RsbElJMFFvZHVuTGlncm9uUXM5dUxPYk5FYVZjcVFwd2swMnRZbnJQeFhRZi1Qazc1ajRMNFNpLV96UDFUd2VST0NMMC1yaFVUSzJveXVjWmRNLTFtVXlzaUcyeGFoRVZ6Q1p3RkN0MHhJeWlOR3F4MVhheHNsTkFVU1dFY3RzRjAxTC1sbEVYSHZKQmQ4TXE5OGx2djh0ODRkYllablpXc2lYR0tGLQ?oc=5"
     },
     {
+      "title": "Australian Dollar moves away from June 2025 lows after jobs data; lacks follow-through",
+      "source": "FXStreet",
+      "category": "LABOR",
+      "currency": "NZD",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-17T01:04:31Z",
+      "currencyImpacts": [
+        {
+          "code": "NZD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Australian Dollar moves away from June 2025 lows after jobs data; lacks follow-through. Australian Dollar moves away from June 2025 lows after jobs data; lacks follow-through FXStreet From an institutional FX perspective, this labor update shapes near-term pricing for NZD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Australian Dollar moves away from June 2025 lows after jobs data; lacks follow-through (FXStreet) — reshapes near-term NZD macro expectations across labor.",
+        "NZD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "NZD directional bias remains bullish pending confirmation from upcoming prints and volatility."
+      ],
+      "fullArticleText": "Australian Dollar moves away from June 2025 lows after jobs data; lacks follow-through FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPdjItNGptSkJmWmtMOGJmLXR2bFNER3FsTkFNeVcyMm1fZWRhV3pYZHBsR0pDVG9MS3plc05PeTJDcFVHNHFzcFlXMnNTSG1pWjN3RGNTR0JnTk1kVm56UEJBdjhtVlRZd3ZoYTAxWEtSeWtOVlpZbnF4RnpzWlktcXo2Y253QmVJcGd3REdKQXk4ZlZYZU56THlWNFBmRmxVaWNXOU5fSUVQdElVSzJ3R2l2MG5xU05lWkZQbUIxV3RrQi13NUc0?oc=5"
+    },
+    {
+      "title": "New Zealand Dollar falls to 17-year low near 0.5300 after weaker GDP data",
+      "source": "FXStreet",
+      "category": "GROWTH",
+      "currency": "NZD",
+      "dir": "BEARISH",
+      "impact": "HIGH",
+      "publishedAt": "2026-12-16T23:50:17Z",
+      "currencyImpacts": [
+        {
+          "code": "NZD",
+          "dir": "BEARISH"
+        }
+      ],
+      "summaryEn": "New Zealand Dollar falls to 17-year low near 0.5300 after weaker GDP data. New Zealand Dollar falls to 17-year low near 0.5300 after weaker GDP data FXStreet From an institutional FX perspective, this growth update shapes near-term pricing for NZD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "New Zealand Dollar falls to 17-year low near 0.5300 after weaker GDP data (FXStreet) — reshapes near-term NZD macro expectations across growth.",
+        "NZD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "NZD directional bias remains bearish pending confirmation from upcoming prints and volatility."
+      ],
+      "fullArticleText": "New Zealand Dollar falls to 17-year low near 0.5300 after weaker GDP data FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNYUV1dEl1NW9vLVloOFMyZVU5NHpXVFpvYUU1a3RYVEJ3ZHRhNExrd0tqVVdWdGFlQ0Z2bTBBRGxpRzNPOUJQT28wUDdaVF9KeFhsYWNrUXlTZTRtLUxLRDRucjZxbTVmMXVQN1M1dGUzLV9aeUc0NGM3TVNLNDJFODJ3eDhoOEs1ZjdzSUI2RWNzdDJlOXdRYUozYUV6d2s4QmtweUF1QUZsYUI5dzVsZm1DOHQ3QQ?oc=5"
+    },
+    {
       "title": "Gold tumbles to near $3,650 as hawkish Fed bets pressure bullion",
       "source": "FXStreet",
       "category": "COMMODITIES",
@@ -5035,6 +5472,29 @@
       "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPVVpyMXpSNHlJbndISTJyRzRidWNzRm40amtaZjNuQUpLcFdsWGtveWJfcFZCa1pCaGN2T1d4SW9iNEhsUzRVeTNSb0Z3eVhPUzlDemFfZDBHWjV5VmlSM29PNmhZNHAwVS1wYmcyeXFvTHE5TEdCbnBlWlp1VWlXVGRRTjNCMEN2bUdGVEt2eXBjT0F6c25CRUJIc04wdEVCaFRCWg?oc=5"
     },
     {
+      "title": "New Zealand GDP growth misses forecast at 0.3%",
+      "source": "FXStreet",
+      "category": "GROWTH",
+      "currency": "NZD",
+      "dir": "BEARISH",
+      "impact": "HIGH",
+      "publishedAt": "2026-12-16T21:57:51Z",
+      "currencyImpacts": [
+        {
+          "code": "NZD",
+          "dir": "BEARISH"
+        }
+      ],
+      "summaryEn": "New Zealand GDP growth misses forecast at 0.3%. New Zealand GDP growth misses forecast at 0.3% FXStreet From an institutional FX perspective, this growth update shapes near-term pricing for NZD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "New Zealand GDP growth misses forecast at 0.3% (FXStreet) — reshapes near-term NZD macro expectations across growth.",
+        "NZD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "NZD directional bias remains bearish pending confirmation from upcoming prints and volatility."
+      ],
+      "fullArticleText": "New Zealand GDP growth misses forecast at 0.3% FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQVTEwd1E4VElOaE5hZDRmOHJ4Tzd6eVlESXNOMHRYcmRJTUdWQnNXd1d5ZlNEMjNUQkxaeFlraXp2RFc4ZzZ6aEFlYnozMHlZemhHZnh1Tld0c0NsVmFhUHdpc2lXR3VKeUEyWGVlQ3dRdnNsOXlkMW1FWVdiXzdCbnZZX0lPZVVJbGwtNm1YSkM?oc=5"
+    },
+    {
       "title": "Gold Steadies as Traders Weigh Lower Oil and Sticky US Inflation",
       "source": "Bloomberg",
       "category": "COMMODITIES",
@@ -5082,7 +5542,7 @@
     },
     {
       "title": "US Treasuries Slip on Data as Yield Curve Extends Steepening",
-      "source": "Bloomberg",
+      "source": "Bloomberg.com",
       "category": "BONDS / YIELDS",
       "currency": "USD",
       "dir": "BULLISH",
@@ -5094,18 +5554,18 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "US Treasuries Slip on Data as Yield Curve Extends Steepening. US Treasuries Slip on Data as Yield Curve Extends Steepening Bloomberg From an institutional FX perspective, this bonds / yields update shapes near-term pricing for USD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "summaryEn": "US Treasuries Slip on Data as Yield Curve Extends Steepening. US Treasuries Slip on Data as Yield Curve Extends Steepening Bloomberg.com From an institutional FX perspective, this bonds / yields update shapes near-term pricing for USD interest rate differentials, real yields, and relative positioning against G8 peers.",
       "keyTakeaways": [
-        "US Treasuries Slip on Data as Yield Curve Extends Steepening (Bloomberg) — reshapes near-term USD macro expectations across bonds / yields.",
+        "US Treasuries Slip on Data as Yield Curve Extends Steepening (Bloomberg.com) — reshapes near-term USD macro expectations across bonds / yields.",
         "USD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
         "USD directional bias remains bullish pending confirmation from upcoming prints and volatility."
       ],
-      "fullArticleText": "US Treasuries Slip on Data as Yield Curve Extends Steepening Bloomberg",
+      "fullArticleText": "US Treasuries Slip on Data as Yield Curve Extends Steepening Bloomberg.com",
       "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPNjh0U08tTkFzdmI0V2tTV3ZPZXhfTDh1NkJJbEVkcEhMTFZkbjVTSkFuR3lEb180d2ZfSEhBLW4wWmpLTndRZmtubC1JYy1FNUh3QmpXN09OOHJ5T1VJVjR1eHVJTklibFZFaFQ2eTc2R0VKeFpxME5ha1hMd081M05hQXBpOUhnLWlRZFJBSGZjRmpKQjNFX2JPR0lWZ2E0ZkZrRERUQ1RLMndZOFJ1VQ?oc=5"
     },
     {
       "title": "Hedge Funds Bet on Deeper Slide in Aussie From 18-Month Low",
-      "source": "Bloomberg",
+      "source": "Bloomberg.com",
       "category": "CENTRAL BANKS",
       "currency": "AUD",
       "dir": "BULLISH",
@@ -5117,13 +5577,13 @@
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Hedge Funds Bet on Deeper Slide in Aussie From 18-Month Low. Hedge Funds Bet on Deeper Slide in Aussie From 18-Month Low Bloomberg From an institutional FX perspective, this central banks update shapes near-term pricing for AUD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "summaryEn": "Hedge Funds Bet on Deeper Slide in Aussie From 18-Month Low. Hedge Funds Bet on Deeper Slide in Aussie From 18-Month Low Bloomberg.com From an institutional FX perspective, this central banks update shapes near-term pricing for AUD interest rate differentials, real yields, and relative positioning against G8 peers.",
       "keyTakeaways": [
-        "Hedge Funds Bet on Deeper Slide in Aussie From 18-Month Low (Bloomberg) — reshapes near-term AUD macro expectations across central banks.",
+        "Hedge Funds Bet on Deeper Slide in Aussie From 18-Month Low (Bloomberg.com) — reshapes near-term AUD macro expectations across central banks.",
         "AUD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
         "AUD directional bias remains bullish pending confirmation from upcoming prints and volatility."
       ],
-      "fullArticleText": "Hedge Funds Bet on Deeper Slide in Aussie From 18-Month Low Bloomberg",
+      "fullArticleText": "Hedge Funds Bet on Deeper Slide in Aussie From 18-Month Low Bloomberg.com",
       "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOUXRGcDF2azFBLUpUVl9mSXZOSDZReGhGdHlscWJTWXo0N0dUdnNfWndNcHZ4UHFDZUk4aHA3c25zalJzWTBXTkg0ZU8taDNGb3ktTHBXVmZrLW92MmZDaFZRTllCN1BhSHVUOGEtOVcxR294aWNRUDh3SnlZc2xjZFktTzZlRTJwQ29sLW5xbENxWl9LVERiSTRHZHpUcGFGNkIzbXJqS0dzWmFaUGlz?oc=5"
     },
     {
@@ -5447,6 +5907,29 @@
       ],
       "fullArticleText": "British Pound: BoE rate repricing risks weigh on outlook - BBH FXStreet",
       "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNaG5RZVc4WWhzY1BPcmFoTWVlVXRla2NPNlRLbk5rb1d5TEEwQjcxOFNCSjdEckxOUC11N2Z5dGxIcDRMTGVLQzZUd0N2S1g5aDVmVzFwSU1ZX2EzVmd4djdsdnN6QU1aQU9nVU01ZzlWS2JvbGxWQUhJZF9WcjlTRmJjSXAtb3BpVHRsVi1iZkhVb1NuMzlKRkh5eWR6OXlLdU9zaw?oc=5"
+    },
+    {
+      "title": "Australian Dollar slides to 18-month low ahead of employment data",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "NZD",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-16T15:55:15Z",
+      "currencyImpacts": [
+        {
+          "code": "NZD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Australian Dollar slides to 18-month low ahead of employment data. Australian Dollar slides to 18-month low ahead of employment data FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for NZD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Australian Dollar slides to 18-month low ahead of employment data (FXStreet) — reshapes near-term NZD macro expectations across central banks.",
+        "NZD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "NZD directional bias remains bullish pending confirmation from upcoming prints and volatility."
+      ],
+      "fullArticleText": "Australian Dollar slides to 18-month low ahead of employment data FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQZjI2MjgzdkViZHdQbTU0MWtRdDNOSjFNZUNyNDBONjN3VDBzLXRhaU1TSHhEdkJmdE55SVN3OFVLUmZvUWVpUnRRaFdHU1NTR2NHWkplZHVMc0RKV0FNZnQ3TTN1RXZycy15djVvSG80d0h1UkxIS1pveG9Ic1F2NHZ3YUM2Y0MydG9qNllxdWpxMmx0RWFUWk9qQXdZQWVfNmxrckRkSlhldkpv?oc=5"
     },
     {
       "title": "Chile Central Bank Raises Rates, Then Forecasts GDP Contraction",
@@ -5817,6 +6300,52 @@
       "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOQTg4OXktemZGMGk1U0wwWm9SN2hWVjhGTzZTZHl4UGFYYTd5TlktUWlmbEtUVC1EV3FxUk04UDlJOTNtOUZwOW9sY0syeHljeEgyd1JvUlIxeFkxNWUtUzhULW5tZ01IWjFXN0hJMUJpckVNaEN3aHZnYVVrSGJmbF9WWWpqemJSRi1WNW9MVko5NkM4OG85YWpKYlJRVlp1dUE?oc=5"
     },
     {
+      "title": "British Pound lags Euro as weak UK economic data fuels BoE policy uncertainty",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "NZD",
+      "dir": "BEARISH",
+      "impact": "HIGH",
+      "publishedAt": "2026-12-16T12:16:30Z",
+      "currencyImpacts": [
+        {
+          "code": "NZD",
+          "dir": "BEARISH"
+        }
+      ],
+      "summaryEn": "British Pound lags Euro as weak UK economic data fuels BoE policy uncertainty. British Pound lags Euro as weak UK economic data fuels BoE policy uncertainty FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for NZD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "British Pound lags Euro as weak UK economic data fuels BoE policy uncertainty (FXStreet) — reshapes near-term NZD macro expectations across central banks.",
+        "NZD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "NZD directional bias remains bearish pending confirmation from upcoming prints and volatility."
+      ],
+      "fullArticleText": "British Pound lags Euro as weak UK economic data fuels BoE policy uncertainty FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQZ3A0RTJ4dWpGMGNOQ2RCeHRua21rQ25oaU5uQU5CM0ducDJvZnlucERpMk5uOVRSZlRVNEVMNmpWRFFyUVRrU0dPLTlCa1h2eEZYQ1RaZDRCMGswelNCV2I2MzFaR2FZdlVOeWlYLWhKbjMtY2VRM3pSR0hXY3E4QzdzajIxMDVTUlEtYlBkdEhnUFF0TG1SMlA4S0pEZFVXT3hNbzdueXVldGZ1Y2VLMjdEdWt3OHo4RThmXw?oc=5"
+    },
+    {
+      "title": "European Central Bank: Hike risks contrast with late-2027 cut bets - Nordea",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "NZD",
+      "dir": "BEARISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-16T12:10:01Z",
+      "currencyImpacts": [
+        {
+          "code": "NZD",
+          "dir": "BEARISH"
+        }
+      ],
+      "summaryEn": "European Central Bank: Hike risks contrast with late-2027 cut bets - Nordea. European Central Bank: Hike risks contrast with late-2027 cut bets - Nordea FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for NZD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "European Central Bank: Hike risks contrast with late-2027 cut bets - Nordea (FXStreet) — reshapes near-term NZD macro expectations across central banks.",
+        "NZD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "NZD directional bias remains bearish pending confirmation from upcoming prints and volatility."
+      ],
+      "fullArticleText": "European Central Bank: Hike risks contrast with late-2027 cut bets - Nordea FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQNmJRVERDUjBsV1E5NEw4UmFmZVN6YnJuTWRULTFLcUVsbXgxLV9uanVZeHFpc2NmUXFYdmVLYUszMUUydWkwZG4tZF9XUnA3MXcyVW9iU3pZd0FFN1hvSFU5UGNURUpsUlNlN1dWaUhHVUNwU25ReE8tV1JsNE16ZHZBYVIyM2haTTI3MExhNWE3Z2xVRGJYb0YwbWdBMXByVmVkYXl3S1F4dV93aDFra3JmM3g1UQ?oc=5"
+    },
+    {
       "title": "Washington Signals Embrace of a Strong Dollar, Now Fueled by AI",
       "source": "Bloomberg",
       "category": "CENTRAL BANKS",
@@ -6047,6 +6576,29 @@
       "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxObWJZSE1KUmZuVF9nclFsaDZkZHFESThiVjg5VXBseHIyVmVSTlFUd1ZSRHZ1V0RZaTYzRzFyYldxMEJiX1NjZE9RRXk3SFY3YmE4MUwtSGZfdVk5TmYxaG1qQ0VFNEJ4Y3FjMDlNNnRGNExFT1pFQWRqYkR1dGJZVVBMUl9ja3NyOVBvTy1IYVUzdVlFLVd0aA?oc=5"
     },
     {
+      "title": "Pound tests fresh 20-month lows after soft business activity data",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "NZD",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-16T10:59:59Z",
+      "currencyImpacts": [
+        {
+          "code": "NZD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Pound tests fresh 20-month lows after soft business activity data. Pound tests fresh 20-month lows after soft business activity data FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for NZD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Pound tests fresh 20-month lows after soft business activity data (FXStreet) — reshapes near-term NZD macro expectations across central banks.",
+        "NZD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "NZD directional bias remains bullish pending confirmation from upcoming prints and volatility."
+      ],
+      "fullArticleText": "Pound tests fresh 20-month lows after soft business activity data FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPY2x1VnRnQUQwalFzaGR6UnVPMjhsODlRcGJ2dmFDNmhSblpNbFlDWTg0ZlRvcXRyVjBCdkhOcFpPUk9Ya2xvZmZHeVJuMU5TSDFsaEMxbmR6ZGw4ejVDYk0xYjhvM0dGSDBSaTc1Z3JjYUVRVmdoczBBN3pMQW84bjQ4Y1NYNmVnOWNxTDFCN1NSSWpFQ1lMYndKUS1LVFFLUzFhcldBUVhVNG9f?oc=5"
+    },
+    {
       "title": "Pound Sterling Price News and Forecast: Can the Bank of England halt the GBP/USD decline?",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
@@ -6165,24 +6717,47 @@
       "title": "Euro dives to fresh 21-month lows following soft Eurozone Flash PMI data",
       "source": "FXStreet",
       "category": "GROWTH",
-      "currency": "CAD",
+      "currency": "NZD",
       "dir": "BULLISH",
       "impact": "MEDIUM",
       "publishedAt": "2026-12-16T09:48:28Z",
       "currencyImpacts": [
         {
-          "code": "CAD",
+          "code": "NZD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Euro dives to fresh 21-month lows following soft Eurozone Flash PMI data. Euro dives to fresh 21-month lows following soft Eurozone Flash PMI data FXStreet From an institutional FX perspective, this growth update shapes near-term pricing for CAD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "summaryEn": "Euro dives to fresh 21-month lows following soft Eurozone Flash PMI data. Euro dives to fresh 21-month lows following soft Eurozone Flash PMI data FXStreet From an institutional FX perspective, this growth update shapes near-term pricing for NZD interest rate differentials, real yields, and relative positioning against G8 peers.",
       "keyTakeaways": [
-        "Euro dives to fresh 21-month lows following soft Eurozone Flash PMI data (FXStreet) — reshapes near-term CAD macro expectations across growth.",
-        "CAD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
-        "CAD directional bias remains bullish pending confirmation from upcoming prints and volatility."
+        "Euro dives to fresh 21-month lows following soft Eurozone Flash PMI data (FXStreet) — reshapes near-term NZD macro expectations across growth.",
+        "NZD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "NZD directional bias remains bullish pending confirmation from upcoming prints and volatility."
       ],
       "fullArticleText": "Euro dives to fresh 21-month lows following soft Eurozone Flash PMI data FXStreet",
       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOVEhUQ01Wa1dLaG5rMzJYR1FIWFQ1VG5ZeDdVUS1jbTVINEFQcVVXZi1IbWZaY0xaT0dTaGVjNFZBek5COG5hU0NfQTRfZDEwX29pZzVrTHRTQXNpSGNzOFlSZ3JVM2dnbUtpYzFsZU9JOV81UUhJWjAzbzhxd1hDeXZaVkZjU19uWnRJRkZwVHJ3QnVSRnBWY1ZnQjI1NDlaZXYtNHFWbVB4WDNFMnlUaWxwdkhMQQ?oc=5"
+    },
+    {
+      "title": "Before the data: How JAFX AI maps forex scenarios",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "NZD",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-16T09:47:38Z",
+      "currencyImpacts": [
+        {
+          "code": "NZD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Before the data: How JAFX AI maps forex scenarios. Before the data: How JAFX AI maps forex scenarios FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for NZD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Before the data: How JAFX AI maps forex scenarios (FXStreet) — reshapes near-term NZD macro expectations across central banks.",
+        "NZD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "NZD directional bias remains bullish pending confirmation from upcoming prints and volatility."
+      ],
+      "fullArticleText": "Before the data: How JAFX AI maps forex scenarios FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPTk84VkFSVmpScURqZE56UW1QMUJnXzE1Tkp4ZjZUb1l5RU03d2hxVmM4emp1bEllZkdfQzZwZ00wTVRKLUdQemFWOE1MSHA3ZTd3MHp3T3JtRVVIMC1reWhrNjN1V0FhZVlTaFM2ZkRfZll6NVBXcVVqY1NUemxSdmxBdGNWSlNOX2hmVzF6UjMyYlFOYk12RHk2NDV5aWgwQm1Z?oc=5"
     },
     {
       "title": "Bank Indonesia Tightens Again as Fed Rates, Dollar Pressure Rupiah",
@@ -6349,21 +6924,21 @@
       "title": "Indian Rupee: Trade tailwinds support gains against US Dollar - OCBC",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
-      "currency": "CAD",
+      "currency": "NZD",
       "dir": "BULLISH",
       "impact": "MEDIUM",
       "publishedAt": "2026-12-16T08:51:11Z",
       "currencyImpacts": [
         {
-          "code": "CAD",
+          "code": "NZD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Indian Rupee: Trade tailwinds support gains against US Dollar - OCBC. Indian Rupee: Trade tailwinds support gains against US Dollar - OCBC FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for CAD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "summaryEn": "Indian Rupee: Trade tailwinds support gains against US Dollar - OCBC. Indian Rupee: Trade tailwinds support gains against US Dollar - OCBC FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for NZD interest rate differentials, real yields, and relative positioning against G8 peers.",
       "keyTakeaways": [
-        "Indian Rupee: Trade tailwinds support gains against US Dollar - OCBC (FXStreet) — reshapes near-term CAD macro expectations across central banks.",
-        "CAD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
-        "CAD directional bias remains bullish pending confirmation from upcoming prints and volatility."
+        "Indian Rupee: Trade tailwinds support gains against US Dollar - OCBC (FXStreet) — reshapes near-term NZD macro expectations across central banks.",
+        "NZD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "NZD directional bias remains bullish pending confirmation from upcoming prints and volatility."
       ],
       "fullArticleText": "Indian Rupee: Trade tailwinds support gains against US Dollar - OCBC FXStreet",
       "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQZmMtUWd1VWJXRlliWF9GZW1MdE11SlVya09mSVZZZVBTSW5BMDFuSnR5MXAzR0JQRjdqX0NWLUJLc2M4dW5XeWlTbnNXai1pRlYwT1ZjMXVYY1EtZjN3cjVMaTQ0SGhiTVNEX00wdTAxZVNzeHV5elNCMW5qTi1POVFQQ2ZFTld1LVNQaU9feTZKQm1XV2dJR2ZYdWJmaHJZeE9VZnFMel9EZFMz?oc=5"
@@ -6620,29 +7195,6 @@
       ],
       "fullArticleText": "Breaking: United Kingdom CPI inflation stays unchanged at 3.6% YoY in November, misses estimates FXStreet",
       "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNVFZWLUhVSFp5TWpsUEEwUEFpUjlkWnR3eW1yaWhhZ0RORXROMUtaNE9XbFdSZlItX1V5ZUFsUFFiZmluYnNiYUx3Y3k1XzlCOW95eFRjUXQ1VzJXWWhQOWxfUmFvZlhCZXlHRlAzM0FUQjg0OTdVaEE3Q1VId3hSNk14VlVZVzA4UnBDRHh6MndGRDhtS1ZPYW5PRFRKWEJlTm5oU0FTT3ZRTTJMRnd2Wk55RVV1Tmg1WXRBVGxNa21sTngzLWtIRS1BUi0xeDlu?oc=5"
-    },
-    {
-      "title": "COMMENTARY: Would the ECB do whatever it takes to save France? Maybe not",
-      "source": "Reuters",
-      "category": "CENTRAL BANKS",
-      "currency": "EUR",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "2026-12-16T07:00:00Z",
-      "currencyImpacts": [
-        {
-          "code": "EUR",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "COMMENTARY: Would the ECB do whatever it takes to save France? Maybe not. COMMENTARY: Would the ECB do whatever it takes to save France? Maybe not Reuters From an institutional FX perspective, this central banks update shapes near-term pricing for EUR interest rate differentials, real yields, and relative positioning against G8 peers.",
-      "keyTakeaways": [
-        "COMMENTARY: Would the ECB do whatever it takes to save France? Maybe not (Reuters) — reshapes near-term EUR macro expectations across central banks.",
-        "EUR front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
-        "EUR directional bias remains bullish pending confirmation from upcoming prints and volatility."
-      ],
-      "fullArticleText": "COMMENTARY: Would the ECB do whatever it takes to save France? Maybe not Reuters",
-      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNMVI0bWsyX2hYVDlFdHRkLVlQdGwyc3l0RElyNU4yRWxsMmFqelJBV2VPVU9UZEFLSHlEVTlyMC1LVzdrcWpiQ3JvSjNsazFoeGlyUWNxRGp6N0pjVTN4OGlLNjFnX0Nvd3I3ODBsWlFObUZaYVZ4Y0YyOEZXT2p0am9tSE5EVzE0aEpsSDRVdWgybUJQM2lZa0lURV9lOWJkMGdhVFkxZGx2Mk45RnZLZXlkZ3B0cmFRMDlvMnVHU05Ra2JLVWZraFUxdEZuVXM?oc=5"
     },
     {
       "title": "Silver Price Forecast: XAG/USD remains depressed below $43.00 in risk-off markets",
@@ -7174,6 +7726,29 @@
       "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPUG5JNzFkbFhhZEVHU3lERkpkR21DcGQzSm9WZ1ZIbk1yY1NEQ2l6bS1uR3NsSWpKZi1fNzgzWjd5WndwSVI2NTFCWUN0cmwtQmQ1LVNVUktuVFJOYVR6cURUY19PMGI3WUNJV0p5SDR2Uk5obGNtYjdTTEdfM08yeWlENEFWNks1VTRLcGtRU3NCb0Vld3pvNkl5Z2hPR3pfRUw2NmtBTmZobm9HZXNGaGFn?oc=5"
     },
     {
+      "title": "Letter: Europe is fortunate to have such central bankers",
+      "source": "Financial Times",
+      "category": "CENTRAL BANKS",
+      "currency": "EUR",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-16T01:28:52Z",
+      "currencyImpacts": [
+        {
+          "code": "EUR",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Letter: Europe is fortunate to have such central bankers. Letter: Europe is fortunate to have such central bankers Financial Times From an institutional FX perspective, this central banks update shapes near-term pricing for EUR interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Letter: Europe is fortunate to have such central bankers (Financial Times) — reshapes near-term EUR macro expectations across central banks.",
+        "EUR front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "EUR directional bias remains bullish pending confirmation from upcoming prints and volatility."
+      ],
+      "fullArticleText": "Letter: Europe is fortunate to have such central bankers Financial Times",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1oR1BUY0xKMC1OTmlmcnZnYVVSUlljejlHcUdIeEgyZ20wa2lmOW1YRjFmZGcta3RMRExTUTRQQnZkNC15QUhYX2VfNWtuYmZKWFVjZXFLdUEwU3JsMW1haEtyUUZPbXNYNm5tdFJ6VXU?oc=5"
+    },
+    {
       "title": "PBOC sets USD/CNY reference rate at 6.7061 vs. 6.7066 previous",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
@@ -7333,6 +7908,29 @@
       ],
       "fullArticleText": "Gold rebounds above $3,700 despite Fed hike bets FXStreet",
       "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNWEhzbFFjdmJaZmVjaFJjdldIS1hpcjBTbllfdFhubHFXTHR5WGhhYVlyTTZvMWFoUUlLMnJGX0g2R0NuWmhzcjJTTWZXVElkSklfSHBMYm9FMlY4US13ZV9lT01QWlZEUW1ieUZMb3l5Xzg0VFJMbjd5czlaNmVwMzRDdW1tdU8xVDkxd2FQU3M4NmFl?oc=5"
+    },
+    {
+      "title": "Aussie Dollar stuck under 0.65 as a jobs report approaches",
+      "source": "FXStreet",
+      "category": "LABOR",
+      "currency": "NZD",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-15T23:08:58Z",
+      "currencyImpacts": [
+        {
+          "code": "NZD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Aussie Dollar stuck under 0.65 as a jobs report approaches. Aussie Dollar stuck under 0.65 as a jobs report approaches FXStreet From an institutional FX perspective, this labor update shapes near-term pricing for NZD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Aussie Dollar stuck under 0.65 as a jobs report approaches (FXStreet) — reshapes near-term NZD macro expectations across labor.",
+        "NZD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "NZD directional bias remains bullish pending confirmation from upcoming prints and volatility."
+      ],
+      "fullArticleText": "Aussie Dollar stuck under 0.65 as a jobs report approaches FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOcEd2ZlZTdENKWlF2OVlCZzVYbEZnQ09DSjkzamFTUVRDdGtYTl9QcENoUFBHVUQyeVFlZG9IMjF4MnNrN0pienJONDZJOUF1ejJzWUU0aVVKVXcyRHZYb3d1Q19aZWZfOFRZeFkxeFRKbDRGTk4tamxTcUs2Und4WnhHeGg0U3VWV1ZKUHZ6Um5OcmhUQ1FtVUxLcjR0emxXSGc?oc=5"
     },
     {
       "title": "Foreign US Treasury holdings rise in October; China cuts exposure further, data show",
@@ -7609,6 +8207,29 @@
       ],
       "fullArticleText": "Forex Today: It's PMI-day!... and UK inflation FXStreet",
       "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOWnRXaWxNcWU2c1JBaUQtTHZxMGJCRGN6OEo2RjZYdklOY0tZS01hcnVhdlA3SDE2TWItU3RLemNVMUVjUG1aZFkyRkM0QWNfUUhNZ2FqSElRTDZPOEhEQTV1Z2xFQmVKX3BZbUg1OWJfeGJXUi1lV2ExRFpMQmlGTGh3OXRySVpNOFhtVnZ3?oc=5"
+    },
+    {
+      "title": "Chinese Yuan: More losses possible against US Dollar - Commerzbank",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "NZD",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-15T19:07:46Z",
+      "currencyImpacts": [
+        {
+          "code": "NZD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Chinese Yuan: More losses possible against US Dollar - Commerzbank. Chinese Yuan: More losses possible against US Dollar - Commerzbank FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for NZD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Chinese Yuan: More losses possible against US Dollar - Commerzbank (FXStreet) — reshapes near-term NZD macro expectations across central banks.",
+        "NZD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "NZD directional bias remains bullish pending confirmation from upcoming prints and volatility."
+      ],
+      "fullArticleText": "Chinese Yuan: More losses possible against US Dollar - Commerzbank FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQR21RMDltVXNoMFdqUkd2ejN1Y2NzUHo5d3B6OFRnWEpmTmd3OU96WkkyNnpPeklEUjE2eGFJc18wQ1hKWVdnMWNnWFdaTmJsckx1ZF91TkdDdmN1aGtITGtXejhaODB6ZVRnZjU0T0RlRXhXWWNpNUVrb3FjMFFaRktTc2FPNWo4ZWdPNUNhUVNvdE15OXZSRWYwRG5qWGZ2a2hNcnJCNlhMUQ?oc=5"
     },
     {
       "title": "New York Fed President Williams points to more rate hikes, cites AI's impact",
@@ -8002,6 +8623,29 @@
       "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNUDFZMEgydGtxWmU2TEMyd1VJLTZsM1EyUkQ5OXRQOFhvS3VqTHAycDJWc19lQnNsZUNwa3pHWk5JeE5JT2VVNjF4X2N4dUFVUGhlSTM4MlFic3hxTzNTSWxta0dHd21EbEc1eHRzSkZQQnVyMlRINXBnOUNpcV9RZ3lTdTQ5VFdIOERsY25Id2h2anUtaWRxNlo5T0JWcmVYbVhr?oc=5"
     },
     {
+      "title": "Forex News",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "NZD",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-15T13:03:06Z",
+      "currencyImpacts": [
+        {
+          "code": "NZD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Forex News. Forex News FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for NZD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Forex News (FXStreet) — reshapes near-term NZD macro expectations across central banks.",
+        "NZD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "NZD directional bias remains bullish pending confirmation from upcoming prints and volatility."
+      ],
+      "fullArticleText": "Forex News FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPanNTUVluRWYwVXlOQ0FURllTTXhuOTUyOWlDZ1luYmZFdVVudmNNYkdUNS1DcE8zVmRHZGI0aURvS0ZfQV9uc2FGYjZQOHpUVVdEVWFQMU5WaG5RM005M1g4YVd1Q3dSVEo4VFVLcnBIM3ZGTkp5cWxhYnlRbFRfNFpyT000MkRIWFc0Y0lDLW9oSnFhTFYyaW5CeWhVSWM?oc=5"
+    },
+    {
       "title": "GBP/JPY Price Forecast: Bears eye a break below year-long support at 207.00",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
@@ -8069,29 +8713,6 @@
       ],
       "fullArticleText": "New Zealand Dollar: Seen weaker against US Dollar - Rabobank FXStreet",
       "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOdS1SVmZxUGxOTmd4LXhtVFF2eUpNOWtZUlpqbU9CRlh4emtLdEpLZFB6NUFjcTZGQm9NTGIyXzlZRU1FUjVUN2JpTXNydUJEZlMwWk91R0lkLTR4T0pKYThRS2JWdndSOWRqUTBtejlzQTFfaC1hdWNkREhzcDU3UEFyelkwLTdUSEk2NGlUUWhXZjFucnpmTDZVWVROTHJGVVE?oc=5"
-    },
-    {
-      "title": "If you own Silver, watch what is leaving New York's vaults",
-      "source": "FXStreet",
-      "category": "COMMODITIES",
-      "currency": "JPY",
-      "dir": "BULLISH",
-      "impact": "MEDIUM",
-      "publishedAt": "2026-12-15T12:31:43Z",
-      "currencyImpacts": [
-        {
-          "code": "JPY",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "If you own Silver, watch what is leaving New York's vaults. If you own Silver, watch what is leaving New York's vaults FXStreet From an institutional FX perspective, this commodities update shapes near-term pricing for JPY interest rate differentials, real yields, and relative positioning against G8 peers.",
-      "keyTakeaways": [
-        "If you own Silver, watch what is leaving New York's vaults (FXStreet) — reshapes near-term JPY macro expectations across commodities.",
-        "JPY front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
-        "JPY directional bias remains bullish pending confirmation from upcoming prints and volatility."
-      ],
-      "fullArticleText": "If you own Silver, watch what is leaving New York's vaults FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNc2VTTkkxbDlfQ3NFSTB6Z1BZNk1RSzNBeGtadE1saG1IUVNuNDFGS2tMV3locFNfNzhqM1MyeTRhMU5VQV9QYndkQWJVSzAzYXJhLXBhVHVpbFJqcTMtanc2RmdlZV83bHRnWDl5VUQzTkZHanNucGJ2cHhnQnZLVElGZWF0TE1jbkZXS3MyOUNfYmJ6S2xNbWZRRjdSYXhPWmZ5bElB?oc=5"
     },
     {
       "title": "Federal Reserve independence triumphs over Donald Trump",
@@ -8166,24 +8787,70 @@
       "title": "Euro extends gains against Pound Sterling as UK wage growth cools",
       "source": "FXStreet",
       "category": "LABOR",
-      "currency": "CHF",
+      "currency": "EUR",
       "dir": "BULLISH",
       "impact": "MEDIUM",
       "publishedAt": "2026-12-15T12:04:00Z",
       "currencyImpacts": [
         {
-          "code": "CHF",
+          "code": "EUR",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Euro extends gains against Pound Sterling as UK wage growth cools. Euro extends gains against Pound Sterling as UK wage growth cools FXStreet From an institutional FX perspective, this labor update shapes near-term pricing for CHF interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "summaryEn": "Euro extends gains against Pound Sterling as UK wage growth cools. Euro extends gains against Pound Sterling as UK wage growth cools FXStreet From an institutional FX perspective, this labor update shapes near-term pricing for EUR interest rate differentials, real yields, and relative positioning against G8 peers.",
       "keyTakeaways": [
-        "Euro extends gains against Pound Sterling as UK wage growth cools (FXStreet) — reshapes near-term CHF macro expectations across labor.",
-        "CHF front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
-        "CHF directional bias remains bullish pending confirmation from upcoming prints and volatility."
+        "Euro extends gains against Pound Sterling as UK wage growth cools (FXStreet) — reshapes near-term EUR macro expectations across labor.",
+        "EUR front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "EUR directional bias remains bullish pending confirmation from upcoming prints and volatility."
       ],
       "fullArticleText": "Euro extends gains against Pound Sterling as UK wage growth cools FXStreet",
       "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNWmlHdkI4T0RjYnRfcDJzdEZCUklwenRHOHN4dVNDV0U2bktVRHBQT1M0dGV1YzIzcW1JZGFVRlJweHVianFoeGhrVFVzSnF3OHk3MmlUb2RzbFRtbUd5dXNUSjVadmxERmZHMGtDbWRnMElZdC1PU3ZxNlZoVG53MlNveHAyb1JwVHdRT3ZmbG45TE85dHBlUkpOVUF0MlJEeDNkVTNFMEM5QUY4?oc=5"
+    },
+    {
+      "title": "Indian Rupee gains as US-India deal outweighs firm US Dollar",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "NZD",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-15T11:42:03Z",
+      "currencyImpacts": [
+        {
+          "code": "NZD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Indian Rupee gains as US-India deal outweighs firm US Dollar. Indian Rupee gains as US-India deal outweighs firm US Dollar FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for NZD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Indian Rupee gains as US-India deal outweighs firm US Dollar (FXStreet) — reshapes near-term NZD macro expectations across central banks.",
+        "NZD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "NZD directional bias remains bullish pending confirmation from upcoming prints and volatility."
+      ],
+      "fullArticleText": "Indian Rupee gains as US-India deal outweighs firm US Dollar FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxORnhRT0U3eHV1S1Fqb2ExaWY5bWc4Uy1fWVdkc2FudENUWUVDdU1pTXQ2UFcxenNHbzEtaGtDbm1kM1hSSFI0MWNPcE9oYW9hUXY3U2t6bldHai1fWE8wd0pxWnZsUThxN0x6bWFjMzY0ei1MVGtyeWctRU50RkpGNnZpMFBvMzBFOTF3cEpIb3FkSld6aUdfakh5UE01eUdQZkUzVE01dw?oc=5"
+    },
+    {
+      "title": "US Dollar: Rally looks stretched but pullbacks likely shallow - BBH",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "AUD",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-15T11:36:36Z",
+      "currencyImpacts": [
+        {
+          "code": "AUD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "US Dollar: Rally looks stretched but pullbacks likely shallow - BBH. US Dollar: Rally looks stretched but pullbacks likely shallow - BBH FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for AUD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "US Dollar: Rally looks stretched but pullbacks likely shallow - BBH (FXStreet) — reshapes near-term AUD macro expectations across central banks.",
+        "AUD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "AUD directional bias remains bullish pending confirmation from upcoming prints and volatility."
+      ],
+      "fullArticleText": "US Dollar: Rally looks stretched but pullbacks likely shallow - BBH FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOUE5scXAwQkF6eExmZVM4VHBWbFRIWlN5MUdnanppS19SZFNrMnVadnVXc3NVMVJSMzBJWE91cjJxajVPQkRULTRjZENnUUtlNVNaMV9YWWNSd0NQa1g5ZDVGWTRCTmQzSG8tcjlCeU1hTk44OEN6bFB1NFpFUlN2dFYyOFlOUmQtZ2RsTXFNVU81VFRLQmxkV1N0VW02ODNpWURKdloyUFh4R28?oc=5"
     },
     {
       "title": "US Dollar Index near 106: Analyst says \"the rally is becoming increasingly stretched\"",
@@ -8212,21 +8879,21 @@
       "title": "Indian Rupee hits a nine-month high below 92.00 as Oil prices slide",
       "source": "FXStreet",
       "category": "COMMODITIES",
-      "currency": "AUD",
+      "currency": "JPY",
       "dir": "BULLISH",
       "impact": "HIGH",
       "publishedAt": "2026-12-15T11:09:32Z",
       "currencyImpacts": [
         {
-          "code": "AUD",
+          "code": "JPY",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Indian Rupee hits a nine-month high below 92.00 as Oil prices slide. Indian Rupee hits a nine-month high below 92.00 as Oil prices slide FXStreet From an institutional FX perspective, this commodities update shapes near-term pricing for AUD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "summaryEn": "Indian Rupee hits a nine-month high below 92.00 as Oil prices slide. Indian Rupee hits a nine-month high below 92.00 as Oil prices slide FXStreet From an institutional FX perspective, this commodities update shapes near-term pricing for JPY interest rate differentials, real yields, and relative positioning against G8 peers.",
       "keyTakeaways": [
-        "Indian Rupee hits a nine-month high below 92.00 as Oil prices slide (FXStreet) — reshapes near-term AUD macro expectations across commodities.",
-        "AUD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
-        "AUD directional bias remains bullish pending confirmation from upcoming prints and volatility."
+        "Indian Rupee hits a nine-month high below 92.00 as Oil prices slide (FXStreet) — reshapes near-term JPY macro expectations across commodities.",
+        "JPY front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "JPY directional bias remains bullish pending confirmation from upcoming prints and volatility."
       ],
       "fullArticleText": "Indian Rupee hits a nine-month high below 92.00 as Oil prices slide FXStreet",
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNWjcyLS1RdTVTT3NZTXVTeVQ0X0FiNmFlSXJvS25PLXNVbURsanJJOHBxdzd6cmFMd3U5UmxZV0R0MTNXNG12ZzExZVVQMVdpa0xUVE1LaVFqVGt5a1ZGQ1BnOFZMZkpPamJpTFkyWm94enlQZjRzbEo0eEFHTlQ3eDYxak1OTFljbDVfVng2elFVRlRnLXVCUkZPNnluWXpsV2pwcWRucDc1SDZ1WDdLd1YwSQ?oc=5"
@@ -8393,6 +9060,29 @@
       "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNUnkyeTdyVWNhcUhKWUYwQ3pvMjVvUUVab1lEU18tSEhhakE2MTlLcDlNbFpwV3NZbEMxRlhOU3lxU3BCRm1Gckd5amsxNnhUNUc3dXcyNEZYY2xzTExpZlI5OGdJZjdoaGNTM2w4WWtRcUZMaWc4NEF3d096WVNCQm1sVlpsUXVoRC1TSE9pMVNaRi1vTGVaZll3VWtjX0hUaHFUQTdVSWhHR1ZJVkUtakZnSnpWYUhYYWlJ?oc=5"
     },
     {
+      "title": "Euro struggles against Canadian Dollar ahead of ZEW Surveys data",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "NZD",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-15T08:58:46Z",
+      "currencyImpacts": [
+        {
+          "code": "NZD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Euro struggles against Canadian Dollar ahead of ZEW Surveys data. Euro struggles against Canadian Dollar ahead of ZEW Surveys data FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for NZD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Euro struggles against Canadian Dollar ahead of ZEW Surveys data (FXStreet) — reshapes near-term NZD macro expectations across central banks.",
+        "NZD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "NZD directional bias remains bullish pending confirmation from upcoming prints and volatility."
+      ],
+      "fullArticleText": "Euro struggles against Canadian Dollar ahead of ZEW Surveys data FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQSDZ5NzdKZTlWcVNlNk5pU3FCTHpzbkdEMG8wRWpJV3g2b0NIQTgzeXByRV9wUE14TTQ1QzBsWE5oVl9SR2VhWkNRUlJvNlJSUDh2TnhLM1BVZHhXR0N5aU9naFUyQkVnS2RSN0dTbERBUGpXbk5aWWVEenVJXzVzY1RNdUpnTGlLUlE4R0g2bDAzY2FOYklxMjVMSEVLZ01rc0xHY1ZIcDFHMnM?oc=5"
+    },
+    {
       "title": "USD/CAD Price Forecast: Trades firmly near 21-month high of 1.4450",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
@@ -8416,24 +9106,47 @@
       "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNTW1qZlBOS21XMGxaTTBnVExqMjNkNFdrNFlvSXlVZWFkcm8xUjdKVWpweFVVdWVYbDV6cUMyY1hXUm54RF93OFhacmdoU2pxSGpPUDFqVXBQQW9lOHdwU2pPRE85T2pGdTc0X2I2WWowVVdxN245UFphYXRnQkFRMk1lQXRIa3NlRGEzMkZ4LWFXVzBPUEl1NzBsWGZUbVA4eXZLZnVCbXZubFk?oc=5"
     },
     {
+      "title": "Gold bulls seem uncommitted near $3,700 amid Fed hike bets, stronger USD",
+      "source": "FXStreet",
+      "category": "COMMODITIES",
+      "currency": "JPY",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-15T08:52:17Z",
+      "currencyImpacts": [
+        {
+          "code": "JPY",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Gold bulls seem uncommitted near $3,700 amid Fed hike bets, stronger USD. Gold bulls seem uncommitted near $3,700 amid Fed hike bets, stronger USD FXStreet From an institutional FX perspective, this commodities update shapes near-term pricing for JPY interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Gold bulls seem uncommitted near $3,700 amid Fed hike bets, stronger USD (FXStreet) — reshapes near-term JPY macro expectations across commodities.",
+        "JPY front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "JPY directional bias remains bullish pending confirmation from upcoming prints and volatility."
+      ],
+      "fullArticleText": "Gold bulls seem uncommitted near $3,700 amid Fed hike bets, stronger USD FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNeVAwTkk2YllnMGVlQjZhbFJabG5tYUZsZ1VtWmJOSGpCZnlpalpWeEFHdjRkckFQQnpIUTdWWFhYUFVSenVHN3hSb0dvYmtjcTBHcmxrVmJ1YzB3Nkg1eE9nQ2NiTEZrdlRadks4OUtXNktqNGF5ZG84bE8yUDJacDJnWFVNZjJwd3ItWVNzTEUwRXo4bkhaWVhwYlZISGp5VVFONHV2MmJ5WXo1OHgzRFIzcW1kbjc3Mnk5djdiZG8waU5V?oc=5"
+    },
+    {
       "title": "Indian Rupee: Bucks US Dollar strength on trade deal and inflows - MUFG",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
-      "currency": "CAD",
+      "currency": "NZD",
       "dir": "BULLISH",
       "impact": "MEDIUM",
       "publishedAt": "2026-12-15T08:48:18Z",
       "currencyImpacts": [
         {
-          "code": "CAD",
+          "code": "NZD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Indian Rupee: Bucks US Dollar strength on trade deal and inflows - MUFG. Indian Rupee: Bucks US Dollar strength on trade deal and inflows - MUFG FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for CAD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "summaryEn": "Indian Rupee: Bucks US Dollar strength on trade deal and inflows - MUFG. Indian Rupee: Bucks US Dollar strength on trade deal and inflows - MUFG FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for NZD interest rate differentials, real yields, and relative positioning against G8 peers.",
       "keyTakeaways": [
-        "Indian Rupee: Bucks US Dollar strength on trade deal and inflows - MUFG (FXStreet) — reshapes near-term CAD macro expectations across central banks.",
-        "CAD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
-        "CAD directional bias remains bullish pending confirmation from upcoming prints and volatility."
+        "Indian Rupee: Bucks US Dollar strength on trade deal and inflows - MUFG (FXStreet) — reshapes near-term NZD macro expectations across central banks.",
+        "NZD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "NZD directional bias remains bullish pending confirmation from upcoming prints and volatility."
       ],
       "fullArticleText": "Indian Rupee: Bucks US Dollar strength on trade deal and inflows - MUFG FXStreet",
       "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQMzQ2ejFIbXVRZTF1aHNkcUV3Q2hRbGExZjA2azFBS1NuUDVybkstLTRjLXlLQlg2WDVnVm5BY3FXUVM1TWlkX1dHLVdReUtKNnZvdGxvT1VQb0JqTzVPQVhtblNMM1phdEkxVXR4NEtRM0Y0ZEs2cEhyRzVaT1JEX1A0OHJrQ2g4R2h2US1JM0ZOVkUyRndFQnRJckNQRG9jRlkwaGg3QWlwWjloZlczMQ?oc=5"
@@ -8465,21 +9178,21 @@
       "title": "NZD/USD Price Forecast: Further downside looks likely amid 17-year low breakdown",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
-      "currency": "CAD",
+      "currency": "NZD",
       "dir": "BULLISH",
       "impact": "MEDIUM",
       "publishedAt": "2026-12-15T08:23:47Z",
       "currencyImpacts": [
         {
-          "code": "CAD",
+          "code": "NZD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "NZD/USD Price Forecast: Further downside looks likely amid 17-year low breakdown. NZD/USD Price Forecast: Further downside looks likely amid 17-year low breakdown FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for CAD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "summaryEn": "NZD/USD Price Forecast: Further downside looks likely amid 17-year low breakdown. NZD/USD Price Forecast: Further downside looks likely amid 17-year low breakdown FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for NZD interest rate differentials, real yields, and relative positioning against G8 peers.",
       "keyTakeaways": [
-        "NZD/USD Price Forecast: Further downside looks likely amid 17-year low breakdown (FXStreet) — reshapes near-term CAD macro expectations across central banks.",
-        "CAD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
-        "CAD directional bias remains bullish pending confirmation from upcoming prints and volatility."
+        "NZD/USD Price Forecast: Further downside looks likely amid 17-year low breakdown (FXStreet) — reshapes near-term NZD macro expectations across central banks.",
+        "NZD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "NZD directional bias remains bullish pending confirmation from upcoming prints and volatility."
       ],
       "fullArticleText": "NZD/USD Price Forecast: Further downside looks likely amid 17-year low breakdown FXStreet",
       "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOZFpndTM4NEJtWWZLM1FvTng2YXpNTWhydF9sZFhsdmFxX29Ga3lSblkyNGQ4VUc0NTNHV19PcTlxdWEzWWlmd1lpNGdHNFV3UnpTd2lnXzBfclFPdTJVeGdLM2hQa05fOUp0bmlpaTVmOGMzaktCeDNXb1BoWkxwVkdHd3dBZWVtN2RKU2ZJRmZtOUJFbm9uWGl1cmNLcTdwNVFCRUhXb3FGWTlNQnR3M250dm1Sb3BCNzVhWk1vMA?oc=5"
@@ -8598,6 +9311,29 @@
       ],
       "fullArticleText": "Japanese Yen: Tankan strengthens BoJ rate hike case - MUFG FXStreet",
       "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNci16NXVkUEpnRmdBOGEzRFBiQTFySkVuVzdmWW00bWNMTzdOdmx0cldQaHJxYVR6aGNFVWJPZllFb0gzYmtubU1OWXJwYk1NSlQyd1pQRHlmeHNxdFJPaVo0X2QtcnFpbzNWVDllMzl6ZTlCVHg5WE9MQ3VJVDZEMGRVYlJjWU9rUFJhU0UtQjA5WHNwV2t6OHNlcVR3Nms?oc=5"
+    },
+    {
+      "title": "Indian Rupee: Sticky inflation limits scope for RBI pause - Commerzbank",
+      "source": "FXStreet",
+      "category": "INFLATION",
+      "currency": "NZD",
+      "dir": "BEARISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-15T06:33:25Z",
+      "currencyImpacts": [
+        {
+          "code": "NZD",
+          "dir": "BEARISH"
+        }
+      ],
+      "summaryEn": "Indian Rupee: Sticky inflation limits scope for RBI pause - Commerzbank. Indian Rupee: Sticky inflation limits scope for RBI pause - Commerzbank FXStreet From an institutional FX perspective, this inflation update shapes near-term pricing for NZD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Indian Rupee: Sticky inflation limits scope for RBI pause - Commerzbank (FXStreet) — reshapes near-term NZD macro expectations across inflation.",
+        "NZD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "NZD directional bias remains bearish pending confirmation from upcoming prints and volatility."
+      ],
+      "fullArticleText": "Indian Rupee: Sticky inflation limits scope for RBI pause - Commerzbank FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPM1NEMDJlZzRaRDZsS2xOYmJyX01PYXJBVmYxZC10Q2RzSVNycERUUVg1U2l6UUZEbVZiNWtGRnFENnRaSHJaSy1Nck9DTG5PYlRXeTVRTURMMXFPVlAtU1k5YUZTWk1JWTN6Z2pWNnM5T1o2OFNYalhsSmEtcHBkaFlpSHl3cno5SHZMM0xZVllRNm4ybzdaakQxcVl4ckprYkhMRXlDNDJ0VjZ6cE9xaw?oc=5"
     },
     {
       "title": "ABB to spend $200 million expanding factories for data centres, electrification components",
@@ -8876,6 +9612,29 @@
       "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNU1h1Z3Rob2daYzZTLXpMcEpQanhUQjJSVE53cFdvYk5XNmE2QkQ5ZzQyUmU4Q1RwekFObU41SldvLUkzY0ZqZzFpXzhXeDFQRVFLWElnamU4V2lIdmtJR0FvcGtqdWZET3lyb1hJODU0N0NFS2wyQzd4R0YwM3dLZUFsUkVQYW5hX2oxeHNXWWJZbWFMRnpxalI0V2xEUzZLeFFLdHVFWQ?oc=5"
     },
     {
+      "title": "New Zealand Dollar hovers near 2009 lows against US Dollar following weak Chinese data",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "NZD",
+      "dir": "BEARISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-15T02:24:25Z",
+      "currencyImpacts": [
+        {
+          "code": "NZD",
+          "dir": "BEARISH"
+        }
+      ],
+      "summaryEn": "New Zealand Dollar hovers near 2009 lows against US Dollar following weak Chinese data. New Zealand Dollar hovers near 2009 lows against US Dollar following weak Chinese data FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for NZD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "New Zealand Dollar hovers near 2009 lows against US Dollar following weak Chinese data (FXStreet) — reshapes near-term NZD macro expectations across central banks.",
+        "NZD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "NZD directional bias remains bearish pending confirmation from upcoming prints and volatility."
+      ],
+      "fullArticleText": "New Zealand Dollar hovers near 2009 lows against US Dollar following weak Chinese data FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPV1pVY0ZSclBpYlZBTFc3NlBHaE9hS3NiaFR2VmxFcmo0YXR6MmIxMW1tRVpiZGxwN2VDanNOZFpjdTJHZ0Y1Z1FLd1dPTWVjR056Yk0yOTNPcFBOWlVnUXNjcXlQMXdFZm1ZaDB6WUtnNDZqSXNuSmpoWUw0QkJLM2l0OXFMQ1EtS2Q5SWlOMHpPYlk0Nk1QOGxPeV9iYUh5eUxzbGJiSDdrMDF2ek9POGtEWWJqTDVoLWdFdTlxX2R4LUVkeFVLXw?oc=5"
+    },
+    {
       "title": "Australian Dollar remains depressed near YTD low vs bullish USD after China's macro data",
       "source": "FXStreet",
       "category": "GEOPOLITICS",
@@ -8897,29 +9656,6 @@
       ],
       "fullArticleText": "Australian Dollar remains depressed near YTD low vs bullish USD after China's macro data FXStreet",
       "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPOHlVZExDZjlXZEFpeHNoSmNHaUdQd0NQWEplcU9fRmFEcGlLTlNrSTJSNmd3cTc4a0ZiZFZXcGNPakpJVkpHY3EyN01yc2puOGJYVGsxaXd2Q2RrS1dVWDhHZTZ5M2xINExmTXJLUU5xU0syeXNUMFlkNEg1Z0ljRV9BQThSb3pSUy11LXFHSXVxdktodi1wdTY0cURuREg3Nmk2Y3RvNzBtazJ5dlprdWdIaWo4UVFkV053UEJESENkaHJSTjd3b2tR?oc=5"
-    },
-    {
-      "title": "Silver Price Forecast: XAG/USD edges higher to $42.00 as bearish bias persists",
-      "source": "FXStreet",
-      "category": "COMMODITIES",
-      "currency": "CAD",
-      "dir": "BULLISH",
-      "impact": "MEDIUM",
-      "publishedAt": "2026-12-15T01:58:28Z",
-      "currencyImpacts": [
-        {
-          "code": "CAD",
-          "dir": "BULLISH"
-        }
-      ],
-      "summaryEn": "Silver Price Forecast: XAG/USD edges higher to $42.00 as bearish bias persists. Silver Price Forecast: XAG/USD edges higher to $42.00 as bearish bias persists FXStreet From an institutional FX perspective, this commodities update shapes near-term pricing for CAD interest rate differentials, real yields, and relative positioning against G8 peers.",
-      "keyTakeaways": [
-        "Silver Price Forecast: XAG/USD edges higher to $42.00 as bearish bias persists (FXStreet) — reshapes near-term CAD macro expectations across commodities.",
-        "CAD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
-        "CAD directional bias remains bullish pending confirmation from upcoming prints and volatility."
-      ],
-      "fullArticleText": "Silver Price Forecast: XAG/USD edges higher to $42.00 as bearish bias persists FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPYUw5cjJtMDYtbW1rcW1OMFU0cVF1R3lhMnl1SU9yWE0zeG9QM09BVjJ6bTFhVVlDbkNUN3dFb1BRU0hKZ09zdVN0VVRDQnBDa1BBTVliclB0NG10TENDc0RjVlVwWTNoa1Raczl3WGxJTXkza3oyNEltaDR3YzhRbW43UTZ5b1pPWndBNFNvQ2tvVXE1cjNUb29iWmN0UmdGT0wxS1M1WE5UNE9scE1SYmRMdVRrWFN2ZFE?oc=5"
     },
     {
       "title": "British Pound declines as US Dollar gains on hawkish Fed outlook",
@@ -9152,6 +9888,29 @@
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQdllETWdUVzJCS0ZnTTQ1RUczNEQtQ0cwb2ZxUXNRbzJUdUVBZDFCNHNNRTcySW1CcG1ocjBYbmZCOE4yRk85MEVUNHVITFNQU2lENUFrRWZfeS1GMGhQcHR4LWxDUGJhNXZVUVAwTlhTNkJvaWxtSGNQb1FhRG9aU0tLQkI3bWxTcEdadktib0RkOUFNLW9lemJ1ZG00dVJOVlR2bEl4eUFpbUJLMk16cEEzbw?oc=5"
     },
     {
+      "title": "Pound Sterling makes a second 20-month low in one session",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "NZD",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-14T22:23:51Z",
+      "currencyImpacts": [
+        {
+          "code": "NZD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Pound Sterling makes a second 20-month low in one session. Pound Sterling makes a second 20-month low in one session FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for NZD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Pound Sterling makes a second 20-month low in one session (FXStreet) — reshapes near-term NZD macro expectations across central banks.",
+        "NZD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "NZD directional bias remains bullish pending confirmation from upcoming prints and volatility."
+      ],
+      "fullArticleText": "Pound Sterling makes a second 20-month low in one session FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPa2dwaldpc3kzQXRlejdaX2V6ZkstUTFBczBkV29OelRSLXZkcDd4bFN3NXMyRnd5N3BWTVk3TjJmSkU4WllORDFIcUY5cG96ekcwVUJfMlVkMHctXzBpVkdzOVk5cVNlaGZna3IzTnB1OXFaT0EwNUcyTFQtcGdFbmpscjNnUTZELWZ1QTFtZkhtRUVpX0dfZUp0X29YUkZ0aWc?oc=5"
+    },
+    {
       "title": "Australian Dollar goes through 0.65 to a 13-month low",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
@@ -9339,21 +10098,21 @@
       "title": "Australian Dollar Price Forecast: Running out of allies",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
-      "currency": "JPY",
+      "currency": "AUD",
       "dir": "BULLISH",
       "impact": "MEDIUM",
       "publishedAt": "2026-12-14T18:08:58Z",
       "currencyImpacts": [
         {
-          "code": "JPY",
+          "code": "AUD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Australian Dollar Price Forecast: Running out of allies. Australian Dollar Price Forecast: Running out of allies FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for JPY interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "summaryEn": "Australian Dollar Price Forecast: Running out of allies. Australian Dollar Price Forecast: Running out of allies FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for AUD interest rate differentials, real yields, and relative positioning against G8 peers.",
       "keyTakeaways": [
-        "Australian Dollar Price Forecast: Running out of allies (FXStreet) — reshapes near-term JPY macro expectations across central banks.",
-        "JPY front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
-        "JPY directional bias remains bullish pending confirmation from upcoming prints and volatility."
+        "Australian Dollar Price Forecast: Running out of allies (FXStreet) — reshapes near-term AUD macro expectations across central banks.",
+        "AUD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "AUD directional bias remains bullish pending confirmation from upcoming prints and volatility."
       ],
       "fullArticleText": "Australian Dollar Price Forecast: Running out of allies FXStreet",
       "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQM19MZDJKelVwRVp0RzItLWtLaUdGLVh1UG1Scmh6RE05RTRLQnllUW9hQjV0SWE3NkV6aVVyMlVOTDZfY1dzZXRBOVNZNXBZNHR6VkxOYWdwbUV0V1lmYUVfOVQ1b2RmYUxUZHcxb09Nbk8xNTdlWE15SnY3Q0FaYUhiWnRiWEs4Vm96d2ItMHh0LU82dTRXWkFQamJvNG4yeGNv?oc=5"
@@ -9385,28 +10144,28 @@
       "title": "Australian Dollar slides to 13-month low as Fed and RBA outlooks diverge",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
-      "currency": "JPY",
+      "currency": "AUD",
       "dir": "BULLISH",
       "impact": "HIGH",
       "publishedAt": "2026-12-14T17:49:33Z",
       "currencyImpacts": [
         {
-          "code": "JPY",
+          "code": "AUD",
           "dir": "BULLISH"
         }
       ],
-      "summaryEn": "Australian Dollar slides to 13-month low as Fed and RBA outlooks diverge. Australian Dollar slides to 13-month low as Fed and RBA outlooks diverge FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for JPY interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "summaryEn": "Australian Dollar slides to 13-month low as Fed and RBA outlooks diverge. Australian Dollar slides to 13-month low as Fed and RBA outlooks diverge FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for AUD interest rate differentials, real yields, and relative positioning against G8 peers.",
       "keyTakeaways": [
-        "Australian Dollar slides to 13-month low as Fed and RBA outlooks diverge (FXStreet) — reshapes near-term JPY macro expectations across central banks.",
-        "JPY front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
-        "JPY directional bias remains bullish pending confirmation from upcoming prints and volatility."
+        "Australian Dollar slides to 13-month low as Fed and RBA outlooks diverge (FXStreet) — reshapes near-term AUD macro expectations across central banks.",
+        "AUD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "AUD directional bias remains bullish pending confirmation from upcoming prints and volatility."
       ],
       "fullArticleText": "Australian Dollar slides to 13-month low as Fed and RBA outlooks diverge FXStreet",
       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPX0M4NVRHcENna1hyZ3pvNXhPa01zYzdrRDREcXZxdG9pdHJZdVYzSGwwdlpGQ0gyS3A4UHVMTlhnSjNDc05maFlUMllWWDhET2hPalJaX1RmZHh3REYtSGZyWUhhcTVlU3J2aFlFMmZPUW5aQU9nOENGV1FIdy1MR2xDWDJ3SDhkTjhJenNXSGJNZ0Q4TU52UUttM3NkT1B2bDFOSFhTUmljVkN0R0loUW5HUThTZw?oc=5"
     },
     {
       "title": "Goldman Sachs Cuts 2027 US Growth Forecast After Market Wobbles",
-      "source": "Bloomberg",
+      "source": "Bloomberg.com",
       "category": "COMMODITIES",
       "currency": "USD",
       "dir": "BEARISH",
@@ -9418,13 +10177,13 @@
           "dir": "BEARISH"
         }
       ],
-      "summaryEn": "Goldman Sachs Cuts 2027 US Growth Forecast After Market Wobbles. Goldman Sachs Cuts 2027 US Growth Forecast After Market Wobbles Bloomberg From an institutional FX perspective, this commodities update shapes near-term pricing for USD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "summaryEn": "Goldman Sachs Cuts 2027 US Growth Forecast After Market Wobbles. Goldman Sachs Cuts 2027 US Growth Forecast After Market Wobbles Bloomberg.com From an institutional FX perspective, this commodities update shapes near-term pricing for USD interest rate differentials, real yields, and relative positioning against G8 peers.",
       "keyTakeaways": [
-        "Goldman Sachs Cuts 2027 US Growth Forecast After Market Wobbles (Bloomberg) — reshapes near-term USD macro expectations across commodities.",
+        "Goldman Sachs Cuts 2027 US Growth Forecast After Market Wobbles (Bloomberg.com) — reshapes near-term USD macro expectations across commodities.",
         "USD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
         "USD directional bias remains bearish pending confirmation from upcoming prints and volatility."
       ],
-      "fullArticleText": "Goldman Sachs Cuts 2027 US Growth Forecast After Market Wobbles Bloomberg",
+      "fullArticleText": "Goldman Sachs Cuts 2027 US Growth Forecast After Market Wobbles Bloomberg.com",
       "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNTkxQVVIyUC0tNDRfTmZZcVdDd1Fxb2pidDZfbi12bkd2SE1mQVkwUGpnaC1yVmRfOUVJbHlGRjM4bFVnMnJsZDM3dHpfVVlzQUx6bzAxbUdHUW9XTTlidnlTcmZFWHA5bm5zVlVKS053cEtZeUYwbUQzbUgwU0JLbFRDYzNsRTAxV0RNdzNMNTBja25RLUdaa1I3U095QVlMQzJrRFpJWkd3bVV5Ujl3RU55UjE?oc=5"
     },
     {
@@ -9566,6 +10325,29 @@
       "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5nUGY3OW1oQm9vTnVTLXBiTWFGbnJ0UzZVUzNoRjZGeF9CWjFxZVBnVC13ZkRUWFo0WjU3S0p6VzBjQmRHOTczYTc0ZUFVbldsT2p2TUJEdlo?oc=5"
     },
     {
+      "title": "Natural Gas: Winter squeeze to persist before 2027 easing - Rabobank",
+      "source": "FXStreet",
+      "category": "COMMODITIES",
+      "currency": "NZD",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-14T14:52:34Z",
+      "currencyImpacts": [
+        {
+          "code": "NZD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Natural Gas: Winter squeeze to persist before 2027 easing - Rabobank. Natural Gas: Winter squeeze to persist before 2027 easing - Rabobank FXStreet From an institutional FX perspective, this commodities update shapes near-term pricing for NZD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Natural Gas: Winter squeeze to persist before 2027 easing - Rabobank (FXStreet) — reshapes near-term NZD macro expectations across commodities.",
+        "NZD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "NZD directional bias remains bullish pending confirmation from upcoming prints and volatility."
+      ],
+      "fullArticleText": "Natural Gas: Winter squeeze to persist before 2027 easing - Rabobank FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNMkJ5NHBCaFZWOTdPNFhWUGJsOUEyNi1xWXozd3FqcW5BMXRSTlBUOGlsMjZybUIxLW8tUnRpRnhXOUNBelBtaVE2Zno2VDBpMzRhODdXRjFRTGozeHJtdVpRMjV0SlBJVkM3eEJXdGFmTVFMZTJaaGg2RV9LMlpTdEdCeDBEUldkUV8tM3RDSUxJMjBmY1hNTmItdjJzSW5rWVlXSnJJY0J3QmtN?oc=5"
+    },
+    {
       "title": "Fed's Musalem tells CNBC that interest rates need to rise",
       "source": "Reuters",
       "category": "CENTRAL BANKS",
@@ -9704,6 +10486,52 @@
       "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNOHR5NTdfYlowRzJyQlQ2MWR2aW5tM19QQVFPVnB4aFZwMEFKX0h6aEpGRWMyWUlrSWN0YkNCbWJMQ3lNai1YNzRyVmJYMU4yaW9rRTRoUUdicUNfU0Y5ZzU1SHA0QmtfNHBuNElrNVZnR0VDR0lvVkFXTHozaEdNSFJ3?oc=5"
     },
     {
+      "title": "Canadian Dollar: Vulnerable as US Dollar eyes 1.4630 - Societe Generale",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "NZD",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-14T12:56:57Z",
+      "currencyImpacts": [
+        {
+          "code": "NZD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Canadian Dollar: Vulnerable as US Dollar eyes 1.4630 - Societe Generale. Canadian Dollar: Vulnerable as US Dollar eyes 1.4630 - Societe Generale FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for NZD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Canadian Dollar: Vulnerable as US Dollar eyes 1.4630 - Societe Generale (FXStreet) — reshapes near-term NZD macro expectations across central banks.",
+        "NZD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "NZD directional bias remains bullish pending confirmation from upcoming prints and volatility."
+      ],
+      "fullArticleText": "Canadian Dollar: Vulnerable as US Dollar eyes 1.4630 - Societe Generale FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOZXZKaHNxUEtLTUZ5YVBCZ3VHVHZHOUZDbVpQYXRnU1VHWFZrR1Vmc3dSbEF5Tkx1Z2h3WXJ0Q2xZZlRad2tJdWM5NkliZTZpRFNfNWd6TmxtajBIc2ZJNFhmRGJXMHpQVG9NNFdiUnlJM3NhVG9UYUtBZ1VUMzhONC1qNHRubV94ci1idDlEZEFXYTBqVG9YdTUyRTktVTdNdGRfNUgzY0NRcUo3clFv?oc=5"
+    },
+    {
+      "title": "British Pound trades flat against Japanese Yen as BoE and BoJ meetings loom",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "NZD",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "2026-12-14T12:35:41Z",
+      "currencyImpacts": [
+        {
+          "code": "NZD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "British Pound trades flat against Japanese Yen as BoE and BoJ meetings loom. British Pound trades flat against Japanese Yen as BoE and BoJ meetings loom FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for NZD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "British Pound trades flat against Japanese Yen as BoE and BoJ meetings loom (FXStreet) — reshapes near-term NZD macro expectations across central banks.",
+        "NZD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "NZD directional bias remains bullish pending confirmation from upcoming prints and volatility."
+      ],
+      "fullArticleText": "British Pound trades flat against Japanese Yen as BoE and BoJ meetings loom FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOdC1fVTJJVEllZXltUGNXR0hiT09ueUh4V0xGQXZ1M2dJNk93TThKSWozZU5oR2ZoNDVORk15aGh3VkF6S1ltTWQ3NkhuZHBuWEhERXc5Vi03bTZfMUV0alh2UGRnUHpqRG9rdmdMOVU2cEhnVE10Yks1M2JzNHNSbUZac1pyZUZzM0JIeEZoU3pzV0V4YlVUN3EzWV9xVE12bmFQeVhDUTlrV0tQc1BIcHJ0YnpzaV9lRkE?oc=5"
+    },
+    {
       "title": "Lagarde to strike 'non-committal' tone with all eyes on the ECB's updated economic projections",
       "source": "FXStreet",
       "category": "CENTRAL BANKS",
@@ -9794,6 +10622,29 @@
       ],
       "fullArticleText": "US Dollar: Limited upside despite hawkish Fed - OCBC FXStreet",
       "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQejNNbTBfd2FTb0R0aFlMdjVPU1hfc3lFaldrRDQxcl9NX0xRc1Q3NVdNZ2xZQUEzMm9BU1pUUjM2ZVVhQVpNdHZfOXlCR3lWSEJFM01FcERiTnd1Z0RyQlROLWlpbEdra21Ja0didVdPS0ZyWXk2QUV6eXZUejhMVGtkdUxQYURFa0FJVVVDaHVHZ2dYUXV3?oc=5"
+    },
+    {
+      "title": "Indian Rupee gains due to broader weakness in oil prices",
+      "source": "FXStreet",
+      "category": "COMMODITIES",
+      "currency": "NZD",
+      "dir": "BEARISH",
+      "impact": "HIGH",
+      "publishedAt": "2026-12-14T11:43:32Z",
+      "currencyImpacts": [
+        {
+          "code": "NZD",
+          "dir": "BEARISH"
+        }
+      ],
+      "summaryEn": "Indian Rupee gains due to broader weakness in oil prices. Indian Rupee gains due to broader weakness in oil prices FXStreet From an institutional FX perspective, this commodities update shapes near-term pricing for NZD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Indian Rupee gains due to broader weakness in oil prices (FXStreet) — reshapes near-term NZD macro expectations across commodities.",
+        "NZD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "NZD directional bias remains bearish pending confirmation from upcoming prints and volatility."
+      ],
+      "fullArticleText": "Indian Rupee gains due to broader weakness in oil prices FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPRmRsQ1NzYXVEdFJXcVBIZjFRZXZuWGlLY0JiaGhpWHVSZUlWb0hUTy10WGEwTGx5RUxSeXJRQzRLbTNlLS00WkE4MGQ2bFFRczhBT3ZlblVoYjZxbmpXcGlsTjZ2ckdiMkdBYU1MUElMbS0xRFd3clVCUWE2OUNMbFNRQzdXUVZ4cVJhSTRtdTZ6dWVveFRpS0VwSVg1RTNmUkpTMEpNYVE3NUd6UUZpNGl6dw?oc=5"
     },
     {
       "title": "Canadian Dollar: BoC seen unchanged at 2.75% through 2028 - TD Securities",
@@ -9911,6 +10762,75 @@
       "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE93QnpjY1pWUkRoRXN5cEozcjVWUmVmMm9QRHl6R0R0ckNydld0aDVLa01iVnYxbFM1SFRmeVNsbmZfXzBmeUFfOFRtbE9DNEQ0ZGFNTXFvU0NMZVhHQVNSRlVuMXNsM2RLbXdvajdhNNIBdEFVX3lxTE51WlNaNjJSZ3NzdzNGZ2hDQnVsaHBRMFJNNzdVN0w2X2xrQ2ZRUWFmQlg1SUdPOGxyVW5ndTYwVjV6ZzJkblRrSHFDZVU1Vk1nM1pwdzJpZVRRb2w1VWpzTURlc2tFSEJaY19USm5DaU9VTG80?oc=5"
     },
     {
+      "title": "Gold seems vulnerable below $3,700 as USD sits near 21-month top on Fed bets, Iran risks",
+      "source": "FXStreet",
+      "category": "COMMODITIES",
+      "currency": "NZD",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-14T08:47:36Z",
+      "currencyImpacts": [
+        {
+          "code": "NZD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Gold seems vulnerable below $3,700 as USD sits near 21-month top on Fed bets, Iran risks. Gold seems vulnerable below $3,700 as USD sits near 21-month top on Fed bets, Iran risks FXStreet From an institutional FX perspective, this commodities update shapes near-term pricing for NZD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Gold seems vulnerable below $3,700 as USD sits near 21-month top on Fed bets, Iran risks (FXStreet) — reshapes near-term NZD macro expectations across commodities.",
+        "NZD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "NZD directional bias remains bullish pending confirmation from upcoming prints and volatility."
+      ],
+      "fullArticleText": "Gold seems vulnerable below $3,700 as USD sits near 21-month top on Fed bets, Iran risks FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPQW1OMjVFaGZIdllsNkZnd0EzZndqVWROYlFCbGlEV0dsN2FaMWhYRVVyc1VmZnVaVmkyUDV3YXNZZUlZdmpScGtwX0htSkt5OW9jOU1ZRnBIaFBUTDYwYnpTSmdqWk5zSVdXLU4wR283OVZPVzhjSzlIb29iMWlyYmhlTnJ3UjdxQ1JzMDJNcnZIWm1MODQxbnBUdTlydzl2WGFqSXpLWHNiOFdvU2FEN1ZIQ3dCbWQ4MUpEWWV1VFdudw?oc=5"
+    },
+    {
+      "title": "USD/CAD Price Forecast: Rebounds near 1.4400, 21-month highs",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "NZD",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-14T08:26:49Z",
+      "currencyImpacts": [
+        {
+          "code": "NZD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "USD/CAD Price Forecast: Rebounds near 1.4400, 21-month highs. USD/CAD Price Forecast: Rebounds near 1.4400, 21-month highs FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for NZD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "USD/CAD Price Forecast: Rebounds near 1.4400, 21-month highs (FXStreet) — reshapes near-term NZD macro expectations across central banks.",
+        "NZD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "NZD directional bias remains bullish pending confirmation from upcoming prints and volatility."
+      ],
+      "fullArticleText": "USD/CAD Price Forecast: Rebounds near 1.4400, 21-month highs FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNODBFNGdLSHFzR19iWUJIV01DYnQ1b3FkOW1aMHhtTENlVGtXNDVlczVVU01HVnl4WlpiRFpOaklmSkhrMzJyREhTWVJYM1VTM3BTNGJBb0NkMWd2SEVzb2ZfeGx3MkVHWDl5WVV4YU9WNGFLaDVoZ2l6NnhpYTVXMWtuNDN2ekhETmJwc3VtOVI2R3NJWjRQMjg3eWpUSHliVVE?oc=5"
+    },
+    {
+      "title": "CEE FX: Forint favoured as NBH and CNB expected to hold rates - ING",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "NZD",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "2026-12-14T08:23:48Z",
+      "currencyImpacts": [
+        {
+          "code": "NZD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "CEE FX: Forint favoured as NBH and CNB expected to hold rates - ING. CEE FX: Forint favoured as NBH and CNB expected to hold rates - ING FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for NZD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "CEE FX: Forint favoured as NBH and CNB expected to hold rates - ING (FXStreet) — reshapes near-term NZD macro expectations across central banks.",
+        "NZD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "NZD directional bias remains bullish pending confirmation from upcoming prints and volatility."
+      ],
+      "fullArticleText": "CEE FX: Forint favoured as NBH and CNB expected to hold rates - ING FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPYXVTaXotNDhBU3doTzNFek8xaS0xaVJzM2x2U0VuYVFvSnhKUjVrengwUXpvRmhDcTBWSllSWWQ4UjV5SFZ0YlNHWGRKZkVPd05wUGw0MmJWLUI4OUZtckwxWU40b0NqRFVKaS1oS2QwVFZweWcyQlFTVFgwQ1hXOVpjSmRFLW02QVM2X2FTNm1yR0VCSXlSd0tTS0hZSzlFSWkxMUFQSDZIUFU?oc=5"
+    },
+    {
       "title": "Best brokerage account bonuses of December 2026: Get up to $10,000",
       "source": "CNBC",
       "category": "BONDS / YIELDS",
@@ -9978,6 +10898,75 @@
       ],
       "fullArticleText": "Forex Today: Calm start to week ahead of key events and data releases FXStreet",
       "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPeElIeHZMQ2x3TFZsNU5TVnR4bWtDbWRVTzY2a0htTWVmSHRKMmk4Y055SGxnTUxPcDg5SndSbDVCWkIzUWxlTEFOQ2NXUVpuQzJVb29yYkpUYlJ5UlFkZmZoRkZfLTlGamJFV0E3aXBXeUplRy1Gd2FLQ0RLV1d0LTZCZDl6R1dQV1VJZEt2Z19uMnZhUXlTN1ZVZHp3VGxVbkQxMTRXcXYzVDUwSTQ1Nw?oc=5"
+    },
+    {
+      "title": "Tankan surveys hit multi-year highs ahead of expected BoJ rate hike on Friday",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "NZD",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "2026-12-14T06:48:35Z",
+      "currencyImpacts": [
+        {
+          "code": "NZD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Tankan surveys hit multi-year highs ahead of expected BoJ rate hike on Friday. Tankan surveys hit multi-year highs ahead of expected BoJ rate hike on Friday FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for NZD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Tankan surveys hit multi-year highs ahead of expected BoJ rate hike on Friday (FXStreet) — reshapes near-term NZD macro expectations across central banks.",
+        "NZD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "NZD directional bias remains bullish pending confirmation from upcoming prints and volatility."
+      ],
+      "fullArticleText": "Tankan surveys hit multi-year highs ahead of expected BoJ rate hike on Friday FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPRTdKM2hTQnl2THNfVmRncHlDcnFrNU0ya0piZkFUNEc3aUtCR3hjNmtjZVg2ZkdJWnVhczVTb2haUUtzOWZ3OUtrWXlMQTNFYTRyRjM4VmxxSFNiUEl6NzdZTUE2bk9nRk9mV1h1OWZGRkxpRWlYVHlNQWNqNExaZW5ad2ZuZXIzaC1hSnZja1NvUFFTM3dSUk5PTXdzVVVZZWVRYUlYbDhtV3BfREFKQVZVcnpCcHpNTEFaX0JLUDM4QQ?oc=5"
+    },
+    {
+      "title": "Japanese Yen: BoJ risks disappointing markets even with a hike - Commerzbank",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "NZD",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "2026-12-14T06:46:20Z",
+      "currencyImpacts": [
+        {
+          "code": "NZD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Japanese Yen: BoJ risks disappointing markets even with a hike - Commerzbank. Japanese Yen: BoJ risks disappointing markets even with a hike - Commerzbank FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for NZD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Japanese Yen: BoJ risks disappointing markets even with a hike - Commerzbank (FXStreet) — reshapes near-term NZD macro expectations across central banks.",
+        "NZD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "NZD directional bias remains bullish pending confirmation from upcoming prints and volatility."
+      ],
+      "fullArticleText": "Japanese Yen: BoJ risks disappointing markets even with a hike - Commerzbank FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNeW9BQTNNalpTOTRXM2ZjcU4zSU9rZVNlSm1yT3RfSkM3dmhqS2MwQ28yZDFXbEkxRG1zS0RJTUFCSEZUeVNRN0YzQkVJV1l5RHNsX0lFdVdiMEZ5ZnpBNVRIalllOHdHYmVFMzN2ajI3cWJYTGxSV3ZhU1h2U1NpLWdfNldfVkwzdWRKU1U3VUxySFVTR2hFOHFJdkRaVUl5VVhrN21xajZob0ZiN2c4Q01BT0JMWEE?oc=5"
+    },
+    {
+      "title": "NZD/USD Price Forecast: Downward-sloping 20-day EMA backs further downside",
+      "source": "FXStreet",
+      "category": "GEOPOLITICS",
+      "currency": "NZD",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "2026-12-14T06:41:42Z",
+      "currencyImpacts": [
+        {
+          "code": "NZD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "NZD/USD Price Forecast: Downward-sloping 20-day EMA backs further downside. NZD/USD Price Forecast: Downward-sloping 20-day EMA backs further downside FXStreet From an institutional FX perspective, this geopolitics update shapes near-term pricing for NZD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "NZD/USD Price Forecast: Downward-sloping 20-day EMA backs further downside (FXStreet) — reshapes near-term NZD macro expectations across geopolitics.",
+        "NZD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "NZD directional bias remains bullish pending confirmation from upcoming prints and volatility."
+      ],
+      "fullArticleText": "NZD/USD Price Forecast: Downward-sloping 20-day EMA backs further downside FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOZnN1RVBYMG0xcFB0NExzQmZJcFpEVWo1Wld2dGN4eTJ5V19sNzNhWktoTE1aR0M4S2xYRVhnaEpHUlZ0YWZwVWNWQy13RG1zdlg4TUJOMUQzZm9zMS1aZ2hseDlER2ZkNS1aTHJXbWVRWFhLTDR4ZTRHcnNyZlN1TVJxVXJMd3BLZEFGNnpQVFB4alpULUllZVRzTmp5SDlLVXBYNnVJRFY0VmNhSDA3Ympnc0stLVk?oc=5"
     },
     {
       "title": "Swiss Franc weakens on Fed-SNB policy divergence",
@@ -10141,6 +11130,52 @@
       "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQMGdiMG0yUWtJY1FUdV9DeXZnbjBTbUg1NjdfbHJuUWUyNkJZY1MxdGUzSE5HNTJkamJpTDBEN3h2NFRuMHhtQ2VmNkktR0V0WnlMMTRuN2pHWGlPOWhnMk9ZMktlMDRDMTBLZmR1Qklvb0ctTURjZXA1VGpld0VEN3VnaWp0MEU4RTA5NUNjZG5yTkI2NmZzZ0dxeG9uYktMcVpuN21ZcENXTC1JZWljMFh5LVpEYl9uckQ4OVRRc09JOXMxakJQcVlNQQ?oc=5"
     },
     {
+      "title": "AUD/USD Price Forecast: Sees further downside below 0.6480",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "NZD",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-14T03:15:40Z",
+      "currencyImpacts": [
+        {
+          "code": "NZD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "AUD/USD Price Forecast: Sees further downside below 0.6480. AUD/USD Price Forecast: Sees further downside below 0.6480 FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for NZD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "AUD/USD Price Forecast: Sees further downside below 0.6480 (FXStreet) — reshapes near-term NZD macro expectations across central banks.",
+        "NZD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "NZD directional bias remains bullish pending confirmation from upcoming prints and volatility."
+      ],
+      "fullArticleText": "AUD/USD Price Forecast: Sees further downside below 0.6480 FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPX0hNNmpsaGlJLWVDXzA5enVMV3NmZk01dFhrRU84Nk0wRlg1RWc0RGxlWGllQU9mTG9VWVJjZ0oyMHF1QUJGejZQb2RYTGdWX2pSUWg4X3VyNzdGcUtzR1lhQkY3Z04yRTJUU0N4V2pYVkhGZnh6WkVzRVd4Y0VWUlZfM1AzTE4wQWc2OXdUdzFfRmpkNGhvZjNVRUtLc0o0?oc=5"
+    },
+    {
+      "title": "US Dollar Index (DXY) sits near March 2025 high, around 105.50 amid Fed bets, Iran risks",
+      "source": "FXStreet",
+      "category": "GEOPOLITICS",
+      "currency": "NZD",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-14T03:06:31Z",
+      "currencyImpacts": [
+        {
+          "code": "NZD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "US Dollar Index (DXY) sits near March 2025 high, around 105.50 amid Fed bets, Iran risks. US Dollar Index (DXY) sits near March 2025 high, around 105.50 amid Fed bets, Iran risks FXStreet From an institutional FX perspective, this geopolitics update shapes near-term pricing for NZD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "US Dollar Index (DXY) sits near March 2025 high, around 105.50 amid Fed bets, Iran risks (FXStreet) — reshapes near-term NZD macro expectations across geopolitics.",
+        "NZD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "NZD directional bias remains bullish pending confirmation from upcoming prints and volatility."
+      ],
+      "fullArticleText": "US Dollar Index (DXY) sits near March 2025 high, around 105.50 amid Fed bets, Iran risks FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQcDFPa1pqeE4zWTVGWUJ4cDFjak5FOWNCREFydUVpMnk2VzNYNWo5bUxHdnVWY0JOd1V1eWJUcnZuN1VXZVdHR2VWOWxLQWRPUGk1RFMxV0tBbDg3RGNBNXRjWmIxTTBkcWw5RGR4d0xMcURFblh6eHgtb0JGQWw5YS1MOXRBS0JXNUdKbU5aNzcyTWtxRmNDQWhVMTR2cHNRUHBEanRkUjFzT0VDTlF1SW9IMENxTXhuOU9JeHczQkZpMHJo?oc=5"
+    },
+    {
       "title": "US President Donald Trump signals possible veto of key defense bill over Iran limits",
       "source": "FXStreet",
       "category": "GEOPOLITICS",
@@ -10162,6 +11197,52 @@
       ],
       "fullArticleText": "US President Donald Trump signals possible veto of key defense bill over Iran limits FXStreet",
       "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNNDJoTW9YREpvUF9PWnpvQzR3akJQVklyS2k4WHhqUkxSOGliY3BaMEdpV05PTFdHTFN1cGE4dHB5ckswRkdfWGQ0SE9OeUhiMG11bk9HRm5sblpnYzJlRzMwNGdEcjRBYUJxSm41N2daZElUczItY3RhNVF4cmE4UVJkeGFpSFhJMTJNbnlfRHVrQkswMlVjMGtMajUyWmlkM0sxeGhfOTRsUDFid085eVBDTWVUN1ZvWk5uM200ejZXd0VlZHc?oc=5"
+    },
+    {
+      "title": "Gold declines to near $3,700 as hawkish Fed outlook weighs",
+      "source": "FXStreet",
+      "category": "COMMODITIES",
+      "currency": "NZD",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-14T02:07:52Z",
+      "currencyImpacts": [
+        {
+          "code": "NZD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "Gold declines to near $3,700 as hawkish Fed outlook weighs. Gold declines to near $3,700 as hawkish Fed outlook weighs FXStreet From an institutional FX perspective, this commodities update shapes near-term pricing for NZD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "Gold declines to near $3,700 as hawkish Fed outlook weighs (FXStreet) — reshapes near-term NZD macro expectations across commodities.",
+        "NZD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "NZD directional bias remains bullish pending confirmation from upcoming prints and volatility."
+      ],
+      "fullArticleText": "Gold declines to near $3,700 as hawkish Fed outlook weighs FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNQ3VfWVpJbWRRQ3c3RlhGd1NlWGRYR0NwbkxRSHg5cVYyZ01ROEdyNzRqYnpGdGZqTW91cnU2QjNpQmI0TUFBSTNmQzd4dnA5dnNNQzBpV21CRWRMVnNLSVFfWkhfMGVkdExLRXNDSE5aZFZJaHJKS3Nra1hGZGJOWWlhT1JhN2ZWaDBRWFhFa3BqMVNDbmM2ZFJ0TUV1R0xCUGc?oc=5"
+    },
+    {
+      "title": "New Zealand Dollar holds steady despite slower Business NZ PSI",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "NZD",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-14T01:21:23Z",
+      "currencyImpacts": [
+        {
+          "code": "NZD",
+          "dir": "BULLISH"
+        }
+      ],
+      "summaryEn": "New Zealand Dollar holds steady despite slower Business NZ PSI. New Zealand Dollar holds steady despite slower Business NZ PSI FXStreet From an institutional FX perspective, this central banks update shapes near-term pricing for NZD interest rate differentials, real yields, and relative positioning against G8 peers.",
+      "keyTakeaways": [
+        "New Zealand Dollar holds steady despite slower Business NZ PSI (FXStreet) — reshapes near-term NZD macro expectations across central banks.",
+        "NZD front-end rate pricing and sovereign yield spreads adjust to the updated policy outlook.",
+        "NZD directional bias remains bullish pending confirmation from upcoming prints and volatility."
+      ],
+      "fullArticleText": "New Zealand Dollar holds steady despite slower Business NZ PSI FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNMUI3Wnk0a1U1SFNWYmtWRTIzWXBEaG5oT3czZDFERXB6dXFkTWNzY05DdEg4Y0pLWVBwTHl1aHhHTVFFX3N6aEpkYXp3cUZoMVRHNmpSdjB4YXZ6RjZpSmd4dS1nU2J3ZktUajhMYkV3MTZ1MVM4aTRNSTdPcU1UYVFXek5VVVMwTDZOdFJOemVUa1djNGtraUZBX2xUSjJ2VDBxcGQyMHk?oc=5"
     },
     {
       "title": "Euro gains ground on ECB rate hike odds",
@@ -80562,6 +81643,23 @@
         "actual": "",
         "forecast": "",
         "previous": "2.48%",
+        "isPassed": false,
+        "source": "TradingView Official Calendar",
+        "history": []
+      },
+      {
+        "date": "2027-01-18",
+        "dayLabel": "Mon, Jan 18",
+        "time": "21:45 UTC",
+        "timestampUtc": "2027-01-18T21:45:00Z",
+        "currency": "NZD",
+        "pillar": "INFLATION",
+        "impact": "LOW",
+        "isMain": false,
+        "title": "Food Price Index MoM",
+        "actual": "",
+        "forecast": "",
+        "previous": "0.50%",
         "isPassed": false,
         "source": "TradingView Official Calendar",
         "history": []
