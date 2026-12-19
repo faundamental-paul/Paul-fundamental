@@ -1009,11 +1009,41 @@ def recalculate_dynamic_g8_profiles(
     scorecards: dict[str, list[dict[str, Any]]],
     stories: list[dict[str, Any]],
 ) -> dict[str, dict[str, Any]]:
-    """Merge all live data sources into G8 profiles and recompute multi-factor 1-100 scores."""
+    """Merge all live data sources into G8 profiles and compute a ~40-factor fundamental score (10-95)."""
     profiles: dict[str, dict[str, Any]] = {}
     is_risk_off = cross_asset.get("regime") == "RISK-OFF"
     wti = float(cross_asset.get("wtiOil") or 75.0)
+    vix = float(cross_asset.get("vix") or 20.0)
+    vix_term = float(cross_asset.get("vixTermSpread") or 0.0)
+    hy_spread = float(cross_asset.get("hySpreadBps") or 340.0)
+    gold_spot = float(cross_asset.get("goldSpot") or 2650.0)
     now = dt.datetime.now(dt.timezone.utc)
+
+    peer_y10 = [float((live_macro.get(c) or {}).get("y10") or (prev_profiles.get(c) or {}).get("y10") or DEFAULT_PROFILES[c]["y10"]) for c in G8]
+    peer_cpi = [float((live_macro.get(c) or {}).get("cpi") or (prev_profiles.get(c) or {}).get("cpi") or DEFAULT_PROFILES[c]["cpi"]) for c in G8]
+    peer_unemp = [float((live_macro.get(c) or {}).get("unemp") or (prev_profiles.get(c) or {}).get("unemp") or DEFAULT_PROFILES[c]["unemp"]) for c in G8]
+    avg_y10 = sum(peer_y10) / max(1, len(peer_y10))
+    avg_cpi = sum(peer_cpi) / max(1, len(peer_cpi))
+    avg_unemp = sum(peer_unemp) / max(1, len(peer_unemp))
+
+    def _age_days(iso_or_date: str) -> float:
+        s = str(iso_or_date or "").strip()
+        if not s:
+            return 999.0
+        try:
+            dt_val = dt.datetime.fromisoformat(s.replace("Z", "+00:00"))
+            if dt_val.tzinfo is None:
+                dt_val = dt_val.replace(tzinfo=dt.timezone.utc)
+            return max(0.0, (now - dt_val).total_seconds() / 86400.0)
+        except Exception:
+            try:
+                dt_val = dt.datetime.fromisoformat(s[:10]).replace(tzinfo=dt.timezone.utc)
+                return max(0.0, (now - dt_val).total_seconds() / 86400.0)
+            except Exception:
+                return 999.0
+
+    def _clamp(v: float, lo: float, hi: float) -> float:
+        return max(lo, min(hi, v))
 
     for ccy in G8:
         base = dict(DEFAULT_PROFILES[ccy])
@@ -1028,12 +1058,17 @@ def recalculate_dynamic_g8_profiles(
         if isinstance(m.get("unemp"), (int, float)):
             prof["unemp"] = m["unemp"]
 
-        prof["real10y"] = round(float(prof.get("y10") or 0) - float(prof.get("cpi") or 0), 2)
+        y10 = float(prof.get("y10") or 0.0)
+        cpi = float(prof.get("cpi") or 0.0)
+        unemp = float(prof.get("unemp") or 4.5)
+        real10y = round(y10 - cpi, 2)
+        prof["real10y"] = real10y
 
         live_policy = live_policies.get(ccy)
         if not isinstance(live_policy, (int, float)) and isinstance(m.get("policy"), (int, float)):
             live_policy = m["policy"]
-        prof["policy"] = round(float(live_policy), 2) if isinstance(live_policy, (int, float)) else None
+        policy = round(float(live_policy), 2) if isinstance(live_policy, (int, float)) else None
+        prof["policy"] = policy
 
         if ccy in live_cot:
             prof["cot"] = {**(prof.get("cot") or {}), **live_cot[ccy]}
@@ -1042,59 +1077,135 @@ def recalculate_dynamic_g8_profiles(
         if ccy in next_meetings:
             prof["nextMeeting"] = next_meetings[ccy]
 
-        # Multi-factor scoring engine (1-100)
-        score = 50.0
-        score += max(-15.0, min(15.0, float(prof["real10y"]) * 8.5))
-        score += max(-6.0, min(6.0, (float(prof.get("y10") or 3.0) - 3.0) * 2.5))
-        if isinstance(prof.get("policy"), (int, float)):
-            score += max(-10.0, min(10.0, (float(prof["policy"]) - 2.5) * 4.0))
-        score += max(-10.0, min(10.0, (4.5 - float(prof.get("unemp") or 4.5)) * 4.0))
+        factors: dict[str, float] = {}
+        factors["policy_level"] = _clamp(((policy if policy is not None else 2.5) - 2.5) * 2.2, -5.5, 5.5)
+        factors["y10_nominal_level"] = _clamp((y10 - 3.0) * 1.1, -3.5, 3.5)
+        factors["y10_vs_g8_avg"] = _clamp((y10 - avg_y10) * 1.4, -3.5, 3.5)
+        factors["real10y_level"] = _clamp(real10y * 3.8, -7.5, 7.5)
+        policy_spread = ((policy - y10) if policy is not None else 0.0)
+        factors["policy_vs_10y_slope"] = _clamp(policy_spread * 0.9, -2.5, 2.5)
+        factors["real_rate_carry_edge"] = _clamp((real10y - 0.5) * 1.6, -3.0, 3.0)
+        factors["prev_real10y_persistence"] = _clamp(
+            (float(prev.get("real10y") if isinstance(prev.get("real10y"), (int, float)) else real10y)) * 1.2,
+            -2.5,
+            2.5,
+        )
 
-        # Recent macro releases (HIGH-impact < 7 days weighted 2.5x)
-        release_delta = 0.0
-        beats = 0
-        misses = 0
+        factors["cpi_distance_2pct"] = _clamp((cpi - 2.0) * 1.1, -2.5, 3.0)
+        factors["cpi_vs_g8_avg"] = _clamp((cpi - avg_cpi) * 0.9, -2.5, 2.5)
+        factors["unemp_level"] = _clamp((4.5 - unemp) * 1.8, -4.5, 4.5)
+        factors["unemp_vs_g8_avg"] = _clamp((avg_unemp - unemp) * 1.3, -3.5, 3.5)
+        prev_unemp = float(prev.get("unemp") if isinstance(prev.get("unemp"), (int, float)) else unemp)
+        factors["unemp_trend_delta"] = _clamp((prev_unemp - unemp) * 3.0, -2.5, 2.5)
+        prev_cpi = float(prev.get("cpi") if isinstance(prev.get("cpi"), (int, float)) else cpi)
+        factors["cpi_stickiness_delta"] = _clamp((cpi - prev_cpi) * 2.5, -2.5, 2.5)
+        factors["inflation_real_buffer"] = _clamp((real10y - max(0.0, cpi - 3.0)) * 1.2, -3.0, 3.0)
+
+        cal_high_recent = cal_high_older = cal_med_recent = cal_med_older = cal_low_recent = cal_prev_momentum = 0.0
+        beats = misses = 0
         for row in scorecards.get(ccy) or []:
             a = _parse_num(row.get("actual"))
             f = _parse_num(row.get("forecast"))
+            p = _parse_num(row.get("previous"))
+            imp = str(row.get("impact") or "LOW").upper()
+            age_d = _age_days(str(row.get("lastReleaseDate") or ""))
+            if a is not None and p is not None and a != p:
+                cal_prev_momentum += 0.6 if a > p else -0.6
             if a is None or f is None or a == f:
                 continue
-            weight = 1.0
-            if str(row.get("impact") or "").upper() == "HIGH":
-                date_str = str(row.get("lastReleaseDate") or "")
-                try:
-                    rdt = dt.datetime.fromisoformat(date_str[:10]).replace(tzinfo=dt.timezone.utc)
-                    if (now - rdt).days <= 7:
-                        weight = 2.5
-                except Exception:
-                    pass
-            if a > f:
-                release_delta += weight
-                beats += 1
-            else:
-                release_delta -= weight
-                misses += 1
-        score += max(-12.0, min(12.0, release_delta))
+            sign = 1.0 if a > f else -1.0
+            beats += 1 if a > f else 0
+            misses += 0 if a > f else 1
+            if imp == "HIGH":
+                if age_d <= 7.0:
+                    cal_high_recent += sign * 3.2
+                elif age_d <= 21.0:
+                    cal_high_older += sign * 1.6
+                else:
+                    cal_high_older += sign * 0.7
+            elif imp == "MEDIUM":
+                if age_d <= 7.0:
+                    cal_med_recent += sign * 1.7
+                elif age_d <= 21.0:
+                    cal_med_older += sign * 0.8
+                else:
+                    cal_med_older += sign * 0.35
+            elif age_d <= 10.0:
+                cal_low_recent += sign * 0.5
 
-        # Tier-1 news sentiment delta
-        bull_news = sum(1 for s in stories if s.get("currency") == ccy and s.get("dir") == "BULLISH")
-        bear_news = sum(1 for s in stories if s.get("currency") == ccy and s.get("dir") == "BEARISH")
-        score += max(-6.0, min(6.0, (bull_news - bear_news) * 1.2))
+        factors["cal_high_lt_7d"] = _clamp(cal_high_recent, -9.0, 9.0)
+        factors["cal_high_older"] = _clamp(cal_high_older, -5.0, 5.0)
+        factors["cal_med_recent"] = _clamp(cal_med_recent, -4.5, 4.5)
+        factors["cal_med_older"] = _clamp(cal_med_older, -2.5, 2.5)
+        factors["cal_low_recent"] = _clamp(cal_low_recent, -1.5, 1.5)
+        factors["cal_seq_momentum"] = _clamp(cal_prev_momentum, -3.0, 3.0)
+        factors["cal_beat_miss_ratio"] = _clamp((beats - misses) * 0.6, -2.5, 2.5)
+        factors["cal_upcoming_event_flag"] = 0.5 if prof.get("nextMeeting") else 0.0
 
-        # CFTC COT positioning
-        net_cot = (prof.get("cot") or {}).get("netContracts")
-        if isinstance(net_cot, (int, float)):
-            score += 5.0 if net_cot > 0 else -5.0 if net_cot < 0 else 0.0
+        news_high_recent = news_high_older = news_med_recent = news_cb_policy = news_geo_tariff = news_macro_data = news_volume_tilt = 0.0
+        for s in stories:
+            if s.get("currency") != ccy:
+                continue
+            s_dir = 1.0 if s.get("dir") == "BULLISH" else -1.0
+            imp = str(s.get("impact") or "MEDIUM").upper()
+            age_d = _age_days(str(s.get("publishedAt") or ""))
+            cat = str(s.get("category") or "")
+            recency = 1.6 if age_d <= 1.0 else 1.25 if age_d <= 3.0 else 1.0 if age_d <= 7.0 else 0.45
+            if imp == "HIGH":
+                if age_d <= 7.0:
+                    news_high_recent += s_dir * 1.4 * recency
+                else:
+                    news_high_older += s_dir * 0.6 * recency
+            elif age_d <= 7.0:
+                news_med_recent += s_dir * 0.75 * recency
+            if cat in ("CENTRAL BANKS", "BONDS / YIELDS"):
+                news_cb_policy += s_dir * 0.55 * recency
+            elif cat in ("GEOPOLITICS", "TRADE / TARIFFS", "FISCAL / DEBT"):
+                news_geo_tariff += s_dir * 0.45 * recency
+            elif cat in ("INFLATION", "LABOR", "GROWTH", "COMMODITIES"):
+                news_macro_data += s_dir * 0.4 * recency
+            news_volume_tilt += s_dir * 0.15
 
-        # Global Risk Regime & WTI Oil terms-of-trade
+        factors["news_high_lt_7d"] = _clamp(news_high_recent, -6.5, 6.5)
+        factors["news_high_older"] = _clamp(news_high_older, -3.0, 3.0)
+        factors["news_med_recent"] = _clamp(news_med_recent, -3.5, 3.5)
+        factors["news_cb_yields"] = _clamp(news_cb_policy, -3.0, 3.0)
+        factors["news_geo_tariffs"] = _clamp(news_geo_tariff, -2.5, 2.5)
+        factors["news_macro_data"] = _clamp(news_macro_data, -2.5, 2.5)
+        factors["news_net_flow"] = _clamp(news_volume_tilt, -2.0, 2.0)
+
+        cot = prof.get("cot") or {}
+        net_cot = cot.get("netContracts")
+        long_cot = float(cot.get("longContracts") or 0.0)
+        short_cot = float(cot.get("shortContracts") or 0.0)
+        cot_ratio = (long_cot - short_cot) / max(1.0, long_cot + short_cot)
+        factors["cot_sign"] = 2.8 if (isinstance(net_cot, (int, float)) and net_cot > 0) else -2.8 if (isinstance(net_cot, (int, float)) and net_cot < 0) else 0.0
+        factors["cot_imbalance_ratio"] = _clamp(cot_ratio * 4.5, -2.5, 2.5)
+
+        reer_val = str(prof.get("reerValuation") or "FAIR VALUE").upper()
+        reer_dev = float(prof.get("reerDeviationPct") or 0.0)
+        factors["reer_valuation_tilt"] = -1.6 if reer_val == "OVERVALUED" else 1.6 if reer_val == "UNDERVALUED" else 0.0
+        factors["reer_deviation_stretch"] = _clamp(-reer_dev * 0.14, -2.0, 2.0)
+        hd_score = float(((prof.get("hawkDove") or {}).get("score")) or 0.0)
+        factors["policy_statement_hawk_dove"] = _clamp(hd_score * 0.45, -4.0, 4.0)
+
+        corrs = prof.get("correlations") or {}
+        c_wti = float(corrs.get("wti") or 0.0)
+        c_gold = float(corrs.get("gold") or 0.0)
+        c_sp = float(corrs.get("sp500") or 0.0)
+        c_vix = float(corrs.get("vix") or 0.0)
         if is_risk_off:
-            score += 7.0 if ccy in ("USD", "CHF") else -5.0 if ccy in ("AUD", "NZD", "EUR") else 0.0
+            factors["regime_safe_haven_beta"] = 4.2 if ccy in ("USD", "CHF") else -3.5 if ccy in ("AUD", "NZD", "EUR") else -1.0 if ccy == "GBP" else 0.5
         else:
-            score += 4.0 if ccy in ("AUD", "GBP", "CAD", "NZD") else -3.0 if ccy in ("JPY", "CHF") else 0.0
-        if wti >= 78.0:
-            score += 2.5 if ccy == "CAD" else -1.5 if ccy in ("EUR", "JPY") else 0.0
+            factors["regime_safe_haven_beta"] = 2.6 if ccy in ("AUD", "GBP", "CAD", "NZD") else -2.0 if ccy in ("JPY", "CHF") else 0.5
+        factors["vix_level_pressure"] = _clamp(((vix - 18.0) * 0.25) * (1.0 if ccy in ("USD", "CHF") else -1.0 if ccy in ("AUD", "NZD") else 0.0), -3.0, 3.0)
+        factors["vix_term_structure"] = _clamp((-vix_term * 0.6) * (1.0 if ccy in ("USD", "CHF") else -1.0 if ccy in ("AUD", "NZD") else 0.0), -2.0, 2.0)
+        factors["hy_credit_spread_pressure"] = _clamp(((hy_spread - 340.0) / 100.0) * (1.5 if ccy in ("USD", "CHF") else -1.5 if ccy in ("AUD", "NZD", "EUR") else 0.0), -2.5, 2.5)
+        factors["wti_terms_of_trade"] = _clamp(((wti - 75.0) / 10.0) * (2.2 if ccy == "CAD" else -1.4 if ccy in ("EUR", "JPY") else 0.0), -3.5, 3.5)
+        factors["gold_reserve_beta"] = _clamp(((gold_spot - 2600.0) / 250.0) * c_gold * 2.0, -2.5, 2.5)
+        factors["corr_composite_tilt"] = _clamp((c_wti * (1.0 if ccy == "CAD" else 0.0) + c_sp * (0.8 if not is_risk_off else -0.8) - c_vix * 0.7), -2.5, 2.5)
 
-        final_score = int(max(10, min(95, round(score))))
+        final_score = int(_clamp(round(50.0 + sum(factors.values())), 10, 95))
         prof["score"] = final_score
         prof["bias"] = "BULLISH" if final_score >= 60 else "BEARISH" if final_score <= 40 else "NEUTRAL"
         prof["stance"] = (
@@ -1103,15 +1214,18 @@ def recalculate_dynamic_g8_profiles(
             else "Neutral Hold" if final_score >= 42
             else "Dovish Easing"
         )
+        prof["scoreFactorsCount"] = len(factors)
+        prof["scoreFactors"] = {k: round(v, 2) for k, v in factors.items()}
         prof["scoreBreakdown"] = {
-            "centralBankPolicy": int(max(10, min(95, round(50 + ((float(prof.get("policy") or 2.5) - 2.5) * 10))))),
-            "yieldsAndCarry": int(max(10, min(95, round(50 + float(prof["real10y"]) * 18)))),
-            "inflationDynamics": int(max(10, min(95, round(70 - abs(float(prof.get("cpi") or 2.5) - 2.0) * 12)))),
-            "laborAndMacroReleases": int(max(10, min(95, round(50 + (4.5 - float(prof.get("unemp") or 4.5)) * 12 + release_delta * 3)))),
-            "cftcInstitutionalFlows": int(max(10, min(95, 68 if (net_cot or 0) > 0 else 34 if (net_cot or 0) < 0 else 50))),
-            "reerAndRiskRegime": int(max(10, min(95, 72 if (is_risk_off and ccy in ("USD", "CHF")) else 38 if (is_risk_off and ccy in ("AUD", "NZD", "EUR")) else 55))),
+            "ratesAndYields": int(_clamp(round(50 + sum(factors[k] for k in ("policy_level", "y10_nominal_level", "y10_vs_g8_avg", "real10y_level", "policy_vs_10y_slope", "real_rate_carry_edge", "prev_real10y_persistence")) * 2.2), 10, 95)),
+            "inflationAndLabor": int(_clamp(round(50 + sum(factors[k] for k in ("cpi_distance_2pct", "cpi_vs_g8_avg", "unemp_level", "unemp_vs_g8_avg", "unemp_trend_delta", "cpi_stickiness_delta", "inflation_real_buffer")) * 2.6), 10, 95)),
+            "calendarSurprises": int(_clamp(round(50 + sum(factors[k] for k in ("cal_high_lt_7d", "cal_high_older", "cal_med_recent", "cal_med_older", "cal_low_recent", "cal_seq_momentum", "cal_beat_miss_ratio", "cal_upcoming_event_flag")) * 2.5), 10, 95)),
+            "newsAndCatalysts": int(_clamp(round(50 + sum(factors[k] for k in ("news_high_lt_7d", "news_high_older", "news_med_recent", "news_cb_yields", "news_geo_tariffs", "news_macro_data", "news_net_flow")) * 3.0), 10, 95)),
+            "positioningAndPolicyStmt": int(_clamp(round(50 + sum(factors[k] for k in ("cot_sign", "cot_imbalance_ratio", "reer_valuation_tilt", "reer_deviation_stretch", "policy_statement_hawk_dove")) * 3.5), 10, 95)),
+            "riskRegimeAndCommodities": int(_clamp(round(50 + sum(factors[k] for k in ("regime_safe_haven_beta", "vix_level_pressure", "vix_term_structure", "hy_credit_spread_pressure", "wti_terms_of_trade", "gold_reserve_beta", "corr_composite_tilt")) * 3.0), 10, 95)),
             "beatsCount": beats,
             "missesCount": misses,
+            "factorsEvaluated": len(factors),
         }
         profiles[ccy] = prof
 
