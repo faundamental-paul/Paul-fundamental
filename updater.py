@@ -1141,6 +1141,21 @@ def _call_gemini_json(prompt, api_key):
             last_err = e
             continue
     raise last_err
+
+
+def maybe_refresh_ai_profiles_with_gemini(profiles, cross_asset, cb_updates):
+    """Refreshes AI policy statements, speech scores, readability briefs and dossiers when new CB headlines appear or after 12h."""
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not api_key:
+        print("[WARN] GEMINI_API_KEY not set; skipping AI refresh.")
+        return profiles
+
+    now_iso = datetime.now(timezone.utc).isoformat()
+    for ccy in G8_CURRENCIES:
+        prof = profiles.get(ccy)
+        if not isinstance(prof, dict):
+            continue
+        cb_items = (cb_updates or {}).get(ccy) or []
         latest_title = cb_items[0]["title"] if cb_items else ""
         prev_title = prof.get("lastCbHeadline", "")
         prev_dossier_dt = parse_date_safe(prof.get("dossierUpdatedAt"))
