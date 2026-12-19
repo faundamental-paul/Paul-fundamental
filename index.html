@@ -2414,7 +2414,7 @@
       const conv = p.convictionNote || {
         level: p.bias === 'NEUTRAL' ? 'Low' : 'Moderate',
         persistencePct: p.score >= 70 ? 75 : 55,
-        horizon: `Through the next ${p.bank} meeting (${p.nextMeeting}) & weekly CFTC COT report.`,
+        horizon: `Through the next ${p.bank} policy window & weekly CFTC COT report.`,
         sizingNote: p.thesisSummary || '',
         refuteTrigger: p.flipRisk || ''
       };
