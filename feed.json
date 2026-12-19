@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T19:00:31.320757Z",
+  "updatedAt": "2026-12-19T19:03:48.808156Z",
   "fxRates": {
     "USD/EUR": 0.93423,
     "USD/GBP": 0.78146,
@@ -98,7 +98,7 @@
         "sp500": -0.02,
         "vix": -0.18
       },
-      "score": 86,
+      "score": 87,
       "bias": "BULLISH",
       "stance": "Hawkish Hold",
       "scoreFactorsCount": 41,
@@ -127,7 +127,7 @@
         "cal_upcoming_event_flag": 0.5,
         "news_high_lt_7d": 6.5,
         "news_high_older": 0.0,
-        "news_med_recent": 2.4,
+        "news_med_recent": 3.34,
         "news_cb_yields": 3.0,
         "news_geo_tariffs": 1.44,
         "news_macro_data": 1.5,
@@ -740,7 +740,7 @@
     }
   },
   "economicCalendar": {
-    "updatedAt": "2026-12-19T19:00:26.037724Z",
+    "updatedAt": "2026-12-19T19:03:43.673490Z",
     "events": [
       {
         "currency": "NZD",
@@ -6771,26 +6771,6 @@
         "Tactical Execution Window: Follow-through depends on confirmation from upcoming Tier-1 macro prints and central bank communication over the next 3–5 sessions."
       ],
       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQNnBJbDZwcWVya002SjhvdnBsVWYzQ3FncURUY0twYk84VDU0cWozbzRNZzJZSG4tY2RIX2pVa1dDRTI2TmNiUDFVTDh6amVZLWc0UzhGTVdvMGxjNm9wZDdmTHAzX21BX3JCVlFDdUxlajlCSDg3dVZYWU03MmlwV0VaQXlIcXpCVTNub1Q3c3dXRUlZUEdQLW5MZk96Z2g0c1F0b3pYS2VRQXQyc3U4QkJHZ1VhUQ?oc=5"
-    },
-    {
-      "title": "U.S. Treasury Yields Rise Following Flurry of Economic Data; Eurozone Yields Mixed - WSJ",
-      "source": "WSJ",
-      "category": "BONDS / YIELDS",
-      "currency": "USD",
-      "dir": "BEARISH",
-      "impact": "MEDIUM",
-      "publishedAt": "2026-12-16T21:26:00Z",
-      "currencyImpacts": {
-        "USD": "BEARISH"
-      },
-      "summaryEn": "U.S. Treasury Yields Rise Following Flurry of Economic Data; Eurozone Yields Mixed - WSJ. Institutional desks tracking USD are reassessing front-end policy expectations, sovereign yield differentials, and cross-asset volatility pricing following this bonds / yields update from WSJ.",
-      "keyTakeaways": [
-        "Policy & Yield Repricing: Markets are calibrating the USD OIS path and 2Y/10Y sovereign curve slope relative to G8 peers after this BONDS / YIELDS headline.",
-        "Cross-Asset Transmission: Flows across equities, crude oil, gold, and credit spreads will determine whether this medium-impact catalyst reinforces or fades spot momentum.",
-        "Positioning & Liquidity Sensitivity: Institutional desks monitor CFTC COT imbalances and intraday option gamma around key spot pivots for USD crosses.",
-        "Tactical Execution Window: Follow-through depends on confirmation from upcoming Tier-1 macro prints and central bank communication over the next 3–5 sessions."
-      ],
-      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQSFdPcFl3UlZ2NmtySkx5M21RVlU1WDc5OFAxNUplVDZSRFkyeGIwOU9tVDktek9ya1dFU2F5cWVvclN5bjRIU1p2RkNtUVBjYTZjM3pnZmM1bGpJWEpnamVxR2FzRXpPWjFZNWU3bno4S2FsblQzUk5jR2ZqdDJwek9XY1Z2S2l5NWtQREtYcTBob1g2OVZ0TWxqSGJYWDdmU094TXlzLXdranNJalFDV2dUNUxHLUx4RTY0dzRodDQzM0stY213VG1UUUk?oc=5"
     }
   ]
 }
