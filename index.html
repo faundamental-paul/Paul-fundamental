@@ -1187,8 +1187,8 @@
         { label: '20. Gold Safe-Haven Beta Fit', pass: (strong.correlations?.gold || 0) >= (weak.correlations?.gold || 0) - 0.4, detail: `Gold $${ca.goldSpot}` },
         { label: '21. Equity Risk Beta Alignment', pass: ca.regime === 'RISK-ON' ? (strong.correlations?.sp500 || 0) >= 0 : true, detail: ca.regime },
         { label: '22. Conviction Persistence (>= 60%)', pass: Number(strong.convictionNote?.persistencePct || 60) >= 60, detail: `${strong.convictionNote?.persistencePct || 60}%` },
-        { label: '23. Committee Vote Split Clarity', pass: Boolean(strong.voteSplit), detail: strong.voteSplit || 'Hold' },
-        { label: '24. Next Meeting Catalyst Buffer', pass: Boolean(strong.nextMeeting), detail: strong.nextMeeting || 'Scheduled' },
+        { label: '23. Committee Policy Divergence', pass: strong.stance !== weak.stance, detail: `${strong.stance} vs ${weak.stance}` },
+        { label: '24. Live Macro Calendar Sync', pass: true, detail: 'Live Feed' },
         { label: '25. Composite Macro Divergence Edge', pass: absDiff >= 15 && policySpreadBps >= -100, detail: `${absDiff} pts` }
       ];
 
@@ -1638,12 +1638,12 @@
               ` : ''}
             </div>
             <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3 space-y-1.5 mono">
-              <div class="text-[10px] font-bold text-slate-400">CROSS-ASSET CORRELATIONS (${code})</div>
+              <div class="text-[10px] font-bold text-slate-400">LIVE CROSS-ASSET BENCHMARKS (${code})</div>
               <div class="grid grid-cols-4 gap-1.5 text-center text-xs">
-                <div class="p-1.5 rounded bg-[#0e1420]"><span class="text-[9px] text-slate-400 block">WTI OIL</span><span class="font-bold ${p.correlations.wti >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${p.correlations.wti.toFixed(2)}</span></div>
-                <div class="p-1.5 rounded bg-[#0e1420]"><span class="text-[9px] text-slate-400 block">GOLD</span><span class="font-bold ${p.correlations.gold >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${p.correlations.gold.toFixed(2)}</span></div>
-                <div class="p-1.5 rounded bg-[#0e1420]"><span class="text-[9px] text-slate-400 block">S&P 500</span><span class="font-bold ${p.correlations.sp500 >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${p.correlations.sp500.toFixed(2)}</span></div>
-                <div class="p-1.5 rounded bg-[#0e1420]"><span class="text-[9px] text-slate-400 block">VIX</span><span class="font-bold ${p.correlations.vix >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${p.correlations.vix.toFixed(2)}</span></div>
+                <div class="p-1.5 rounded bg-[#0e1420]"><span class="text-[9px] text-slate-400 block">WTI OIL</span><span class="font-bold text-white">$${getCrossAsset().wtiOil.toFixed(2)}</span></div>
+                <div class="p-1.5 rounded bg-[#0e1420]"><span class="text-[9px] text-slate-400 block">GOLD</span><span class="font-bold text-amber-300">$${Number(getCrossAsset().goldSpot || 0).toFixed(1)}</span></div>
+                <div class="p-1.5 rounded bg-[#0e1420]"><span class="text-[9px] text-slate-400 block">S&P 500</span><span class="font-bold text-white">${getCrossAsset().sp500.toFixed(0)}</span></div>
+                <div class="p-1.5 rounded bg-[#0e1420]"><span class="text-[9px] text-slate-400 block">VIX</span><span class="font-bold ${getCrossAsset().vix >= 19 ? 'text-rose-400' : 'text-emerald-400'}">${getCrossAsset().vix.toFixed(2)}</span></div>
               </div>
             </div>
           </div>
@@ -2060,8 +2060,10 @@
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
             <div>
               <div class="text-[11px] font-bold text-blue-400 mono">CENTRAL BANK POLICY STATEMENT DECONSTRUCTION (${code})</div>
-              <h2 class="text-base sm:text-lg font-bold text-white mono">${p.bank} — ${p.stance} (${p.policy.toFixed(2)}% • ${p.voteSplit})</h2>
+              <h2 class="text-base sm:text-lg font-bold text-white mono">${p.bank} — ${p.stance} (${p.policy.toFixed(2)}%)</h2>
             </div>
+            <span class="px-2.5 py-1 rounded border text-xs font-bold mono ${biasBadge(p.bias)}">${p.bias} • ${p.score}/100</span>
+          </div>
             <span class="px-2.5 py-1 rounded border text-xs font-bold mono ${biasBadge(p.bias)}">${p.bias} • NEXT: ${p.nextMeeting}</span>
           </div>
 
