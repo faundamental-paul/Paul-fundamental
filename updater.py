@@ -788,10 +788,12 @@ def fetch_economic_calendar_90d(existing_scorecards=None):
             return str(val).strip()
 
     country_batches = ["US", "EU,DE", "GB", "JP", "CH", "AU", "NZ", "CA"]
+    recent_start_dt = (now_utc - timedelta(days=30)).strftime("%Y-%m-%dT00:00:00.000Z")
+    recent_end_dt = (now_utc + timedelta(days=14)).strftime("%Y-%m-%dT23:59:59.000Z")
     for c_batch in country_batches:
         tv_url = (
             f"https://economic-calendar.tradingview.com/events"
-            f"?from={urllib.parse.quote(start_dt)}&to={urllib.parse.quote(end_dt)}"
+            f"?from={urllib.parse.quote(recent_start_dt)}&to={urllib.parse.quote(recent_end_dt)}"
             f"&countries={c_batch}"
         )
         try:
