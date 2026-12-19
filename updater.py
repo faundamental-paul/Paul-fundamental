@@ -1148,27 +1148,6 @@ def _discover_gemini_models(api_key):
     _DISCOVERED_GEMINI_MODELS = found[:3]
     print(f"[OK] Gemini models discovered: {[m for _, m in _DISCOVERED_GEMINI_MODELS]}")
     return _DISCOVERED_GEMINI_MODELS
-            data = json.loads(_http_get_text(url, timeout=10))
-            for m in data.get("models", []):
-                methods = m.get("supportedGenerationMethods") or []
-                name = (m.get("name") or "").replace("models/", "")
-                if "generateContent" in methods and "flash" in name.lower():
-                    found.append((ver, name))
-            if found:
-                break
-        except Exception as e:
-            print(f"[WARN] Gemini ListModels ({ver}) failed: {e}")
-    # Fallback list if ListModels is unavailable
-    if not found:
-        found = [
-            ("v1beta", "gemini-2.5-flash"),
-            ("v1beta", "gemini-2.0-flash"),
-            ("v1beta", "gemini-1.5-flash-latest"),
-            ("v1", "gemini-2.5-flash"),
-        ]
-    _DISCOVERED_GEMINI_MODELS = found
-    print(f"[OK] Gemini models discovered: {[m for _, m in found[:5]]}")
-    return found
 
 
 def _call_gemini_json(prompt, api_key):
