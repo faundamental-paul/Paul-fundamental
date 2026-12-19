@@ -827,11 +827,24 @@ def recalculate_dynamic_g8_profiles(existing_profiles, cross_asset, economic_cal
         lev_net = float(cot.get("leveragedFundsNet") or 0.0)
         am_net = float(cot.get("assetManagersNet") or 0.0)
 
-        corr = prof.get("correlations") or {}
-        vix_beta = float(corr.get("vix") or 0.0)
-        wti_beta = float(corr.get("wti") or 0.0)
-        gold_beta = float(corr.get("gold") or 0.0)
-        sp_beta = float(corr.get("sp500") or 0.0)
+        corr = dict(prof.get("correlations") or {})
+        base_vix_beta = float(corr.get("vix") or 0.0)
+        base_wti_beta = float(corr.get("wti") or 0.0)
+        base_gold_beta = float(corr.get("gold") or 0.0)
+        base_sp_beta = float(corr.get("sp500") or 0.0)
+
+        # Ajustare dinamică ușoară a corelațiilor în funcție de regimul live de piață
+        regime_mult = 1.15 if is_risk_off else 0.90
+        vix_beta = round(max(-0.95, min(0.95, base_vix_beta * regime_mult)), 2)
+        wti_beta = round(max(-0.95, min(0.95, base_wti_beta * (1.10 if wti >= 78.0 else 0.95))), 2)
+        gold_beta = round(max(-0.95, min(0.95, base_gold_beta * (1.10 if gold >= 2600.0 else 0.95))), 2)
+        sp_beta = round(max(-0.95, min(0.95, base_sp_beta * (1.10 if abs(sp500_chg) >= 0.8 else 0.95))), 2)
+        prof["correlations"] = {
+            "vix": vix_beta,
+            "wti": wti_beta,
+            "gold": gold_beta,
+            "sp500": sp_beta,
+        }
         reer_dev = float(prof.get("reerDeviationPct") or 0.0)
 
         # Macro pillar counts (with HIGH 2x & NEW <=7d 1.8x weighting)
@@ -1070,6 +1083,7 @@ Recent Official Central Bank Headlines & Speeches:
 
 Return ONLY valid JSON with these exact keys:
 {{
+  "voteSplit": "e.g. 11-1 Hold | Unanimous Cut | 7-2 Hold",
   "theRead": "3-4 sentence policy statement analysis",
   "whatChanged": "1-2 sentences on what shifted",
   "committeeDynamics": "1-2 sentences on vote split / board tone",
@@ -1105,7 +1119,7 @@ Return ONLY valid JSON with these exact keys:
   }}
 }}"""
                 ai_out = _call_gemini_json(prompt, api_key)
-                for k in ("theRead", "whatChanged", "committeeDynamics", "rateTriggerGuidance", "views", "hawkDove", "readabilityBrief", "thesisHeadline", "thesisSummary", "mostImportantDrivers", "reasons", "bearishReasons", "convictionNote"):
+                for k in ("voteSplit", "theRead", "whatChanged", "committeeDynamics", "rateTriggerGuidance", "views", "hawkDove", "readabilityBrief", "thesisHeadline", "thesisSummary", "mostImportantDrivers", "reasons", "bearishReasons", "convictionNote"):
                     if k in ai_out and ai_out[k]:
                         prof[k] = ai_out[k]
                 if latest_title and latest_title != prev_title:
