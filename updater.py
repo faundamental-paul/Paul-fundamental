@@ -550,6 +550,35 @@ def fetch_economic_calendar_90d(existing_cal: dict[str, Any] | None = None) -> d
                 root = ET.fromstring(xml_text)
                 for ev in root.findall(".//event"):
                     ccy = (ev.findtext("country") or "").strip().upper()
+                    if ccy not in G8:
+                        continue
+                    title = (ev.findtext("title") or "").strip()
+                    if not title:
+                        continue
+                    imp_raw = (ev.findtext("impact") or "Low").strip().upper()
+                    impact = "HIGH" if "HIGH" in imp_raw else "MEDIUM" if "MED" in imp_raw else "LOW"
+                    date_raw = (ev.findtext("date") or "").strip()
+                    ts_iso = ""
+                    try:
+                        pdt = dt.datetime.strptime(date_raw, "%m-%d-%Y").replace(tzinfo=dt.timezone.utc)
+                        ts_iso = pdt.isoformat()
+                    except Exception:
+                        ts_iso = now.isoformat()
+                    events.append({
+                        "currency": ccy,
+                        "title": title,
+                        "pillar": _classify_pillar(title),
+                        "impact": impact,
+                        "timestampUtc": ts_iso,
+                        "date": ts_iso[:10],
+                        "actual": (ev.findtext("actual") or "").strip(),
+                        "forecast": (ev.findtext("forecast") or "").strip(),
+                        "previous": (ev.findtext("previous") or "").strip(),
+                        "source": "ForexFactory",
+                    })
+            except Exception as exc:
+                print(f"[WARN] ForexFactory backup failed ({ff_url}): {exc}")
+
     # Merge rolling 10-print scorecards (seeded with ALL canonical MACRO_TABLE_SPEC + Market Context rows)
     scorecards: dict[str, list[dict[str, Any]]] = {}
     for ccy in G8:
@@ -869,125 +898,125 @@ def fetch_central_bank_rss_updates() -> list[dict[str, Any]]:
     seen_titles: set[str] = set()
     now = dt.datetime.now(dt.timezone.utc)
 
-    for ccy, q in queries:
-        url = (
-            f"https://news.google.com/rss/search?q={urllib.parse.quote(q)}"
-            "&hl=en-US&gl=US&ceid=US:en"
-        )
-        try:
-            xml_text = _http_get_text(url, timeout=10)
-            root = ET.fromstring(xml_text)
-            for item in root.findall(".//item")[:40]:
-                raw_title = (item.findtext("title") or "").strip()
-                link = (item.findtext("link") or "").strip()
-                pub_raw = (item.findtext("pubDate") or "").strip()
-                source_el = item.find("source")
-                source = (source_el.text or "").strip() if source_el is not None else ""
-                if " - " in raw_title:
-                    title_part, trailing = raw_title.rsplit(" - ", 1)
-                    if not source or trailing.lower() == source.lower():
-                        raw_title = title_part.strip()
-                        source = source or trailing.strip()
-                low_src = source.lower()
-                if not any(t1 in low_src for t1 in TIER1_SOURCES):
-                    continue
-                norm_title = re.sub(r"\W+", " ", raw_title.lower()).strip()
-                if not norm_title or norm_title in seen_titles:
-                    continue
-                seen_titles.add(norm_title)
-
-                pub_iso = now.isoformat()
-                if pub_raw:
-                    try:
-                        pdt = parsedate_to_datetime(pub_raw)
-                        if pdt.tzinfo is None:
-                            pdt = pdt.replace(tzinfo=dt.timezone.utc)
-                        if (now - pdt).total_seconds() > 3 * 86400:
-                            continue
-                        pub_iso = pdt.isoformat()
-                    except Exception:
-                        pass
-
-                cat = _classify_news_category(raw_title)
-                low_t = raw_title.lower()
-                direction = "BULLISH" if any(w in low_t for w in ("hawkish", "hike", "surge", "jump", "beat", "strong", "gain", "rise", "rally", "sticky", "rebound", "climb")) else "BEARISH"
-                impact = "HIGH" if any(w in low_t for w in ("fed", "fomc", "ecb", "boe", "boj", "snb", "rba", "rbnz", "boc", "cpi", "inflation", "nfp", "payroll", "rate", "cut", "hike", "tariff", "war", "gdp", "yield", "oil")) else "MEDIUM"
-                items.append({
-                    "title": raw_title,
-                    "source": source or "Tier-1 Wire",
-                    "url": link,
-                    "publishedAt": pub_iso,
-                    "category": cat,
-                    "currency": ccy,
-                    "dir": direction,
-                    "impact": impact,
-                    "currencyImpacts": [{"code": ccy, "dir": direction}],
-                    "summaryEn": (
-                        f"{raw_title} — reported by {source or 'Tier-1 Wire'}. "
-                        f"Categorized under {cat} with {impact.lower()} market sensitivity for {ccy}. "
-                        f"Institutional desks monitor this development for shifts in central bank rate-path pricing, "
-                        f"front-end sovereign yield differentials, and cross-asset volatility transmission."
-                    ),
-                    "keyTakeaways": [
-                        f"Headline driver ({cat}): {raw_title} ({source or 'Tier-1 Wire'}).",
-                        f"Policy & yield curve angle: Reprices near-term {ccy} monetary policy expectations and sovereign spread dynamics relative to G8 peers.",
-                        f"Cross-asset & flow watch: Assesses spillover into FX implied volatility, risk sentiment (VIX / HY spreads), and institutional CFTC positioning.",
-                        f"Tactical desk implication: Monitor upcoming tier-1 {ccy} data releases and central bank commentary for confirmation of directional follow-through.",
-                    ],
-                })
-        except Exception as exc:
-            print(f"[WARN] Tier-1 news RSS failed for {ccy}: {exc}")
-
-    items.sort(key=lambda x: x.get("publishedAt") or "", reverse=True)
-    print(f"[OK] Tier-1 G8 news wire synced: {len(items)} fresh articles across all 9 categories.")
-    return items
-
-
-def fetch_fred_cross_asset(prev_cross_asset: dict[str, Any]) -> dict[str, Any]:
-    """Fetch free public FRED CSV series for VIX, VIX3M, HY Spread, WTI & live Gold Spot."""
-    out = dict(prev_cross_asset or {"regime": "RISK-OFF", "vix": 20.4, "vix3m": 21.8, "hySpreadBps": 342, "wtiOil": 79.85, "goldSpot": 2684.5})
-    series_map = {
-        "vix": "VIXCLS",
-        "vix3m": "VXVCLS",
-        "hySpreadBps": "BAMLH0A0HYM2",
-        "wtiOil": "DCOILWTICO",
+def fetch_fred_g8_macro() -> dict[str, dict[str, float]]:
+    """Fetch official G8 macro series (policy, 10Y yield, CPI YoY, unemployment) from FRED public CSV."""
+    series_spec: dict[str, dict[str, tuple[str, bool]]] = {
+        "USD": {
+            "policy": ("FEDFUNDS", False),
+            "y10": ("DGS10", False),
+            "cpi": ("CPIAUCSL", True),
+            "unemp": ("UNRATE", False),
+        },
+        "EUR": {
+            "policy": ("ECBDFR", False),
+            "y10": ("IRLTLT01EZM156N", False),
+            "cpi": ("CP0000EZ19M086NEST", True),
+            "unemp": ("LRHUTTTTEZM156S", False),
+        },
+        "GBP": {
+            "y10": ("IRLTLT01GBM156N", False),
+            "cpi": ("GBRCPIALLMINMEI", True),
+            "unemp": ("LRHUTTTTGBM156S", False),
+        },
+        "JPY": {
+            "y10": ("IRLTLT01JPM156N", False),
+            "cpi": ("JPNCPIALLMINMEI", True),
+            "unemp": ("LRHUTTTTJPM156S", False),
+        },
+        "CHF": {
+            "y10": ("IRLTLT01CHM156N", False),
+            "cpi": ("CHECPIALLMINMEI", True),
+            "unemp": ("LRHUTTTTCHM156S", False),
+        },
+        "AUD": {
+            "y10": ("IRLTLT01AUM156N", False),
+            "cpi": ("AUSCPIALLQINMEI", True),
+            "unemp": ("LRHUTTTTAUM156S", False),
+        },
+        "NZD": {
+            "y10": ("IRLTLT01NZM156N", False),
+            "cpi": ("NZLCPIALLQINMEI", True),
+            "unemp": ("LRUNTTTTNZQ156S", False),
+        },
+        "CAD": {
+            "y10": ("IRLTLT01CAM156N", False),
+            "cpi": ("CANCPIALLMINMEI", True),
+            "unemp": ("LRHUTTTTCAM156S", False),
+        },
     }
-    for key, sid in series_map.items():
-        try:
-            csv_text = _http_get_text(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}", timeout=8)
-            lines = [ln.strip() for ln in csv_text.splitlines() if ln.strip() and not ln.startswith(("DATE", "observation_date"))]
-            for ln in reversed(lines):
-                parts = ln.split(",")
-                if len(parts) == 2 and parts[1] not in ("", "."):
-                    try:
-                        val = float(parts[1])
-                    except ValueError:
+    out: dict[str, dict[str, float]] = {}
+    points_total = 0
+
+    for ccy, mapping in series_spec.items():
+        ccy_data: dict[str, float] = {}
+        for field, (sid, is_yoy_index) in mapping.items():
+            try:
+                csv_text = _http_get_text(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}", timeout=8)
+                vals: list[float] = []
+                for ln in csv_text.splitlines():
+                    ln = ln.strip()
+                    if not ln or ln.startswith(("DATE", "observation_date")):
                         continue
-                    out[key] = round(val * 100) if (key == "hySpreadBps" and val < 25) else round(val, 2)
-                    break
-        except Exception as exc:
-            print(f"[WARN] FRED {sid} sync failed: {exc}")
+                    parts = ln.split(",")
+                    if len(parts) == 2 and parts[1] not in ("", "."):
+                        try:
+                            vals.append(float(parts[1]))
+                        except ValueError:
+                            continue
+                if not vals:
+                    continue
+                if is_yoy_index:
+                    lookback = 4 if "Q" in sid else 12
+                    if len(vals) > lookback and vals[-1 - lookback] > 0:
+                        ccy_data[field] = round(((vals[-1] / vals[-1 - lookback]) - 1.0) * 100.0, 2)
+                        points_total += 1
+                else:
+                    ccy_data[field] = round(vals[-1], 2)
+                    points_total += 1
+            except Exception as exc:
+                print(f"[WARN] FRED {sid} sync failed: {exc}")
+        if ccy_data:
+            out[ccy] = ccy_data
 
-    live_gold = fetch_gold_spot()
-    if live_gold is not None:
-        out["goldSpot"] = live_gold
-
-    vix = float(out.get("vix") or 20.0)
-    hy = float(out.get("hySpreadBps") or 340)
-    out["vixTermSpread"] = round(float(out.get("vix3m") or vix) - vix, 2)
-    out["regime"] = "RISK-OFF" if (vix >= 19.0 or hy >= 360) else "RISK-ON"
-    sentiment = max(5, min(95, round(100 - ((vix - 12) * 3.2 + (hy - 280) * 0.12))))
-    out["riskSentimentScore"] = sentiment
-    out["riskOffIntensity"] = 100 - sentiment
-    out["regimeSummary"] = (
-        f"Current global risk regime is {out['regime']} (Risk-Off Intensity {out['riskOffIntensity']}/100, "
-        f"Sentiment {sentiment}/100), anchored by VIX at {vix}, VIX term spread at {out['vixTermSpread']}, "
-        f"HY credit spreads at {hy} bps, WTI at ${out.get('wtiOil')}, and Gold Spot at ${out.get('goldSpot')}. "
-        f"Institutional desks weight geopolitical escalation, sanctions/tariffs, energy supply shocks, and central "
-        f"bank liquidity transmission before sizing high-beta G8 exposures."
-    )
-    print(f"[OK] Cross-asset synced: {out['regime']} (VIX {vix}, HY {hy} bps, Gold ${out.get('goldSpot')})")
+    print(f"[OK] FRED G8 macro synced: {points_total} series points.")
     return out
+
+
+def _call_gemini_compact(prompt: str, api_key: str, model: str, timeout: int = 45) -> dict[str, Any] | None:
+    """Call Gemini generateContent endpoint and parse strict JSON safely."""
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{urllib.parse.quote(model, safe='')}:generateContent?key={urllib.parse.quote(api_key, safe='')}"
+    payload = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {
+            "temperature": 0.35,
+            "maxOutputTokens": 8192,
+            "responseMimeType": "application/json",
+        },
+    }
+    try:
+        req = urllib.request.Request(
+            url,
+            data=json.dumps(payload).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            body = json.loads(resp.read().decode("utf-8", errors="replace"))
+        text = (
+            body.get("candidates", [{}])[0]
+            .get("content", {})
+            .get("parts", [{}])[0]
+            .get("text", "")
+            .strip()
+        )
+        if not text:
+            return None
+        cleaned = re.sub(r"^`{3}(?:json)?\s*|\s*`{3}$", "", text, flags=re.IGNORECASE | re.DOTALL).strip()
+        parsed = json.loads(cleaned)
+        return parsed if isinstance(parsed, dict) else None
+    except Exception as exc:
+        print(f"[WARN] Gemini call failed on {model}: {exc}")
+        return None
 
 
 def _build_regime_narrative_fallback(cross_asset: dict[str, Any], cb_items: list[dict[str, Any]]) -> str:
@@ -1077,9 +1106,6 @@ def _refresh_regime_narrative_with_gemini(
         if len(narrative.split()) >= 350:
             return narrative
     return fallback
-    except Exception as exc:
-        print(f"[WARN] Gemini call failed on {model}: {exc}")
-    return None
 
 
 def _refresh_single_ccy_ai(
