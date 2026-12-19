@@ -700,8 +700,27 @@ def fetch_central_bank_rss_updates(existing_stories: list[dict[str, Any]] | None
 def _match_canonical_spec(ccy: str, title: str) -> tuple[str, str, str] | None:
     t = title.lower()
     for canon_title, pillar, imp, aliases in MACRO_TABLE_SPEC.get(ccy, []):
-        if any(a in t for a in aliases):
-            return canon_title, pillar, imp
+        for a in aliases:
+            if a in t:
+                return canon_title, pillar, imp
+    # Extra TradingView exact-title fallbacks so core indicators never stay blank
+    if ccy == "USD":
+        if "core inflation rate yoy" in t:
+            return "Core CPI YoY", "INFLATION", "HIGH"
+        if "core inflation rate mom" in t:
+            return "Core CPI MoM", "INFLATION", "HIGH"
+        if "inflation rate yoy" in t:
+            return "Headline CPI YoY", "INFLATION", "HIGH"
+        if "inflation rate mom" in t:
+            return "Headline CPI MoM", "INFLATION", "HIGH"
+        if "gdp growth rate" in t and "qoq" in t:
+            return "Preliminary / Final GDP QoQ", "GROWTH", "HIGH"
+        if "non farm payrolls" in t or "nonfarm payrolls" in t:
+            return "Nonfarm Payrolls (NFP)", "LABOR", "HIGH"
+        if "retail sales mom" in t and "ex" not in t and "core" not in t:
+            return "Advance Retail Sales MoM", "GROWTH", "HIGH"
+        if "core retail sales" in t or "retail sales ex autos" in t:
+            return "Core Retail Sales MoM", "GROWTH", "HIGH"
     return None
 
 
@@ -721,7 +740,8 @@ def fetch_economic_calendar_90d(existing_cal: dict[str, Any] | None = None) -> d
     existing_cal = existing_cal if isinstance(existing_cal, dict) else {}
     existing_scorecards = existing_cal.get("scorecards") if isinstance(existing_cal.get("scorecards"), dict) else {}
     now = dt.datetime.now(dt.timezone.utc)
-    from_str = (now - dt.timedelta(days=90)).strftime("%Y-%m-%dT00:00:00.000Z")
+    # 180-day lookback catches quarterly GDP / ECI / AUD & NZD CPI so rows are never empty
+    from_str = (now - dt.timedelta(days=180)).strftime("%Y-%m-%dT00:00:00.000Z")
     to_str = (now + dt.timedelta(days=35)).strftime("%Y-%m-%dT23:59:59.000Z")
 
     batches = [
@@ -830,22 +850,22 @@ def fetch_economic_calendar_90d(existing_cal: dict[str, Any] | None = None) -> d
             if ev["actual"]:
                 if row["actual"] and row["actual"] != ev["actual"]:
                     row["previous"] = row["actual"]
-                    row["history"].insert(0, {
-                        "date": ev["date"][:10],
-                        "actual": ev["actual"],
-                        "forecast": ev["forecast"],
-                        "previous": row["previous"],
-                    })
-                    row["history"] = row["history"][:10]
-                elif not row["previous"] and ev["previous"]:
-                    row["previous"] = ev["previous"]
-                row["actual"] = ev["actual"]
-                row["forecast"] = ev["forecast"] or row["forecast"]
-                row["lastReleaseDate"] = ev["date"] or row["lastReleaseDate"]
-            elif ev["forecast"] and not row["forecast"]:
-                row["forecast"] = ev["forecast"]
+        # Keep rows that have live/historical data, then strictly sort:
+        # 1) HIGH -> MEDIUM -> LOW
+        # 2) Confidence / Sentiment ALWAYS last in each category
+        rows_out = [
+            r for r in by_title.values()
+            if r.get("actual") or r.get("forecast") or r.get("previous")
+        ]
+        imp_rank = {"HIGH": 0, "MEDIUM": 1, "LOW": 2}
+        def _sort_key(r: dict[str, Any]) -> tuple[int, int, int, str]:
+            t_low = str(r.get("title") or "").lower()
+            is_conf = 1 if ("confidence" in t_low or "sentiment" in t_low) else 0
+            has_actual = 0 if r.get("actual") else 1
+            return (is_conf, imp_rank.get(str(r.get("impact") or "LOW").upper(), 2), has_actual, t_low)
 
-        scorecards[ccy] = list(by_title.values())[:150]
+        rows_out.sort(key=_sort_key)
+        scorecards[ccy] = rows_out[:150]
 
     return {
         "updatedAt": now.isoformat().replace("+00:00", "Z"),
@@ -1063,6 +1083,56 @@ def recalculate_dynamic_g8_profiles(
         factors["corr_composite_tilt"] = _clamp((c_wti * (1.0 if ccy == "CAD" else 0.0) + c_sp * (0.8 if not is_risk_off else -0.8) - c_vix * 0.7), -2.5, 2.5)
 
         final_score = int(_clamp(round(50.0 + sum(factors.values())), 10, 95))
+        prof["score"] = final_score
+        prof["bias"] = "BULLISH" if final_score >= 60 else "BEARISH" if final_score <= 40 else "NEUTRAL"
+        prof["stance"] = (
+            "Hawkish Hold" if final_score >= 70
+            else "Gradual / Restrictive" if final_score >= 58
+            else "Neutral Hold" if final_score >= 42
+            else "Dovish Easing"
+        )
+        prof["scoreFactorsCount"] = len(factors)
+        prof["scoreFactors"] = {k: round(v, 2) for k, v in factors.items()}
+        prof["scoreBreakdown"] = {
+            "ratesAndYields": int(_clamp(round(50 + sum(factors[k] for k in ("policy_level", "y10_nominal_level", "y10_vs_g8_avg", "real10y_level", "policy_vs_10y_slope", "real_rate_carry_edge", "prev_real10y_persistence")) * 2.2), 10, 95)),
+            "inflationAndLabor": int(_clamp(round(50 + sum(factors[k] for k in ("cpi_distance_2pct", "cpi_vs_g8_avg", "unemp_level", "unemp_vs_g8_avg", "unemp_trend_delta", "cpi_stickiness_delta", "inflation_real_buffer")) * 2.6), 10, 95)),
+            "calendarSurprises": int(_clamp(round(50 + sum(factors[k] for k in ("cal_high_lt_7d", "cal_high_older", "cal_med_recent", "cal_med_older", "cal_low_recent", "cal_seq_momentum", "cal_beat_miss_ratio", "cal_upcoming_event_flag")) * 2.5), 10, 95)),
+            "newsAndCatalysts": int(_clamp(round(50 + sum(factors[k] for k in ("news_high_lt_7d", "news_high_older", "news_med_recent", "news_cb_yields", "news_geo_tariffs", "news_macro_data", "news_net_flow")) * 3.0), 10, 95)),
+            "positioningAndPolicyStmt": int(_clamp(round(50 + sum(factors[k] for k in ("cot_sign", "cot_imbalance_ratio", "reer_valuation_tilt", "reer_deviation_stretch", "policy_statement_hawk_dove")) * 3.5), 10, 95)),
+            "riskRegimeAndCommodities": int(_clamp(round(50 + sum(factors[k] for k in ("regime_safe_haven_beta", "vix_level_pressure", "vix_term_structure", "hy_credit_spread_pressure", "wti_terms_of_trade", "gold_reserve_beta", "corr_composite_tilt")) * 3.0), 10, 95)),
+            "beatsCount": beats,
+            "missesCount": misses,
+            "factorsEvaluated": len(factors),
+        }
+        profiles[ccy] = prof
+
+    return profiles
+
+
+def _call_gemini_compact(prompt: str, api_key: str, model: str) -> dict[str, Any]:
+    """Call Gemini REST API and return parsed JSON."""
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{urllib.parse.quote(model)}:generateContent?key={urllib.parse.quote(api_key)}"
+    payload = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {
+            "temperature": 0.4,
+            "maxOutputTokens": 8192,
+            "responseMimeType": "application/json",
+        },
+    }
+    req = urllib.request.Request(
+        url,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=90) as resp:
+        data = json.loads(resp.read().decode("utf-8", errors="replace"))
+    raw = data["candidates"][0]["content"]["parts"][0]["text"].strip()
+    cleaned = re.sub(r"^`{3}(?:json)?\s*|\s*`{3}$", "", raw, flags=re.IGNORECASE | re.DOTALL).strip()
+    return json.loads(cleaned)
+
+
 def _hours_since(iso_ts: str) -> float:
     s = str(iso_ts or "").strip()
     if not s:
