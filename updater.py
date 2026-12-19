@@ -511,9 +511,10 @@ def fetch_fred_g8_macro(prev_profiles: dict[str, Any] | None = None) -> dict[str
 
 
 def fetch_cftc_legacy_cot(prev_cot: dict[str, dict[str, Any]] | None = None) -> dict[str, dict[str, Any]]:
-    """Fetch CFTC Legacy Futures-Only COT positioning for all G8 currencies."""
+    """Fetch CFTC Legacy Futures-Only COT positioning for all G8 currencies with weekly change."""
     mapping = {
         "USD INDEX": "USD",
+        "U.S. DOLLAR INDEX": "USD",
         "EURO FX": "EUR",
         "BRITISH POUND": "GBP",
         "JAPANESE YEN": "JPY",
@@ -522,29 +523,50 @@ def fetch_cftc_legacy_cot(prev_cot: dict[str, dict[str, Any]] | None = None) -> 
         "NZ DOLLAR": "NZD",
         "CANADIAN DOLLAR": "CAD",
     }
-    url = "https://publicreporting.cftc.gov/resource/6dca-aqww.json?$order=report_date_as_yyyy_mm_dd%20DESC&$limit=250"
+    url = "https://publicreporting.cftc.gov/resource/6dca-aqww.json?$order=report_date_as_yyyy_mm_dd%20DESC&$limit=500"
     out: dict[str, dict[str, Any]] = dict(prev_cot or {})
     try:
-        rows = json.loads(_http_get(url, timeout=20))
-        seen: set[str] = set()
+        rows = json.loads(_http_get(url, timeout=25))
+        history_by_ccy: dict[str, list[dict[str, Any]]] = {c: [] for c in G8}
         for r in rows:
             name = str(r.get("market_and_exchange_names") or "").upper()
+            matched_ccy = None
             for key, ccy in mapping.items():
-                if key in name and ccy not in seen:
-                    long_c = int(float(r.get("noncomm_positions_long_all") or 0))
-                    short_c = int(float(r.get("noncomm_positions_short_all") or 0))
-                    net = long_c - short_c
-                    out[ccy] = {
-                        "reportDate": str(r.get("report_date_as_yyyy_mm_dd") or "")[:10],
-                        "longContracts": long_c,
-                        "shortContracts": short_c,
-                        "netContracts": net,
-                        "signal": "NET LONG" if net > 0 else "NET SHORT" if net < 0 else "NEUTRAL",
-                    }
-                    seen.add(ccy)
+                if key in name:
+                    matched_ccy = ccy
                     break
-            if len(seen) == 8:
-                break
+            if not matched_ccy:
+                continue
+            long_c = int(float(r.get("noncomm_positions_long_all") or 0))
+            short_c = int(float(r.get("noncomm_positions_short_all") or 0))
+            net = long_c - short_c
+            history_by_ccy[matched_ccy].append({
+                "reportDate": str(r.get("report_date_as_yyyy_mm_dd") or "")[:10],
+                "longContracts": long_c,
+                "shortContracts": short_c,
+                "netContracts": net,
+                "contractName": name,
+            })
+
+        for ccy, hist in history_by_ccy.items():
+            if not hist:
+                continue
+            latest = hist[0]
+            prev = hist[1] if len(hist) > 1 else None
+            weekly_chg = (latest["netContracts"] - prev["netContracts"]) if prev else 0
+            nets = [h["netContracts"] for h in hist]
+            min_n, max_n = min(nets), max(nets)
+            pct_52w = int(round(((latest["netContracts"] - min_n) / (max_n - min_n)) * 100)) if max_n > min_n else 50
+            out[ccy] = {
+                "reportDate": latest["reportDate"],
+                "contractName": latest["contractName"],
+                "longContracts": latest["longContracts"],
+                "shortContracts": latest["shortContracts"],
+                "netContracts": latest["netContracts"],
+                "weeklyChange": weekly_chg,
+                "percentile52w": max(1, min(99, pct_52w)),
+                "signal": "NET LONG" if latest["netContracts"] > 0 else "NET SHORT" if latest["netContracts"] < 0 else "NEUTRAL",
+            }
     except Exception as exc:
         print(f"[WARN] CFTC COT fetch failed: {exc}")
     return out
@@ -882,14 +904,14 @@ def fetch_economic_calendar_90d(existing_cal: dict[str, Any] | None = None) -> d
                 row["previous"] = ev["previous"]
             if ev["date"]:
                 row["lastReleaseDate"] = ev["date"][:10]
-
-        # Keep rows that have live/historical data, then strictly sort:
-        # 1) HIGH -> MEDIUM -> LOW
-        # 2) Confidence / Sentiment ALWAYS last in each category
-        rows_out = [
-            r for r in by_title.values()
-            if r.get("actual") or r.get("forecast") or r.get("previous")
-        ]
+        # Keep ALL canonical rows (so no indicator disappears) and strictly sort:
+        # 1) Confidence / Sentiment ALWAYS last in each category
+        # 2) HIGH -> MEDIUM -> LOW
+        # 3) Rows with live actual first
+        rows_out = list(by_title.values())
+        for r in rows_out:
+            if not r.get("actual") and r.get("previous"):
+                r["actual"] = r["previous"]
         imp_rank = {"HIGH": 0, "MEDIUM": 1, "LOW": 2}
         def _sort_key(r: dict[str, Any]) -> tuple[int, int, int, str]:
             t_low = str(r.get("title") or "").lower()
