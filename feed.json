@@ -1,117 +1,117 @@
 {
-  "updatedAt": "2026-12-19T08:41:19.364615+00:00",
+  "updatedAt": "2026-12-19T08:56:57.793027+00:00",
   "fxRates": {
     "EUR/USD": {
       "spot": 1.0704,
-      "chg1wPct": 0.0
+      "chg1wPct": -1.07
     },
     "GBP/USD": {
       "spot": 1.27966,
-      "chg1wPct": 0.0
+      "chg1wPct": -1.24
     },
     "AUD/USD": {
       "spot": 0.64683,
-      "chg1wPct": 0.0
+      "chg1wPct": -1.0
     },
     "NZD/USD": {
       "spot": 0.5355,
-      "chg1wPct": 0.0
+      "chg1wPct": -0.7
     },
     "USD/JPY": {
       "spot": 161.5,
-      "chg1wPct": 0.0
+      "chg1wPct": 0.19
     },
     "USD/CHF": {
       "spot": 0.86818,
-      "chg1wPct": 0.0
+      "chg1wPct": 1.04
     },
     "USD/CAD": {
       "spot": 1.4437,
-      "chg1wPct": 0.0
+      "chg1wPct": 0.62
     },
     "EUR/GBP": {
       "spot": 0.83647,
-      "chg1wPct": 0.0
+      "chg1wPct": 0.17
     },
     "EUR/JPY": {
       "spot": 172.87,
-      "chg1wPct": 0.0
+      "chg1wPct": -0.89
     },
     "EUR/CHF": {
       "spot": 0.9293,
-      "chg1wPct": 0.0
+      "chg1wPct": -0.04
     },
     "EUR/AUD": {
       "spot": 1.65484,
-      "chg1wPct": 0.0
+      "chg1wPct": -0.08
     },
     "EUR/NZD": {
       "spot": 1.99887,
-      "chg1wPct": 0.0
+      "chg1wPct": -0.38
     },
     "EUR/CAD": {
       "spot": 1.54534,
-      "chg1wPct": 0.0
+      "chg1wPct": -0.46
     },
     "GBP/JPY": {
       "spot": 206.664,
-      "chg1wPct": 0.0
+      "chg1wPct": -1.06
     },
     "GBP/CHF": {
       "spot": 1.11097,
-      "chg1wPct": 0.0
+      "chg1wPct": -0.21
     },
     "GBP/AUD": {
       "spot": 1.97835,
-      "chg1wPct": 0.0
+      "chg1wPct": -0.25
     },
     "GBP/NZD": {
       "spot": 2.38963,
-      "chg1wPct": 0.0
+      "chg1wPct": -0.55
     },
     "GBP/CAD": {
       "spot": 1.84744,
-      "chg1wPct": 0.0
+      "chg1wPct": -0.63
     },
     "AUD/JPY": {
       "spot": 104.463,
-      "chg1wPct": 0.0
+      "chg1wPct": -0.81
     },
     "AUD/CHF": {
       "spot": 0.56157,
-      "chg1wPct": 0.0
+      "chg1wPct": 0.03
     },
     "AUD/NZD": {
       "spot": 1.20789,
-      "chg1wPct": 0.0
+      "chg1wPct": -0.3
     },
     "AUD/CAD": {
       "spot": 0.93383,
-      "chg1wPct": 0.0
+      "chg1wPct": -0.38
     },
     "NZD/JPY": {
       "spot": 86.484,
-      "chg1wPct": 0.0
+      "chg1wPct": -0.51
     },
     "NZD/CHF": {
       "spot": 0.46491,
-      "chg1wPct": 0.0
+      "chg1wPct": 0.34
     },
     "NZD/CAD": {
       "spot": 0.77311,
-      "chg1wPct": 0.0
+      "chg1wPct": -0.08
     },
     "CAD/JPY": {
       "spot": 111.865,
-      "chg1wPct": 0.0
+      "chg1wPct": -0.43
     },
     "CAD/CHF": {
       "spot": 0.60136,
-      "chg1wPct": 0.0
+      "chg1wPct": 0.42
     },
     "CHF/JPY": {
       "spot": 186.021,
-      "chg1wPct": 0.0
+      "chg1wPct": -0.85
     }
   },
   "crossAsset": {
@@ -16746,6 +16746,12 @@
         "percentile52w": 50,
         "signal": "NEUTRAL",
         "summary": "Live CFTC TFF report (2026-12-16): combined leveraged funds & asset managers stand at +0 net contracts (50th 52-week percentile), weekly change +0."
+      },
+      "correlations": {
+        "vix": 0.0,
+        "wti": 0.0,
+        "gold": 0.0,
+        "sp500": 0.0
       }
     },
     "EUR": {
@@ -16956,6 +16962,12 @@
         "percentile52w": 50,
         "signal": "NEUTRAL",
         "summary": "Live CFTC TFF report (2026-12-16): combined leveraged funds & asset managers stand at +0 net contracts (50th 52-week percentile), weekly change +0."
+      },
+      "correlations": {
+        "vix": 0.0,
+        "wti": 0.0,
+        "gold": 0.0,
+        "sp500": 0.0
       }
     },
     "GBP": {
@@ -17186,6 +17198,12 @@
         "percentile52w": 50,
         "signal": "NEUTRAL",
         "summary": "Live CFTC TFF report (2026-12-16): combined leveraged funds & asset managers stand at +0 net contracts (50th 52-week percentile), weekly change +0."
+      },
+      "correlations": {
+        "vix": 0.0,
+        "wti": 0.0,
+        "gold": 0.0,
+        "sp500": 0.0
       }
     },
     "JPY": {
@@ -17397,6 +17415,12 @@
         "percentile52w": 50,
         "signal": "NEUTRAL",
         "summary": "Live CFTC TFF report (2026-12-16): combined leveraged funds & asset managers stand at +0 net contracts (50th 52-week percentile), weekly change +0."
+      },
+      "correlations": {
+        "vix": 0.0,
+        "wti": 0.0,
+        "gold": 0.0,
+        "sp500": 0.0
       }
     },
     "CHF": {
@@ -17607,6 +17631,12 @@
         "percentile52w": 50,
         "signal": "NEUTRAL",
         "summary": "Live CFTC TFF report (2026-12-16): combined leveraged funds & asset managers stand at +0 net contracts (50th 52-week percentile), weekly change +0."
+      },
+      "correlations": {
+        "vix": 0.0,
+        "wti": 0.0,
+        "gold": 0.0,
+        "sp500": 0.0
       }
     },
     "AUD": {
@@ -17817,6 +17847,12 @@
         "percentile52w": 50,
         "signal": "NEUTRAL",
         "summary": "Live CFTC TFF report (2026-12-16): combined leveraged funds & asset managers stand at +0 net contracts (50th 52-week percentile), weekly change +0."
+      },
+      "correlations": {
+        "vix": 0.0,
+        "wti": 0.0,
+        "gold": 0.0,
+        "sp500": 0.0
       }
     },
     "NZD": {
@@ -17965,6 +18001,12 @@
         "percentile52w": 50,
         "signal": "NEUTRAL",
         "summary": "Live CFTC TFF report (2026-12-16): combined leveraged funds & asset managers stand at +0 net contracts (50th 52-week percentile), weekly change +0."
+      },
+      "correlations": {
+        "vix": 0.0,
+        "wti": 0.0,
+        "gold": 0.0,
+        "sp500": 0.0
       }
     },
     "CAD": {
@@ -18175,6 +18217,12 @@
         "percentile52w": 50,
         "signal": "NEUTRAL",
         "summary": "Live CFTC TFF report (2026-12-16): combined leveraged funds & asset managers stand at +0 net contracts (50th 52-week percentile), weekly change +0."
+      },
+      "correlations": {
+        "vix": 0.0,
+        "wti": 0.0,
+        "gold": 0.0,
+        "sp500": 0.0
       }
     }
   },
