@@ -346,6 +346,49 @@ def fetch_live_y10_yields():
     return out
 
 
+def fetch_live_bis_reer():
+    """Fetches official BIS Broad Real Effective Exchange Rate (REER) from FRED and computes 5Y deviation."""
+    fred_reer_map = {
+        "USD": "RBUSBIS",
+        "EUR": "RBXMBIS",
+        "GBP": "RBGBBIS",
+        "JPY": "RBJPBIS",
+        "CHF": "RBCHBIS",
+        "AUD": "RBAUBIS",
+        "NZD": "RBNZBIS",
+        "CAD": "RBCABIS",
+    }
+    out = {}
+
+    def _fetch_one(item):
+        ccy, sid = item
+        try:
+            url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}"
+            lines = [ln.strip() for ln in _http_get_text(url, timeout=8).splitlines() if ln.strip()]
+            vals = []
+            for ln in reversed(lines[1:]):
+                parts = ln.split(",")
+                if len(parts) >= 2 and parts[1] not in ("", "."):
+                    vals.append(float(parts[1]))
+                    if len(vals) >= 60:  # ultimii 5 ani (date lunare BIS)
+                        break
+            if len(vals) >= 12:
+                latest = vals[0]
+                avg_5y = sum(vals) / len(vals)
+                if avg_5y:
+                    dev_pct = round(((latest - avg_5y) / avg_5y) * 100.0, 2)
+                    label = "UNDERVALUED" if dev_pct <= -3.0 else ("OVERVALUED" if dev_pct >= 3.0 else "FAIR VALUE")
+                    return ccy, (label, dev_pct)
+        except Exception:
+            pass
+        return ccy, None
+
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        for ccy, res in ex.map(_fetch_one, fred_reer_map.items()):
+            if res is not None:
+                out[ccy] = res
+    print(f"[OK] Live BIS REER synced from FRED: {len(out)}/8 G8 currencies.")
+    return out
 def _normalize_title_key(title):
     t = (title or "").lower()
     t = t.replace("m/m", "mom").replace("y/y", "yoy").replace("q/q", "qoq")
@@ -690,11 +733,12 @@ def _score_macro_pillar(rows, pillar_name, now_utc):
 
 
 def recalculate_dynamic_g8_profiles(existing_profiles, cross_asset, economic_calendar, cot_map, stories=None):
-    """Recalculates live policy (FRED), cpi, unemp, y10, real10y, COT and full 30-pillar G8 institutional score (1-100)."""
+    """Recalculates live policy (FRED), cpi, unemp, y10, real10y, BIS REER, COT and full 30-pillar G8 institutional score (1-100)."""
     profiles_out = {}
     scorecards = economic_calendar.get("scorecards", {})
     live_policy_map = fetch_live_policy_rates()
     live_y10 = fetch_live_y10_yields()
+    live_reer = fetch_live_bis_reer()
     us_y2, _ = fetch_fred_latest("DGS2")
     us_curve, _ = fetch_fred_latest("T10Y2Y")
     now_utc = datetime.now(timezone.utc)
@@ -759,6 +803,9 @@ def recalculate_dynamic_g8_profiles(existing_profiles, cross_asset, economic_cal
         if ccy in live_y10:
             prof["y10"] = live_y10[ccy]
         prof["real10y"] = round(float(prof.get("y10") or 0) - float(prof.get("cpi") or 0), 2)
+
+        if ccy in live_reer:
+            prof["reerValuation"], prof["reerDeviationPct"] = live_reer[ccy]
 
         if ccy in cot_map:
             prof["cot"] = cot_map[ccy]
