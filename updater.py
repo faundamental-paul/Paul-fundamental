@@ -869,6 +869,141 @@ def apply_overrides(economic_calendar):
         print(f"[WARN] overrides.json skipped: {e}")
 
 
+CB_RSS_FEEDS = {
+    "USD": "https://www.federalreserve.gov/feeds/press_all.xml",
+    "EUR": "https://www.ecb.europa.eu/rss/press.html",
+    "GBP": "https://www.bankofengland.co.uk/rss/news",
+    "JPY": "https://www.boj.or.jp/en/rss/whatsnew.xml",
+    "CHF": "https://www.snb.ch/en/rss/news",
+    "AUD": "https://www.rba.gov.au/rss/rss-cb-media-releases.xml",
+    "NZD": "https://www.rbnz.govt.nz/rss/news-releases",
+    "CAD": "https://www.bankofcanada.ca/content_type/press-releases/feed/",
+}
+
+
+def fetch_central_bank_rss_updates():
+    """Fetches the latest official Policy Statement & Speech headlines from all 8 central banks."""
+    updates = {}
+
+    def _fetch_one(item):
+        ccy, url = item
+        found = []
+        try:
+            xml_text = _http_get_text(url, timeout=8)
+            root = ET.fromstring(xml_text)
+            for it in root.findall(".//item")[:8]:
+                title = (it.findtext("title") or "").strip()
+                link = (it.findtext("link") or "").strip()
+                pub = (it.findtext("pubDate") or "").strip()
+                desc = re.sub(r"<[^>]+>", " ", (it.findtext("description") or "")).strip()
+                if title:
+                    found.append({"title": title, "url": link, "pubDate": pub, "summary": desc[:400]})
+        except Exception:
+            pass
+        return ccy, found
+
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        for ccy, items in ex.map(_fetch_one, CB_RSS_FEEDS.items()):
+            updates[ccy] = items
+    return updates
+
+
+def _call_gemini_json(prompt, api_key):
+    """Calls Gemini REST API and returns parsed JSON dict."""
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={api_key}"
+    payload = json.dumps({
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {"temperature": 0.25, "responseMimeType": "application/json"},
+    }).encode("utf-8")
+    req = urllib.request.Request(
+        url,
+        data=payload,
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=25) as resp:
+        data = json.loads(resp.read().decode("utf-8", errors="ignore"))
+    text = data["candidates"][0]["content"]["parts"][0]["text"]
+    return json.loads(text)
+
+
+def maybe_refresh_ai_profiles_with_gemini(profiles, cross_asset, cb_updates):
+    """Auto-refreshes Policy Statement, Speech Hawk-Dove Meter, Readability Brief & Dossier when new CB news arrives or data changes."""
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    now_iso = datetime.now(timezone.utc).isoformat()
+    if not api_key:
+        print("[INFO] GEMINI_API_KEY not set — keeping existing AI text timestamps.")
+        return profiles
+
+    for ccy in G8_CURRENCIES:
+        prof = profiles.get(ccy)
+        if not isinstance(prof, dict):
+            continue
+        cb_items = cb_updates.get(ccy) or []
+        latest_title = cb_items[0]["title"] if cb_items else ""
+        prev_title = prof.get("lastCbHeadline", "")
+        prev_dossier_dt = parse_date_safe(prof.get("dossierUpdatedAt"))
+        hours_since_dossier = (
+            (datetime.now(timezone.utc) - prev_dossier_dt).total_seconds() / 3600.0
+            if prev_dossier_dt else 999.0
+        )
+
+        # Refresh if a NEW official CB headline appeared OR dossier is older than 12 hours
+        if (latest_title and latest_title != prev_title) or hours_since_dossier >= 12.0:
+            try:
+                headlines_txt = "\n".join([f"- {it['title']} ({it.get('pubDate', '')})" for it in cb_items[:5]])
+                prompt = f"""You are an institutional G8 FX Macro Strategist.
+Currency: {ccy}
+Live Metrics: Score={prof.get('score')}/100 ({prof.get('bias')}), Policy Rate={prof.get('policy')}%, 10Y Yield={prof.get('y10')}%, Real 10Y={prof.get('real10y')}%, CPI={prof.get('cpi')}%, Unemployment={prof.get('unemp')}%, Cross-Asset Regime={cross_asset.get('regime')} (VIX {cross_asset.get('vix')}).
+Recent Official Central Bank Headlines & Speeches:
+{headlines_txt or 'No new RSS headline; refresh analysis strictly on live metrics above.'}
+
+Return ONLY valid JSON with these exact keys:
+{{
+  "theRead": "3-4 sentence policy statement analysis",
+  "whatChanged": "1-2 sentences on what shifted",
+  "committeeDynamics": "1-2 sentences on vote split / board tone",
+  "rateTriggerGuidance": "HIKE TRIGGER / HOLD CONDITION / CUT TRIGGER",
+  "views": {{
+    "inflation": "2 sentences",
+    "growth": "2 sentences",
+    "labour": "2 sentences",
+    "risk": "2 sentences"
+  }},
+  "hawkDove": {{
+    "score": 0.0,
+    "label": "STRONG HAWKISH | LEANING HAWKISH | BALANCED / NEUTRAL | LEANING DOVISH | STRONG DOVISH",
+    "rationale": "2 sentences explaining the score",
+    "latestSpeeches": ["headline 1", "headline 2"]
+  }},
+  "readabilityBrief": {{
+    "whatCentralBankIsDoing": "2 sentences",
+    "whyItMovesCurrency": "2 sentences",
+    "howDesksTradeIt": "2 sentences"
+  }},
+  "thesisHeadline": "short institutional headline",
+  "thesisSummary": "2-3 sentence summary",
+  "mostImportantDrivers": ["driver 1", "driver 2", "driver 3"],
+  "reasons": ["bullish reason 1", "bullish reason 2", "bullish reason 3"],
+  "bearishReasons": ["bearish risk 1", "bearish risk 2"]
+}}"""
+                ai_out = _call_gemini_json(prompt, api_key)
+                for k in ("theRead", "whatChanged", "committeeDynamics", "rateTriggerGuidance", "views", "hawkDove", "readabilityBrief", "thesisHeadline", "thesisSummary", "mostImportantDrivers", "reasons", "bearishReasons"):
+                    if k in ai_out and ai_out[k]:
+                        prof[k] = ai_out[k]
+                if latest_title and latest_title != prev_title:
+                    prof["lastCbHeadline"] = latest_title
+                    prof["policyStatementUpdatedAt"] = now_iso
+                    prof["lastSpeechAt"] = now_iso
+                prof["readabilityUpdatedAt"] = now_iso
+                prof["dossierUpdatedAt"] = now_iso
+                print(f"[OK] Gemini AI refreshed {ccy} Policy/Speech/Brief/Dossier.")
+            except Exception as e:
+                print(f"[WARN] Gemini AI refresh skipped for {ccy}: {e}")
+
+    return profiles
+
+
 def main():
     existing = load_existing_feed()
     fx_rates = fetch_fx_rates()
@@ -876,6 +1011,7 @@ def main():
     economic_calendar = fetch_economic_calendar_90d((existing.get("economicCalendar") or {}).get("scorecards"))
     apply_overrides(economic_calendar)
     cot_map = fetch_cftc_cot_all_g8(existing.get("profiles"))
+    cb_updates = fetch_central_bank_rss_updates()
 
     stories = existing.get("stories") or []
     rss_items = fetch_rss_calendar_fallback()
@@ -897,6 +1033,7 @@ def main():
         stories = stories[:150]
 
     profiles = recalculate_dynamic_g8_profiles(existing.get("profiles") or {}, cross_asset, economic_calendar, cot_map, stories)
+    profiles = maybe_refresh_ai_profiles_with_gemini(profiles, cross_asset, cb_updates)
     out = {
         "updatedAt": datetime.now(timezone.utc).isoformat(),
         "fxRates": fx_rates or existing.get("fxRates", {}),
