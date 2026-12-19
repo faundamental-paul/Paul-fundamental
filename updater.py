@@ -80,8 +80,13 @@ def parse_date_safe(date_str):
 def _http_get_text(url, timeout=8, headers=None):
     """Lightweight HTTP GET helper returning decoded UTF-8 text."""
     req_headers = {
-        "User-Agent": "Mozilla/5.0 (compatible; AetherG8-Bot/1.0)",
-        "Accept": "*/*",
+        "User-Agent": (
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+            "AppleWebKit/537.36 (KHTML, like Gecko) "
+            "Chrome/122.0.0.0 Safari/537.36"
+        ),
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "en-US,en;q=0.9",
     }
     if headers:
         req_headers.update(headers)
@@ -120,7 +125,7 @@ def fetch_fx_rates():
 
 
 def fetch_live_policy_rates(economic_calendar=None):
-    """Fetches official central bank policy rates from TradingView calendar first, then FRED."""
+    """Fetches official central bank policy rates from TradingView calendar, BIS API, then FRED."""
     out = {}
     # 1. Fast & reliable source: TradingView Economic Calendar (never times out on GitHub Actions)
     if isinstance(economic_calendar, dict):
@@ -158,7 +163,42 @@ def fetch_live_policy_rates(economic_calendar=None):
                 if val is not None and -1.0 <= val <= 15.0:
                     out[ccy] = round(val, 2)
 
-    # 2. Fill any remaining missing currencies from FRED
+    # 2. Official Bank for International Settlements (BIS) Central Bank Policy Rate API (free, no key)
+    bis_map = {
+        "USD": "US",
+        "EUR": "XM",
+        "GBP": "GB",
+        "JPY": "JP",
+        "CHF": "CH",
+        "AUD": "AU",
+        "NZD": "NZ",
+        "CAD": "CA",
+    }
+    missing_bis = {c: iso for c, iso in bis_map.items() if c not in out}
+    if missing_bis:
+        def _fetch_bis(item):
+            ccy, iso = item
+            try:
+                url = f"https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBP/1.0/D.{iso}?lastNObservations=1&format=csv"
+                lines = [ln.strip() for ln in _http_get_text(url, timeout=6).splitlines() if ln.strip()]
+                if len(lines) >= 2:
+                    headers = lines[0].split(",")
+                    values = lines[-1].split(",")
+                    if "OBS_VALUE" in headers:
+                        idx = headers.index("OBS_VALUE")
+                        val = round(float(values[idx]), 2)
+                        if -1.0 <= val <= 15.0:
+                            return ccy, val
+            except Exception as e:
+                print(f"[WARN] BIS policy rate {ccy} failed: {e}")
+            return ccy, None
+
+        with ThreadPoolExecutor(max_workers=8) as ex:
+            for ccy, val in ex.map(_fetch_bis, missing_bis.items()):
+                if val is not None:
+                    out[ccy] = val
+
+    # 3. Fill any remaining missing currencies from FRED
     fred_policy_map = {
         "USD": "DFF",
         "EUR": "ECBDFR",
@@ -1070,37 +1110,37 @@ def fetch_central_bank_rss_updates():
 
 
 def _call_gemini_json(prompt, api_key):
-    """Calls Gemini REST API and returns parsed JSON dict."""
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
+    """Calls Gemini REST API with automatic model/version fallback and returns parsed JSON dict."""
+    candidates = [
+        ("v1beta", "gemini-2.5-flash"),
+        ("v1beta", "gemini-2.0-flash"),
+        ("v1beta", "gemini-1.5-flash-latest"),
+        ("v1beta", "gemini-1.5-flash"),
+        ("v1", "gemini-2.5-flash"),
+        ("v1", "gemini-2.0-flash"),
+    ]
     payload = json.dumps({
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {"temperature": 0.25, "responseMimeType": "application/json"},
     }).encode("utf-8")
-    req = urllib.request.Request(
-        url,
-        data=payload,
-        headers={"Content-Type": "application/json"},
-        method="POST",
-    )
-    with urllib.request.urlopen(req, timeout=25) as resp:
-        data = json.loads(resp.read().decode("utf-8", errors="ignore"))
-    text = data["candidates"][0]["content"]["parts"][0]["text"]
-    return json.loads(text)
-
-
-def maybe_refresh_ai_profiles_with_gemini(profiles, cross_asset, cb_updates):
-    """Auto-refreshes Policy Statement, Speech Hawk-Dove Meter, Readability Brief & Dossier when new CB news arrives or data changes."""
-    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    now_iso = datetime.now(timezone.utc).isoformat()
-    if not api_key:
-        print("[INFO] GEMINI_API_KEY not set — keeping existing AI text timestamps.")
-        return profiles
-
-    for ccy in G8_CURRENCIES:
-        prof = profiles.get(ccy)
-        if not isinstance(prof, dict):
+    last_err = None
+    for ver, model in candidates:
+        url = f"https://generativelanguage.googleapis.com/{ver}/models/{model}:generateContent?key={api_key}"
+        req = urllib.request.Request(
+            url,
+            data=payload,
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=25) as resp:
+                data = json.loads(resp.read().decode("utf-8", errors="ignore"))
+            text = data["candidates"][0]["content"]["parts"][0]["text"]
+            return json.loads(text)
+        except Exception as e:
+            last_err = e
             continue
-        cb_items = cb_updates.get(ccy) or []
+    raise last_err
         latest_title = cb_items[0]["title"] if cb_items else ""
         prev_title = prof.get("lastCbHeadline", "")
         prev_dossier_dt = parse_date_safe(prof.get("dossierUpdatedAt"))
