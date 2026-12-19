@@ -1,35 +1,35 @@
 name: Auto-Update GeoFX Terminal 24/7
 
 on:
-schedule:
-- cron: '0 * * * *'
-workflow_dispatch:
+  schedule:
+    - cron: '0 * * * *'
+  workflow_dispatch:
 
 permissions:
-contents: write
+  contents: write
 
 jobs:
-update-feed:
-runs-on: ubuntu-latest
-steps:
-- name: Checkout repository
-uses: actions/checkout@v4
+  update-feed:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-  - name: Set up Python
-    uses: actions/setup-python@v5
-    with:
-      python-version: '3.11'
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
 
-  - name: Run autonomous macro & AI engine
-    env:
-      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-      GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
-      EODHD_API_KEY: ${{ secrets.EODHD_API_KEY }}
-    run: python updater.py
+      - name: Run autonomous macro & AI engine
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          EODHD_API_KEY: ${{ secrets.EODHD_API_KEY }}
+        run: python updater.py
 
-  - name: Commit and push updated feed.json
-    run: |
-      git config --global user.name "AetherG8-Bot"
-      git config --global user.email "bot@aetherg8.local"
-      git add feed.json
-      git diff --quiet && git diff --staged --quiet || (git commit -m "chore: auto-update live macro feed" && git push)
+      - name: Commit and push updated feed.json
+        run: |
+          git config --global user.name "AetherG8-Bot"
+          git config --global user.email "bot@aetherg8.local"
+          git add feed.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "chore: auto-update live macro feed" && git push)
