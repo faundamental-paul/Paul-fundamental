@@ -127,15 +127,6 @@ MACRO_TABLE_SPEC: dict[str, list[tuple[str, str, str, tuple[str, ...]]]] = {
         ("FOMC Federal Funds Rate Decision", "CENTRAL BANK", "HIGH", ("fed interest rate", "federal funds")),
         ("FOMC Dot Plot Projections", "CENTRAL BANK", "HIGH", ("fomc economic projections", "dot plot")),
         ("FOMC Meeting Minutes", "CENTRAL BANK", "MEDIUM", ("fomc minutes",)),
-        # MARKET CONTEXT
-        ("US 2Y/10Y Treasury Yield Spread", "MARKET CONTEXT", "MEDIUM", ("2y/10y", "yield spread")),
-        ("Treasury Auctions (10Y/30Y)", "MARKET CONTEXT", "MEDIUM", ("10-year note auction", "30-year bond auction")),
-        ("US HY Credit Spread (BAMLH0A0HYM2)", "MARKET CONTEXT", "MEDIUM", ("hy credit spread",)),
-        ("CBOE VIX & VIX3M", "MARKET CONTEXT", "MEDIUM", ("vix",)),
-        ("EIA Crude Oil Inventories", "MARKET CONTEXT", "MEDIUM", ("eia crude oil stocks",)),
-        ("Baker Hughes Rig Count", "MARKET CONTEXT", "MEDIUM", ("baker hughes",)),
-        ("TIC Net Long-Term Flows", "MARKET CONTEXT", "MEDIUM", ("tic net",)),
-        ("Federal Budget Balance", "MARKET CONTEXT", "MEDIUM", ("monthly budget statement",)),
     ],
     "EUR": [
         # INFLATION
@@ -177,11 +168,6 @@ MACRO_TABLE_SPEC: dict[str, list[tuple[str, str, str, tuple[str, ...]]]] = {
         ("ECB Deposit Facility Rate Decision", "CENTRAL BANK", "HIGH", ("deposit facility rate", "ecb interest rate")),
         ("ECB Main Refinancing Rate Decision", "CENTRAL BANK", "HIGH", ("main refinancing rate",)),
         ("ECB Monetary Policy Meeting Accounts", "CENTRAL BANK", "MEDIUM", ("ecb monetary policy meeting accounts",)),
-        # MARKET CONTEXT
-        ("German 10Y Bund Yield", "MARKET CONTEXT", "MEDIUM", ("bund 10y",)),
-        ("BTP–Bund Spread (Italy Risk)", "MARKET CONTEXT", "MEDIUM", ("btp-bund",)),
-        ("TTF European Natural Gas", "MARKET CONTEXT", "MEDIUM", ("ttf gas",)),
-        ("ECOFIN / Eurogroup Meetings", "MARKET CONTEXT", "MEDIUM", ("ecofin", "eurogroup")),
     ],
     "GBP": [
         # INFLATION
@@ -213,11 +199,6 @@ MACRO_TABLE_SPEC: dict[str, list[tuple[str, str, str, tuple[str, ...]]]] = {
         # CENTRAL BANK
         ("BoE Official Bank Rate Decision", "CENTRAL BANK", "HIGH", ("boe interest rate", "bank rate")),
         ("MPC Official Bank Rate Vote Split", "CENTRAL BANK", "HIGH", ("mpc", "vote")),
-        # MARKET CONTEXT
-        ("UK 10Y Gilt Yield", "MARKET CONTEXT", "MEDIUM", ("gilt 10y",)),
-        ("Gilt–Bund & Gilt–Treasury Spreads", "MARKET CONTEXT", "MEDIUM", ("gilt-bund",)),
-        ("Halifax / Nationwide House Prices", "MARKET CONTEXT", "MEDIUM", ("halifax", "nationwide")),
-        ("BRC Retail Sales", "MARKET CONTEXT", "MEDIUM", ("brc retail",)),
     ],
     "JPY": [
         # INFLATION
@@ -244,11 +225,6 @@ MACRO_TABLE_SPEC: dict[str, list[tuple[str, str, str, tuple[str, ...]]]] = {
         # CENTRAL BANK
         ("BoJ Overnight Call Rate Decision", "CENTRAL BANK", "HIGH", ("boj interest rate",)),
         ("BoJ Summary of Opinions", "CENTRAL BANK", "MEDIUM", ("summary of opinions",)),
-        # MARKET CONTEXT
-        ("Japan 10Y JGB Yield", "MARKET CONTEXT", "MEDIUM", ("jgb 10y",)),
-        ("US–JP 10Y Spread", "MARKET CONTEXT", "MEDIUM", ("us-jp 10y",)),
-        ("MoF FX Intervention Risk (USD/JPY 155–160)", "MARKET CONTEXT", "MEDIUM", ("mof intervention",)),
-        ("WTI Crude Oil Energy Import Beta", "MARKET CONTEXT", "MEDIUM", ("wti",)),
     ],
     "CAD": [
         # INFLATION
@@ -276,10 +252,6 @@ MACRO_TABLE_SPEC: dict[str, list[tuple[str, str, str, tuple[str, ...]]]] = {
         # CENTRAL BANK
         ("Bank of Canada Overnight Rate Decision", "CENTRAL BANK", "HIGH", ("boc interest rate",)),
         ("BoC Summary of Deliberations", "CENTRAL BANK", "MEDIUM", ("summary of deliberations",)),
-        # MARKET CONTEXT
-        ("WTI Crude Oil (+0.68 Correlation)", "MARKET CONTEXT", "MEDIUM", ("wti",)),
-        ("US–Canada Trade / Tariff Policy", "MARKET CONTEXT", "MEDIUM", ("tariffs",)),
-        ("Canadian Household Mortgage Renewal Cycle", "MARKET CONTEXT", "MEDIUM", ("mortgage renewal",)),
     ],
     "AUD": [
         # INFLATION
@@ -308,10 +280,6 @@ MACRO_TABLE_SPEC: dict[str, list[tuple[str, str, str, tuple[str, ...]]]] = {
         # CENTRAL BANK
         ("RBA Official Cash Rate Decision", "CENTRAL BANK", "HIGH", ("rba interest rate",)),
         ("RBA Monetary Policy Meeting Minutes", "CENTRAL BANK", "MEDIUM", ("rba meeting minutes",)),
-        # MARKET CONTEXT
-        ("China PMI / Iron Ore Demand", "MARKET CONTEXT", "MEDIUM", ("china pmi", "iron ore")),
-        ("Gold Correlation (+0.48)", "MARKET CONTEXT", "MEDIUM", ("gold",)),
-        ("AUD–NZD OCR Spread", "MARKET CONTEXT", "MEDIUM", ("aud-nzd",)),
     ],
     "NZD": [
         # INFLATION
@@ -337,10 +305,6 @@ MACRO_TABLE_SPEC: dict[str, list[tuple[str, str, str, tuple[str, ...]]]] = {
         # CENTRAL BANK
         ("RBNZ Official Cash Rate (OCR) Decision", "CENTRAL BANK", "HIGH", ("rbnz interest rate", "official cash rate")),
         ("RBNZ Monetary Policy Review", "CENTRAL BANK", "MEDIUM", ("monetary policy review",)),
-        # MARKET CONTEXT
-        ("Fonterra Dairy Auctions", "MARKET CONTEXT", "MEDIUM", ("fonterra",)),
-        ("VIX High-Beta Sensitivity (-0.65)", "MARKET CONTEXT", "MEDIUM", ("vix",)),
-        ("China Trade Exposure", "MARKET CONTEXT", "MEDIUM", ("china",)),
     ],
     "CHF": [
         # INFLATION
@@ -362,10 +326,6 @@ MACRO_TABLE_SPEC: dict[str, list[tuple[str, str, str, tuple[str, ...]]]] = {
         # CENTRAL BANK
         ("SNB Policy Rate Decision", "CENTRAL BANK", "HIGH", ("snb interest rate",)),
         ("SNB Sight Deposits Weekly Data", "CENTRAL BANK", "MEDIUM", ("sight deposits",)),
-        # MARKET CONTEXT
-        ("EUR/CHF Floor & SNB FX Intervention Watch", "MARKET CONTEXT", "MEDIUM", ("eur/chf",)),
-        ("Gold Correlation (+0.71)", "MARKET CONTEXT", "MEDIUM", ("gold",)),
-        ("VIX Safe-Haven Inflows", "MARKET CONTEXT", "MEDIUM", ("vix",)),
     ],
 }
 
@@ -438,34 +398,28 @@ def fetch_fx_rates(existing_fx: dict[str, Any] | None = None) -> dict[str, float
                     continue
                 val = eur_rates[quote] / eur_rates[base]
                 pairs[f"{base}/{quote}"] = round(val, 2 if quote == "JPY" else 5)
-        return pairs
-    except Exception as exc:
-        print(f"[WARN] FX rates fetch failed: {exc}")
-        return dict(existing_fx or {})
-
-
-def fetch_gold_spot(fallback: float = 2650.0) -> float:
-    """Fetch live gold spot proxy (GC=F) from Yahoo Finance Chart API."""
+def _yahoo_last_close(symbol: str) -> float | None:
+    """Backup helper to fetch the latest daily close from Yahoo Finance Chart API."""
     try:
-        data = json.loads(_http_get("https://query1.finance.yahoo.com/v8/finance/chart/GC=F?interval=1d&range=5d", timeout=15))
+        data = json.loads(_http_get(f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(symbol)}?interval=1d&range=5d", timeout=15))
         closes = (((data.get("chart") or {}).get("result") or [{}])[0].get("indicators") or {}).get("quote", [{}])[0].get("close") or []
         valid = [float(x) for x in closes if isinstance(x, (int, float))]
-        return round(valid[-1], 2) if valid else fallback
-    except Exception as exc:
-        print(f"[WARN] Gold spot fetch failed: {exc}")
-        return fallback
+        return round(valid[-1], 2) if valid else None
+    except Exception:
+        return None
 
 
 def fetch_fred_cross_asset(prev_cross: dict[str, Any] | None = None) -> dict[str, Any]:
-    """Fetch VIX, VIX3M, HY Spread, WTI Oil from FRED + Gold Spot from Yahoo."""
+    """Fetch VIX, VIX3M, HY Spread, WTI Oil from FRED with Yahoo Finance fallback + Gold Spot."""
     cross = dict(prev_cross or {})
     series_map = {
-        "vix": "VIXCLS",
-        "vix3m": "VXVCLS",
-        "hySpreadBps": "BAMLH0A0HYM2",
-        "wtiOil": "DCOILWTICO",
+        "vix": ("VIXCLS", "^VIX"),
+        "vix3m": ("VXVCLS", "^VIX3M"),
+        "hySpreadBps": ("BAMLH0A0HYM2", None),
+        "wtiOil": ("DCOILWTICO", "CL=F"),
     }
-    for key, sid in series_map.items():
+    for key, (sid, yahoo_backup) in series_map.items():
+        fetched = False
         try:
             vals = _fred_series_values(sid)
             if vals:
@@ -473,8 +427,14 @@ def fetch_fred_cross_asset(prev_cross: dict[str, Any] | None = None) -> dict[str
                 if key == "hySpreadBps" and val < 25:
                     val *= 100.0
                 cross[key] = round(val, 2)
+                fetched = True
         except Exception as exc:
             print(f"[WARN] FRED cross-asset {sid} failed: {exc}")
+        if not fetched and yahoo_backup:
+            yb = _yahoo_last_close(yahoo_backup)
+            if yb is not None:
+                cross[key] = yb
+                print(f"[OK] Yahoo fallback used for {key} ({yahoo_backup}) = {yb}")
 
     cross["goldSpot"] = fetch_gold_spot(float(cross.get("goldSpot") or 2650.0))
     vix = float(cross.get("vix") or 19.5)
