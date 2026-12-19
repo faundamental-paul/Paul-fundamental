@@ -367,7 +367,7 @@ def _load_existing_feed() -> dict[str, Any]:
 
 def _fred_series_values(series_id: str) -> list[float]:
     url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={urllib.parse.quote(series_id)}"
-    text = _http_get(url, timeout=15)
+    text = _http_get(url, timeout=5)
     vals: list[float] = []
     for ln in text.splitlines():
         ln = ln.strip()
@@ -476,10 +476,15 @@ def fetch_fred_g8_macro(prev_profiles: dict[str, Any] | None = None) -> dict[str
         "CAD": {"y10": "IRLTLT01CAM156N", "cpi": "CANCPIALLMINMEI", "unemp": "LRHUTTTTCAM156S"},
     }
     out: dict[str, dict[str, float]] = {}
+    fred_blocked = False
     for ccy, smap in spec.items():
         row: dict[str, float] = {}
         prev = prev_profiles.get(ccy) if isinstance(prev_profiles.get(ccy), dict) else {}
         for field, sid in smap.items():
+            if fred_blocked:
+                if isinstance(prev.get(field), (int, float)):
+                    row[field] = float(prev[field])
+                continue
             try:
                 vals = _fred_series_values(sid)
                 if not vals:
@@ -491,6 +496,12 @@ def fetch_fred_g8_macro(prev_profiles: dict[str, Any] | None = None) -> dict[str
                         row[field] = round(yoy, 2)
                 else:
                     row[field] = round(vals[-1], 2)
+            except urllib.error.HTTPError as exc:
+                print(f"[WARN] FRED {ccy} {field} ({sid}) failed: {exc}")
+                if exc.code == 403:
+                    fred_blocked = True
+                if isinstance(prev.get(field), (int, float)):
+                    row[field] = float(prev[field])
             except Exception as exc:
                 print(f"[WARN] FRED {ccy} {field} ({sid}) failed: {exc}")
                 if isinstance(prev.get(field), (int, float)):
@@ -1276,10 +1287,14 @@ def _refresh_single_ccy_ai(ccy: str, prof: dict[str, Any], stories: list[dict[st
 
 def main() -> None:
     existing = _load_existing_feed()
+    existing_profiles = existing.get("profiles") if isinstance(existing.get("profiles"), dict) else {}
     fx_rates = fetch_fx_rates(existing.get("fxRates"))
     cross_asset = fetch_fred_cross_asset(existing.get("crossAsset"))
-    live_macro = fetch_fred_g8_macro(existing.get("profiles"))
-    live_cot = fetch_cftc_legacy_cot({c: (existing.get("profiles", {}).get(c, {}).get("cot") or {}) for c in G8})
+    live_macro = fetch_fred_g8_macro(existing_profiles)
+    live_cot = fetch_cftc_legacy_cot({
+        c: (existing_profiles.get(c).get("cot") if isinstance(existing_profiles.get(c), dict) else None) or {}
+        for c in G8
+    })
     live_correlations = fetch_live_correlations()
     cal = fetch_economic_calendar_90d(existing.get("economicCalendar"))
     live_policies, next_meetings = extract_live_policies_and_meetings(cal.get("events") or [])
