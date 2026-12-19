@@ -306,7 +306,8 @@ def fetch_cftc_cot_all_g8(existing_profiles=None):
                     f"({pct52}th 52-week percentile), weekly change {weekly_chg:+,}."
                 ),
             }
-        except Exception:
+        except Exception as e:
+            print(f"[WARN] CFTC {ccy} fetch failed: {e}")
             return ccy, None
 
     with ThreadPoolExecutor(max_workers=8) as ex:
@@ -519,8 +520,16 @@ def fetch_rss_calendar_fallback():
                 title = (it.findtext("title") or "").strip()
                 link = (it.findtext("link") or "").strip()
                 pub = (it.findtext("pubDate") or "").strip()
+                raw_desc = (it.findtext("description") or "").strip()
+                desc = re.sub(r"<[^>]+>", " ", raw_desc)
+                desc = re.sub(r"\s+", " ", desc).strip()
                 if title:
-                    items.append({"title": title, "url": link, "publishedAt": pub})
+                    items.append({
+                        "title": title,
+                        "url": link,
+                        "publishedAt": pub,
+                        "description": desc[:1200] if desc else title,
+                    })
         except Exception:
             continue
     return items
@@ -1183,7 +1192,8 @@ def main():
                     "impact": "MEDIUM",
                     "url": it.get("url", ""),
                     "publishedAt": it.get("publishedAt", ""),
-                    "summaryEn": it["title"],
+                    "summaryEn": it.get("description") or it["title"],
+                    "fullArticleText": it.get("description") or "",
                 })
         stories = stories[:150]
 
