@@ -534,6 +534,40 @@ def fetch_cftc_legacy_cot() -> dict[str, dict[str, Any]]:
     name_to_ccy = {
         "USD INDEX": "USD", "EURO FX": "EUR", "BRITISH POUND": "GBP", "JAPANESE YEN": "JPY",
         "SWISS FRANC": "CHF", "AUSTRALIAN DOLLAR": "AUD", "NZ DOLLAR": "NZD", "CANADIAN DOLLAR": "CAD",
+    }
+    out: dict[str, dict[str, Any]] = {}
+    try:
+        rows = json.loads(_http_get_text(url, timeout=12))
+        if not isinstance(rows, list):
+            return out
+        for row in rows:
+            if not isinstance(row, dict):
+                continue
+            market = str(row.get("market_and_exchange_names") or "").upper()
+            ccy = next((code for label, code in name_to_ccy.items() if label in market), None)
+            if not ccy or ccy in out:
+                continue
+            long_nc = _parse_num(row.get("noncomm_positions_long_all"))
+            short_nc = _parse_num(row.get("noncomm_positions_short_all"))
+            if long_nc is None or short_nc is None:
+                continue
+            net = int(round(long_nc - short_nc))
+            out[ccy] = {
+                "reportDate": str(row.get("report_date_as_yyyy_mm_dd") or "")[:10],
+                "longContracts": int(round(long_nc)),
+                "shortContracts": int(round(short_nc)),
+                "netContracts": net,
+                "signal": "NET LONG" if net > 0 else "NET SHORT" if net < 0 else "NEUTRAL",
+                "source": "CFTC Legacy",
+            }
+            if len(out) == len(G8):
+                break
+        print(f"[OK] Live CFTC Legacy COT positioning synced: {len(out)}/{len(G8)} G8 currencies.")
+    except Exception as exc:
+        print(f"[WARN] CFTC COT sync failed: {exc}")
+    return out
+
+
 def _classify_news_category(title: str) -> str:
     """Classify a headline into one of the 9 exact dashboard news categories."""
     t = title.lower()
@@ -682,104 +716,104 @@ def fetch_fred_cross_asset(prev_cross_asset: dict[str, Any]) -> dict[str, Any]:
     sentiment = max(5, min(95, round(100 - ((vix - 12) * 3.2 + (hy - 280) * 0.12))))
     out["riskSentimentScore"] = sentiment
     out["riskOffIntensity"] = 100 - sentiment
+    out["regimeSummary"] = (
+        f"Current global risk regime is {out['regime']} (Risk-Off Intensity {out['riskOffIntensity']}/100, "
+        f"Sentiment {sentiment}/100), anchored by VIX at {vix}, VIX term spread at {out['vixTermSpread']}, "
+        f"HY credit spreads at {hy} bps, WTI at ${out.get('wtiOil')}, and Gold Spot at ${out.get('goldSpot')}. "
+        f"Institutional desks weight geopolitical escalation, sanctions/tariffs, energy supply shocks, and central "
+        f"bank liquidity transmission before sizing high-beta G8 exposures."
+    )
     print(f"[OK] Cross-asset synced: {out['regime']} (VIX {vix}, HY {hy} bps, Gold ${out.get('goldSpot')})")
     return out
 
 
-def _fetch_fred_latest_value(series_id: str, timeout: int = 8) -> float | None:
-    """Fetch the latest non-empty numeric value from a public FRED CSV series."""
-    try:
-        csv_text = _http_get_text(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}", timeout=timeout)
-        lines = [ln.strip() for ln in csv_text.splitlines() if ln.strip() and not ln.startswith(("DATE", "observation_date"))]
-        for ln in reversed(lines):
-            parts = ln.split(",")
-            if len(parts) == 2 and parts[1] not in ("", "."):
-                try:
-                    return float(parts[1])
-                except ValueError:
-                    continue
-    except Exception as exc:
-        print(f"[WARN] FRED {series_id} failed: {exc}")
-    return None
+def _build_regime_narrative_fallback(cross_asset: dict[str, Any], cb_items: list[dict[str, Any]]) -> str:
+    """Build a rich 500-1000 word fallback risk-regime briefing from live cross-asset & Tier-1 headlines."""
+    regime = cross_asset.get("regime", "RISK-OFF")
+    vix = cross_asset.get("vix", 20.0)
+    vix3m = cross_asset.get("vix3m", vix)
+    spread = cross_asset.get("vixTermSpread", 0.0)
+    hy = cross_asset.get("hySpreadBps", 340)
+    wti = cross_asset.get("wtiOil", 75.0)
+    gold = cross_asset.get("goldSpot", 2650.0)
+    geo_titles = [
+        s.get("title", "") for s in cb_items
+        if s.get("category") in ("GEOPOLITICS", "TRADE / TARIFFS", "COMMODITIES", "CENTRAL BANKS")
+    ][:6]
+    headlines_txt = "; ".join(t for t in geo_titles if t) or "ongoing G8 rate repricing and cross-border trade friction"
+
+    p1 = (
+        f"Global Cross-Asset Regime Briefing ({regime}): Markets are currently operating under a {regime} backdrop "
+        f"characterized by elevated macro sensitivity across rates, credit, commodities, and G8 spot FX. "
+        f"Implied equity volatility sits at VIX {vix} against VIX3M {vix3m} (term spread {spread}), signaling "
+        f"that hedging demand is actively priced into front-end protection rather than purely complacent carry. "
+        f"High-yield credit spreads at {hy} bps reinforce the discipline required on corporate balance sheets and "
+        f"leveraged funding channels, limiting how aggressively systematic accounts can chase pro-cyclical beta."
+    )
+    p2 = (
+        f"Geopolitical & Conflict Transmission: Conflict risks, shipping disruptions, sanctions regimes, and tariff "
+        f"negotiations continue to act as non-linear catalysts across global supply chains. Recent Tier-1 wire "
+        f"coverage highlights: {headlines_txt}. When military or maritime security risks flare, freight insurance "
+        f"and rerouting costs feed directly into import prices, complicating the disinflation path for energy-importing "
+        f"economies while forcing sovereign bond desks to reassess tail-risk premia."
+    )
+    p3 = (
+        f"Energy, Commodities & Terms-of-Trade Divergence: With WTI crude near ${wti} and Gold Spot trading around "
+        f"${gold}, commodity terms-of-trade are splitting the G8 into clear winners and laggards. Energy exporters "
+        f"and reserve-diversification hedges absorb inflows differently than net importers facing twin fiscal and "
+        f"current-account constraints. Gold's resilience reflects both real-rate hedging and central-bank reserve "
+        f"allocation away from single-jurisdiction duration risk."
+    )
+    p4 = (
+        f"Central Bank Liquidity & Policy Constraints: Major central banks remain constrained by sticky services "
+        f"inflation, fiscal issuance supply, and labor-market rigidity. In a {regime} environment, liquidity "
+        f"fragments across sessions—London fix flows, New York rates repricing, and Asian commodity opens—meaning "
+        f"breakouts without confirmation from front-end swap spreads or credit indices frequently fail."
+    )
+    p5 = (
+        f"Desk Positioning & Execution Playbook: For G8 FX desks, {regime} favors strict correlation checks "
+        f"against 60-day rolling VIX and WTI betas, smaller initial sizing around tier-1 releases, and explicit "
+        f"invalidation levels tied to credit-spread widening or term-structure normalization. Watch whether VIX "
+        f"compresses back below 19 with a positive curve and tighter HY spreads before rotating back into "
+        f"full-size risk-on expressions."
+    )
+    return "\n\n".join([p1, p2, p3, p4, p5])
 
 
-def _fetch_fred_yoy_pct(series_id: str, timeout: int = 8) -> float | None:
-    """Compute YoY % change from a monthly index series on FRED."""
-    try:
-        csv_text = _http_get_text(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}", timeout=timeout)
-        rows: list[float] = []
-        for ln in csv_text.splitlines():
-            ln = ln.strip()
-            if not ln or ln.startswith(("DATE", "observation_date")):
-                continue
-            parts = ln.split(",")
-            if len(parts) == 2 and parts[1] not in ("", "."):
-                try:
-                    rows.append(float(parts[1]))
-                except ValueError:
-                    continue
-        if len(rows) >= 13 and rows[-13] > 0:
-            return round(((rows[-1] / rows[-13]) - 1.0) * 100.0, 2)
-    except Exception as exc:
-        print(f"[WARN] FRED YoY {series_id} failed: {exc}")
-    return None
-
-
-def fetch_fred_g8_macro() -> dict[str, dict[str, float]]:
-    """Fetch official live G8 macro series (10Y yields, CPI, unemployment, policy) from FRED."""
-    spec: dict[str, dict[str, tuple[str, str]]] = {
-        "USD": {"policy": ("FEDFUNDS", "level"), "y10": ("DGS10", "level"), "cpi": ("CPIAUCSL", "yoy"), "unemp": ("UNRATE", "level")},
-        "EUR": {"policy": ("ECBDFR", "level"), "y10": ("IRLTLT01EZM156N", "level"), "cpi": ("CP0000EZ19M086NEST", "yoy"), "unemp": ("LRHUTTTTEZM156S", "level")},
-        "GBP": {"y10": ("IRLTLT01GBM156N", "level"), "cpi": ("GBRCPIALLMINMEI", "yoy"), "unemp": ("LRHUTTTTGBM156S", "level")},
-        "JPY": {"y10": ("IRLTLT01JPM156N", "level"), "cpi": ("JPNCPIALLMINMEI", "yoy"), "unemp": ("LRHUTTTTJPM156S", "level")},
-        "CHF": {"y10": ("IRLTLT01CHM156N", "level"), "cpi": ("CHECPIALLMINMEI", "yoy"), "unemp": ("LRHUTTTTCHM156S", "level")},
-        "AUD": {"y10": ("IRLTLT01AUM156N", "level"), "cpi": ("AUSCPIALLQINMEI", "yoy"), "unemp": ("LRHUTTTTAUM156S", "level")},
-        "NZD": {"y10": ("IRLTLT01NZM156N", "level"), "cpi": ("NZLCPIALLQINMEI", "yoy"), "unemp": ("LRUNTTTTNZQ156S", "level")},
-        "CAD": {"y10": ("IRLTLT01CAM156N", "level"), "cpi": ("CANCPIALLMINMEI", "yoy"), "unemp": ("LRHUTTTTCAM156S", "level")},
-    }
-    out: dict[str, dict[str, float]] = {}
-    for ccy, fields in spec.items():
-        data: dict[str, float] = {}
-        for field_name, (sid, mode) in fields.items():
-            val = _fetch_fred_yoy_pct(sid) if mode == "yoy" else _fetch_fred_latest_value(sid)
-            if isinstance(val, (int, float)):
-                data[field_name] = round(float(val), 2)
-        out[ccy] = data
-    print(f"[OK] FRED G8 macro synced: {sum(len(v) for v in out.values())} series points.")
-    return out
-
-
-def _call_gemini_compact(prompt: str, api_key: str, model: str, timeout: int = 45) -> dict[str, Any] | None:
-    """Call Gemini generateContent using the configured GEMINI_MODEL env var."""
-    if not api_key:
-        return None
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{urllib.parse.quote(model)}:generateContent?key={urllib.parse.quote(api_key)}"
-    body = json.dumps({
-        "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {
-            "temperature": 0.25,
-            "maxOutputTokens": 8192,
-            "responseMimeType": "application/json",
-        },
-    }).encode("utf-8")
-    req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            payload = json.loads(resp.read().decode("utf-8", errors="replace"))
-        text = (
-            payload.get("candidates", [{}])[0]
-            .get("content", {})
-            .get("parts", [{}])[0]
-            .get("text", "")
-            .strip()
-        )
-        if not text:
-            return None
-        text = re.sub(r"^`{3}(?:json)?\s*|\s*`{3}$", "", text, flags=re.IGNORECASE | re.DOTALL).strip()
-        parsed = json.loads(text)
-        return parsed if isinstance(parsed, dict) else None
-    except urllib.error.HTTPError as exc:
-        print(f"[WARN] Gemini HTTP {exc.code} on {model}")
+def _refresh_regime_narrative_with_gemini(
+    cross_asset: dict[str, Any],
+    cb_items: list[dict[str, Any]],
+    api_key: str,
+    model: str,
+) -> str:
+    """Generate a 650-950 word institutional risk-regime explanation covering war, tariffs, yields, COT & flows."""
+    fallback = _build_regime_narrative_fallback(cross_asset, cb_items)
+    headlines = " | ".join(
+        f"[{s.get('category')}] {s.get('title')}"
+        for s in cb_items[:14]
+        if s.get("title")
+    )
+    prompt = (
+        "Senior Institutional Macro & Cross-Asset Strategist. Write a comprehensive Risk Regime Report "
+        "(strictly between 650 and 950 words, 6-7 rich paragraphs separated by \\n\\n). "
+        "Explain thoroughly WHY the market is in its current regime: geopolitical conflicts/wars, shipping/trade "
+        "tariffs, fiscal deficits, central bank liquidity, sovereign yields, credit spreads (HY), VIX term structure, "
+        "WTI oil, Gold, and G8 FX positioning.\n"
+        f"Metrics: regime={cross_asset.get('regime')}, VIX={cross_asset.get('vix')}, "
+        f"VIX3M={cross_asset.get('vix3m')}, termSpread={cross_asset.get('vixTermSpread')}, "
+        f"HY={cross_asset.get('hySpreadBps')} bps, WTI=${cross_asset.get('wtiOil')}, Gold=${cross_asset.get('goldSpot')}.\n"
+        f"Live headlines: {headlines}\n"
+        "Return STRICT valid JSON: {\"regimeNarrative\": \"...\", \"regimeSummary\": \"1-2 sentence executive summary\"}."
+    )
+    parsed = _call_gemini_compact(prompt, api_key=api_key, model=model, timeout=45)
+    if isinstance(parsed, dict):
+        narrative = str(parsed.get("regimeNarrative") or "").strip()
+        summary = str(parsed.get("regimeSummary") or "").strip()
+        if summary:
+            cross_asset["regimeSummary"] = summary
+        if len(narrative.split()) >= 350:
+            return narrative
+    return fallback
     except Exception as exc:
         print(f"[WARN] Gemini call failed on {model}: {exc}")
     return None
@@ -856,21 +890,6 @@ def _refresh_single_ccy_ai(
         "- 'readabilityBrief': {'whatCentralBankIsDoing','whyItMovesCurrency','howDesksTradeIt'} (each 5-6 detailed sentences)"
     )
 
-    # Call 2: Drivers, Bull/Bear Cases, Conviction, Hawk-Dove & Readability Brief
-    prompt_tactical = (
-        "Senior Institutional FX Macro Strategist. Write tactical trade & communication analysis (aim for ~1200 words total).\n"
-        f"{base_ctx}\n"
-        "Return STRICT valid JSON with keys:\n"
-        "- 'mostImportantDrivers': array of 6 detailed bullet strings\n"
-        "- 'reasons': array of 8 detailed BULLISH bullet strings (each 2-3 sentences)\n"
-        "- 'bearishReasons': array of 6 detailed BEARISH bullet strings (each 2-3 sentences)\n"
-        "- 'convictionNote': {'level':'High|Moderate|Low','persistencePct':70,'horizon':'...','sizingNote':'4-5 sentences','refuteTrigger':'3-4 sentences'}\n"
-        "- 'flipRisk': 4-5 sentences\n"
-        "- 'hawkDoveScore': number (-10 to +10)\n"
-        "- 'hawkDoveRationale': 6-7 detailed sentences\n"
-        "- 'readabilityBrief': {'whatCentralBankIsDoing','whyItMovesCurrency','howDesksTradeIt'} (each 4-5 detailed sentences)"
-    )
-
     part1 = _call_gemini_compact(prompt_narrative, api_key=api_key, model=model, timeout=45)
     part2 = _call_gemini_compact(prompt_tactical, api_key=api_key, model=model, timeout=45)
 
@@ -890,15 +909,19 @@ def maybe_refresh_ai_profiles_with_gemini(
     cross_asset: dict[str, Any],
     cb_items: list[dict[str, Any]],
 ) -> None:
-    """Refresh all 8 G8 AI dossiers in parallel with SKIP_AI kill-switch and 24h Smart Skip."""
+    """Refresh all 8 G8 AI dossiers + cross-asset Risk Regime narrative in parallel with SKIP_AI kill-switch."""
     if os.getenv("SKIP_AI", "").strip().lower() in ("1", "true", "yes"):
         print("[AI SKIP] SKIP_AI=1 — Gemini disabled for this run (0 EUR cost).")
+        if len(str(cross_asset.get("regimeNarrative") or "").split()) < 300:
+            cross_asset["regimeNarrative"] = _build_regime_narrative_fallback(cross_asset, cb_items)
         return
 
     api_key = os.getenv("GEMINI_API_KEY", "").strip()
     model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash"
     if not api_key:
         print("[INFO] GEMINI_API_KEY not set; keeping existing AI narratives.")
+        if len(str(cross_asset.get("regimeNarrative") or "").split()) < 300:
+            cross_asset["regimeNarrative"] = _build_regime_narrative_fallback(cross_asset, cb_items)
         return
 
     latest_global_title = cb_items[0]["title"] if cb_items else "No new headline"
@@ -906,6 +929,7 @@ def maybe_refresh_ai_profiles_with_gemini(
     now_iso = now_dt.isoformat()
 
     with ThreadPoolExecutor(max_workers=8) as pool:
+        regime_future = pool.submit(_refresh_regime_narrative_with_gemini, cross_asset, cb_items, api_key, model)
         futures = [
             pool.submit(
                 _refresh_single_ccy_ai,
@@ -921,6 +945,12 @@ def maybe_refresh_ai_profiles_with_gemini(
             )
             for ccy in G8
         ]
+        try:
+            cross_asset["regimeNarrative"] = regime_future.result()
+        except Exception as exc:
+            print(f"[WARN] Regime AI worker failed: {exc}")
+            cross_asset["regimeNarrative"] = _build_regime_narrative_fallback(cross_asset, cb_items)
+
         for fut in as_completed(futures):
             try:
                 ccy, result, ccy_latest = fut.result()
