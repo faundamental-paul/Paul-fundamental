@@ -981,6 +981,65 @@ def fetch_central_bank_rss_updates() -> list[dict[str, Any]]:
     return items[:120]
 
 
+def fetch_fred_cross_asset(existing_cross: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Fetch VIX, VIX3M, HY Credit Spread, and WTI Oil from FRED CSV + Gold Spot from Yahoo Finance."""
+    out = dict(existing_cross or {})
+    series_map = {
+        "vix": "VIXCLS",
+        "vix3m": "VXVCLS",
+        "hySpreadBps": "BAMLH0A0HYM2",
+        "wtiOil": "DCOILWTICO",
+    }
+    for key, sid in series_map.items():
+        try:
+            csv_text = _http_get_text(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}", timeout=8)
+            vals: list[float] = []
+            for ln in csv_text.splitlines():
+                ln = ln.strip()
+                if not ln or ln.startswith(("DATE", "observation_date")):
+                    continue
+                parts = ln.split(",")
+                if len(parts) == 2 and parts[1] not in ("", "."):
+                    try:
+                        vals.append(float(parts[1]))
+                    except ValueError:
+                        continue
+            if not vals:
+                continue
+            val = vals[-1]
+            if key == "hySpreadBps":
+                val = val * 100.0 if val < 25.0 else val
+                out[key] = round(val, 1)
+            else:
+                out[key] = round(val, 2)
+        except Exception as exc:
+            print(f"[WARN] FRED {sid} sync failed: {exc}")
+
+    gold = fetch_gold_spot()
+    if gold is not None:
+        out["goldSpot"] = gold
+
+    vix = float(out.get("vix") or 20.0)
+    vix3m = float(out.get("vix3m") or vix)
+    hy = float(out.get("hySpreadBps") or 340.0)
+    term_spread = round(vix3m - vix, 2)
+    out["vixTermSpread"] = term_spread
+
+    is_risk_off = vix >= 19.0 or hy >= 360.0 or term_spread < 0.0
+    out["regime"] = "RISK-OFF" if is_risk_off else "RISK-ON"
+
+    sent = 50.0 - (vix - 18.0) * 2.2 - (hy - 340.0) * 0.06 + term_spread * 3.0
+    sent_int = int(max(5, min(95, round(sent))))
+    out["riskSentimentScore"] = sent_int
+    out["riskOffIntensity"] = 100 - sent_int
+
+    print(
+        f"[OK] Cross-asset synced: {out['regime']} "
+        f"(VIX {vix}, HY {hy} bps, Gold ${out.get('goldSpot', 'n/a')})"
+    )
+    return out
+
+
 def fetch_fred_g8_macro() -> dict[str, dict[str, float]]:
     """Fetch official G8 macro series (policy, 10Y yield, CPI YoY, unemployment) from FRED public CSV."""
     series_spec: dict[str, dict[str, tuple[str, bool]]] = {
