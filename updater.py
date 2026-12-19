@@ -261,6 +261,22 @@ def fetch_cross_asset_regime():
     wti = round(float(vals["wtiOil"]), 2)
     hy_bps = int(round(float(vals["hySpreadBps"]) * 100)) if vals["hySpreadBps"] < 25 else int(round(float(vals["hySpreadBps"])))
 
+    # Live Gold Spot (XAU/USD) via Stooq free CSV (no hardcoded 2684.5)
+    gold_spot = None
+    try:
+        g_req = urllib.request.Request(
+            "https://stooq.com/q/l/?s=xauusd&f=sd2t2ohlcv&h&e=csv",
+            headers={"User-Agent": "Mozilla/5.0"},
+        )
+        with urllib.request.urlopen(g_req, timeout=6) as g_resp:
+            g_lines = [ln.strip() for ln in g_resp.read().decode("utf-8", errors="ignore").splitlines() if ln.strip()]
+        if len(g_lines) >= 2:
+            g_parts = g_lines[1].split(",")
+            if len(g_parts) >= 7 and g_parts[6] not in ("", "N/D"):
+                gold_spot = round(float(g_parts[6]), 2)
+    except Exception:
+        pass
+
     regime = "RISK-OFF" if (vix >= 19.0 or hy_bps >= 360 or vix_term_spread < 0) else "RISK-ON"
 
     vix_component = max(0.0, min(100.0, 100.0 - (vix - 12.0) * 4.5))
@@ -277,935 +293,98 @@ def fetch_cross_asset_regime():
         "sp500": sp500,
         "sp500ChgPct": sp500_chg_pct,
         "wtiOil": wti,
-        "goldSpot": 2684.5,
+        "goldSpot": gold_spot,
         "hySpreadBps": hy_bps,
         "riskSentimentScore": risk_score,
         "riskOffIntensity": risk_off_pct,
     }
 
 
-def fetch_free_frankfurter_fx_rates():
-    """Fetches live G8 spot FX rates & 7-day percentage changes from ECB / Frankfurter API (100% free)."""
-    pairs = [
-        ("EUR", "USD"), ("GBP", "USD"), ("AUD", "USD"), ("NZD", "USD"),
-        ("USD", "JPY"), ("USD", "CHF"), ("USD", "CAD"),
-        ("EUR", "GBP"), ("EUR", "JPY"), ("EUR", "CHF"), ("EUR", "AUD"), ("EUR", "NZD"), ("EUR", "CAD"),
-        ("GBP", "JPY"), ("GBP", "CHF"), ("GBP", "AUD"), ("GBP", "NZD"), ("GBP", "CAD"),
-        ("AUD", "JPY"), ("AUD", "CHF"), ("AUD", "NZD"), ("AUD", "CAD"),
-        ("NZD", "JPY"), ("NZD", "CHF"), ("NZD", "CAD"),
-        ("CAD", "JPY"), ("CAD", "CHF"), ("CHF", "JPY"),
-    ]
-    rates_out = {}
-    try:
-        req = urllib.request.Request("https://api.frankfurter.app/latest?from=USD", headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req, timeout=8) as resp:
-            latest_data = json.loads(resp.read().decode("utf-8"))
-        usd_rates = latest_data.get("rates", {})
-        usd_rates["USD"] = 1.0
-
-        week_ago = (datetime.now(timezone.utc) - timedelta(days=7)).strftime("%Y-%m-%d")
-        req_w = urllib.request.Request(f"https://api.frankfurter.app/{week_ago}?from=USD", headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req_w, timeout=8) as resp_w:
-            prev_data = json.loads(resp_w.read().decode("utf-8"))
-        prev_usd = prev_data.get("rates", {})
-        prev_usd["USD"] = 1.0
-
-        for b, q in pairs:
-            if b in usd_rates and q in usd_rates:
-                spot = usd_rates[q] / usd_rates[b]
-                decimals = 2 if q == "JPY" else 4
-                chg_pct = 0.0
-                if b in prev_usd and q in prev_usd:
-                    prev_spot = prev_usd[q] / prev_usd[b]
-                    if prev_spot:
-                        chg_pct = round(((spot - prev_spot) / prev_spot) * 100.0, 2)
-                rates_out[f"{b}/{q}"] = {
-                    "spot": round(spot, decimals),
-                    "chg1wPct": chg_pct,
-                }
-        print(f"[OK] ECB / Frankfurter FX rates synced: {len(rates_out)} G8 pairs.")
-    except Exception as err:
-        print(f"[WARN] Frankfurter FX fetch issue: {err}")
-    return rates_out
-
-
-def fetch_live_news_wire():
-    """Fetches fresh (<= 5 days) English-only G8 headlines strictly from Tier-1 financial sources."""
-    now_utc = datetime.now(timezone.utc)
-    cutoff_dt = now_utc - timedelta(days=5)
-
-    ALLOWED_SOURCES = (
-        "reuters",
-        "bloomberg",
-        "financial times",
-        "wall street journal",
-        "wsj",
-        "cnbc",
-        "fxstreet",
-        "marketwatch",
-    )
-
-    def _is_english_ascii(text):
-        if not text:
-            return False
-        non_latin = sum(1 for ch in text if ord(ch) > 0x024F)
-        return non_latin == 0
-
-    queries = [
-        ("USD", "CENTRAL BANKS", "(site:reuters.com OR site:bloomberg.com OR site:cnbc.com OR site:ft.com OR site:wsj.com) Federal Reserve FOMC interest rates when:5d"),
-        ("USD", "INFLATION", "(site:reuters.com OR site:bloomberg.com OR site:cnbc.com OR site:wsj.com) US CPI PCE PPI inflation when:5d"),
-        ("USD", "LABOR", "(site:reuters.com OR site:bloomberg.com OR site:cnbc.com OR site:marketwatch.com) US payrolls NFP unemployment jobs when:5d"),
-        ("USD", "BONDS / YIELDS", "(site:reuters.com OR site:bloomberg.com OR site:cnbc.com OR site:ft.com) Treasury yields 10-year bond spread forex when:5d"),
-        ("USD", "COMMODITIES", "(site:reuters.com OR site:bloomberg.com OR site:cnbc.com OR site:marketwatch.com) crude oil WTI OPEC gold commodities forex when:5d"),
-        ("USD", "FISCAL / DEBT", "(site:reuters.com OR site:bloomberg.com OR site:ft.com OR site:wsj.com) US fiscal deficit debt budget Treasury issuance when:5d"),
-        ("USD", "TRADE / TARIFFS", "(site:reuters.com OR site:bloomberg.com OR site:ft.com OR site:cnbc.com) tariffs trade war duties forex currency when:5d"),
-        ("USD", "GEOPOLITICS", "(site:reuters.com OR site:bloomberg.com OR site:ft.com OR site:cnbc.com) Middle East geopolitics sanctions forex when:5d"),
-        ("EUR", "CENTRAL BANKS", "(site:reuters.com OR site:bloomberg.com OR site:ft.com OR site:fxstreet.com) ECB Lagarde Eurozone inflation EUR when:5d"),
-        ("GBP", "CENTRAL BANKS", "(site:reuters.com OR site:bloomberg.com OR site:ft.com OR site:fxstreet.com) Bank of England BoE Bailey UK inflation GBP when:5d"),
-        ("JPY", "CENTRAL BANKS", "(site:reuters.com OR site:bloomberg.com OR site:cnbc.com OR site:fxstreet.com) Bank of Japan BoJ Ueda Yen JPY when:5d"),
-        ("CHF", "CENTRAL BANKS", "(site:reuters.com OR site:bloomberg.com OR site:fxstreet.com) Swiss National Bank SNB Swiss Franc CHF when:5d"),
-        ("AUD", "CENTRAL BANKS", "(site:reuters.com OR site:bloomberg.com OR site:fxstreet.com) Reserve Bank of Australia RBA AUD when:5d"),
-        ("NZD", "CENTRAL BANKS", "(site:reuters.com OR site:bloomberg.com OR site:fxstreet.com) Reserve Bank of New Zealand RBNZ NZD when:5d"),
-        ("CAD", "CENTRAL BANKS", "(site:reuters.com OR site:bloomberg.com OR site:fxstreet.com) Bank of Canada BoC CAD oil when:5d"),
-    ]
-
-    def _fetch_one(args):
-        ccy, default_cat, q = args
-        items_out = []
-        try:
-            rss_url = f"https://news.google.com/rss/search?q={urllib.parse.quote(q)}&hl=en-US&gl=US&ceid=US:en"
-            req = urllib.request.Request(rss_url, headers={"User-Agent": "Mozilla/5.0"})
-            with urllib.request.urlopen(req, timeout=6) as resp:
-                xml_bytes = resp.read()
-            root = ET.fromstring(xml_bytes)
-            for item in root.findall(".//item"):
-                raw_title = (item.findtext("title") or "").strip()
-                if not raw_title:
-                    continue
-                clean_title = re.sub(r"\s+-\s+[^-]+$", "", raw_title).strip() or raw_title
-                if not _is_english_ascii(clean_title):
-                    continue
-
-                pub_date_raw = (item.findtext("pubDate") or "").strip()
-                pub_dt = None
-                if pub_date_raw:
-                    try:
-                        pub_dt = parsedate_to_datetime(pub_date_raw).astimezone(timezone.utc)
-                        if pub_dt < cutoff_dt:
-                            continue
-                    except Exception:
-                        pub_dt = None
-
-                source_el = item.find("source")
-                source_name = (source_el.text if source_el is not None and source_el.text else "").strip()
-                source_clean = re.sub(r"^www\.", "", source_name, flags=re.IGNORECASE).strip()
-                src_low = source_clean.lower()
-                if not any(ok in src_low for ok in ALLOWED_SOURCES):
-                    continue
-
-                link = (item.findtext("link") or "").strip()
-                raw_desc = html.unescape((item.findtext("description") or "").strip())
-
-                li_matches = re.findall(r"<li[^>]*>(.*?)</li>", raw_desc, flags=re.DOTALL | re.IGNORECASE)
-                extracted_snippets = []
-                for li in li_matches:
-                    txt = re.sub(r"<[^>]+>", " ", li)
-                    txt = re.sub(r"\s+", " ", txt).strip()
-                    if txt and len(txt) > 18 and _is_english_ascii(txt) and txt not in extracted_snippets:
-                        extracted_snippets.append(txt)
-
-                plain_desc = re.sub(r"<[^>]+>", " ", raw_desc)
-                plain_desc = re.sub(r"\s+", " ", plain_desc).strip()
-                if not _is_english_ascii(plain_desc):
-                    plain_desc = ""
-
-                t_low = clean_title.lower()
-                is_bearish = any(w in t_low for w in ("cut", "dovish", "slump", "drop", "fall", "weak", "contraction", "slowdown", "recession", "disinflation", "miss", "pause"))
-                direction = "BEARISH" if is_bearish else "BULLISH"
-                category = _detect_category(clean_title, default_cat)
-                iso_pub = pub_dt.strftime("%Y-%m-%dT%H:%M:%SZ") if pub_dt else now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
-
-                if extracted_snippets:
-                    summary_en = (
-                        f"{clean_title}. "
-                        f"{' '.join(extracted_snippets[:12])} "
-                        f"Institutional macro desks are translating these developments directly into {ccy} policy rate expectations, front-end sovereign bond yields, and cross-currency capital allocation."
-                    )
-                elif plain_desc and plain_desc.lower() not in clean_title.lower():
-                    summary_en = (
-                        f"{clean_title}. {plain_desc} "
-                        f"Market participants are evaluating the implications for the {ccy} interest rate trajectory, real yield differentials, and directional FX positioning across G8 pairs."
-                    )
-                else:
-                    summary_en = (
-                        f"{clean_title}. "
-                        f"This development directly informs {ccy} central bank policy expectations, sovereign yield pricing, and institutional sentiment across major G8 currency pairs."
-                    )
-
-                takeaways = []
-                for snip in extracted_snippets:
-                    if snip not in takeaways:
-                        takeaways.append(snip)
-                if not takeaways and plain_desc and plain_desc.lower() != clean_title.lower():
-                    clean_desc = re.sub(rf"\s+{re.escape(source_clean)}\s*$", "", plain_desc, flags=re.IGNORECASE).strip()
-                    if clean_desc and clean_desc.lower() != clean_title.lower():
-                        takeaways.append(clean_desc)
-                if not takeaways:
-                    takeaways.append(f"{clean_title} ({source_clean}).")
-                if len(takeaways) < 2:
-                    takeaways.append(
-                        f"Directly influences market pricing for the {ccy} central bank rate path and front-end sovereign bond yields."
-                    )
-                if len(takeaways) < 3:
-                    takeaways.append(
-                        f"Shifts institutional capital flows and short-term directional bias across major G8 {ccy} crosses."
-                    )
-
-                items_out.append({
-                    "title": clean_title,
-                    "source": source_clean,
-                    "category": category,
-                    "currency": ccy,
-                    "dir": direction,
-                    "impact": "HIGH" if any(k in t_low for k in ("rate", "fomc", "ecb", "boe", "boj", "snb", "rba", "rbnz", "boc", "cpi", "pce", "nfp", "payroll", "gdp", "war", "tariff", "oil")) else "MEDIUM",
-                    "publishedAt": iso_pub,
-                    "currencyImpacts": [{"code": ccy, "dir": direction}],
-                    "summaryEn": summary_en,
-                    "keyTakeaways": takeaways[:3],
-                    "fullArticleText": " | ".join(extracted_snippets) if extracted_snippets else plain_desc,
-                    "url": link,
-                })
-        except Exception:
-            pass
-        return items_out
-
-    stories = []
-    seen_titles = set()
-    with ThreadPoolExecutor(max_workers=8) as ex:
-        for batch in ex.map(_fetch_one, queries):
-            for s in batch:
-                if s["title"] not in seen_titles:
-                    seen_titles.add(s["title"])
-                    stories.append(s)
-
-    stories.sort(key=lambda x: x.get("publishedAt", ""), reverse=True)
-    print(f"[OK] Live Tier-1 G8 news wire synced (<=5d): {len(stories)} English-only articles.")
-    return stories
-
-
-def fetch_fred_official_macro_series():
-    """Fetches genuine official macroeconomic time series & rolling 10-print history directly from FRED in parallel."""
-    series_catalog = {
-        "USD": [
-            {"id": "PCEPILFE", "title": "Core PCE Price Index MoM", "pillar": "INFLATION", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
-            {"id": "PCEPILFE", "title": "Core PCE Price Index YoY", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy", "unit": "%", "isMain": True},
-            {"id": "CPIAUCSL", "title": "Headline CPI MoM", "pillar": "INFLATION", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
-            {"id": "CPIAUCSL", "title": "Headline CPI YoY", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy", "unit": "%", "isMain": True},
-            {"id": "CPILFESL", "title": "Core CPI MoM", "pillar": "INFLATION", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
-            {"id": "CPILFESL", "title": "Core CPI YoY", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy", "unit": "%", "isMain": True},
-            {"id": "PPIACO", "title": "Producer Price Index (PPI) MoM", "pillar": "INFLATION", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
-            {"id": "PAYEMS", "title": "Nonfarm Payrolls (NFP)", "pillar": "LABOR", "impact": "HIGH", "mode": "diff", "unit": "K", "isMain": True},
-            {"id": "UNRATE", "title": "Unemployment Rate (U-3)", "pillar": "LABOR", "impact": "HIGH", "mode": "raw", "unit": "%", "isMain": True},
-            {"id": "CES0500000003", "title": "Average Hourly Earnings MoM", "pillar": "LABOR", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
-            {"id": "CES0500000003", "title": "Average Hourly Earnings YoY", "pillar": "LABOR", "impact": "HIGH", "mode": "yoy", "unit": "%", "isMain": True},
-            {"id": "ICSA", "title": "Initial Jobless Claims", "pillar": "LABOR", "impact": "MEDIUM", "mode": "raw", "unit": "", "isMain": True},
-            {"id": "RSAFS", "title": "Advance Retail Sales MoM", "pillar": "GROWTH", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
-            {"id": "INDPRO", "title": "Industrial Production MoM", "pillar": "GROWTH", "impact": "MEDIUM", "mode": "mom", "unit": "%", "isMain": True},
-            {"id": "A191RL1Q225SBEA", "title": "Advance GDP QoQ", "pillar": "GROWTH", "impact": "HIGH", "mode": "raw", "unit": "%", "isMain": True},
-            {"id": "A191RL1Q225SBEA", "title": "Preliminary GDP QoQ", "pillar": "GROWTH", "impact": "HIGH", "mode": "raw", "unit": "%", "isMain": True},
-            {"id": "A191RL1Q225SBEA", "title": "Final GDP QoQ", "pillar": "GROWTH", "impact": "HIGH", "mode": "raw", "unit": "%", "isMain": True},
-            {"id": "FEDFUNDS", "title": "FOMC Federal Funds Rate Decision", "pillar": "CENTRAL BANK", "impact": "HIGH", "mode": "raw", "unit": "%", "isMain": True},
-        ],
-        "EUR": [
-            {"id": "CP0000EZ19M086NEST", "title": "Eurozone Final HICP Headline CPI YoY", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy", "unit": "%", "isMain": True},
-            {"id": "LRHUTTTTEZM156S", "title": "Eurozone Unemployment Rate", "pillar": "LABOR", "impact": "MEDIUM", "mode": "raw", "unit": "%", "isMain": True},
-            {"id": "CLVMEURSCAB1GQEA19", "title": "Eurozone Flash GDP QoQ", "pillar": "GROWTH", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
-            {"id": "CLVMEURSCAB1GQEA19", "title": "Eurozone Flash GDP YoY", "pillar": "GROWTH", "impact": "HIGH", "mode": "yoy_q", "unit": "%", "isMain": True},
-            {"id": "EA19PRINTO01IXOBSAM", "title": "Eurozone Industrial Production MoM", "pillar": "GROWTH", "impact": "MEDIUM", "mode": "mom", "unit": "%", "isMain": True},
-            {"id": "ECBDFR", "title": "ECB Deposit Facility Rate Decision", "pillar": "CENTRAL BANK", "impact": "HIGH", "mode": "raw", "unit": "%", "isMain": True},
-        ],
-        "GBP": [
-            {"id": "GBRCPIALLMINMEI", "title": "UK Headline CPI YoY", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy", "unit": "%", "isMain": True},
-            {"id": "LMUNRRTTGBM156S", "title": "UK ILO Unemployment Rate", "pillar": "LABOR", "impact": "HIGH", "mode": "raw", "unit": "%", "isMain": True},
-            {"id": "UKNGDP", "title": "UK GDP QoQ", "pillar": "GROWTH", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
-            {"id": "GBRPROINDMISMEI", "title": "UK Industrial Production MoM", "pillar": "GROWTH", "impact": "MEDIUM", "mode": "mom", "unit": "%", "isMain": True},
-            {"id": "BOERUKM", "title": "BoE Official Bank Rate Decision", "pillar": "CENTRAL BANK", "impact": "HIGH", "mode": "raw", "unit": "%", "isMain": True},
-        ],
-        "JPY": [
-            {"id": "JPNCPIALLMINMEI", "title": "National Core CPI YoY", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy", "unit": "%", "isMain": True},
-            {"id": "LRUNTTTTJPM156S", "title": "Japan Unemployment Rate", "pillar": "LABOR", "impact": "MEDIUM", "mode": "raw", "unit": "%", "isMain": True},
-            {"id": "JPNRGDPEXP", "title": "Japan Preliminary GDP QoQ", "pillar": "GROWTH", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
-            {"id": "JPNRGDPEXP", "title": "Japan Revised GDP QoQ", "pillar": "GROWTH", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
-            {"id": "JPNPROINDMISMEI", "title": "Japan Industrial Production MoM", "pillar": "GROWTH", "impact": "MEDIUM", "mode": "mom", "unit": "%", "isMain": True},
-        ],
-        "CHF": [
-            {"id": "CHECPIALLMINMEI", "title": "Swiss Headline CPI MoM", "pillar": "INFLATION", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
-            {"id": "CHECPIALLMINMEI", "title": "Swiss Headline CPI YoY", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy", "unit": "%", "isMain": True},
-            {"id": "CLVMNACSCAB1GQCH", "title": "Swiss GDP QoQ", "pillar": "GROWTH", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
-            {"id": "CLVMNACSCAB1GQCH", "title": "Swiss GDP YoY", "pillar": "GROWTH", "impact": "HIGH", "mode": "yoy_q", "unit": "%", "isMain": True},
-        ],
-        "AUD": [
-            {"id": "AUSCPIALLQINMEI", "title": "Australia Quarterly CPI QoQ", "pillar": "INFLATION", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
-            {"id": "AUSCPIALLQINMEI", "title": "Australia Quarterly CPI YoY", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy_q", "unit": "%", "isMain": True},
-            {"id": "LRUNTTTTAUM156S", "title": "Australia Unemployment Rate", "pillar": "LABOR", "impact": "HIGH", "mode": "raw", "unit": "%", "isMain": True},
-        ],
-        "NZD": [
-            {"id": "NZLCPIALLQINMEI", "title": "New Zealand Quarterly CPI QoQ", "pillar": "INFLATION", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
-            {"id": "NZLCPIALLQINMEI", "title": "New Zealand Quarterly CPI YoY", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy_q", "unit": "%", "isMain": True},
-            {"id": "LRUNTTTTNZQ156S", "title": "New Zealand Unemployment Rate", "pillar": "LABOR", "impact": "HIGH", "mode": "raw", "unit": "%", "isMain": True},
-            {"id": "NAEXKP01NZQ189S", "title": "New Zealand Quarterly GDP QoQ", "pillar": "GROWTH", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
-            {"id": "NAEXKP01NZQ189S", "title": "New Zealand Quarterly GDP YoY", "pillar": "GROWTH", "impact": "HIGH", "mode": "yoy_q", "unit": "%", "isMain": True},
-        ],
-        "CAD": [
-            {"id": "CANCPIALLMINMEI", "title": "Canadian Headline CPI MoM", "pillar": "INFLATION", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
-            {"id": "CANCPIALLMINMEI", "title": "Canadian Headline CPI YoY", "pillar": "INFLATION", "impact": "HIGH", "mode": "yoy", "unit": "%", "isMain": True},
-            {"id": "LRUNTTTTCAM156S", "title": "Canadian Unemployment Rate", "pillar": "LABOR", "impact": "HIGH", "mode": "raw", "unit": "%", "isMain": True},
-            {"id": "NAEXKP01CAQ189S", "title": "Canadian Quarterly GDP QoQ", "pillar": "GROWTH", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
-            {"id": "CANSLRTTO02MLM", "title": "Canada Retail Sales MoM", "pillar": "GROWTH", "impact": "HIGH", "mode": "mom", "unit": "%", "isMain": True},
-            {"id": "IRSTCB01CAM156N", "title": "Bank of Canada Overnight Rate Decision", "pillar": "CENTRAL BANK", "impact": "HIGH", "mode": "raw", "unit": "%", "isMain": True},
-        ],
+def fetch_cftc_cot_all_g8():
+    """Fetches official weekly CFTC Commitments of Traders (TFF Futures Only) for all G8 currencies."""
+    cftc_codes = {
+        "USD": ("098662", "USD INDEX - ICE FUTURES U.S."),
+        "EUR": ("099741", "EURO FX - CHICAGO MERCANTILE EXCHANGE"),
+        "GBP": ("096742", "BRITISH POUND - CHICAGO MERCANTILE EXCHANGE"),
+        "JPY": ("097741", "JAPANESE YEN - CHICAGO MERCANTILE EXCHANGE"),
+        "CHF": ("092741", "SWISS FRANC - CHICAGO MERCANTILE EXCHANGE"),
+        "AUD": ("232741", "AUSTRALIAN DOLLAR - CHICAGO MERCANTILE EXCHANGE"),
+        "NZD": ("112741", "NZ DOLLAR - CHICAGO MERCANTILE EXCHANGE"),
+        "CAD": ("090741", "CANADIAN DOLLAR - CHICAGO MERCANTILE EXCHANGE"),
     }
+    out = {}
 
-    tasks = [(ccy, spec) for ccy, items in series_catalog.items() for spec in items]
-    official_scorecards = {c: [] for c in G8_CURRENCIES}
-
-    def _fetch_series(pair):
-        ccy, spec = pair
+    def _fetch_one_cot(item):
+        ccy, (code, name) = item
         try:
-            url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={spec['id']}"
-            req = urllib.request.Request(
-                url,
-                headers={
-                    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
-                    "Accept": "text/csv,*/*",
-                },
+            url = (
+                "https://publicreporting.cftc.gov/resource/gpe5-46if.json"
+                f"?cftc_contract_market_code={code}&$order=report_date_as_yyyy_mm_dd%20DESC&$limit=52"
             )
-            with urllib.request.urlopen(req, timeout=6) as resp:
-                lines = [ln.strip() for ln in resp.read().decode("utf-8", errors="ignore").splitlines() if ln.strip()]
-            pts = []
-            for ln in lines[1:]:
-                parts = ln.split(",")
-                if len(parts) >= 2 and parts[1] not in ("", "."):
-                    try:
-                        pts.append((parts[0], float(parts[1])))
-                    except ValueError:
-                        pass
-            if len(pts) < 5:
-                return None
-            vals = []
-            mode = spec["mode"]
-            unit = spec["unit"]
-            start_idx = 4 if mode == "yoy_q" else (1 if mode in ("raw", "diff", "mom") else 12)
-            for idx in range(min(start_idx, len(pts) - 1), len(pts)):
-                d_str, cur_v = pts[idx]
-                if mode == "raw":
-                    v = cur_v
-                elif mode == "diff":
-                    v = cur_v - pts[idx - 1][1]
-                elif mode == "mom":
-                    prev_v = pts[idx - 1][1]
-                    v = ((cur_v - prev_v) / prev_v) * 100.0 if prev_v else 0.0
-                elif mode == "yoy_q":
-                    base_v = pts[idx - 4][1] if idx >= 4 else pts[0][1]
-                    v = ((cur_v - base_v) / base_v) * 100.0 if base_v else 0.0
-                else:
-                    base_v = pts[idx - 12][1] if idx >= 12 else pts[0][1]
-                    v = ((cur_v - base_v) / base_v) * 100.0 if base_v else 0.0
-                fmt = f"{v:+.0f}{unit}" if mode == "diff" else f"{v:.2f}{unit}"
-                vals.append((d_str, fmt))
-            if len(vals) < 2:
-                return None
-            latest_date, latest_actual = vals[-1]
-            _, prev_actual = vals[-2]
-            hist = []
-            for h_idx in range(len(vals) - 1, max(0, len(vals) - 11), -1):
-                hd, ha = vals[h_idx]
-                hp = vals[h_idx - 1][1] if h_idx > 0 else "—"
-                hist.append({"date": hd, "actual": ha, "forecast": "—", "previous": hp})
-            return (ccy, {
-                "pillar": spec["pillar"],
-                "impact": spec["impact"],
-                "isMain": True,
-                "title": spec["title"],
-                "actual": latest_actual,
-                "forecast": "—",
-                "previous": prev_actual,
-                "lastReleaseDate": latest_date,
-                "source": f"FRED Official ({spec['id']})",
-                "history": hist[:10],
-            })
-        except Exception:
-            return None
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json"})
+            with urllib.request.urlopen(req, timeout=8) as resp:
+                rows = json.loads(resp.read().decode("utf-8", errors="ignore"))
+            if not isinstance(rows, list) or not rows:
+                return ccy, None
 
-    with ThreadPoolExecutor(max_workers=10) as ex:
-        for res in ex.map(_fetch_series, tasks):
-            if res:
-                official_scorecards[res[0]].append(res[1])
-    return official_scorecards
+            nets = []
+            for r in rows:
+                lev_l = int(float(r.get("lev_money_positions_long_all") or 0))
+                lev_s = int(float(r.get("lev_money_positions_short_all") or 0))
+                am_l = int(float(r.get("asset_mgr_positions_long_all") or 0))
+                am_s = int(float(r.get("asset_mgr_positions_short_all") or 0))
+                nets.append((lev_l + am_l) - (lev_s + am_s))
 
+            latest = rows[0]
+            lev_long = int(float(latest.get("lev_money_positions_long_all") or 0))
+            lev_short = int(float(latest.get("lev_money_positions_short_all") or 0))
+            am_long = int(float(latest.get("asset_mgr_positions_long_all") or 0))
+            am_short = int(float(latest.get("asset_mgr_positions_short_all") or 0))
 
-def _is_main_indicator(ccy, title):
-    t = (title or "").lower()
-    noise = (
-        "rate decision", "interest rate", "fomc", "ecb deposit", "ecb main",
-        "boe official", "mpc vote", "boj overnight", "summary of opinions",
-        "snb policy", "sight deposits", "rba official", "rba meeting minutes",
-        "monetary policy minutes", "monetary policy review", "rbnz ocr",
-        "official cash rate", "bank of canada overnight", "summary of deliberations",
-        "dot plot", "press conference", "speech", "auction", "bill", "bond",
-        "note", "redbook", "mba", "mortgage", "rig count", "baker hughes",
-        "eia", "api ", "natural gas", "crude oil", "gasoline", "distillate",
-        "dallas fed", "richmond fed", "kansas city", "philly fed", "empire state",
-        "chicago pmi", "nfib", "challenger", "jolts quits", "wholesale",
-        "business inventories", "pending home", "existing home", "new home",
-        "construction spending", "factory orders ex", "core pce prices qoq",
-        "gdp price index", "gdp sales", "real consumer spending",
-        "import prices", "export prices", "unit labour", "productivity",
-        "continuing jobless", "4-week average", "budget", "treasury",
-        "tic net", "foreign bond", "cftc", "consumer credit", "auto sales",
-        "car registrations", "house price", "halifax", "nationwide",
-        "rightmove", "cbi distributive", "brc ", "gfk ", "ecofin", "eurogroup",
-    )
-    if any(n in t for n in noise):
-        return False
+            long_total = lev_long + am_long
+            short_total = lev_short + am_short
+            net_total = long_total - short_total
+            prev_net = nets[1] if len(nets) > 1 else net_total
+            weekly_chg = net_total - prev_net
 
-    exact_allow = {
-        "USD": (
-            "cpi mom", "cpi yoy", "core cpi mom", "core cpi yoy", "inflation rate mom", "inflation rate yoy", "core inflation rate",
-            "core pce", "pce price index",
-            "ppi mom", "ppi yoy", "core ppi", "producer price",
-            "ism manufacturing pmi", "ism services pmi", "ism manufacturing prices", "ism services prices",
-            "ism manufacturing new orders", "ism manufacturing employment",
-            "michigan inflation expectations", "michigan consumer sentiment", "consumer confidence", "cb consumer confidence",
-            "employment cost index", "non farm payrolls", "nonfarm payrolls",
-            "unemployment rate", "average hourly earnings", "jolts job openings",
-            "adp employment change", "initial jobless claims",
-            "gdp growth rate", "gdp qoq", "gdp yoy", "retail sales mom", "core retail sales",
-            "durable goods orders", "industrial production", "building permits",
-            "housing starts", "personal spending", "current account", "balance of trade",
-        ),
-        "EUR": (
-            "inflation rate yoy", "inflation rate flash", "hicp", "core inflation rate", "core cpi",
-            "ppi mom", "ppi yoy", "german cpi", "germany cpi",
-            "german unemployment", "unemployment rate", "wage growth", "employment change",
-            "manufacturing pmi", "services pmi", "ifo business climate", "zew economic sentiment",
-            "gdp growth rate", "gdp qoq", "gdp yoy", "retail sales", "industrial production",
-            "economic sentiment", "industrial sentiment", "services sentiment", "consumer confidence",
-            "current account", "balance of trade", "loans to households", "loans to companies",
-        ),
-        "GBP": (
-            "inflation rate yoy", "core inflation rate", "core cpi", "services inflation", "ppi output", "ppi input",
-            "average earnings", "claimant count", "unemployment rate",
-            "gdp mom", "gdp qoq", "gdp yoy", "gdp growth rate",
-            "manufacturing pmi", "services pmi", "retail sales", "industrial production",
-            "manufacturing production", "manufacturing output", "consumer confidence",
-            "factory orders", "current account", "balance of trade", "goods trade balance",
-        ),
-        "JPY": (
-            "tokyo core cpi", "tokyo cpi", "inflation rate yoy", "core cpi", "inflation rate ex-food",
-            "ppi mom", "ppi yoy", "corporate goods", "average cash earnings", "cash earnings",
-            "unemployment rate", "jobs/applications ratio", "tankan",
-            "gdp growth rate", "gdp qoq", "gdp yoy", "retail sales", "industrial production",
-            "consumer confidence", "machinery orders", "current account", "balance of trade", "exports yoy",
-        ),
-        "CHF": (
-            "inflation rate mom", "inflation rate yoy", "core cpi", "core inflation", "producer and import prices",
-            "unemployment rate", "gdp growth rate", "gdp qoq", "gdp yoy",
-            "kof leading", "kof economic", "manufacturing pmi", "procure.ch",
-            "consumer confidence", "current account", "retail sales", "balance of trade",
-        ),
-        "AUD": (
-            "inflation rate qoq", "inflation rate yoy", "monthly cpi", "trimmed mean cpi", "weighted median cpi",
-            "ppi qoq", "ppi yoy", "wage price index", "employment change", "full-time employment",
-            "unemployment rate", "nab business confidence", "business confidence", "consumer confidence",
-            "ai group manufacturing", "gdp growth rate", "gdp qoq", "gdp yoy",
-            "retail sales", "balance of trade", "trade balance", "building permits", "building approvals", "current account",
-        ),
-        "NZD": (
-            "inflation rate qoq", "inflation rate yoy", "business inflation expectations", "inflation expectations",
-            "employment change", "unemployment rate", "labour cost index", "labor cost index",
-            "gdp growth rate", "gdp qoq", "gdp yoy", "retail sales", "balance of trade", "trade balance",
-            "manufacturing pmi", "business confidence", "consumer confidence", "current account",
-            "global dairy trade", "gdt price index", "building permits",
-        ),
-        "CAD": (
-            "inflation rate mom", "inflation rate yoy", "core cpi", "cpi-trim", "cpi-median", "ppi mom", "ppi yoy",
-            "employment change", "unemployment rate", "average hourly wages",
-            "gdp mom", "gdp qoq", "gdp growth rate", "retail sales", "retail sales ex autos",
-            "ivey pmi", "business confidence", "housing starts", "building permits",
-            "balance of trade", "trade balance", "current account",
-        ),
-    }
-    return any(k in t for k in exact_allow.get(ccy, ()))
-
-
-def _classify_pillar(title):
-    t = (title or "").lower()
-    if any(k in t for k in ("cpi", "pce", "ppi", "inflation", "prices", "price index", "hicp", "trimmed mean", "weighted median", "corporate goods", "producer")):
-        return "INFLATION"
-    if any(k in t for k in ("payroll", "nfp", "unemployment", "jobless", "jolts", "adp", "earnings", "wage", "employment", "claimant", "jobs/applications", "labour cost", "labor cost", "eci")):
-        return "LABOR"
-    if any(k in t for k in ("rate decision", "interest rate", "fomc", "ecb deposit", "ecb main", "boe official", "mpc vote", "boj overnight", "summary of opinions", "snb policy", "sight deposits", "rba official", "rbnz ocr", "official cash rate", "bank of canada overnight", "summary of deliberations", "minutes", "press conference")):
-        return "CENTRAL BANK"
-    return "GROWTH"
-
-
-def fetch_economic_calendar_90d(existing_scorecards=None):
-    now_utc = datetime.now(timezone.utc)
-    start_dt = (now_utc - timedelta(days=180)).strftime("%Y-%m-%dT00:00:00.000Z")
-    end_dt = (now_utc + timedelta(days=35)).strftime("%Y-%m-%dT23:59:59.000Z")
-
-    country_to_ccy = {
-        "US": "USD",
-        "EU": "EUR",
-        "DE": "EUR",
-        "GB": "GBP",
-        "JP": "JPY",
-        "CH": "CHF",
-        "AU": "AUD",
-        "NZ": "NZD",
-        "CA": "CAD",
-    }
-
-    events = []
-    seen = set()
-
-    def _fmt_tv_val(val, unit, scale):
-        if val is None or val == "":
-            return ""
-        try:
-            num = float(val)
-            u = str(unit or "").strip()
-            sc = str(scale or "").strip().upper()
-            if u == "%":
-                return f"{num:.2f}%" if abs(num) < 10 else f"{num:.1f}%"
-            if sc in ("K", "M", "B", "T"):
-                return f"{num:.1f}{sc}"
-            if abs(num) >= 1000:
-                return f"{num:,.0f}"
-            return f"{num:.2f}" if num % 1 != 0 else f"{int(num)}"
-        except Exception:
-            return str(val).strip()
-
-    country_batches = ["US", "EU,DE", "GB", "JP", "CH", "AU", "NZ", "CA"]
-    recent_start_dt = (now_utc - timedelta(days=30)).strftime("%Y-%m-%dT00:00:00.000Z")
-    recent_end_dt = (now_utc + timedelta(days=14)).strftime("%Y-%m-%dT23:59:59.000Z")
-    for c_batch in country_batches:
-        tv_url = (
-            f"https://economic-calendar.tradingview.com/events"
-            f"?from={urllib.parse.quote(recent_start_dt)}&to={urllib.parse.quote(recent_end_dt)}"
-            f"&countries={c_batch}"
-        )
-        try:
-            req = urllib.request.Request(
-                tv_url,
-                headers={
-                    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
-                    "Origin": "https://www.tradingview.com",
-                    "Referer": "https://www.tradingview.com/economic-calendar/",
-                    "Accept": "application/json",
-                },
+            min_n, max_n = min(nets), max(nets)
+            pct_52w = int(round(((net_total - min_n) / (max_n - min_n)) * 100)) if max_n != min_n else 50
+            signal = (
+                "CROWDED LONG" if pct_52w >= 85
+                else "CROWDED SHORT" if pct_52w <= 15
+                else "NET LONG" if net_total > 0
+                else "NET SHORT" if net_total < 0
+                else "NEUTRAL"
             )
-            with urllib.request.urlopen(req, timeout=7) as resp:
-                payload = json.loads(resp.read().decode("utf-8", errors="ignore"))
-            raw_items = payload.get("result", []) if isinstance(payload, dict) else []
-
-            for item in raw_items:
-                iso_country = str(item.get("country", "")).strip().upper()
-                ccy = country_to_ccy.get(iso_country)
-                if not ccy:
-                    continue
-                title = str(item.get("title") or item.get("indicator") or "").strip()
-                dt_raw = str(item.get("date") or "").strip()
-                if not title or not dt_raw:
-                    continue
-                try:
-                    ev_dt = datetime.fromisoformat(dt_raw.replace("Z", "+00:00")).astimezone(timezone.utc)
-                except Exception:
-                    continue
-
-                imp_num = int(item.get("importance") or 0)
-                impact = "HIGH" if imp_num >= 1 else ("MEDIUM" if imp_num == 0 else "LOW")
-
-                dedup_key = (ccy, title, ev_dt.strftime("%Y-%m-%d %H:%M"))
-                if dedup_key in seen:
-                    continue
-                seen.add(dedup_key)
-
-                unit = item.get("unit", "")
-                scale = item.get("scale", "")
-                actual_val = _fmt_tv_val(item.get("actual"), unit, scale)
-                forecast_val = _fmt_tv_val(item.get("forecast"), unit, scale)
-                prev_val = _fmt_tv_val(item.get("previous"), unit, scale)
-                is_passed = ev_dt <= now_utc
-
-                events.append({
-                    "date": ev_dt.strftime("%Y-%m-%d"),
-                    "dayLabel": ev_dt.strftime("%a, %b %d"),
-                    "time": ev_dt.strftime("%H:%M UTC"),
-                    "timestampUtc": ev_dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
-                    "currency": ccy,
-                    "pillar": _classify_pillar(title),
-                    "impact": impact,
-                    "isMain": impact in ("HIGH", "MEDIUM") and _is_main_indicator(ccy, title),
-                    "title": title,
-                    "actual": actual_val,
-                    "forecast": forecast_val,
-                    "previous": prev_val,
-                    "isPassed": is_passed,
-                    "source": "TradingView Official Calendar",
-                    "history": [],
-                })
+            rep_date = str(latest.get("report_date_as_yyyy_mm_dd") or "")[:10]
+            summary = (
+                f"Official CFTC TFF report ({rep_date}) for {ccy}: Net institutional positioning is {net_total:+,} contracts "
+                f"(52W crowding: {pct_52w}th percentile, weekly change {weekly_chg:+,}). "
+                f"Leveraged Funds: {lev_long - lev_short:+,} | Asset Managers: {am_long - am_short:+,}."
+            )
+            return ccy, {
+                "cftcCode": code,
+                "contractName": name,
+                "reportDate": rep_date,
+                "netContracts": net_total,
+                "longContracts": long_total,
+                "shortContracts": short_total,
+                "leveragedFundsNet": lev_long - lev_short,
+                "assetManagersNet": am_long - am_short,
+                "weeklyChange": weekly_chg,
+                "percentile52w": pct_52w,
+                "signal": signal,
+                "summary": summary,
+            }
         except Exception as err:
-            print(f"[WARN] TradingView fetch issue for {c_batch}: {err}")
+            print(f"[WARN] CFTC fetch failed for {ccy}: {err}")
+            return ccy, None
 
-    # Backup 1B: TradingView wider lookback (180d) for delayed/quarterly prints
-    wide_start = (now_utc - timedelta(days=180)).strftime("%Y-%m-%dT00:00:00.000Z")
-    for c_batch in ("US", "EU,DE", "GB", "JP", "CH", "AU", "NZ", "CA"):
-        try:
-            tv_wide = (
-                f"https://economic-calendar.tradingview.com/events"
-                f"?from={urllib.parse.quote(wide_start)}&to={urllib.parse.quote(end_dt)}"
-                f"&countries={c_batch}"
-            )
-            req_w = urllib.request.Request(
-                tv_wide,
-                headers={
-                    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
-                    "Origin": "https://www.tradingview.com",
-                    "Referer": "https://www.tradingview.com/economic-calendar/",
-                    "Accept": "application/json",
-                },
-            )
-            with urllib.request.urlopen(req_w, timeout=7) as resp_w:
-                payload_w = json.loads(resp_w.read().decode("utf-8", errors="ignore"))
-            for item in (payload_w.get("result", []) if isinstance(payload_w, dict) else []):
-                ccy = country_to_ccy.get(str(item.get("country", "")).strip().upper())
-                title = str(item.get("title") or item.get("indicator") or "").strip()
-                dt_raw = str(item.get("date") or "").strip()
-                if not ccy or not title or not dt_raw:
-                    continue
-                try:
-                    ev_dt = datetime.fromisoformat(dt_raw.replace("Z", "+00:00")).astimezone(timezone.utc)
-                except Exception:
-                    continue
-                dedup_key = (ccy, title, ev_dt.strftime("%Y-%m-%d %H:%M"))
-                if dedup_key in seen:
-                    continue
-                seen.add(dedup_key)
-                imp_num = int(item.get("importance") or 0)
-                impact = "HIGH" if imp_num >= 1 else ("MEDIUM" if imp_num == 0 else "LOW")
-                events.append({
-                    "date": ev_dt.strftime("%Y-%m-%d"),
-                    "dayLabel": ev_dt.strftime("%a, %b %d"),
-                    "time": ev_dt.strftime("%H:%M UTC"),
-                    "timestampUtc": ev_dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
-                    "currency": ccy,
-                    "pillar": _classify_pillar(title),
-                    "impact": impact,
-                    "isMain": impact in ("HIGH", "MEDIUM") and _is_main_indicator(ccy, title),
-                    "title": title,
-                    "actual": _fmt_tv_val(item.get("actual"), item.get("unit", ""), item.get("scale", "")),
-                    "forecast": _fmt_tv_val(item.get("forecast"), item.get("unit", ""), item.get("scale", "")),
-                    "previous": _fmt_tv_val(item.get("previous"), item.get("unit", ""), item.get("scale", "")),
-                    "isPassed": ev_dt <= now_utc,
-                    "source": "TradingView 180d",
-                    "history": [],
-                })
-        except Exception:
-            pass
-
-    print(f"[OK] TradingView Economic Calendar synced (per-country): {len(events)} real G8 events.")
-
-    # Backup calendar feed (ForexFactory XML) for missing/stale actuals on recent releases
-    ff_backup_by_ccy_title = {}
-    ff_urls = (
-        "https://nfs.faireconomy.media/ff_calendar_thisweek.xml",
-        "https://nfs.faireconomy.media/ff_calendar_nextweek.xml",
-    )
-    for ff_url in ff_urls:
-        try:
-            ff_req = urllib.request.Request(
-                ff_url,
-                headers={"User-Agent": "Mozilla/5.0"},
-            )
-            with urllib.request.urlopen(ff_req, timeout=6) as ff_resp:
-                ff_root = ET.fromstring(ff_resp.read())
-            ff_ccy_map = {"USD": "USD", "EUR": "EUR", "GBP": "GBP", "JPY": "JPY", "CHF": "CHF", "AUD": "AUD", "NZD": "NZD", "CAD": "CAD"}
-            for ev_node in ff_root.findall(".//event"):
-                c_raw = (ev_node.findtext("country") or "").strip().upper()
-                ccy = ff_ccy_map.get(c_raw)
-                title_raw = (ev_node.findtext("title") or "").strip()
-                actual_raw = (ev_node.findtext("actual") or "").strip()
-                date_raw = (ev_node.findtext("date") or "").strip()
-                if not ccy or not title_raw or not actual_raw:
-                    continue
-                norm_ff = re.sub(r"\bm/m\b", "mom", title_raw.lower())
-                norm_ff = re.sub(r"\by/y\b", "yoy", norm_ff)
-                norm_ff = re.sub(r"\bq/q\b", "qoq", norm_ff)
-                norm_ff = re.sub(r"\s+", " ", norm_ff).strip()
-                k = (ccy, norm_ff)
-                parsed_ff_iso = ""
-                if date_raw:
-                    for fmt in ("%m-%d-%Y", "%Y-%m-%d", "%b %d, %Y"):
-                        try:
-                            parsed_ff_iso = datetime.strptime(date_raw, fmt).strftime("%Y-%m-%d")
-                            break
-                        except ValueError:
-                            pass
-                prev_hit = ff_backup_by_ccy_title.get(k)
-                if not prev_hit or (parsed_ff_iso and parsed_ff_iso >= (prev_hit.get("iso") or "")):
-                    ff_backup_by_ccy_title[k] = {
-                        "actual": actual_raw,
-                        "date": date_raw,
-                        "iso": parsed_ff_iso,
-                    }
-        except Exception:
-            pass
-
-    # Lightweight RSS/XML backup (Investing.com / MarketWatch / Trading Economics)
-    rss_backup_urls = (
-        "https://www.investing.com/rss/news_14.rss",
-        "https://feeds.marketwatch.com/marketwatch/economy-politics/",
-        "https://tradingeconomics.com/rss/",
-    )
-    ccy_keywords = {
-        "USD": ("us ", "u.s.", "fed ", "nonfarm", "retail sales", "cpi", "pce"),
-        "EUR": ("eurozone", "ecb", "german", "hicp"),
-        "GBP": ("uk ", "u.k.", "boe", "britain"),
-        "JPY": ("japan", "boj", "tokyo"),
-        "CHF": ("swiss", "snb"),
-        "AUD": ("australia", "rba"),
-        "NZD": ("new zealand", "rbnz"),
-        "CAD": ("canada", "boc"),
-    }
-    for rss_url in rss_backup_urls:
-        try:
-            req = urllib.request.Request(rss_url, headers={"User-Agent": "Mozilla/5.0"})
-            with urllib.request.urlopen(req, timeout=5) as resp:
-                root = ET.fromstring(resp.read())
-            for item in root.findall(".//item")[:40]:
-                t_raw = (item.findtext("title") or "").strip()
-                if not t_raw:
-                    continue
-                t_low = re.sub(r"\s+", " ", t_raw.lower()).strip()
-                val_match = re.search(r"([+-]?\d+(?:\.\d+)?\s*%|[+-]?\d+(?:\.\d+)?[KMB])", t_raw)
-                if not val_match:
-                    continue
-                pub_raw = (item.findtext("pubDate") or "").strip()
-                iso_d = now_utc.strftime("%Y-%m-%d")
-                if pub_raw:
-                    try:
-                        iso_d = parsedate_to_datetime(pub_raw).astimezone(timezone.utc).strftime("%Y-%m-%d")
-                    except Exception:
-                        pass
-                for ccy, kws in ccy_keywords.items():
-                    if any(kw in t_low for kw in kws):
-                        for ind in ("retail sales mom", "retail sales", "cpi mom", "cpi yoy", "ppi mom", "gdp qoq", "unemployment rate"):
-                            if ind in t_low:
-                                k = (ccy, ind)
-                                prev_hit = ff_backup_by_ccy_title.get(k)
-                                if not prev_hit or iso_d >= (prev_hit.get("iso") or ""):
-                                    ff_backup_by_ccy_title[k] = {
-                                        "actual": val_match.group(1).strip(),
-                                        "date": iso_d,
-                                        "iso": iso_d,
-                                    }
-        except Exception:
-            pass
-
-    events.sort(key=lambda x: x["timestampUtc"])
-    fred_series = fetch_fred_official_macro_series()
-    scorecards = {c: [] for c in G8_CURRENCIES}
-
-    for ccy in G8_CURRENCIES:
-        fred_rows = fred_series.get(ccy, [])
-        ccy_tv_released = [ev for ev in reversed(events) if ev["currency"] == ccy and ev.get("actual")]
-        ccy_tv_upcoming = [ev for ev in events if ev["currency"] == ccy and not ev.get("actual") and not ev.get("isPassed")]
-
-        grouped_by_title = {}
-        for ev in ccy_tv_released:
-            if ev["pillar"] == "CENTRAL BANK":
-                continue
-            raw_title = (ev.get("title") or "").strip()
-            if not raw_title or not _is_main_indicator(ccy, raw_title):
-                continue
-            norm_title = re.sub(r"\b(us|eurozone|uk|japan|swiss|australian|new zealand|canadian)\b", "", raw_title.lower())
-            key = re.sub(r"\s+", " ", norm_title).strip() or re.sub(r"\s+", " ", raw_title.lower()).strip()
-            ev_ts = ev.get("timestampUtc", "")
-            ev_act = (ev.get("actual") or "").strip()
-            if key not in grouped_by_title:
-                grouped_by_title[key] = {
-                    "latest": ev,
-                    "history": [],
-                }
-            else:
-                cur_latest = grouped_by_title[key]["latest"]
-                cur_ts = cur_latest.get("timestampUtc", "")
-                cur_act = (cur_latest.get("actual") or "").strip()
-                if ev_act and (not cur_act or ev_ts > cur_ts):
-                    grouped_by_title[key]["latest"] = ev
-            entry = {
-                "date": ev["dayLabel"],
-                "actual": ev["actual"],
-                "forecast": ev["forecast"] or "—",
-                "previous": ev["previous"] or "—",
-            }
-            if not any(h["date"] == entry["date"] and h["actual"] == entry["actual"] for h in grouped_by_title[key]["history"]):
-                grouped_by_title[key]["history"].append(entry)
-
-        seen_keys = set()
-        for key, bundle in grouped_by_title.items():
-            latest_ev = bundle["latest"]
-            hist = bundle["history"]
-            act_val = (latest_ev.get("actual") or "").strip()
-            fc_val = (latest_ev.get("forecast") or "").strip()
-            prev_val = (latest_ev.get("previous") or "").strip()
-            if not act_val and hist:
-                act_val = hist[0].get("actual") or "—"
-            title_low = latest_ev["title"].lower()
-            next_ev = next((u for u in ccy_tv_upcoming if u["title"].lower() == title_low), None)
-            norm_title_key = re.sub(r"\b(mom|yoy|qoq)\b", lambda m: {"mom": "mom", "yoy": "yoy", "qoq": "qoq"}[m.group(0)], key)
-            ff_hit = (
-                ff_backup_by_ccy_title.get((ccy, key))
-                or ff_backup_by_ccy_title.get((ccy, norm_title_key))
-                or ff_backup_by_ccy_title.get((ccy, re.sub(r"\s+", " ", title_low).strip()))
-            )
-            final_date = latest_ev["dayLabel"]
-            final_utc = latest_ev["timestampUtc"]
-            if ff_hit and ff_hit.get("actual"):
-                ff_iso = ff_hit.get("iso") or ""
-                if not ff_iso or ff_iso >= (final_utc or "")[:10]:
-                    act_val = ff_hit["actual"]
-                    if ff_hit.get("date"):
-                        final_date = ff_hit["date"]
-                    if ff_iso:
-                        final_utc = ff_iso
-            seen_keys.add(key)
-            scorecards[ccy].append({
-                "pillar": latest_ev["pillar"],
-                "impact": latest_ev["impact"] if latest_ev["impact"] in ("HIGH", "MEDIUM") else "MEDIUM",
-                "isMain": True,
-                "title": latest_ev["title"],
-                "actual": act_val,
-                "forecast": fc_val or "—",
-                "previous": prev_val or "—",
-                "lastReleaseDate": final_date,
-                "lastReleaseUtc": final_utc,
-                "nextReleaseDate": next_ev["dayLabel"] if next_ev else "Upcoming Cycle",
-                "source": "TradingView Live + FF Backup",
-                "history": hist[:10],
-            })
-
-        for fr in fred_rows:
-            if fr["pillar"] == "CENTRAL BANK":
-                continue
-            is_gdp_q = "gdp" in fr.get("title", "").lower()
-            fr_cutoff = (now_utc - timedelta(days=180 if is_gdp_q else 100)).strftime("%Y-%m-%d")
-            fr_date = fr.get("lastReleaseDate", "")
-            if fr_date < fr_cutoff:
-                continue
-            fk = re.sub(r"\s+", " ", fr["title"].lower()).strip()
-            existing_row = next((row for row in scorecards[ccy] if re.sub(r"\s+", " ", row["title"].lower()).strip() == fk), None)
-            if existing_row:
-                cur_utc = (existing_row.get("lastReleaseUtc") or "")[:10]
-                if fr_date > cur_utc and (not cur_utc or existing_row.get("source", "").startswith("FRED")):
-                    existing_row["actual"] = fr["actual"]
-                    existing_row["previous"] = fr["previous"]
-                    existing_row["lastReleaseDate"] = fr_date
-                    existing_row["lastReleaseUtc"] = fr_date
-                    existing_row["source"] = fr["source"]
-                continue
-            scorecards[ccy].append({
-                "pillar": fr["pillar"],
-                "impact": fr["impact"],
-                "isMain": True,
-                "title": fr["title"],
-                "actual": fr["actual"],
-                "forecast": fr["forecast"],
-                "previous": fr["previous"],
-                "lastReleaseDate": fr_date,
-                "lastReleaseUtc": fr_date,
-                "nextReleaseDate": "Upcoming Cycle",
-                "source": fr["source"],
-                "history": fr.get("history", [])[:10],
-            })
-
-        scorecards[ccy].sort(key=lambda r: (0 if r["impact"] == "HIGH" else 1, r["pillar"], r["title"]))
-        if isinstance(existing_scorecards, dict) and existing_scorecards.get(ccy):
-            prev_map = {
-                re.sub(r"\s+", " ", (row.get("title") or "").lower()).strip(): row
-                for row in existing_scorecards[ccy]
-                if isinstance(row, dict)
-            }
-            for row in scorecards[ccy]:
-                rk = re.sub(r"\s+", " ", (row.get("title") or "").lower()).strip()
-                old_row = prev_map.get(rk)
-                if old_row and old_row.get("actual"):
-                    old_utc = (old_row.get("lastReleaseUtc") or "")[:10]
-                    cur_utc = (row.get("lastReleaseUtc") or "")[:10]
-                    if (not row.get("actual") or row.get("actual") == "—") or (old_utc and cur_utc and old_utc > cur_utc):
-                        row["actual"] = old_row["actual"]
-                        row["previous"] = old_row.get("previous", row.get("previous"))
-                        row["lastReleaseDate"] = old_row.get("lastReleaseDate", row.get("lastReleaseDate"))
-                        row["lastReleaseUtc"] = old_row.get("lastReleaseUtc", row.get("lastReleaseUtc"))
-                        row["source"] = old_row.get("source", row.get("source"))
-            if not scorecards[ccy]:
-                scorecards[ccy] = existing_scorecards[ccy]
-        if ccy == "USD":
-            sample = [f"{r['title']}={r['actual']}({r['lastReleaseDate']})" for r in scorecards[ccy] if "retail sales" in r["title"].lower() or "cpi" in r["title"].lower()][:4]
-            if sample:
-                print("[DEBUG USD]", " | ".join(sample))
-            tv_rs = [f"{e['date']}={e['actual']}" for e in events if e["currency"] == "USD" and "retail sales" in e["title"].lower() and e.get("actual")][-3:]
-            ff_rs = [f"{k[1]}:{v['iso']}={v['actual']}" for k, v in ff_backup_by_ccy_title.items() if k[0] == "USD" and "retail" in k[1]][:3]
-            fr_rs = [f"{r['title']}:{r['lastReleaseDate']}={r['actual']}" for r in fred_rows if "retail" in r["title"].lower() or "cpi" in r["title"].lower()][:3]
-            print("[DEBUG SOURCES USD]", "TV=", tv_rs, "| FF=", ff_rs, "| FRED=", fr_rs)
-
-    return {
-        "windowStart": now_utc.strftime("%Y-%m-%d"),
-        "windowEnd": (now_utc + timedelta(days=35)).strftime("%Y-%m-%d"),
-        "events": events,
-        "scorecards": scorecards,
-    }
-
-
-def fetch_rss_calendar_fallback(ccy):
-    """Lightweight RSS fallback (Investing / MarketWatch / TradingEconomics) for recent actuals."""
-    feeds = (
-        "https://www.investing.com/rss/news_25.rss",
-        "https://feeds.marketwatch.com/marketwatch/economy-politics/",
-        "https://tradingeconomics.com/rss/news.rss",
-    )
-    out = []
-    ccy_hints = {
-        "USD": ("us ", "u.s.", "fed", "fomc", "cpi", "retail sales", "nfp", "payrolls"),
-        "EUR": ("eurozone", "ecb", "german", "hicp"),
-        "GBP": ("uk ", "britain", "boe", "bank of england"),
-        "JPY": ("japan", "boj", "tokyo"),
-        "CHF": ("swiss", "snb"),
-        "AUD": ("australia", "rba"),
-        "NZD": ("new zealand", "rbnz"),
-        "CAD": ("canada", "boc"),
-    }
-    hints = ccy_hints.get(ccy, ())
-    for url in feeds:
-        try:
-            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-            with urllib.request.urlopen(req, timeout=5) as resp:
-                root = ET.fromstring(resp.read())
-            for item in root.findall(".//item"):
-                title = (item.findtext("title") or "").strip()
-                t_low = title.lower()
-                if not title or not any(h in t_low for h in hints):
-                    continue
-                m = re.search(r"([+\-]?\d+(?:\.\d+)?\s*%|[+\-]?\d+(?:\.\d+)?[KMB])", title)
-                if m:
-                    out.append({
-                        "key": re.sub(r"\s+", " ", t_low).strip(),
-                        "actual": m.group(1).replace(" ", ""),
-                    })
-        except Exception:
-            continue
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        for ccy, data in ex.map(_fetch_one_cot, cftc_codes.items()):
+            if data:
+                out[ccy] = data
+    print(f"[OK] CFTC COT (TFF) synced live: {len(out)}/8 G8 currencies.")
     return out
 
 
@@ -1454,12 +633,12 @@ def main():
             existing = {}
 
     cross_asset = fetch_cross_asset_regime()
+    if cross_asset.get("goldSpot") is None:
+        cross_asset["goldSpot"] = existing.get("crossAsset", {}).get("goldSpot")
     fx_rates = fetch_free_frankfurter_fx_rates()
     stories = fetch_live_news_wire()
     economic_calendar = fetch_economic_calendar_90d(existing.get("economicCalendar", {}).get("scorecards", {}))
-
-    # Optional manual overrides file (overrides.json) applied on top of scorecards
-    if os.path.exists("overrides.json"):
+    cftc_cot = fetch_cftc_cot_all_g8()
         try:
             with open("overrides.json", "r", encoding="utf-8") as ovf:
                 overrides = json.load(ovf)
@@ -1477,6 +656,9 @@ def main():
             print(f"[WARN] overrides.json apply issue: {err}")
 
     updated_profiles = recalculate_dynamic_g8_profiles(existing.get("profiles", {}), cross_asset, economic_calendar, stories)
+    for ccy, cot_data in cftc_cot.items():
+        if ccy in updated_profiles:
+            updated_profiles[ccy]["cot"] = cot_data
     merged_theses, new_ai_ts = generate_deep_g8_theses_with_ai(
         updated_profiles,
         cross_asset,
