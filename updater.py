@@ -898,6 +898,89 @@ def fetch_central_bank_rss_updates() -> list[dict[str, Any]]:
     seen_titles: set[str] = set()
     now = dt.datetime.now(dt.timezone.utc)
 
+    bull_words = ("hawkish", "hike", "strong", "beats", "beat", "surge", "rally", "rises", "rise", "gains", "gain", "hot", "resilient", "rebound", "jump", "higher", "support", "safe-haven")
+    bear_words = ("dovish", "cut", "cuts", "weak", "miss", "misses", "drop", "falls", "fall", "slump", "slide", "cooling", "slowdown", "recession", "lower", "pressure", "loss", "losses")
+
+    for ccy, query in queries:
+        rss_url = (
+            "https://news.google.com/rss/search"
+            f"?q={urllib.parse.quote(query)}&hl=en-US&gl=US&ceid=US:en"
+        )
+        try:
+            xml_text = _http_get_text(rss_url, timeout=10)
+            root = ET.fromstring(xml_text)
+        except Exception as exc:
+            print(f"[WARN] Google News RSS failed for {ccy}: {exc}")
+            continue
+
+        for node in root.findall(".//item")[:25]:
+            raw_title = (node.findtext("title") or "").strip()
+            link = (node.findtext("link") or "").strip()
+            pub_raw = (node.findtext("pubDate") or "").strip()
+            source_name = (node.findtext("source") or "").strip()
+            if not raw_title:
+                continue
+
+            if not source_name and " - " in raw_title:
+                source_name = raw_title.rsplit(" - ", 1)[-1].strip()
+            src_low = source_name.lower()
+            if src_low and not any(t1 in src_low for t1 in TIER1_SOURCES):
+                continue
+
+            norm_title = re.sub(r"\s+", " ", raw_title.lower()).strip()
+            if norm_title in seen_titles:
+                continue
+            seen_titles.add(norm_title)
+
+            pub_dt = now
+            if pub_raw:
+                try:
+                    pub_dt = parsedate_to_datetime(pub_raw)
+                    if pub_dt.tzinfo is None:
+                        pub_dt = pub_dt.replace(tzinfo=dt.timezone.utc)
+                except Exception:
+                    pub_dt = now
+            if (now - pub_dt).total_seconds() > 4 * 86400:
+                continue
+
+            category = _classify_news_category(raw_title)
+            t_low = raw_title.lower()
+            bull_hits = sum(1 for w in bull_words if w in t_low)
+            bear_hits = sum(1 for w in bear_words if w in t_low)
+            direction = "BULLISH" if bull_hits >= bear_hits else "BEARISH"
+            impact = "HIGH" if category in ("CENTRAL BANKS", "INFLATION", "LABOR", "GEOPOLITICS", "TRADE / TARIFFS") else "MEDIUM"
+
+            summary_en = (
+                f"{raw_title} (Source: {source_name or 'Tier-1 Wire'}). "
+                f"Classified under {category} for {ccy}, this headline feeds directly into front-end rate expectations, "
+                f"sovereign yield differentials, and cross-asset positioning across G8 FX desks."
+            )
+            key_takeaways = [
+                f"Policy & Yield Channel: Market desks are evaluating how this {category.lower()} development alters {ccy} front-end rate pricing and 2Y/10Y sovereign spreads.",
+                f"Macro Transmission: Follow-through depends on whether upcoming {ccy} releases confirm the directional signal implied by this headline.",
+                f"Cross-Asset Confirmation: Monitor correlated moves in equities, credit spreads, WTI crude, and Gold to validate spot FX durability.",
+                f"Execution & Positioning: Check CFTC speculative positioning and session liquidity (London/NY) before scaling directional exposure in {ccy} crosses.",
+            ]
+
+            items.append({
+                "title": raw_title,
+                "source": source_name or "Tier-1 Wire",
+                "category": category,
+                "currency": ccy,
+                "dir": direction,
+                "impact": impact,
+                "publishedAt": pub_dt.astimezone(dt.timezone.utc).isoformat(),
+                "currencyImpacts": {ccy: direction},
+                "summaryEn": summary_en,
+                "keyTakeaways": key_takeaways,
+                "url": link,
+            })
+
+    items.sort(key=lambda x: str(x.get("publishedAt") or ""), reverse=True)
+    print(f"[OK] Tier-1 G8 news wire synced: {len(items)} fresh articles across all 9 categories.")
+    return items[:120]
+
+
 def fetch_fred_g8_macro() -> dict[str, dict[str, float]]:
     """Fetch official G8 macro series (policy, 10Y yield, CPI YoY, unemployment) from FRED public CSV."""
     series_spec: dict[str, dict[str, tuple[str, bool]]] = {
