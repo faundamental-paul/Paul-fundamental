@@ -1119,16 +1119,40 @@ Return ONLY valid JSON with these exact keys:
   }}
 }}"""
                 ai_out = _call_gemini_json(prompt, api_key)
-                for k in ("voteSplit", "theRead", "whatChanged", "committeeDynamics", "rateTriggerGuidance", "views", "hawkDove", "readabilityBrief", "thesisHeadline", "thesisSummary", "mostImportantDrivers", "reasons", "bearishReasons", "convictionNote"):
-                    if k in ai_out and ai_out[k]:
+                stmt_changed = False
+                speech_changed = False
+                brief_changed = False
+                dossier_changed = False
+
+                for k in ("voteSplit", "theRead", "whatChanged", "committeeDynamics", "rateTriggerGuidance", "views"):
+                    if k in ai_out and ai_out[k] and ai_out[k] != prof.get(k):
                         prof[k] = ai_out[k]
+                        stmt_changed = True
+
+                if "hawkDove" in ai_out and ai_out["hawkDove"] and ai_out["hawkDove"] != prof.get("hawkDove"):
+                    prof["hawkDove"] = ai_out["hawkDove"]
+                    speech_changed = True
+
+                if "readabilityBrief" in ai_out and ai_out["readabilityBrief"] and ai_out["readabilityBrief"] != prof.get("readabilityBrief"):
+                    prof["readabilityBrief"] = ai_out["readabilityBrief"]
+                    brief_changed = True
+
+                for k in ("thesisHeadline", "thesisSummary", "mostImportantDrivers", "reasons", "bearishReasons", "convictionNote"):
+                    if k in ai_out and ai_out[k] and ai_out[k] != prof.get(k):
+                        prof[k] = ai_out[k]
+                        dossier_changed = True
+
                 if latest_title and latest_title != prev_title:
                     prof["lastCbHeadline"] = latest_title
+                if stmt_changed:
                     prof["policyStatementUpdatedAt"] = now_iso
+                if speech_changed:
                     prof["lastSpeechAt"] = now_iso
-                prof["readabilityUpdatedAt"] = now_iso
-                prof["dossierUpdatedAt"] = now_iso
-                print(f"[OK] Gemini AI refreshed {ccy} Policy/Speech/Brief/Dossier.")
+                if brief_changed:
+                    prof["readabilityUpdatedAt"] = now_iso
+                if dossier_changed:
+                    prof["dossierUpdatedAt"] = now_iso
+                print(f"[OK] Gemini AI checked {ccy} (changed: stmt={stmt_changed}, speech={speech_changed}, brief={brief_changed}, dossier={dossier_changed}).")
             except Exception as e:
                 print(f"[WARN] Gemini AI refresh skipped for {ccy}: {e}")
 
