@@ -144,10 +144,10 @@ def fetch_gold_spot_live():
 
 
 def fetch_fred_latest(series_id):
-    """Fetches latest valid value from FRED free CSV."""
+    """Fetches latest valid value from FRED free CSV with short timeout."""
     try:
         url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}"
-        lines = [ln.strip() for ln in _http_get_text(url, timeout=20).splitlines() if ln.strip()]
+        lines = [ln.strip() for ln in _http_get_text(url, timeout=5).splitlines() if ln.strip()]
         for ln in reversed(lines[1:]):
             parts = ln.split(",")
             if len(parts) >= 2 and parts[1] not in ("", "."):
@@ -158,10 +158,10 @@ def fetch_fred_latest(series_id):
 
 
 def fetch_fred_prev_pct(series_id):
-    """Fetches latest value and day-over-day % change from FRED free CSV."""
+    """Fetches latest value and day-over-day % change from FRED free CSV with short timeout."""
     try:
         url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}"
-        lines = [ln.strip() for ln in _http_get_text(url, timeout=20).splitlines() if ln.strip()]
+        lines = [ln.strip() for ln in _http_get_text(url, timeout=5).splitlines() if ln.strip()]
         valid = []
         for ln in reversed(lines[1:]):
             parts = ln.split(",")
