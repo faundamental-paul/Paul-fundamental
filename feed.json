@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T19:55:11.300318Z",
+  "updatedAt": "2026-12-19T20:03:34.855022Z",
   "fxRates": {
     "USD/EUR": 0.93423,
     "USD/GBP": 0.78146,
@@ -187,7 +187,7 @@
         "sp500": 0.26,
         "vix": -0.04
       },
-      "score": 53,
+      "score": 54,
       "bias": "NEUTRAL",
       "stance": "Neutral Hold",
       "scoreFactorsCount": 41,
@@ -216,11 +216,11 @@
         "cal_upcoming_event_flag": 0.5,
         "news_high_lt_7d": 6.5,
         "news_high_older": 0.0,
-        "news_med_recent": 0.0,
+        "news_med_recent": 0.94,
         "news_cb_yields": 3.0,
         "news_geo_tariffs": 0.56,
         "news_macro_data": 1.5,
-        "news_net_flow": 1.8,
+        "news_net_flow": 1.95,
         "cot_sign": -2.8,
         "cot_imbalance_ratio": -0.7,
         "reer_valuation_tilt": 1.6,
@@ -238,7 +238,7 @@
         "ratesAndYields": 48,
         "inflationAndLabor": 37,
         "calendarSurprises": 50,
-        "newsAndCatalysts": 90,
+        "newsAndCatalysts": 93,
         "positioningAndPolicyStmt": 45,
         "riskRegimeAndCommodities": 40,
         "beatsCount": 9,
@@ -392,7 +392,7 @@
         "news_cb_yields": 3.0,
         "news_geo_tariffs": 0.0,
         "news_macro_data": 2.5,
-        "news_net_flow": 1.95,
+        "news_net_flow": 2.0,
         "cot_sign": 2.8,
         "cot_imbalance_ratio": 0.07,
         "reer_valuation_tilt": 1.6,
@@ -445,7 +445,7 @@
         "sp500": -0.18,
         "vix": 0.19
       },
-      "score": 31,
+      "score": 33,
       "bias": "BEARISH",
       "stance": "Dovish Easing",
       "scoreFactorsCount": 41,
@@ -472,13 +472,13 @@
         "cal_seq_momentum": -1.8,
         "cal_beat_miss_ratio": -0.6,
         "cal_upcoming_event_flag": 0.5,
-        "news_high_lt_7d": 0.0,
+        "news_high_lt_7d": 1.75,
         "news_high_older": 0.0,
         "news_med_recent": 0.0,
-        "news_cb_yields": 0.0,
+        "news_cb_yields": 0.69,
         "news_geo_tariffs": 0.0,
         "news_macro_data": 0.0,
-        "news_net_flow": 0.0,
+        "news_net_flow": 0.15,
         "cot_sign": -2.8,
         "cot_imbalance_ratio": -2.27,
         "reer_valuation_tilt": -1.6,
@@ -496,7 +496,7 @@
         "ratesAndYields": 23,
         "inflationAndLabor": 57,
         "calendarSurprises": 39,
-        "newsAndCatalysts": 50,
+        "newsAndCatalysts": 58,
         "positioningAndPolicyStmt": 24,
         "riskRegimeAndCommodities": 57,
         "beatsCount": 2,
@@ -764,7 +764,7 @@
     }
   },
   "economicCalendar": {
-    "updatedAt": "2026-12-19T19:55:05.531109Z",
+    "updatedAt": "2026-12-19T20:03:30.196406Z",
     "events": [
       {
         "currency": "NZD",
@@ -7127,6 +7127,26 @@
       "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxObkYtTjJ5Qnl5eUtWSE0weXBCNzZmazI0TW5scXF4bnZfT3lyM1hsWGZoaXhOSHFaYUF3alpfb01oUDNIazhuSjlOX0xXZkRiWGppcENNU1gtWjNCaGRWak42VnF4bTNCeEFxM0xUbEVtNWc2VXpSQlBlNkJMbVl5LXcxSU9iVGNTaHVFSWNvbDNGRS1obWVXdnZTVTQ4Zw?oc=5"
     },
     {
+      "title": "Most major central banks hiked in unison this year, but 2027 looks different - Reuters",
+      "source": "Reuters",
+      "category": "CENTRAL BANKS",
+      "currency": "CHF",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "2026-12-18T10:25:14Z",
+      "currencyImpacts": {
+        "CHF": "BULLISH"
+      },
+      "summaryEn": "Most major central banks hiked in unison this year, but 2027 looks different - Reuters. Institutional desks tracking CHF are reassessing front-end policy expectations, sovereign yield differentials, and cross-asset volatility pricing following this central banks update from Reuters.",
+      "keyTakeaways": [
+        "Policy & Yield Repricing: Markets are calibrating the CHF OIS path and 2Y/10Y sovereign curve slope relative to G8 peers after this CENTRAL BANKS headline.",
+        "Cross-Asset Transmission: Flows across equities, crude oil, gold, and credit spreads will determine whether this high-impact catalyst reinforces or fades spot momentum.",
+        "Positioning & Liquidity Sensitivity: Institutional desks monitor CFTC COT imbalances and intraday option gamma around key spot pivots for CHF crosses.",
+        "Tactical Execution Window: Follow-through depends on confirmation from upcoming Tier-1 macro prints and central bank communication over the next 3–5 sessions."
+      ],
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQRlhWOVNvQ0hoWEM5NktGUEJOVFhvYnZRMUlPeEc1VHlOUV9SYXZOM0ZXb3JZMDN5c1B1V3d6MVhySEExM0xsVUV0Mm0wOEtSZHZXekVBZmYzc3FZMm1XdUw1bjZ2bVdVenctVy1pZ0E3VGlQdTV3U0FMYTladG1sZzZJVnR2Y2JBSUF2TVM1a3JENzA?oc=5"
+    },
+    {
       "title": "Treasury yields are little changed as 10-year hovers under 5% - CNBC",
       "source": "CNBC",
       "category": "BONDS / YIELDS",
@@ -7145,6 +7165,26 @@
         "Tactical Execution Window: Follow-through depends on confirmation from upcoming Tier-1 macro prints and central bank communication over the next 3–5 sessions."
       ],
       "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE8xeG1YR3FfWTJncmYtX3o4TGItamdQdWlHZmRSNFQzR0RwbWtWRVZ2Z3FsVnFnVXhwOEVpY3VEN2lFYWNIa19SUGh3TmdHNk5aRVpnV0JrZVpmbXNlZ0tPMUl0czFfTGJPVUdsX295NNIBdEFVX3lxTE9IZFNqYTJYQWFGalFiVlhKd1RvekpSZmRQZ1IxRHlBbWJITUJTNFNZcVpCRTNaZUJHLVBmTmpMQW1teFVMeGlscE9FeE1RYU9BcHJtYnFZNVU2aThyVUlRaFczZlBpZnVNUWFIanozTGx1bEZn?oc=5"
+    },
+    {
+      "title": "BOJ Signals More Hikes to Come as It Looks to Rein In Inflation - Bloomberg",
+      "source": "Bloomberg",
+      "category": "INFLATION",
+      "currency": "JPY",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "2026-12-18T09:50:51Z",
+      "currencyImpacts": {
+        "JPY": "BULLISH"
+      },
+      "summaryEn": "BOJ Signals More Hikes to Come as It Looks to Rein In Inflation - Bloomberg. Institutional desks tracking JPY are reassessing front-end policy expectations, sovereign yield differentials, and cross-asset volatility pricing following this inflation update from Bloomberg.",
+      "keyTakeaways": [
+        "Policy & Yield Repricing: Markets are calibrating the JPY OIS path and 2Y/10Y sovereign curve slope relative to G8 peers after this INFLATION headline.",
+        "Cross-Asset Transmission: Flows across equities, crude oil, gold, and credit spreads will determine whether this high-impact catalyst reinforces or fades spot momentum.",
+        "Positioning & Liquidity Sensitivity: Institutional desks monitor CFTC COT imbalances and intraday option gamma around key spot pivots for JPY crosses.",
+        "Tactical Execution Window: Follow-through depends on confirmation from upcoming Tier-1 macro prints and central bank communication over the next 3–5 sessions."
+      ],
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOelktOTRfVTZJUmhqYl9uRE1WU1JjV3IwMFNwcjRKWjZKbnBfb2l5ZHFxOU1TTkFpb1FvaktEVmFIekNYY0NXRUVyeGZmOENvbWl0MEQ2cW5oZGE2WElnTHUzS2syeF9nYURHQkdDZUd1cjlYbjJ0N3JtZi1Qckx0YVpQZ1ZVSEQ3dXFMT1hMaE1KeUhMalpGN2d5ZkJVUmxMd1l3cHZhbGpfcE9FaGgzUUh1b252eE5WYjVTMDNSa2F6Y2tHM08w?oc=5"
     },
     {
       "title": "Bank of Japan raises rates amid inflation pressure and yen weakness - Financial Times",
@@ -7205,6 +7245,26 @@
         "Tactical Execution Window: Follow-through depends on confirmation from upcoming Tier-1 macro prints and central bank communication over the next 3–5 sessions."
       ],
       "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPSDd1MEducnAwdXZYVHRYQ2JQUkkwRE1ES1FOQjlMX0l5SlNwRTk1RThuM0NlQVdtSjJQdU5fR3k1YkdhSzNGNlV0OWpSNnBsQ0MwN1dJMmxvU3VxMFdUcjVVTFpSVklJdlRldERkTXoxUHRYRjB3R05QWWxUOW1kbU8zQ00yN3JJa3JFUGgzNXhPcm15MEhPdGJSdmFHZEl1RTF4RFUwNFJFQ0E?oc=5"
+    },
+    {
+      "title": "The Investment Bargain for Those Who Think the Fed Will Fail on Inflation - WSJ",
+      "source": "WSJ",
+      "category": "INFLATION",
+      "currency": "USD",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "2026-12-18T08:00:00Z",
+      "currencyImpacts": {
+        "USD": "BULLISH"
+      },
+      "summaryEn": "The Investment Bargain for Those Who Think the Fed Will Fail on Inflation - WSJ. Institutional desks tracking USD are reassessing front-end policy expectations, sovereign yield differentials, and cross-asset volatility pricing following this inflation update from WSJ.",
+      "keyTakeaways": [
+        "Policy & Yield Repricing: Markets are calibrating the USD OIS path and 2Y/10Y sovereign curve slope relative to G8 peers after this INFLATION headline.",
+        "Cross-Asset Transmission: Flows across equities, crude oil, gold, and credit spreads will determine whether this high-impact catalyst reinforces or fades spot momentum.",
+        "Positioning & Liquidity Sensitivity: Institutional desks monitor CFTC COT imbalances and intraday option gamma around key spot pivots for USD crosses.",
+        "Tactical Execution Window: Follow-through depends on confirmation from upcoming Tier-1 macro prints and central bank communication over the next 3–5 sessions."
+      ],
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQZlR3TUNwdVh5RFlObGJRM296UXZNbDNwV0N0UkRSZzRyNDl1azVEb3BRcVVzSlJqcVF3YldzWG1iM2tWazM5Nll5RF9aTjMyVWozWG5RREN1WHQ4eHZ3RU5RbkxIbTNGejJFbWFDRXB1Z1hIV0stTF9ISGVIcnlWV2JkckJJcDcyUk55SVV2N3FhLWV1WFVMLTFlRUxTOFVfSFlfR0JVdFNUa1JHXzc0dFB0eVRfaEV4VVN1RA?oc=5"
     },
     {
       "title": "Japanese Yen: Rate hike offers limited lift against US Dollar - Commerzbank - FXStreet",
@@ -7327,6 +7387,26 @@
       "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQcjdEVkVSTU1HUE5SOUtzLVo2TmlDYi1UeWN4ZUEzNjYtX1pPSmlUVmNReFZzZy1qYjYzbGRKSHF5cFRONy1UQU13RFNRUWxNaFFmRUcwZHRHaTBEVnFNeFptcEhCQ1hTY2JwQW11YVRwSzJPbWZkaUM2MW0xVnhpb3BGQk93XzUyaHJ3TkVVVEFiWGhlVkMwMzZENjBZcTNMc3Y5SVpXZ3ZJUXlaeHZod2ZxRGQ?oc=5"
     },
     {
+      "title": "BOJ raises rates to 1.5%; most hikes in a single year since 1989 - Nikkei Asia",
+      "source": "Nikkei Asia",
+      "category": "CENTRAL BANKS",
+      "currency": "JPY",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "2026-12-18T02:57:00Z",
+      "currencyImpacts": {
+        "JPY": "BULLISH"
+      },
+      "summaryEn": "BOJ raises rates to 1.5%; most hikes in a single year since 1989 - Nikkei Asia. Institutional desks tracking JPY are reassessing front-end policy expectations, sovereign yield differentials, and cross-asset volatility pricing following this central banks update from Nikkei Asia.",
+      "keyTakeaways": [
+        "Policy & Yield Repricing: Markets are calibrating the JPY OIS path and 2Y/10Y sovereign curve slope relative to G8 peers after this CENTRAL BANKS headline.",
+        "Cross-Asset Transmission: Flows across equities, crude oil, gold, and credit spreads will determine whether this high-impact catalyst reinforces or fades spot momentum.",
+        "Positioning & Liquidity Sensitivity: Institutional desks monitor CFTC COT imbalances and intraday option gamma around key spot pivots for JPY crosses.",
+        "Tactical Execution Window: Follow-through depends on confirmation from upcoming Tier-1 macro prints and central bank communication over the next 3–5 sessions."
+      ],
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPM0kzQWRReVExNEtmV1BMWEVuOWMwX0YtblZoUlUwcG5SRXRuMUY3OUhGY2V6cTVXVS0zdml1WFVLcUFReTdiOG92QTRoQ09KUWJhRVlrSDZOSjhBY3hpZ29MZkRlNG51cWtwQ2ZXcWNwSjhYOGw3U2M0YUdYRWtzNWg4dEZBRGRJMlV3T1BwYlNHb0w0ZHprbXFvOXJZeHo4ZjZqcU9Ca05sVVVE?oc=5"
+    },
+    {
       "title": "Bank of Japan could pause rate hikes in second half of 2027 as inflation cools: Economist - CNBC",
       "source": "CNBC",
       "category": "INFLATION",
@@ -7445,6 +7525,26 @@
         "Tactical Execution Window: Follow-through depends on confirmation from upcoming Tier-1 macro prints and central bank communication over the next 3–5 sessions."
       ],
       "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNTmpHM2FpaTVQd25uT2lZZGxISV9VWVlxZjRCTGEyWjd5TTdhTEFCOERpR1QzbmFTeHVNcDktbnZrbEFYMzVzYkRkbVNEOFVVR0t4S01YYzVlS0Z4X0dRZVV3WXRTRFFSX0pfU2QtYTR4ZVNMM2tDbU5aMl9QOXZtU25mNmMzc2pmRW5aYUdhYlZjcE1HT1d1NjZzRlhOcFZOYXVXZ3J4S0M5SlRvSzZJYjJ1X0NmelJPMlE?oc=5"
+    },
+    {
+      "title": "2.5%: Japan’s National CPI climbs in November - FXStreet",
+      "source": "FXStreet",
+      "category": "INFLATION",
+      "currency": "JPY",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "2026-12-18T00:34:13Z",
+      "currencyImpacts": {
+        "JPY": "BULLISH"
+      },
+      "summaryEn": "2.5%: Japan’s National CPI climbs in November - FXStreet. Institutional desks tracking JPY are reassessing front-end policy expectations, sovereign yield differentials, and cross-asset volatility pricing following this inflation update from FXStreet.",
+      "keyTakeaways": [
+        "Policy & Yield Repricing: Markets are calibrating the JPY OIS path and 2Y/10Y sovereign curve slope relative to G8 peers after this INFLATION headline.",
+        "Cross-Asset Transmission: Flows across equities, crude oil, gold, and credit spreads will determine whether this high-impact catalyst reinforces or fades spot momentum.",
+        "Positioning & Liquidity Sensitivity: Institutional desks monitor CFTC COT imbalances and intraday option gamma around key spot pivots for JPY crosses.",
+        "Tactical Execution Window: Follow-through depends on confirmation from upcoming Tier-1 macro prints and central bank communication over the next 3–5 sessions."
+      ],
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNWTBrSHU5U1JNS1U1NlVsMFhkNFdza2s3RFAzUWVLSjFnQzhjQ1ZEREVVcC1CdHBCWlFMSTJJeVM0WGpOQUdSRzRjVGo3UGRUMDJ3dEVwY0I0TllKNUQ5Yk1ZcWhjUTY1Um9TX2g5cVhtT3gyWVpINmJPZDB1d0JubkdLUm9uWXZuWjc5Vw?oc=5"
     },
     {
       "title": "Japan’s core inflation accelerates in Nov, reinforcing BOJ rate hike - Investing.com",
@@ -7585,6 +7685,26 @@
         "Tactical Execution Window: Follow-through depends on confirmation from upcoming Tier-1 macro prints and central bank communication over the next 3–5 sessions."
       ],
       "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQV05rQzZqcjlTQXVYYklZdXNwTlhZZ3FsS0NjVmllNjZYSDloQ09xeXQ0S2J0aFdlM2wydWR2LURvNndpXzU0R29ZQlkxT0R6eDlkV3UzV2hfODBzbUNNT0N3NVZSM05sRnlZb3ZkMV9VLW5YTUtQNDZsdXktNDRKMV9pa2V2MUhkQnNvZmVFbk16elpJTkIyTFc5WTZFZnE5c21TTWU3bXcxZk8wWDZ5V0lMdG1HblZYTEx4bHRlTThpQUV6aHhGM2xIRlo?oc=5"
+    },
+    {
+      "title": "Treasury Yields Rise, European Bond Yields Extend Gains After BOE, ECB Rate Decisions - WSJ",
+      "source": "WSJ",
+      "category": "BONDS / YIELDS",
+      "currency": "EUR",
+      "dir": "BULLISH",
+      "impact": "MEDIUM",
+      "publishedAt": "2026-12-17T21:19:00Z",
+      "currencyImpacts": {
+        "EUR": "BULLISH"
+      },
+      "summaryEn": "Treasury Yields Rise, European Bond Yields Extend Gains After BOE, ECB Rate Decisions - WSJ. Institutional desks tracking EUR are reassessing front-end policy expectations, sovereign yield differentials, and cross-asset volatility pricing following this bonds / yields update from WSJ.",
+      "keyTakeaways": [
+        "Policy & Yield Repricing: Markets are calibrating the EUR OIS path and 2Y/10Y sovereign curve slope relative to G8 peers after this BONDS / YIELDS headline.",
+        "Cross-Asset Transmission: Flows across equities, crude oil, gold, and credit spreads will determine whether this medium-impact catalyst reinforces or fades spot momentum.",
+        "Positioning & Liquidity Sensitivity: Institutional desks monitor CFTC COT imbalances and intraday option gamma around key spot pivots for EUR crosses.",
+        "Tactical Execution Window: Follow-through depends on confirmation from upcoming Tier-1 macro prints and central bank communication over the next 3–5 sessions."
+      ],
+      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPeE9mUlpUVENyU2szZnBza2w2Nk5NMEtsaWMzVzlYNWFjREVWQXhYYXBFTV8weHBuTVQ3ZnQ3MnU2OUtBQlhHWmxjeHJCWjhCZ0h6cWdCUEJpVFRUdFl2UjF1ZUNhTmt4Rm1CV1p5aUs5cE1YZjRFcE54QXRHNVA3c00tQnFhZWxhWFFBdkFhTFVIS3M0dUItbnFSRTk2empCaEJGbmhaNHpjYWF5S3owSUREOF9iTUpQZHZramlvXzBYYndoc0pmanEwcw?oc=5"
     },
     {
       "title": "Bank of Japan raises rates to 31-year high, signals more hikes as yen risks mount - Reuters",
@@ -7847,26 +7967,6 @@
       "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNQlhiMFJJand6dEROZ0YwbHpMa3NkdGlkU29wQ180N2o4Y1JCM0d6QUJfbzdvU1d2dmlDZ09jRms0ZjdpdWtOcGU1WlBmN2Q2NWJjZzdZOF9oMzRHNi1lZVJDTWFuX1d3NzE2SHFVaXEzV2libUstVTY1V18xXzZPdTlZSWpNb01pd1lzWm1PWUN4X1lsUkE?oc=5"
     },
     {
-      "title": "The Investment Bargain for Those Who Think the Fed Will Fail on Inflation - WSJ",
-      "source": "WSJ",
-      "category": "INFLATION",
-      "currency": "USD",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "2026-12-17T10:30:00Z",
-      "currencyImpacts": {
-        "USD": "BULLISH"
-      },
-      "summaryEn": "The Investment Bargain for Those Who Think the Fed Will Fail on Inflation - WSJ. Institutional desks tracking USD are reassessing front-end policy expectations, sovereign yield differentials, and cross-asset volatility pricing following this inflation update from WSJ.",
-      "keyTakeaways": [
-        "Policy & Yield Repricing: Markets are calibrating the USD OIS path and 2Y/10Y sovereign curve slope relative to G8 peers after this INFLATION headline.",
-        "Cross-Asset Transmission: Flows across equities, crude oil, gold, and credit spreads will determine whether this high-impact catalyst reinforces or fades spot momentum.",
-        "Positioning & Liquidity Sensitivity: Institutional desks monitor CFTC COT imbalances and intraday option gamma around key spot pivots for USD crosses.",
-        "Tactical Execution Window: Follow-through depends on confirmation from upcoming Tier-1 macro prints and central bank communication over the next 3–5 sessions."
-      ],
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQZlR3TUNwdVh5RFlObGJRM296UXZNbDNwV0N0UkRSZzRyNDl1azVEb3BRcVVzSlJqcVF3YldzWG1iM2tWazM5Nll5RF9aTjMyVWozWG5RREN1WHQ4eHZ3RU5RbkxIbTNGejJFbWFDRXB1Z1hIV0stTF9ISGVIcnlWV2JkckJJcDcyUk55SVV2N3FhLWV1WFVMLTFlRUxTOFVfSFlfR0JVdFNUa1JHXzc0dFB0eVRfaEV4VVN1RA?oc=5"
-    },
-    {
       "title": "UK Economy May Be 3.1% Bigger Than Thought When Data Included - Bloomberg",
       "source": "Bloomberg",
       "category": "CENTRAL BANKS",
@@ -8005,6 +8105,26 @@
         "Tactical Execution Window: Follow-through depends on confirmation from upcoming Tier-1 macro prints and central bank communication over the next 3–5 sessions."
       ],
       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNYUV1dEl1NW9vLVloOFMyZVU5NHpXVFpvYUU1a3RYVEJ3ZHRhNExrd0tqVVdWdGFlQ0Z2bTBBRGxpRzNPOUJQT28wUDdaVF9KeFhsYWNrUXlTZTRtLUxLRDRucjZxbTVmMXVQN1M1dGUzLV9aeUc0NGM3TVNLNDJFODJ3eDhoOEs1ZjdzSUI2RWNzdDJlOXdRYUozYUV6d2s4QmtweUF1QUZsYUI5dzVsZm1DOHQ3QQ?oc=5"
+    },
+    {
+      "title": "Japanese Yen loses most of July's intervention gain ahead of the BoJ - FXStreet",
+      "source": "FXStreet",
+      "category": "CENTRAL BANKS",
+      "currency": "JPY",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "2026-12-16T23:00:00Z",
+      "currencyImpacts": {
+        "JPY": "BULLISH"
+      },
+      "summaryEn": "Japanese Yen loses most of July's intervention gain ahead of the BoJ - FXStreet. Institutional desks tracking JPY are reassessing front-end policy expectations, sovereign yield differentials, and cross-asset volatility pricing following this central banks update from FXStreet.",
+      "keyTakeaways": [
+        "Policy & Yield Repricing: Markets are calibrating the JPY OIS path and 2Y/10Y sovereign curve slope relative to G8 peers after this CENTRAL BANKS headline.",
+        "Cross-Asset Transmission: Flows across equities, crude oil, gold, and credit spreads will determine whether this high-impact catalyst reinforces or fades spot momentum.",
+        "Positioning & Liquidity Sensitivity: Institutional desks monitor CFTC COT imbalances and intraday option gamma around key spot pivots for JPY crosses.",
+        "Tactical Execution Window: Follow-through depends on confirmation from upcoming Tier-1 macro prints and central bank communication over the next 3–5 sessions."
+      ],
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPVVgwYnRNbGs1VTZHM3o2Y3o0SENzaDdJUVZLVVV5ZzdXanl6VlktbF9wSXo5UU5ja2Q3QjVMRTNkNEI2dHEtMVpIVVN1UUVMRzNVRkJLQ3ZtYzZlOHpVM01QeHBheUMyZTZxcEZlRVNfQzBhNU42c3djZ3Q3ZGJOVEhuUnl3LUM5aUtfOGZQSHd2OTBuRmlYTUhsa2tpSlpMVTVOZUU1SGJuSEFQenJV?oc=5"
     },
     {
       "title": "Australian Dollar drops to an 18-month low ahead of Australian jobs data - FXStreet",
