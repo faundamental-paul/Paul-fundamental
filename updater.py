@@ -290,11 +290,75 @@ def _normalize_title_key(title):
 
 def _classify_pillar(title):
     t = (title or "").lower()
-    if any(k in t for k in ("cpi", "ppi", "pce", "inflation", "price", "wage", "earnings", "eci")):
+    if any(k in t for k in ("cpi", "ppi", "pce", "inflation", "price", "wage", "earnings", "eci", "cgpi", "deflator")):
         return "INFLATION"
-    if any(k in t for k in ("payroll", "nfp", "unemployment", "employment", "jobless", "claimant", "jolts", "adp")):
+    if any(k in t for k in ("payroll", "nfp", "unemployment", "employment", "jobless", "claimant", "jolts", "adp", "jobs/applications", "labor cost", "labour cost")):
         return "LABOR"
     return "GROWTH"
+
+
+MAIN_ALLOWED_KEYWORDS = {
+    "USD": (
+        "core pce", "pce price", "cpi", "inflation rate", "ppi", "producer price",
+        "ism services prices", "ism manufacturing prices", "michigan 1y", "michigan inflation", "employment cost index", "eci",
+        "gdp", "retail sales", "ism manufacturing pmi", "ism manufacturing new orders", "ism services pmi",
+        "durable goods", "industrial production", "consumer confidence", "consumer sentiment", "personal spending",
+        "building permits", "housing starts", "current account", "balance of trade",
+        "nonfarm payroll", "nfp", "unemployment rate", "average hourly earnings", "jolts", "adp",
+        "initial jobless", "continuing jobless", "ism manufacturing employment",
+    ),
+    "EUR": (
+        "hicp", "cpi", "inflation rate", "ppi", "producer price",
+        "pmi", "ifo", "gdp", "zew", "retail sales", "industrial production",
+        "economic sentiment", "industrial sentiment", "services sentiment", "consumer confidence",
+        "current account", "balance of trade", "loans to households", "loans to companies",
+        "unemployment change", "unemployment rate", "negotiated wage", "employment change",
+    ),
+    "GBP": (
+        "cpi", "inflation rate", "services inflation", "ppi",
+        "gdp", "pmi", "retail sales", "industrial production", "manufacturing production",
+        "manufacturing output", "consumer confidence", "factory orders", "current account",
+        "balance of trade", "goods trade balance",
+        "average earnings", "claimant count", "unemployment rate",
+    ),
+    "JPY": (
+        "tokyo core cpi", "tokyo cpi", "national core cpi", "core-core cpi", "inflation rate", "cgpi", "ppi",
+        "tankan", "gdp", "retail sales", "industrial production", "consumer confidence",
+        "machinery orders", "current account", "balance of trade", "exports yoy",
+        "shunto", "labor cash earnings", "average cash earnings", "unemployment rate", "jobs/applications",
+    ),
+    "CHF": (
+        "cpi", "inflation rate", "producer", "import prices",
+        "gdp", "kof", "pmi", "consumer confidence", "retail sales", "current account", "balance of trade",
+        "unemployment rate",
+    ),
+    "AUD": (
+        "cpi", "trimmed mean", "weighted median", "ppi", "wage price index",
+        "gdp", "retail sales", "consumer confidence", "ai group", "trade balance", "balance of trade",
+        "building permits", "building approvals", "current account",
+        "employment change", "full-time employment", "unemployment rate", "nab business", "business confidence",
+    ),
+    "NZD": (
+        "cpi", "non-tradables", "inflation expectations",
+        "gdp", "dairy", "gdt", "retail sales", "pmi", "anz business", "business confidence",
+        "consumer confidence", "building permits", "trade balance", "balance of trade", "current account",
+        "employment change", "unemployment rate", "labor cost index", "labour cost index",
+    ),
+    "CAD": (
+        "cpi", "inflation rate", "ppi", "business outlook",
+        "gdp", "retail sales", "ivey pmi", "business confidence", "housing starts",
+        "trade balance", "balance of trade", "building permits", "current account",
+        "employment change", "unemployment rate", "average hourly wages",
+    ),
+}
+
+
+def _is_main_indicator(ccy, title):
+    t = (title or "").lower()
+    if any(bad in t for bad in ("auction", "bill", "bond", "note", "speaks", "speech", "mba ", "redbook", "baker hughes", "api crude", "eia crude")):
+        return False
+    allowed = MAIN_ALLOWED_KEYWORDS.get(ccy, ())
+    return any(kw in t for kw in allowed)
 
 
 def fetch_forexfactory_xml_backup():
@@ -460,11 +524,17 @@ def fetch_economic_calendar_90d(existing_scorecards=None):
                     by_key[key] = old_row
 
     for (ccy, _), row in by_key.items():
-        if row.get("actual"):
+        if row.get("actual") and _is_main_indicator(ccy, row.get("title")):
             scorecards[ccy].append(row)
 
     for ccy in G8_CURRENCIES:
-        scorecards[ccy].sort(key=lambda r: r.get("lastReleaseUtc") or "", reverse=True)
+        scorecards[ccy].sort(
+            key=lambda r: (
+                0 if (r.get("impact") or "").upper() == "HIGH" else 1,
+                -(parse_date_safe(r.get("lastReleaseUtc") or r.get("lastReleaseDate")).timestamp()
+                  if parse_date_safe(r.get("lastReleaseUtc") or r.get("lastReleaseDate")) else 0),
+            )
+        )
 
     return {"scorecards": scorecards, "events": all_events[:200]}
 
