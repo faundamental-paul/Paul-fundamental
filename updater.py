@@ -735,7 +735,7 @@ def fetch_fred_g8_macro() -> dict[str, dict[str, float]]:
     return out
 
 
-def _call_gemini_compact(prompt: str, api_key: str, model: str, timeout: int = 35) -> dict[str, Any] | None:
+def _call_gemini_compact(prompt: str, api_key: str, model: str, timeout: int = 45) -> dict[str, Any] | None:
     """Call Gemini generateContent using the configured GEMINI_MODEL env var."""
     if not api_key:
         return None
@@ -744,7 +744,7 @@ def _call_gemini_compact(prompt: str, api_key: str, model: str, timeout: int = 3
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {
             "temperature": 0.25,
-            "maxOutputTokens": 4096,
+            "maxOutputTokens": 6144,
             "responseMimeType": "application/json",
         },
     }).encode("utf-8")
@@ -782,7 +782,7 @@ def _refresh_single_ccy_ai(
     now_dt: dt.datetime,
     now_iso: str,
 ) -> tuple[str, dict[str, Any] | None, str]:
-    """Worker for parallel Gemini refresh with 24h Smart Skip."""
+    """Worker for parallel dual-call Gemini refresh: long-form institutional depth without JSON truncation."""
     ccy_high = [s["title"] for s in cb_items if s.get("currency") == ccy and s.get("impact") == "HIGH"]
     ccy_items = [s["title"] for s in cb_items if s.get("currency") == ccy]
     ccy_latest = ccy_high[0] if ccy_high else (ccy_items[0] if ccy_items else latest_global_title)
@@ -792,43 +792,68 @@ def _refresh_single_ccy_ai(
     if last_headline == ccy_latest and last_ts_raw:
         try:
             age_hours = (now_dt - dt.datetime.fromisoformat(last_ts_raw.replace("Z", "+00:00"))).total_seconds() / 3600.0
-            if age_hours < 24.0 and len(str(prof.get("thesisSummary") or "")) > 300:
+            if age_hours < 24.0 and len(str(prof.get("thesisSummary") or "")) > 1200:
                 print(f"[AI SKIP] {ccy} unchanged ({age_hours:.1f}h old, 24h cache).")
                 return ccy, None, ccy_latest
         except Exception:
             pass
 
     policy_line = f"{prof['policy']}%" if isinstance(prof.get("policy"), (int, float)) else "unverified"
-    ccy_headlines = " | ".join((ccy_high or ccy_items)[:3]) or latest_global_title
-    prompt = (
-        f"Senior Institutional FX Macro Strategist. Write a rich, complete, valid JSON dossier for {ccy} ({prof.get('bank')}).\n"
+    ccy_headlines = " | ".join((ccy_high or ccy_items)[:4]) or latest_global_title
+    base_ctx = (
+        f"Currency: {ccy} ({prof.get('bank')}). "
         f"Live metrics: Score={prof.get('score')}/100 ({prof.get('bias')}, {prof.get('stance')}), "
         f"Policy={policy_line}, 10Y={prof.get('y10')}%, Real10Y={prof.get('real10y')}%, "
         f"CPI={prof.get('cpi')}%, Unemp={prof.get('unemp')}%, "
-        f"Regime={cross_asset.get('regime')} (VIX {cross_asset.get('vix')}, HY {cross_asset.get('hySpreadBps')} bps, Gold ${cross_asset.get('goldSpot')}).\n"
+        f"Regime={cross_asset.get('regime')} (VIX {cross_asset.get('vix')}, HY {cross_asset.get('hySpreadBps')} bps, Gold ${cross_asset.get('goldSpot')}). "
         f"Recent headlines: {ccy_headlines}\n"
-        "RULES: Keep total JSON under 2200 words so it NEVER truncates. Never invent unverified policy rates. Return STRICT valid JSON with keys:\n"
-        "- 'thesisHeadline': 1 sharp sentence\n"
-        "- 'thesisSummary': 3 detailed paragraphs separated by \\n\\n (10-12 sentences total)\n"
-        "- 'theRead': 2 detailed paragraphs separated by \\n\\n (6-8 sentences total)\n"
-        "- 'whatChanged': 3-4 sentences\n"
-        "- 'rateTriggerGuidance': 3-4 sentences with HIKE / HOLD / CUT triggers\n"
-        "- 'committeeDynamics': 3 sentences\n"
+        "RULE: Never invent unverified policy rates. Return STRICT valid JSON only."
+    )
+
+    # Call 1: Deep Institutional Thesis, Policy Statement & 4-Pillar Views
+    prompt_narrative = (
+        "Senior Institutional FX Macro Strategist. Write a deeply analytical, exhaustive institutional dossier (aim for ~1800 words total).\n"
+        f"{base_ctx}\n"
+        "Return STRICT valid JSON with keys:\n"
+        "- 'thesisHeadline': 1 sharp institutional sentence\n"
+        "- 'thesisSummary': 5 detailed paragraphs separated by \\n\\n (~900 words total, deep macro & yield-curve reasoning)\n"
+        "- 'theRead': 3 detailed paragraphs separated by \\n\\n (~450 words total, central bank statement deconstruction)\n"
+        "- 'whatChanged': 5-6 sentences\n"
+        "- 'rateTriggerGuidance': 5-6 sentences with exact quantitative HIKE / HOLD / CUT triggers\n"
+        "- 'committeeDynamics': 4-5 sentences\n"
         "- 'voteSplit': short string (e.g. '11-1 Hold')\n"
         "- 'reerValuation': 'OVERVALUED' | 'FAIR VALUE' | 'UNDERVALUED'\n"
         "- 'reerDeviationPct': number\n"
-        "- 'views': {'inflation','growth','labour','risk'} (each 2-3 detailed sentences)\n"
-        "- 'mostImportantDrivers': array of 5 concise bullet strings\n"
-        "- 'reasons': array of 6 detailed BULLISH bullet strings\n"
-        "- 'bearishReasons': array of 4 detailed BEARISH bullet strings\n"
-        "- 'convictionNote': {'level':'High|Moderate|Low','persistencePct':70,'horizon':'...','sizingNote':'2-3 sentences','refuteTrigger':'2 sentences'}\n"
-        "- 'flipRisk': 2-3 sentences\n"
-        "- 'hawkDoveScore': number (-10 to +10)\n"
-        "- 'hawkDoveRationale': 3-4 sentences\n"
-        "- 'readabilityBrief': {'whatCentralBankIsDoing','whyItMovesCurrency','howDesksTradeIt'} (each 2-3 sentences)"
+        "- 'views': {'inflation','growth','labour','risk'} (each 5-6 rich institutional sentences)"
     )
-    result = _call_gemini_compact(prompt, api_key=api_key, model=model, timeout=35)
-    return ccy, result, ccy_latest
+
+    # Call 2: Drivers, Bull/Bear Cases, Conviction, Hawk-Dove & Readability Brief
+    prompt_tactical = (
+        "Senior Institutional FX Macro Strategist. Write tactical trade & communication analysis (aim for ~1200 words total).\n"
+        f"{base_ctx}\n"
+        "Return STRICT valid JSON with keys:\n"
+        "- 'mostImportantDrivers': array of 6 detailed bullet strings\n"
+        "- 'reasons': array of 8 detailed BULLISH bullet strings (each 2-3 sentences)\n"
+        "- 'bearishReasons': array of 6 detailed BEARISH bullet strings (each 2-3 sentences)\n"
+        "- 'convictionNote': {'level':'High|Moderate|Low','persistencePct':70,'horizon':'...','sizingNote':'4-5 sentences','refuteTrigger':'3-4 sentences'}\n"
+        "- 'flipRisk': 4-5 sentences\n"
+        "- 'hawkDoveScore': number (-10 to +10)\n"
+        "- 'hawkDoveRationale': 6-7 detailed sentences\n"
+        "- 'readabilityBrief': {'whatCentralBankIsDoing','whyItMovesCurrency','howDesksTradeIt'} (each 4-5 detailed sentences)"
+    )
+
+    part1 = _call_gemini_compact(prompt_narrative, api_key=api_key, model=model, timeout=45)
+    part2 = _call_gemini_compact(prompt_tactical, api_key=api_key, model=model, timeout=45)
+
+    if not part1 and not part2:
+        return ccy, None, ccy_latest
+
+    merged: dict[str, Any] = {}
+    if isinstance(part1, dict):
+        merged.update(part1)
+    if isinstance(part2, dict):
+        merged.update(part2)
+    return ccy, merged, ccy_latest
 
 
 def maybe_refresh_ai_profiles_with_gemini(
@@ -836,23 +861,34 @@ def maybe_refresh_ai_profiles_with_gemini(
     cross_asset: dict[str, Any],
     cb_items: list[dict[str, Any]],
 ) -> None:
-    """Update all narrative/qualitative profile fields in parallel with 24h Smart Skip."""
-    api_key = os.getenv("GEMINI_API_KEY", "").strip()
-    model = os.getenv("GEMINI_MODEL", "gemini-helium").strip() or "gemini-helium"
-    if not api_key:
-        print("[INFO] GEMINI_API_KEY not set; skipping AI profile refresh.")
+    """Refresh all 8 G8 AI dossiers in parallel with SKIP_AI kill-switch and 24h Smart Skip."""
+    if os.getenv("SKIP_AI", "").strip().lower() in ("1", "true", "yes"):
+        print("[AI SKIP] SKIP_AI=1 — Gemini disabled for this run (0 EUR cost).")
         return
 
+    api_key = os.getenv("GEMINI_API_KEY", "").strip()
+    model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash"
+    if not api_key:
+        print("[INFO] GEMINI_API_KEY not set; keeping existing AI narratives.")
+        return
+
+    latest_global_title = cb_items[0]["title"] if cb_items else "No new headline"
     now_dt = dt.datetime.now(dt.timezone.utc)
     now_iso = now_dt.isoformat()
-    latest_global_title = cb_items[0]["title"] if cb_items else "No new RSS headline."
 
-    with ThreadPoolExecutor(max_workers=8) as executor:
+    with ThreadPoolExecutor(max_workers=8) as pool:
         futures = [
-            executor.submit(
+            pool.submit(
                 _refresh_single_ccy_ai,
-                ccy, profiles[ccy], cross_asset, cb_items,
-                latest_global_title, api_key, model, now_dt, now_iso,
+                ccy,
+                profiles[ccy],
+                cross_asset,
+                cb_items,
+                latest_global_title,
+                api_key,
+                model,
+                now_dt,
+                now_iso,
             )
             for ccy in G8
         ]
