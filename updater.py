@@ -303,26 +303,189 @@ def fetch_fred_cross_asset(prev_cross_asset: dict[str, Any]) -> dict[str, Any]:
     out["riskOffIntensity"] = 100 - sentiment
     print(f"[OK] Cross-asset synced: {out['regime']} (VIX {vix}, HY {hy} bps)")
     return out
+
+
+def _fetch_fred_latest_value(series_id: str, timeout: int = 8) -> float | None:
+    """Fetch the latest non-empty numeric value from a public FRED CSV series."""
+    try:
+        csv_text = _http_get_text(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}", timeout=timeout)
+        lines = [ln.strip() for ln in csv_text.splitlines() if ln.strip() and not ln.startswith("DATE")]
+        for ln in reversed(lines):
+            parts = ln.split(",")
+            if len(parts) == 2 and parts[1] not in ("", "."):
+                return float(parts[1])
+    except Exception as exc:
+        print(f"[WARN] FRED {series_id} failed: {exc}")
+    return None
+
+
+def _fetch_fred_yoy_pct(series_id: str, timeout: int = 8) -> float | None:
+    """Compute YoY % change from a monthly index series on FRED."""
+    try:
+        csv_text = _http_get_text(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}", timeout=timeout)
+        rows: list[float] = []
+        for ln in csv_text.splitlines():
+            ln = ln.strip()
+            if not ln or ln.startswith("DATE"):
+                continue
+            parts = ln.split(",")
+            if len(parts) == 2 and parts[1] not in ("", "."):
+                rows.append(float(parts[1]))
+        if len(rows) >= 13 and rows[-13] > 0:
+            return round(((rows[-1] / rows[-13]) - 1.0) * 100.0, 2)
+    except Exception as exc:
+        print(f"[WARN] FRED YoY {series_id} failed: {exc}")
+    return None
+
+
+def fetch_fred_g8_macro() -> dict[str, dict[str, float]]:
+    """Fetch official live G8 macro series (10Y yields, CPI, unemployment, policy) from FRED."""
+    # OECD/FRED public series IDs (no API key required)
+    spec: dict[str, dict[str, tuple[str, str]]] = {
+        "USD": {
+            "policy": ("FEDFUNDS", "level"),
+            "y10": ("DGS10", "level"),
+            "cpi": ("CPIAUCSL", "yoy"),
+            "unemp": ("UNRATE", "level"),
+        },
+        "EUR": {
+            "policy": ("ECBDFR", "level"),
+            "y10": ("IRLTLT01EZM156N", "level"),
+            "cpi": ("CP0000EZ19M086NEST", "yoy"),
+            "unemp": ("LRHUTTTTEZM156S", "level"),
+        },
+        "GBP": {
+            "y10": ("IRLTLT01GBM156N", "level"),
+            "cpi": ("GBRCPIALLMINMEI", "yoy"),
+            "unemp": ("LRHUTTTTGBM156S", "level"),
+        },
+        "JPY": {
+            "y10": ("IRLTLT01JPM156N", "level"),
+            "cpi": ("JPNCPIALLMINMEI", "yoy"),
+            "unemp": ("LRHUTTTTJPM156S", "level"),
+        },
+        "CHF": {
+            "y10": ("IRLTLT01CHM156N", "level"),
+            "cpi": ("CHECPIALLMINMEI", "yoy"),
+            "unemp": ("LRHUTTTTCHM156S", "level"),
+        },
+        "AUD": {
+            "y10": ("IRLTLT01AUM156N", "level"),
+            "cpi": ("AUSCPIALLQINMEI", "yoy"),
+            "unemp": ("LRHUTTTTAUM156S", "level"),
+        },
+        "NZD": {
+            "y10": ("IRLTLT01NZM156N", "level"),
+            "cpi": ("NZLCPIALLQINMEI", "yoy"),
+            "unemp": ("LRHUTTTTNZM156S", "level"),
+        },
+        "CAD": {
+            "y10": ("IRLTLT01CAM156N", "level"),
+            "cpi": ("CANCPIALLMINMEI", "yoy"),
+            "unemp": ("LRHUTTTTCAM156S", "level"),
+        },
+    }
+    out: dict[str, dict[str, float]] = {}
+    for ccy, fields in spec.items():
+        data: dict[str, float] = {}
+        for field_name, (sid, mode) in fields.items():
+            val = _fetch_fred_yoy_pct(sid) if mode == "yoy" else _fetch_fred_latest_value(sid)
+            if isinstance(val, (int, float)):
+                data[field_name] = round(float(val), 2)
+        out[ccy] = data
+    print(f"[OK] FRED G8 macro synced: {sum(len(v) for v in out.values())} series points.")
+    return out
+
+
+def _call_gemini_compact(prompt: str, api_key: str, model: str, timeout: int = 25) -> dict[str, Any] | None:
+    """Call Gemini generateContent and parse strict JSON response."""
+    if not api_key:
+        return None
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{urllib.parse.quote(model)}:generateContent?key={urllib.parse.quote(api_key)}"
+    body = json.dumps({
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {"temperature": 0.25, "responseMimeType": "application/json"},
+    }).encode("utf-8")
+    req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            payload = json.loads(resp.read().decode("utf-8", errors="replace"))
+        text = (
+            payload.get("candidates", [{}])[0]
+            .get("content", {})
+            .get("parts", [{}])[0]
+            .get("text", "")
+            .strip()
+        )
+        if not text:
+            return None
+        text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text, flags=re.IGNORECASE | re.DOTALL).strip()
+        parsed = json.loads(text)
+        return parsed if isinstance(parsed, dict) else None
+    except urllib.error.HTTPError as exc:
+        print(f"[WARN] Gemini HTTP {exc.code} on {model}")
+    except Exception as exc:
+        print(f"[WARN] Gemini call failed on {model}: {exc}")
+    return None
+
+
+def maybe_refresh_ai_profiles_with_gemini(
+    profiles: dict[str, dict[str, Any]],
+    cross_asset: dict[str, Any],
+    cb_items: list[dict[str, str]],
+) -> None:
+    """Update all narrative/qualitative profile fields in one JSON call per currency."""
+    api_key = os.getenv("GEMINI_API_KEY", "").strip()
+    model = os.getenv("GEMINI_MODEL", "gemini-helium").strip() or "gemini-helium"
+    if not api_key:
+        print("[INFO] GEMINI_API_KEY not set; skipping AI profile refresh.")
+        return
+
+    latest_title = cb_items[0]["title"] if cb_items else "No new RSS headline."
+    now_iso = dt.datetime.now(dt.timezone.utc).isoformat()
+
+    for ccy in G8:
+        prof = profiles[ccy]
+        policy_line = f"{prof['policy']}%" if isinstance(prof.get("policy"), (int, float)) else "unverified"
         prompt = (
-            f"Institutional G8 FX Strategist. Currency: {ccy}.\n"
-            f"Metrics: Score={prof.get('score')}/100 ({prof.get('bias')}), Policy={policy_line}, "
-            f"10Y={prof.get('y10')}%, Real10Y={prof.get('real10y')}%, CPI={prof.get('cpi')}%, "
-            f"Unemp={prof.get('unemp')}%, Regime={cross_asset.get('regime')} (VIX {cross_asset.get('vix')}).\n"
+            f"Institutional G8 FX Strategist. Currency: {ccy} ({prof.get('bank')}).\n"
+            f"Live metrics: Score={prof.get('score')}/100 ({prof.get('bias')}, {prof.get('stance')}), "
+            f"Policy={policy_line}, 10Y={prof.get('y10')}%, Real10Y={prof.get('real10y')}%, "
+            f"CPI={prof.get('cpi')}%, Unemp={prof.get('unemp')}%, "
+            f"Regime={cross_asset.get('regime')} (VIX {cross_asset.get('vix')}, HY {cross_asset.get('hySpreadBps')} bps).\n"
             f"Headline context: {latest_title}\n"
-            "RULE: Never invent or repeat stale rates (e.g. 5.75% USD, 4.25% CAD). If unverified, describe qualitatively.\n"
-            'Return strict JSON: {"theRead":"...","thesisSummary":"...","hawkDoveScore":0.0,"hawkDoveRationale":"...","readabilityBrief":{"whatCentralBankIsDoing":"...","whyItMovesCurrency":"...","howDesksTradeIt":"..."}}'
+            "RULE: Never invent unverified policy rates. Use the provided metrics.\n"
+            "Return strict JSON with keys:\n"
+            '{"theRead":"...","whatChanged":"...","rateTriggerGuidance":"...","committeeDynamics":"...",'
+            '"views":{"inflation":"...","growth":"...","labour":"...","risk":"..."},'
+            '"thesisHeadline":"...","thesisSummary":"...",'
+            '"mostImportantDrivers":["...","...","..."],'
+            '"reasons":["...","...","..."],"bearishReasons":["...","..."],'
+            '"convictionNote":{"level":"High|Moderate|Low","persistencePct":70,"horizon":"...","sizingNote":"...","refuteTrigger":"..."},'
+            '"flipRisk":"...","hawkDoveScore":0.0,"hawkDoveRationale":"...",'
+            '"readabilityBrief":{"whatCentralBankIsDoing":"...","whyItMovesCurrency":"...","howDesksTradeIt":"..."}}'
         )
         result = _call_gemini_compact(prompt, api_key=api_key, model=model)
         if not result:
             continue
-        new_read = str(result.get("theRead") or "").strip()
-        new_thesis = str(result.get("thesisSummary") or "").strip()
-        if new_read and new_read != prof.get("theRead"):
-            prof["theRead"] = new_read
-            prof["policyStatementUpdatedAt"] = dt.datetime.now(dt.timezone.utc).isoformat()
-        if new_thesis and new_thesis != prof.get("thesisSummary"):
-            prof["thesisSummary"] = new_thesis
-            prof["dossierUpdatedAt"] = dt.datetime.now(dt.timezone.utc).isoformat()
+
+        for key in (
+            "theRead", "whatChanged", "rateTriggerGuidance", "committeeDynamics",
+            "thesisHeadline", "thesisSummary", "flipRisk",
+        ):
+            val = result.get(key)
+            if isinstance(val, str) and val.strip():
+                prof[key] = val.strip()
+
+        for list_key in ("mostImportantDrivers", "reasons", "bearishReasons"):
+            arr = result.get(list_key)
+            if isinstance(arr, list) and arr:
+                prof[list_key] = [str(x).strip() for x in arr if str(x).strip()][:5]
+
+        if isinstance(result.get("views"), dict):
+            prof["views"] = {**(prof.get("views") or {}), **result["views"]}
+        if isinstance(result.get("convictionNote"), dict):
+            prof["convictionNote"] = {**(prof.get("convictionNote") or {}), **result["convictionNote"]}
         if isinstance(result.get("hawkDoveScore"), (int, float)):
             hd = dict(prof.get("hawkDove") or {})
             hd["score"] = round(max(-10.0, min(10.0, float(result["hawkDoveScore"]))), 1)
@@ -331,23 +494,68 @@ def fetch_fred_cross_asset(prev_cross_asset: dict[str, Any]) -> dict[str, Any]:
             prof["hawkDove"] = hd
         if isinstance(result.get("readabilityBrief"), dict):
             prof["readabilityBrief"] = {**(prof.get("readabilityBrief") or {}), **result["readabilityBrief"]}
+
+        prof["policyStatementUpdatedAt"] = now_iso
+        prof["dossierUpdatedAt"] = now_iso
+
+
+def recalculate_dynamic_g8_profiles(
+    prev_profiles: dict[str, Any],
+    live_policies: dict[str, float],
+    live_cot: dict[str, dict[str, Any]],
+    live_macro: dict[str, dict[str, float]],
+    cross_asset: dict[str, Any],
+) -> dict[str, dict[str, Any]]:
+    """Merge live FRED macro, policy, and CFTC COT into G8 profiles and recompute scores."""
     profiles: dict[str, dict[str, Any]] = {}
+    is_risk_off = cross_asset.get("regime") == "RISK-OFF"
+
     for ccy in G8:
         base = dict(DEFAULT_PROFILES[ccy])
         prev = prev_profiles.get(ccy) if isinstance(prev_profiles.get(ccy), dict) else {}
         prof = {**base, **prev}
 
+        m = live_macro.get(ccy) or {}
+        if isinstance(m.get("y10"), (int, float)):
+            prof["y10"] = m["y10"]
+        if isinstance(m.get("cpi"), (int, float)):
+            prof["cpi"] = m["cpi"]
+        if isinstance(m.get("unemp"), (int, float)):
+            prof["unemp"] = m["unemp"]
+
+        prof["real10y"] = round(float(prof.get("y10") or 0) - float(prof.get("cpi") or 0), 2)
+
         live_policy = live_policies.get(ccy)
-        if isinstance(live_policy, (int, float)):
-            prof["policy"] = round(float(live_policy), 2)
-        else:
-            # Do not keep stale/blocked policy rates when no live source succeeds
-            prof["policy"] = None
+        if not isinstance(live_policy, (int, float)) and isinstance(m.get("policy"), (int, float)):
+            live_policy = m["policy"]
+        prof["policy"] = round(float(live_policy), 2) if isinstance(live_policy, (int, float)) else None
 
         if ccy in live_cot:
             prof["cot"] = {**(prof.get("cot") or {}), **live_cot[ccy]}
 
+        # Dynamic quantitative score (1-100) from live real10y, policy, unemp, COT & risk regime
+        score = 50.0
+        score += max(-18.0, min(18.0, float(prof["real10y"]) * 10.0))
+        if isinstance(prof.get("policy"), (int, float)):
+            score += max(-10.0, min(10.0, (float(prof["policy"]) - 2.5) * 4.0))
+        score += max(-10.0, min(10.0, (4.5 - float(prof.get("unemp") or 4.5)) * 4.0))
+        net_cot = (prof.get("cot") or {}).get("netContracts")
+        if isinstance(net_cot, (int, float)):
+            score += 5.0 if net_cot > 0 else -5.0 if net_cot < 0 else 0.0
+        if is_risk_off:
+            score += 8.0 if ccy in ("USD", "CHF") else -5.0 if ccy in ("AUD", "NZD", "EUR") else 0.0
+
+        final_score = int(max(10, min(95, round(score))))
+        prof["score"] = final_score
+        prof["bias"] = "BULLISH" if final_score >= 60 else "BEARISH" if final_score <= 40 else "NEUTRAL"
+        prof["stance"] = (
+            "Hawkish Hold" if final_score >= 70
+            else "Gradual / Restrictive" if final_score >= 58
+            else "Neutral Hold" if final_score >= 42
+            else "Dovish Easing"
+        )
         profiles[ccy] = prof
+
     return profiles
 
 
@@ -365,12 +573,13 @@ def main() -> None:
     }
 
     cross_asset = fetch_fred_cross_asset(cross_asset)
+    live_macro = fetch_fred_g8_macro()
     fx_rates = fetch_fx_rates() or existing.get("fxRates") or {}
     live_policies = fetch_live_policy_rates(calendar_events)
     live_cot = fetch_cftc_legacy_cot()
     cb_items = fetch_central_bank_rss_updates()
 
-    profiles = recalculate_dynamic_g8_profiles(prev_profiles, live_policies, live_cot)
+    profiles = recalculate_dynamic_g8_profiles(prev_profiles, live_policies, live_cot, live_macro, cross_asset)
     maybe_refresh_ai_profiles_with_gemini(profiles, cross_asset, cb_items)
 
     feed = {
