@@ -1081,6 +1081,40 @@ CB_RSS_FEEDS = {
     "CAD": "https://www.bankofcanada.ca/content_type/press-releases/feed/",
 }
 
+
+def fetch_central_bank_rss_updates():
+    """Fetches latest official central bank RSS items for all G8 currencies."""
+    updates = {c: [] for c in G8_CURRENCIES}
+
+    def _fetch_ccy(item):
+        ccy, url = item
+        items = []
+        try:
+            xml_text = _http_get_text(url, timeout=8)
+            root = ET.fromstring(xml_text)
+            for node in root.findall(".//item")[:8]:
+                title = (node.findtext("title") or "").strip()
+                link = (node.findtext("link") or "").strip()
+                pub = (node.findtext("pubDate") or "").strip()
+                if title:
+                    items.append({"title": title, "url": link, "pubDate": pub})
+            if not items:
+                for node in root.findall(".//{http://www.w3.org/2005/Atom}entry")[:8]:
+                    title_el = node.find("{http://www.w3.org/2005/Atom}title")
+                    pub_el = node.find("{http://www.w3.org/2005/Atom}updated")
+                    title = (title_el.text or "").strip() if title_el is not None else ""
+                    pub = (pub_el.text or "").strip() if pub_el is not None else ""
+                    if title:
+                        items.append({"title": title, "url": url, "pubDate": pub})
+        except Exception as e:
+            print(f"[WARN] CB RSS {ccy} failed: {e}")
+        return ccy, items
+
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        for ccy, items in ex.map(_fetch_ccy, CB_RSS_FEEDS.items()):
+            updates[ccy] = items
+    return updates
+
 _DISCOVERED_GEMINI_MODELS = None
 
 
@@ -1168,9 +1202,11 @@ def maybe_refresh_ai_profiles_with_gemini(profiles, cross_asset, cb_updates):
         if (latest_title and latest_title != prev_title) or hours_since_dossier >= 12.0:
             try:
                 headlines_txt = "\n".join([f"- {it['title']} ({it.get('pubDate', '')})" for it in cb_items[:5]])
+                policy_line = f"{prof.get('policy')}%" if isinstance(prof.get("policy"), (int, float)) else "unverified (do NOT cite a specific rate)"
                 prompt = f"""You are an institutional G8 FX Macro Strategist.
 Currency: {ccy}
-Live Metrics: Score={prof.get('score')}/100 ({prof.get('bias')}), Policy Rate={prof.get('policy')}%, 10Y Yield={prof.get('y10')}%, Real 10Y={prof.get('real10y')}%, CPI={prof.get('cpi')}%, Unemployment={prof.get('unemp')}%, Cross-Asset Regime={cross_asset.get('regime')} (VIX {cross_asset.get('vix')}).
+Live Metrics: Score={prof.get('score')}/100 ({prof.get('bias')}), Policy Rate={policy_line}, 10Y Yield={prof.get('y10')}%, Real 10Y={prof.get('real10y')}%, CPI={prof.get('cpi')}%, Unemployment={prof.get('unemp')}%, Cross-Asset Regime={cross_asset.get('regime')} (VIX {cross_asset.get('vix')}).
+CRITICAL RULE: Do NOT invent or repeat stale/legacy policy rates (such as 5.75% USD or 4.25% CAD). If a policy rate is marked unverified, describe policy stance qualitatively without quoting a stale number.
 Recent Official Central Bank Headlines & Speeches:
 {headlines_txt or 'No new RSS headline; refresh analysis strictly on live metrics above.'}
 
