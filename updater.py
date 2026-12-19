@@ -147,13 +147,13 @@ def fetch_fred_latest(series_id):
     """Fetches latest valid value from FRED free CSV."""
     try:
         url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}"
-        lines = [ln.strip() for ln in _http_get_text(url, timeout=8).splitlines() if ln.strip()]
+        lines = [ln.strip() for ln in _http_get_text(url, timeout=20).splitlines() if ln.strip()]
         for ln in reversed(lines[1:]):
             parts = ln.split(",")
             if len(parts) >= 2 and parts[1] not in ("", "."):
                 return round(float(parts[1]), 4), parts[0]
-    except Exception:
-        pass
+    except Exception as e:
+        print(f"[WARN] FRED {series_id} failed: {e}")
     return None, None
 
 
@@ -161,7 +161,7 @@ def fetch_fred_prev_pct(series_id):
     """Fetches latest value and day-over-day % change from FRED free CSV."""
     try:
         url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}"
-        lines = [ln.strip() for ln in _http_get_text(url, timeout=8).splitlines() if ln.strip()]
+        lines = [ln.strip() for ln in _http_get_text(url, timeout=20).splitlines() if ln.strip()]
         valid = []
         for ln in reversed(lines[1:]):
             parts = ln.split(",")
@@ -171,8 +171,8 @@ def fetch_fred_prev_pct(series_id):
                     break
         if len(valid) == 2 and valid[1]:
             return round(((valid[0] - valid[1]) / valid[1]) * 100.0, 2)
-    except Exception:
-        pass
+    except Exception as e:
+        print(f"[WARN] FRED pct {series_id} failed: {e}")
     return None
 
 
@@ -1042,7 +1042,7 @@ def fetch_central_bank_rss_updates():
 
 def _call_gemini_json(prompt, api_key):
     """Calls Gemini REST API and returns parsed JSON dict."""
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={api_key}"
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
     payload = json.dumps({
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {"temperature": 0.25, "responseMimeType": "application/json"},
