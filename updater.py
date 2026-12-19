@@ -344,11 +344,14 @@ def _fetch_fred_latest_value(series_id: str, timeout: int = 8) -> float | None:
     """Fetch the latest non-empty numeric value from a public FRED CSV series."""
     try:
         csv_text = _http_get_text(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}", timeout=timeout)
-        lines = [ln.strip() for ln in csv_text.splitlines() if ln.strip() and not ln.startswith("DATE")]
+        lines = [ln.strip() for ln in csv_text.splitlines() if ln.strip() and not ln.startswith(("DATE", "observation_date"))]
         for ln in reversed(lines):
             parts = ln.split(",")
             if len(parts) == 2 and parts[1] not in ("", "."):
-                return float(parts[1])
+                try:
+                    return float(parts[1])
+                except ValueError:
+                    continue
     except Exception as exc:
         print(f"[WARN] FRED {series_id} failed: {exc}")
     return None
@@ -361,11 +364,14 @@ def _fetch_fred_yoy_pct(series_id: str, timeout: int = 8) -> float | None:
         rows: list[float] = []
         for ln in csv_text.splitlines():
             ln = ln.strip()
-            if not ln or ln.startswith("DATE"):
+            if not ln or ln.startswith(("DATE", "observation_date")):
                 continue
             parts = ln.split(",")
             if len(parts) == 2 and parts[1] not in ("", "."):
-                rows.append(float(parts[1]))
+                try:
+                    rows.append(float(parts[1]))
+                except ValueError:
+                    continue
         if len(rows) >= 13 and rows[-13] > 0:
             return round(((rows[-1] / rows[-13]) - 1.0) * 100.0, 2)
     except Exception as exc:
