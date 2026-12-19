@@ -93,22 +93,37 @@ def _http_get_text(url, timeout=10, headers=None):
 
 
 def fetch_fx_rates():
-    """Fetches live G8 spot FX rates from Frankfurter (ECB)."""
+    """Fetches live G8 spot FX rates & 1W % change from Frankfurter (ECB)."""
     out = {}
     try:
-        url = "https://api.frankfurter.app/latest?from=USD&to=EUR,GBP,JPY,CHF,AUD,NZD,CAD"
-        raw = _http_get_text(url, timeout=8)
-        data = json.loads(raw)
+        latest_url = "https://api.frankfurter.app/latest?from=USD&to=EUR,GBP,JPY,CHF,AUD,NZD,CAD"
+        data = json.loads(_http_get_text(latest_url, timeout=8))
         rates = data.get("rates", {})
         rates["USD"] = 1.0
+
+        prev_date = (datetime.now(timezone.utc) - timedelta(days=7)).strftime("%Y-%m-%d")
+        prev_rates = {}
+        try:
+            prev_url = f"https://api.frankfurter.app/{prev_date}?from=USD&to=EUR,GBP,JPY,CHF,AUD,NZD,CAD"
+            prev_data = json.loads(_http_get_text(prev_url, timeout=8))
+            prev_rates = prev_data.get("rates", {})
+            prev_rates["USD"] = 1.0
+        except Exception:
+            prev_rates = {}
+
         for b, q in STANDARD_G8_PAIRS:
             if b in rates and q in rates and rates[b]:
                 spot = rates[q] / rates[b]
+                chg_1w = 0.0
+                if b in prev_rates and q in prev_rates and prev_rates[b]:
+                    prev_spot = prev_rates[q] / prev_rates[b]
+                    if prev_spot:
+                        chg_1w = round(((spot - prev_spot) / prev_spot) * 100.0, 2)
                 out[f"{b}/{q}"] = {
                     "spot": round(spot, 3 if q == "JPY" else 5),
-                    "chg1wPct": 0.0,
+                    "chg1wPct": chg_1w,
                 }
-        print(f"[OK] ECB / Frankfurter FX rates synced: {len(out)} G8 pairs.")
+        print(f"[OK] ECB / Frankfurter FX rates synced (with 1W %): {len(out)} G8 pairs.")
     except Exception as e:
         print(f"[WARN] FX rates fetch failed: {e}")
     return out
@@ -142,12 +157,61 @@ def fetch_fred_latest(series_id):
     return None, None
 
 
+def fetch_fred_prev_pct(series_id):
+    """Fetches latest value and day-over-day % change from FRED free CSV."""
+    try:
+        url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}"
+        lines = [ln.strip() for ln in _http_get_text(url, timeout=8).splitlines() if ln.strip()]
+        valid = []
+        for ln in reversed(lines[1:]):
+            parts = ln.split(",")
+            if len(parts) >= 2 and parts[1] not in ("", "."):
+                valid.append(float(parts[1]))
+                if len(valid) == 2:
+                    break
+        if len(valid) == 2 and valid[1]:
+            return round(((valid[0] - valid[1]) / valid[1]) * 100.0, 2)
+    except Exception:
+        pass
+    return None
+
+
+def fetch_live_policy_rates():
+    """Fetches official central bank policy rates from FRED (no calendar regex errors)."""
+    fred_policy_map = {
+        "USD": "DFF",        # Federal Funds Effective Rate (daily, official)
+        "EUR": "ECBDFR",     # ECB Deposit Facility Rate
+        "GBP": "IUDSOIA",    # UK SONIA (tracks BoE Bank Rate closely)
+        "JPY": "IRSTCI01JPM156N",
+        "CHF": "IRSTCI01CHM156N",
+        "AUD": "IRSTCI01AUM156N",
+        "NZD": "IRSTCI01NZM156N",
+        "CAD": "IRSTCI01CAM156N",
+    }
+    out = {}
+
+    def _fetch_one(item):
+        ccy, sid = item
+        val, _ = fetch_fred_latest(sid)
+        if val is not None and -1.0 <= val <= 15.0:
+            return ccy, round(val, 2)
+        return ccy, None
+
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        for ccy, val in ex.map(_fetch_one, fred_policy_map.items()):
+            if val is not None:
+                out[ccy] = val
+    print(f"[OK] Official policy rates synced from FRED: {out}")
+    return out
+
+
 def fetch_cross_asset_regime(existing_ca=None):
-    """Fetches live VIX, VIX3M, S&P 500, WTI Oil, HY Spread (FRED) & Gold Spot (Stooq)."""
+    """Fetches live VIX, VIX3M, S&P 500 (+ daily %), WTI Oil, HY Spread (FRED) & Gold Spot (Stooq)."""
     prev = existing_ca if isinstance(existing_ca, dict) else {}
     vix, _ = fetch_fred_latest("VIXCLS")
     vix3m, _ = fetch_fred_latest("VXVCLS")
     sp500, _ = fetch_fred_latest("SP500")
+    sp500_chg = fetch_fred_prev_pct("SP500")
     wti, _ = fetch_fred_latest("DCOILWTICO")
     hy_raw, _ = fetch_fred_latest("BAMLH0A0HYM2")
     gold = fetch_gold_spot_live()
@@ -155,6 +219,7 @@ def fetch_cross_asset_regime(existing_ca=None):
     vix = vix if vix is not None else prev.get("vix", 18.0)
     vix3m = vix3m if vix3m is not None else prev.get("vix3m", vix)
     sp500 = sp500 if sp500 is not None else prev.get("sp500", 0.0)
+    sp500_chg = sp500_chg if sp500_chg is not None else prev.get("sp500ChgPct", 0.0)
     wti = wti if wti is not None else prev.get("wtiOil", 0.0)
     hy_bps = int(round(hy_raw * 100)) if hy_raw is not None else prev.get("hySpreadBps", 320)
     gold = gold if gold is not None else prev.get("goldSpot", 0.0)
@@ -172,7 +237,7 @@ def fetch_cross_asset_regime(existing_ca=None):
         "vix3m": round(float(vix3m), 2),
         "vixTermSpread": round(float(vix3m) - float(vix), 2),
         "sp500": round(float(sp500), 2),
-        "sp500ChgPct": prev.get("sp500ChgPct", 0.0),
+        "sp500ChgPct": sp500_chg,
         "wtiOil": round(float(wti), 2),
         "goldSpot": round(float(gold), 2),
         "hySpreadBps": hy_bps,
@@ -625,9 +690,10 @@ def _score_macro_pillar(rows, pillar_name, now_utc):
 
 
 def recalculate_dynamic_g8_profiles(existing_profiles, cross_asset, economic_calendar, cot_map, stories=None):
-    """Recalculates live policy, cpi, unemp, y10, real10y, COT and full 30-pillar G8 institutional score (1-100)."""
+    """Recalculates live policy (FRED), cpi, unemp, y10, real10y, COT and full 30-pillar G8 institutional score (1-100)."""
     profiles_out = {}
     scorecards = economic_calendar.get("scorecards", {})
+    live_policy_map = fetch_live_policy_rates()
     live_y10 = fetch_live_y10_yields()
     us_y2, _ = fetch_fred_latest("DGS2")
     us_curve, _ = fetch_fred_latest("T10Y2Y")
@@ -679,16 +745,13 @@ def recalculate_dynamic_g8_profiles(existing_profiles, cross_asset, economic_cal
         prof = dict(existing_profiles.get(ccy) or {})
         rows = scorecards.get(ccy, [])
 
-        live_policy = _extract_metric_from_scorecard(
-            rows, ("rate decision", "bank rate", "cash rate", "deposit facility", "overnight call", "overnight rate", "policy rate", "ocr")
-        )
         live_cpi = _extract_metric_from_scorecard(
             rows, ("headline cpi yoy", "hicp headline cpi yoy", "quarterly cpi yoy", "national core cpi yoy", "inflation rate yoy")
         )
         live_unemp = _extract_metric_from_scorecard(rows, ("unemployment rate",))
 
-        if live_policy is not None:
-            prof["policy"] = live_policy
+        if ccy in live_policy_map:
+            prof["policy"] = live_policy_map[ccy]
         if live_cpi is not None:
             prof["cpi"] = live_cpi
         if live_unemp is not None:
@@ -985,10 +1048,17 @@ Return ONLY valid JSON with these exact keys:
   "thesisSummary": "2-3 sentence summary",
   "mostImportantDrivers": ["driver 1", "driver 2", "driver 3"],
   "reasons": ["bullish reason 1", "bullish reason 2", "bullish reason 3"],
-  "bearishReasons": ["bearish risk 1", "bearish risk 2"]
+  "bearishReasons": ["bearish risk 1", "bearish risk 2"],
+  "convictionNote": {{
+    "level": "High | Moderate | Low",
+    "persistencePct": 72,
+    "horizon": "short horizon",
+    "sizingNote": "1-2 sentences",
+    "refuteTrigger": "1 sentence invalidation trigger"
+  }}
 }}"""
                 ai_out = _call_gemini_json(prompt, api_key)
-                for k in ("theRead", "whatChanged", "committeeDynamics", "rateTriggerGuidance", "views", "hawkDove", "readabilityBrief", "thesisHeadline", "thesisSummary", "mostImportantDrivers", "reasons", "bearishReasons"):
+                for k in ("theRead", "whatChanged", "committeeDynamics", "rateTriggerGuidance", "views", "hawkDove", "readabilityBrief", "thesisHeadline", "thesisSummary", "mostImportantDrivers", "reasons", "bearishReasons", "convictionNote"):
                     if k in ai_out and ai_out[k]:
                         prof[k] = ai_out[k]
                 if latest_title and latest_title != prev_title:
