@@ -91,7 +91,7 @@ def _http_get_text(url, timeout=8, headers=None):
     if headers:
         req_headers.update(headers)
     req = urllib.request.Request(url, headers=req_headers)
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
+    with urllib.request.urlopen(req, timeout=min(timeout, 5)) as resp:
         return resp.read().decode("utf-8", errors="ignore")
 
 
@@ -874,6 +874,8 @@ def recalculate_dynamic_g8_profiles(existing_profiles, cross_asset, economic_cal
 
         if ccy in live_policy_map:
             prof["policy"] = live_policy_map[ccy]
+        elif "policy" not in prof:
+            prof["policy"] = None
         if live_cpi is not None:
             prof["cpi"] = live_cpi
         if live_unemp is not None:
@@ -1127,6 +1129,25 @@ def _discover_gemini_models(api_key):
     for ver in ("v1beta", "v1"):
         try:
             url = f"https://generativelanguage.googleapis.com/{ver}/models?key={api_key}"
+            data = json.loads(_http_get_text(url, timeout=5))
+            for m in data.get("models", []):
+                methods = m.get("supportedGenerationMethods") or []
+                name = (m.get("name") or "").replace("models/", "")
+                if "generateContent" in methods and "flash" in name.lower():
+                    found.append((ver, name))
+            if found:
+                break
+        except Exception as e:
+            print(f"[WARN] Gemini ListModels ({ver}) failed: {e}")
+    # Fallback list if ListModels is unavailable
+    if not found:
+        found = [
+            ("v1beta", "gemini-2.5-flash"),
+            ("v1beta", "gemini-2.0-flash"),
+        ]
+    _DISCOVERED_GEMINI_MODELS = found[:3]
+    print(f"[OK] Gemini models discovered: {[m for _, m in _DISCOVERED_GEMINI_MODELS]}")
+    return _DISCOVERED_GEMINI_MODELS
             data = json.loads(_http_get_text(url, timeout=10))
             for m in data.get("models", []):
                 methods = m.get("supportedGenerationMethods") or []
