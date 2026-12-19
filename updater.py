@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import math
 import os
 import re
 import urllib.error
@@ -203,6 +204,90 @@ def fetch_gold_spot() -> float | None:
     return None
 
 
+def _fetch_yahoo_daily_returns(symbol: str, range_str: str = "3mo") -> dict[str, float]:
+    """Fetch daily percentage returns keyed by YYYY-MM-DD from Yahoo Finance chart API."""
+    encoded = urllib.parse.quote(symbol, safe="")
+    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{encoded}?interval=1d&range={range_str}"
+    try:
+        data = json.loads(_http_get_text(url, timeout=8))
+        result = data.get("chart", {}).get("result", [{}])[0]
+        timestamps = result.get("timestamp") or []
+        closes = result.get("indicators", {}).get("quote", [{}])[0].get("close") or []
+        pts: list[tuple[str, float]] = []
+        for ts, cl in zip(timestamps, closes):
+            if isinstance(ts, (int, float)) and isinstance(cl, (int, float)) and cl > 0:
+                date_str = dt.datetime.fromtimestamp(ts, tz=dt.timezone.utc).strftime("%Y-%m-%d")
+                pts.append((date_str, float(cl)))
+        rets: dict[str, float] = {}
+        for i in range(1, len(pts)):
+            prev_close = pts[i - 1][1]
+            if prev_close > 0:
+                rets[pts[i][0]] = (pts[i][1] - prev_close) / prev_close
+        return rets
+    except Exception as exc:
+        print(f"[WARN] Yahoo returns failed for {symbol}: {exc}")
+        return {}
+
+
+def _pearson(xs: list[float], ys: list[float]) -> float | None:
+    """Compute Pearson correlation coefficient safely."""
+    n = len(xs)
+    if n < 10:
+        return None
+    mx = sum(xs) / n
+    my = sum(ys) / n
+    num = sum((x - mx) * (y - my) for x, y in zip(xs, ys))
+    dx = math.sqrt(sum((x - mx) ** 2 for x in xs))
+    dy = math.sqrt(sum((y - my) ** 2 for y in ys))
+    if dx == 0 or dy == 0:
+        return None
+    return round(max(-1.0, min(1.0, num / (dx * dy))), 2)
+
+
+def fetch_live_correlations() -> dict[str, dict[str, float]]:
+    """Compute live 60-day rolling correlations vs WTI, Gold, S&P 500, and VIX for all G8 currencies."""
+    factors = {
+        "wti": "CL=F",
+        "gold": "GC=F",
+        "sp500": "^GSPC",
+        "vix": "^VIX",
+    }
+    ccy_symbols = {
+        "USD": "DX-Y.NYB",
+        "EUR": "EURUSD=X",
+        "GBP": "GBPUSD=X",
+        "JPY": "JPY=X",
+        "CHF": "CHF=X",
+        "AUD": "AUDUSD=X",
+        "NZD": "NZDUSD=X",
+        "CAD": "CAD=X",
+    }
+    invert_ccy = {"JPY", "CHF", "CAD"}
+
+    factor_rets = {k: _fetch_yahoo_daily_returns(sym) for k, sym in factors.items()}
+    out: dict[str, dict[str, float]] = {}
+
+    for ccy, sym in ccy_symbols.items():
+        c_rets = _fetch_yahoo_daily_returns(sym)
+        if not c_rets:
+            continue
+        if ccy in invert_ccy:
+            c_rets = {d: -v for d, v in c_rets.items()}
+        corr_map: dict[str, float] = {}
+        for f_name, f_rets in factor_rets.items():
+            common_dates = sorted(set(c_rets.keys()) & set(f_rets.keys()))[-60:]
+            xs = [c_rets[d] for d in common_dates]
+            ys = [f_rets[d] for d in common_dates]
+            val = _pearson(xs, ys)
+            if val is not None:
+                corr_map[f_name] = val
+        if corr_map:
+            out[ccy] = corr_map
+
+    print(f"[OK] Live rolling correlations synced: {len(out)}/8 G8 currencies.")
+    return out
+
+
 def fetch_live_policy_rates(calendar_events: list[dict[str, Any]] | None = None) -> dict[str, float]:
     """Extract official policy rates from calendar events when available."""
     found: dict[str, float] = {}
@@ -224,6 +309,33 @@ def fetch_live_policy_rates(calendar_events: list[dict[str, Any]] | None = None)
             except ValueError:
                 continue
     print(f"[OK] Official policy rates from calendar: {found}")
+    return found
+
+
+def fetch_next_meetings(calendar_events: list[dict[str, Any]] | None = None) -> dict[str, str]:
+    """Extract next upcoming central bank rate-decision date per G8 currency from calendar events."""
+    found: dict[str, str] = {}
+    now = dt.datetime.now(dt.timezone.utc)
+    keywords = ("interest rate", "rate decision", "cash rate", "deposit facility", "official bank rate", "overnight rate")
+    for ev in sorted(calendar_events or [], key=lambda e: str(e.get("timestampUtc") or e.get("date") or "")):
+        ccy = str(ev.get("currency") or "").upper()
+        if ccy not in G8 or ccy in found:
+            continue
+        title = str(ev.get("title") or "").lower()
+        if not any(k in title for k in keywords):
+            continue
+        ts_raw = str(ev.get("timestampUtc") or ev.get("date") or "").strip()
+        if not ts_raw:
+            continue
+        try:
+            ev_dt = dt.datetime.fromisoformat(ts_raw.replace("Z", "+00:00"))
+            if ev_dt.tzinfo is None:
+                ev_dt = ev_dt.replace(tzinfo=dt.timezone.utc)
+            if ev_dt >= now - dt.timedelta(hours=12):
+                found[ccy] = ev_dt.strftime("%b %d")
+        except Exception:
+            continue
+    print(f"[OK] Next central bank meetings from calendar: {found}")
     return found
 
 
@@ -443,7 +555,7 @@ def maybe_refresh_ai_profiles_with_gemini(
     cross_asset: dict[str, Any],
     cb_items: list[dict[str, str]],
 ) -> None:
-    """Update all narrative/qualitative profile fields in one JSON call per currency."""
+    """Update all narrative/qualitative profile fields (incl. voteSplit & REER) in one JSON call per currency."""
     api_key = os.getenv("GEMINI_API_KEY", "").strip()
     model = os.getenv("GEMINI_MODEL", "gemini-helium").strip() or "gemini-helium"
     if not api_key:
@@ -466,6 +578,7 @@ def maybe_refresh_ai_profiles_with_gemini(
             "RULE: Never invent unverified policy rates. Use the provided metrics.\n"
             "Return strict JSON with keys:\n"
             '{"theRead":"...","whatChanged":"...","rateTriggerGuidance":"...","committeeDynamics":"...",'
+            '"voteSplit":"...","reerValuation":"OVERVALUED|FAIR VALUE|UNDERVALUED","reerDeviationPct":0.0,'
             '"views":{"inflation":"...","growth":"...","labour":"...","risk":"..."},'
             '"thesisHeadline":"...","thesisSummary":"...",'
             '"mostImportantDrivers":["...","...","..."],'
@@ -480,11 +593,16 @@ def maybe_refresh_ai_profiles_with_gemini(
 
         for key in (
             "theRead", "whatChanged", "rateTriggerGuidance", "committeeDynamics",
-            "thesisHeadline", "thesisSummary", "flipRisk",
+            "voteSplit", "thesisHeadline", "thesisSummary", "flipRisk",
         ):
             val = result.get(key)
             if isinstance(val, str) and val.strip():
                 prof[key] = val.strip()
+
+        if result.get("reerValuation") in ("OVERVALUED", "FAIR VALUE", "UNDERVALUED"):
+            prof["reerValuation"] = result["reerValuation"]
+        if isinstance(result.get("reerDeviationPct"), (int, float)):
+            prof["reerDeviationPct"] = round(float(result["reerDeviationPct"]), 2)
 
         for list_key in ("mostImportantDrivers", "reasons", "bearishReasons"):
             arr = result.get(list_key)
@@ -513,9 +631,11 @@ def recalculate_dynamic_g8_profiles(
     live_policies: dict[str, float],
     live_cot: dict[str, dict[str, Any]],
     live_macro: dict[str, dict[str, float]],
+    live_correlations: dict[str, dict[str, float]],
+    next_meetings: dict[str, str],
     cross_asset: dict[str, Any],
 ) -> dict[str, dict[str, Any]]:
-    """Merge live FRED macro, policy, and CFTC COT into G8 profiles and recompute scores dynamically."""
+    """Merge live FRED macro, policy, CFTC COT, correlations & next meetings into G8 profiles and recompute scores."""
     profiles: dict[str, dict[str, Any]] = {}
     is_risk_off = cross_asset.get("regime") == "RISK-OFF"
 
@@ -541,6 +661,10 @@ def recalculate_dynamic_g8_profiles(
 
         if ccy in live_cot:
             prof["cot"] = {**(prof.get("cot") or {}), **live_cot[ccy]}
+        if ccy in live_correlations:
+            prof["correlations"] = {**(prof.get("correlations") or {}), **live_correlations[ccy]}
+        if ccy in next_meetings:
+            prof["nextMeeting"] = next_meetings[ccy]
 
         score = 50.0
         score += max(-18.0, min(18.0, float(prof["real10y"]) * 10.0))
@@ -584,10 +708,20 @@ def main() -> None:
     live_macro = fetch_fred_g8_macro()
     fx_rates = fetch_fx_rates() or existing.get("fxRates") or {}
     live_policies = fetch_live_policy_rates(calendar_events)
+    next_meetings = fetch_next_meetings(calendar_events)
     live_cot = fetch_cftc_legacy_cot()
+    live_correlations = fetch_live_correlations()
     cb_items = fetch_central_bank_rss_updates()
 
-    profiles = recalculate_dynamic_g8_profiles(prev_profiles, live_policies, live_cot, live_macro, cross_asset)
+    profiles = recalculate_dynamic_g8_profiles(
+        prev_profiles,
+        live_policies,
+        live_cot,
+        live_macro,
+        live_correlations,
+        next_meetings,
+        cross_asset,
+    )
     maybe_refresh_ai_profiles_with_gemini(profiles, cross_asset, cb_items)
 
     feed = {
