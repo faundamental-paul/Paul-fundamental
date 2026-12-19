@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T09:43:54.607621+00:00",
+  "updatedAt": "2026-12-19T09:59:17.469283+00:00",
   "fxRates": {
     "EUR/USD": {
       "spot": 1.0704,
@@ -16528,7 +16528,7 @@
   "profiles": {
     "USD": {
       "bank": "Federal Reserve (FOMC)",
-      "score": 61,
+      "score": 62,
       "bias": "BULLISH",
       "stance": "Hawkish Hold",
       "policy": 5.75,
@@ -16547,7 +16547,7 @@
         "p05_cbRateDecisionMomentum": 50,
         "p06_nominal10yYield": 81,
         "p07_real10yYield": 85,
-        "p08_shortEnd2yProxy": 85,
+        "p08_shortEnd2yProxy": 95,
         "p09_yieldCurve10y2y": 33,
         "p10_carryAttractiveness": 98,
         "p11_headlineCpiLevel": 57,
