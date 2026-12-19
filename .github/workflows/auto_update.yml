@@ -11,6 +11,7 @@ permissions:
 jobs:
   update-feed:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -24,12 +25,18 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          SKIP_AI: ${{ vars.SKIP_AI }}
           EODHD_API_KEY: ${{ secrets.EODHD_API_KEY }}
         run: python updater.py
 
       - name: Commit and push updated feed.json
         run: |
-          git config --global user.name "AetherG8-Bot"
-          git config --global user.email "bot@aetherg8.local"
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
           git add feed.json
-          git diff --quiet && git diff --staged --quiet || (git commit -m "chore: auto-update live macro feed" && git push)
+          if git diff --staged --quiet; then
+            echo "No changes to feed.json"
+          else
+            git commit -m "chore: auto-update live G8 macro feed"
+            git push
+          fi
