@@ -26,6 +26,15 @@ TIER1_SOURCES = (
     "cnbc",
     "fxstreet",
     "marketwatch",
+    "investing.com",
+    "forexlive",
+    "dailyfx",
+    "actionforex",
+    "barron's",
+    "barrons",
+    "economist",
+    "nikkei",
+    "zerohedge",
 )
 
 DEFAULT_PROFILES: dict[str, dict[str, Any]] = {
@@ -525,65 +534,63 @@ def fetch_cftc_legacy_cot() -> dict[str, dict[str, Any]]:
     name_to_ccy = {
         "USD INDEX": "USD", "EURO FX": "EUR", "BRITISH POUND": "GBP", "JAPANESE YEN": "JPY",
         "SWISS FRANC": "CHF", "AUSTRALIAN DOLLAR": "AUD", "NZ DOLLAR": "NZD", "CANADIAN DOLLAR": "CAD",
-    }
-    out: dict[str, dict[str, Any]] = {}
-    try:
-        rows = json.loads(_http_get_text(url, timeout=10))
-        for row in rows:
-            commodity = str(row.get("contract_market_name") or row.get("commodity_name") or "").upper()
-            matched_ccy = next((ccy for key, ccy in name_to_ccy.items() if key in commodity), None)
-            if not matched_ccy or matched_ccy in out:
-                continue
-            long_nc = int(float(row.get("noncomm_positions_long_all") or 0))
-            short_nc = int(float(row.get("noncomm_positions_short_all") or 0))
-            if long_nc == 0 and short_nc == 0:
-                continue
-            net_nc = long_nc - short_nc
-            out[matched_ccy] = {
-                "reportDate": row.get("report_date_as_yyyy_mm_dd"),
-                "longContracts": long_nc,
-                "shortContracts": short_nc,
-                "netContracts": net_nc,
-                "signal": "NET LONG" if net_nc > 0 else "NET SHORT" if net_nc < 0 else "NEUTRAL",
-            }
-        print(f"[OK] Live CFTC Legacy COT positioning synced: {len(out)}/8 G8 currencies.")
-    except Exception as exc:
-        print(f"[WARN] CFTC COT sync failed: {exc}")
-    return out
+def _classify_news_category(title: str) -> str:
+    """Classify a headline into one of the 9 exact dashboard news categories."""
+    t = title.lower()
+    if any(k in t for k in ("tariff", "trade war", "sanction", "export control", "import duty", "customs", "wto", "protectionism")):
+        return "TRADE / TARIFFS"
+    if any(k in t for k in ("war", "missile", "attack", "conflict", "middle east", "iran", "israel", "ukraine", "russia", "taiwan", "china sea", "geopolit", "shipping", "red sea", "nato")):
+        return "GEOPOLITICS"
+    if any(k in t for k in ("oil", "wti", "brent", "crude", "opec", "gold", "silver", "copper", "iron ore", "gas", "lng", "commodity", "commodities", "dairy")):
+        return "COMMODITIES"
+    if any(k in t for k in ("budget", "deficit", "debt ceiling", "fiscal", "spending", "tax cut", "treasury borrowing", "shutdown", "bond supply", "issuance")):
+        return "FISCAL / DEBT"
+    if any(k in t for k in ("yield", "bond", "treasury", "bund", "gilt", "jgb", "spread", "auction", "curve", "inversion", "term premium")):
+        return "BONDS / YIELDS"
+    if any(k in t for k in ("cpi", "pce", "ppi", "inflation", "hicp", "price", "deflation", "disinflation", "core")):
+        return "INFLATION"
+    if any(k in t for k in ("payroll", "nfp", "unemployment", "job", "employment", "wage", "earnings", "jolts", "labor", "labour", "claimant", "adp")):
+        return "LABOR"
+    if any(k in t for k in ("gdp", "pmi", "ism", "retail sales", "growth", "recession", "manufacturing", "services", "industrial production", "consumer confidence", "ifo", "zew", "tankan")):
+        return "GROWTH"
+    return "CENTRAL BANKS"
 
 
 def fetch_central_bank_rss_updates() -> list[dict[str, Any]]:
-    """Fetch fresh English Tier-1 G8 FX macro news from Google News RSS across all G8 currencies."""
+    """Fetch fresh English Tier-1 G8 FX macro news across ALL 9 categories and major institutional wires."""
     queries = [
-        ("USD", "CENTRAL BANKS", "Federal Reserve FOMC Jerome Powell interest rates US Treasury CPI NFP when:5d"),
-        ("EUR", "CENTRAL BANKS", "ECB Christine Lagarde Eurozone inflation Bund yields EUR/USD when:5d"),
-        ("GBP", "CENTRAL BANKS", "Bank of England Andrew Bailey UK CPI gilts GBP/USD when:5d"),
-        ("JPY", "CENTRAL BANKS", "Bank of Japan Kazuo Ueda JGB yen USD/JPY intervention when:5d"),
-        ("CHF", "CENTRAL BANKS", "Swiss National Bank SNB Swiss franc CHF inflation EUR/CHF when:5d"),
-        ("AUD", "CENTRAL BANKS", "Reserve Bank of Australia RBA AUD/USD Australian CPI when:5d"),
-        ("NZD", "CENTRAL BANKS", "Reserve Bank of New Zealand RBNZ OCR NZD/USD when:5d"),
-        ("CAD", "CENTRAL BANKS", "Bank of Canada BoC Canadian dollar CPI WTI oil CAD when:5d"),
+        ("USD", "(Federal Reserve OR FOMC OR Powell OR US CPI OR NFP OR US Treasury OR dollar OR tariffs) when:3d"),
+        ("EUR", "(ECB OR Lagarde OR Eurozone OR Bund OR EUR/USD OR HICP OR German economy) when:3d"),
+        ("GBP", "(Bank of England OR BoE OR Bailey OR UK CPI OR gilt OR GBP/USD OR UK GDP) when:3d"),
+        ("JPY", "(Bank of Japan OR BoJ OR Ueda OR JGB OR yen OR USD/JPY OR Tokyo CPI) when:3d"),
+        ("CHF", "(Swiss National Bank OR SNB OR Swiss franc OR CHF OR EUR/CHF) when:3d"),
+        ("AUD", "(Reserve Bank of Australia OR RBA OR AUD/USD OR Australian CPI OR iron ore) when:3d"),
+        ("NZD", "(Reserve Bank of New Zealand OR RBNZ OR OCR OR NZD/USD OR dairy) when:3d"),
+        ("CAD", "(Bank of Canada OR BoC OR Canadian dollar OR CAD OR WTI oil OR crude) when:3d"),
     ]
     items: list[dict[str, Any]] = []
     seen_titles: set[str] = set()
     now = dt.datetime.now(dt.timezone.utc)
 
-    for ccy, cat, q in queries:
+    for ccy, q in queries:
         url = (
             f"https://news.google.com/rss/search?q={urllib.parse.quote(q)}"
             "&hl=en-US&gl=US&ceid=US:en"
         )
         try:
-            xml_text = _http_get_text(url, timeout=8)
+            xml_text = _http_get_text(url, timeout=10)
             root = ET.fromstring(xml_text)
-            for item in root.findall(".//item")[:25]:
+            for item in root.findall(".//item")[:40]:
                 raw_title = (item.findtext("title") or "").strip()
                 link = (item.findtext("link") or "").strip()
                 pub_raw = (item.findtext("pubDate") or "").strip()
                 source_el = item.find("source")
                 source = (source_el.text or "").strip() if source_el is not None else ""
-                if " - " in raw_title and not source:
-                    raw_title, source = raw_title.rsplit(" - ", 1)
+                if " - " in raw_title:
+                    title_part, trailing = raw_title.rsplit(" - ", 1)
+                    if not source or trailing.lower() == source.lower():
+                        raw_title = title_part.strip()
+                        source = source or trailing.strip()
                 low_src = source.lower()
                 if not any(t1 in low_src for t1 in TIER1_SOURCES):
                     continue
@@ -598,15 +605,16 @@ def fetch_central_bank_rss_updates() -> list[dict[str, Any]]:
                         pdt = parsedate_to_datetime(pub_raw)
                         if pdt.tzinfo is None:
                             pdt = pdt.replace(tzinfo=dt.timezone.utc)
-                        if (now - pdt).total_seconds() > 5 * 86400:
+                        if (now - pdt).total_seconds() > 3 * 86400:
                             continue
                         pub_iso = pdt.isoformat()
                     except Exception:
                         pass
 
+                cat = _classify_news_category(raw_title)
                 low_t = raw_title.lower()
-                direction = "BULLISH" if any(w in low_t for w in ("hawkish", "hike", "surge", "jump", "beat", "strong", "gain", "rise", "rally", "sticky")) else "BEARISH"
-                impact = "HIGH" if any(w in low_t for w in ("fed", "fomc", "ecb", "boe", "boj", "snb", "rba", "rbnz", "boc", "cpi", "inflation", "nfp", "payroll", "rate", "cut", "hike")) else "MEDIUM"
+                direction = "BULLISH" if any(w in low_t for w in ("hawkish", "hike", "surge", "jump", "beat", "strong", "gain", "rise", "rally", "sticky", "rebound", "climb")) else "BEARISH"
+                impact = "HIGH" if any(w in low_t for w in ("fed", "fomc", "ecb", "boe", "boj", "snb", "rba", "rbnz", "boc", "cpi", "inflation", "nfp", "payroll", "rate", "cut", "hike", "tariff", "war", "gdp", "yield", "oil")) else "MEDIUM"
                 items.append({
                     "title": raw_title,
                     "source": source or "Tier-1 Wire",
@@ -617,18 +625,24 @@ def fetch_central_bank_rss_updates() -> list[dict[str, Any]]:
                     "dir": direction,
                     "impact": impact,
                     "currencyImpacts": [{"code": ccy, "dir": direction}],
-                    "summaryEn": f"{raw_title} ({source}). Market impact focuses on {ccy} rate expectations and sovereign yield spreads.",
+                    "summaryEn": (
+                        f"{raw_title} — reported by {source or 'Tier-1 Wire'}. "
+                        f"Categorized under {cat} with {impact.lower()} market sensitivity for {ccy}. "
+                        f"Institutional desks monitor this development for shifts in central bank rate-path pricing, "
+                        f"front-end sovereign yield differentials, and cross-asset volatility transmission."
+                    ),
                     "keyTakeaways": [
-                        f"{raw_title} ({source}).",
-                        f"Directly impacts near-term {ccy} central bank policy pricing and sovereign bond yields.",
-                        f"FX Bias: {ccy} ({direction}) based on Tier-1 institutional coverage.",
+                        f"Headline driver ({cat}): {raw_title} ({source or 'Tier-1 Wire'}).",
+                        f"Policy & yield curve angle: Reprices near-term {ccy} monetary policy expectations and sovereign spread dynamics relative to G8 peers.",
+                        f"Cross-asset & flow watch: Assesses spillover into FX implied volatility, risk sentiment (VIX / HY spreads), and institutional CFTC positioning.",
+                        f"Tactical desk implication: Monitor upcoming tier-1 {ccy} data releases and central bank commentary for confirmation of directional follow-through.",
                     ],
                 })
         except Exception as exc:
             print(f"[WARN] Tier-1 news RSS failed for {ccy}: {exc}")
 
     items.sort(key=lambda x: x.get("publishedAt") or "", reverse=True)
-    print(f"[OK] Tier-1 G8 news wire synced: {len(items)} fresh articles.")
+    print(f"[OK] Tier-1 G8 news wire synced: {len(items)} fresh articles across all 9 categories.")
     return items
 
 
@@ -744,7 +758,7 @@ def _call_gemini_compact(prompt: str, api_key: str, model: str, timeout: int = 4
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {
             "temperature": 0.25,
-            "maxOutputTokens": 6144,
+            "maxOutputTokens": 8192,
             "responseMimeType": "application/json",
         },
     }).encode("utf-8")
@@ -812,19 +826,34 @@ def _refresh_single_ccy_ai(
 
     # Call 1: Deep Institutional Thesis, Policy Statement & 4-Pillar Views
     prompt_narrative = (
-        "Senior Institutional FX Macro Strategist. Write a deeply analytical, exhaustive institutional dossier (aim for ~1800 words total).\n"
+        "Senior Institutional FX Macro Strategist. Write a deeply analytical, exhaustive institutional dossier (aim for ~2400 words total).\n"
         f"{base_ctx}\n"
         "Return STRICT valid JSON with keys:\n"
         "- 'thesisHeadline': 1 sharp institutional sentence\n"
-        "- 'thesisSummary': 5 detailed paragraphs separated by \\n\\n (~900 words total, deep macro & yield-curve reasoning)\n"
-        "- 'theRead': 3 detailed paragraphs separated by \\n\\n (~450 words total, central bank statement deconstruction)\n"
-        "- 'whatChanged': 5-6 sentences\n"
-        "- 'rateTriggerGuidance': 5-6 sentences with exact quantitative HIKE / HOLD / CUT triggers\n"
-        "- 'committeeDynamics': 4-5 sentences\n"
+        "- 'thesisSummary': 6 detailed paragraphs separated by \\n\\n (~1200 words total, deep macro, policy & yield-curve reasoning)\n"
+        "- 'theRead': 4 detailed paragraphs separated by \\n\\n (~600 words total, central bank statement deconstruction)\n"
+        "- 'whatChanged': 6-8 sentences\n"
+        "- 'rateTriggerGuidance': 6-8 sentences with exact quantitative HIKE / HOLD / CUT triggers\n"
+        "- 'committeeDynamics': 5-6 sentences\n"
         "- 'voteSplit': short string (e.g. '11-1 Hold')\n"
         "- 'reerValuation': 'OVERVALUED' | 'FAIR VALUE' | 'UNDERVALUED'\n"
         "- 'reerDeviationPct': number\n"
-        "- 'views': {'inflation','growth','labour','risk'} (each 5-6 rich institutional sentences)"
+        "- 'views': {'inflation','growth','labour','risk'} (each 7-8 rich institutional sentences, covering risk-on/risk-off regime transmission in depth)"
+    )
+
+    # Call 2: Drivers, Bull/Bear Cases, Conviction, Hawk-Dove & Readability Brief
+    prompt_tactical = (
+        "Senior Institutional FX Macro Strategist. Write tactical trade & communication analysis (aim for ~1800 words total).\n"
+        f"{base_ctx}\n"
+        "Return STRICT valid JSON with keys:\n"
+        "- 'mostImportantDrivers': array of 8 detailed bullet strings\n"
+        "- 'reasons': array of 8 detailed BULLISH bullet strings (each 3-4 sentences)\n"
+        "- 'bearishReasons': array of 8 detailed BEARISH bullet strings (each 3-4 sentences)\n"
+        "- 'convictionNote': {'level':'High|Moderate|Low','persistencePct':70,'horizon':'...','sizingNote':'5-6 sentences','refuteTrigger':'4-5 sentences'}\n"
+        "- 'flipRisk': 5-6 sentences\n"
+        "- 'hawkDoveScore': number (-10 to +10)\n"
+        "- 'hawkDoveRationale': 8-9 detailed sentences\n"
+        "- 'readabilityBrief': {'whatCentralBankIsDoing','whyItMovesCurrency','howDesksTradeIt'} (each 5-6 detailed sentences)"
     )
 
     # Call 2: Drivers, Bull/Bear Cases, Conviction, Hawk-Dove & Readability Brief
