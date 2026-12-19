@@ -861,6 +861,28 @@ def fetch_economic_calendar_90d(existing_cal: dict[str, Any] | None = None) -> d
             if ev["actual"]:
                 if row["actual"] and row["actual"] != ev["actual"]:
                     row["previous"] = row["actual"]
+                    row["history"].insert(0, {
+                        "date": ev["date"][:10] if ev["date"] else "",
+                        "actual": ev["actual"],
+                        "forecast": ev["forecast"],
+                        "previous": row["previous"],
+                    })
+                    row["history"] = row["history"][:10]
+                elif not row["history"]:
+                    row["history"].append({
+                        "date": ev["date"][:10] if ev["date"] else "",
+                        "actual": ev["actual"],
+                        "forecast": ev["forecast"],
+                        "previous": ev["previous"],
+                    })
+                row["actual"] = ev["actual"]
+            if ev["forecast"]:
+                row["forecast"] = ev["forecast"]
+            if ev["previous"] and not row["previous"]:
+                row["previous"] = ev["previous"]
+            if ev["date"]:
+                row["lastReleaseDate"] = ev["date"][:10]
+
         # Keep rows that have live/historical data, then strictly sort:
         # 1) HIGH -> MEDIUM -> LOW
         # 2) Confidence / Sentiment ALWAYS last in each category
