@@ -62,6 +62,63 @@ def parse_date_safe(date_str):
     """Parses ISO or short weekday dates into UTC datetime for comparison."""
     if not date_str:
         return None
+    s = str(date_str).strip()
+    try:
+        dt = datetime.fromisoformat(s.replace("Z", "+00:00"))
+        return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+    except Exception:
+        pass
+    for fmt in ("%a, %d %b %Y %H:%M:%S %z", "%a, %d %b %Y %H:%M:%S GMT", "%m-%d-%Y", "%Y-%m-%d"):
+        try:
+            dt = datetime.strptime(s, fmt)
+            return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+        except Exception:
+            continue
+    return None
+
+
+def _http_get_text(url, timeout=8, headers=None):
+    """Lightweight HTTP GET helper returning decoded UTF-8 text."""
+    req_headers = {
+        "User-Agent": "Mozilla/5.0 (compatible; AetherG8-Bot/1.0)",
+        "Accept": "*/*",
+    }
+    if headers:
+        req_headers.update(headers)
+    req = urllib.request.Request(url, headers=req_headers)
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return resp.read().decode("utf-8", errors="ignore")
+
+
+def fetch_fx_rates():
+    """Fetches live spot & 1W % change for all 28 G8 pairs from Frankfurter (ECB)."""
+    out = {}
+    try:
+        latest_url = "https://api.frankfurter.app/latest?from=USD&to=EUR,GBP,JPY,CHF,AUD,NZD,CAD"
+        latest_data = json.loads(_http_get_text(latest_url, timeout=8))
+        rates_now = {"USD": 1.0, **{k: float(v) for k, v in (latest_data.get("rates") or {}).items()}}
+
+        week_ago = (datetime.now(timezone.utc) - timedelta(days=7)).strftime("%Y-%m-%d")
+        hist_url = f"https://api.frankfurter.app/{week_ago}?from=USD&to=EUR,GBP,JPY,CHF,AUD,NZD,CAD"
+        hist_data = json.loads(_http_get_text(hist_url, timeout=8))
+        rates_prev = {"USD": 1.0, **{k: float(v) for k, v in (hist_data.get("rates") or {}).items()}}
+
+        for b, q in STANDARD_G8_PAIRS:
+            if b in rates_now and q in rates_now and rates_now[b]:
+                spot = rates_now[q] / rates_now[b]
+                chg_1w = 0.0
+                if b in rates_prev and q in rates_prev and rates_prev[b]:
+                    prev_spot = rates_prev[q] / rates_prev[b]
+                    if prev_spot:
+                        chg_1w = round(((spot - prev_spot) / prev_spot) * 100.0, 2)
+                dec = 2 if q == "JPY" else 4
+                out[f"{b}/{q}"] = {"spot": round(spot, dec), "chg1wPct": chg_1w}
+        print(f"[OK] ECB / Frankfurter FX rates synced (with 1W %): {len(out)} G8 pairs.")
+    except Exception as e:
+        print(f"[WARN] FX rates fetch failed: {e}")
+    return out
+
+
 def fetch_live_policy_rates(economic_calendar=None):
     """Fetches official central bank policy rates from TradingView calendar first, then FRED."""
     out = {}
@@ -174,35 +231,6 @@ def fetch_fred_prev_pct(series_id):
     except Exception as e:
         print(f"[WARN] FRED pct {series_id} failed: {e}")
     return None
-
-
-def fetch_live_policy_rates():
-    """Fetches official central bank policy rates from FRED (no calendar regex errors)."""
-    fred_policy_map = {
-        "USD": "DFF",        # Federal Funds Effective Rate (daily, official)
-        "EUR": "ECBDFR",     # ECB Deposit Facility Rate
-        "GBP": "IUDSOIA",    # UK SONIA (tracks BoE Bank Rate closely)
-        "JPY": "IRSTCI01JPM156N",
-        "CHF": "IRSTCI01CHM156N",
-        "AUD": "IRSTCI01AUM156N",
-        "NZD": "IRSTCI01NZM156N",
-        "CAD": "IRSTCI01CAM156N",
-    }
-    out = {}
-
-    def _fetch_one(item):
-        ccy, sid = item
-        val, _ = fetch_fred_latest(sid)
-        if val is not None and -1.0 <= val <= 15.0:
-            return ccy, round(val, 2)
-        return ccy, None
-
-    with ThreadPoolExecutor(max_workers=8) as ex:
-        for ccy, val in ex.map(_fetch_one, fred_policy_map.items()):
-            if val is not None:
-                out[ccy] = val
-    print(f"[OK] Official policy rates synced from FRED: {out}")
-    return out
 
 
 def fetch_cross_asset_regime(existing_ca=None):
