@@ -62,70 +62,70 @@ def parse_date_safe(date_str):
     """Parses ISO or short weekday dates into UTC datetime for comparison."""
     if not date_str:
         return None
-    s = str(date_str).strip()
-    try:
-        if "T" in s:
-            return datetime.fromisoformat(s.replace("Z", "+00:00")).astimezone(timezone.utc)
-        if re.match(r"^\d{4}-\d{2}-\d{2}$", s):
-            return datetime.strptime(s, "%Y-%m-%d").replace(tzinfo=timezone.utc)
-    except Exception:
-        pass
-    m = re.search(r"([A-Za-z]{3})\s+(\d{1,2})", s)
-    if m:
-        now = datetime.now(timezone.utc)
-        for yr in (now.year, now.year - 1):
-            try:
-                dt = datetime.strptime(f"{m.group(1)} {m.group(2)} {yr}", "%b %d %Y").replace(tzinfo=timezone.utc)
-                if dt <= now + timedelta(days=30):
-                    return dt
-            except Exception:
-                continue
-    return None
-
-
-def _http_get_text(url, timeout=10, headers=None):
-    hdrs = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36"}
-    if headers:
-        hdrs.update(headers)
-    req = urllib.request.Request(url, headers=hdrs)
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return resp.read().decode("utf-8", errors="ignore")
-
-
-def fetch_fx_rates():
-    """Fetches live G8 spot FX rates & 1W % change from Frankfurter (ECB)."""
+def fetch_live_policy_rates(economic_calendar=None):
+    """Fetches official central bank policy rates from TradingView calendar first, then FRED."""
     out = {}
-    try:
-        latest_url = "https://api.frankfurter.app/latest?from=USD&to=EUR,GBP,JPY,CHF,AUD,NZD,CAD"
-        data = json.loads(_http_get_text(latest_url, timeout=8))
-        rates = data.get("rates", {})
-        rates["USD"] = 1.0
+    # 1. Fast & reliable source: TradingView Economic Calendar (never times out on GitHub Actions)
+    if isinstance(economic_calendar, dict):
+        scorecards = economic_calendar.get("scorecards") or {}
+        events = economic_calendar.get("events") or []
+        rate_keywords = {
+            "USD": ("fed interest rate decision", "federal funds rate", "fomc"),
+            "EUR": ("ecb interest rate decision", "deposit facility rate"),
+            "GBP": ("boe interest rate decision", "bank rate"),
+            "JPY": ("boj interest rate decision", "overnight call rate"),
+            "CHF": ("snb interest rate decision", "snb policy rate"),
+            "AUD": ("rba interest rate decision", "cash rate"),
+            "NZD": ("rbnz interest rate decision", "official cash rate"),
+            "CAD": ("boc interest rate decision", "overnight rate"),
+        }
+        for ccy in G8_CURRENCIES:
+            kws = rate_keywords.get(ccy, ())
+            # Search events sorted newest-first for an actual rate print
+            candidates = [
+                ev for ev in events
+                if (ev.get("currency") == ccy) and ev.get("actual")
+                and any(k in (ev.get("title") or "").lower() for k in kws)
+            ]
+            candidates.sort(key=lambda x: x.get("lastReleaseUtc") or "", reverse=True)
+            for ev in candidates:
+                m = re.search(r"(-?\d+(?:\.\d+)?)", str(ev.get("actual")))
+                if m:
+                    val = round(float(m.group(1)), 2)
+                    if -1.0 <= val <= 15.0:
+                        out[ccy] = val
+                        break
+            if ccy not in out:
+                # Fallback to scorecard rows
+                val = _extract_metric_from_scorecard(scorecards.get(ccy, []), kws)
+                if val is not None and -1.0 <= val <= 15.0:
+                    out[ccy] = round(val, 2)
 
-        prev_date = (datetime.now(timezone.utc) - timedelta(days=7)).strftime("%Y-%m-%d")
-        prev_rates = {}
-        try:
-            prev_url = f"https://api.frankfurter.app/{prev_date}?from=USD&to=EUR,GBP,JPY,CHF,AUD,NZD,CAD"
-            prev_data = json.loads(_http_get_text(prev_url, timeout=8))
-            prev_rates = prev_data.get("rates", {})
-            prev_rates["USD"] = 1.0
-        except Exception:
-            prev_rates = {}
+    # 2. Fill any remaining missing currencies from FRED
+    fred_policy_map = {
+        "USD": "DFF",
+        "EUR": "ECBDFR",
+        "GBP": "IUDSOIA",
+        "JPY": "IRSTCI01JPM156N",
+        "CHF": "IRSTCI01CHM156N",
+        "AUD": "IRSTCI01AUM156N",
+        "NZD": "IRSTCI01NZM156N",
+        "CAD": "IRSTCI01CAM156N",
+    }
+    missing = {c: sid for c, sid in fred_policy_map.items() if c not in out}
+    if missing:
+        def _fetch_one(item):
+            ccy, sid = item
+            val, _ = fetch_fred_latest(sid)
+            if val is not None and -1.0 <= val <= 15.0:
+                return ccy, round(val, 2)
+            return ccy, None
 
-        for b, q in STANDARD_G8_PAIRS:
-            if b in rates and q in rates and rates[b]:
-                spot = rates[q] / rates[b]
-                chg_1w = 0.0
-                if b in prev_rates and q in prev_rates and prev_rates[b]:
-                    prev_spot = prev_rates[q] / prev_rates[b]
-                    if prev_spot:
-                        chg_1w = round(((spot - prev_spot) / prev_spot) * 100.0, 2)
-                out[f"{b}/{q}"] = {
-                    "spot": round(spot, 3 if q == "JPY" else 5),
-                    "chg1wPct": chg_1w,
-                }
-        print(f"[OK] ECB / Frankfurter FX rates synced (with 1W %): {len(out)} G8 pairs.")
-    except Exception as e:
-        print(f"[WARN] FX rates fetch failed: {e}")
+        with ThreadPoolExecutor(max_workers=8) as ex:
+            for ccy, val in ex.map(_fetch_one, missing.items()):
+                if val is not None:
+                    out[ccy] = val
+    print(f"[OK] Official policy rates synced: {out}")
     return out
 
 
@@ -247,7 +247,7 @@ def fetch_cross_asset_regime(existing_ca=None):
 
 
 def fetch_cftc_cot_all_g8(existing_profiles=None):
-    """Fetches live weekly CFTC COT / TFF positioning for all G8 currencies."""
+    """Fetches live weekly CFTC Legacy Futures-Only COT positioning (6dca-aqww) for all G8 currencies."""
     out = {}
     prev_profiles = existing_profiles if isinstance(existing_profiles, dict) else {}
 
@@ -255,7 +255,7 @@ def fetch_cftc_cot_all_g8(existing_profiles=None):
         ccy, (code, name) = item
         try:
             url = (
-                "https://publicreporting.cftc.gov/resource/gpe5-46if.json"
+                "https://publicreporting.cftc.gov/resource/6dca-aqww.json"
                 f"?cftc_contract_market_code={code}&$order=report_date_as_yyyy_mm_dd%20DESC&$limit=52"
             )
             rows = json.loads(_http_get_text(url, timeout=10))
@@ -264,23 +264,23 @@ def fetch_cftc_cot_all_g8(existing_profiles=None):
             latest = rows[0]
             prev = rows[1] if len(rows) > 1 else latest
 
-            lev_l = int(float(latest.get("lev_money_positions_long_all") or 0))
-            lev_s = int(float(latest.get("lev_money_positions_short_all") or 0))
-            am_l = int(float(latest.get("asset_mgr_positions_long_all") or 0))
-            am_s = int(float(latest.get("asset_mgr_positions_short_all") or 0))
-            lev_net = lev_l - lev_s
-            am_net = am_l - am_s
-            net_now = lev_net + am_net
+            long_now = int(float(latest.get("noncomm_positions_long_all") or 0))
+            short_now = int(float(latest.get("noncomm_positions_short_all") or 0))
+            net_now = long_now - short_now
 
-            prev_lev_net = int(float(prev.get("lev_money_positions_long_all") or 0)) - int(float(prev.get("lev_money_positions_short_all") or 0))
-            prev_am_net = int(float(prev.get("asset_mgr_positions_long_all") or 0)) - int(float(prev.get("asset_mgr_positions_short_all") or 0))
-            weekly_chg = net_now - (prev_lev_net + prev_am_net)
+            prev_long = int(float(prev.get("noncomm_positions_long_all") or 0))
+            prev_short = int(float(prev.get("noncomm_positions_short_all") or 0))
+            weekly_chg = net_now - (prev_long - prev_short)
 
-            nets = []
-            for r in rows:
-                nl = int(float(r.get("lev_money_positions_long_all") or 0)) - int(float(r.get("lev_money_positions_short_all") or 0))
-                na = int(float(r.get("asset_mgr_positions_long_all") or 0)) - int(float(r.get("asset_mgr_positions_short_all") or 0))
-                nets.append(nl + na)
+            # Skip empty/zero rows if the API returned a blank record
+            if long_now == 0 and short_now == 0:
+                return ccy, None
+
+            nets = [
+                int(float(r.get("noncomm_positions_long_all") or 0))
+                - int(float(r.get("noncomm_positions_short_all") or 0))
+                for r in rows
+            ]
             min_n, max_n = min(nets), max(nets)
             pct52 = int(round(((net_now - min_n) / (max_n - min_n)) * 100)) if max_n > min_n else 50
             signal = "NET LONG" if net_now > 2500 else ("NET SHORT" if net_now < -2500 else "NEUTRAL")
@@ -293,17 +293,18 @@ def fetch_cftc_cot_all_g8(existing_profiles=None):
                 "cftcCode": code,
                 "contractName": name,
                 "netContracts": net_now,
-                "longContracts": lev_l + am_l,
-                "shortContracts": lev_s + am_s,
-                "leveragedFundsNet": lev_net,
-                "assetManagersNet": am_net,
+                "longContracts": long_now,
+                "shortContracts": short_now,
+                "leveragedFundsNet": net_now,
+                "assetManagersNet": int(float(latest.get("comm_positions_long_all") or 0)) - int(float(latest.get("comm_positions_short_all") or 0)),
                 "weeklyChange": weekly_chg,
                 "percentile52w": pct52,
                 "signal": signal,
                 "summary": (
-                    f"Live CFTC TFF report ({latest.get('report_date_as_yyyy_mm_dd', '')[:10]}): "
-                    f"combined leveraged funds & asset managers stand at {net_now:+,} net contracts "
-                    f"({pct52}th 52-week percentile), weekly change {weekly_chg:+,}."
+                    f"Live CFTC Legacy COT report ({latest.get('report_date_as_yyyy_mm_dd', '')[:10]}): "
+                    f"non-commercial speculative funds stand at {net_now:+,} net contracts "
+                    f"({long_now:,} Long / {short_now:,} Short, {pct52}th 52-week percentile), "
+                    f"weekly change {weekly_chg:+,}."
                 ),
             }
         except Exception as e:
@@ -316,7 +317,7 @@ def fetch_cftc_cot_all_g8(existing_profiles=None):
                 out[ccy] = data
             elif isinstance(prev_profiles.get(ccy), dict) and prev_profiles[ccy].get("cot"):
                 out[ccy] = prev_profiles[ccy]["cot"]
-    print(f"[OK] Live CFTC COT/TFF positioning synced: {len(out)}/8 G8 currencies.")
+    print(f"[OK] Live CFTC Legacy COT positioning synced: {len(out)}/8 G8 currencies.")
     return out
 
 
@@ -742,10 +743,10 @@ def _score_macro_pillar(rows, pillar_name, now_utc):
 
 
 def recalculate_dynamic_g8_profiles(existing_profiles, cross_asset, economic_calendar, cot_map, stories=None):
-    """Recalculates live policy (FRED), cpi, unemp, y10, real10y, BIS REER, COT and full 30-pillar G8 institutional score (1-100)."""
+    """Recalculates live policy (TradingView/FRED), cpi, unemp, y10, real10y, BIS REER, COT and full 30-pillar G8 institutional score (1-100)."""
     profiles_out = {}
     scorecards = economic_calendar.get("scorecards", {})
-    live_policy_map = fetch_live_policy_rates()
+    live_policy_map = fetch_live_policy_rates(economic_calendar)
     live_y10 = fetch_live_y10_yields()
     live_reer = fetch_live_bis_reer()
     us_y2, _ = fetch_fred_latest("DGS2")
