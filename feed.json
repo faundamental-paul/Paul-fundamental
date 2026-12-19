@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T13:22:29.600633+00:00",
+  "updatedAt": "2026-12-19T13:34:52.205663+00:00",
   "lastAiSearchAt": "2026-12-19T12:35:08Z",
   "crossAsset": {
     "regime": "RISK-OFF",
@@ -243,18 +243,18 @@
   "profiles": {
     "USD": {
       "bank": "Federal Reserve (FOMC)",
-      "score": 88,
+      "score": 83,
       "bias": "BULLISH",
       "stance": "Hawkish Hold",
       "policy": 3.75,
       "y10": 4.99,
-      "real10y": 2.09,
-      "cpi": 2.9,
+      "real10y": 1.26,
+      "cpi": 3.73,
       "unemp": 4.0,
-      "reerValuation": "FAIR VALUE",
-      "reerDeviationPct": 1.4,
-      "theRead": "USD commands a rare dual-engine bid, scoring 88/100 on a Hawkish Hold stance anchored by a 3.75% policy rate, a 4.99% 10Y nominal yield, and a compelling 2.09% real 10Y yield. With CPI stuck at 2.9% and unemployment firm at 4.0%, the FOMC has neither the inflation clearance nor the labor-market distress required to ease. Layered onto this exceptional real-carry advantage is a RISK-OFF macro tape (VIX 20.38, HY spreads 371 bps, Gold at $3677.9), fully engaging both sides of the dollar smile against cyclical and low-yielding G8 peers.",
-      "thesisSummary": "Hold core long USD exposure as a 3.75% Hawkish Hold, 4.99% 10Y yield, and 2.09% real yield combine with RISK-OFF positioning (VIX 20.38, HY 371 bps). The Fed's banking-threshold comment proposal is policy-neutral housekeeping, leaving sticky 2.9% CPI and 4.0% unemployment to dominate front- and back-end rate support.",
+      "reerValuation": "OVERVALUED",
+      "reerDeviationPct": 7.5,
+      "theRead": "USD commands a strong bullish bias (83/100) anchored by a Hawkish Hold at 3.75% and the right side of the dollar smile. With CPI sticky at 3.73% and unemployment steady at 4.0%, the Fed has no urgency to ease, while 4.99% 10Y nominal yields (1.26% real) and a RISK-OFF cross-asset backdrop (VIX 20.38, HY 371 bps, Gold $3677.9) reinforce both carry and safe-haven demand. The banking-threshold headline is routine regulatory maintenance and does not alter the monetary stance.",
+      "thesisSummary": "At 83/100, USD remains a core long backed by a 3.75% Hawkish Hold, 1.26% real 10Y yields, and resilient 4.0% unemployment against sticky 3.73% inflation. Risk-off cross-asset conditions (VIX 20.38, HY 371 bps) add defensive liquidity demand while the Fed's regulatory threshold update remains strictly non-monetary noise.",
       "conviction": "High Conviction",
       "scoreBreakdown": {
         "centralBankPolicy": 90,
@@ -330,51 +330,51 @@
           "marketRationale": "The OIS market expects the Fed to reach a plateau by September as global growth begins to feel the weight of a 6%+ USD policy rate. Safe-haven flows remain dominant as high rates persist."
         }
       ],
-      "whatChanged": "The latest Federal Reserve Board headline—inviting public comment on updating more than 20 fixed-dollar thresholds across banking regulations to reflect economic changes—is administrative calibration rather than a monetary policy shift. While it does not alter the 3.75% policy stance or near-term rate pricing, it subtly acknowledges cumulative nominal growth and inflation drift in the underlying economy, reinforcing the backdrop of sticky 2.9% CPI and elevated nominal yields near 4.99%.",
-      "rateTriggerGuidance": "With policy pinned at 3.75% and real yields already restrictive at 2.09%, the FOMC bar to shift off a Hawkish Hold is asymmetric. A credible dovish pivot requires consecutive CPI prints breaking decisively below 2.9% toward target alongside a material deterioration in the 4.0% unemployment rate or sharper credit stress well beyond 371 bps HY spreads. Conversely, a re-acceleration of CPI above 2.9% while unemployment holds near 4.0% keeps tightening tail-risk alive and supports the 10Y pushing through 5.00%.",
-      "committeeDynamics": "Consensus centers on patience and optionality at 3.75%. Hawks lean on sticky 2.9% CPI, tight 4.0% unemployment, and the still-resilient nominal backdrop to argue against premature easing. Moderates monitor the 124 bps gap between the 3.75% policy rate and the 4.99% 10Y yield as evidence that higher term premiums and risk-off financial conditions (VIX 20.38, HY 371 bps) are doing incremental tightening work. Regulatory threshold modernization remains siloed from monetary policy voting, keeping internal focus squarely on macro persistence.",
+      "whatChanged": "The Federal Reserve Board invited public comment on updating more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy. That administrative proposal carries no monetary-policy easing signal, leaving the 3.75% policy rate and hawkish-hold posture intact while markets focus on elevated 10Y yields (4.99%), sticky CPI (3.73%), and risk-off stress.",
+      "rateTriggerGuidance": "With the ex-post real policy rate near flat (3.75% policy vs 3.73% CPI), the FOMC needs a convincing deceleration in CPI below 3.73% or a decisive climb in unemployment above 4.0% before pivoting toward cuts. Conversely, renewed upside in CPI or persistent inflation premia keeping 10Y yields elevated near 4.99% reinforces a higher-for-longer hold or tighter financial-conditions repricing.",
+      "committeeDynamics": "Committee leverage remains with the inflation-focused majority given sticky 3.73% CPI and resilient 4.0% unemployment. Doves lack labor-market deterioration to compel near-term accommodation, keeping internal bias aligned with patience and credibility defense rather than preemptive easing.",
       "hawkDove": {
-        "score": 7.6,
+        "score": 6.8,
         "label": "LEANING HAWKISH",
-        "rationale": "Scored +7.6 on a -10.0 (maximum dovish) to +10.0 (maximum hawkish) scale, reflecting the 88/100 bullish Hawkish Hold posture. Sticky 2.9% CPI, tight 4.0% unemployment, a firm 3.75% policy rate, and elevated real yields (2.09%) keep the FOMC firmly skewed against near-term easing. The banking-regulation threshold proposal is treated as neutral technical housekeeping rather than dovish balance-sheet relief.",
+        "rationale": "Rated +6.8 on a -10 (dovish) to +10 (hawkish) scale. Although the 3.75% policy rate sits only 2 bps above 3.73% CPI, resilient 4.0% unemployment and 4.99% 10Y yields justify a firm Hawkish Hold stance aligned with the 83/100 score; updating fixed-dollar banking thresholds is administrative rather than dovish.",
         "latestSpeeches": [
           "Agencies issue final rules to modernize the regulatory capital framework and maintain the strength of the banking system",
           "Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy"
         ]
       },
       "readabilityBrief": {
-        "whatCentralBankIsDoing": "The Fed is holding its policy rate firmly at 3.75% in a Hawkish Hold, refusing to cut while inflation remains elevated at 2.9% and unemployment stays low at 4.0%. Separately, it opened public comment on updating over 20 fixed-dollar banking regulation thresholds to reflect economic changes—routine rulebook upkeep that does not change interest-rate policy.",
-        "whyItMovesCurrency": "Global capital flows toward high, inflation-adjusted returns and safety during market stress. Right now the USD offers both: a 2.09% real 10-year yield (with nominal 10Y at 4.99%) plus safe-haven status during a RISK-OFF environment marked by VIX at 20.38 and HY spreads at 371 bps.",
-        "howDesksTradeIt": "Institutional FX desks express this bullish 88/100 USD bias by buying dollar dips against growth-sensitive and lower-yielding G8 currencies, collecting carry while retaining downside equity-hedge optionality. Desks closely monitor the 4.99% 10Y level and Gold at $3677.9 for signs that rising yields are shifting from healthy USD support to disorderly macro stress."
+        "whatCentralBankIsDoing": "The Fed is holding its policy rate at 3.75% with a hawkish posture while CPI stays sticky at 3.73% and unemployment remains low at 4.0%. Separately, it opened comments on routine updates to over 20 fixed-dollar banking rule thresholds to reflect economic changes—this is housekeeping, not a rate pivot.",
+        "whyItMovesCurrency": "High long-term yields (4.99% 10Y, 1.26% real) reward investors for holding USD, and the Fed has little reason to cut rates while inflation is elevated and jobs hold up. On top of that, nervous markets (VIX 20.38, HY 371 bps) boost safe-haven demand for dollars.",
+        "howDesksTradeIt": "FX desks stay bullish USD, buying dips selectively against risk-sensitive G8 currencies while tracking US yields and credit spreads. Primary risk management focuses on avoiding crowded longs if Gold ($3677.9) signals broader dollar skepticism or if jobless/inflation prints break softer."
       },
       "views": {
-        "inflation": "Stubborn and uncomfortably elevated at 2.9%, giving the FOMC no justification to validate aggressive easing bets while reinforcing a 2.09% real yield anchor.",
-        "growth": "Resilient enough to sustain a 4.99% 10Y yield and 4.0% unemployment, though elevated VIX (20.38) and 371 bps HY spreads signal rising late-cycle sensitivity to tight real rates.",
-        "labour": "Balanced-to-tight at 4.0% unemployment; absence of meaningful slack removes urgency for defensive rate cuts from the 3.75% policy setting.",
-        "risk": "Firmly RISK-OFF with VIX above 20 at 20.38, HY spreads at 371 bps, and Gold surging to $3677.9—driving defensive capital toward USD liquidity even as elevated gold prices flag sovereign and geopolitical hedging demand."
+        "inflation": "Elevated and sticky at 3.73% CPI, effectively matching the 3.75% policy rate and underscoring why easing expectations face strong resistance.",
+        "growth": "Resilient enough to tolerate 4.99% 10Y nominal yields and 1.26% real 10Y yields, though elevated term premia and wider HY spreads (371 bps) tighten conditions at the margin.",
+        "labour": "Healthy and steady at 4.0% unemployment, preserving full FOMC optionality to stay on hold without acute dual-mandate pressure.",
+        "risk": "Squarely RISK-OFF (VIX 20.38, HY 371 bps, Gold $3677.9), bolstering USD safe-haven liquidity demand alongside high-beta FX vulnerability."
       },
-      "thesisHeadline": "Dual-Engine USD Strength: 2.09% Real Yields Meet Risk-Off Demand",
+      "thesisHeadline": "Bullish USD on Dual Dollar-Smile Support: 4.99% Yields Meet Risk-Off Bid",
       "reasons": [
-        "Policy-to-inflation dynamics favor USD carry preservation: at 3.75% policy against 2.9% CPI and 4.0% unemployment, the Fed enjoys maximum patience compared with weaker-growth G8 peers.",
-        "Deeply positive real yields (2.09% on the 10Y) create a formidable valuation and carry floor for the dollar on shallow dips.",
-        "Risk-off cross-asset stress (VIX 20.38, HY 371 bps) reinforces defensive USD demand whenever equities or credit soften."
+        "Attractive yield and curve support: 4.99% 10Y nominal yields (124 bps above the 3.75% policy rate) and 1.26% real 10Y yields underpin structural inflows into USD assets",
+        "Dollar-smile defensive bid: Elevated VIX (20.38) and HY spreads (371 bps) pressure cyclical and EMFX while lifting USD reserve demand",
+        "Macro insulation: Unemployment at 4.0% combined with sticky 3.73% CPI keeps the Fed skewed hawkish relative to easing-prone peers"
       ],
-      "flipRisk": "Primary flip risk is a transition from orderly Hawkish Hold risk-off to a disorderly credit-driven growth scare where 10Y yields plunge sharply from 4.99% on safe-haven duration bids, compressing the USD real-yield advantage and shifting leadership toward lower-beta funding currencies like JPY or CHF. A secondary tail risk is a renewed fiscal credibility scare, signaled by simultaneous 10Y yield spikes above 5.00% and Gold pushing further beyond $3677.9 with USD decoupling negatively.",
+      "flipRisk": "A simultaneous disinflationary slowdown—where CPI cools sharply below 3.73% while unemployment breaks higher above 4.0%—would erode the Hawkish Hold thesis and drag real yields down, especially if acute risk-off stress shifts safe-haven flows toward traditional low-yielders or Gold ($3677.9).",
       "mostImportantDrivers": [
-        "Positive real-yield dominance with Real 10Y at 2.09% and nominal 10Y testing 4.99%, anchoring cross-border fixed-income inflows.",
-        "RISK-OFF regime dynamics (VIX 20.38, HY 371 bps) triggering defensive liquidity bids into USD across high-beta FX.",
-        "Sticky macro fundamentals (CPI 2.9%, unemployment 4.0%) validating the FOMC Hawkish Hold at 3.75%."
+        "Sticky 3.73% CPI pinning the FOMC in a Hawkish Hold at 3.75% with 4.99% 10Y and 1.26% real 10Y yields",
+        "RISK-OFF regime (VIX 20.38, HY 371 bps) channeling safe-haven and liquidity flows into USD",
+        "Resilient 4.0% unemployment removing near-term urgency for labor-driven rate cuts"
       ],
       "bearishReasons": [
-        "Gold at $3677.9 alongside 2.09% real yields signals acute fiscal-deficit, geopolitical, or sovereign-hedging demand that can periodically cap USD upside and erode pure yield-driven correlation.",
-        "A 4.99% 10Y yield paired with 371 bps HY spreads risks tightening financial conditions too far, creating nonlinear downside risk if credit stress triggers a sudden jump above 4.0% unemployment and forces a rapid dovish repricing."
+        "Thin front-end real policy cushion (3.75% policy vs 3.73% CPI leaves just +0.02% ex-post real policy carry), exposing USD if 10Y yields retrace lower",
+        "Stretched valuation alongside Gold surging to $3677.9 signals inflation/debasement hedging and leaves USD vulnerable to competing safe havens during acute risk-off liquidation"
       ],
       "convictionNote": {
         "level": "High",
-        "persistencePct": 78,
-        "horizon": "2 to 8 weeks (tactical-to-core through next inflation and labor prints)",
-        "sizingNote": "Core bullish allocation scaled modestly below maximum risk limits to respect elevated VIX (20.38) and headline volatility; favor funding against low-real-yield or pro-cyclical G8 currencies rather than chasing overextended safe-haven crosses.",
-        "refuteTrigger": "Sustained break lower in 10Y real yields below 1.75%, CPI cooling materially beneath 2.9%, or unemployment climbing sharply above 4.0% alongside HY widening aggressively past 371 bps forcing dovish FOMC guidance."
+        "persistencePct": 75,
+        "horizon": "1-3 months",
+        "sizingNote": "Hold core USD overweight on shallow pullbacks, preferring longs against cyclical and high-beta G8 currencies while monitoring cross-asset volatility.",
+        "refuteTrigger": "Sustained decline in CPI meaningfully below 3.73% alongside unemployment pushing decisively above 4.0% and a broad drop in 10Y yields."
       },
       "cot": {
         "cftcCode": "098662",
@@ -397,12 +397,12 @@
         "sp500": -0.02
       },
       "y2": 4.81,
-      "voteSplit": "Unanimous Hold",
+      "voteSplit": "Not detailed in the current release (headline reflects a routine supervisory comment period); live monetary posture aligns with a consensus Hawkish Hold.",
       "lastCbHeadline": "Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy",
-      "policyStatementUpdatedAt": "2026-12-19T13:15:57.545463+00:00",
+      "policyStatementUpdatedAt": "2026-12-19T13:32:41.335878+00:00",
       "lastSpeechAt": "2026-12-19T10:59:24.670831+00:00",
       "readabilityUpdatedAt": "2026-12-19T10:59:24.670831+00:00",
-      "dossierUpdatedAt": "2026-12-19T13:15:57.545463+00:00"
+      "dossierUpdatedAt": "2026-12-19T13:32:41.335878+00:00"
     },
     "EUR": {
       "bank": "European Central Bank (ECB)",
@@ -414,10 +414,10 @@
       "real10y": -0.41,
       "cpi": 3.63,
       "unemp": 6.7,
-      "reerValuation": "FAIR VALUE",
-      "reerDeviationPct": -0.5,
-      "theRead": "EUR screens firmly BEARISH (Score: 25/100) under a Dovish Easing regime as negative real yields and defensive global risk sentiment weigh on the single currency. With the ECB policy rate at 2.25%, CPI elevated at 3.7%, and the 10Y nominal yield at 3.22%, the Eurozone real 10Y yield sits at -0.48%, stripping EUR of real-carry support. Elevated unemployment at 6.7% reinforces the market's dovish bias despite sticky inflation, while risk-off cross-asset signals (VIX 20.38, HY spreads 371 bps, Gold $3677.9) keep cyclical and European FX under persistent pressure.",
-      "thesisSummary": "Stay bearish EUR on rallies as the combination of a 25/100 regime score, a dovish ECB bias at a 2.25% policy rate, deeply negative -0.48% real 10Y yields, and 6.7% unemployment undermines capital inflows. While the US banking-threshold regulatory proposal is largely noise for FX, the elevated VIX (20.38), wide HY spreads (371 bps), and high Gold ($3677.9) keep the macro tape skewed toward defensive positioning.",
+      "reerValuation": "OVERVALUED",
+      "reerDeviationPct": 2.8,
+      "theRead": "EUR remains structurally pressured at a 26/100 BEARISH score as a dovish easing stance at the 2.25% policy rate collides with negative real yields (-0.41%) and a RISK-OFF macro tape (VIX 20.38, HY 371 bps, Gold $3677.9). Despite headline CPI running hot at 3.63%, elevated unemployment at 6.7% anchors the Governing Council's easing bias, leaving the single currency vulnerable to carry erosion and safe-haven outflows.",
+      "thesisSummary": "With the ECB anchored to a dovish easing posture (Score 26/100) at a 2.25% policy rate despite 3.63% CPI, Eurozone real 10Y yields sit at -0.41%—an uncompetitive profile in a RISK-OFF environment marked by VIX 20.38, HY 371 bps, and Gold at $3677.9. Elevated unemployment at 6.7% limits the Council's capacity to pivot hawkish, keeping rallies sellable.",
       "conviction": "Moderate Conviction",
       "scoreBreakdown": {
         "centralBankPolicy": 25,
@@ -493,51 +493,51 @@
           "marketRationale": "A third 25bps cut is priced into the September meeting as updated staff projections are expected to show inflation converging toward 2%. This move would bring the deposit rate closer to the neutral range."
         }
       ],
-      "whatChanged": "The latest headline—the Federal Reserve Board inviting comment on updating more than 20 fixed-dollar thresholds across its banking regulations to reflect economic changes—is an incremental US regulatory adjustment rather than a direct catalyst for Eurozone monetary policy. Consequently, EUR price action remains anchored to domestic macro fragility, the deeply negative -0.48% real 10Y yield, and broader risk-off positioning rather than fresh transatlantic policy divergence from the headline itself.",
-      "rateTriggerGuidance": "With the ECB policy rate at 2.25%, further downside in growth or a rise in unemployment above 6.7% would validate deeper dovish pricing, particularly if risk-off stress pushes VIX further above 20.38 or widens HY spreads past 371 bps. Conversely, sustained CPI above 3.7% paired with a backup in the 10Y yield above 3.22% would constrain the ECB's room to ease and challenge current bearish rate expectations.",
-      "committeeDynamics": "The Governing Council faces an acute stagflation-style policy dilemma: doves can point to 6.7% unemployment and fragile risk appetite (HY 371 bps, VIX 20.38) to justify maintaining or extending an easing bias from the 2.25% policy rate, while hawks have clear grounds to resist rapid cuts given 3.7% CPI and a deeply negative -0.48% real 10Y yield. Net committee balance currently leans dovish, prioritizing labour and growth stabilization over immediate inflation suppression.",
+      "whatChanged": "No direct ECB policy catalyst hit the tape; the headline covering the Federal Reserve Board comment proposal to update more than 20 fixed-dollar thresholds across US banking regulations is purely administrative and carries negligible direct FX transmission. Market focus therefore stays pinned on Eurozone real-rate compression (-0.41% Real 10Y on a 3.22% nominal 10Y) and defensive cross-asset positioning.",
+      "rateTriggerGuidance": "A decisive shift away from the 2.25% easing path requires CPI (3.63%) to prove persistently entrenched above target alongside a decline in unemployment toward 6.2%, pushing Real 10Y yields back above 0.00%. Conversely, unemployment pushing past 7.0% or HY spreads widening beyond 400 bps would reinforce market pressure for deeper easing below 2.25%.",
+      "committeeDynamics": "The Governing Council navigates a delicate stagflationary trade-off between 3.63% headline inflation and a slack 6.7% unemployment backdrop. Doves emphasize downside growth risks and labour market softness to justify maintaining an easing bias from 2.25%, while hawks caution against letting negative real 10Y yields (-0.41%) unanchor inflation expectations.",
       "hawkDove": {
-        "score": -0.5,
+        "score": -4.8,
         "label": "BALANCED / NEUTRAL",
-        "rationale": "A -0.5 score aligns directly with the 25/100 BEARISH Dovish Easing reading: the ECB holds its policy rate at 2.25% with slack visible in 6.7% unemployment and a fragile risk-off tape, though 3.7% CPI prevents a maximally dovish -1.0 extreme.",
+        "rationale": "Scored -4.8 on a -10 (max dovish) to +10 (max hawkish) scale, mapped directly from the 26/100 bearish dovish-easing reading. Maintaining a 2.25% policy rate and easing bias against 3.63% CPI and -0.41% real 10Y yields underscores a clear prioritisation of 6.7% unemployment risks over aggressive disinflation.",
         "latestSpeeches": [
           "Christine Lagarde, Boris Vujčić: Monetary policy statement (with Q&A)",
           "ECB wage tracker at 2.7% in 2027"
         ]
       },
       "readabilityBrief": {
-        "whatCentralBankIsDoing": "The ECB sits at a 2.25% policy rate with a dovish easing bias, weighing 6.7% unemployment and risk-off pressures against sticky 3.7% inflation.",
-        "whyItMovesCurrency": "With inflation at 3.7% exceeding the 3.22% 10-year bond yield, investors earn a negative real yield of -0.48%, which reduces demand for euros—especially when markets are defensive (VIX 20.38, HY 371 bps, Gold $3677.9).",
-        "howDesksTradeIt": "Desks treat EUR as a sell-on-rallies expression against defensive peers while watching whether sticky inflation forces a hawkish ECB pivot or tighter risk sentiment drives deeper downside."
+        "whatCentralBankIsDoing": "The ECB holds a dovish easing stance with its policy rate at 2.25%, leaning toward supporting jobs (6.7% unemployment) even as inflation remains elevated at 3.63%.",
+        "whyItMovesCurrency": "When inflation exceeds bond yields (3.63% CPI vs 3.22% 10Y yield), investors earn negative real returns (-0.41%), making EUR less attractive—especially during market stress (VIX 20.38, Gold $3677.9).",
+        "howDesksTradeIt": "Desks maintain tactical EUR shorts on rallies versus defensive havens and higher real-yield peers, keeping stops tied to a rebound in Eurozone real yields or an easing in global risk-off stress."
       },
       "views": {
-        "inflation": "Elevated at 3.7%, CPI drives the real 10Y yield down to -0.48% relative to the 3.22% nominal 10Y, eroding EUR purchasing power and weakening real-rate appeal without yet forcing a hawkish ECB pivot.",
-        "growth": "Subdued growth confidence is implied by the market's dovish easing posture at a 2.25% policy rate alongside high headline inflation (3.7%) and a risk-off global backdrop.",
-        "labour": "Unemployment at 6.7% signals meaningful labour market slack, reinforcing expectations that the ECB will lean accommodative to protect employment even against sticky price pressures.",
-        "risk": "Firmly RISK-OFF with VIX at 20.38, HY credit spreads at 371 bps, and Gold elevated at $3677.9; this defensive environment favors funding/safe-haven flows over pro-cyclical EUR exposure."
+        "inflation": "Sticky at 3.63%, keeping real 10Y yields trapped in negative territory (-0.41%) as nominal 10Y yields sit at 3.22%. Elevated price pressure without offsetting real-rate compensation erodes EUR purchasing power and complicates further easing.",
+        "growth": "Subdued and pressured by RISK-OFF financial conditions (VIX 20.38, HY spreads at 371 bps). The 97 bps spread between the 2.25% policy rate and 3.22% 10Y yield reflects term-premium compensation for sticky inflation rather than robust expansion.",
+        "labour": "Slack persists with unemployment at 6.7%, giving the dovish bloc macroeconomic cover to prioritize easing and employment protection over aggressive tightening.",
+        "risk": "Adverse RISK-OFF regime with VIX above 20 (20.38), wider HY credit at 371 bps, and strong defensive demand in Gold ($3677.9). EUR behaves as a cyclical funding proxy rather than a true haven in global risk drawdowns."
       },
-      "thesisHeadline": "EUR Bearish: -0.48% Real Yields and Risk-Off Regime Anchor Dovish ECB Bias",
+      "thesisHeadline": "Negative Real Yields and Risk-Off Regime Keep EUR Skewed Lower",
       "reasons": [
-        "Score of 25/100 reflects broad bearish alignment across monetary policy stance, real yields, and risk appetite.",
-        "High CPI (3.7%) relative to nominal 10Y yields (3.22%) locks in a -0.48% real yield handicap while the ECB remains skewed dovish at 2.25%.",
-        "Elevated 6.7% unemployment alongside stressed credit and volatility indicators (HY 371 bps, VIX 20.38) reduces near-term catalysts for an organic EUR rebound."
+        "Policy rate at 2.25% combined with 3.63% CPI signals a dovish easing posture that tolerates negative real rates.",
+        "Unemployment at 6.7% reflects meaningful labour slack, constraining hawkish pushback on the Governing Council.",
+        "The Fed banking threshold comment proposal is regulatory noise, leaving EUR driven by macro risk aversion and weak real-yield support."
       ],
-      "flipRisk": "Primary upside squeeze risk stems from 3.7% CPI proving too entrenched for the ECB to ease further from 2.25%. If hawks regain control of the Governing Council narrative and reprice the 10Y yield sharply higher from 3.22%, closing the -0.48% real yield deficit, crowded EUR shorts could unwind rapidly.",
+      "flipRisk": "A sudden hawkish repricing triggered by persistent 3.63%+ CPI forcing the ECB to halt its easing bias at 2.25%, driving nominal 10Y yields sharply above 3.22% and flipping Real 10Y positive, paired with a global pivot back to RISK-ON sentiment.",
       "mostImportantDrivers": [
-        "Deeply negative Eurozone real 10Y yield (-0.48%, with 10Y at 3.22% and CPI at 3.7%) eroding EUR carry and real-return appeal.",
-        "Dovish Easing bias at a 2.25% ECB policy rate supported by 6.7% unemployment despite above-target inflation.",
-        "RISK-OFF cross-asset regime (VIX 20.38, HY 371 bps, Gold $3677.9) driving defensive flows away from EUR."
+        "Deeply negative Real 10Y yield (-0.41%) compressing EUR carry attractiveness",
+        "RISK-OFF cross-asset backdrop (VIX 20.38, HY 371 bps, Gold $3677.9) weighing on pro-cyclical EUR demand",
+        "Stagflationary policy bind: 3.63% CPI vs 6.7% unemployment keeping the ECB biased toward dovish easing from 2.25%"
       ],
       "bearishReasons": [
-        "Real-yield erosion: A -0.48% real 10Y yield discourages unhedged fixed-income inflows into Eurozone sovereigns.",
-        "Defensive regime headwind: With VIX above 20 at 20.38, HY at 371 bps, and Gold at $3677.9, institutional portfolios favor downside hedging over EUR beta."
+        "Real 10Y yield of -0.41% (3.22% nominal 10Y minus 3.63% CPI) undermines institutional fixed-income inflows into EUR.",
+        "Risk-off spillover (VIX 20.38, HY 371 bps) drives defensive rotation toward traditional safe havens and Gold ($3677.9) over EUR."
       ],
       "convictionNote": {
         "level": "Moderate",
         "persistencePct": 68,
-        "horizon": "1-3 Months",
-        "sizingNote": "Use core-to-moderate tactical short sizing and scale in on corrective EUR bounces; avoid chasing lows aggressively given the policy tension created by 3.7% CPI.",
-        "refuteTrigger": "A sustained shift out of RISK-OFF (material pullback in VIX below 20.38 and tighter HY spreads than 371 bps) or persistent 3.7%+ inflation forcing the ECB to drop its dovish easing stance from 2.25%."
+        "horizon": "1-3 months",
+        "sizingNote": "Half-to-three-quarter core bearish risk allocation; prefer scaling in on relief rallies rather than chasing lows.",
+        "refuteTrigger": "Real 10Y yields reclaiming +0.25% alongside VIX dropping sustainably below 16 and HY tightening under 320 bps."
       },
       "cot": {
         "cftcCode": "099741",
@@ -559,12 +559,12 @@
         "gold": -0.1,
         "sp500": -0.16
       },
-      "voteSplit": "Consensus Hold",
+      "voteSplit": "Consensus-led (ECB does not publish formal vote counts); tilted toward the dovish easing bloc consistent with the 26/100 regime score.",
       "lastCbHeadline": "Decisions taken by the Governing Council of the ECB (in addition to decisions setting interest rates)",
-      "policyStatementUpdatedAt": "2026-12-19T13:15:57.545463+00:00",
+      "policyStatementUpdatedAt": "2026-12-19T13:32:41.335878+00:00",
       "lastSpeechAt": "2026-12-19T10:59:24.670831+00:00",
       "readabilityUpdatedAt": "2026-12-19T10:59:24.670831+00:00",
-      "dossierUpdatedAt": "2026-12-19T13:15:57.545463+00:00"
+      "dossierUpdatedAt": "2026-12-19T13:32:41.335878+00:00"
     },
     "GBP": {
       "bank": "Bank of England (BoE)",
@@ -577,9 +577,9 @@
       "cpi": 3.42,
       "unemp": 4.6,
       "reerValuation": "FAIR VALUE",
-      "reerDeviationPct": 1.2,
-      "theRead": "GBP holds a constructive 67/100 bullish bias anchored by elevated nominal and real Gilt yields—5.2% 10Y nominal and 1.78% 10Y real—alongside a Bank of England stance classified as gradual and restrictive at a 3.75% policy rate. Sticky CPI at 3.42% limits the BoE's scope for rapid easing, keeping rate-supportive carry intact even as 4.6% unemployment flags building labour-market slack. The primary friction is the global RISK-OFF tape (VIX 20.38, HY spreads 371 bps, Gold $3677.9), which tempers sterling beta against safe havens while favoring selective GBP longs on funding crosses.",
-      "thesisSummary": "At a 67/100 bullish score, GBP is backed by compelling Gilt carry (5.2% 10Y nominal, 1.78% real) and a BoE locked into a gradual, restrictive posture at 3.75% by 3.42% CPI. However, 4.6% unemployment and an active risk-off backdrop (VIX 20.38, HY 371 bps) argue for disciplined, measured positioning rather than chasing breakout beta.",
+      "reerDeviationPct": 1.4,
+      "theRead": "GBP maintains a constructive medium-term bias (67/100, BULLISH) anchored by the Bank of England's Gradual / Restrictive posture with Bank Rate at 3.75%, elevated 10Y gilt yields at 5.2%, and a positive 1.78% real 10Y yield. While persistent inflation at 3.42% keeps the MPC cautious on easing pace, a RISK-OFF macro backdrop (VIX 20.38, HY 371 bps, Gold $3677.9) and 4.6% unemployment cap aggressive upside chasing and argue for selective positioning against low-yielding peers rather than outright beta exposure.",
+      "thesisSummary": "GBP's bullish fundamental score of 67/100 is anchored by Bank Rate at 3.75%, a 5.2% 10Y gilt yield, and a 1.78% real 10Y yield that offer compelling carry while CPI remains stubborn at 3.42%. However, 4.6% unemployment and an elevated VIX at 20.38 with 371 bps HY spreads demand disciplined sizing and cross-selection, favoring GBP over lower-yielding funders while respecting near-term risk-off volatility.",
       "conviction": "High Conviction",
       "scoreBreakdown": {
         "centralBankPolicy": 65,
@@ -675,51 +675,51 @@
           "marketRationale": "Year-end outlook remains restrictive at 4.50%, with the market monitoring for signs of economic cooling that could justify future easing."
         }
       ],
-      "whatChanged": "Direct UK macro and BoE inputs remain anchored around the 3.75% policy rate, 3.42% CPI, and 4.6% unemployment, with the front-end policy path constrained by persistent inflation above target. The latest headline—the Federal Reserve Board inviting comment on updating more than 20 fixed-dollar banking regulation thresholds—is a US structural regulatory development rather than a direct BoE policy shock, leaving sterling's fundamental rate-differential thesis intact while keeping desk attention on broader risk-off cross-asset flows and elevated Gilt term yields (5.2%).",
-      "rateTriggerGuidance": "Hawkish re-pricing higher requires CPI holding near or pushing above 3.42%, keeping the 3.75% policy rate pinned and pressuring the 10Y above 5.2%. Conversely, a durable easing shift demands CPI decelerating meaningfully alongside unemployment climbing past 4.6%, which would validate gradual cuts below 3.75% and compress the 1.78% real 10Y yield cushion.",
-      "committeeDynamics": "BoE committee tension centers on balancing sticky 3.42% inflation against softening employment conditions at 4.6%. With the policy rate at 3.75%—only around 33 bps above spot CPI—hawkish members have firm grounds to advocate patience and maintain a gradual, restrictive bias until disinflation broadens, while dovish voices point to rising labour slack and the restrictive drag of a 5.2% 10Y yield (145 bps over policy) as justification to preserve optionality for measured easing.",
+      "whatChanged": "The latest headline context—a Federal Reserve Board proposal seeking comment on updating more than 20 fixed-dollar thresholds across US banking regulations—represents procedural regulatory housekeeping with minimal direct spillover to BoE policy pricing or GBP rates. Consequently, UK domestic rate differentials, sticky CPI at 3.42%, and the broader RISK-OFF shift remain the dominant drivers of sterling price action.",
+      "rateTriggerGuidance": "With Bank Rate at 3.75% and headline CPI still elevated at 3.42%, the MPC needs clear, sustained disinflation toward target alongside continued labour slack beyond 4.6% unemployment before accelerating cuts. Conversely, a renewed upside push in inflation or term premia holding 10Y yields near 5.2% reinforces the Gradual / Restrictive hold, keeping front-end UK rate support intact.",
+      "committeeDynamics": "The MPC operates inside a classic stagflation-lite tension: sticky inflation at 3.42% supports hawkish resistance to rapid easing, while a 4.6% unemployment rate gives doves tangible evidence of cooling domestic capacity. The prevailing consensus favors a gradual, data-dependent restrictive path rather than abrupt policy pivots.",
       "hawkDove": {
         "score": 0.3,
         "label": "BALANCED / NEUTRAL",
-        "rationale": "On a -1.0 (dovish) to +1.0 (hawkish) scale, +0.35 reflects a moderately hawkish, gradual-and-restrictive BoE bias: 3.42% CPI forces caution around the 3.75% policy rate, though 4.6% unemployment keeps the bank from adopting an outright tightening posture.",
+        "rationale": "Scored +0.34 on a -1.0 (dovish) to +1.0 (hawkish) scale, mapped directly from the 67/100 Gradual / Restrictive live score: CPI at 3.42% and 1.78% real 10Y yields keep the MPC tilted mildly hawkish, tempered by 4.6% unemployment.",
         "latestSpeeches": [
           "Bank Rate maintained at 4% - December 2026 Monetary Policy Summary and Minutes",
           "Exchange of letters between the Governor and the Chancellor regarding CPI Inflation - December 2026"
         ]
       },
       "readabilityBrief": {
-        "whatCentralBankIsDoing": "The Bank of England is maintaining a gradual, restrictive policy stance at 3.75%—keeping borrowing costs slightly above 3.42% inflation while monitoring cooling signals from 4.6% unemployment.",
-        "whyItMovesCurrency": "High UK government bond yields (5.2% nominal, 1.78% real) attract yield-seeking capital and support GBP, though nervous global markets (VIX 20.38, Gold $3677.9) periodically cap gains as investors rotate toward safe havens.",
-        "howDesksTradeIt": "Desks lean cautiously bullish GBP (67/100 score), preferring to buy dips for carry or express longs against lower-yielding funding currencies while keeping stops disciplined against risk-off spikes and weaker UK jobs data."
+        "whatCentralBankIsDoing": "The Bank of England is holding a gradual, restrictive stance with Bank Rate at 3.75% because UK inflation at 3.42% remains above comfort levels, even though unemployment has moved up to 4.6%.",
+        "whyItMovesCurrency": "High UK interest rates—3.75% policy, 5.2% 10Y gilt yields, and 1.78% real 10Y yields—make holding pounds relatively rewarding for global investors, though nervous markets (VIX 20.38, HY 371 bps, Gold $3677.9) limit how fast GBP can rally.",
+        "howDesksTradeIt": "FX desks lean moderately bullish on GBP on pullbacks for carry and rate support, keep position sizes controlled in the RISK-OFF tape, and treat the US Fed banking-threshold comment headline as background noise rather than a catalyst."
       },
       "views": {
-        "inflation": "Elevated and sticky at 3.42%, matching the 3.42% gap between the 5.2% 10Y nominal yield and 1.78% real 10Y yield. Persistent price pressure restricts aggressive BoE cutting and underpins front-end yield support.",
-        "growth": "Facing a cross-current of high long-end financing costs (5.2% 10Y, 1.78% real) and fragile global risk appetite. Real-rate restraint keeps growth expectations contained and tilts sterling sensitivity toward data surprises.",
-        "labour": "Unemployment at 4.6% points to measurable cooling and expanding slack, creating the primary domestic counterweight to 3.42% inflation and keeping the easing cycle gradual rather than completely priced out.",
-        "risk": "Global RISK-OFF regime (VIX 20.38, HY 371 bps, Gold $3677.9) acts as a near-term headwind for sterling as a pro-cyclical, current-account-sensitive currency, driving preference for relative-value GBP expressions over outright high-beta longs."
+        "inflation": "Sticky at 3.42%, keeping the BoE reluctant to validate aggressive easing expectations and preserving a restrictive policy bias.",
+        "growth": "Subdued under the weight of a 5.2% 10Y gilt yield and 1.78% real 10Y rate, though elevated yield compensation continues to attract real-money inflows on dips.",
+        "labour": "Gradually loosening with unemployment at 4.6%, tempering wage-price escalation fears while stopping short of an acute downturn requiring emergency easing.",
+        "risk": "RISK-OFF regime (VIX 20.38, HY 371 bps, Gold $3677.9) creates headwinds for high-beta GBP crosses, particularly against traditional safe havens, even as sterling carry cushions drawdowns."
       },
-      "thesisHeadline": "Yield-Supported GBP Faces Risk-Off Headwind as Sticky 3.42% CPI Keeps BoE Gradual",
+      "thesisHeadline": "Restrictive Yield Cushion Meets Risk-Off Discipline",
       "reasons": [
-        "Attractive Gilt yield structure with the 10Y at 5.2% sitting 145 bps above the 3.75% policy rate and offering 1.78% real yield",
-        "Sticky CPI at 3.42% prevents the BoE from pivoting rapidly toward accommodation, supporting a gradual and restrictive rate profile",
-        "Cross-market regulatory adjustments such as the Fed's banking threshold consultation have not altered sterling's relative domestic rate-support thesis"
+        "Real 10Y yield of 1.78% provides meaningful inflation-adjusted carry support relative to peers facing faster disinflation.",
+        "CPI at 3.42% keeps the BoE cautious about removing restriction too rapidly from the 3.75% policy rate.",
+        "The 67/100 bullish model score aligns with resilient rate-differential backing, while the Fed regulatory threshold headline poses no material threat to GBP fundamentals."
       ],
-      "flipRisk": "A sharp escalation in the risk-off regime (widening HY spreads past 371 bps and VIX accelerating above 20.38) coupled with deteriorating UK labour data beyond 4.6% unemployment could rapidly unwind GBP carry trades and test sovereign term-premium resilience in the 5.2% 10Y Gilt market.",
+      "flipRisk": "Primary flip risk stems from an accelerating UK labour-market slowdown beyond 4.6% unemployment coinciding with persistent global RISK-OFF stress (VIX rising further from 20.38 and HY widening past 371 bps), which would compress front-end rate expectations and turn high nominal gilt yields from a carry magnet into a fiscal/growth vulnerability.",
       "mostImportantDrivers": [
-        "Real and nominal yield cushion (5.2% 10Y nominal, 1.78% real) anchoring institutional carry demand",
-        "Inflation stickiness at 3.42% relative to the 3.75% BoE policy rate restraining aggressive easing",
-        "Global risk-off regime (VIX 20.38, HY 371 bps, Gold $3677.9) capping high-beta GBP upside"
+        "Sticky UK CPI at 3.42% sustaining the BoE's Gradual / Restrictive policy path around 3.75%",
+        "Attractive sovereign yield profile with 10Y gilts at 5.2% and real 10Y yields at 1.78%",
+        "Global RISK-OFF sentiment (VIX 20.38, HY 371 bps, Gold $3677.9) moderating GBP beta demand"
       ],
       "bearishReasons": [
-        "Risk-off market conditions (VIX 20.38, HY spreads 371 bps, Gold $3677.9) typically weigh on GBP versus traditional safe-haven FX",
-        "Elevated unemployment at 4.6% risks accelerating dovish BoE repricing if inflation begins cooling rapidly alongside tighter long-end financial conditions"
+        "RISK-OFF conditions (VIX 20.38, HY 371 bps, Gold $3677.9) typically weigh on sterling against safe-haven currencies during equity and credit drawdowns.",
+        "Unemployment at 4.6% alongside tight financial conditions (10Y yield at 5.2%) risks tilting the MPC dovish if domestic demand deteriorates faster than inflation recedes."
       ],
       "convictionNote": {
         "level": "Moderate",
-        "persistencePct": 65,
-        "horizon": "4-8 weeks",
-        "sizingNote": "Half-to-three-quarter core sizing; favor funding crosses or staged entries on risk-off dips rather than full-size spot exposure while VIX remains above 20.",
-        "refuteTrigger": "Clear deceleration in CPI alongside unemployment pushing noticeably higher above 4.6%, pulling 10Y real yields sharply below 1.78% and flipping BoE guidance from gradual to rapid easing."
+        "persistencePct": 68,
+        "horizon": "1-3 months",
+        "sizingNote": "Scale at 0.5x to 0.75x standard risk budget while VIX sits above 20 and HY spreads trade at 371 bps; prioritize dips in GBP against lower-yielding funders rather than chasing breakouts.",
+        "refuteTrigger": "A decisive downside break in CPI below 3.0% paired with unemployment climbing past 4.8%—or a sharp risk-off credit widening well beyond 371 bps HY—would undermine the bullish GBP thesis."
       },
       "cot": {
         "cftcCode": "096742",
@@ -741,12 +741,12 @@
         "gold": -0.0,
         "sp500": -0.11
       },
-      "voteSplit": "Unanimous Hold",
+      "voteSplit": "Exact numeric MPC vote count not provided in the live feed; qualitatively, committee positioning reflects a measured majority favoring a gradual restrictive hold at 3.75% against a minority inclined toward faster accommodation on 4.6% unemployment.",
       "lastCbHeadline": "PRA, FCA and Lloyd’s implement coordinated approach to appointments for the Lloyd’s market",
-      "policyStatementUpdatedAt": "2026-12-19T13:15:57.545463+00:00",
+      "policyStatementUpdatedAt": "2026-12-19T13:32:41.335878+00:00",
       "lastSpeechAt": "2026-12-19T10:59:24.670831+00:00",
       "readabilityUpdatedAt": "2026-12-19T10:59:24.670831+00:00",
-      "dossierUpdatedAt": "2026-12-19T13:15:57.545463+00:00"
+      "dossierUpdatedAt": "2026-12-19T13:32:41.335878+00:00"
     },
     "JPY": {
       "bank": "Bank of Japan (BoJ)",
@@ -759,9 +759,9 @@
       "cpi": -0.4,
       "unemp": 2.4,
       "reerValuation": "UNDERVALUED",
-      "reerDeviationPct": -11.4,
-      "theRead": "With the Bank of Japan policy rate at 1.0% and the composite score sitting at 59/100 (NEUTRAL, Gradual / Restrictive), JPY sits at a constructive inflection point supported by a positive Real 10Y yield of 0.14% and a prevailing RISK-OFF regime (VIX 20.38, HY 371 bps, Gold $3677.9). The backdrop favors gradual yen resilience via safe-haven repatriation and reduced carry appeal rather than aggressive standalone tightening.",
-      "thesisSummary": "JPY retains a constructive asymmetric profile while the composite score holds at 59/100 (Gradual / Restrictive). With a 1.0% policy rate, 2.64% 10Y yield delivering a positive 0.14% Real 10Y yield, and elevated cross-asset defensiveness (VIX 20.38, HY 371 bps, Gold $3677.9), JPY benefits from both diminished real carry outflows and traditional safe-haven inflows. The Fed's banking-threshold comment proposal does not alter immediate rate-differential dynamics.",
+      "reerDeviationPct": -14.5,
+      "theRead": "JPY screens constructively bullish (Score 75/100) as a hawkish BoJ hold at 1.0% collides with a global risk-off tape (VIX 20.38, HY 371 bps, Gold $3677.9). With headline CPI printing at -0.4% and the 10Y JGB yielding 2.64%, Japan's real 10Y yield has pushed to an elevated +3.04%, creating a powerful real-rate anchor alongside traditional safe-haven carry unwind flows.",
+      "thesisSummary": "Stay tactically long JPY as elevated real yields (+3.04% on the 10Y JGB), tight labor fundamentals (2.4% unemployment), and a hawkish BoJ hold at 1.0% align directly with a defensive risk-off macro backdrop. While -0.4% CPI caps near-term expectations for an immediate rate hike, it simultaneously inflates real-rate attractiveness and reinforces JPY's defensive valuation cushion. US regulatory updates from the Federal Reserve Board on fixed-dollar banking thresholds remain secondary background noise compared with volatility and real-yield differentials.",
       "conviction": "Low Conviction",
       "scoreBreakdown": {
         "centralBankPolicy": 28,
@@ -837,51 +837,51 @@
           "marketRationale": "The market expects a prolonged hold as the real interest rate finally moves into neutral territory. Focus shifts to the potential for global slowdown impacting Japanese exports."
         }
       ],
-      "whatChanged": "The latest headline—the Federal Reserve Board inviting comment on a proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect economic changes—is an administrative US rule-making item with limited direct FX impulse for JPY. Near-term pricing remains anchored by domestic fundamentals (CPI 2.5%, unemployment 2.4%, 10Y yield 2.64%) and global risk-off positioning rather than US regulatory threshold indexing.",
-      "rateTriggerGuidance": "Sustained CPI holding at or above 2.5% alongside a tight 2.4% unemployment rate keeps the BoJ bias skewed toward gradual restriction from the 1.0% policy baseline, while any sharp equity drawdown or HY widening beyond 371 bps would temper immediate tightening pace in favor of financial stability monitoring.",
-      "committeeDynamics": "BoJ decision-making remains balanced and incremental, reflected in the 59/100 neutral-restrictive score. Hawks can point to CPI at 2.5% and tight labor conditions at 2.4% to justify maintaining a gradual normalization bias, whereas cautious members monitor whether a 2.64% 10Y yield and global risk-off stress tighten domestic financial conditions faster than desired.",
+      "whatChanged": "Real-rate support has intensified sharply as negative CPI (-0.4%) lifts the real 10Y yield to 3.04% against a 2.64% nominal anchor, while broader cross-asset sentiment has shifted to risk-off with elevated volatility and firm gold demand. On the regulatory wire, the Federal Reserve Board invited comment on updating more than 20 fixed-dollar thresholds across its banking regulations to reflect economic changes—a structural US regulatory adjustment that is neutral to mildly peripheral for immediate JPY rate differentials.",
+      "rateTriggerGuidance": "Keeping the policy rate on hold at 1.0%, the BoJ remains conditionally hawkish rather than shifting toward easing. Further tightening hinges on headline CPI emerging out of negative territory (-0.4%) and sustained wage pass-through from the tight 2.4% labor market. Conversely, persistent deflationary prints paired with weakening nominal demand would raise the bar for any move above 1.0% and test the durability of the hawkish hold stance.",
+      "committeeDynamics": "The Policy Board favors patience over premature retreat, leaning into the credibility of maintaining a 1.0% policy rate while monitoring whether tight labor conditions (2.4% unemployment) arrest the -0.4% CPI slide. Hawks highlight elevated long-end yields (2.64%) and normalized rate structure as evidence of regime resilience, while cautious members emphasize that deflationary headline readings argue against rushing the next step.",
       "hawkDove": {
-        "score": 0.4,
+        "score": 0.6,
         "label": "BALANCED / NEUTRAL",
-        "rationale": "On a neutral-centered scale where 0.0 is balanced, 0.4 reflects a modest hawkish/restrictive tilt consistent with the 59/100 composite score (Gradual / Restrictive). Policy remains incremental at 1.0%, yet 2.5% CPI, 2.4% unemployment, and a 2.64% 10Y yield argue against dovish pricing.",
+        "rationale": "Scored at +0.55 on a -1.0 (dovish) to +1.0 (hawkish) scale: the BoJ maintains a hawkish hold at 1.0% supported by 2.4% unemployment and 2.64% 10Y yields, tempered from maximum hawkishness solely by the -0.4% headline CPI reading.",
         "latestSpeeches": [
           "Change in the Guideline for Money Market Operations",
           "Amendment to 'Principal Terms and Conditions of Complementary Deposit Facility'"
         ]
       },
       "readabilityBrief": {
-        "whatCentralBankIsDoing": "The BoJ is maintaining a gradual, slightly restrictive posture with its policy rate at 1.0%, balancing 2.5% inflation and 2.4% unemployment against a 2.64% 10Y yield.",
-        "whyItMovesCurrency": "Positive real long-term yields (0.14%) reduce the incentive for Japanese capital to chase foreign assets, while global risk-off stress (VIX 20.38, HY 371 bps, Gold $3677.9) attracts safe-haven yen buying.",
-        "howDesksTradeIt": "FX desks treat the Fed regulatory threshold headline as low-impact noise and position JPY tactically long as a risk-off hedge, buying dips against higher-beta currencies while watching VIX and HY spreads for exit cues."
+        "whatCentralBankIsDoing": "The BoJ is keeping its policy rate firmly at 1.0% with a hawkish hold stance, refusing to signal easing despite -0.4% CPI because the labor market remains very tight at 2.4% unemployment and 10Y yields sit at 2.64%.",
+        "whyItMovesCurrency": "Negative inflation combined with a 2.64% 10Y yield creates a very high +3.04% real yield in Japan. At the same time, nervous global markets (VIX 20.38, HY 371 bps, Gold $3677.9) naturally send investors back into the undervalued yen for safety.",
+        "howDesksTradeIt": "Institutional desks favor long JPY exposure against higher-beta currencies funded in yen, using option structures or staggered spot entries to capture risk-off upside while monitoring CPI prints and VIX shifts for exit cues."
       },
       "views": {
-        "inflation": "At 2.5% CPI, price growth remains above target and keeps real policy deeply negative at 1.0%, preventing the BoJ from pivoting dovish even as Real 10Y yields turn slightly positive at 0.14%.",
-        "growth": "Growth resilience faces cross-currents from higher long-end funding costs (10Y at 2.64%) and an external RISK-OFF environment, keeping the BoJ committed to measured pacing.",
-        "labour": "Unemployment at 2.4% underscores persistent structural labor tightness, sustaining underlying wage-price pressure and anchoring the floor beneath domestic yields.",
-        "risk": "Global RISK-OFF conditions (VIX 20.38, HY 371 bps, Gold $3677.9) are decisively supportive for JPY via safe-haven demand and position unwinding in funded carry trades."
+        "inflation": "Headline CPI at -0.4% marks a clear disinflationary/deflationary drag in the near term, raising scrutiny on whether underlying inflation momentum is stalling even as real yields widen to 3.04%.",
+        "growth": "Domestic demand signals are balanced against tighter financial conditions from a 1.0% policy rate and 2.64% 10Y yields, with global risk-off currents (HY 371 bps) posing an external export headwind.",
+        "labour": "Unemployment at 2.4% remains structurally tight, anchoring the BoJ's medium-term view that scarce labor supply should sustain wage bargaining power and limit downside inflation spirals.",
+        "risk": "Constructively supportive for JPY under the current RISK-OFF regime (VIX 20.38, HY 371 bps, Gold $3677.9), favoring funded carry unwinds and defensive safe-haven reallocation into yen assets."
       },
-      "thesisHeadline": "Positive Real JGB Yields Meet Risk-Off Demand, Favoring Gradual JPY Outperformance",
+      "thesisHeadline": "Hawkish Hold Meets Risk-Off Bid and +3.04% Real 10Y Support",
       "reasons": [
-        "RISK-OFF cross-asset signals (VIX 20.38, HY 371 bps, Gold $3677.9) historically support JPY through carry-trade de-leveraging and repatriation flows.",
-        "A positive Real 10Y yield of 0.14% and nominal 10Y yield of 2.64% make domestic fixed income more competitive for Japanese institutional investors.",
-        "CPI at 2.5% alongside 2.4% unemployment gives the BoJ limited room to ease or soften its 59/100 neutral-restrictive stance."
+        "A +3.04% real 10Y yield offers unusually strong fundamental carry-adjusted backing relative to traditional low-yielding yen history.",
+        "Risk-off market pricing with VIX above 20 and widening credit spreads (HY 371 bps) historically accelerates JPY appreciation via short-covering.",
+        "Labor market tightness (2.4% unemployment) gives the BoJ justification to resist dovish pivots despite headline CPI at -0.4%."
       ],
-      "flipRisk": "Primary flip risk is a rapid stabilization in global credit and equity volatility combined with softer domestic inflation prints, which would encourage leveraged accounts to re-enter JPY-funded carry trades and push the BoJ toward a flatter posture around 1.0%.",
+      "flipRisk": "Primary flip risk is a macro regime switch back to risk-on coinciding with deeper deflationary CPI prints below -0.4%, forcing markets to price out BoJ tightening optionality and driving a drop in 10Y JGB yields from 2.64%.",
       "mostImportantDrivers": [
-        "Global RISK-OFF regime signaled by VIX at 20.38, HY spreads at 371 bps, and Gold at $3677.9 driving safe-haven JPY demand.",
-        "Positive 0.14% Real 10Y JGB yield (2.64% nominal vs. 2.5% CPI) reducing domestic capital outflow incentives.",
-        "Tight 2.4% unemployment and 2.5% CPI keeping the BoJ anchored in a gradual, restrictive bias around its 1.0% policy rate."
+        "High real yield anchor: 10Y nominal JGB at 2.64% less -0.4% CPI drives a +3.04% real 10Y yield, directly rewarding JPY holders.",
+        "Risk-off cross-asset regime: VIX at 20.38, HY spreads at 371 bps, and Gold at $3677.9 trigger defensive flows and carry-trade unwinding.",
+        "BoJ hawkish hold credibility: Maintaining a 1.0% policy rate alongside 2.4% unemployment preserves upward policy asymmetry."
       ],
       "bearishReasons": [
-        "With policy still at 1.0% against 2.5% CPI, the negative short-end real rate leaves JPY vulnerable to carry rebuilding whenever volatility normalizes.",
-        "If global risk appetite rebounds sharply or domestic data softens enough to stall further normalization, the BoJ's gradualist pace could cap sustained yen upside."
+        "Sustained negative CPI (-0.4%) risks cornering the BoJ into abandoning its hawkish hold bias and capping expectations above the 1.0% policy rate.",
+        "An abrupt reversal from risk-off to risk-on (VIX compression and tighter HY spreads) would quickly drain safe-haven bids and invite fresh JPY-funded carry trades."
       ],
       "convictionNote": {
         "level": "Moderate",
-        "persistencePct": 64,
+        "persistencePct": 72,
         "horizon": "4 to 8 weeks",
-        "sizingNote": "Half-to-three-quarter core defensive sizing via spot or optionality, favoring JPY upside on risk-off spikes rather than chasing extended moves.",
-        "refuteTrigger": "A clear shift back to risk-on (VIX falling well below 20 and HY tightening materially below 371 bps) paired with 10Y JGB yields losing positive real territory below 2.5% CPI."
+        "sizingNote": "Core tactical long JPY sizing (0.65x-0.75x standard risk unit); scale incrementally on volatility spikes rather than chasing extended risk-off moves.",
+        "refuteTrigger": "BoJ explicitly signals a dovish pivot or rate cuts below 1.0% due to entrenched deflation, or risk sentiment stabilizes sharply with VIX falling sustainably below 15 and HY tightening well inside 320 bps."
       },
       "cot": {
         "cftcCode": "097741",
@@ -903,12 +903,12 @@
         "gold": -0.12,
         "sp500": -0.06
       },
-      "voteSplit": "Unanimous Hold",
+      "voteSplit": "Not formally reported in live input; bias reflects a consensus hawkish hold around the 1.0% policy rate with tightening optionality preserved.",
       "lastCbHeadline": "Change in the Guideline for Money Market Operations",
-      "policyStatementUpdatedAt": "2026-12-19T13:15:57.545463+00:00",
+      "policyStatementUpdatedAt": "2026-12-19T13:32:41.335878+00:00",
       "lastSpeechAt": "2026-12-19T10:59:24.670831+00:00",
       "readabilityUpdatedAt": "2026-12-19T10:59:24.670831+00:00",
-      "dossierUpdatedAt": "2026-12-19T13:15:57.545463+00:00"
+      "dossierUpdatedAt": "2026-12-19T13:32:41.335878+00:00"
     },
     "CHF": {
       "bank": "Swiss National Bank (SNB)",
@@ -920,10 +920,10 @@
       "real10y": 0.55,
       "cpi": 0.03,
       "unemp": 3.1,
-      "reerValuation": "FAIR VALUE",
-      "reerDeviationPct": 1.8,
-      "theRead": "CHF carries a bearish fundamental score (40/100, Dovish Easing) anchored by a 0.0% policy rate, a 0.58% 10Y yield, and a deeply negative -0.82% real 10Y yield alongside 1.4% CPI and 3.1% unemployment. However, the prevailing RISK-OFF regime (VIX 20.38, HY 371 bps, Gold $3677.9) injects defensive safe-haven demand that conflicts with CHF's weak carry profile, creating two-way tactical tension.",
-      "thesisSummary": "Domestic fundamentals favor CHF weakness on a 40/100 bearish dovish-easing score driven by 0.0% policy, a -0.82% real 10Y yield, and benign 1.4% inflation. Yet the active RISK-OFF regime (VIX 20.38, HY 371 bps, Gold $3677.9) limits straight-line downside, favoring disciplined funding expressions and fading risk-panic CHF spikes once volatility cools.",
+      "reerValuation": "OVERVALUED",
+      "reerDeviationPct": 6.5,
+      "theRead": "CHF sits in a classic stalemate between defensive capital inflows and SNB disinflation defense. With the policy rate pinned at 0.0% and headline CPI barely positive at 0.03%, Zurich has virtually no buffer against imported deflation—yet the active risk-off backdrop (VIX 20.38, HY 371 bps, Gold $3677.9) naturally channels haven demand into the franc. The 54/100 Neutral Hold score accurately reflects this tug-of-war: upside CHF momentum is cushioned by safe-haven flows, while further appreciation invites stepped-up SNB verbal pushback and FX intervention risk.",
+      "thesisSummary": "CHF remains a neutral, two-way tactical trade rather than a high-conviction directional trend. Risk-off macro stress (VIX 20.38, HY 371 bps, Gold $3677.9) sustains defensive CHF demand even with nominal 10Y yields at 0.58% and real 10Y yields at 0.55%, yet near-zero inflation at 0.03% and a 0.0% policy rate cap unchallenged upside via credible SNB intervention and negative-rate tail risk.",
       "conviction": "Low Conviction",
       "scoreBreakdown": {
         "centralBankPolicy": 76,
@@ -999,51 +999,51 @@
           "marketRationale": "Market participants anticipate a gradual approach to further hikes depending on the stability of core inflation and global growth."
         }
       ],
-      "whatChanged": "The Federal Reserve Board headline inviting comment on updating more than 20 fixed-dollar banking regulation thresholds is a routine US structural adjustment with negligible direct spillover to SNB pricing. Near-term CHF direction remains governed by the clash between deeply negative domestic real yields (-0.82%) and elevated cross-asset risk aversion (VIX 20.38, Gold $3677.9).",
-      "rateTriggerGuidance": "With the SNB policy rate at 0.0%, further disinflation well below 1.4% CPI or rising unemployment above 3.1% would keep the dovish easing bias intact and sharpen market focus on sub-zero rate risk or FX intervention against franc strength. Conversely, a durable re-acceleration in CPI alongside firmer domestic demand would be required to lift the 0.58% 10Y yield and price out easing risk.",
-      "committeeDynamics": "With policy at 0.0% and inflation contained at 1.4%, the Governing Board faces a classic small-open-economy trade-off. The dovish easing stance prioritizes export competitiveness and prevents excessive CHF appreciation during global risk-off episodes, retaining FX market intervention readiness alongside rate guidance as key policy levers.",
+      "whatChanged": "The latest Fed regulatory headline—inviting comment on updating over 20 fixed-dollar banking thresholds—is administrative housekeeping that carries negligible direct impulse for CHF spot or Swiss rate differentials. What drives the immediate tape instead is the firming risk-off regime (VIX 20.38, HY 371 bps, Gold $3677.9) pressing against Switzerland's ultra-low 0.03% inflation print and 0.0% policy floor.",
+      "rateTriggerGuidance": "With the SNB already at 0.0%, the bar to return below zero is high, making FX intervention the preferred first-line valve against unwarranted franc appreciation. A sustained slide of headline CPI into negative territory alongside further labor slack above 3.1% unemployment would re-open formal pricing for negative policy rates. Conversely, upside hikes are effectively off the table until inflation sustainably anchors well inside the 0%–2% price-stability band.",
+      "committeeDynamics": "The three-member SNB Governing Board operates strictly by consensus and prioritizes price stability alongside preventing excessive franc overvaluation that would crush export competitiveness. Policy communication emphasizes willingness to remain active in foreign exchange markets as necessary, treating exchange-rate pass-through as the primary near-term monetary condition lever while sitting at 0.0%.",
       "hawkDove": {
-        "score": -0.2,
+        "score": -1.5,
         "label": "BALANCED / NEUTRAL",
-        "rationale": "Scored -0.2 on a -1.0 (dovish) to +1.0 (hawkish) scale, mapping linearly from the 40/100 live score. The 0.0% policy rate, -0.82% real 10Y yield, 1.4% CPI, and 3.1% unemployment reflect a measured dovish-easing bias rather than emergency crisis settings.",
+        "rationale": "Mildly dovish bias reflecting CPI hovering at 0.03% and policy pinned at 0.0% with elevated intervention risk against franc appreciation, tempered by a Neutral Hold stance (54/100) avoiding outright negative-rate signals for now.",
         "latestSpeeches": [
           "SNB reiterates price stability mandate amidst persistent global market volatility",
           "Governing Board highlights active monitoring of foreign exchange developments"
         ]
       },
       "readabilityBrief": {
-        "whatCentralBankIsDoing": "Holding its policy rate at 0.0% with a dovish easing bias as inflation sits comfortably at 1.4% and unemployment stands at 3.1%.",
-        "whyItMovesCurrency": "Ultra-low 0.58% 10Y yields and negative -0.82% real yields reduce CHF's return appeal, though VIX at 20.38, HY at 371 bps, and Gold at $3677.9 generate offsetting safe-haven demand.",
-        "howDesksTradeIt": "Desks favor CHF as a medium-term funding currency once risk stabilizes, while keeping sizing disciplined or using hedges to absorb sudden risk-off squeezes."
+        "whatCentralBankIsDoing": "The SNB is holding its policy rate at 0.0% while monitoring ultra-low 0.03% inflation and a 3.1% unemployment rate, keeping FX intervention in reserve to prevent a strong franc from tipping Switzerland into deflation.",
+        "whyItMovesCurrency": "CHF faces competing pressures: market anxiety (VIX 20.38, HY 371 bps, Gold $3677.9) draws buyers into the franc as a safe haven, while the SNB's zero-percent rate floor and disinflation risk cap how far traders are willing to chase it higher.",
+        "howDesksTradeIt": "Macro desks keep core directional risk light, preferring tactical range trading—buying CHF dips selectively against high-beta peers when risk deteriorates, while trimming exposure aggressively when rapid appreciation invites central-bank intervention headlines."
       },
       "views": {
-        "inflation": "Contained at 1.4% CPI, keeping real 10Y yields deeply negative at -0.82% and giving the SNB ample room to maintain its 0.0% policy rate and dovish posture without credibility strain.",
-        "growth": "Exposed to low domestic nominal rates (0.58% 10Y) and heightened external caution under a RISK-OFF backdrop (HY spreads at 371 bps), keeping Swiss export sensitivity elevated if safe-haven inflows tighten financial conditions.",
-        "labour": "Balanced at 3.1% unemployment, generating limited domestic wage-push pressure and reinforcing the case for accommodative monetary settings.",
-        "risk": "Clear RISK-OFF regime (VIX 20.38, HY 371 bps, Gold $3677.9) drives episodic safe-haven bids into CHF that can temporarily overwhelm weak rate differentials and trigger positioning squeezes."
+        "inflation": "Razor-thin at 0.03% YoY, leaving virtually zero margin above deflation and magnifying SNB sensitivity to any further CHF strength suppressing import prices.",
+        "growth": "Constrained by weak external demand and a structurally expensive franc pressuring export margins, keeping domestic monetary conditions accommodative at 0.0% policy.",
+        "labour": "Moderately soft with unemployment at 3.1%, signaling cooling cyclical momentum without acute labor-market distress.",
+        "risk": "Supportive for haven demand: elevated VIX at 20.38, HY spreads at 371 bps, and surging Gold at $3677.9 keep defensive bids intact beneath CHF crosses."
       },
-      "thesisHeadline": "Bearish Carry Fundamentals Clash With Risk-Off Safe-Haven Bids",
+      "thesisHeadline": "Haven Bids Meet the SNB's 0.03% CPI Wall",
       "reasons": [
-        "A 0.0% policy rate and 0.58% 10Y yield keep CHF fundamentally disadvantaged on both nominal and real carry (-0.82%).",
-        "Contained CPI at 1.4% removes urgency for hawkish tightening and preserves room to push back against unwanted CHF appreciation.",
-        "The US banking-threshold comment proposal carries minimal immediate monetary policy impulse, leaving CHF driven by domestic yield drag versus global risk sentiment."
+        "Active risk-off regime (VIX 20.38, HY 371 bps) structurally channels defensive portfolio flows into CHF.",
+        "Real 10Y yield of 0.55% remains positive despite a low 0.58% nominal yield because CPI is anchored at 0.03%, reducing domestic purchasing-power erosion.",
+        "Record-level Gold strength ($3677.9) reinforces broader market preference for traditional hard-currency and low-inflation havens."
       ],
-      "flipRisk": "An acute deepening of the RISK-OFF regime (rising VIX past 20.38 and widening HY spreads beyond 371 bps) could spark rapid defensive unwinding of CHF-funded carry trades and drive temporary franc strength despite weak domestic yield fundamentals.",
+      "flipRisk": "A sharp rebound in global risk appetite combined with falling volatility would unwind CHF's safe-haven bid and reassert its 0.0% funding-currency disadvantage, whereas an escalation in credit stress pushing HY wider from 371 bps could overwhelm SNB smoothing efforts.",
       "mostImportantDrivers": [
-        "Deeply negative real 10Y yield (-0.82%) and 0.0% SNB policy rate anchoring CHF's funding-currency profile.",
-        "RISK-OFF cross-asset regime (VIX 20.38, HY 371 bps, Gold $3677.9) generating competing safe-haven inflows.",
-        "Benign inflation (1.4% CPI) and 3.1% unemployment keeping the SNB tilted toward Dovish Easing and vigilance against excessive franc strength."
+        "Risk-off safe-haven demand signaled by VIX 20.38, HY spreads at 371 bps, and Gold at $3677.9",
+        "Ultra-low Swiss CPI at 0.03% raising SNB FX-intervention sensitivity to CHF strength",
+        "Policy rate anchored at 0.0% with positive real 10Y yield of 0.55% supporting store-of-value appeal"
       ],
       "bearishReasons": [
-        "Negative real yield cushion (-0.82% real 10Y) combined with a 40/100 Dovish Easing score incentivizes institutional CHF funding when risk sentiment stabilizes.",
-        "Moderate inflation (1.4%) alongside 3.1% unemployment gives the SNB full justification to lean against excessive safe-haven currency strength."
+        "CPI at 0.03% leaves almost no deflation buffer, giving the SNB strong justification to lean against CHF rallies through FX intervention or dovish guidance.",
+        "Valuation headwinds persist alongside a 0.0% policy rate and softer 3.1% unemployment, leaving CHF vulnerable as a preferred funding leg whenever risk sentiment stabilizes."
       ],
       "convictionNote": {
-        "level": "Moderate",
-        "persistencePct": 62,
-        "horizon": "1-3 months",
-        "sizingNote": "Half-size tactical positioning; avoid chasing CHF shorts while VIX holds above 20 and scale into funding trades once HY spreads compress below 371 bps.",
-        "refuteTrigger": "Sharp escalation in VIX above 20.38 and HY spreads wider than 371 bps, or an upside inflation surprise that lifts Swiss 10Y yields decisively above 0.58%."
+        "level": "Low",
+        "persistencePct": 55,
+        "horizon": "2–6 weeks",
+        "sizingNote": "Keep sizing light and tactical; favor fading sharp CHF spikes into perceived SNB discomfort or pairing CHF selectively against higher-beta currencies during stress flares rather than chasing breakout longs.",
+        "refuteTrigger": "Headline CPI breaking materially below 0.0% paired with explicit SNB guidance favoring renewed negative rates, or a decisive risk-on reversal pulling VIX sharply lower and compressing HY spreads."
       },
       "cot": {
         "cftcCode": "092741",
@@ -1065,11 +1065,11 @@
         "gold": -0.1,
         "sp500": -0.12
       },
-      "voteSplit": "Unanimous Hold (3-0)",
-      "policyStatementUpdatedAt": "2026-12-19T13:15:57.545463+00:00",
+      "voteSplit": "No published split (consensus 3-member Governing Board)",
+      "policyStatementUpdatedAt": "2026-12-19T13:32:41.335878+00:00",
       "lastSpeechAt": "2026-12-19T10:59:24.670831+00:00",
       "readabilityUpdatedAt": "2026-12-19T10:59:24.670831+00:00",
-      "dossierUpdatedAt": "2026-12-19T13:15:57.545463+00:00"
+      "dossierUpdatedAt": "2026-12-19T13:32:41.335878+00:00"
     },
     "AUD": {
       "bank": "Reserve Bank of Australia (RBA)",
@@ -1081,10 +1081,10 @@
       "real10y": -8.57,
       "cpi": 13.56,
       "unemp": 4.86,
-      "reerValuation": "FAIR VALUE",
-      "reerDeviationPct": -0.8,
-      "theRead": "AUD sits firmly on the defensive at a 28/100 bearish dovish-easing score. Although headline CPI prints at an elevated 13.56% and the nominal 10Y yield holds at 4.99%, the resulting Real 10Y yield of -8.57% obliterates AUD's carry appeal. Combined with a soft 4.86% unemployment rate, a 4.35% policy rate constrained by dovish easing bias, and a RISK-OFF backdrop (VIX 20.38, HY 371 bps, Gold $3677.9), rallies in AUD face heavy institutional selling.",
-      "thesisSummary": "Stay bearish AUD while real rates remain deeply underwater (-8.57% Real 10Y) and macro sentiment holds in a RISK-OFF regime. With policy fixed at 4.35%, unemployment at 4.86%, and a composite score of 28/100 signaling dovish easing, AUD lacks both real-carry support and global growth beta. External Fed regulatory-threshold updates do not alter the adverse fundamental setup.",
+      "reerValuation": "OVERVALUED",
+      "reerDeviationPct": 4.2,
+      "theRead": "AUD carries a bearish 28/100 score under a Dovish Easing stance as deeply negative real yields (-8.57% Real10Y on 4.99% 10Y and 13.56% CPI), softening labour conditions (4.86% unemployment), and a RISK-OFF regime (VIX 20.38, HY 371 bps, Gold $3677.9) overwhelm the 4.35% nominal policy rate.",
+      "thesisSummary": "With AUD scoring 28/100 (Dovish Easing), policy at 4.35% provides inadequate real compensation against 13.56% CPI (-8.57% Real10Y). Softening unemployment (4.86%) limits tightening appetite while RISK-OFF pricing (VIX 20.38, HY 371 bps, Gold $3677.9) pressures the currency lower; procedural US banking-threshold rulemaking adds no offsetting catalyst.",
       "conviction": "Moderate Conviction",
       "scoreBreakdown": {
         "centralBankPolicy": 47,
@@ -1160,51 +1160,51 @@
           "marketRationale": "Policy enters a neutral stance for the remainder of the quarter as the RBA monitors the recovery of the manufacturing sector. Market participants will look for signals of a terminal rate floor around the 4% handle."
         }
       ],
-      "whatChanged": "The latest headline—a Federal Reserve Board comment request on updating more than 20 fixed-dollar thresholds across US banking regulations—is administrative rather than an immediate US policy shock, leaving domestic fundamentals and risk sentiment in control of AUD price action. Risk aversion remains entrenched with VIX above 20 at 20.38, HY spreads at 371 bps, and Gold elevated at $3677.9, keeping high-beta commodity currencies pressured alongside the 28/100 dovish signal.",
-      "rateTriggerGuidance": "With policy holding at 4.35%, desks are focused on whether softening labor slack (4.86% unemployment) forces the RBA to validate dovish easing pricing despite the glaring 13.56% CPI print. A shift away from dovish easing requires either a sharp tightening in the unemployment rate alongside stabilizing risk sentiment, or credible repricing that lifts the 10Y yield well above 4.99% to compress the -8.57% real-yield deficit.",
-      "committeeDynamics": "The RBA faces an acute policy credibility bind: the 28/100 dovish-easing score signals tolerance for labor-market protection as unemployment reaches 4.86%, even while 13.56% CPI creates severe real-rate erosion (-8.57% Real 10Y). Until the committee explicitly prioritizes restoring positive real yields over shielding employment, the board's perceived reaction function tilts dovish relative to underlying inflation pressure.",
+      "whatChanged": "The latest headline—a Federal Reserve Board comment proposal to update more than 20 fixed-dollar thresholds across US banking regulations—is procedural housekeeping rather than a direct policy shock for the RBA, leaving AUD anchored to its negative real carry profile and risk-off macro backdrop.",
+      "rateTriggerGuidance": "Dovish easing pressure intensifies if unemployment rises further above 4.86% or global risk stress deepens beyond VIX 20.38 and HY 371 bps; hawkish repricing requires the RBA to pivot directly toward containing the 13.56% CPI reading alongside a stabilisation in risk appetite.",
+      "committeeDynamics": "The RBA faces an acute policy trade-off between severely negative real rates (-8.57% Real10Y) driven by 13.56% CPI and rising domestic slack at 4.86% unemployment, with the live model weighting cyclical vulnerability and RISK-OFF transmission heavily toward a Dovish Easing bias at the 4.35% policy rate.",
       "hawkDove": {
         "score": 10.0,
         "label": "LEANING HAWKISH",
-        "rationale": "Aligned directly with the live 28/100 composite score (0=ultra-dovish, 100=ultra-hawkish), reflecting a bearish, dovish-easing stance driven by 4.86% unemployment and negative real yields (-8.57%) despite 13.56% CPI and a 4.35% policy rate.",
+        "rationale": "At 28.0/100 (Dovish Easing), the score reflects heavy weight on softening labour conditions (4.86% unemployment) and RISK-OFF macro drag (VIX 20.38, HY 371 bps) keeping policy anchored at 4.35%, even though the 13.56% CPI print leaves Real10Y deeply negative at -8.57%.",
         "latestSpeeches": [
           "RBA Policy Statement: Maintaining Restraint to Guarantee Price Stability",
           "RBA Minutes: Board Evaluates Persistently High Core Inflation and Labor Dynamics"
         ]
       },
       "readabilityBrief": {
-        "whatCentralBankIsDoing": "Holding its policy rate at 4.35% while leaning dovish (28/100 score) as unemployment rises to 4.86%, even as headline CPI sits at 13.56% and leaves real 10-year yields deeply negative at -8.57%.",
-        "whyItMovesCurrency": "Currencies struggle when inflation far exceeds bond yields because real returns evaporate. Pair that -8.57% real-yield gap with nervous global markets (VIX 20.38, HY 371 bps, Gold $3677.9), and investors naturally rotate out of risk-sensitive AUD.",
-        "howDesksTradeIt": "Treat AUD rallies as fading opportunities against defensive funding or stronger-carry G8 peers until either real yields meaningfully improve or the global risk-off regime cools."
+        "whatCentralBankIsDoing": "The RBA holds its policy rate at 4.35% while the live macro signal flags a Dovish Easing stance (28/100), navigating a tension between rising unemployment (4.86%) and very high CPI (13.56%).",
+        "whyItMovesCurrency": "Investors avoid currencies whose inflation-adjusted bond yields are deeply negative (-8.57% Real10Y) during fearful RISK-OFF markets (VIX 20.38, HY 371 bps, Gold $3677.9), keeping selling pressure on AUD.",
+        "howDesksTradeIt": "FX desks favour fading AUD rallies or holding modest AUD shorts against safer currencies, while monitoring risk indicators and inflation surprises that could abruptly shift rate expectations."
       },
       "views": {
-        "inflation": "Headline CPI at 13.56% is driving deeply negative Real 10Y yields (-8.57%) against a 4.99% nominal 10Y yield, creating severe purchasing-power and FX depreciation drag.",
-        "growth": "Growth signals are strained by the contradiction between high inflation pressures and slackening employment, reinforcing the bearish 28/100 dovish-easing posture.",
-        "labour": "Unemployment at 4.86% underscores material softening in labor demand, anchoring market expectations toward dovish policy relief from the 4.35% cash rate.",
-        "risk": "Firmly RISK-OFF with VIX at 20.38, HY credit spreads at 371 bps, and Gold at $3677.9—a textbook headwind for high-beta, cyclically sensitive AUD."
+        "inflation": "CPI at 13.56% drives Real10Y down to -8.57% against a 4.99% nominal 10Y yield and 4.35% policy rate, severely eroding AUD's real purchasing power and real carry cushion.",
+        "growth": "The RISK-OFF backdrop (VIX 20.38, HY 371 bps, defensive Gold bid at $3677.9) weighs on cyclically sensitive Australian growth expectations and external beta.",
+        "labour": "Unemployment at 4.86% signals meaningful slack in the labour market, reinforcing the model's Dovish Easing lean despite elevated headline inflation.",
+        "risk": "Firmly RISK-OFF conditions (VIX 20.38, HY spreads at 371 bps, Gold $3677.9) create sustained capital-flow headwinds for high-beta AUD."
       },
-      "thesisHeadline": "Deeply Negative Real Yields and Risk-Off Stress Keep AUD a High-Beta Fade",
+      "thesisHeadline": "Bearish AUD as Real Yield Collapse Meets Risk-Off Beta",
       "reasons": [
-        "Real 10Y yield of -8.57% provides no real-return compensation for foreign bondholders, encouraging capital outflows.",
-        "Elevated unemployment at 4.86% justifies a dovish bias around the 4.35% policy rate, capping front-end yield support.",
-        "Global risk aversion highlighted by Gold at $3677.9, VIX at 20.38, and HY spreads at 371 bps drives defensive flows out of AUD."
+        "Real10Y at -8.57% destroys real carry support and signals persistent purchasing-power erosion relative to the 4.35% policy rate.",
+        "Global risk aversion (VIX 20.38, HY 371 bps, Gold $3677.9) historically compresses AUD valuation as investors rotate toward defensive assets.",
+        "Unemployment at 4.86% reduces the RBA's perceived room to tighten aggressively, aligning with the bearish 28/100 Dovish Easing score."
       ],
-      "flipRisk": "Sharp repricing higher in front-end and 10Y yields (above 4.99%) if the RBA unexpectedly responds to 13.56% CPI with firmer hawkish rhetoric, or a sudden global risk-on reversal pulling VIX below 20.38 and compressing HY spreads, sparking short-covering in AUD.",
+      "flipRisk": "Primary upside squeeze risk stems from the sharp divergence between 13.56% CPI and the 28/100 Dovish Easing posture; if markets price an abrupt hawkish response to inflation ahead of labour concerns (4.86% unemployment) or if global risk sentiment sharply rebounds, bearish AUD positioning could unwind rapidly.",
       "mostImportantDrivers": [
-        "Severe negative Real 10Y yield of -8.57% (4.99% nominal 10Y vs. 13.56% CPI) eroding AUD's real-carry floor.",
-        "Dovish-easing RBA pricing (28/100 score) anchored by elevated 4.86% unemployment despite the 4.35% policy rate.",
-        "RISK-OFF cross-asset regime (VIX 20.38, HY 371 bps, Gold $3677.9) weighing directly on pro-cyclical FX."
+        "Deeply negative real 10Y yields (-8.57%) driven by 13.56% CPI against a 4.99% nominal 10Y yield",
+        "RISK-OFF global macro regime (VIX 20.38, HY 371 bps, Gold $3677.9) penalising high-beta FX",
+        "Labour market slack at 4.86% unemployment supporting a Dovish Easing policy bias at 4.35%"
       ],
       "bearishReasons": [
-        "Negative Real 10Y yield (-8.57%) paired with a 28/100 dovish-easing stance undermines AUD carry and credibility.",
-        "RISK-OFF regime (VIX 20.38, HY 371 bps) disproportionately punishes commodity-linked high-beta currencies."
+        "Negative real yields (-8.57%) combined with elevated HY spreads (371 bps) discourage unhedged foreign inflows into AUD duration.",
+        "Lack of direct AUD-supportive policy news amid administrative US banking-threshold headlines leaves the downtrend dominated by risk-off flows."
       ],
       "convictionNote": {
         "level": "Moderate",
         "persistencePct": 68,
         "horizon": "2-6 weeks",
-        "sizingNote": "Use standard tactical bearish sizing; respect two-way headline volatility given the wide gap between 13.56% CPI and a 28/100 dovish-easing score.",
-        "refuteTrigger": "A hawkish RBA pivot away from dovish easing accompanied by meaningful compression of Real 10Y yields from -8.57% and a transition out of the RISK-OFF regime (VIX pulling decisively lower alongside tighter HY spreads below 371 bps)."
+        "sizingNote": "Use scaled tactical shorts in AUD against lower-beta defensive currencies while keeping disciplined risk limits around inflation-driven nominal yield spikes.",
+        "refuteTrigger": "Clear transition out of RISK-OFF (VIX retreating well below 20.38 and HY tightening from 371 bps) paired with nominal yield repricing above 4.99% that materially compresses the -8.57% Real10Y gap."
       },
       "cot": {
         "cftcCode": "232741",
@@ -1226,11 +1226,11 @@
         "gold": -0.02,
         "sp500": -0.05
       },
-      "voteSplit": "Consensus Hold (Unanimous)",
-      "policyStatementUpdatedAt": "2026-12-19T13:15:57.545463+00:00",
+      "voteSplit": "Consensus-oriented (no verified tally in live feed)",
+      "policyStatementUpdatedAt": "2026-12-19T13:32:41.335878+00:00",
       "lastSpeechAt": "2026-12-19T10:59:24.670831+00:00",
       "readabilityUpdatedAt": "2026-12-19T10:59:24.670831+00:00",
-      "dossierUpdatedAt": "2026-12-19T13:15:57.545463+00:00"
+      "dossierUpdatedAt": "2026-12-19T13:32:41.335878+00:00"
     },
     "NZD": {
       "bank": "Reserve Bank of New Zealand (RBNZ)",
@@ -1242,10 +1242,10 @@
       "real10y": -8.97,
       "cpi": 13.75,
       "unemp": 5.7,
-      "reerValuation": "UNDERVALUED",
-      "reerDeviationPct": -3.5,
-      "theRead": "NZD remains firmly bearish (17/100, Dovish Easing) as a 2.5% RBNZ policy rate and 4.78% 10Y yield are heavily overwhelmed by 13.75% CPI, driving real 10Y yields to -8.97% while unemployment sits at 5.7% inside a RISK-OFF regime (VIX 20.38, HY 371 bps, Gold $3677.9).",
-      "thesisSummary": "Maintain a bearish NZD bias and sell rallies as the dovish 17/100 RBNZ profile (Policy 2.5%), extreme real-yield erosion (-8.97% Real10Y from 13.75% CPI versus a 4.78% 10Y yield), and 5.7% unemployment coincide with a hostile RISK-OFF backdrop (VIX 20.38, HY 371 bps, Gold $3677.9). The Fed's regulatory threshold proposal is non-directional for NZD fundamentals.",
+      "reerValuation": "OVERVALUED",
+      "reerDeviationPct": 3.8,
+      "theRead": "NZD screens solidly bearish at a 17/100 Dovish Easing score as a 2.5% policy rate and 5.7% unemployment keep the RBNZ tilted toward accommodation while a 13.75% CPI reading pushes the real 10Y yield to -8.97% (vs 4.78% nominal 10Y). Layered onto a risk-off global backdrop (VIX 20.38, HY 371 bps, Gold $3677.9), the high-beta Kiwi lacks both real-yield carry support and external cyclical tailwinds.",
+      "thesisSummary": "Stay tactically short NZD as a 17/100 Dovish Easing score, 2.5% policy rate, and 5.7% unemployment remove monetary-support floors while -8.97% real 10Y yields destroy real carry attractiveness. Global risk-off signals (VIX 20.38, HY 371 bps, Gold $3677.9) reinforce downside beta and favour defensive funding or safe-haven legs over NZD.",
       "conviction": "Low Conviction",
       "scoreBreakdown": {
         "centralBankPolicy": 33,
@@ -1257,51 +1257,51 @@
         "beatsCount": 3,
         "missesCount": 5
       },
-      "thesisHeadline": "Bearish NZD on -8.97% Real Yields, 5.7% Unemployment, and Risk-Off Regime",
+      "thesisHeadline": "Bearish NZD on -8.97% Real 10Y Yields, 5.7% Unemployment, and Risk-Off Regime",
       "reasons": [
-        "RBNZ dovish stance (17/100) keeps the 2.5% policy rate sharply behind 13.75% inflation, crushing real carry.",
-        "Elevated 5.7% unemployment constrains the committee's willingness to tighten defensively even with 10Y nominal yields at 4.78%.",
-        "Cross-asset stress signaled by VIX 20.38, HY spreads at 371 bps, and Gold at $3677.9 consistently penalizes NZD exposure."
+        "Carry appeal is severely compromised by a 2.5% policy rate and -8.97% real 10Y yield relative to G8 alternatives",
+        "Rising domestic slack (5.7% unemployment) limits RBNZ appetite for hawkish repricing",
+        "Global risk aversion (VIX 20.38, HY 371 bps) drives outflows from cyclical commodity FX"
       ],
-      "flipRisk": "Primary upside risk to NZD stems from an abrupt RBNZ credibility pivot to combat 13.75% CPI, or a sharp global risk-on rally that compresses HY spreads below 371 bps and lowers VIX from 20.38. Traders should also verify data-release integrity around extreme CPI readings to guard against sharp mean-reversion squeezes.",
-      "whatChanged": "The latest headline context is administrative and US-centric—the Federal Reserve Board invited comment on a proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect economic changes—offering no direct catalyst for RBNZ policy repricing and leaving NZD anchored to its weak domestic real-yield profile and risk-off beta.",
-      "rateTriggerGuidance": "With Policy at 2.5% and unemployment already at 5.7%, further dovish easing remains the base-case bias unless incoming data force the RBNZ to pivot toward inflation defense against the 13.75% CPI reading. Material disinflation toward the 4.78% 10Y yield would narrow the real-yield deficit, whereas further labour-market softening above 5.7% strengthens easing expectations.",
-      "committeeDynamics": "The 17/100 Dovish Easing score indicates the committee is prioritizing labour-market slack (5.7% unemployment) and growth stabilization over defensive tightening despite extreme inflation (13.75%), creating acute policy-credibility tension alongside deeply negative -8.97% real 10Y yields.",
+      "flipRisk": "Primary upside squeeze risk stems from either a sudden hawkish RBNZ pivot responding to 13.75% CPI (or sharp repricing of nominal yields higher from 4.78%) or a broad global risk-on relief rally collapsing VIX from 20.38.",
+      "whatChanged": "The latest headline—a Federal Reserve Board proposal inviting comment on updating over 20 fixed-dollar banking regulation thresholds—is procedural US supervisory housekeeping with negligible direct transmission to RBNZ policy or NZD pricing. The dominant active shift remains the risk-off cross-asset regime alongside severely negative NZD real yields (-8.97%) and elevated 5.7% unemployment.",
+      "rateTriggerGuidance": "With policy at 2.5% and unemployment at 5.7%, further labour-market softening above 5.7% reinforces easing bias. However, desks must monitor whether the 13.75% CPI reading reflects an acute inflation shock or a data-feed distortion: sustained double-digit inflation would box in the RBNZ and risk a stagflationary policy hold, whereas confirmation of moderating price pressures keeps the dovish path intact.",
+      "committeeDynamics": "Live positioning flags a Dovish Easing stance (Score 17/100), reflecting priority on arresting domestic slack at 5.7% unemployment despite severe real-yield erosion (-8.97%). Policymakers face acute tension between soft labour conditions and extreme headline inflation (13.75%).",
       "hawkDove": {
-        "score": -6.6,
+        "score": 10.0,
         "label": "BALANCED / NEUTRAL",
-        "rationale": "Scored -6.6 on a -10 (max dovish) to +10 (max hawkish) scale, directly mapped from the 17/100 Dovish Easing score. Despite 13.75% CPI, the 2.5% policy rate, 5.7% unemployment, and -8.97% Real10Y confirm an overwhelmingly dovish stance.",
+        "rationale": "Directly anchored to the live composite Score of 17/100 (Dovish Easing on a 0=maximum dovish to 100=maximum hawkish scale), driven by 5.7% unemployment and a 2.5% policy posture.",
         "latestSpeeches": [
           "RBNZ Policy Review: Balancing target inflation against emerging labor slack",
           "Governor Address: Navigating policy duration in an uncertain global environment"
         ]
       },
       "readabilityBrief": {
-        "whatCentralBankIsDoing": "The RBNZ is maintaining a Dovish Easing stance (17/100) with its policy rate at 2.5%, prioritizing soft labour conditions (5.7% unemployment) even as inflation prints at 13.75%.",
-        "whyItMovesCurrency": "Because 10Y bond yields (4.78%) sit far below inflation (13.75%), investors face a -8.97% real return, eroding demand for NZD—especially when global markets are in RISK-OFF mode.",
-        "howDesksTradeIt": "FX desks look to fade NZD rallies against safe-haven peers, treating the Fed's routine banking-threshold consultation as noise while tracking RBNZ guidance, CPI trends, VIX (20.38), and HY spreads (371 bps) as key risk triggers."
+        "whatCentralBankIsDoing": "The RBNZ holds a Dovish Easing bias (17/100) with policy at 2.5%, leaning toward supporting a softening labour market (5.7% unemployment) despite extreme headline inflation (13.75%).",
+        "whyItMovesCurrency": "Real 10Y yields at -8.97% (4.78% nominal 10Y minus 13.75% CPI) destroy NZD's real-return cushion while global risk-off stress (VIX 20.38, HY 371 bps, Gold $3677.9) drives investors out of cyclical Kiwi exposure.",
+        "howDesksTradeIt": "FX desks express moderate NZD shorts against lower-beta or safe-haven currencies while keeping disciplined stops against stagflationary hawkish-pivot headlines or abrupt risk-on reversals."
       },
       "views": {
-        "inflation": "CPI at 13.75% dramatically outpaces both the 2.5% policy rate and the 4.78% 10Y nominal yield, locking in a punitive -8.97% Real10Y that erodes purchasing power and real carry appeal.",
-        "growth": "Underlying domestic momentum appears strained given the dovish policy stance and weak labour backdrop; the 228 bps spread between the 4.78% 10Y yield and 2.5% policy rate reflects elevated inflation and term risk premia rather than robust expansion.",
-        "labour": "Unemployment at 5.7% signals meaningful spare capacity and provides the core justification for the RBNZ keeping its accommodative 2.5% policy setting and dovish bias.",
-        "risk": "Global conditions remain RISK-OFF (VIX 20.38, HY 371 bps, Gold $3677.9), presenting a persistent headwind for high-beta NZD. The Fed's banking threshold comment proposal is procedural and does not materially shift macro risk appetite."
+        "inflation": "CPI at 13.75% against a 4.78% 10Y nominal yield drives real 10Y yields to -8.97%, severely eroding NZD purchasing power and real carry; desks should verify underlying CPI series composition for potential base/feed anomalies alongside stagflation risk.",
+        "growth": "The wide nominal curve slope (2.5% policy vs 4.78% 10Y) signals elevated inflation and term premia rather than domestic growth strength, while a small open economy faces demand headwinds under a global risk-off regime.",
+        "labour": "Unemployment at 5.7% points to clear domestic labour-market slack, anchoring the RBNZ's 17/100 dovish posture and curbing wage-led tightening conviction.",
+        "risk": "Firm risk-off conditions (VIX 20.38, HY spreads at 371 bps, Gold at $3677.9) actively pressure high-beta G8 currencies like NZD. The Fed's banking-threshold comment proposal carries minimal standalone FX risk premium."
       },
       "mostImportantDrivers": [
-        "Deeply negative real yields (Real10Y -8.97%) driven by 13.75% CPI far exceeding the 4.78% 10Y yield and 2.5% policy rate.",
-        "Labour-market slack (5.7% unemployment) reinforcing the RBNZ's Dovish Easing posture (17/100 score).",
-        "RISK-OFF global macro regime (VIX 20.38, HY 371 bps, Gold $3677.9) pressuring cyclical, high-beta NZD."
+        "Deeply negative real 10Y yield (-8.97%) created by 13.75% CPI against a 4.78% nominal 10Y yield",
+        "Labour-market slack (5.7% unemployment) reinforcing RBNZ Dovish Easing (Score 17/100) with policy at 2.5%",
+        "Risk-off cross-asset regime (VIX 20.38, HY 371 bps, Gold $3677.9) weighing on high-beta Kiwi exposure"
       ],
       "bearishReasons": [
-        "Punitive -8.97% Real10Y yield drives capital outflow pressure and undermines structural NZD valuation support.",
-        "Persistent RISK-OFF regime paired with 5.7% unemployment skews asymmetric downside risk lower for NZD."
+        "Persistent real-yield erosion (-8.97% Real 10Y) and Dovish Easing score (17/100) undermine medium-term capital inflows",
+        "Risk-off regime with Gold at $3677.9 and HY at 371 bps amplifies NZD downside convexity"
       ],
       "convictionNote": {
-        "level": "High",
-        "persistencePct": 75,
+        "level": "Moderate",
+        "persistencePct": 72,
         "horizon": "1-3 months",
-        "sizingNote": "Full-to-overweight short NZD exposure versus defensive funding currencies, scaling into corrective bounces while anchored to the 17/100 dovish score and -8.97% real yield.",
-        "refuteTrigger": "A decisive RBNZ hawkish pivot tightening above the 2.5% policy setting, a sharp drop in CPI from 13.75% that restores real yields, or a sustained shift out of RISK-OFF with VIX moving well below 20.38 and HY narrowing below 371 bps."
+        "sizingNote": "Deploy moderate short exposure rather than max conviction sizing, reserving risk budget for two-way volatility if the 13.75% CPI print forces an abrupt stagflationary policy re-evaluation or undergoes revision.",
+        "refuteTrigger": "Sustained improvement in global risk appetite (VIX declining well below 20.38 and HY spreads tightening markedly below 371 bps), unemployment improving materially beneath 5.7%, or an RBNZ shift lifting the Score back toward neutral (50/100)."
       },
       "cot": {
         "cftcCode": "112741",
@@ -1323,11 +1323,11 @@
         "gold": -0.12,
         "sp500": -0.14
       },
-      "voteSplit": "Consensus Hold",
-      "policyStatementUpdatedAt": "2026-12-19T13:15:57.545463+00:00",
+      "voteSplit": "Not published in live feed; directional consensus aligns with Dovish Easing (Score 17/100).",
+      "policyStatementUpdatedAt": "2026-12-19T13:32:41.335878+00:00",
       "lastSpeechAt": "2026-12-19T10:59:24.670831+00:00",
       "readabilityUpdatedAt": "2026-12-19T10:59:24.670831+00:00",
-      "dossierUpdatedAt": "2026-12-19T13:15:57.545463+00:00"
+      "dossierUpdatedAt": "2026-12-19T13:32:41.335878+00:00"
     },
     "CAD": {
       "bank": "Bank of Canada (BoC)",
@@ -1339,10 +1339,10 @@
       "real10y": 1.4,
       "cpi": 2.32,
       "unemp": 6.4,
-      "reerValuation": "UNDERVALUED",
-      "reerDeviationPct": -3.2,
-      "theRead": "The Bank of Canada (BoC) is firmly parked in a balanced, data-dependent hold at a 2.25% policy rate (Neutral score 50/100), navigating a classic late-cycle divergence between slightly warm CPI (2.32%) and soft domestic labour conditions (6.4% unemployment). With the 10Y yield at 3.72% and the real 10Y at 1.4%, term premia and inflation expectations remain anchored, leaving CAD primarily driven by external risk sentiment as the macro tape sits in a RISK-OFF regime (VIX 20.38, HY 371 bps, Gold $3677.9).",
-      "thesisSummary": "With the BoC anchored at 2.25% and balanced between 2.32% CPI and 6.4% unemployment, domestic policy offers little directional catalyst. Procedural US banking-threshold proposals are noise for FX carry, leaving CAD vulnerable to defensive positioning in a VIX 20.38 / HY 371 bps environment.",
+      "reerValuation": "FAIR VALUE",
+      "reerDeviationPct": -1.2,
+      "theRead": "CAD sits squarely in a neutral holding pattern with the Bank of Canada parked at a 2.25% policy rate and a composite score of 50/100 (Neutral Hold). Domestic fundamentals are cleanly offsetting: headline CPI at 2.32% remains slightly above the 2.0% target midpoint, while 6.4% unemployment signals persistent labour market slack that precludes any hawkish pivot. Outside domestic rates, a RISK-OFF macro regime (VIX 20.38, HY spreads at 371 bps, Gold at $3677.9) keeps a defensive lid on cyclical CAD upside, favoring range-trading and relative-value crosses over outright directional conviction.",
+      "thesisSummary": "The Bank of Canada's Neutral Hold at 2.25% balances sticky-but-contained 2.32% CPI against loose 6.4% unemployment, leaving CAD without a strong domestic rate catalyst. Against a RISK-OFF cross-asset backdrop, upside rallies face tactical resistance while positive real 10Y yields of 1.4% limit disorderly depreciation.",
       "conviction": "Moderate Conviction",
       "scoreBreakdown": {
         "centralBankPolicy": 51,
@@ -1418,51 +1418,51 @@
           "marketRationale": "Pricing remains flat for the autumn as the BoC reaches its peak restrictive territory to cool service-sector inflation. Policy symmetry with the Fed remains the primary driver for maintaining these elevated levels."
         }
       ],
-      "whatChanged": "BoC domestic pricing remains anchored at neutral, with no shift in the 2.25% policy setting. On the US headline front, the Federal Reserve Board's invitation for comment on updating more than 20 fixed-dollar banking regulation thresholds reflects routine inflation/economic indexing rather than a monetary policy signal, leaving North American rate-differential expectations broadly unchanged while RISK-OFF positioning continues to dominate FX flows.",
-      "rateTriggerGuidance": "Upside/hawkish risk requires sustained CPI re-acceleration toward the upper end of the BoC's 1-3% control range alongside a meaningful tightening in the 6.4% unemployment rate. Downside/dovish risk activates if labour market slack widens further or core inflation cools decisively below 2.0%, compelling markets to price renewed easing off the 2.25% policy floor.",
-      "committeeDynamics": "Governing Council remains squarely balanced around its neutral posture, weighing sticky headline price pressures at 2.32% against visible excess supply reflected in the 6.4% jobless rate. Without a decisive break in either inflation or employment data, the committee prefers patience and optionality over preemptive policy adjustments.",
+      "whatChanged": "The latest US headline—the Federal Reserve Board inviting comment on updating more than 20 fixed-dollar banking regulation thresholds—is administrative housekeeping aimed at aligning oversight with economic scale rather than a monetary policy catalyst. It leaves cross-border rate expectations unchanged, keeping the marginal pricing driver for CAD firmly anchored to global risk sentiment (VIX above 20, elevated gold bids) and domestic BoC policy inertia at 2.25%.",
+      "rateTriggerGuidance": "With policy steady at 2.25%, a dovish break requires unemployment pushing decisively above 6.7%-6.8% or CPI retreating durably below 1.8%-2.0%, opening the door to renewed easing expectations. A hawkish repricing requires CPI re-accelerating above 2.7%-2.8% alongside meaningful labour absorption dragging unemployment back under 6.0%. Until either threshold clears, front-end CAD rates remain anchored while the 10Y holds near 3.72%.",
+      "committeeDynamics": "The BoC Governing Council operates in a deliberate wait-and-see posture, balancing residual inflation vigilance (2.32% CPI) against rising evidence of spare capacity in the labour market (6.4% unemployment). Neither camp holds sufficient data conviction to break policy neutrality, keeping forward guidance explicitly data-dependent.",
       "hawkDove": {
         "score": 0.0,
         "label": "BALANCED / NEUTRAL",
-        "rationale": "Perfectly balanced 0.0 score matching the 50/100 Neutral Hold rating, as modestly above-target CPI (2.32%) and a healthy 1.4% real 10Y yield offset soft 6.4% unemployment and external RISK-OFF conditions.",
+        "rationale": "A 0.0 neutral reading directly mirrors the 50/100 composite score and 2.25% Neutral Hold stance: minor upward pressure from 2.32% CPI is neutralized almost one-for-one by slack from 6.4% unemployment, leaving no directional policy bias.",
         "latestSpeeches": [
           "No fresh RSS headline available; tracking live macro metrics.",
           "Governing council emphasizes flexibility amid shifting global cross-asset regimes."
         ]
       },
       "readabilityBrief": {
-        "whatCentralBankIsDoing": "The Bank of Canada is keeping interest rates on hold at 2.25%, waiting to see whether slightly elevated inflation (2.32%) or elevated unemployment (6.4%) takes the lead before making its next move.",
-        "whyItMovesCurrency": "When domestic interest rates are frozen in neutral, CAD takes its cues from global investor mood—and right now a cautious RISK-OFF backdrop (VIX 20.38, Gold $3677.9) tends to weigh on growth-sensitive currencies.",
-        "howDesksTradeIt": "FX desks fade aggressive moves driven purely by routine regulatory headlines like the Fed threshold proposal, preferring to express cautious CAD views against safe-haven currencies while watching upcoming Canadian jobs and inflation releases for the next BoC breakout signal."
+        "whatCentralBankIsDoing": "The Bank of Canada is sitting firmly on the sidelines with its policy rate at 2.25%, waiting to see whether slightly elevated inflation (2.32%) cools further or elevated unemployment (6.4%) drags the economy lower.",
+        "whyItMovesCurrency": "Because domestic rate policy is on pause with no immediate hike or cut signaled, CAD lacks a strong local tailwind and trades primarily off global risk mood—which is currently defensive—and relative real yields (1.4% on the 10Y).",
+        "howDesksTradeIt": "Desks fade extreme swings in CAD ranges using disciplined half-size risk, staying cautious on long CAD exposure during RISK-OFF sessions while watching unemployment and CPI releases for the next decisive policy breakout."
       },
       "views": {
-        "inflation": "At 2.32%, headline CPI sits modestly above the 2.0% midpoint but comfortably inside the 1-3% control band, with a 1.4% real 10Y yield against a 3.72% nominal 10Y implying steady long-run inflation expectations.",
-        "growth": "A steep +147 bps spread between the 10Y yield (3.72%) and policy rate (2.25%) signals resilient nominal curve steepness, though ongoing labour slack tempers expectations for an immediate domestic demand rebound.",
-        "labour": "Unemployment at 6.4% remains the primary dovish offset on the BoC dashboard, evidencing spare capacity that dampens wage-push concerns and limits scope for hawkish repricing.",
-        "risk": "Broad RISK-OFF conditions—evidenced by VIX at 20.38, HY credit spreads at 371 bps, and Gold at $3677.9—pose a persistent external headwind for cyclical, high-beta FX exposure like CAD."
+        "inflation": "At 2.32%, headline inflation hovers modestly above the BoC 2.0% midpoint but comfortably within the 1%-3% control band, validating patience and preserving a positive 1.4% real 10Y yield.",
+        "growth": "Growth momentum appears muted and below potential; the steep 147 bps spread between the 2.25% policy rate and the 3.72% 10Y yield reflects term premium and lingering macro uncertainty rather than robust domestic expansion.",
+        "labour": "Unemployment at 6.4% points to clear domestic labour slack, dampening upside wage risks and serving as the primary dovish counterweight preventing a hawkish repricing of the BoC path.",
+        "risk": "The broader RISK-OFF tape (VIX 20.38, HY 371 bps, Gold $3677.9) penalizes high-beta, cyclical currencies like CAD, amplifying vulnerability against traditional safe havens while capping rallies even when domestic yields stabilize."
       },
-      "thesisHeadline": "Neutral BoC Hold Leaves CAD Exposed to Risk-Off Headwinds",
+      "thesisHeadline": "Neutral BoC at 2.25% anchors rangebound CAD beneath a RISK-OFF ceiling",
       "reasons": [
-        "Policy rate at 2.25% aligns with a balanced 50/100 Neutral Hold assessment, limiting near-term surprise easing risk.",
-        "Contained CPI at 2.32% paired with a positive 1.4% real 10Y yield preserves real-rate credibility and anchors long-end bond expectations.",
-        "Procedural Federal Reserve proposals to adjust over 20 fixed-dollar regulatory thresholds leave cross-border policy expectations undisturbed."
+        "BoC policy at 2.25% sits in neutral territory with a 50/100 score, discouraging aggressive one-way rates positioning",
+        "A positive 1.4% real 10Y yield offers fundamental valuation support and prevents runaway CAD selloffs on minor data misses",
+        "Recent US Fed banking threshold rulemaking is non-monetary housekeeping, preserving the existing policy-rate equilibrium"
       ],
-      "flipRisk": "Symmetrical on the BoC curve but asymmetric in FX: a renewed RISK-ON relief rally would quickly lift CAD off defensive lows, whereas an acute credit widening past 371 bps HY or a further spike in unemployment above 6.4% would trigger rapid dovish repricing and sharper CAD downside.",
+      "flipRisk": "A sharp deterioration in global risk appetite compounded by a tick higher in Canadian unemployment above 6.6%-6.8% would quickly shift the BoC stance from Neutral Hold to a dovish easing bias, driving steeper CAD downside.",
       "mostImportantDrivers": [
-        "Global RISK-OFF cross-asset regime (VIX 20.38, HY 371 bps, Gold $3677.9) driving defensive FX demand over cyclical CAD exposure.",
-        "Domestic BoC trade-off between contained but slightly elevated CPI (2.32%) and loose labour conditions (6.4% unemployment).",
-        "Curve and real-yield anchoring (10Y at 3.72%, real 10Y at 1.4%) relative to the steady 2.25% policy rate."
+        "Global risk regime and cross-asset volatility (VIX 20.38, HY 371 bps, Gold $3677.9) dictating cyclical CAD beta",
+        "Domestic labour slack at 6.4% unemployment offsetting marginally above-target 2.32% CPI",
+        "Stable 1.4% real 10Y yield (3.72% nominal) cushioning the downside while policy holds at 2.25%"
       ],
       "bearishReasons": [
-        "Persistent RISK-OFF regime (VIX 20.38, HY 371 bps, Gold $3677.9) pressures pro-cyclical currencies regardless of steady domestic policy.",
-        "Elevated 6.4% unemployment skews asymmetric medium-term BoC tail risk toward easing should inflation soften toward 2.0%."
+        "Persistent RISK-OFF sentiment (VIX 20.38, HY 371 bps, Gold $3677.9) systematically weighs on CAD against defensive G8 peers",
+        "Elevated 6.4% unemployment leaves downside asymmetry open if growth deteriorates faster than inflation cools"
       ],
       "convictionNote": {
         "level": "Moderate",
         "persistencePct": 65,
-        "horizon": "4-8 weeks (next CPI and labour market prints)",
-        "sizingNote": "Keep directional CAD exposure tactical and light against G8 safe havens while domestic rates sit at neutral; favor relative-value expressions over outright policy bets.",
-        "refuteTrigger": "A decisive drop in VIX well below 20 paired with tightening HY spreads, or an upside CPI surprise that forces the front end to price hikes above the 2.25% policy rate."
+        "horizon": "1-3 months",
+        "sizingNote": "Deploy half-size tactical allocations focused on fading range extremes; avoid chasing directional breakouts unless risk sentiment decisively clears or flips.",
+        "refuteTrigger": "Headline CPI breaking sustainably below 1.8% or above 2.8%, unemployment accelerating past 6.8%, or VIX surging past 25 with HY spreads widening meaningfully above 400 bps."
       },
       "cot": {
         "cftcCode": "090741",
@@ -1484,11 +1484,11 @@
         "gold": 0.02,
         "sp500": -0.13
       },
-      "voteSplit": "5-2 Hold",
-      "policyStatementUpdatedAt": "2026-12-19T13:15:57.545463+00:00",
+      "voteSplit": "Consensus (BoC Governing Council does not publish individual vote splits)",
+      "policyStatementUpdatedAt": "2026-12-19T13:32:41.335878+00:00",
       "lastSpeechAt": "2026-12-19T10:59:24.670831+00:00",
       "readabilityUpdatedAt": "2026-12-19T10:59:24.670831+00:00",
-      "dossierUpdatedAt": "2026-12-19T13:15:57.545463+00:00"
+      "dossierUpdatedAt": "2026-12-19T13:32:41.335878+00:00"
     }
   },
   "theses": {},
