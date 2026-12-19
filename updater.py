@@ -18,7 +18,7 @@ from typing import Any
 
 FEED_PATH = Path("feed.json")
 G8 = ["USD", "EUR", "GBP", "JPY", "CHF", "AUD", "NZD", "CAD"]
-
+AI_COOLDOWN_HOURS = 12
 DEFAULT_HEADERS = {
     "User-Agent": "Mozilla/5.0 (compatible; AetherG8Bot/1.0; +https://github.com)",
     "Accept": "application/json,text/csv,application/xml,text/xml,*/*",
@@ -1063,34 +1063,17 @@ def recalculate_dynamic_g8_profiles(
         factors["corr_composite_tilt"] = _clamp((c_wti * (1.0 if ccy == "CAD" else 0.0) + c_sp * (0.8 if not is_risk_off else -0.8) - c_vix * 0.7), -2.5, 2.5)
 
         final_score = int(_clamp(round(50.0 + sum(factors.values())), 10, 95))
-        prof["score"] = final_score
-        prof["bias"] = "BULLISH" if final_score >= 60 else "BEARISH" if final_score <= 40 else "NEUTRAL"
-        prof["stance"] = "Hawkish Hold" if final_score >= 70 else "Gradual / Restrictive" if final_score >= 58 else "Neutral Hold" if final_score >= 42 else "Dovish Easing"
-        prof["scoreFactorsCount"] = len(factors)
-        prof["scoreFactors"] = {k: round(v, 2) for k, v in factors.items()}
-        prof["scoreBreakdown"] = {"beatsCount": beats, "missesCount": misses, "factorsEvaluated": len(factors)}
-        profiles[ccy] = prof
-
-    return profiles
-
-
-def _call_gemini_compact(prompt: str, api_key: str, model: str) -> dict[str, Any]:
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
-    payload = {
-        "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {"temperature": 0.4, "maxOutputTokens": 8192},
-    }
-    req = urllib.request.Request(
-        url,
-        data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type": "application/json"},
-        method="POST",
-    )
-    with urllib.request.urlopen(req, timeout=90) as resp:
-        raw = json.loads(resp.read().decode("utf-8"))
-    text = raw["candidates"][0]["content"]["parts"][0]["text"]
-    cleaned = re.sub(r"^`{3}(?:json)?\s*|\s*`{3}$", "", text.strip(), flags=re.IGNORECASE | re.DOTALL).strip()
-    return json.loads(cleaned)
+def _hours_since(iso_ts: str) -> float:
+    s = str(iso_ts or "").strip()
+    if not s:
+        return 9999.0
+    try:
+        dt_val = dt.datetime.fromisoformat(s.replace("Z", "+00:00"))
+        if dt_val.tzinfo is None:
+            dt_val = dt_val.replace(tzinfo=dt.timezone.utc)
+        return max(0.0, (dt.datetime.now(dt.timezone.utc) - dt_val).total_seconds() / 3600.0)
+    except Exception:
+        return 9999.0
 
 
 def _refresh_regime_narrative(cross_asset: dict[str, Any], stories: list[dict[str, Any]], api_key: str, model: str) -> None:
@@ -1116,10 +1099,19 @@ def _refresh_regime_narrative(cross_asset: dict[str, Any], stories: list[dict[st
         f"Key active headlines shaping the tape include: " + ("; ".join(geo_heads) if geo_heads else "ongoing central bank repricing and sovereign yield volatility") + "."
     )
     cross_asset["regimeSummary"] = f"{regime} regime driven by VIX {vix}, HY {hy} bps, WTI ${wti}, Gold ${gold}."
-    cross_asset["regimeNarrative"] = fallback
+    prev_narrative = str(cross_asset.get("regimeNarrative") or "")
+    if not prev_narrative or len(prev_narrative) < 300:
+        cross_asset["regimeNarrative"] = fallback
 
     if not api_key or os.getenv("SKIP_AI", "1") == "1":
         return
+
+    # Cooldown 12h pentru regimeNarrative (păstrează textul AI existent)
+    age_h = _hours_since(str(cross_asset.get("_regimeAiUpdatedAt") or ""))
+    if age_h < AI_COOLDOWN_HOURS and len(prev_narrative) > 500:
+        print(f"[SKIP] regimeNarrative AI cooldown active ({age_h:.1f}h / {AI_COOLDOWN_HOURS}h) — 0 € cost.")
+        return
+
     try:
         prompt = (
             f"Write a JSON object with key 'regimeNarrative' (650-950 words, 6 paragraphs separated by \\n\\n) explaining why global markets are in {regime} "
@@ -1129,6 +1121,7 @@ def _refresh_regime_narrative(cross_asset: dict[str, Any], stories: list[dict[st
         res = _call_gemini_compact(prompt, api_key, model)
         if isinstance(res.get("regimeNarrative"), str) and len(res["regimeNarrative"]) > 300:
             cross_asset["regimeNarrative"] = res["regimeNarrative"]
+            cross_asset["_regimeAiUpdatedAt"] = dt.datetime.now(dt.timezone.utc).isoformat().replace("+00:00", "Z")
     except Exception as exc:
         print(f"[WARN] Gemini regimeNarrative failed: {exc}")
 
@@ -1138,7 +1131,14 @@ def _refresh_single_ccy_ai(ccy: str, prof: dict[str, Any], stories: list[dict[st
         return prof
     ccy_heads = [s["title"] for s in stories if s.get("currency") == ccy][:8]
     latest_head = ccy_heads[0] if ccy_heads else ""
-    if prof.get("_lastAiHeadline") == latest_head and len(str(prof.get("thesisSummary") or "")) >= 2200:
+
+    # Cooldown 12h per valută: NU mai plătești din oră în oră chiar dacă apar știri noi
+    age_h = _hours_since(str(prof.get("dossierUpdatedAt") or ""))
+    has_long_text = len(str(prof.get("thesisSummary") or "")) >= 2200
+    if has_long_text and age_h < AI_COOLDOWN_HOURS:
+        print(f"[SKIP] {ccy} AI cooldown active ({age_h:.1f}h / {AI_COOLDOWN_HOURS}h) — 0 € cost.")
+        return prof
+    if has_long_text and prof.get("_lastAiHeadline") == latest_head:
         return prof
 
     context = (
