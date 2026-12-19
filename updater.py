@@ -428,8 +428,7 @@ def _call_gemini_compact(prompt: str, api_key: str, model: str, timeout: int = 2
         )
         if not text:
             return None
-        text = re.sub(r"^
-```(?:json)?\s*|\s*```$", "", text, flags=re.IGNORECASE | re.DOTALL).strip()
+        text = re.sub(r"^`{3}(?:json)?\s*|\s*`{3}$", "", text, flags=re.IGNORECASE | re.DOTALL).strip()
         parsed = json.loads(text)
         return parsed if isinstance(parsed, dict) else None
     except urllib.error.HTTPError as exc:
@@ -543,7 +542,6 @@ def recalculate_dynamic_g8_profiles(
         if ccy in live_cot:
             prof["cot"] = {**(prof.get("cot") or {}), **live_cot[ccy]}
 
-        # Pure dynamic score (1-100) from live metrics (does NOT depend on calendar forecast)
         score = 50.0
         score += max(-18.0, min(18.0, float(prof["real10y"]) * 10.0))
         if isinstance(prof.get("policy"), (int, float)):
