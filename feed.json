@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T19:03:48.808156Z",
+  "updatedAt": "2026-12-19T19:55:11.300318Z",
   "fxRates": {
     "USD/EUR": 0.93423,
     "USD/GBP": 0.78146,
@@ -90,7 +90,10 @@
         "longContracts": 34039,
         "shortContracts": 16422,
         "netContracts": 17617,
-        "signal": "NET LONG"
+        "signal": "NET LONG",
+        "contractName": "USD INDEX - ICE FUTURES U.S.",
+        "weeklyChange": 115,
+        "percentile52w": 99
       },
       "correlations": {
         "wti": 0.09,
@@ -98,7 +101,7 @@
         "sp500": -0.02,
         "vix": -0.18
       },
-      "score": 87,
+      "score": 88,
       "bias": "BULLISH",
       "stance": "Hawkish Hold",
       "scoreFactorsCount": 41,
@@ -118,18 +121,18 @@
         "cpi_stickiness_delta": 0.0,
         "inflation_real_buffer": 1.62,
         "cal_high_lt_7d": 3.2,
-        "cal_high_older": 2.3,
+        "cal_high_older": 5.0,
         "cal_med_recent": -3.4,
-        "cal_med_older": -1.95,
+        "cal_med_older": -2.5,
         "cal_low_recent": 0.0,
         "cal_seq_momentum": -3.0,
-        "cal_beat_miss_ratio": -1.2,
+        "cal_beat_miss_ratio": -1.8,
         "cal_upcoming_event_flag": 0.5,
         "news_high_lt_7d": 6.5,
         "news_high_older": 0.0,
         "news_med_recent": 3.34,
         "news_cb_yields": 3.0,
-        "news_geo_tariffs": 1.44,
+        "news_geo_tariffs": 1.28,
         "news_macro_data": 1.5,
         "news_net_flow": 2.0,
         "cot_sign": 2.8,
@@ -148,12 +151,12 @@
       "scoreBreakdown": {
         "ratesAndYields": 84,
         "inflationAndLabor": 62,
-        "calendarSurprises": 41,
+        "calendarSurprises": 45,
         "newsAndCatalysts": 95,
         "positioningAndPolicyStmt": 56,
         "riskRegimeAndCommodities": 53,
-        "beatsCount": 8,
-        "missesCount": 10,
+        "beatsCount": 17,
+        "missesCount": 20,
         "factorsEvaluated": 41
       }
     },
@@ -173,7 +176,10 @@
         "longContracts": 219041,
         "shortContracts": 299335,
         "netContracts": -80294,
-        "signal": "NET SHORT"
+        "signal": "NET SHORT",
+        "contractName": "EURO FX - CHICAGO MERCANTILE EXCHANGE",
+        "weeklyChange": -69941,
+        "percentile52w": 1
       },
       "correlations": {
         "wti": -0.09,
@@ -181,9 +187,9 @@
         "sp500": 0.26,
         "vix": -0.04
       },
-      "score": 58,
+      "score": 53,
       "bias": "NEUTRAL",
-      "stance": "Gradual / Restrictive",
+      "stance": "Neutral Hold",
       "scoreFactorsCount": 41,
       "scoreFactors": {
         "policy_level": 0.88,
@@ -201,12 +207,12 @@
         "cpi_stickiness_delta": 0.0,
         "inflation_real_buffer": 0.06,
         "cal_high_lt_7d": 0.0,
-        "cal_high_older": 1.6,
+        "cal_high_older": -0.5,
         "cal_med_recent": 1.7,
-        "cal_med_older": -0.35,
+        "cal_med_older": 0.0,
         "cal_low_recent": 0.0,
         "cal_seq_momentum": 0.6,
-        "cal_beat_miss_ratio": 0.6,
+        "cal_beat_miss_ratio": -2.4,
         "cal_upcoming_event_flag": 0.5,
         "news_high_lt_7d": 6.5,
         "news_high_older": 0.0,
@@ -231,12 +237,12 @@
       "scoreBreakdown": {
         "ratesAndYields": 48,
         "inflationAndLabor": 37,
-        "calendarSurprises": 62,
+        "calendarSurprises": 50,
         "newsAndCatalysts": 90,
         "positioningAndPolicyStmt": 45,
         "riskRegimeAndCommodities": 40,
-        "beatsCount": 6,
-        "missesCount": 5,
+        "beatsCount": 9,
+        "missesCount": 13,
         "factorsEvaluated": 41
       }
     },
@@ -253,10 +259,13 @@
       "real10y": 1.95,
       "cot": {
         "reportDate": "2026-12-16",
-        "longContracts": 9502,
-        "shortContracts": 19855,
-        "netContracts": -10353,
-        "signal": "NET SHORT"
+        "longContracts": 94399,
+        "shortContracts": 104504,
+        "netContracts": -10105,
+        "signal": "NET SHORT",
+        "contractName": "BRITISH POUND - CHICAGO MERCANTILE EXCHANGE",
+        "weeklyChange": 3275,
+        "percentile52w": 99
       },
       "correlations": {
         "wti": -0.03,
@@ -264,7 +273,7 @@
         "sp500": 0.3,
         "vix": -0.09
       },
-      "score": 83,
+      "score": 82,
       "bias": "BULLISH",
       "stance": "Hawkish Hold",
       "scoreFactorsCount": 41,
@@ -284,12 +293,12 @@
         "cpi_stickiness_delta": 0.0,
         "inflation_real_buffer": 2.34,
         "cal_high_lt_7d": 0.0,
-        "cal_high_older": -1.6,
+        "cal_high_older": -2.3,
         "cal_med_recent": 0.0,
         "cal_med_older": 1.15,
         "cal_low_recent": 0.0,
         "cal_seq_momentum": 1.2,
-        "cal_beat_miss_ratio": 0.6,
+        "cal_beat_miss_ratio": -0.6,
         "cal_upcoming_event_flag": 0.5,
         "news_high_lt_7d": 5.25,
         "news_high_older": 0.0,
@@ -299,7 +308,7 @@
         "news_macro_data": 0.5,
         "news_net_flow": 0.75,
         "cot_sign": -2.8,
-        "cot_imbalance_ratio": -1.59,
+        "cot_imbalance_ratio": -0.23,
         "reer_valuation_tilt": 0.0,
         "reer_deviation_stretch": -0.15,
         "policy_statement_hawk_dove": 0.0,
@@ -314,12 +323,12 @@
       "scoreBreakdown": {
         "ratesAndYields": 94,
         "inflationAndLabor": 59,
-        "calendarSurprises": 55,
+        "calendarSurprises": 50,
         "newsAndCatalysts": 83,
-        "positioningAndPolicyStmt": 34,
+        "positioningAndPolicyStmt": 39,
         "riskRegimeAndCommodities": 52,
-        "beatsCount": 5,
-        "missesCount": 4,
+        "beatsCount": 10,
+        "missesCount": 11,
         "factorsEvaluated": 41
       }
     },
@@ -339,7 +348,10 @@
         "longContracts": 157309,
         "shortContracts": 152485,
         "netContracts": 4824,
-        "signal": "NET LONG"
+        "signal": "NET LONG",
+        "contractName": "JAPANESE YEN - CHICAGO MERCANTILE EXCHANGE",
+        "weeklyChange": -9954,
+        "percentile52w": 1
       },
       "correlations": {
         "wti": -0.0,
@@ -347,7 +359,7 @@
         "sp500": -0.24,
         "vix": 0.07
       },
-      "score": 56,
+      "score": 54,
       "bias": "NEUTRAL",
       "stance": "Neutral Hold",
       "scoreFactorsCount": 41,
@@ -367,12 +379,12 @@
         "cpi_stickiness_delta": 0.0,
         "inflation_real_buffer": -1.5,
         "cal_high_lt_7d": 3.2,
-        "cal_high_older": -2.3,
+        "cal_high_older": -3.0,
         "cal_med_recent": -1.7,
-        "cal_med_older": 0.0,
+        "cal_med_older": -0.35,
         "cal_low_recent": 0.0,
         "cal_seq_momentum": 2.4,
-        "cal_beat_miss_ratio": -1.2,
+        "cal_beat_miss_ratio": -2.5,
         "cal_upcoming_event_flag": 0.5,
         "news_high_lt_7d": 6.5,
         "news_high_older": 0.0,
@@ -380,7 +392,7 @@
         "news_cb_yields": 3.0,
         "news_geo_tariffs": 0.0,
         "news_macro_data": 2.5,
-        "news_net_flow": 2.0,
+        "news_net_flow": 1.95,
         "cot_sign": 2.8,
         "cot_imbalance_ratio": 0.07,
         "reer_valuation_tilt": 1.6,
@@ -397,12 +409,12 @@
       "scoreBreakdown": {
         "ratesAndYields": 10,
         "inflationAndLabor": 64,
-        "calendarSurprises": 52,
+        "calendarSurprises": 46,
         "newsAndCatalysts": 92,
         "positioningAndPolicyStmt": 73,
         "riskRegimeAndCommodities": 45,
-        "beatsCount": 2,
-        "missesCount": 4,
+        "beatsCount": 4,
+        "missesCount": 9,
         "factorsEvaluated": 41
       }
     },
@@ -422,7 +434,10 @@
         "longContracts": 10274,
         "shortContracts": 31114,
         "netContracts": -20840,
-        "signal": "NET SHORT"
+        "signal": "NET SHORT",
+        "contractName": "SWISS FRANC - CHICAGO MERCANTILE EXCHANGE",
+        "weeklyChange": 2868,
+        "percentile52w": 99
       },
       "correlations": {
         "wti": 0.04,
@@ -430,7 +445,7 @@
         "sp500": -0.18,
         "vix": 0.19
       },
-      "score": 33,
+      "score": 31,
       "bias": "BEARISH",
       "stance": "Dovish Easing",
       "scoreFactorsCount": 41,
@@ -457,13 +472,13 @@
         "cal_seq_momentum": -1.8,
         "cal_beat_miss_ratio": -0.6,
         "cal_upcoming_event_flag": 0.5,
-        "news_high_lt_7d": 1.75,
+        "news_high_lt_7d": 0.0,
         "news_high_older": 0.0,
         "news_med_recent": 0.0,
-        "news_cb_yields": 0.69,
+        "news_cb_yields": 0.0,
         "news_geo_tariffs": 0.0,
         "news_macro_data": 0.0,
-        "news_net_flow": 0.15,
+        "news_net_flow": 0.0,
         "cot_sign": -2.8,
         "cot_imbalance_ratio": -2.27,
         "reer_valuation_tilt": -1.6,
@@ -481,11 +496,11 @@
         "ratesAndYields": 23,
         "inflationAndLabor": 57,
         "calendarSurprises": 39,
-        "newsAndCatalysts": 58,
+        "newsAndCatalysts": 50,
         "positioningAndPolicyStmt": 24,
         "riskRegimeAndCommodities": 57,
-        "beatsCount": 1,
-        "missesCount": 2,
+        "beatsCount": 2,
+        "missesCount": 3,
         "factorsEvaluated": 41
       }
     },
@@ -505,7 +520,10 @@
         "longContracts": 62307,
         "shortContracts": 150758,
         "netContracts": -88451,
-        "signal": "NET SHORT"
+        "signal": "NET SHORT",
+        "contractName": "AUSTRALIAN DOLLAR - CHICAGO MERCANTILE EXCHANGE",
+        "weeklyChange": -9489,
+        "percentile52w": 1
       },
       "correlations": {
         "wti": 0.22,
@@ -588,7 +606,10 @@
         "longContracts": 26094,
         "shortContracts": 72005,
         "netContracts": -45911,
-        "signal": "NET SHORT"
+        "signal": "NET SHORT",
+        "contractName": "NZ DOLLAR - CHICAGO MERCANTILE EXCHANGE",
+        "weeklyChange": 362,
+        "percentile52w": 99
       },
       "correlations": {
         "wti": 0.1,
@@ -596,7 +617,7 @@
         "sp500": 0.26,
         "vix": -0.27
       },
-      "score": 63,
+      "score": 62,
       "bias": "BULLISH",
       "stance": "Gradual / Restrictive",
       "scoreFactorsCount": 41,
@@ -616,12 +637,12 @@
         "cpi_stickiness_delta": 0.0,
         "inflation_real_buffer": 2.76,
         "cal_high_lt_7d": 0.0,
-        "cal_high_older": 0.0,
+        "cal_high_older": -0.7,
         "cal_med_recent": 0.0,
-        "cal_med_older": 0.0,
+        "cal_med_older": 0.35,
         "cal_low_recent": 0.0,
         "cal_seq_momentum": 0.0,
-        "cal_beat_miss_ratio": 0.0,
+        "cal_beat_miss_ratio": -0.6,
         "cal_upcoming_event_flag": 0.5,
         "news_high_lt_7d": 0.0,
         "news_high_older": 0.0,
@@ -646,12 +667,12 @@
       "scoreBreakdown": {
         "ratesAndYields": 91,
         "inflationAndLabor": 53,
-        "calendarSurprises": 51,
+        "calendarSurprises": 49,
         "newsAndCatalysts": 40,
         "positioningAndPolicyStmt": 41,
         "riskRegimeAndCommodities": 47,
-        "beatsCount": 0,
-        "missesCount": 0,
+        "beatsCount": 1,
+        "missesCount": 2,
         "factorsEvaluated": 41
       }
     },
@@ -671,7 +692,10 @@
         "longContracts": 37153,
         "shortContracts": 163242,
         "netContracts": -126089,
-        "signal": "NET SHORT"
+        "signal": "NET SHORT",
+        "contractName": "CANADIAN DOLLAR - CHICAGO MERCANTILE EXCHANGE",
+        "weeklyChange": -4041,
+        "percentile52w": 1
       },
       "correlations": {
         "wti": 0.04,
@@ -679,7 +703,7 @@
         "sp500": 0.37,
         "vix": -0.09
       },
-      "score": 64,
+      "score": 66,
       "bias": "BULLISH",
       "stance": "Gradual / Restrictive",
       "scoreFactorsCount": 41,
@@ -699,12 +723,12 @@
         "cpi_stickiness_delta": 0.0,
         "inflation_real_buffer": 1.56,
         "cal_high_lt_7d": 3.2,
-        "cal_high_older": -1.6,
+        "cal_high_older": -2.3,
         "cal_med_recent": 0.0,
-        "cal_med_older": -0.35,
+        "cal_med_older": 0.0,
         "cal_low_recent": 0.0,
         "cal_seq_momentum": -1.2,
-        "cal_beat_miss_ratio": -0.6,
+        "cal_beat_miss_ratio": 1.2,
         "cal_upcoming_event_flag": 0.5,
         "news_high_lt_7d": 6.5,
         "news_high_older": 0.0,
@@ -729,18 +753,18 @@
       "scoreBreakdown": {
         "ratesAndYields": 70,
         "inflationAndLabor": 36,
-        "calendarSurprises": 50,
+        "calendarSurprises": 54,
         "newsAndCatalysts": 83,
         "positioningAndPolicyStmt": 39,
         "riskRegimeAndCommodities": 58,
-        "beatsCount": 3,
-        "missesCount": 4,
+        "beatsCount": 9,
+        "missesCount": 7,
         "factorsEvaluated": 41
       }
     }
   },
   "economicCalendar": {
-    "updatedAt": "2026-12-19T19:03:43.673490Z",
+    "updatedAt": "2026-12-19T19:55:05.531109Z",
     "events": [
       {
         "currency": "NZD",
@@ -2075,6 +2099,26 @@
           ]
         },
         {
+          "title": "Core PPI m/m",
+          "pillar": "INFLATION",
+          "impact": "HIGH",
+          "actual": "0.3%",
+          "forecast": "0.2%",
+          "previous": "0.3%",
+          "lastReleaseDate": "12-15-2026",
+          "history": []
+        },
+        {
+          "title": "Core Retail Sales MoM",
+          "pillar": "GROWTH",
+          "impact": "HIGH",
+          "actual": "0.6%",
+          "forecast": "-0.1%",
+          "previous": "0.6%",
+          "lastReleaseDate": "12-16-2026",
+          "history": []
+        },
+        {
           "title": "Headline CPI MoM",
           "pillar": "INFLATION",
           "impact": "HIGH",
@@ -2191,6 +2235,16 @@
           ]
         },
         {
+          "title": "PPI m/m",
+          "pillar": "INFLATION",
+          "impact": "HIGH",
+          "actual": "0.3%",
+          "forecast": "-0.1%",
+          "previous": "0.3%",
+          "lastReleaseDate": "12-15-2026",
+          "history": []
+        },
+        {
           "title": "PPI MoM",
           "pillar": "INFLATION",
           "impact": "HIGH",
@@ -2236,6 +2290,16 @@
               "previous": "0.50%"
             }
           ]
+        },
+        {
+          "title": "Retail Sales m/m",
+          "pillar": "GROWTH",
+          "impact": "HIGH",
+          "actual": "0.2%",
+          "forecast": "0.0%",
+          "previous": "0.2%",
+          "lastReleaseDate": "12-16-2026",
+          "history": []
         },
         {
           "title": "Unemployment Rate (U-3)",
@@ -2309,43 +2373,123 @@
           ]
         },
         {
-          "title": "Core PPI m/m",
-          "pillar": "INFLATION",
-          "impact": "HIGH",
-          "actual": "",
-          "forecast": "0.2%",
-          "previous": "0.3%",
-          "lastReleaseDate": "12-15-2026",
-          "history": []
-        },
-        {
-          "title": "Core Retail Sales MoM",
+          "title": "Advance GDP QoQ",
           "pillar": "GROWTH",
           "impact": "HIGH",
           "actual": "",
-          "forecast": "-0.1%",
-          "previous": "0.6%",
-          "lastReleaseDate": "12-16-2026",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
           "history": []
         },
         {
-          "title": "PPI m/m",
+          "title": "Core CPI YoY",
           "pillar": "INFLATION",
           "impact": "HIGH",
           "actual": "",
-          "forecast": "-0.1%",
-          "previous": "0.3%",
-          "lastReleaseDate": "12-15-2026",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
           "history": []
         },
         {
-          "title": "Retail Sales m/m",
+          "title": "Core PPI MoM",
+          "pillar": "INFLATION",
+          "impact": "HIGH",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "FOMC Dot Plot Projections",
+          "pillar": "CENTRAL BANK",
+          "impact": "HIGH",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "FOMC Federal Funds Rate Decision",
+          "pillar": "CENTRAL BANK",
+          "impact": "HIGH",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "Headline CPI YoY",
+          "pillar": "INFLATION",
+          "impact": "HIGH",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "JOLTS Job Openings",
+          "pillar": "LABOR",
+          "impact": "HIGH",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "Nonfarm Payrolls (NFP)",
+          "pillar": "LABOR",
+          "impact": "HIGH",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "PCE Price Index YoY",
+          "pillar": "INFLATION",
+          "impact": "HIGH",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "Preliminary / Final GDP QoQ",
           "pillar": "GROWTH",
           "impact": "HIGH",
           "actual": "",
-          "forecast": "0.0%",
-          "previous": "0.2%",
-          "lastReleaseDate": "12-16-2026",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "Retail Sales Control Group MoM",
+          "pillar": "GROWTH",
+          "impact": "HIGH",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "University of Michigan 1Y Inflation Expectations",
+          "pillar": "INFLATION",
+          "impact": "HIGH",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
           "history": []
         },
         {
@@ -2423,6 +2567,16 @@
               "previous": "1.398"
             }
           ]
+        },
+        {
+          "title": "Capacity Utilization Rate",
+          "pillar": "GROWTH",
+          "impact": "MEDIUM",
+          "actual": "76.4%",
+          "forecast": "76.7%",
+          "previous": "76.4%",
+          "lastReleaseDate": "12-16-2026",
+          "history": []
         },
         {
           "title": "Continuing Jobless Claims",
@@ -2635,6 +2789,16 @@
           ]
         },
         {
+          "title": "Import Price Index MoM",
+          "pillar": "INFLATION",
+          "impact": "MEDIUM",
+          "actual": "1.1%",
+          "forecast": "-0.4%",
+          "previous": "1.1%",
+          "lastReleaseDate": "12-17-2026",
+          "history": []
+        },
+        {
           "title": "Industrial Production MoM",
           "pillar": "GROWTH",
           "impact": "MEDIUM",
@@ -2710,6 +2874,26 @@
           ]
         },
         {
+          "title": "NY Empire State Manufacturing",
+          "pillar": "GROWTH",
+          "impact": "MEDIUM",
+          "actual": "7.8",
+          "forecast": "10.4",
+          "previous": "7.8",
+          "lastReleaseDate": "12-15-2026",
+          "history": []
+        },
+        {
+          "title": "Pending Home Sales MoM",
+          "pillar": "GROWTH",
+          "impact": "MEDIUM",
+          "actual": "-4.7%",
+          "forecast": "0.2%",
+          "previous": "-4.7%",
+          "lastReleaseDate": "12-17-2026",
+          "history": []
+        },
+        {
           "title": "Personal Income MoM",
           "pillar": "GROWTH",
           "impact": "MEDIUM",
@@ -2780,50 +2964,10 @@
           ]
         },
         {
-          "title": "Capacity Utilization Rate",
-          "pillar": "GROWTH",
-          "impact": "MEDIUM",
-          "actual": "",
-          "forecast": "76.7%",
-          "previous": "76.4%",
-          "lastReleaseDate": "12-16-2026",
-          "history": []
-        },
-        {
-          "title": "Import Price Index MoM",
-          "pillar": "INFLATION",
-          "impact": "MEDIUM",
-          "actual": "",
-          "forecast": "-0.4%",
-          "previous": "1.1%",
-          "lastReleaseDate": "12-17-2026",
-          "history": []
-        },
-        {
-          "title": "NY Empire State Manufacturing",
-          "pillar": "GROWTH",
-          "impact": "MEDIUM",
-          "actual": "",
-          "forecast": "10.4",
-          "previous": "7.8",
-          "lastReleaseDate": "12-15-2026",
-          "history": []
-        },
-        {
-          "title": "Pending Home Sales MoM",
-          "pillar": "GROWTH",
-          "impact": "MEDIUM",
-          "actual": "",
-          "forecast": "0.2%",
-          "previous": "-4.7%",
-          "lastReleaseDate": "12-17-2026",
-          "history": []
-        },
-        {
           "title": "Philly Fed Manufacturing Index",
           "pillar": "GROWTH",
           "impact": "MEDIUM",
-          "actual": "",
+          "actual": "6.3",
           "forecast": "12.3",
           "previous": "6.3",
           "lastReleaseDate": "12-17-2026",
@@ -2833,17 +2977,187 @@
           "title": "Revised UoM Inflation Expectations",
           "pillar": "INFLATION",
           "impact": "MEDIUM",
-          "actual": "",
+          "actual": "3.5%",
           "forecast": "",
           "previous": "3.5%",
           "lastReleaseDate": "12-18-2026",
           "history": []
         },
         {
+          "title": "Challenger Job Cuts",
+          "pillar": "LABOR",
+          "impact": "MEDIUM",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "Chicago PMI",
+          "pillar": "GROWTH",
+          "impact": "MEDIUM",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "Employment Cost Index (ECI) QoQ",
+          "pillar": "INFLATION",
+          "impact": "MEDIUM",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "Factory Orders MoM",
+          "pillar": "GROWTH",
+          "impact": "MEDIUM",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "FOMC Meeting Minutes",
+          "pillar": "CENTRAL BANK",
+          "impact": "MEDIUM",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "GDP Price Index QoQ",
+          "pillar": "GROWTH",
+          "impact": "MEDIUM",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "ISM Manufacturing Employment",
+          "pillar": "LABOR",
+          "impact": "MEDIUM",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "ISM Manufacturing New Orders",
+          "pillar": "GROWTH",
+          "impact": "MEDIUM",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "Labor Force Participation Rate",
+          "pillar": "LABOR",
+          "impact": "MEDIUM",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "New Home Sales",
+          "pillar": "GROWTH",
+          "impact": "MEDIUM",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "Richmond Fed Manufacturing",
+          "pillar": "GROWTH",
+          "impact": "MEDIUM",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "S&P Global Manufacturing PMI",
+          "pillar": "GROWTH",
+          "impact": "MEDIUM",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "S&P Global Services PMI",
+          "pillar": "GROWTH",
+          "impact": "MEDIUM",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "Trade Balance",
+          "pillar": "GROWTH",
+          "impact": "MEDIUM",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "Unit Labor Costs QoQ",
+          "pillar": "INFLATION",
+          "impact": "MEDIUM",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "University of Michigan 5Y Inflation Expectations",
+          "pillar": "INFLATION",
+          "impact": "MEDIUM",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "Wholesale Inventories MoM",
+          "pillar": "GROWTH",
+          "impact": "MEDIUM",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
           "title": "ADP Weekly Employment Change",
           "pillar": "LABOR",
           "impact": "LOW",
-          "actual": "",
+          "actual": "9.0K",
           "forecast": "",
           "previous": "9.0K",
           "lastReleaseDate": "12-15-2026",
@@ -2853,7 +3167,7 @@
           "title": "Business Inventories m/m",
           "pillar": "GROWTH",
           "impact": "LOW",
-          "actual": "",
+          "actual": "0.5%",
           "forecast": "0.7%",
           "previous": "0.5%",
           "lastReleaseDate": "12-16-2026",
@@ -2863,7 +3177,7 @@
           "title": "CB Leading Index m/m",
           "pillar": "GROWTH",
           "impact": "LOW",
-          "actual": "",
+          "actual": "-0.3%",
           "forecast": "-0.1%",
           "previous": "-0.3%",
           "lastReleaseDate": "12-18-2026",
@@ -2873,7 +3187,7 @@
           "title": "Crude Oil Inventories",
           "pillar": "GROWTH",
           "impact": "LOW",
-          "actual": "",
+          "actual": "2.4M",
           "forecast": "2.1M",
           "previous": "2.4M",
           "lastReleaseDate": "12-16-2026",
@@ -2883,7 +3197,7 @@
           "title": "Flash Manufacturing PMI",
           "pillar": "GROWTH",
           "impact": "LOW",
-          "actual": "",
+          "actual": "54.5",
           "forecast": "54.0",
           "previous": "54.5",
           "lastReleaseDate": "12-16-2026",
@@ -2893,7 +3207,7 @@
           "title": "Flash Services PMI",
           "pillar": "GROWTH",
           "impact": "LOW",
-          "actual": "",
+          "actual": "54.7",
           "forecast": "54.5",
           "previous": "54.7",
           "lastReleaseDate": "12-16-2026",
@@ -2903,7 +3217,7 @@
           "title": "Industrial Production m/m",
           "pillar": "GROWTH",
           "impact": "LOW",
-          "actual": "",
+          "actual": "-0.4%",
           "forecast": "0.1%",
           "previous": "-0.4%",
           "lastReleaseDate": "12-16-2026",
@@ -2913,7 +3227,7 @@
           "title": "NAHB Housing Market Index",
           "pillar": "GROWTH",
           "impact": "LOW",
-          "actual": "",
+          "actual": "25",
           "forecast": "25",
           "previous": "25",
           "lastReleaseDate": "12-16-2026",
@@ -2923,7 +3237,7 @@
           "title": "Natural Gas Storage",
           "pillar": "GROWTH",
           "impact": "LOW",
-          "actual": "",
+          "actual": "-23B",
           "forecast": "-43B",
           "previous": "-23B",
           "lastReleaseDate": "12-17-2026",
@@ -2933,7 +3247,7 @@
           "title": "TIC Long-Term Purchases",
           "pillar": "GROWTH",
           "impact": "LOW",
-          "actual": "",
+          "actual": "155.3B",
           "forecast": "164.2B",
           "previous": "155.3B",
           "lastReleaseDate": "12-15-2026",
@@ -2943,10 +3257,50 @@
           "title": "Unemployment Claims",
           "pillar": "LABOR",
           "impact": "LOW",
-          "actual": "",
+          "actual": "193K",
           "forecast": "195K",
           "previous": "193K",
           "lastReleaseDate": "12-17-2026",
+          "history": []
+        },
+        {
+          "title": "API Weekly Statistical Bulletin",
+          "pillar": "GROWTH",
+          "impact": "LOW",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "12-15-2026",
+          "history": []
+        },
+        {
+          "title": "FOMC Member Bowman Speaks",
+          "pillar": "CENTRAL BANK",
+          "impact": "LOW",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "12-16-2026",
+          "history": []
+        },
+        {
+          "title": "FOMC Member Musalem Speaks",
+          "pillar": "CENTRAL BANK",
+          "impact": "LOW",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "12-14-2026",
+          "history": []
+        },
+        {
+          "title": "FOMC Member Williams Speaks",
+          "pillar": "CENTRAL BANK",
+          "impact": "LOW",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "12-15-2026",
           "history": []
         },
         {
@@ -2970,14 +3324,44 @@
           "title": "Revised UoM Consumer Sentiment",
           "pillar": "GROWTH",
           "impact": "MEDIUM",
-          "actual": "",
+          "actual": "55.7",
           "forecast": "55.8",
           "previous": "55.7",
           "lastReleaseDate": "12-18-2026",
           "history": []
+        },
+        {
+          "title": "Consumer Confidence",
+          "pillar": "GROWTH",
+          "impact": "MEDIUM",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "Michigan Consumer Sentiment",
+          "pillar": "GROWTH",
+          "impact": "MEDIUM",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
         }
       ],
       "EUR": [
+        {
+          "title": "ECB Main Refinancing Rate Decision",
+          "pillar": "CENTRAL BANK",
+          "impact": "HIGH",
+          "actual": "2.65%",
+          "forecast": "2.90%",
+          "previous": "2.65%",
+          "lastReleaseDate": "12-17-2026",
+          "history": []
+        },
         {
           "title": "Eurozone Flash GDP QoQ",
           "pillar": "GROWTH",
@@ -3142,20 +3526,10 @@
           ]
         },
         {
-          "title": "ECB Main Refinancing Rate Decision",
-          "pillar": "CENTRAL BANK",
-          "impact": "HIGH",
-          "actual": "",
-          "forecast": "2.90%",
-          "previous": "2.65%",
-          "lastReleaseDate": "12-17-2026",
-          "history": []
-        },
-        {
           "title": "HCOB Eurozone Flash Manufacturing PMI",
           "pillar": "GROWTH",
           "impact": "HIGH",
-          "actual": "",
+          "actual": "47.9",
           "forecast": "52.9",
           "previous": "47.9",
           "lastReleaseDate": "12-16-2026",
@@ -3165,10 +3539,110 @@
           "title": "HCOB Eurozone Flash Services PMI",
           "pillar": "GROWTH",
           "impact": "HIGH",
-          "actual": "",
+          "actual": "46.6",
           "forecast": "51.6",
           "previous": "46.6",
           "lastReleaseDate": "12-16-2026",
+          "history": []
+        },
+        {
+          "title": "ECB Deposit Facility Rate Decision",
+          "pillar": "CENTRAL BANK",
+          "impact": "HIGH",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "ECB Press Conference",
+          "pillar": "CENTRAL BANK",
+          "impact": "HIGH",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "12-17-2026",
+          "history": []
+        },
+        {
+          "title": "Eurozone Core HICP CPI YoY",
+          "pillar": "INFLATION",
+          "impact": "HIGH",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "Eurozone Final HICP Headline CPI YoY",
+          "pillar": "INFLATION",
+          "impact": "HIGH",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "Eurozone Flash HICP Headline CPI YoY",
+          "pillar": "INFLATION",
+          "impact": "HIGH",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "Eurozone Flash HICP MoM",
+          "pillar": "INFLATION",
+          "impact": "HIGH",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "German Preliminary CPI MoM",
+          "pillar": "INFLATION",
+          "impact": "HIGH",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "German Preliminary CPI YoY",
+          "pillar": "INFLATION",
+          "impact": "HIGH",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "Monetary Policy Statement",
+          "pillar": "GROWTH",
+          "impact": "HIGH",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "12-17-2026",
+          "history": []
+        },
+        {
+          "title": "Eurozone Current Account (NSA & S.A.)",
+          "pillar": "GROWTH",
+          "impact": "MEDIUM",
+          "actual": "12.5B",
+          "forecast": "10.2B",
+          "previous": "12.5B",
+          "lastReleaseDate": "12-18-2026",
           "history": []
         },
         {
@@ -3382,20 +3856,90 @@
           ]
         },
         {
-          "title": "Eurozone Current Account (NSA & S.A.)",
+          "title": "ECB Monetary Policy Meeting Accounts",
+          "pillar": "CENTRAL BANK",
+          "impact": "MEDIUM",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "EU Economic Summit",
           "pillar": "GROWTH",
           "impact": "MEDIUM",
           "actual": "",
-          "forecast": "10.2B",
-          "previous": "12.5B",
+          "forecast": "",
+          "previous": "",
           "lastReleaseDate": "12-18-2026",
+          "history": []
+        },
+        {
+          "title": "Eurozone Employment Change QoQ",
+          "pillar": "LABOR",
+          "impact": "MEDIUM",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "Eurozone Negotiated Wage Growth QoQ",
+          "pillar": "LABOR",
+          "impact": "MEDIUM",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "Eurozone Trade Balance",
+          "pillar": "GROWTH",
+          "impact": "MEDIUM",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "Eurozone Unemployment Rate",
+          "pillar": "LABOR",
+          "impact": "MEDIUM",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "German Factory Orders MoM",
+          "pillar": "GROWTH",
+          "impact": "MEDIUM",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "Wage Growth YoY",
+          "pillar": "LABOR",
+          "impact": "MEDIUM",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
           "history": []
         },
         {
           "title": "Belgian NBB Business Climate",
           "pillar": "GROWTH",
           "impact": "LOW",
-          "actual": "",
+          "actual": "-14.7",
           "forecast": "-14.1",
           "previous": "-14.7",
           "lastReleaseDate": "12-18-2026",
@@ -3405,7 +3949,7 @@
           "title": "Final Core CPI y/y",
           "pillar": "INFLATION",
           "impact": "LOW",
-          "actual": "",
+          "actual": "2.4%",
           "forecast": "2.4%",
           "previous": "2.4%",
           "lastReleaseDate": "12-17-2026",
@@ -3415,7 +3959,7 @@
           "title": "Final CPI y/y",
           "pillar": "INFLATION",
           "impact": "LOW",
-          "actual": "",
+          "actual": "3.7%",
           "forecast": "3.7%",
           "previous": "3.7%",
           "lastReleaseDate": "12-17-2026",
@@ -3425,7 +3969,7 @@
           "title": "German GfK Consumer Climate",
           "pillar": "GROWTH",
           "impact": "LOW",
-          "actual": "",
+          "actual": "-30.2",
           "forecast": "-29.7",
           "previous": "-30.2",
           "lastReleaseDate": "12-18-2026",
@@ -3435,7 +3979,7 @@
           "title": "German PPI m/m",
           "pillar": "INFLATION",
           "impact": "LOW",
-          "actual": "",
+          "actual": "1.4%",
           "forecast": "-0.1%",
           "previous": "1.4%",
           "lastReleaseDate": "12-18-2026",
@@ -3445,7 +3989,7 @@
           "title": "German WPI m/m",
           "pillar": "GROWTH",
           "impact": "LOW",
-          "actual": "",
+          "actual": "0.4%",
           "forecast": "0.5%",
           "previous": "0.4%",
           "lastReleaseDate": "12-15-2026",
@@ -3455,7 +3999,7 @@
           "title": "Industrial Production m/m",
           "pillar": "GROWTH",
           "impact": "LOW",
-          "actual": "",
+          "actual": "0.2%",
           "forecast": "-0.1%",
           "previous": "0.2%",
           "lastReleaseDate": "12-15-2026",
@@ -3465,7 +4009,7 @@
           "title": "Italian Trade Balance",
           "pillar": "GROWTH",
           "impact": "LOW",
-          "actual": "",
+          "actual": "2.08B",
           "forecast": "2.87B",
           "previous": "2.08B",
           "lastReleaseDate": "12-16-2026",
@@ -3475,7 +4019,7 @@
           "title": "Trade Balance",
           "pillar": "GROWTH",
           "impact": "LOW",
-          "actual": "",
+          "actual": "-8.7B",
           "forecast": "-5.2B",
           "previous": "-8.7B",
           "lastReleaseDate": "12-16-2026",
@@ -3697,9 +4241,39 @@
               "previous": "4.10"
             }
           ]
+        },
+        {
+          "title": "Eurozone Sentix Investor Confidence",
+          "pillar": "GROWTH",
+          "impact": "MEDIUM",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
         }
       ],
       "GBP": [
+        {
+          "title": "Average Earnings Index 3M/YoY",
+          "pillar": "LABOR",
+          "impact": "HIGH",
+          "actual": "3.6%",
+          "forecast": "3.4%",
+          "previous": "3.6%",
+          "lastReleaseDate": "12-15-2026",
+          "history": []
+        },
+        {
+          "title": "BoE Official Bank Rate Decision",
+          "pillar": "CENTRAL BANK",
+          "impact": "HIGH",
+          "actual": "9-0-0",
+          "forecast": "4.25%",
+          "previous": "9-0-0",
+          "lastReleaseDate": "12-17-2026",
+          "history": []
+        },
         {
           "title": "Claimant Count Change",
           "pillar": "LABOR",
@@ -3716,6 +4290,36 @@
               "previous": "-0.3"
             }
           ]
+        },
+        {
+          "title": "CPI y/y",
+          "pillar": "INFLATION",
+          "impact": "HIGH",
+          "actual": "3.6%",
+          "forecast": "3.7%",
+          "previous": "3.6%",
+          "lastReleaseDate": "12-16-2026",
+          "history": []
+        },
+        {
+          "title": "S&P Global UK Flash Manufacturing PMI",
+          "pillar": "GROWTH",
+          "impact": "HIGH",
+          "actual": "52.7",
+          "forecast": "52.9",
+          "previous": "52.7",
+          "lastReleaseDate": "12-16-2026",
+          "history": []
+        },
+        {
+          "title": "S&P Global UK Flash Services PMI",
+          "pillar": "GROWTH",
+          "impact": "HIGH",
+          "actual": "52.0",
+          "forecast": "53.0",
+          "previous": "52.0",
+          "lastReleaseDate": "12-16-2026",
+          "history": []
         },
         {
           "title": "UK GDP MoM",
@@ -3844,53 +4448,63 @@
           ]
         },
         {
-          "title": "Average Earnings Index 3M/YoY",
+          "title": "Average Earnings ex-Bonus 3M/YoY",
           "pillar": "LABOR",
           "impact": "HIGH",
           "actual": "",
-          "forecast": "3.4%",
-          "previous": "3.6%",
-          "lastReleaseDate": "12-15-2026",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
           "history": []
         },
         {
-          "title": "BoE Official Bank Rate Decision",
-          "pillar": "CENTRAL BANK",
+          "title": "Monetary Policy Summary",
+          "pillar": "GROWTH",
           "impact": "HIGH",
           "actual": "",
-          "forecast": "4.25%",
-          "previous": "9-0-0",
+          "forecast": "",
+          "previous": "",
           "lastReleaseDate": "12-17-2026",
           "history": []
         },
         {
-          "title": "CPI y/y",
+          "title": "MPC Official Bank Rate Vote Split",
+          "pillar": "CENTRAL BANK",
+          "impact": "HIGH",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "12-17-2026",
+          "history": []
+        },
+        {
+          "title": "UK Core CPI YoY",
           "pillar": "INFLATION",
           "impact": "HIGH",
           "actual": "",
-          "forecast": "3.7%",
-          "previous": "3.6%",
-          "lastReleaseDate": "12-16-2026",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
           "history": []
         },
         {
-          "title": "S&P Global UK Flash Manufacturing PMI",
+          "title": "UK GDP QoQ (Prel)",
           "pillar": "GROWTH",
           "impact": "HIGH",
           "actual": "",
-          "forecast": "52.9",
-          "previous": "52.7",
-          "lastReleaseDate": "12-16-2026",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
           "history": []
         },
         {
-          "title": "S&P Global UK Flash Services PMI",
-          "pillar": "GROWTH",
+          "title": "UK Headline CPI MoM",
+          "pillar": "INFLATION",
           "impact": "HIGH",
           "actual": "",
-          "forecast": "53.0",
-          "previous": "52.0",
-          "lastReleaseDate": "12-16-2026",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
           "history": []
         },
         {
@@ -3945,6 +4559,16 @@
               "previous": "-7.1B"
             }
           ]
+        },
+        {
+          "title": "Retail Sales m/m",
+          "pillar": "GROWTH",
+          "impact": "MEDIUM",
+          "actual": "0.7%",
+          "forecast": "-0.3%",
+          "previous": "0.7%",
+          "lastReleaseDate": "12-18-2026",
+          "history": []
         },
         {
           "title": "UK Industrial Production MoM",
@@ -4010,20 +4634,50 @@
           ]
         },
         {
-          "title": "Retail Sales m/m",
+          "title": "Factory Orders (CBI)",
           "pillar": "GROWTH",
           "impact": "MEDIUM",
           "actual": "",
-          "forecast": "-0.3%",
-          "previous": "0.7%",
-          "lastReleaseDate": "12-18-2026",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "UK Current Account",
+          "pillar": "GROWTH",
+          "impact": "MEDIUM",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "UK Goods Trade Balance",
+          "pillar": "GROWTH",
+          "impact": "MEDIUM",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "UK Manufacturing Production / Output MoM",
+          "pillar": "GROWTH",
+          "impact": "MEDIUM",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
           "history": []
         },
         {
           "title": "CB Leading Index m/m",
           "pillar": "GROWTH",
           "impact": "LOW",
-          "actual": "",
+          "actual": "-0.1%",
           "forecast": "",
           "previous": "-0.1%",
           "lastReleaseDate": "12-14-2026",
@@ -4033,7 +4687,7 @@
           "title": "CBI Industrial Order Expectations",
           "pillar": "GROWTH",
           "impact": "LOW",
-          "actual": "",
+          "actual": "-12",
           "forecast": "-13",
           "previous": "-12",
           "lastReleaseDate": "12-18-2026",
@@ -4043,7 +4697,7 @@
           "title": "Core CPI y/y",
           "pillar": "INFLATION",
           "impact": "LOW",
-          "actual": "",
+          "actual": "2.8%",
           "forecast": "2.9%",
           "previous": "2.8%",
           "lastReleaseDate": "12-16-2026",
@@ -4053,7 +4707,7 @@
           "title": "HMRC Payrolls Change",
           "pillar": "LABOR",
           "impact": "LOW",
-          "actual": "",
+          "actual": "-34K",
           "forecast": "-10K",
           "previous": "-34K",
           "lastReleaseDate": "12-15-2026",
@@ -4063,7 +4717,7 @@
           "title": "HPI y/y",
           "pillar": "GROWTH",
           "impact": "LOW",
-          "actual": "",
+          "actual": "1.2%",
           "forecast": "1.0%",
           "previous": "1.2%",
           "lastReleaseDate": "12-16-2026",
@@ -4073,7 +4727,7 @@
           "title": "Rightmove HPI m/m",
           "pillar": "GROWTH",
           "impact": "LOW",
-          "actual": "",
+          "actual": "-1.8%",
           "forecast": "",
           "previous": "-1.8%",
           "lastReleaseDate": "12-14-2026",
@@ -4083,17 +4737,27 @@
           "title": "RPI y/y",
           "pillar": "GROWTH",
           "impact": "LOW",
-          "actual": "",
+          "actual": "4.2%",
           "forecast": "4.5%",
           "previous": "4.2%",
           "lastReleaseDate": "12-16-2026",
           "history": []
         },
         {
+          "title": "BOE Inflation Letter",
+          "pillar": "CENTRAL BANK",
+          "impact": "LOW",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "12-17-2026",
+          "history": []
+        },
+        {
           "title": "GfK Consumer Confidence",
           "pillar": "GROWTH",
           "impact": "MEDIUM",
-          "actual": "",
+          "actual": "-22",
           "forecast": "-21",
           "previous": "-22",
           "lastReleaseDate": "12-18-2026",
@@ -4101,6 +4765,16 @@
         }
       ],
       "JPY": [
+        {
+          "title": "BOJ Policy Rate",
+          "pillar": "CENTRAL BANK",
+          "impact": "HIGH",
+          "actual": "<1.25%",
+          "forecast": "<1.50%",
+          "previous": "<1.25%",
+          "lastReleaseDate": "12-18-2026",
+          "history": []
+        },
         {
           "title": "BoJ Tankan Large Manufacturers Index",
           "pillar": "GROWTH",
@@ -4153,13 +4827,103 @@
           ]
         },
         {
-          "title": "BOJ Policy Rate",
+          "title": "BoJ Overnight Call Rate Decision",
           "pillar": "CENTRAL BANK",
           "impact": "HIGH",
           "actual": "",
-          "forecast": "<1.50%",
-          "previous": "<1.25%",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "BOJ Press Conference",
+          "pillar": "CENTRAL BANK",
+          "impact": "HIGH",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
           "lastReleaseDate": "12-18-2026",
+          "history": []
+        },
+        {
+          "title": "BoJ Tankan Large Non-Manufacturers Index",
+          "pillar": "GROWTH",
+          "impact": "HIGH",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "Japan Labor / Average Cash Earnings YoY",
+          "pillar": "LABOR",
+          "impact": "HIGH",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "Japan Revised / Final GDP QoQ",
+          "pillar": "GROWTH",
+          "impact": "HIGH",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "Monetary Policy Statement",
+          "pillar": "GROWTH",
+          "impact": "HIGH",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "12-18-2026",
+          "history": []
+        },
+        {
+          "title": "National Core CPI YoY",
+          "pillar": "INFLATION",
+          "impact": "HIGH",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "National Core-Core CPI YoY (Ex-Food & Energy)",
+          "pillar": "INFLATION",
+          "impact": "HIGH",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "Rengo Spring Shunto Wage Negotiation Tally",
+          "pillar": "LABOR",
+          "impact": "HIGH",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "Core Machinery Orders MoM / YoY",
+          "pillar": "GROWTH",
+          "impact": "MEDIUM",
+          "actual": "-0.3%",
+          "forecast": "1.6%",
+          "previous": "-0.3%",
+          "lastReleaseDate": "12-15-2026",
           "history": []
         },
         {
@@ -4266,20 +5030,40 @@
           ]
         },
         {
-          "title": "Core Machinery Orders MoM / YoY",
+          "title": "BoJ Summary of Opinions",
+          "pillar": "CENTRAL BANK",
+          "impact": "MEDIUM",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "Japan Corporate Goods Price Index (PPI) MoM / YoY",
+          "pillar": "INFLATION",
+          "impact": "MEDIUM",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "Japan Trade Balance / Exports YoY",
           "pillar": "GROWTH",
           "impact": "MEDIUM",
           "actual": "",
-          "forecast": "1.6%",
-          "previous": "-0.3%",
-          "lastReleaseDate": "12-15-2026",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
           "history": []
         },
         {
           "title": "Flash Manufacturing PMI",
           "pillar": "GROWTH",
           "impact": "LOW",
-          "actual": "",
+          "actual": "53.7",
           "forecast": "53.5",
           "previous": "53.7",
           "lastReleaseDate": "12-16-2026",
@@ -4289,7 +5073,7 @@
           "title": "National Core CPI y/y",
           "pillar": "INFLATION",
           "impact": "LOW",
-          "actual": "",
+          "actual": "2.2%",
           "forecast": "2.6%",
           "previous": "2.2%",
           "lastReleaseDate": "12-17-2026",
@@ -4299,7 +5083,7 @@
           "title": "Revised Industrial Production m/m",
           "pillar": "GROWTH",
           "impact": "LOW",
-          "actual": "",
+          "actual": "-1.6%",
           "forecast": "-1.6%",
           "previous": "-1.6%",
           "lastReleaseDate": "12-14-2026",
@@ -4309,7 +5093,7 @@
           "title": "Tankan Manufacturing Index",
           "pillar": "GROWTH",
           "impact": "LOW",
-          "actual": "",
+          "actual": "24",
           "forecast": "26",
           "previous": "24",
           "lastReleaseDate": "12-13-2026",
@@ -4319,7 +5103,7 @@
           "title": "Tankan Non-Manufacturing Index",
           "pillar": "GROWTH",
           "impact": "LOW",
-          "actual": "",
+          "actual": "35",
           "forecast": "35",
           "previous": "35",
           "lastReleaseDate": "12-13-2026",
@@ -4329,7 +5113,7 @@
           "title": "Tertiary Industry Activity m/m",
           "pillar": "GROWTH",
           "impact": "LOW",
-          "actual": "",
+          "actual": "-0.5%",
           "forecast": "0.7%",
           "previous": "-0.5%",
           "lastReleaseDate": "12-16-2026",
@@ -4339,7 +5123,7 @@
           "title": "Trade Balance",
           "pillar": "GROWTH",
           "impact": "LOW",
-          "actual": "",
+          "actual": "-0.77T",
           "forecast": "-0.78T",
           "previous": "-0.77T",
           "lastReleaseDate": "12-15-2026",
@@ -4506,6 +5290,46 @@
           ]
         },
         {
+          "title": "KOF Leading Indicator / Economic Barometer",
+          "pillar": "GROWTH",
+          "impact": "HIGH",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "SNB Policy Rate Decision",
+          "pillar": "CENTRAL BANK",
+          "impact": "HIGH",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "Swiss Core CPI YoY",
+          "pillar": "INFLATION",
+          "impact": "HIGH",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "Swiss GDP QoQ (Flash)",
+          "pillar": "GROWTH",
+          "impact": "HIGH",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
           "title": "procure.ch Manufacturing PMI",
           "pillar": "GROWTH",
           "impact": "MEDIUM",
@@ -4599,10 +5423,50 @@
           ]
         },
         {
+          "title": "SNB Sight Deposits Weekly Data",
+          "pillar": "CENTRAL BANK",
+          "impact": "MEDIUM",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "Swiss Current Account",
+          "pillar": "GROWTH",
+          "impact": "MEDIUM",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "Swiss Producer & Import Prices MoM",
+          "pillar": "INFLATION",
+          "impact": "MEDIUM",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "Swiss Trade Balance",
+          "pillar": "GROWTH",
+          "impact": "MEDIUM",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
           "title": "PPI m/m",
           "pillar": "INFLATION",
           "impact": "LOW",
-          "actual": "",
+          "actual": "0.9%",
           "forecast": "0.4%",
           "previous": "0.9%",
           "lastReleaseDate": "12-15-2026",
@@ -4612,10 +5476,30 @@
           "title": "SECO Consumer Climate",
           "pillar": "GROWTH",
           "impact": "LOW",
-          "actual": "",
+          "actual": "-45",
           "forecast": "-40",
           "previous": "-45",
           "lastReleaseDate": "12-14-2026",
+          "history": []
+        },
+        {
+          "title": "SECO Economic Forecasts",
+          "pillar": "GROWTH",
+          "impact": "LOW",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "12-17-2026",
+          "history": []
+        },
+        {
+          "title": "SNB Quarterly Bulletin",
+          "pillar": "CENTRAL BANK",
+          "impact": "LOW",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "12-16-2026",
           "history": []
         },
         {
@@ -4859,6 +5743,66 @@
           ]
         },
         {
+          "title": "Australia Full-Time Employment Change",
+          "pillar": "LABOR",
+          "impact": "HIGH",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "Australia Monthly CPI Indicator YoY",
+          "pillar": "INFLATION",
+          "impact": "HIGH",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "Australia Quarterly CPI QoQ",
+          "pillar": "INFLATION",
+          "impact": "HIGH",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "Australia Retail Sales MoM",
+          "pillar": "GROWTH",
+          "impact": "HIGH",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "Australia Trimmed Mean CPI QoQ",
+          "pillar": "INFLATION",
+          "impact": "HIGH",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "RBA Official Cash Rate Decision",
+          "pillar": "CENTRAL BANK",
+          "impact": "HIGH",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
           "title": "Ai Group Manufacturing Index",
           "pillar": "GROWTH",
           "impact": "MEDIUM",
@@ -4923,10 +5867,60 @@
           ]
         },
         {
+          "title": "Australia Building Permits MoM",
+          "pillar": "GROWTH",
+          "impact": "MEDIUM",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "Australia Trade Balance",
+          "pillar": "GROWTH",
+          "impact": "MEDIUM",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "Australia Wage Price Index QoQ / YoY",
+          "pillar": "INFLATION",
+          "impact": "MEDIUM",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "PPI",
+          "pillar": "INFLATION",
+          "impact": "MEDIUM",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "RBA Monetary Policy Meeting Minutes",
+          "pillar": "CENTRAL BANK",
+          "impact": "MEDIUM",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
           "title": "Flash Manufacturing PMI",
           "pillar": "GROWTH",
           "impact": "LOW",
-          "actual": "",
+          "actual": "48.7",
           "forecast": "",
           "previous": "48.7",
           "lastReleaseDate": "12-15-2026",
@@ -4936,7 +5930,7 @@
           "title": "Flash Services PMI",
           "pillar": "GROWTH",
           "impact": "LOW",
-          "actual": "",
+          "actual": "46.2",
           "forecast": "",
           "previous": "46.2",
           "lastReleaseDate": "12-15-2026",
@@ -4946,7 +5940,7 @@
           "title": "MI Inflation Expectations",
           "pillar": "INFLATION",
           "impact": "LOW",
-          "actual": "",
+          "actual": "5.3%",
           "forecast": "",
           "previous": "5.3%",
           "lastReleaseDate": "12-17-2026",
@@ -4956,20 +5950,40 @@
           "title": "MI Leading Index m/m",
           "pillar": "GROWTH",
           "impact": "LOW",
-          "actual": "",
+          "actual": "0.0%",
           "forecast": "",
           "previous": "0.0%",
           "lastReleaseDate": "12-16-2026",
           "history": []
         },
         {
+          "title": "RBA Assist Gov Kent Speaks",
+          "pillar": "CENTRAL BANK",
+          "impact": "LOW",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "12-14-2026",
+          "history": []
+        },
+        {
           "title": "Consumer Confidence (Westpac)",
+          "pillar": "GROWTH",
+          "impact": "MEDIUM",
+          "actual": "-2.7%",
+          "forecast": "",
+          "previous": "-2.7%",
+          "lastReleaseDate": "12-14-2026",
+          "history": []
+        },
+        {
+          "title": "Business Confidence (NAB)",
           "pillar": "GROWTH",
           "impact": "MEDIUM",
           "actual": "",
           "forecast": "",
-          "previous": "-2.7%",
-          "lastReleaseDate": "12-14-2026",
+          "previous": "",
+          "lastReleaseDate": "",
           "history": []
         }
       ],
@@ -4978,7 +5992,7 @@
           "title": "GDP q/q",
           "pillar": "GROWTH",
           "impact": "HIGH",
-          "actual": "",
+          "actual": "0.2%",
           "forecast": "0.5%",
           "previous": "0.2%",
           "lastReleaseDate": "12-16-2026",
@@ -4988,17 +6002,117 @@
           "title": "Global Dairy Trade (GDT) Price Index",
           "pillar": "GROWTH",
           "impact": "HIGH",
-          "actual": "",
+          "actual": "-3.6%",
           "forecast": "",
           "previous": "-3.6%",
           "lastReleaseDate": "12-15-2026",
           "history": []
         },
         {
+          "title": "New Zealand Labor Cost Index QoQ / YoY",
+          "pillar": "LABOR",
+          "impact": "HIGH",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "New Zealand Non-Tradables CPI QoQ",
+          "pillar": "INFLATION",
+          "impact": "HIGH",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "New Zealand Quarterly CPI QoQ",
+          "pillar": "INFLATION",
+          "impact": "HIGH",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "New Zealand Quarterly CPI YoY",
+          "pillar": "INFLATION",
+          "impact": "HIGH",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "New Zealand Quarterly Employment Change QoQ",
+          "pillar": "LABOR",
+          "impact": "HIGH",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "New Zealand Quarterly GDP QoQ",
+          "pillar": "GROWTH",
+          "impact": "HIGH",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "New Zealand Quarterly GDP YoY",
+          "pillar": "GROWTH",
+          "impact": "HIGH",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "New Zealand Unemployment Rate",
+          "pillar": "LABOR",
+          "impact": "HIGH",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "RBNZ 2-Year Business Inflation Expectations QoQ",
+          "pillar": "INFLATION",
+          "impact": "HIGH",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "RBNZ Official Cash Rate (OCR) Decision",
+          "pillar": "CENTRAL BANK",
+          "impact": "HIGH",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
           "title": "BusinessNZ Manufacturing Index (PMI)",
           "pillar": "GROWTH",
           "impact": "MEDIUM",
-          "actual": "",
+          "actual": "51.7",
           "forecast": "",
           "previous": "51.7",
           "lastReleaseDate": "12-13-2026",
@@ -5008,17 +6122,57 @@
           "title": "New Zealand Current Account",
           "pillar": "GROWTH",
           "impact": "MEDIUM",
-          "actual": "",
+          "actual": "-1.67B",
           "forecast": "-9.14B",
           "previous": "-1.67B",
           "lastReleaseDate": "12-15-2026",
           "history": []
         },
         {
+          "title": "New Zealand Building Permits MoM",
+          "pillar": "GROWTH",
+          "impact": "MEDIUM",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "New Zealand Trade Balance",
+          "pillar": "GROWTH",
+          "impact": "MEDIUM",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "RBNZ Monetary Policy Review",
+          "pillar": "CENTRAL BANK",
+          "impact": "MEDIUM",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "Retail Sales YoY / QoQ",
+          "pillar": "GROWTH",
+          "impact": "MEDIUM",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
           "title": "FPI m/m",
           "pillar": "GROWTH",
           "impact": "LOW",
-          "actual": "",
+          "actual": "-0.4%",
           "forecast": "",
           "previous": "-0.4%",
           "lastReleaseDate": "12-17-2026",
@@ -5028,7 +6182,7 @@
           "title": "Trade Balance",
           "pillar": "GROWTH",
           "impact": "LOW",
-          "actual": "",
+          "actual": "-2772M",
           "forecast": "-1630M",
           "previous": "-2772M",
           "lastReleaseDate": "12-17-2026",
@@ -5038,17 +6192,27 @@
           "title": "Business Confidence (ANZ)",
           "pillar": "GROWTH",
           "impact": "MEDIUM",
-          "actual": "",
+          "actual": "57.0",
           "forecast": "",
           "previous": "57.0",
           "lastReleaseDate": "12-18-2026",
           "history": []
         },
         {
+          "title": "Consumer Confidence",
+          "pillar": "GROWTH",
+          "impact": "MEDIUM",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
           "title": "Westpac Consumer Sentiment",
           "pillar": "GROWTH",
           "impact": "LOW",
-          "actual": "",
+          "actual": "89.5",
           "forecast": "",
           "previous": "89.5",
           "lastReleaseDate": "12-15-2026",
@@ -5229,6 +6393,16 @@
           ]
         },
         {
+          "title": "CPI m/m",
+          "pillar": "INFLATION",
+          "impact": "HIGH",
+          "actual": "0.2%",
+          "forecast": "-0.4%",
+          "previous": "0.2%",
+          "lastReleaseDate": "12-14-2026",
+          "history": []
+        },
+        {
           "title": "Ivey PMI",
           "pillar": "GROWTH",
           "impact": "HIGH",
@@ -5282,20 +6456,10 @@
           ]
         },
         {
-          "title": "CPI m/m",
-          "pillar": "INFLATION",
-          "impact": "HIGH",
-          "actual": "",
-          "forecast": "-0.4%",
-          "previous": "0.2%",
-          "lastReleaseDate": "12-14-2026",
-          "history": []
-        },
-        {
           "title": "Median CPI y/y",
           "pillar": "INFLATION",
           "impact": "HIGH",
-          "actual": "",
+          "actual": "2.0%",
           "forecast": "2.1%",
           "previous": "2.0%",
           "lastReleaseDate": "12-14-2026",
@@ -5305,10 +6469,50 @@
           "title": "Trimmed CPI y/y",
           "pillar": "INFLATION",
           "impact": "HIGH",
-          "actual": "",
+          "actual": "1.8%",
           "forecast": "1.9%",
           "previous": "1.8%",
           "lastReleaseDate": "12-14-2026",
+          "history": []
+        },
+        {
+          "title": "Bank of Canada Overnight Rate Decision",
+          "pillar": "CENTRAL BANK",
+          "impact": "HIGH",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "Canada Core Retail Sales (Ex-Autos) MoM",
+          "pillar": "GROWTH",
+          "impact": "HIGH",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "Canadian CPI-Median YoY",
+          "pillar": "INFLATION",
+          "impact": "HIGH",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "Canadian CPI-Trim YoY",
+          "pillar": "INFLATION",
+          "impact": "HIGH",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
           "history": []
         },
         {
@@ -5402,17 +6606,57 @@
           "title": "PPI (IPPI / RMPI) MoM",
           "pillar": "INFLATION",
           "impact": "MEDIUM",
-          "actual": "",
+          "actual": "0.3%",
           "forecast": "-2.3%",
           "previous": "0.3%",
           "lastReleaseDate": "12-17-2026",
           "history": []
         },
         {
+          "title": "BoC Business Outlook Survey Inflation Expectations",
+          "pillar": "INFLATION",
+          "impact": "MEDIUM",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "BOC Gov Macklem Speaks",
+          "pillar": "CENTRAL BANK",
+          "impact": "MEDIUM",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "12-15-2026",
+          "history": []
+        },
+        {
+          "title": "BoC Summary of Deliberations",
+          "pillar": "CENTRAL BANK",
+          "impact": "MEDIUM",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
+          "title": "Canada Merchandise Trade Balance",
+          "pillar": "GROWTH",
+          "impact": "MEDIUM",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
+          "history": []
+        },
+        {
           "title": "Core CPI m/m",
           "pillar": "INFLATION",
           "impact": "LOW",
-          "actual": "",
+          "actual": "0.4%",
           "forecast": "",
           "previous": "0.4%",
           "lastReleaseDate": "12-14-2026",
@@ -5422,7 +6666,7 @@
           "title": "Core Retail Sales m/m",
           "pillar": "GROWTH",
           "impact": "LOW",
-          "actual": "",
+          "actual": "1.0%",
           "forecast": "-1.1%",
           "previous": "1.0%",
           "lastReleaseDate": "12-18-2026",
@@ -5432,7 +6676,7 @@
           "title": "Foreign Securities Purchases",
           "pillar": "GROWTH",
           "impact": "LOW",
-          "actual": "",
+          "actual": "19.46B",
           "forecast": "15.48B",
           "previous": "19.46B",
           "lastReleaseDate": "12-17-2026",
@@ -5442,7 +6686,7 @@
           "title": "Manufacturing Sales m/m",
           "pillar": "GROWTH",
           "impact": "LOW",
-          "actual": "",
+          "actual": "0.0%",
           "forecast": "2.0%",
           "previous": "0.0%",
           "lastReleaseDate": "12-14-2026",
@@ -5452,7 +6696,7 @@
           "title": "Retail Sales m/m",
           "pillar": "GROWTH",
           "impact": "LOW",
-          "actual": "",
+          "actual": "0.8%",
           "forecast": "-1.4%",
           "previous": "0.8%",
           "lastReleaseDate": "12-18-2026",
@@ -5462,10 +6706,20 @@
           "title": "Wholesale Sales m/m",
           "pillar": "GROWTH",
           "impact": "LOW",
-          "actual": "",
+          "actual": "0.7%",
           "forecast": "-1.7%",
           "previous": "0.7%",
           "lastReleaseDate": "12-15-2026",
+          "history": []
+        },
+        {
+          "title": "Business Confidence",
+          "pillar": "GROWTH",
+          "impact": "MEDIUM",
+          "actual": "",
+          "forecast": "",
+          "previous": "",
+          "lastReleaseDate": "",
           "history": []
         }
       ]
@@ -5873,26 +7127,6 @@
       "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxObkYtTjJ5Qnl5eUtWSE0weXBCNzZmazI0TW5scXF4bnZfT3lyM1hsWGZoaXhOSHFaYUF3alpfb01oUDNIazhuSjlOX0xXZkRiWGppcENNU1gtWjNCaGRWak42VnF4bTNCeEFxM0xUbEVtNWc2VXpSQlBlNkJMbVl5LXcxSU9iVGNTaHVFSWNvbDNGRS1obWVXdnZTVTQ4Zw?oc=5"
     },
     {
-      "title": "Most major central banks hiked in unison this year, but 2027 looks different - Reuters",
-      "source": "Reuters",
-      "category": "CENTRAL BANKS",
-      "currency": "CHF",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "2026-12-18T10:25:14Z",
-      "currencyImpacts": {
-        "CHF": "BULLISH"
-      },
-      "summaryEn": "Most major central banks hiked in unison this year, but 2027 looks different - Reuters. Institutional desks tracking CHF are reassessing front-end policy expectations, sovereign yield differentials, and cross-asset volatility pricing following this central banks update from Reuters.",
-      "keyTakeaways": [
-        "Policy & Yield Repricing: Markets are calibrating the CHF OIS path and 2Y/10Y sovereign curve slope relative to G8 peers after this CENTRAL BANKS headline.",
-        "Cross-Asset Transmission: Flows across equities, crude oil, gold, and credit spreads will determine whether this high-impact catalyst reinforces or fades spot momentum.",
-        "Positioning & Liquidity Sensitivity: Institutional desks monitor CFTC COT imbalances and intraday option gamma around key spot pivots for CHF crosses.",
-        "Tactical Execution Window: Follow-through depends on confirmation from upcoming Tier-1 macro prints and central bank communication over the next 3–5 sessions."
-      ],
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQRlhWOVNvQ0hoWEM5NktGUEJOVFhvYnZRMUlPeEc1VHlOUV9SYXZOM0ZXb3JZMDN5c1B1V3d6MVhySEExM0xsVUV0Mm0wOEtSZHZXekVBZmYzc3FZMm1XdUw1bjZ2bVdVenctVy1pZ0E3VGlQdTV3U0FMYTladG1sZzZJVnR2Y2JBSUF2TVM1a3JENzA?oc=5"
-    },
-    {
       "title": "Treasury yields are little changed as 10-year hovers under 5% - CNBC",
       "source": "CNBC",
       "category": "BONDS / YIELDS",
@@ -5953,8 +7187,8 @@
       "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOQXFrUDZrNVEydW92ejJsanZOOUJyZnZqck8yYk5pdWtvelE4RXdwdVU3aHc1ZWhoTTYxRFltdjhFUHROOFhTUzQtNGUzdklScVNZTC04RUZ3eWxPTzJpWlR6NDh6NTBQR1luRVNrT2N2Rkd2bFBKR0hpMmo1RFZULWFfYWRjWEhHSDJtOGtYWEJGMDVoMGR0ZGNSTkNyY0c4RG53TFpFeUhZWXY0NjFCalBVY3R5cWZmVmZxa1I1b1RMdw?oc=5"
     },
     {
-      "title": "BOJ Hikes Rate to Highest Since 1995, Signals More Coming - Bloomberg",
-      "source": "Bloomberg",
+      "title": "BOJ Hikes Rate to Highest Since 1995, Signals More Coming - Bloomberg.com",
+      "source": "Bloomberg.com",
       "category": "CENTRAL BANKS",
       "currency": "JPY",
       "dir": "BULLISH",
@@ -5963,7 +7197,7 @@
       "currencyImpacts": {
         "JPY": "BULLISH"
       },
-      "summaryEn": "BOJ Hikes Rate to Highest Since 1995, Signals More Coming - Bloomberg. Institutional desks tracking JPY are reassessing front-end policy expectations, sovereign yield differentials, and cross-asset volatility pricing following this central banks update from Bloomberg.",
+      "summaryEn": "BOJ Hikes Rate to Highest Since 1995, Signals More Coming - Bloomberg.com. Institutional desks tracking JPY are reassessing front-end policy expectations, sovereign yield differentials, and cross-asset volatility pricing following this central banks update from Bloomberg.com.",
       "keyTakeaways": [
         "Policy & Yield Repricing: Markets are calibrating the JPY OIS path and 2Y/10Y sovereign curve slope relative to G8 peers after this CENTRAL BANKS headline.",
         "Cross-Asset Transmission: Flows across equities, crude oil, gold, and credit spreads will determine whether this high-impact catalyst reinforces or fades spot momentum.",
@@ -5971,26 +7205,6 @@
         "Tactical Execution Window: Follow-through depends on confirmation from upcoming Tier-1 macro prints and central bank communication over the next 3–5 sessions."
       ],
       "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPSDd1MEducnAwdXZYVHRYQ2JQUkkwRE1ES1FOQjlMX0l5SlNwRTk1RThuM0NlQVdtSjJQdU5fR3k1YkdhSzNGNlV0OWpSNnBsQ0MwN1dJMmxvU3VxMFdUcjVVTFpSVklJdlRldERkTXoxUHRYRjB3R05QWWxUOW1kbU8zQ00yN3JJa3JFUGgzNXhPcm15MEhPdGJSdmFHZEl1RTF4RFUwNFJFQ0E?oc=5"
-    },
-    {
-      "title": "The Investment Bargain for Those Who Think the Fed Will Fail on Inflation - WSJ",
-      "source": "WSJ",
-      "category": "INFLATION",
-      "currency": "USD",
-      "dir": "BULLISH",
-      "impact": "HIGH",
-      "publishedAt": "2026-12-18T08:00:00Z",
-      "currencyImpacts": {
-        "USD": "BULLISH"
-      },
-      "summaryEn": "The Investment Bargain for Those Who Think the Fed Will Fail on Inflation - WSJ. Institutional desks tracking USD are reassessing front-end policy expectations, sovereign yield differentials, and cross-asset volatility pricing following this inflation update from WSJ.",
-      "keyTakeaways": [
-        "Policy & Yield Repricing: Markets are calibrating the USD OIS path and 2Y/10Y sovereign curve slope relative to G8 peers after this INFLATION headline.",
-        "Cross-Asset Transmission: Flows across equities, crude oil, gold, and credit spreads will determine whether this high-impact catalyst reinforces or fades spot momentum.",
-        "Positioning & Liquidity Sensitivity: Institutional desks monitor CFTC COT imbalances and intraday option gamma around key spot pivots for USD crosses.",
-        "Tactical Execution Window: Follow-through depends on confirmation from upcoming Tier-1 macro prints and central bank communication over the next 3–5 sessions."
-      ],
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQZlR3TUNwdVh5RFlObGJRM296UXZNbDNwV0N0UkRSZzRyNDl1azVEb3BRcVVzSlJqcVF3YldzWG1iM2tWazM5Nll5RF9aTjMyVWozWG5RREN1WHQ4eHZ3RU5RbkxIbTNGejJFbWFDRXB1Z1hIV0stTF9ISGVIcnlWV2JkckJJcDcyUk55SVV2N3FhLWV1WFVMLTFlRUxTOFVfSFlfR0JVdFNUa1JHXzc0dFB0eVRfaEV4VVN1RA?oc=5"
     },
     {
       "title": "Japanese Yen: Rate hike offers limited lift against US Dollar - Commerzbank - FXStreet",
@@ -6091,6 +7305,26 @@
         "Tactical Execution Window: Follow-through depends on confirmation from upcoming Tier-1 macro prints and central bank communication over the next 3–5 sessions."
       ],
       "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOWHVSVENsYWxwbC00R1hlSnZHVjRlUGJNOXFIR0NXRzBfZi1fVFhtRE91T0h3ZjExNEZQblA5bkloX2E5dXJfYjdsSjMydElxZGpPSEkxdHJUa1RSX1Y2bUMxSjZSem1nQTlfZWpXb3Vja3NoeUt1bzMwNk40aTlQZ19oMzVzcGMtQ3dfWkFkcW5iUkRVYlhxZkpDRENVdVRfS2hZUjZpX29HdWtPRHl3TjdnUExmSGJfb1NhaElSTzZNNkJs?oc=5"
+    },
+    {
+      "title": "BOJ chief Ueda puts wage talks, consumption tax cut in focus for 2027 - Nikkei Asia",
+      "source": "Nikkei Asia",
+      "category": "LABOR",
+      "currency": "JPY",
+      "dir": "BEARISH",
+      "impact": "HIGH",
+      "publishedAt": "2026-12-18T02:57:00Z",
+      "currencyImpacts": {
+        "JPY": "BEARISH"
+      },
+      "summaryEn": "BOJ chief Ueda puts wage talks, consumption tax cut in focus for 2027 - Nikkei Asia. Institutional desks tracking JPY are reassessing front-end policy expectations, sovereign yield differentials, and cross-asset volatility pricing following this labor update from Nikkei Asia.",
+      "keyTakeaways": [
+        "Policy & Yield Repricing: Markets are calibrating the JPY OIS path and 2Y/10Y sovereign curve slope relative to G8 peers after this LABOR headline.",
+        "Cross-Asset Transmission: Flows across equities, crude oil, gold, and credit spreads will determine whether this high-impact catalyst reinforces or fades spot momentum.",
+        "Positioning & Liquidity Sensitivity: Institutional desks monitor CFTC COT imbalances and intraday option gamma around key spot pivots for JPY crosses.",
+        "Tactical Execution Window: Follow-through depends on confirmation from upcoming Tier-1 macro prints and central bank communication over the next 3–5 sessions."
+      ],
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQcjdEVkVSTU1HUE5SOUtzLVo2TmlDYi1UeWN4ZUEzNjYtX1pPSmlUVmNReFZzZy1qYjYzbGRKSHF5cFRONy1UQU13RFNRUWxNaFFmRUcwZHRHaTBEVnFNeFptcEhCQ1hTY2JwQW11YVRwSzJPbWZkaUM2MW0xVnhpb3BGQk93XzUyaHJ3TkVVVEFiWGhlVkMwMzZENjBZcTNMc3Y5SVpXZ3ZJUXlaeHZod2ZxRGQ?oc=5"
     },
     {
       "title": "Bank of Japan could pause rate hikes in second half of 2027 as inflation cools: Economist - CNBC",
@@ -6611,6 +7845,26 @@
         "Tactical Execution Window: Follow-through depends on confirmation from upcoming Tier-1 macro prints and central bank communication over the next 3–5 sessions."
       ],
       "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNQlhiMFJJand6dEROZ0YwbHpMa3NkdGlkU29wQ180N2o4Y1JCM0d6QUJfbzdvU1d2dmlDZ09jRms0ZjdpdWtOcGU1WlBmN2Q2NWJjZzdZOF9oMzRHNi1lZVJDTWFuX1d3NzE2SHFVaXEzV2libUstVTY1V18xXzZPdTlZSWpNb01pd1lzWm1PWUN4X1lsUkE?oc=5"
+    },
+    {
+      "title": "The Investment Bargain for Those Who Think the Fed Will Fail on Inflation - WSJ",
+      "source": "WSJ",
+      "category": "INFLATION",
+      "currency": "USD",
+      "dir": "BULLISH",
+      "impact": "HIGH",
+      "publishedAt": "2026-12-17T10:30:00Z",
+      "currencyImpacts": {
+        "USD": "BULLISH"
+      },
+      "summaryEn": "The Investment Bargain for Those Who Think the Fed Will Fail on Inflation - WSJ. Institutional desks tracking USD are reassessing front-end policy expectations, sovereign yield differentials, and cross-asset volatility pricing following this inflation update from WSJ.",
+      "keyTakeaways": [
+        "Policy & Yield Repricing: Markets are calibrating the USD OIS path and 2Y/10Y sovereign curve slope relative to G8 peers after this INFLATION headline.",
+        "Cross-Asset Transmission: Flows across equities, crude oil, gold, and credit spreads will determine whether this high-impact catalyst reinforces or fades spot momentum.",
+        "Positioning & Liquidity Sensitivity: Institutional desks monitor CFTC COT imbalances and intraday option gamma around key spot pivots for USD crosses.",
+        "Tactical Execution Window: Follow-through depends on confirmation from upcoming Tier-1 macro prints and central bank communication over the next 3–5 sessions."
+      ],
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQZlR3TUNwdVh5RFlObGJRM296UXZNbDNwV0N0UkRSZzRyNDl1azVEb3BRcVVzSlJqcVF3YldzWG1iM2tWazM5Nll5RF9aTjMyVWozWG5RREN1WHQ4eHZ3RU5RbkxIbTNGejJFbWFDRXB1Z1hIV0stTF9ISGVIcnlWV2JkckJJcDcyUk55SVV2N3FhLWV1WFVMLTFlRUxTOFVfSFlfR0JVdFNUa1JHXzc0dFB0eVRfaEV4VVN1RA?oc=5"
     },
     {
       "title": "UK Economy May Be 3.1% Bigger Than Thought When Data Included - Bloomberg",
