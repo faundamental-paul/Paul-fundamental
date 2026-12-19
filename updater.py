@@ -212,11 +212,274 @@ def _classify_pillar(title: str) -> str:
     t = title.lower()
     if any(k in t for k in ("cpi", "pce", "ppi", "inflation", "prices", "hicp")):
         return "INFLATION"
-    if any(k in t for k in ("payroll", "nfp", "unemployment", "job", "employment", "wage", "earnings", "jolts", "claimant", "adp")):
+    if any(k in t for k in ("payroll", "nfp", "unemployment", "job", "employment", "wage", "earnings", "jolts", "claimant", "adp", "shunto", "labor cost")):
         return "LABOR"
-    if any(k in t for k in ("rate decision", "interest rate", "cash rate", "deposit facility", "official bank rate", "overnight rate", "fomc", "ecb", "boe", "boj", "snb", "rba", "rbnz", "boc", "minutes")):
+    if any(k in t for k in ("rate decision", "interest rate", "cash rate", "deposit facility", "official bank rate", "overnight rate", "fomc", "ecb", "boe", "boj", "snb", "rba", "rbnz", "boc", "minutes", "sight deposit", "dot plot", "summary of")):
         return "CENTRAL BANK"
+    if any(k in t for k in ("spread", "bund", "gilt", "jgb", "auction", "rig count", "ttf", "gas", "tic ", "budget", "intervention", "iron ore", "fonterra", "dairy", "mortgage")):
+        return "MARKET CONTEXT"
     return "GROWTH"
+
+
+# Canonical G8 macroeconomic + Market Context scorecard rows (MoM/YoY/QoQ separated)
+MACRO_TABLE_SPEC: dict[str, list[tuple[str, str, str, tuple[str, ...]]]] = {
+    "USD": [
+        # INFLATION
+        ("Core PCE Price Index MoM", "INFLATION", "HIGH", ("core pce", "mom")),
+        ("Core PCE Price Index YoY", "INFLATION", "HIGH", ("core pce", "yoy")),
+        ("Headline CPI MoM", "INFLATION", "HIGH", ("cpi mom",)),
+        ("Headline CPI YoY", "INFLATION", "HIGH", ("cpi yoy",)),
+        ("Core CPI MoM", "INFLATION", "HIGH", ("core cpi", "mom")),
+        ("Core CPI YoY", "INFLATION", "HIGH", ("core cpi", "yoy")),
+        ("PPI MoM", "INFLATION", "HIGH", ("ppi mom",)),
+        ("Core PPI MoM", "INFLATION", "HIGH", ("core ppi", "mom")),
+        ("ISM Services Prices Paid", "INFLATION", "HIGH", ("ism services prices",)),
+        ("UMich 1Y Inflation Expectations", "INFLATION", "HIGH", ("michigan", "inflation")),
+        ("Employment Cost Index QoQ", "INFLATION", "MEDIUM", ("employment cost",)),
+        ("ISM Manufacturing Prices Paid", "INFLATION", "MEDIUM", ("ism manufacturing prices",)),
+        # LABOR
+        ("Nonfarm Payrolls (NFP)", "LABOR", "HIGH", ("non farm payrolls", "nonfarm payrolls")),
+        ("Unemployment Rate U-3", "LABOR", "HIGH", ("unemployment rate",)),
+        ("Average Hourly Earnings MoM", "LABOR", "HIGH", ("average hourly earnings", "mom")),
+        ("Average Hourly Earnings YoY", "LABOR", "HIGH", ("average hourly earnings", "yoy")),
+        ("JOLTS Job Openings", "LABOR", "HIGH", ("jolts",)),
+        ("ADP Nonfarm Employment Change", "LABOR", "MEDIUM", ("adp",)),
+        ("Initial Jobless Claims", "LABOR", "MEDIUM", ("initial jobless claims",)),
+        ("Continuing Jobless Claims", "LABOR", "MEDIUM", ("continuing jobless claims",)),
+        # GROWTH
+        ("GDP QoQ (Advance/Prelim/Final)", "GROWTH", "HIGH", ("gdp growth rate qoq", "gdp qoq")),
+        ("Retail Sales MoM", "GROWTH", "HIGH", ("retail sales mom",)),
+        ("Core Retail Sales MoM", "GROWTH", "HIGH", ("core retail sales", "retail sales ex")),
+        ("ISM Manufacturing PMI", "GROWTH", "HIGH", ("ism manufacturing pmi",)),
+        ("ISM Services PMI", "GROWTH", "HIGH", ("ism services pmi",)),
+        ("Durable Goods Orders MoM", "GROWTH", "MEDIUM", ("durable goods orders mom",)),
+        ("Core Durable Goods Orders MoM", "GROWTH", "MEDIUM", ("durable goods orders ex",)),
+        ("Industrial Production MoM", "GROWTH", "MEDIUM", ("industrial production mom",)),
+        ("CB Consumer Confidence", "GROWTH", "MEDIUM", ("cb consumer confidence",)),
+        ("Building Permits", "GROWTH", "MEDIUM", ("building permits",)),
+        ("Housing Starts", "GROWTH", "MEDIUM", ("housing starts",)),
+        ("Existing / New Home Sales", "GROWTH", "MEDIUM", ("home sales",)),
+        ("Current Account", "GROWTH", "MEDIUM", ("current account",)),
+        ("Trade Balance", "GROWTH", "MEDIUM", ("balance of trade", "trade balance")),
+        # CENTRAL BANK
+        ("FOMC Federal Funds Rate Decision", "CENTRAL BANK", "HIGH", ("fed interest rate", "federal funds")),
+        ("FOMC Dot Plot Projections", "CENTRAL BANK", "HIGH", ("fomc economic projections", "dot plot")),
+        ("FOMC Meeting Minutes", "CENTRAL BANK", "MEDIUM", ("fomc minutes",)),
+        # MARKET CONTEXT
+        ("US 2Y/10Y Treasury Yield Spread", "MARKET CONTEXT", "HIGH", ("2y/10y", "yield spread")),
+        ("US Treasury Auctions (10Y/30Y)", "MARKET CONTEXT", "MEDIUM", ("10-year note auction", "30-year bond auction")),
+        ("US HY Credit Spread (BAMLH0A0HYM2)", "MARKET CONTEXT", "HIGH", ("hy spread", "high yield")),
+        ("CBOE VIX & VIX3M", "MARKET CONTEXT", "HIGH", ("vix",)),
+        ("EIA Crude Oil Inventories", "MARKET CONTEXT", "MEDIUM", ("eia crude", "crude oil stocks")),
+        ("Baker Hughes Rig Count", "MARKET CONTEXT", "MEDIUM", ("baker hughes", "rig count")),
+        ("TIC Net Long-Term Flows", "MARKET CONTEXT", "MEDIUM", ("tic", "net long-term")),
+        ("Federal Budget Balance", "MARKET CONTEXT", "MEDIUM", ("budget balance", "monthly budget")),
+    ],
+    "EUR": [
+        # INFLATION
+        ("Eurozone Flash HICP YoY", "INFLATION", "HIGH", ("inflation rate yoy", "hicp")),
+        ("Eurozone Core HICP YoY", "INFLATION", "HIGH", ("core inflation rate yoy", "core hicp")),
+        ("German Preliminary CPI MoM", "INFLATION", "HIGH", ("germany", "inflation rate mom")),
+        ("German Preliminary CPI YoY", "INFLATION", "HIGH", ("germany", "inflation rate yoy")),
+        ("Eurozone PPI MoM", "INFLATION", "MEDIUM", ("ppi mom",)),
+        ("Eurozone PPI YoY", "INFLATION", "MEDIUM", ("ppi yoy",)),
+        # LABOR
+        ("German Unemployment Change", "LABOR", "HIGH", ("unemployment change",)),
+        ("German Unemployment Rate", "LABOR", "HIGH", ("unemployment rate",)),
+        ("Eurozone Unemployment Rate", "LABOR", "MEDIUM", ("euro area", "unemployment rate")),
+        ("Eurozone Negotiated Wage Growth QoQ", "LABOR", "MEDIUM", ("negotiated wage", "wage growth")),
+        # GROWTH
+        ("HCOB Eurozone Flash Manufacturing PMI", "GROWTH", "HIGH", ("manufacturing pmi",)),
+        ("HCOB Eurozone Flash Services PMI", "GROWTH", "HIGH", ("services pmi",)),
+        ("German IFO Business Climate", "GROWTH", "HIGH", ("ifo business climate",)),
+        ("Eurozone Flash GDP QoQ", "GROWTH", "HIGH", ("gdp growth rate qoq",)),
+        ("Eurozone Flash GDP YoY", "GROWTH", "HIGH", ("gdp growth rate yoy",)),
+        ("German ZEW Economic Sentiment", "GROWTH", "HIGH", ("zew economic sentiment",)),
+        ("Eurozone Retail Sales MoM", "GROWTH", "MEDIUM", ("retail sales mom",)),
+        ("German Industrial Production MoM", "GROWTH", "MEDIUM", ("industrial production mom",)),
+        ("Eurozone Current Account", "GROWTH", "MEDIUM", ("current account",)),
+        ("Eurozone Trade Balance", "GROWTH", "MEDIUM", ("balance of trade", "trade balance")),
+        ("Eurozone Consumer Confidence", "GROWTH", "MEDIUM", ("consumer confidence",)),
+        # CENTRAL BANK
+        ("ECB Deposit Facility Rate Decision", "CENTRAL BANK", "HIGH", ("deposit facility", "ecb interest rate")),
+        ("ECB Main Refinancing Rate Decision", "CENTRAL BANK", "HIGH", ("refinancing rate",)),
+        ("ECB Monetary Policy Meeting Accounts", "CENTRAL BANK", "MEDIUM", ("ecb", "accounts", "minutes")),
+        # MARKET CONTEXT
+        ("German 10Y Bund Yield", "MARKET CONTEXT", "HIGH", ("bund",)),
+        ("BTP–Bund Spread (Italy Risk)", "MARKET CONTEXT", "HIGH", ("btp", "italian 10y")),
+        ("TTF European Natural Gas", "MARKET CONTEXT", "MEDIUM", ("ttf", "natural gas")),
+        ("ECOFIN / Eurogroup Meetings", "MARKET CONTEXT", "MEDIUM", ("ecofin", "eurogroup")),
+    ],
+    "GBP": [
+        # INFLATION
+        ("UK Headline CPI YoY", "INFLATION", "HIGH", ("inflation rate yoy",)),
+        ("UK Core CPI YoY", "INFLATION", "HIGH", ("core inflation rate yoy",)),
+        ("UK Services CPI YoY", "INFLATION", "HIGH", ("services inflation",)),
+        ("UK PPI Output MoM", "INFLATION", "MEDIUM", ("ppi output",)),
+        ("UK PPI Input MoM", "INFLATION", "MEDIUM", ("ppi input",)),
+        # LABOR
+        ("Average Earnings Index 3M/YoY", "LABOR", "HIGH", ("average earnings", "including bonus")),
+        ("Average Earnings ex-Bonus 3M/YoY", "LABOR", "HIGH", ("average earnings", "ex bonus")),
+        ("Claimant Count Change", "LABOR", "HIGH", ("claimant count",)),
+        ("UK ILO Unemployment Rate", "LABOR", "HIGH", ("unemployment rate",)),
+        # GROWTH
+        ("UK GDP MoM", "GROWTH", "HIGH", ("gdp mom",)),
+        ("UK GDP QoQ", "GROWTH", "HIGH", ("gdp growth rate qoq", "gdp qoq")),
+        ("S&P Global UK Flash Manufacturing PMI", "GROWTH", "HIGH", ("manufacturing pmi",)),
+        ("S&P Global UK Flash Services PMI", "GROWTH", "HIGH", ("services pmi",)),
+        ("UK Retail Sales MoM", "GROWTH", "HIGH", ("retail sales mom",)),
+        ("UK Retail Sales YoY", "GROWTH", "HIGH", ("retail sales yoy",)),
+        ("UK Industrial Production MoM", "GROWTH", "MEDIUM", ("industrial production mom",)),
+        ("UK Current Account", "GROWTH", "MEDIUM", ("current account",)),
+        ("UK Goods Trade Balance", "GROWTH", "MEDIUM", ("balance of trade", "trade balance")),
+        ("GfK Consumer Confidence", "GROWTH", "MEDIUM", ("gfk consumer confidence",)),
+        # CENTRAL BANK
+        ("BoE Official Bank Rate Decision", "CENTRAL BANK", "HIGH", ("boe interest rate", "official bank rate")),
+        ("MPC Bank Rate Vote Split", "CENTRAL BANK", "HIGH", ("mpc", "votes")),
+        # MARKET CONTEXT
+        ("UK 10Y Gilt Yield", "MARKET CONTEXT", "HIGH", ("gilt",)),
+        ("Gilt–Bund & Gilt–Treasury Spreads", "MARKET CONTEXT", "MEDIUM", ("gilt-bund", "gilt spread")),
+        ("Halifax / Nationwide House Prices", "MARKET CONTEXT", "MEDIUM", ("halifax", "nationwide", "house price")),
+        ("BRC Retail Sales Monitor", "MARKET CONTEXT", "MEDIUM", ("brc retail",)),
+    ],
+    "JPY": [
+        # INFLATION
+        ("Tokyo Core CPI YoY", "INFLATION", "HIGH", ("tokyo core cpi",)),
+        ("National Core CPI YoY", "INFLATION", "HIGH", ("core inflation rate yoy", "national core cpi")),
+        ("National Core-Core CPI YoY", "INFLATION", "HIGH", ("core-core cpi",)),
+        ("Japan Corporate Goods Price Index (PPI) YoY", "INFLATION", "MEDIUM", ("ppi yoy", "producer prices")),
+        # LABOR
+        ("Rengo Spring Shunto Wage Tally", "LABOR", "HIGH", ("shunto", "rengo")),
+        ("Japan Labor Cash Earnings YoY", "LABOR", "HIGH", ("cash earnings",)),
+        ("Japan Unemployment Rate", "LABOR", "MEDIUM", ("unemployment rate",)),
+        ("Jobs/Applications Ratio", "LABOR", "MEDIUM", ("jobs/applications", "job to application")),
+        # GROWTH
+        ("BoJ Tankan Large Manufacturers Index", "GROWTH", "HIGH", ("tankan large manufacturers",)),
+        ("BoJ Tankan Large Non-Manufacturers Index", "GROWTH", "HIGH", ("tankan large non-manufacturers",)),
+        ("Japan Preliminary GDP QoQ", "GROWTH", "HIGH", ("gdp growth rate qoq",)),
+        ("Japan Retail Sales YoY", "GROWTH", "MEDIUM", ("retail sales yoy",)),
+        ("Japan Industrial Production MoM", "GROWTH", "MEDIUM", ("industrial production mom",)),
+        ("Japan Machinery Orders MoM", "GROWTH", "MEDIUM", ("machinery orders",)),
+        ("Japan Current Account", "GROWTH", "MEDIUM", ("current account",)),
+        ("Japan Trade Balance / Exports YoY", "GROWTH", "MEDIUM", ("balance of trade", "exports yoy")),
+        # CENTRAL BANK
+        ("BoJ Overnight Call Rate Decision", "CENTRAL BANK", "HIGH", ("boj interest rate", "short-term interest")),
+        ("BoJ Summary of Opinions", "CENTRAL BANK", "MEDIUM", ("summary of opinions",)),
+        # MARKET CONTEXT
+        ("Japan 10Y JGB Yield", "MARKET CONTEXT", "HIGH", ("jgb",)),
+        ("US–JP 10Y Yield Spread", "MARKET CONTEXT", "HIGH", ("us-jp", "10y spread")),
+        ("MoF FX Intervention Risk (155–160)", "MARKET CONTEXT", "HIGH", ("intervention", "mof")),
+        ("WTI Crude Oil Energy Import Beta", "MARKET CONTEXT", "MEDIUM", ("wti", "crude oil")),
+    ],
+    "CHF": [
+        # INFLATION
+        ("Swiss Headline CPI MoM", "INFLATION", "HIGH", ("inflation rate mom",)),
+        ("Swiss Headline CPI YoY", "INFLATION", "HIGH", ("inflation rate yoy",)),
+        ("Swiss Core CPI YoY", "INFLATION", "HIGH", ("core inflation rate yoy",)),
+        ("Swiss Producer & Import Prices MoM", "INFLATION", "MEDIUM", ("producer and import",)),
+        # LABOR
+        ("Swiss Unemployment Rate", "LABOR", "MEDIUM", ("unemployment rate",)),
+        # GROWTH
+        ("Swiss GDP QoQ", "GROWTH", "HIGH", ("gdp growth rate qoq",)),
+        ("Swiss GDP YoY", "GROWTH", "HIGH", ("gdp growth rate yoy",)),
+        ("KOF Economic Barometer", "GROWTH", "HIGH", ("kof leading", "kof economic")),
+        ("procure.ch Manufacturing PMI", "GROWTH", "MEDIUM", ("manufacturing pmi", "procure.ch")),
+        ("Swiss Retail Sales YoY", "GROWTH", "MEDIUM", ("retail sales",)),
+        ("Swiss Current Account", "GROWTH", "MEDIUM", ("current account",)),
+        ("Swiss Trade Balance", "GROWTH", "MEDIUM", ("balance of trade", "trade balance")),
+        # CENTRAL BANK
+        ("SNB Policy Rate Decision", "CENTRAL BANK", "HIGH", ("snb interest rate", "snb policy rate")),
+        ("SNB Sight Deposits Weekly Data", "CENTRAL BANK", "MEDIUM", ("sight deposits",)),
+        # MARKET CONTEXT
+        ("EUR/CHF Floor & FX Intervention Watch", "MARKET CONTEXT", "HIGH", ("eur/chf", "intervention")),
+        ("Gold Safe-Haven Correlation", "MARKET CONTEXT", "MEDIUM", ("gold",)),
+        ("VIX Safe-Haven Inflows", "MARKET CONTEXT", "MEDIUM", ("vix",)),
+    ],
+    "AUD": [
+        # INFLATION
+        ("Australia Quarterly CPI QoQ", "INFLATION", "HIGH", ("inflation rate qoq",)),
+        ("Australia Quarterly CPI YoY", "INFLATION", "HIGH", ("inflation rate yoy",)),
+        ("Australia Trimmed Mean CPI QoQ", "INFLATION", "HIGH", ("trimmed mean", "qoq")),
+        ("Australia Trimmed Mean CPI YoY", "INFLATION", "HIGH", ("trimmed mean", "yoy")),
+        ("Australia Monthly CPI Indicator YoY", "INFLATION", "HIGH", ("monthly cpi",)),
+        ("Australia Wage Price Index QoQ", "INFLATION", "MEDIUM", ("wage price index",)),
+        # LABOR
+        ("Australia Employment Change", "LABOR", "HIGH", ("employment change",)),
+        ("Australia Full-Time Employment", "LABOR", "HIGH", ("full time employment", "full-time")),
+        ("Australia Unemployment Rate", "LABOR", "HIGH", ("unemployment rate",)),
+        ("NAB Business Confidence", "LABOR", "MEDIUM", ("nab business confidence",)),
+        # GROWTH
+        ("Australian GDP QoQ", "GROWTH", "HIGH", ("gdp growth rate qoq",)),
+        ("Australian GDP YoY", "GROWTH", "HIGH", ("gdp growth rate yoy",)),
+        ("Australia Retail Sales MoM", "GROWTH", "HIGH", ("retail sales mom",)),
+        ("Australia Trade Balance", "GROWTH", "MEDIUM", ("balance of trade", "trade balance")),
+        ("Australia Building Permits MoM", "GROWTH", "MEDIUM", ("building permits mom",)),
+        ("Australia Current Account", "GROWTH", "MEDIUM", ("current account",)),
+        # CENTRAL BANK
+        ("RBA Official Cash Rate Decision", "CENTRAL BANK", "HIGH", ("rba interest rate", "cash rate")),
+        ("RBA Monetary Policy Meeting Minutes", "CENTRAL BANK", "MEDIUM", ("rba meeting minutes",)),
+        # MARKET CONTEXT
+        ("China PMI / Iron Ore Demand", "MARKET CONTEXT", "HIGH", ("iron ore", "china pmi")),
+        ("Gold Terms-of-Trade Correlation", "MARKET CONTEXT", "MEDIUM", ("gold",)),
+        ("AUD–NZD OCR Yield Spread", "MARKET CONTEXT", "MEDIUM", ("aud-nzd", "ocr spread")),
+    ],
+    "NZD": [
+        # INFLATION
+        ("NZ Quarterly CPI QoQ", "INFLATION", "HIGH", ("inflation rate qoq",)),
+        ("NZ Quarterly CPI YoY", "INFLATION", "HIGH", ("inflation rate yoy",)),
+        ("NZ Non-Tradables CPI QoQ", "INFLATION", "HIGH", ("non-tradables",)),
+        ("RBNZ 2-Year Inflation Expectations QoQ", "INFLATION", "HIGH", ("inflation expectations",)),
+        # LABOR
+        ("NZ Quarterly Employment Change QoQ", "LABOR", "HIGH", ("employment change qoq",)),
+        ("NZ Unemployment Rate", "LABOR", "HIGH", ("unemployment rate",)),
+        ("NZ Labor Cost Index QoQ", "LABOR", "HIGH", ("labor cost index", "labour cost")),
+        # GROWTH
+        ("NZ Quarterly GDP QoQ", "GROWTH", "HIGH", ("gdp growth rate qoq",)),
+        ("NZ Quarterly GDP YoY", "GROWTH", "HIGH", ("gdp growth rate yoy",)),
+        ("Global Dairy Trade (GDT) Price Index", "GROWTH", "HIGH", ("gdt price index", "dairy")),
+        ("ANZ Business Confidence", "GROWTH", "MEDIUM", ("anz business confidence",)),
+        ("NZ Building Permits MoM", "GROWTH", "MEDIUM", ("building permits",)),
+        ("NZ Current Account", "GROWTH", "MEDIUM", ("current account",)),
+        ("NZ Retail Sales QoQ", "GROWTH", "MEDIUM", ("retail sales",)),
+        ("NZ Trade Balance", "GROWTH", "MEDIUM", ("balance of trade", "trade balance")),
+        # CENTRAL BANK
+        ("RBNZ Official Cash Rate (OCR) Decision", "CENTRAL BANK", "HIGH", ("rbnz interest rate", "ocr")),
+        ("RBNZ Monetary Policy Review", "CENTRAL BANK", "MEDIUM", ("monetary policy review", "rbnz statement")),
+        # MARKET CONTEXT
+        ("Fonterra Dairy Auction Flows", "MARKET CONTEXT", "HIGH", ("fonterra", "dairy auction")),
+        ("VIX High-Beta Sensitivity", "MARKET CONTEXT", "MEDIUM", ("vix",)),
+        ("China Trade Exposure", "MARKET CONTEXT", "MEDIUM", ("china trade",)),
+    ],
+    "CAD": [
+        # INFLATION
+        ("Canadian Headline CPI MoM", "INFLATION", "HIGH", ("inflation rate mom",)),
+        ("Canadian Headline CPI YoY", "INFLATION", "HIGH", ("inflation rate yoy",)),
+        ("Canadian CPI-Trim YoY", "INFLATION", "HIGH", ("trimmed cpi", "cpi-trim")),
+        ("Canadian CPI-Median YoY", "INFLATION", "HIGH", ("median cpi", "cpi-median")),
+        ("BoC Business Outlook Inflation Expectations", "INFLATION", "MEDIUM", ("business outlook",)),
+        # LABOR
+        ("Canadian Employment Change", "LABOR", "HIGH", ("employment change",)),
+        ("Canadian Unemployment Rate", "LABOR", "HIGH", ("unemployment rate",)),
+        ("Canadian Average Hourly Wages YoY", "LABOR", "HIGH", ("hourly wages",)),
+        # GROWTH
+        ("Canadian Monthly GDP MoM", "GROWTH", "HIGH", ("gdp mom",)),
+        ("Canadian Quarterly GDP QoQ", "GROWTH", "HIGH", ("gdp growth rate qoq",)),
+        ("Canada Retail Sales MoM", "GROWTH", "HIGH", ("retail sales mom",)),
+        ("Canada Core Retail Sales MoM", "GROWTH", "HIGH", ("retail sales ex autos", "core retail sales")),
+        ("Ivey PMI", "GROWTH", "HIGH", ("ivey pmi",)),
+        ("Canada Merchandise Trade Balance", "GROWTH", "MEDIUM", ("balance of trade", "trade balance")),
+        ("Canada Building Permits MoM", "GROWTH", "MEDIUM", ("building permits mom",)),
+        ("Canada Housing Starts", "GROWTH", "MEDIUM", ("housing starts",)),
+        ("Canada Current Account", "GROWTH", "MEDIUM", ("current account",)),
+        # CENTRAL BANK
+        ("Bank of Canada Overnight Rate Decision", "CENTRAL BANK", "HIGH", ("boc interest rate", "overnight rate")),
+        ("BoC Summary of Deliberations", "CENTRAL BANK", "MEDIUM", ("summary of deliberations",)),
+        # MARKET CONTEXT
+        ("WTI Crude Oil (+0.68 Correlation)", "MARKET CONTEXT", "HIGH", ("wti", "crude oil")),
+        ("US–Canada Trade & Tariff Policy", "MARKET CONTEXT", "HIGH", ("tariff", "us-canada")),
+        ("Canadian Mortgage Renewal Cycle", "MARKET CONTEXT", "MEDIUM", ("mortgage", "housing")),
+    ],
+}
 
 
 def fetch_economic_calendar_90d(existing_cal: dict[str, Any] | None = None) -> dict[str, Any]:
@@ -287,41 +550,41 @@ def fetch_economic_calendar_90d(existing_cal: dict[str, Any] | None = None) -> d
                 root = ET.fromstring(xml_text)
                 for ev in root.findall(".//event"):
                     ccy = (ev.findtext("country") or "").strip().upper()
-                    if ccy not in G8:
-                        continue
-                    title = (ev.findtext("title") or "").strip()
-                    if not title:
-                        continue
-                    impact = (ev.findtext("impact") or "LOW").strip().upper()
-                    if impact not in ("HIGH", "MEDIUM", "LOW"):
-                        impact = "LOW"
-                    events.append({
-                        "currency": ccy,
-                        "title": title,
-                        "pillar": _classify_pillar(title),
-                        "impact": impact,
-                        "timestampUtc": "",
-                        "date": (ev.findtext("date") or "").strip(),
-                        "actual": (ev.findtext("actual") or "").strip(),
-                        "forecast": (ev.findtext("forecast") or "").strip(),
-                        "previous": (ev.findtext("previous") or "").strip(),
-                        "source": "ForexFactory",
-                    })
-            except Exception as exc:
-                print(f"[WARN] ForexFactory XML failed ({ff_url}): {exc}")
-
-    # Merge rolling 10-print scorecards
+    # Merge rolling 10-print scorecards (seeded with ALL canonical MACRO_TABLE_SPEC + Market Context rows)
     scorecards: dict[str, list[dict[str, Any]]] = {}
     for ccy in G8:
         by_title: dict[str, dict[str, Any]] = {}
+        # 1. Seed previous saved rows
         for old_row in existing_scorecards.get(ccy) or []:
             if isinstance(old_row, dict) and old_row.get("title"):
                 by_title[str(old_row["title"]).strip().lower()] = dict(old_row)
 
+        # 2. Ensure every canonical HIGH/MEDIUM macro & Market Context row exists
+        for label, pillar, impact, _kws in MACRO_TABLE_SPEC.get(ccy, []):
+            ckey = label.strip().lower()
+            if ckey not in by_title:
+                by_title[ckey] = {
+                    "title": label,
+                    "pillar": pillar,
+                    "impact": impact,
+                    "actual": "",
+                    "forecast": "",
+                    "previous": "",
+                    "lastReleaseDate": "",
+                    "history": [],
+                }
+
+        # 3. Match live TradingView / ForexFactory releases into canonical rows or add new ones
         for ev in events:
             if ev["currency"] != ccy or not ev.get("actual"):
                 continue
-            key = ev["title"].strip().lower()
+            ev_title_low = ev["title"].strip().lower()
+            matched_key = None
+            for label, _pillar, _impact, kws in MACRO_TABLE_SPEC.get(ccy, []):
+                if all(kw in ev_title_low for kw in kws):
+                    matched_key = label.strip().lower()
+                    break
+            key = matched_key or ev_title_low
             prev_row = by_title.get(key)
             if prev_row:
                 old_actual = str(prev_row.get("actual") or "").strip()
@@ -355,9 +618,9 @@ def fetch_economic_calendar_90d(existing_cal: dict[str, Any] | None = None) -> d
                         "previous": ev.get("previous") or "",
                     }],
                 }
-        scorecards[ccy] = list(by_title.values())[:60]
+        scorecards[ccy] = list(by_title.values())[:100]
 
-    print(f"[OK] Economic calendar synced: {len(events)} live G8 events (with FF backup & rolling scorecards).")
+    print(f"[OK] Economic calendar synced: {len(events)} live G8 events (with canonical Macro + Market Context scorecards).")
     return {
         "updatedAt": now.isoformat(),
         "events": events or existing_cal.get("events") or [],
