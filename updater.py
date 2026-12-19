@@ -9,6 +9,7 @@ import re
 import urllib.error
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
 from typing import Any
 
 G8 = ["USD", "EUR", "GBP", "JPY", "CHF", "AUD", "NZD", "CAD"]
@@ -238,70 +239,70 @@ def fetch_cftc_legacy_cot() -> dict[str, dict[str, Any]]:
 
 
 def fetch_central_bank_rss_updates() -> list[dict[str, str]]:
-    """Return lightweight placeholder hook for central bank RSS items."""
-    return []
+    """Fetch recent central bank / macro headlines from public RSS feeds."""
+    feeds = [
+        ("Federal Reserve", "https://www.federalreserve.gov/feeds/press_all.xml"),
+        ("ECB", "https://www.ecb.europa.eu/rss/press.html"),
+    ]
+    items: list[dict[str, str]] = []
+    for source, url in feeds:
+        try:
+            xml_text = _http_get_text(url, timeout=8)
+            root = ET.fromstring(xml_text)
+            for item in root.findall(".//item")[:5]:
+                title = (item.findtext("title") or "").strip()
+                link = (item.findtext("link") or "").strip()
+                pub = (item.findtext("pubDate") or "").strip()
+                if title:
+                    items.append({
+                        "title": title,
+                        "source": source,
+                        "url": link,
+                        "publishedAt": pub,
+                        "category": "CENTRAL BANKS",
+                        "impact": "HIGH",
+                    })
+        except Exception as exc:
+            print(f"[WARN] RSS fetch failed for {source}: {exc}")
+    print(f"[OK] Central bank RSS items synced: {len(items)}")
+    return items
 
 
-def _call_gemini_compact(prompt: str, api_key: str, model: str = "gemini-2.5-flash-lite") -> dict[str, Any] | None:
-    """Call Gemini generateContent once with compact JSON output to minimize cost."""
-    endpoint = (
-        f"https://generativelanguage.googleapis.com/v1beta/models/{urllib.parse.quote(model)}:generateContent"
-        f"?key={urllib.parse.quote(api_key)}"
-    )
-    payload = {
-        "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {
-            "temperature": 0.2,
-            "maxOutputTokens": 450,
-            "responseMimeType": "application/json",
-        },
+def fetch_fred_cross_asset(prev_cross_asset: dict[str, Any]) -> dict[str, Any]:
+    """Fetch free public FRED CSV series for VIX, VIX3M, HY Spread, WTI & update regime."""
+    out = dict(prev_cross_asset or {"regime": "RISK-OFF", "vix": 20.4, "vix3m": 21.8, "hySpreadBps": 342, "wtiOil": 79.85})
+    series_map = {
+        "vix": "VIXCLS",
+        "vix3m": "VXVCLS",
+        "hySpreadBps": "BAMLH0A0HYM2",
+        "wtiOil": "DCOILWTICO",
     }
-    req = urllib.request.Request(
-        endpoint,
-        data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type": "application/json"},
-        method="POST",
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=15) as resp:
-            body = json.loads(resp.read().decode("utf-8"))
-        candidates = body.get("candidates") or []
-        parts = ((candidates[0] or {}).get("content") or {}).get("parts") or []
-        text = "".join(str(p.get("text") or "") for p in parts).strip()
-        if not text:
-            return None
-        parsed = json.loads(text)
-        return parsed if isinstance(parsed, dict) else None
-    except urllib.error.HTTPError as exc:
-        print(f"[WARN] Gemini HTTP {exc.code} on {model}")
-        return None
-    except Exception as exc:
-        print(f"[WARN] Gemini error on {model}: {exc}")
-        return None
+    for key, sid in series_map.items():
+        try:
+            csv_text = _http_get_text(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}", timeout=8)
+            lines = [ln.strip() for ln in csv_text.splitlines() if ln.strip() and not ln.startswith("DATE")]
+            for ln in reversed(lines):
+                parts = ln.split(",")
+                if len(parts) == 2 and parts[1] not in ("", "."):
+                    val = float(parts[1])
+                    if key == "hySpreadBps":
+                        val = round(val * 100) if val < 25 else round(val)
+                    else:
+                        val = round(val, 2)
+                    out[key] = val
+                    break
+        except Exception as exc:
+            print(f"[WARN] FRED {sid} sync failed: {exc}")
 
-
-def maybe_refresh_ai_profiles_with_gemini(
-    profiles: dict[str, dict[str, Any]],
-    cross_asset: dict[str, Any],
-    cb_items: list[dict[str, str]],
-) -> None:
-    """Refresh AI fields only when GEMINI_API_KEY is present and billing is active."""
-    api_key = (os.environ.get("GEMINI_API_KEY") or "").strip()
-    if not api_key:
-        print("[INFO] GEMINI_API_KEY missing; skipping AI refresh.")
-        return
-
-    model = (os.environ.get("GEMINI_MODEL") or "gemini-2.5-flash-lite").strip()
-    latest_title = cb_items[0]["title"] if cb_items else ""
-
-    for ccy in G8:
-        prof = profiles[ccy]
-        policy_val = prof.get("policy")
-        policy_line = (
-            f"{policy_val}%"
-            if isinstance(policy_val, (int, float))
-            else "unverified (do NOT cite a specific rate)"
-        )
+    vix = float(out.get("vix") or 20.0)
+    hy = float(out.get("hySpreadBps") or 340)
+    out["vixTermSpread"] = round(float(out.get("vix3m") or vix) - vix, 2)
+    out["regime"] = "RISK-OFF" if (vix >= 19.0 or hy >= 360) else "RISK-ON"
+    sentiment = max(5, min(95, round(100 - ((vix - 12) * 3.2 + (hy - 280) * 0.12))))
+    out["riskSentimentScore"] = sentiment
+    out["riskOffIntensity"] = 100 - sentiment
+    print(f"[OK] Cross-asset synced: {out['regime']} (VIX {vix}, HY {hy} bps)")
+    return out
         prompt = (
             f"Institutional G8 FX Strategist. Currency: {ccy}.\n"
             f"Metrics: Score={prof.get('score')}/100 ({prof.get('bias')}), Policy={policy_line}, "
@@ -309,7 +310,7 @@ def maybe_refresh_ai_profiles_with_gemini(
             f"Unemp={prof.get('unemp')}%, Regime={cross_asset.get('regime')} (VIX {cross_asset.get('vix')}).\n"
             f"Headline context: {latest_title}\n"
             "RULE: Never invent or repeat stale rates (e.g. 5.75% USD, 4.25% CAD). If unverified, describe qualitatively.\n"
-            'Return strict JSON: {"theRead":"...","thesisSummary":"..."}'
+            'Return strict JSON: {"theRead":"...","thesisSummary":"...","hawkDoveScore":0.0,"hawkDoveRationale":"...","readabilityBrief":{"whatCentralBankIsDoing":"...","whyItMovesCurrency":"...","howDesksTradeIt":"..."}}'
         )
         result = _call_gemini_compact(prompt, api_key=api_key, model=model)
         if not result:
@@ -322,14 +323,14 @@ def maybe_refresh_ai_profiles_with_gemini(
         if new_thesis and new_thesis != prof.get("thesisSummary"):
             prof["thesisSummary"] = new_thesis
             prof["dossierUpdatedAt"] = dt.datetime.now(dt.timezone.utc).isoformat()
-
-
-def recalculate_dynamic_g8_profiles(
-    prev_profiles: dict[str, Any],
-    live_policies: dict[str, float],
-    live_cot: dict[str, dict[str, Any]],
-) -> dict[str, dict[str, Any]]:
-    """Build updated G8 profiles without preserving stale blocked policy rates."""
+        if isinstance(result.get("hawkDoveScore"), (int, float)):
+            hd = dict(prof.get("hawkDove") or {})
+            hd["score"] = round(max(-10.0, min(10.0, float(result["hawkDoveScore"]))), 1)
+            if result.get("hawkDoveRationale"):
+                hd["rationale"] = str(result["hawkDoveRationale"]).strip()
+            prof["hawkDove"] = hd
+        if isinstance(result.get("readabilityBrief"), dict):
+            prof["readabilityBrief"] = {**(prof.get("readabilityBrief") or {}), **result["readabilityBrief"]}
     profiles: dict[str, dict[str, Any]] = {}
     for ccy in G8:
         base = dict(DEFAULT_PROFILES[ccy])
@@ -363,6 +364,7 @@ def main() -> None:
         "vix": 20.4,
     }
 
+    cross_asset = fetch_fred_cross_asset(cross_asset)
     fx_rates = fetch_fx_rates() or existing.get("fxRates") or {}
     live_policies = fetch_live_policy_rates(calendar_events)
     live_cot = fetch_cftc_legacy_cot()
@@ -374,6 +376,8 @@ def main() -> None:
     feed = {
         **existing,
         "updatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
+        "crossAsset": cross_asset,
+        "stories": cb_items or existing.get("stories") or [],
         "fxRates": fx_rates,
         "profiles": profiles,
     }
