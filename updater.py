@@ -1,4 +1,4 @@
-"""Autonomous G8 FX Macro & AI Feed Updater — Full Live Deep Institutional Edition."""
+"""Autonomous G8 FX Macro & AI Feed Updater — Full Live Parallel Edition."""
 
 from __future__ import annotations
 
@@ -11,10 +11,22 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from email.utils import parsedate_to_datetime
 from typing import Any
 
 G8 = ["USD", "EUR", "GBP", "JPY", "CHF", "AUD", "NZD", "CAD"]
+
+TIER1_SOURCES = (
+    "reuters",
+    "bloomberg",
+    "financial times",
+    "wall street journal",
+    "wsj",
+    "cnbc",
+    "fxstreet",
+    "marketwatch",
+)
 
 DEFAULT_PROFILES: dict[str, dict[str, Any]] = {
     "USD": {
@@ -140,13 +152,13 @@ DEFAULT_PROFILES: dict[str, dict[str, Any]] = {
 }
 
 
-def _http_get_text(url: str, timeout: int = 8) -> str:
-    """Fetch plain text/JSON/CSV with browser-like headers and error handling."""
+def _http_get_text(url: str, timeout: int = 10) -> str:
+    """Fetch plain text/JSON/CSV/XML with browser-like headers and error handling."""
     req = urllib.request.Request(
         url,
         headers={
-            "User-Agent": "Mozilla/5.0 (compatible; AetherG8Updater/2.0)",
-            "Accept": "application/json,text/csv,text/plain,*/*",
+            "User-Agent": "Mozilla/5.0 (compatible; AetherG8Updater/3.0)",
+            "Accept": "application/json,text/csv,text/xml,application/xml,text/plain,*/*",
         },
     )
     with urllib.request.urlopen(req, timeout=timeout) as resp:
@@ -164,6 +176,184 @@ def load_existing_feed(path: str = "feed.json") -> dict[str, Any]:
     except Exception as exc:
         print(f"[WARN] Could not read {path}: {exc}")
     return {}
+
+
+def _parse_num(val: Any) -> float | None:
+    """Parse numeric values with optional K/M/B/% suffixes."""
+    if val is None:
+        return None
+    s = str(val).strip().replace(",", "")
+    if not s or s.lower() in ("—", "-", "pending", "n/a", "scheduled"):
+        return None
+    m = re.search(r"(-?\d+(?:\.\d+)?)", s)
+    if not m:
+        return None
+    num = float(m.group(1))
+    low = s.lower()
+    if low.endswith("b"):
+        num *= 1e9
+    elif low.endswith("m"):
+        num *= 1e6
+    elif low.endswith("k"):
+        num *= 1e3
+    return num
+
+
+def _classify_pillar(title: str) -> str:
+    t = title.lower()
+    if any(k in t for k in ("cpi", "pce", "ppi", "inflation", "prices", "hicp")):
+        return "INFLATION"
+    if any(k in t for k in ("payroll", "nfp", "unemployment", "job", "employment", "wage", "earnings", "jolts", "claimant", "adp")):
+        return "LABOR"
+    if any(k in t for k in ("rate decision", "interest rate", "cash rate", "deposit facility", "official bank rate", "overnight rate", "fomc", "ecb", "boe", "boj", "snb", "rba", "rbnz", "boc", "minutes")):
+        return "CENTRAL BANK"
+    return "GROWTH"
+
+
+def fetch_economic_calendar_90d(existing_cal: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Fetch live G8 economic calendar from TradingView API (+ ForexFactory XML backup) and maintain rolling 10-print scorecards."""
+    existing_cal = existing_cal if isinstance(existing_cal, dict) else {}
+    existing_scorecards = existing_cal.get("scorecards") if isinstance(existing_cal.get("scorecards"), dict) else {}
+    now = dt.datetime.now(dt.timezone.utc)
+    from_str = (now - dt.timedelta(days=30)).strftime("%Y-%m-%dT00:00:00.000Z")
+    to_str = (now + dt.timedelta(days=35)).strftime("%Y-%m-%dT23:59:59.000Z")
+
+    country_to_ccy = {
+        "US": "USD", "EU": "EUR", "DE": "EUR", "GB": "GBP",
+        "JP": "JPY", "CH": "CHF", "AU": "AUD", "NZ": "NZD", "CA": "CAD",
+    }
+    events: list[dict[str, Any]] = []
+
+    try:
+        countries = "US,EU,DE,GB,JP,CH,AU,NZ,CA"
+        url = (
+            f"https://economic-calendar.tradingview.com/events"
+            f"?from={urllib.parse.quote(from_str)}&to={urllib.parse.quote(to_str)}&countries={countries}"
+        )
+        req = urllib.request.Request(
+            url,
+            headers={
+                "User-Agent": "Mozilla/5.0",
+                "Origin": "https://www.tradingview.com",
+                "Referer": "https://www.tradingview.com/",
+            },
+        )
+        with urllib.request.urlopen(req, timeout=12) as resp:
+            payload = json.loads(resp.read().decode("utf-8", errors="replace"))
+        for row in payload.get("result") or []:
+            ccy = country_to_ccy.get(str(row.get("country") or "").upper())
+            if ccy not in G8:
+                continue
+            title = str(row.get("title") or "").strip()
+            if not title:
+                continue
+            imp_raw = row.get("importance")
+            impact = "HIGH" if imp_raw == 1 else "MEDIUM" if imp_raw == 0 else "LOW"
+            ts_utc = str(row.get("date") or "")
+            unit = str(row.get("unit") or "")
+            fmt = lambda v: (f"{v}{unit}" if v is not None and str(v) != "" else "")
+            events.append({
+                "currency": ccy,
+                "title": title,
+                "pillar": _classify_pillar(title),
+                "impact": impact,
+                "timestampUtc": ts_utc,
+                "date": ts_utc[:10],
+                "actual": fmt(row.get("actual")),
+                "forecast": fmt(row.get("forecast")),
+                "previous": fmt(row.get("previous")),
+                "source": "TradingView",
+            })
+    except Exception as exc:
+        print(f"[WARN] TradingView calendar failed: {exc}")
+
+    # Backup: ForexFactory XML if TradingView returned too few events
+    if len(events) < 20:
+        for ff_url in (
+            "https://nfs.faireconomy.media/ff_calendar_thisweek.xml",
+            "https://nfs.faireconomy.media/ff_calendar_nextweek.xml",
+        ):
+            try:
+                xml_text = _http_get_text(ff_url, timeout=10)
+                root = ET.fromstring(xml_text)
+                for ev in root.findall(".//event"):
+                    ccy = (ev.findtext("country") or "").strip().upper()
+                    if ccy not in G8:
+                        continue
+                    title = (ev.findtext("title") or "").strip()
+                    if not title:
+                        continue
+                    impact = (ev.findtext("impact") or "LOW").strip().upper()
+                    if impact not in ("HIGH", "MEDIUM", "LOW"):
+                        impact = "LOW"
+                    events.append({
+                        "currency": ccy,
+                        "title": title,
+                        "pillar": _classify_pillar(title),
+                        "impact": impact,
+                        "timestampUtc": "",
+                        "date": (ev.findtext("date") or "").strip(),
+                        "actual": (ev.findtext("actual") or "").strip(),
+                        "forecast": (ev.findtext("forecast") or "").strip(),
+                        "previous": (ev.findtext("previous") or "").strip(),
+                        "source": "ForexFactory",
+                    })
+            except Exception as exc:
+                print(f"[WARN] ForexFactory XML failed ({ff_url}): {exc}")
+
+    # Merge rolling 10-print scorecards
+    scorecards: dict[str, list[dict[str, Any]]] = {}
+    for ccy in G8:
+        by_title: dict[str, dict[str, Any]] = {}
+        for old_row in existing_scorecards.get(ccy) or []:
+            if isinstance(old_row, dict) and old_row.get("title"):
+                by_title[str(old_row["title"]).strip().lower()] = dict(old_row)
+
+        for ev in events:
+            if ev["currency"] != ccy or not ev.get("actual"):
+                continue
+            key = ev["title"].strip().lower()
+            prev_row = by_title.get(key)
+            if prev_row:
+                old_actual = str(prev_row.get("actual") or "").strip()
+                new_actual = str(ev.get("actual") or "").strip()
+                hist = list(prev_row.get("history") or [])
+                if new_actual and new_actual != old_actual:
+                    prev_row["previous"] = old_actual or prev_row.get("previous") or ev.get("previous")
+                    prev_row["actual"] = new_actual
+                    prev_row["forecast"] = ev.get("forecast") or prev_row.get("forecast") or ""
+                    prev_row["lastReleaseDate"] = ev.get("date") or prev_row.get("lastReleaseDate") or ""
+                    hist.insert(0, {
+                        "date": ev.get("date") or "",
+                        "actual": new_actual,
+                        "forecast": ev.get("forecast") or "",
+                        "previous": prev_row["previous"] or "",
+                    })
+                    prev_row["history"] = hist[:10]
+            else:
+                by_title[key] = {
+                    "title": ev["title"],
+                    "pillar": ev["pillar"],
+                    "impact": ev["impact"],
+                    "actual": ev["actual"],
+                    "forecast": ev.get("forecast") or "",
+                    "previous": ev.get("previous") or "",
+                    "lastReleaseDate": ev.get("date") or "",
+                    "history": [{
+                        "date": ev.get("date") or "",
+                        "actual": ev["actual"],
+                        "forecast": ev.get("forecast") or "",
+                        "previous": ev.get("previous") or "",
+                    }],
+                }
+        scorecards[ccy] = list(by_title.values())[:60]
+
+    print(f"[OK] Economic calendar synced: {len(events)} live G8 events (with FF backup & rolling scorecards).")
+    return {
+        "updatedAt": now.isoformat(),
+        "events": events or existing_cal.get("events") or [],
+        "scorecards": scorecards,
+    }
 
 
 def fetch_fx_rates() -> dict[str, dict[str, Any]]:
@@ -247,24 +437,12 @@ def _pearson(xs: list[float], ys: list[float]) -> float | None:
 
 def fetch_live_correlations() -> dict[str, dict[str, float]]:
     """Compute live 60-day rolling correlations vs WTI, Gold, S&P 500, and VIX for all G8 currencies."""
-    factors = {
-        "wti": "CL=F",
-        "gold": "GC=F",
-        "sp500": "^GSPC",
-        "vix": "^VIX",
-    }
+    factors = {"wti": "CL=F", "gold": "GC=F", "sp500": "^GSPC", "vix": "^VIX"}
     ccy_symbols = {
-        "USD": "DX-Y.NYB",
-        "EUR": "EURUSD=X",
-        "GBP": "GBPUSD=X",
-        "JPY": "JPY=X",
-        "CHF": "CHF=X",
-        "AUD": "AUDUSD=X",
-        "NZD": "NZDUSD=X",
-        "CAD": "CAD=X",
+        "USD": "DX-Y.NYB", "EUR": "EURUSD=X", "GBP": "GBPUSD=X", "JPY": "JPY=X",
+        "CHF": "CHF=X", "AUD": "AUDUSD=X", "NZD": "NZDUSD=X", "CAD": "CAD=X",
     }
     invert_ccy = {"JPY", "CHF", "CAD"}
-
     factor_rets = {k: _fetch_yahoo_daily_returns(sym) for k, sym in factors.items()}
     out: dict[str, dict[str, float]] = {}
 
@@ -277,9 +455,7 @@ def fetch_live_correlations() -> dict[str, dict[str, float]]:
         corr_map: dict[str, float] = {}
         for f_name, f_rets in factor_rets.items():
             common_dates = sorted(set(c_rets.keys()) & set(f_rets.keys()))[-60:]
-            xs = [c_rets[d] for d in common_dates]
-            ys = [f_rets[d] for d in common_dates]
-            val = _pearson(xs, ys)
+            val = _pearson([c_rets[d] for d in common_dates], [f_rets[d] for d in common_dates])
             if val is not None:
                 corr_map[f_name] = val
         if corr_map:
@@ -287,185 +463,6 @@ def fetch_live_correlations() -> dict[str, dict[str, float]]:
 
     print(f"[OK] Live rolling correlations synced: {len(out)}/8 G8 currencies.")
     return out
-
-
-def _classify_pillar(title: str) -> str:
-    t = (title or "").lower()
-    if any(k in t for k in ("cpi", "pce", "ppi", "inflation", "hicp", "price")):
-        return "INFLATION"
-    if any(k in t for k in ("payroll", "nfp", "unemployment", "jobless", "jolts", "adp", "earnings", "wage", "employment", "claimant")):
-        return "LABOR"
-    if any(k in t for k in ("rate decision", "interest rate", "fomc", "ecb deposit", "official bank rate", "cash rate", "overnight rate", "policy rate")):
-        return "CENTRAL BANK"
-    return "GROWTH"
-
-
-def fetch_economic_calendar_90d(existing_calendar: dict[str, Any] | None = None) -> dict[str, Any]:
-    """Fetch live G8 economic calendar from TradingView with ForexFactory XML backup and rolling 10-print scorecards."""
-    now_utc = dt.datetime.now(dt.timezone.utc)
-    prev_cal = existing_calendar if isinstance(existing_calendar, dict) else {}
-    prev_scorecards = prev_cal.get("scorecards") if isinstance(prev_cal.get("scorecards"), dict) else {}
-
-    country_to_ccy = {
-        "US": "USD", "EU": "EUR", "DE": "EUR", "GB": "GBP",
-        "JP": "JPY", "CH": "CHF", "AU": "AUD", "NZ": "NZD", "CA": "CAD",
-    }
-    start_dt = (now_utc - dt.timedelta(days=30)).strftime("%Y-%m-%dT00:00:00.000Z")
-    end_dt = (now_utc + dt.timedelta(days=35)).strftime("%Y-%m-%dT23:59:59.000Z")
-
-    events: list[dict[str, Any]] = []
-    seen: set[tuple[str, str, str]] = set()
-
-    def _fmt_val(val: Any, unit: Any, scale: Any) -> str:
-        if val is None or val == "":
-            return ""
-        try:
-            num = float(val)
-            u = str(unit or "").strip()
-            sc = str(scale or "").strip().upper()
-            if u == "%":
-                return f"{num:.2f}%" if abs(num) < 10 else f"{num:.1f}%"
-            if sc in ("K", "M", "B", "T"):
-                return f"{num:.1f}{sc}"
-            return f"{num:,.0f}" if abs(num) >= 1000 else (f"{num:.2f}" if num % 1 != 0 else f"{int(num)}")
-        except Exception:
-            return str(val).strip()
-
-    for c_batch in ("US", "EU,DE", "GB", "JP", "CH", "AU", "NZ", "CA"):
-        tv_url = (
-            f"https://economic-calendar.tradingview.com/events"
-            f"?from={urllib.parse.quote(start_dt)}&to={urllib.parse.quote(end_dt)}&countries={c_batch}"
-        )
-        try:
-            req = urllib.request.Request(
-                tv_url,
-                headers={
-                    "User-Agent": "Mozilla/5.0",
-                    "Origin": "https://www.tradingview.com",
-                    "Referer": "https://www.tradingview.com/economic-calendar/",
-                    "Accept": "application/json",
-                },
-            )
-            with urllib.request.urlopen(req, timeout=8) as resp:
-                payload = json.loads(resp.read().decode("utf-8", errors="replace"))
-            for item in payload.get("result", []) if isinstance(payload, dict) else []:
-                ccy = country_to_ccy.get(str(item.get("country") or "").upper())
-                title = str(item.get("title") or item.get("indicator") or "").strip()
-                dt_raw = str(item.get("date") or "").strip()
-                if not ccy or not title or not dt_raw:
-                    continue
-                try:
-                    ev_dt = dt.datetime.fromisoformat(dt_raw.replace("Z", "+00:00")).astimezone(dt.timezone.utc)
-                except Exception:
-                    continue
-                key = (ccy, title, ev_dt.strftime("%Y-%m-%d %H:%M"))
-                if key in seen:
-                    continue
-                seen.add(key)
-                imp_num = int(item.get("importance") or 0)
-                impact = "HIGH" if imp_num >= 1 else ("MEDIUM" if imp_num == 0 else "LOW")
-                events.append({
-                    "date": ev_dt.strftime("%Y-%m-%d"),
-                    "dayLabel": ev_dt.strftime("%a, %b %d"),
-                    "time": ev_dt.strftime("%H:%M UTC"),
-                    "timestampUtc": ev_dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
-                    "currency": ccy,
-                    "pillar": _classify_pillar(title),
-                    "impact": impact,
-                    "title": title,
-                    "actual": _fmt_val(item.get("actual"), item.get("unit"), item.get("scale")),
-                    "forecast": _fmt_val(item.get("forecast"), item.get("unit"), item.get("scale")),
-                    "previous": _fmt_val(item.get("previous"), item.get("unit"), item.get("scale")),
-                    "isPassed": ev_dt <= now_utc,
-                    "source": "TradingView Live",
-                })
-        except Exception as exc:
-            print(f"[WARN] TradingView calendar issue for {c_batch}: {exc}")
-
-    # Backup: ForexFactory XML for missing actuals on this week / next week
-    ff_actuals: dict[tuple[str, str], dict[str, str]] = {}
-    for ff_url in (
-        "https://nfs.faireconomy.media/ff_calendar_thisweek.xml",
-        "https://nfs.faireconomy.media/ff_calendar_nextweek.xml",
-    ):
-        try:
-            root = ET.fromstring(_http_get_text(ff_url, timeout=8))
-            for ev_node in root.findall(".//event"):
-                ccy = (ev_node.findtext("country") or "").strip().upper()
-                title = (ev_node.findtext("title") or "").strip()
-                actual = (ev_node.findtext("actual") or "").strip()
-                date_str = (ev_node.findtext("date") or "").strip()
-                if ccy in G8 and title and actual:
-                    norm_t = re.sub(r"\s+", " ", title.lower().replace("m/m", "mom").replace("y/y", "yoy").replace("q/q", "qoq")).strip()
-                    ff_actuals[(ccy, norm_t)] = {"actual": actual, "date": date_str}
-        except Exception:
-            pass
-
-    events.sort(key=lambda e: e["timestampUtc"])
-
-    # Update rolling 10-print scorecards
-    scorecards: dict[str, list[dict[str, Any]]] = {c: [] for c in G8}
-    for ccy in G8:
-        old_rows = prev_scorecards.get(ccy) if isinstance(prev_scorecards.get(ccy), list) else []
-        by_key: dict[str, dict[str, Any]] = {}
-        for r in old_rows:
-            if isinstance(r, dict) and r.get("title"):
-                rk = re.sub(r"\s+", " ", str(r["title"]).lower()).strip()
-                by_key[rk] = dict(r)
-
-        for ev in [e for e in events if e["currency"] == ccy and e.get("impact") in ("HIGH", "MEDIUM")]:
-            rk = re.sub(r"\s+", " ", ev["title"].lower()).strip()
-            act = ev.get("actual") or (ff_actuals.get((ccy, rk)) or {}).get("actual") or ""
-            if not act:
-                continue
-            existing_row = by_key.get(rk)
-            if existing_row:
-                old_act = str(existing_row.get("actual") or "").strip()
-                if old_act and old_act != act:
-                    existing_row["previous"] = old_act
-                    hist = existing_row.get("history") if isinstance(existing_row.get("history"), list) else []
-                    hist.insert(0, {
-                        "date": ev["dayLabel"],
-                        "actual": act,
-                        "forecast": ev.get("forecast") or "—",
-                        "previous": old_act,
-                    })
-                    existing_row["history"] = hist[:10]
-                existing_row["actual"] = act
-                existing_row["forecast"] = ev.get("forecast") or existing_row.get("forecast") or "—"
-                existing_row["lastReleaseDate"] = ev["dayLabel"]
-                existing_row["lastReleaseUtc"] = ev["timestampUtc"]
-                existing_row["source"] = ev["source"]
-            else:
-                by_key[rk] = {
-                    "pillar": ev["pillar"],
-                    "impact": ev["impact"],
-                    "isMain": True,
-                    "title": ev["title"],
-                    "actual": act,
-                    "forecast": ev.get("forecast") or "—",
-                    "previous": ev.get("previous") or "—",
-                    "lastReleaseDate": ev["dayLabel"],
-                    "lastReleaseUtc": ev["timestampUtc"],
-                    "source": ev["source"],
-                    "history": [{
-                        "date": ev["dayLabel"],
-                        "actual": act,
-                        "forecast": ev.get("forecast") or "—",
-                        "previous": ev.get("previous") or "—",
-                    }],
-                }
-        rows_out = list(by_key.values())
-        rows_out.sort(key=lambda r: (0 if r.get("impact") == "HIGH" else 1, str(r.get("pillar") or ""), str(r.get("title") or "")))
-        scorecards[ccy] = rows_out
-
-    print(f"[OK] Economic calendar synced: {len(events)} live G8 events (with FF backup & rolling scorecards).")
-    return {
-        "windowStart": (now_utc - dt.timedelta(days=30)).strftime("%Y-%m-%d"),
-        "windowEnd": (now_utc + dt.timedelta(days=35)).strftime("%Y-%m-%d"),
-        "events": events if events else (prev_cal.get("events") or []),
-        "scorecards": scorecards,
-    }
 
 
 def fetch_live_policy_rates(calendar_events: list[dict[str, Any]] | None = None) -> dict[str, float]:
@@ -526,14 +523,8 @@ def fetch_cftc_legacy_cot() -> dict[str, dict[str, Any]]:
         "?$order=report_date_as_yyyy_mm_dd%20DESC&$limit=250"
     )
     name_to_ccy = {
-        "USD INDEX": "USD",
-        "EURO FX": "EUR",
-        "BRITISH POUND": "GBP",
-        "JAPANESE YEN": "JPY",
-        "SWISS FRANC": "CHF",
-        "AUSTRALIAN DOLLAR": "AUD",
-        "NZ DOLLAR": "NZD",
-        "CANADIAN DOLLAR": "CAD",
+        "USD INDEX": "USD", "EURO FX": "EUR", "BRITISH POUND": "GBP", "JAPANESE YEN": "JPY",
+        "SWISS FRANC": "CHF", "AUSTRALIAN DOLLAR": "AUD", "NZ DOLLAR": "NZD", "CANADIAN DOLLAR": "CAD",
     }
     out: dict[str, dict[str, Any]] = {}
     try:
@@ -562,70 +553,81 @@ def fetch_cftc_legacy_cot() -> dict[str, dict[str, Any]]:
 
 
 def fetch_central_bank_rss_updates() -> list[dict[str, Any]]:
-    """Fetch fresh (<= 5 days) English-only Tier-1 G8 news wire from Google News RSS."""
-    now_utc = dt.datetime.now(dt.timezone.utc)
-    cutoff_dt = now_utc - dt.timedelta(days=5)
-    allowed = ("reuters", "bloomberg", "financial times", "wall street journal", "wsj", "cnbc", "fxstreet", "marketwatch")
+    """Fetch fresh English Tier-1 G8 FX macro news from Google News RSS across all G8 currencies."""
     queries = [
-        ("USD", "CENTRAL BANKS", "(site:reuters.com OR site:bloomberg.com OR site:cnbc.com OR site:ft.com OR site:wsj.com) Federal Reserve FOMC interest rates when:5d"),
-        ("USD", "INFLATION", "(site:reuters.com OR site:bloomberg.com OR site:cnbc.com OR site:wsj.com) US CPI PCE PPI inflation when:5d"),
-        ("USD", "LABOR", "(site:reuters.com OR site:bloomberg.com OR site:cnbc.com OR site:marketwatch.com) US payrolls NFP unemployment jobs when:5d"),
-        ("EUR", "CENTRAL BANKS", "(site:reuters.com OR site:bloomberg.com OR site:ft.com OR site:fxstreet.com) ECB Lagarde Eurozone inflation EUR when:5d"),
-        ("GBP", "CENTRAL BANKS", "(site:reuters.com OR site:bloomberg.com OR site:ft.com OR site:fxstreet.com) Bank of England BoE Bailey UK inflation GBP when:5d"),
-        ("JPY", "CENTRAL BANKS", "(site:reuters.com OR site:bloomberg.com OR site:cnbc.com OR site:fxstreet.com) Bank of Japan BoJ Ueda Yen JPY when:5d"),
-        ("CHF", "CENTRAL BANKS", "(site:reuters.com OR site:bloomberg.com OR site:fxstreet.com) Swiss National Bank SNB Swiss Franc CHF when:5d"),
-        ("AUD", "CENTRAL BANKS", "(site:reuters.com OR site:bloomberg.com OR site:fxstreet.com) Reserve Bank of Australia RBA AUD when:5d"),
-        ("NZD", "CENTRAL BANKS", "(site:reuters.com OR site:bloomberg.com OR site:fxstreet.com) Reserve Bank of New Zealand RBNZ NZD when:5d"),
-        ("CAD", "CENTRAL BANKS", "(site:reuters.com OR site:bloomberg.com OR site:fxstreet.com) Bank of Canada BoC CAD oil when:5d"),
+        ("USD", "CENTRAL BANKS", "Federal Reserve FOMC Jerome Powell interest rates US Treasury CPI NFP when:5d"),
+        ("EUR", "CENTRAL BANKS", "ECB Christine Lagarde Eurozone inflation Bund yields EUR/USD when:5d"),
+        ("GBP", "CENTRAL BANKS", "Bank of England Andrew Bailey UK CPI gilts GBP/USD when:5d"),
+        ("JPY", "CENTRAL BANKS", "Bank of Japan Kazuo Ueda JGB yen USD/JPY intervention when:5d"),
+        ("CHF", "CENTRAL BANKS", "Swiss National Bank SNB Swiss franc CHF inflation EUR/CHF when:5d"),
+        ("AUD", "CENTRAL BANKS", "Reserve Bank of Australia RBA AUD/USD Australian CPI when:5d"),
+        ("NZD", "CENTRAL BANKS", "Reserve Bank of New Zealand RBNZ OCR NZD/USD when:5d"),
+        ("CAD", "CENTRAL BANKS", "Bank of Canada BoC Canadian dollar CPI WTI oil CAD when:5d"),
     ]
     items: list[dict[str, Any]] = []
-    seen: set[str] = set()
+    seen_titles: set[str] = set()
+    now = dt.datetime.now(dt.timezone.utc)
+
     for ccy, cat, q in queries:
+        url = (
+            f"https://news.google.com/rss/search?q={urllib.parse.quote(q)}"
+            "&hl=en-US&gl=US&ceid=US:en"
+        )
         try:
-            url = f"https://news.google.com/rss/search?q={urllib.parse.quote(q)}&hl=en-US&gl=US&ceid=US:en"
-            root = ET.fromstring(_http_get_text(url, timeout=8))
-            for item in root.findall(".//item"):
+            xml_text = _http_get_text(url, timeout=8)
+            root = ET.fromstring(xml_text)
+            for item in root.findall(".//item")[:25]:
                 raw_title = (item.findtext("title") or "").strip()
-                clean_title = re.sub(r"\s+-\s+[^-]+$", "", raw_title).strip() or raw_title
-                if not clean_title or clean_title in seen:
-                    continue
-                src_el = item.find("source")
-                src_name = (src_el.text if src_el is not None and src_el.text else "").strip()
-                if not any(ok in src_name.lower() for ok in allowed):
-                    continue
+                link = (item.findtext("link") or "").strip()
                 pub_raw = (item.findtext("pubDate") or "").strip()
-                iso_pub = now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
+                source_el = item.find("source")
+                source = (source_el.text or "").strip() if source_el is not None else ""
+                if " - " in raw_title and not source:
+                    raw_title, source = raw_title.rsplit(" - ", 1)
+                low_src = source.lower()
+                if not any(t1 in low_src for t1 in TIER1_SOURCES):
+                    continue
+                norm_title = re.sub(r"\W+", " ", raw_title.lower()).strip()
+                if not norm_title or norm_title in seen_titles:
+                    continue
+                seen_titles.add(norm_title)
+
+                pub_iso = now.isoformat()
                 if pub_raw:
                     try:
-                        pub_dt = parsedate_to_datetime(pub_raw).astimezone(dt.timezone.utc)
-                        if pub_dt < cutoff_dt:
+                        pdt = parsedate_to_datetime(pub_raw)
+                        if pdt.tzinfo is None:
+                            pdt = pdt.replace(tzinfo=dt.timezone.utc)
+                        if (now - pdt).total_seconds() > 5 * 86400:
                             continue
-                        iso_pub = pub_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+                        pub_iso = pdt.isoformat()
                     except Exception:
                         pass
-                t_low = clean_title.lower()
-                direction = "BEARISH" if any(w in t_low for w in ("cut", "dovish", "drop", "fall", "weak", "slowdown", "recession", "miss", "pause")) else "BULLISH"
-                seen.add(clean_title)
+
+                low_t = raw_title.lower()
+                direction = "BULLISH" if any(w in low_t for w in ("hawkish", "hike", "surge", "jump", "beat", "strong", "gain", "rise", "rally", "sticky")) else "BEARISH"
+                impact = "HIGH" if any(w in low_t for w in ("fed", "fomc", "ecb", "boe", "boj", "snb", "rba", "rbnz", "boc", "cpi", "inflation", "nfp", "payroll", "rate", "cut", "hike")) else "MEDIUM"
                 items.append({
-                    "title": clean_title,
-                    "source": src_name,
+                    "title": raw_title,
+                    "source": source or "Tier-1 Wire",
+                    "url": link,
+                    "publishedAt": pub_iso,
                     "category": cat,
                     "currency": ccy,
                     "dir": direction,
-                    "impact": "HIGH" if any(k in t_low for k in ("rate", "fomc", "ecb", "boe", "boj", "snb", "rba", "rbnz", "boc", "cpi", "pce", "nfp", "gdp", "tariff", "oil")) else "MEDIUM",
-                    "publishedAt": iso_pub,
+                    "impact": impact,
                     "currencyImpacts": [{"code": ccy, "dir": direction}],
-                    "summaryEn": f"{clean_title}. Directly informs {ccy} central bank policy expectations, sovereign yield spreads, and G8 FX positioning.",
+                    "summaryEn": f"{raw_title} ({source}). Market impact focuses on {ccy} rate expectations and sovereign yield spreads.",
                     "keyTakeaways": [
-                        f"{clean_title} ({src_name}).",
-                        f"Reprices {ccy} front-end rate expectations and sovereign bond yields across G8.",
-                        f"Shifts institutional FX bias for {ccy} ({direction}).",
+                        f"{raw_title} ({source}).",
+                        f"Directly impacts near-term {ccy} central bank policy pricing and sovereign bond yields.",
+                        f"FX Bias: {ccy} ({direction}) based on Tier-1 institutional coverage.",
                     ],
-                    "url": (item.findtext("link") or "").strip(),
                 })
         except Exception as exc:
-            print(f"[WARN] News wire failed for {ccy}/{cat}: {exc}")
-    items.sort(key=lambda x: x.get("publishedAt", ""), reverse=True)
+            print(f"[WARN] Tier-1 news RSS failed for {ccy}: {exc}")
+
+    items.sort(key=lambda x: x.get("publishedAt") or "", reverse=True)
     print(f"[OK] Tier-1 G8 news wire synced: {len(items)} fresh articles.")
     return items
 
@@ -650,11 +652,7 @@ def fetch_fred_cross_asset(prev_cross_asset: dict[str, Any]) -> dict[str, Any]:
                         val = float(parts[1])
                     except ValueError:
                         continue
-                    if key == "hySpreadBps":
-                        val = round(val * 100) if val < 25 else round(val)
-                    else:
-                        val = round(val, 2)
-                    out[key] = val
+                    out[key] = round(val * 100) if (key == "hySpreadBps" and val < 25) else round(val, 2)
                     break
         except Exception as exc:
             print(f"[WARN] FRED {sid} sync failed: {exc}")
@@ -737,7 +735,7 @@ def fetch_fred_g8_macro() -> dict[str, dict[str, float]]:
     return out
 
 
-def _call_gemini_compact(prompt: str, api_key: str, model: str, timeout: int = 45) -> dict[str, Any] | None:
+def _call_gemini_compact(prompt: str, api_key: str, model: str, timeout: int = 35) -> dict[str, Any] | None:
     """Call Gemini generateContent using the configured GEMINI_MODEL env var."""
     if not api_key:
         return None
@@ -746,7 +744,7 @@ def _call_gemini_compact(prompt: str, api_key: str, model: str, timeout: int = 4
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {
             "temperature": 0.25,
-            "maxOutputTokens": 8192,
+            "maxOutputTokens": 4096,
             "responseMimeType": "application/json",
         },
     }).encode("utf-8")
@@ -773,12 +771,72 @@ def _call_gemini_compact(prompt: str, api_key: str, model: str, timeout: int = 4
     return None
 
 
+def _refresh_single_ccy_ai(
+    ccy: str,
+    prof: dict[str, Any],
+    cross_asset: dict[str, Any],
+    cb_items: list[dict[str, Any]],
+    latest_global_title: str,
+    api_key: str,
+    model: str,
+    now_dt: dt.datetime,
+    now_iso: str,
+) -> tuple[str, dict[str, Any] | None, str]:
+    """Worker for parallel Gemini refresh with 24h Smart Skip."""
+    ccy_high = [s["title"] for s in cb_items if s.get("currency") == ccy and s.get("impact") == "HIGH"]
+    ccy_items = [s["title"] for s in cb_items if s.get("currency") == ccy]
+    ccy_latest = ccy_high[0] if ccy_high else (ccy_items[0] if ccy_items else latest_global_title)
+
+    last_headline = str(prof.get("_lastAiHeadline") or "")
+    last_ts_raw = str(prof.get("dossierUpdatedAt") or "")
+    if last_headline == ccy_latest and last_ts_raw:
+        try:
+            age_hours = (now_dt - dt.datetime.fromisoformat(last_ts_raw.replace("Z", "+00:00"))).total_seconds() / 3600.0
+            if age_hours < 24.0 and len(str(prof.get("thesisSummary") or "")) > 300:
+                print(f"[AI SKIP] {ccy} unchanged ({age_hours:.1f}h old, 24h cache).")
+                return ccy, None, ccy_latest
+        except Exception:
+            pass
+
+    policy_line = f"{prof['policy']}%" if isinstance(prof.get("policy"), (int, float)) else "unverified"
+    ccy_headlines = " | ".join((ccy_high or ccy_items)[:3]) or latest_global_title
+    prompt = (
+        f"Senior Institutional FX Macro Strategist. Write a rich, complete, valid JSON dossier for {ccy} ({prof.get('bank')}).\n"
+        f"Live metrics: Score={prof.get('score')}/100 ({prof.get('bias')}, {prof.get('stance')}), "
+        f"Policy={policy_line}, 10Y={prof.get('y10')}%, Real10Y={prof.get('real10y')}%, "
+        f"CPI={prof.get('cpi')}%, Unemp={prof.get('unemp')}%, "
+        f"Regime={cross_asset.get('regime')} (VIX {cross_asset.get('vix')}, HY {cross_asset.get('hySpreadBps')} bps, Gold ${cross_asset.get('goldSpot')}).\n"
+        f"Recent headlines: {ccy_headlines}\n"
+        "RULES: Keep total JSON under 2200 words so it NEVER truncates. Never invent unverified policy rates. Return STRICT valid JSON with keys:\n"
+        "- 'thesisHeadline': 1 sharp sentence\n"
+        "- 'thesisSummary': 3 detailed paragraphs separated by \\n\\n (10-12 sentences total)\n"
+        "- 'theRead': 2 detailed paragraphs separated by \\n\\n (6-8 sentences total)\n"
+        "- 'whatChanged': 3-4 sentences\n"
+        "- 'rateTriggerGuidance': 3-4 sentences with HIKE / HOLD / CUT triggers\n"
+        "- 'committeeDynamics': 3 sentences\n"
+        "- 'voteSplit': short string (e.g. '11-1 Hold')\n"
+        "- 'reerValuation': 'OVERVALUED' | 'FAIR VALUE' | 'UNDERVALUED'\n"
+        "- 'reerDeviationPct': number\n"
+        "- 'views': {'inflation','growth','labour','risk'} (each 2-3 detailed sentences)\n"
+        "- 'mostImportantDrivers': array of 5 concise bullet strings\n"
+        "- 'reasons': array of 6 detailed BULLISH bullet strings\n"
+        "- 'bearishReasons': array of 4 detailed BEARISH bullet strings\n"
+        "- 'convictionNote': {'level':'High|Moderate|Low','persistencePct':70,'horizon':'...','sizingNote':'2-3 sentences','refuteTrigger':'2 sentences'}\n"
+        "- 'flipRisk': 2-3 sentences\n"
+        "- 'hawkDoveScore': number (-10 to +10)\n"
+        "- 'hawkDoveRationale': 3-4 sentences\n"
+        "- 'readabilityBrief': {'whatCentralBankIsDoing','whyItMovesCurrency','howDesksTradeIt'} (each 2-3 sentences)"
+    )
+    result = _call_gemini_compact(prompt, api_key=api_key, model=model, timeout=35)
+    return ccy, result, ccy_latest
+
+
 def maybe_refresh_ai_profiles_with_gemini(
     profiles: dict[str, dict[str, Any]],
     cross_asset: dict[str, Any],
     cb_items: list[dict[str, Any]],
 ) -> None:
-    """Update all narrative/qualitative profile fields with Smart Skip (only on new headline or >6h)."""
+    """Update all narrative/qualitative profile fields in parallel with 24h Smart Skip."""
     api_key = os.getenv("GEMINI_API_KEY", "").strip()
     model = os.getenv("GEMINI_MODEL", "gemini-helium").strip() or "gemini-helium"
     if not api_key:
@@ -789,93 +847,60 @@ def maybe_refresh_ai_profiles_with_gemini(
     now_iso = now_dt.isoformat()
     latest_global_title = cb_items[0]["title"] if cb_items else "No new RSS headline."
 
-    for ccy in G8:
-        prof = profiles[ccy]
-        ccy_items = [s["title"] for s in cb_items if s.get("currency") == ccy]
-        ccy_latest = ccy_items[0] if ccy_items else latest_global_title
-
-        last_headline = str(prof.get("_lastAiHeadline") or "")
-        last_ts_raw = str(prof.get("dossierUpdatedAt") or "")
-        skip = False
-        if last_headline == ccy_latest and last_ts_raw:
+    with ThreadPoolExecutor(max_workers=8) as executor:
+        futures = [
+            executor.submit(
+                _refresh_single_ccy_ai,
+                ccy, profiles[ccy], cross_asset, cb_items,
+                latest_global_title, api_key, model, now_dt, now_iso,
+            )
+            for ccy in G8
+        ]
+        for fut in as_completed(futures):
             try:
-                age_hours = (now_dt - dt.datetime.fromisoformat(last_ts_raw.replace("Z", "+00:00"))).total_seconds() / 3600.0
-                if age_hours < 12.0 and len(str(prof.get("thesisSummary") or "")) > 400:
-                    skip = True
-                    print(f"[AI SKIP] {ccy} unchanged ({age_hours:.1f}h old, 12h cache).")
-            except Exception:
-                pass
-        if skip:
-            continue
+                ccy, result, ccy_latest = fut.result()
+            except Exception as exc:
+                print(f"[WARN] Parallel AI worker failed: {exc}")
+                continue
+            if not result:
+                continue
 
-        policy_line = f"{prof['policy']}%" if isinstance(prof.get("policy"), (int, float)) else "unverified"
-        ccy_headlines = " | ".join(ccy_items[:4]) or latest_global_title
-        prompt = (
-            f"You are a Senior Institutional FX Macro Strategist writing an exhaustive, deeply analytical dossier for {ccy} ({prof.get('bank')}).\n"
-            f"Live metrics: Score={prof.get('score')}/100 ({prof.get('bias')}, {prof.get('stance')}), "
-            f"Policy={policy_line}, 10Y={prof.get('y10')}%, Real10Y={prof.get('real10y')}%, "
-            f"CPI={prof.get('cpi')}%, Unemp={prof.get('unemp')}%, "
-            f"Regime={cross_asset.get('regime')} (VIX {cross_asset.get('vix')}, HY {cross_asset.get('hySpreadBps')} bps, Gold ${cross_asset.get('goldSpot')}).\n"
-            f"Recent headlines: {ccy_headlines}\n"
-            "CRITICAL: Write EXCEPTIONALLY thorough, long-form institutional prose explaining EVERY single fundamental, monetary, yield-curve, inflation, labor, fiscal, geopolitical, commodity, CFTC positioning, and cross-asset reason. Never write short summaries. Never invent unverified policy rates.\n"
-            "Return strict JSON with these exact keys:\n"
-            "- 'thesisHeadline': sharp 1-sentence institutional headline\n"
-            "- 'thesisSummary': 5-6 rich, deeply detailed paragraphs separated by \\n\\n (28-34 sentences total) explaining ALL macro, yield, labor, inflation, fiscal, commodity, COT, and VIX drivers.\n"
-            "- 'theRead': 3 rich paragraphs separated by \\n\\n (15-20 sentences total) giving a complete deconstruction of the latest policy statement and press conference.\n"
-            "- 'whatChanged': 6-8 detailed sentences detailing exact wording shifts vs the prior meeting.\n"
-            "- 'rateTriggerGuidance': 6-8 detailed sentences with exact quantitative HIKE / HOLD / CUT triggers.\n"
-            "- 'committeeDynamics': 5-7 detailed sentences analyzing internal voting splits and hawk/dove factions.\n"
-            "- 'voteSplit': short vote split string (e.g. '11-1 Hold')\n"
-            "- 'reerValuation': 'OVERVALUED' | 'FAIR VALUE' | 'UNDERVALUED'\n"
-            "- 'reerDeviationPct': number\n"
-            "- 'views': object with 'inflation', 'growth', 'labour', 'risk' (EACH 6-7 detailed sentences).\n"
-            "- 'mostImportantDrivers': array of 8 high-impact institutional drivers currently dictating price action.\n"
-            "- 'reasons': array of 12 comprehensive, multi-sentence BULLISH bullet points.\n"
-            "- 'bearishReasons': array of 8 comprehensive, multi-sentence BEARISH risk bullet points.\n"
-            "- 'convictionNote': object with 'level' ('High'|'Moderate'|'Low'), 'persistencePct' (45-85), 'horizon', 'sizingNote' (4-5 detailed sentences), 'refuteTrigger' (4-5 detailed sentences).\n"
-            "- 'flipRisk': 6-7 detailed sentences detailing exact invalidation triggers.\n"
-            "- 'hawkDoveScore': number (-10 to +10)\n"
-            "- 'hawkDoveRationale': 8-10 detailed sentences explaining the central bank communication tilt.\n"
-            "- 'readabilityBrief': object with 'whatCentralBankIsDoing', 'whyItMovesCurrency', 'howDesksTradeIt' (EACH 6-7 detailed sentences)."
-        )
-        result = _call_gemini_compact(prompt, api_key=api_key, model=model, timeout=60)
-        if not result:
-            continue
+            prof = profiles[ccy]
+            for key in (
+                "theRead", "whatChanged", "rateTriggerGuidance", "committeeDynamics",
+                "voteSplit", "thesisHeadline", "thesisSummary", "flipRisk",
+            ):
+                val = result.get(key)
+                if isinstance(val, str) and val.strip():
+                    prof[key] = val.strip()
 
-        for key in (
-            "theRead", "whatChanged", "rateTriggerGuidance", "committeeDynamics",
-            "voteSplit", "thesisHeadline", "thesisSummary", "flipRisk",
-        ):
-            val = result.get(key)
-            if isinstance(val, str) and val.strip():
-                prof[key] = val.strip()
+            if result.get("reerValuation") in ("OVERVALUED", "FAIR VALUE", "UNDERVALUED"):
+                prof["reerValuation"] = result["reerValuation"]
+            if isinstance(result.get("reerDeviationPct"), (int, float)):
+                prof["reerDeviationPct"] = round(float(result["reerDeviationPct"]), 2)
 
-        if result.get("reerValuation") in ("OVERVALUED", "FAIR VALUE", "UNDERVALUED"):
-            prof["reerValuation"] = result["reerValuation"]
-        if isinstance(result.get("reerDeviationPct"), (int, float)):
-            prof["reerDeviationPct"] = round(float(result["reerDeviationPct"]), 2)
+            for list_key in ("mostImportantDrivers", "reasons", "bearishReasons"):
+                arr = result.get(list_key)
+                if isinstance(arr, list) and arr:
+                    prof[list_key] = [str(x).strip() for x in arr if str(x).strip()][:8]
 
-        for list_key in ("mostImportantDrivers", "reasons", "bearishReasons"):
-            arr = result.get(list_key)
-            if isinstance(arr, list) and arr:
-                prof[list_key] = [str(x).strip() for x in arr if str(x).strip()][:12]
+            if isinstance(result.get("views"), dict):
+                prof["views"] = {**(prof.get("views") or {}), **result["views"]}
+            if isinstance(result.get("convictionNote"), dict):
+                prof["convictionNote"] = {**(prof.get("convictionNote") or {}), **result["convictionNote"]}
+            if isinstance(result.get("hawkDoveScore"), (int, float)):
+                hd = dict(prof.get("hawkDove") or {})
+                hd["score"] = round(max(-10.0, min(10.0, float(result["hawkDoveScore"]))), 1)
+                if result.get("hawkDoveRationale"):
+                    hd["rationale"] = str(result["hawkDoveRationale"]).strip()
+                prof["hawkDove"] = hd
+            if isinstance(result.get("readabilityBrief"), dict):
+                prof["readabilityBrief"] = {**(prof.get("readabilityBrief") or {}), **result["readabilityBrief"]}
 
-        if isinstance(result.get("views"), dict):
-            prof["views"] = {**(prof.get("views") or {}), **result["views"]}
-        if isinstance(result.get("convictionNote"), dict):
-            prof["convictionNote"] = {**(prof.get("convictionNote") or {}), **result["convictionNote"]}
-        if isinstance(result.get("hawkDoveScore"), (int, float)):
-            hd = dict(prof.get("hawkDove") or {})
-            hd["score"] = round(max(-10.0, min(10.0, float(result["hawkDoveScore"]))), 1)
-            if result.get("hawkDoveRationale"):
-                hd["rationale"] = str(result["hawkDoveRationale"]).strip()
-            prof["hawkDove"] = hd
-        if isinstance(result.get("readabilityBrief"), dict):
-            prof["readabilityBrief"] = {**(prof.get("readabilityBrief") or {}), **result["readabilityBrief"]}
-
-        prof["_lastAiHeadline"] = ccy_latest
-        prof["policyStatementUpdatedAt"] = now_iso
-        prof["dossierUpdatedAt"] = now_iso
+            prof["_lastAiHeadline"] = ccy_latest
+            prof["policyStatementUpdatedAt"] = now_iso
+            prof["dossierUpdatedAt"] = now_iso
+            print(f"[OK] AI dossier refreshed for {ccy}.")
 
 
 def recalculate_dynamic_g8_profiles(
@@ -886,15 +911,14 @@ def recalculate_dynamic_g8_profiles(
     live_correlations: dict[str, dict[str, float]],
     next_meetings: dict[str, str],
     cross_asset: dict[str, Any],
-    economic_calendar: dict[str, Any] | None = None,
-    stories: list[dict[str, Any]] | None = None,
+    scorecards: dict[str, list[dict[str, Any]]],
+    stories: list[dict[str, Any]],
 ) -> dict[str, dict[str, Any]]:
-    """Multi-factor institutional scoring engine (yields, policy, CPI, labor, recent <7d high-impact releases, COT, news, VIX/risk)."""
+    """Merge all live data sources into G8 profiles and recompute multi-factor 1-100 scores."""
     profiles: dict[str, dict[str, Any]] = {}
     is_risk_off = cross_asset.get("regime") == "RISK-OFF"
-    wti_oil = float(cross_asset.get("wtiOil") or 79.85)
-    scorecards = (economic_calendar or {}).get("scorecards") if isinstance(economic_calendar, dict) else {}
-    now_dt = dt.datetime.now(dt.timezone.utc)
+    wti = float(cross_asset.get("wtiOil") or 75.0)
+    now = dt.datetime.now(dt.timezone.utc)
 
     for ccy in G8:
         base = dict(DEFAULT_PROFILES[ccy])
@@ -923,60 +947,56 @@ def recalculate_dynamic_g8_profiles(
         if ccy in next_meetings:
             prof["nextMeeting"] = next_meetings[ccy]
 
-        # Multi-factor score (1-100)
+        # Multi-factor scoring engine (1-100)
         score = 50.0
-        # 1. Real & nominal yields
         score += max(-15.0, min(15.0, float(prof["real10y"]) * 8.5))
         score += max(-6.0, min(6.0, (float(prof.get("y10") or 3.0) - 3.0) * 2.5))
-        # 2. Policy rate level
         if isinstance(prof.get("policy"), (int, float)):
             score += max(-10.0, min(10.0, (float(prof["policy"]) - 2.5) * 4.0))
-        # 3. Labor market tightness
         score += max(-10.0, min(10.0, (4.5 - float(prof.get("unemp") or 4.5)) * 4.0))
-        # 4. Recent macro releases (< 7 days HIGH-impact weighted 2.5x heavier)
-        rel_delta = 0.0
+
+        # Recent macro releases (HIGH-impact < 7 days weighted 2.5x)
+        release_delta = 0.0
         beats = 0
         misses = 0
-        for row in (scorecards.get(ccy) or []) if isinstance(scorecards, dict) else []:
-            a_m = re.search(r"(-?\d+(?:\.\d+)?)", str(row.get("actual") or ""))
-            f_m = re.search(r"(-?\d+(?:\.\d+)?)", str(row.get("forecast") or ""))
-            if not a_m or not f_m:
+        for row in scorecards.get(ccy) or []:
+            a = _parse_num(row.get("actual"))
+            f = _parse_num(row.get("forecast"))
+            if a is None or f is None or a == f:
                 continue
-            a_v, f_v = float(a_m.group(1)), float(f_m.group(1))
-            if a_v == f_v:
-                continue
-            is_high = str(row.get("impact") or "").upper() == "HIGH"
-            is_recent = False
-            ts_str = str(row.get("lastReleaseUtc") or "")
-            if ts_str:
+            weight = 1.0
+            if str(row.get("impact") or "").upper() == "HIGH":
+                date_str = str(row.get("lastReleaseDate") or "")
                 try:
-                    age_days = (now_dt - dt.datetime.fromisoformat(ts_str.replace("Z", "+00:00"))).total_seconds() / 86400.0
-                    is_recent = 0 <= age_days <= 7.0
+                    rdt = dt.datetime.fromisoformat(date_str[:10]).replace(tzinfo=dt.timezone.utc)
+                    if (now - rdt).days <= 7:
+                        weight = 2.5
                 except Exception:
                     pass
-            weight = (2.5 if is_recent else 1.0) * (1.5 if is_high else 0.75)
-            if a_v > f_v:
-                rel_delta += weight
+            if a > f:
+                release_delta += weight
                 beats += 1
             else:
-                rel_delta -= weight
+                release_delta -= weight
                 misses += 1
-        score += max(-12.0, min(12.0, rel_delta))
-        # 5. Live news sentiment
-        ccy_stories = [s for s in (stories or []) if str(s.get("currency") or "").upper() == ccy]
-        bull_n = sum(1 for s in ccy_stories if str(s.get("dir") or "").upper() == "BULLISH")
-        bear_n = sum(1 for s in ccy_stories if str(s.get("dir") or "").upper() == "BEARISH")
-        score += max(-6.0, min(6.0, (bull_n - bear_n) * 1.2))
-        # 6. CFTC COT positioning
+        score += max(-12.0, min(12.0, release_delta))
+
+        # Tier-1 news sentiment delta
+        bull_news = sum(1 for s in stories if s.get("currency") == ccy and s.get("dir") == "BULLISH")
+        bear_news = sum(1 for s in stories if s.get("currency") == ccy and s.get("dir") == "BEARISH")
+        score += max(-6.0, min(6.0, (bull_news - bear_news) * 1.2))
+
+        # CFTC COT positioning
         net_cot = (prof.get("cot") or {}).get("netContracts")
         if isinstance(net_cot, (int, float)):
             score += 5.0 if net_cot > 0 else -5.0 if net_cot < 0 else 0.0
-        # 7. Risk regime & commodities
+
+        # Global Risk Regime & WTI Oil terms-of-trade
         if is_risk_off:
             score += 7.0 if ccy in ("USD", "CHF") else -5.0 if ccy in ("AUD", "NZD", "EUR") else 0.0
         else:
             score += 4.0 if ccy in ("AUD", "GBP", "CAD", "NZD") else -3.0 if ccy in ("JPY", "CHF") else 0.0
-        if wti_oil >= 78.0:
+        if wti >= 78.0:
             score += 2.5 if ccy == "CAD" else -1.5 if ccy in ("EUR", "JPY") else 0.0
 
         final_score = int(max(10, min(95, round(score))))
@@ -989,12 +1009,12 @@ def recalculate_dynamic_g8_profiles(
             else "Dovish Easing"
         )
         prof["scoreBreakdown"] = {
-            "centralBankPolicy": min(96, max(15, final_score)),
-            "yieldsAndCarry": min(96, max(15, int(round(50 + float(prof["real10y"]) * 18)))),
-            "inflationDynamics": min(96, max(15, int(round(50 + (float(prof.get("cpi") or 2.5) - 2.0) * 8)))),
-            "laborAndMacroReleases": min(96, max(15, int(round(50 + rel_delta * 4)))),
-            "cftcInstitutionalFlows": min(96, max(15, 55 if (net_cot or 0) > 0 else 42)),
-            "reerAndRiskRegime": min(96, max(15, 58 if (is_risk_off and ccy in ("USD", "CHF")) else 44)),
+            "centralBankPolicy": int(max(10, min(95, round(50 + ((float(prof.get("policy") or 2.5) - 2.5) * 10))))),
+            "yieldsAndCarry": int(max(10, min(95, round(50 + float(prof["real10y"]) * 18)))),
+            "inflationDynamics": int(max(10, min(95, round(70 - abs(float(prof.get("cpi") or 2.5) - 2.0) * 12)))),
+            "laborAndMacroReleases": int(max(10, min(95, round(50 + (4.5 - float(prof.get("unemp") or 4.5)) * 12 + release_delta * 3)))),
+            "cftcInstitutionalFlows": int(max(10, min(95, 68 if (net_cot or 0) > 0 else 34 if (net_cot or 0) < 0 else 50))),
+            "reerAndRiskRegime": int(max(10, min(95, 72 if (is_risk_off and ccy in ("USD", "CHF")) else 38 if (is_risk_off and ccy in ("AUD", "NZD", "EUR")) else 55))),
             "beatsCount": beats,
             "missesCount": misses,
         }
@@ -1006,14 +1026,16 @@ def recalculate_dynamic_g8_profiles(
 def main() -> None:
     existing = load_existing_feed("feed.json")
     prev_profiles = existing.get("profiles") if isinstance(existing.get("profiles"), dict) else {}
+    existing_cal = existing.get("economicCalendar") if isinstance(existing.get("economicCalendar"), dict) else {}
+
+    economic_calendar = fetch_economic_calendar_90d(existing_cal)
+    calendar_events = economic_calendar.get("events") or []
+    scorecards = economic_calendar.get("scorecards") or {}
+
     cross_asset = existing.get("crossAsset") if isinstance(existing.get("crossAsset"), dict) else {
         "regime": "RISK-OFF",
         "vix": 20.4,
     }
-
-    economic_calendar = fetch_economic_calendar_90d(existing.get("economicCalendar"))
-    calendar_events = economic_calendar.get("events") or []
-
     cross_asset = fetch_fred_cross_asset(cross_asset)
     live_macro = fetch_fred_g8_macro()
     fx_rates = fetch_fx_rates() or existing.get("fxRates") or {}
@@ -1031,7 +1053,7 @@ def main() -> None:
         live_correlations,
         next_meetings,
         cross_asset,
-        economic_calendar,
+        scorecards,
         cb_items,
     )
     maybe_refresh_ai_profiles_with_gemini(profiles, cross_asset, cb_items)
