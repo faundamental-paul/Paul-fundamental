@@ -311,11 +311,14 @@ def fetch_fred_cross_asset(prev_cross_asset: dict[str, Any]) -> dict[str, Any]:
     for key, sid in series_map.items():
         try:
             csv_text = _http_get_text(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}", timeout=8)
-            lines = [ln.strip() for ln in csv_text.splitlines() if ln.strip() and not ln.startswith("DATE")]
+            lines = [ln.strip() for ln in csv_text.splitlines() if ln.strip() and not ln.startswith(("DATE", "observation_date"))]
             for ln in reversed(lines):
                 parts = ln.split(",")
                 if len(parts) == 2 and parts[1] not in ("", "."):
-                    val = float(parts[1])
+                    try:
+                        val = float(parts[1])
+                    except ValueError:
+                        continue
                     if key == "hySpreadBps":
                         val = round(val * 100) if val < 25 else round(val)
                     else:
@@ -388,7 +391,7 @@ def fetch_fred_g8_macro() -> dict[str, dict[str, float]]:
         "JPY": {"y10": ("IRLTLT01JPM156N", "level"), "cpi": ("JPNCPIALLMINMEI", "yoy"), "unemp": ("LRHUTTTTJPM156S", "level")},
         "CHF": {"y10": ("IRLTLT01CHM156N", "level"), "cpi": ("CHECPIALLMINMEI", "yoy"), "unemp": ("LRHUTTTTCHM156S", "level")},
         "AUD": {"y10": ("IRLTLT01AUM156N", "level"), "cpi": ("AUSCPIALLQINMEI", "yoy"), "unemp": ("LRHUTTTTAUM156S", "level")},
-        "NZD": {"y10": ("IRLTLT01NZM156N", "level"), "cpi": ("NZLCPIALLQINMEI", "yoy"), "unemp": ("LRHUTTTTNZM156S", "level")},
+        "NZD": {"y10": ("IRLTLT01NZM156N", "level"), "cpi": ("NZLCPIALLQINMEI", "yoy"), "unemp": ("LRUNTTTTNZQ156S", "level")},
         "CAD": {"y10": ("IRLTLT01CAM156N", "level"), "cpi": ("CANCPIALLMINMEI", "yoy"), "unemp": ("LRHUTTTTCAM156S", "level")},
     }
     out: dict[str, dict[str, float]] = {}
@@ -425,7 +428,8 @@ def _call_gemini_compact(prompt: str, api_key: str, model: str, timeout: int = 2
         )
         if not text:
             return None
-        text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text, flags=re.IGNORECASE | re.DOTALL).strip()
+        text = re.sub(r"^
+```(?:json)?\s*|\s*```$", "", text, flags=re.IGNORECASE | re.DOTALL).strip()
         parsed = json.loads(text)
         return parsed if isinstance(parsed, dict) else None
     except urllib.error.HTTPError as exc:
