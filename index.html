@@ -1603,14 +1603,12 @@
       document.getElementById('view-desk').innerHTML = `
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
           <div class="lg:col-span-12 bg-[#0e1420] border border-slate-800/90 rounded-lg p-4 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
-            <div class="flex items-center gap-2">
-              <span class="text-xs font-bold text-blue-400 mono">SPEECH HAWK-DOVE METER & CENTRAL BANK COMMUNICATION BREAKDOWN (${code})</span>
-              <span class="px-2 py-0.5 rounded border text-[10px] font-bold mono ${biasBadge(p.bias)}">${p.bias} • ${p.stance}</span>
-            </div>
-            <span class="text-[10px] text-cyan-300 mono">Updated: ${formatDynamicTimeAgo(p.lastSpeechAt || state.liveData?.updatedAt, 0)} • ${p.bank}</span>
-          </div>
-              <span class="text-[10px] text-cyan-300 mono">Updated: ${p.lastSpeechAt ? formatDynamicTimeAgo(p.lastSpeechAt, 0) : 'Awaiting new speech'} • ${p.bank}</span>
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold text-blue-400 mono">SPEECH HAWK-DOVE METER & CENTRAL BANK COMMUNICATION BREAKDOWN (${code})</span>
+                <span class="px-2 py-0.5 rounded border text-[10px] font-bold mono ${biasBadge(p.bias)}">${p.bias} • ${p.stance}</span>
+              </div>
+              <span class="text-[10px] text-cyan-300 mono">Updated: ${formatDynamicTimeAgo(p.lastSpeechAt || state.liveData?.updatedAt, 0)} • ${p.bank}</span>
             </div>
             <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3.5 space-y-2.5">
               <div class="flex flex-wrap items-center justify-between gap-2 mono">
