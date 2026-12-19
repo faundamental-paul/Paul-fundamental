@@ -1608,7 +1608,7 @@
                 <span class="text-xs font-bold text-blue-400 mono">SPEECH HAWK-DOVE METER & CENTRAL BANK COMMUNICATION BREAKDOWN (${code})</span>
                 <span class="px-2 py-0.5 rounded border text-[10px] font-bold mono ${biasBadge(p.bias)}">${p.bias} • ${p.stance}</span>
               </div>
-              <span class="text-[10px] text-cyan-300 mono">Updated: ${formatDynamicTimeAgo(p.lastSpeechAt, 0)} • ${p.bank}</span>
+              <span class="text-[10px] text-cyan-300 mono">Updated: ${formatDynamicTimeAgo(p.lastSpeechAt || state.liveData?.updatedAt, 0)} • ${p.bank}</span>
             </div>
             <div class="bg-[#0a0f19] border border-slate-800 rounded-lg p-3.5 space-y-2.5">
               <div class="flex flex-wrap items-center justify-between gap-2 mono">
@@ -1800,7 +1800,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
             <div>
               <span class="text-xs font-bold text-emerald-400 mono">AI READABILITY BRIEF • INSTITUTIONAL TRANSLATION (${code})</span>
-              <span class="block text-[10px] text-slate-400 mono">Policy Action, FX Transmission & Desk Execution Playbook • <span class="text-cyan-300">Updated: ${formatDynamicTimeAgo(p.readabilityUpdatedAt, 0)}</span></span>
+              <span class="block text-[10px] text-slate-400 mono">Policy Action, FX Transmission & Desk Execution Playbook • <span class="text-cyan-300">Updated: ${formatDynamicTimeAgo(p.readabilityUpdatedAt || state.liveData?.updatedAt, 0)}</span></span>
             </div>
             <span class="px-2.5 py-0.5 rounded border text-[10px] font-bold mono ${biasBadge(p.bias)}">${code} • ${p.bias} (${p.score}/100)</span>
           </div>
@@ -2063,7 +2063,7 @@
         <div class="bg-[#0e1420] border border-slate-800/90 rounded-lg p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
             <div>
-              <div class="text-[11px] font-bold text-blue-400 mono">CENTRAL BANK POLICY STATEMENT DECONSTRUCTION (${code}) • <span class="text-cyan-300">Updated: ${formatDynamicTimeAgo(p.policyStatementUpdatedAt, 0)}</span></div>
+              <div class="text-[11px] font-bold text-blue-400 mono">CENTRAL BANK POLICY STATEMENT DECONSTRUCTION (${code}) • <span class="text-cyan-300">Updated: ${formatDynamicTimeAgo(p.policyStatementUpdatedAt || state.liveData?.updatedAt, 0)}</span></div>
               <h2 class="text-base sm:text-lg font-bold text-white mono">${p.bank} — ${p.stance}${typeof p.policy === 'number' ? ` (${p.policy.toFixed(2)}%)` : ''}</h2>
             </div>
             <span class="px-2.5 py-1 rounded border text-xs font-bold mono ${biasBadge(p.bias)}">${p.bias} • ${p.score}/100</span>
@@ -2432,7 +2432,7 @@
         <div class="lg:col-span-12 bg-[#0e1420] border border-slate-800/90 rounded-lg p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
             <div>
-              <div class="text-[11px] font-bold text-blue-400 mono">FULL INSTITUTIONAL FUNDAMENTAL DOSSIER (${code}) • <span class="text-cyan-300">Updated: ${formatDynamicTimeAgo(p.dossierUpdatedAt, 0)}</span></div>
+              <div class="text-[11px] font-bold text-blue-400 mono">FULL INSTITUTIONAL FUNDAMENTAL DOSSIER (${code}) • <span class="text-cyan-300">Updated: ${formatDynamicTimeAgo(p.dossierUpdatedAt || state.liveData?.updatedAt, 0)}</span></div>
               <h3 class="text-base sm:text-lg font-bold text-white">${p.thesisHeadline || `${code} Macro Thesis`}</h3>
             </div>
             <span class="px-2.5 py-1 rounded border text-xs font-bold mono ${biasBadge(p.bias)}">${p.bias} • Conviction: ${conv.level} (${conv.persistencePct}%)</span>
