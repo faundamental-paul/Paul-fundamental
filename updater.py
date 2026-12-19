@@ -179,7 +179,7 @@ def fetch_live_policy_rates(economic_calendar=None):
         def _fetch_bis(item):
             ccy, iso = item
             try:
-                url = f"https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBP/1.0/D.{iso}?lastNObservations=1&format=csv"
+                url = f"https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/D.{iso}?lastNObservations=1&format=csv"
                 lines = [ln.strip() for ln in _http_get_text(url, timeout=6).splitlines() if ln.strip()]
                 if len(lines) >= 2:
                     headers = lines[0].split(",")
@@ -1081,44 +1081,44 @@ CB_RSS_FEEDS = {
     "CAD": "https://www.bankofcanada.ca/content_type/press-releases/feed/",
 }
 
+_DISCOVERED_GEMINI_MODELS = None
 
-def fetch_central_bank_rss_updates():
-    """Fetches the latest official Policy Statement & Speech headlines from all 8 central banks."""
-    updates = {}
 
-    def _fetch_one(item):
-        ccy, url = item
-        found = []
+def _discover_gemini_models(api_key):
+    """Queries ListModels once per run so we never hit 404 on retired model names."""
+    global _DISCOVERED_GEMINI_MODELS
+    if _DISCOVERED_GEMINI_MODELS is not None:
+        return _DISCOVERED_GEMINI_MODELS
+    found = []
+    for ver in ("v1beta", "v1"):
         try:
-            xml_text = _http_get_text(url, timeout=8)
-            root = ET.fromstring(xml_text)
-            for it in root.findall(".//item")[:8]:
-                title = (it.findtext("title") or "").strip()
-                link = (it.findtext("link") or "").strip()
-                pub = (it.findtext("pubDate") or "").strip()
-                desc = re.sub(r"<[^>]+>", " ", (it.findtext("description") or "")).strip()
-                if title:
-                    found.append({"title": title, "url": link, "pubDate": pub, "summary": desc[:400]})
-        except Exception:
-            pass
-        return ccy, found
-
-    with ThreadPoolExecutor(max_workers=8) as ex:
-        for ccy, items in ex.map(_fetch_one, CB_RSS_FEEDS.items()):
-            updates[ccy] = items
-    return updates
+            url = f"https://generativelanguage.googleapis.com/{ver}/models?key={api_key}"
+            data = json.loads(_http_get_text(url, timeout=10))
+            for m in data.get("models", []):
+                methods = m.get("supportedGenerationMethods") or []
+                name = (m.get("name") or "").replace("models/", "")
+                if "generateContent" in methods and "flash" in name.lower():
+                    found.append((ver, name))
+            if found:
+                break
+        except Exception as e:
+            print(f"[WARN] Gemini ListModels ({ver}) failed: {e}")
+    # Fallback list if ListModels is unavailable
+    if not found:
+        found = [
+            ("v1beta", "gemini-2.5-flash"),
+            ("v1beta", "gemini-2.0-flash"),
+            ("v1beta", "gemini-1.5-flash-latest"),
+            ("v1", "gemini-2.5-flash"),
+        ]
+    _DISCOVERED_GEMINI_MODELS = found
+    print(f"[OK] Gemini models discovered: {[m for _, m in found[:5]]}")
+    return found
 
 
 def _call_gemini_json(prompt, api_key):
-    """Calls Gemini REST API with automatic model/version fallback and returns parsed JSON dict."""
-    candidates = [
-        ("v1beta", "gemini-2.5-flash"),
-        ("v1beta", "gemini-2.0-flash"),
-        ("v1beta", "gemini-1.5-flash-latest"),
-        ("v1beta", "gemini-1.5-flash"),
-        ("v1", "gemini-2.5-flash"),
-        ("v1", "gemini-2.0-flash"),
-    ]
+    """Calls Gemini REST API using auto-discovered working models and returns parsed JSON dict."""
+    candidates = _discover_gemini_models(api_key)
     payload = json.dumps({
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {"temperature": 0.25, "responseMimeType": "application/json"},
