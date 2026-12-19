@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-19T01:31:08Z",
-  "lastAiSearchAt": "2026-12-19T01:31:08Z",
+  "updatedAt": "2026-12-19T01:51:37Z",
+  "lastAiSearchAt": "2026-12-19T01:51:37Z",
   "crossAsset": {
     "regime": "RISK-OFF",
     "vix": 20.4,
@@ -131,7 +131,7 @@
   "profiles": {
     "USD": {
       "bank": "Federal Reserve (FOMC)",
-      "score": 96,
+      "score": 95,
       "bias": "BULLISH",
       "stance": "Hawkish Hold",
       "policy": 5.75,
@@ -145,7 +145,7 @@
       "scoreBreakdown": {
         "centralBankPolicy": 96,
         "yieldsAndCarry": 76,
-        "inflationDynamics": 94,
+        "inflationDynamics": 93,
         "laborAndMacroReleases": 85,
         "cftcInstitutionalFlows": 70,
         "reerAndRiskRegime": 68,
@@ -310,7 +310,7 @@
     },
     "EUR": {
       "bank": "European Central Bank (ECB)",
-      "score": 29,
+      "score": 22,
       "bias": "BEARISH",
       "stance": "Dovish Easing",
       "policy": 3.25,
@@ -322,9 +322,9 @@
       "reerDeviationPct": -0.5,
       "conviction": "Moderate Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 25,
+        "centralBankPolicy": 18,
         "yieldsAndCarry": 27,
-        "inflationDynamics": 27,
+        "inflationDynamics": 20,
         "laborAndMacroReleases": 30,
         "cftcInstitutionalFlows": 60,
         "reerAndRiskRegime": 26,
@@ -489,7 +489,7 @@
     },
     "GBP": {
       "bank": "Bank of England (BoE)",
-      "score": 63,
+      "score": 60,
       "bias": "BULLISH",
       "stance": "Gradual Cut",
       "policy": 4.0,
@@ -501,9 +501,9 @@
       "reerDeviationPct": 1.2,
       "conviction": "High Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 69,
+        "centralBankPolicy": 66,
         "yieldsAndCarry": 74,
-        "inflationDynamics": 61,
+        "inflationDynamics": 58,
         "laborAndMacroReleases": 35,
         "cftcInstitutionalFlows": 40,
         "reerAndRiskRegime": 50,
@@ -861,7 +861,7 @@
     },
     "CHF": {
       "bank": "Swiss National Bank (SNB)",
-      "score": 75,
+      "score": 71,
       "bias": "BULLISH",
       "stance": "Defensive Floor",
       "policy": 0.0,
@@ -873,9 +873,9 @@
       "reerDeviationPct": 1.8,
       "conviction": "Low Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 78,
+        "centralBankPolicy": 74,
         "yieldsAndCarry": 32,
-        "inflationDynamics": 73,
+        "inflationDynamics": 69,
         "laborAndMacroReleases": 35,
         "cftcInstitutionalFlows": 30,
         "reerAndRiskRegime": 68,
@@ -1034,7 +1034,7 @@
     },
     "AUD": {
       "bank": "Reserve Bank of Australia (RBA)",
-      "score": 48,
+      "score": 45,
       "bias": "NEUTRAL",
       "stance": "Cautious Hold",
       "policy": 4.6,
@@ -1046,9 +1046,9 @@
       "reerDeviationPct": -0.8,
       "conviction": "Moderate Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 52,
+        "centralBankPolicy": 49,
         "yieldsAndCarry": 70,
-        "inflationDynamics": 46,
+        "inflationDynamics": 43,
         "laborAndMacroReleases": 50,
         "cftcInstitutionalFlows": 30,
         "reerAndRiskRegime": 32,
@@ -1324,7 +1324,7 @@
     },
     "CAD": {
       "bank": "Bank of Canada (BoC)",
-      "score": 57,
+      "score": 54,
       "bias": "NEUTRAL",
       "stance": "Neutral Hold",
       "policy": 4.25,
@@ -1336,9 +1336,9 @@
       "reerDeviationPct": -3.2,
       "conviction": "Moderate Conviction",
       "scoreBreakdown": {
-        "centralBankPolicy": 61,
+        "centralBankPolicy": 58,
         "yieldsAndCarry": 77,
-        "inflationDynamics": 55,
+        "inflationDynamics": 52,
         "laborAndMacroReleases": 45,
         "cftcInstitutionalFlows": 40,
         "reerAndRiskRegime": 62,
@@ -94447,6 +94447,81 @@
           "pillar": "GROWTH",
           "impact": "HIGH",
           "isMain": true,
+          "title": "Advance GDP QoQ",
+          "actual": "4.30%",
+          "forecast": "—",
+          "previous": "2.20%",
+          "lastReleaseDate": "2026-07-01",
+          "lastReleaseUtc": "2026-07-01",
+          "nextReleaseDate": "Upcoming Cycle",
+          "source": "FRED Official (A191RL1Q225SBEA)",
+          "history": [
+            {
+              "date": "2026-07-01",
+              "actual": "4.30%",
+              "forecast": "—",
+              "previous": "2.20%"
+            },
+            {
+              "date": "2026-04-01",
+              "actual": "2.20%",
+              "forecast": "—",
+              "previous": "2.50%"
+            },
+            {
+              "date": "2026-01-01",
+              "actual": "2.50%",
+              "forecast": "—",
+              "previous": "0.20%"
+            },
+            {
+              "date": "2025-10-01",
+              "actual": "0.20%",
+              "forecast": "—",
+              "previous": "3.90%"
+            },
+            {
+              "date": "2025-07-01",
+              "actual": "3.90%",
+              "forecast": "—",
+              "previous": "4.00%"
+            },
+            {
+              "date": "2025-04-01",
+              "actual": "4.00%",
+              "forecast": "—",
+              "previous": "0.10%"
+            },
+            {
+              "date": "2025-01-01",
+              "actual": "0.10%",
+              "forecast": "—",
+              "previous": "2.40%"
+            },
+            {
+              "date": "2024-10-01",
+              "actual": "2.40%",
+              "forecast": "—",
+              "previous": "3.20%"
+            },
+            {
+              "date": "2024-07-01",
+              "actual": "3.20%",
+              "forecast": "—",
+              "previous": "3.60%"
+            },
+            {
+              "date": "2024-04-01",
+              "actual": "3.60%",
+              "forecast": "—",
+              "previous": "1.40%"
+            }
+          ]
+        },
+        {
+          "pillar": "GROWTH",
+          "impact": "HIGH",
+          "isMain": true,
           "title": "Building Permits Prel",
           "actual": "1.3M",
           "forecast": "1.4M",
@@ -94512,6 +94587,81 @@
               "actual": "-4.50%",
               "forecast": "-4.50%",
               "previous": "7.90%"
+            }
+          ]
+        },
+        {
+          "pillar": "GROWTH",
+          "impact": "HIGH",
+          "isMain": true,
+          "title": "Final GDP QoQ",
+          "actual": "4.30%",
+          "forecast": "—",
+          "previous": "2.20%",
+          "lastReleaseDate": "2026-07-01",
+          "lastReleaseUtc": "2026-07-01",
+          "nextReleaseDate": "Upcoming Cycle",
+          "source": "FRED Official (A191RL1Q225SBEA)",
+          "history": [
+            {
+              "date": "2026-07-01",
+              "actual": "4.30%",
+              "forecast": "—",
+              "previous": "2.20%"
+            },
+            {
+              "date": "2026-04-01",
+              "actual": "2.20%",
+              "forecast": "—",
+              "previous": "2.50%"
+            },
+            {
+              "date": "2026-01-01",
+              "actual": "2.50%",
+              "forecast": "—",
+              "previous": "0.20%"
+            },
+            {
+              "date": "2025-10-01",
+              "actual": "0.20%",
+              "forecast": "—",
+              "previous": "3.90%"
+            },
+            {
+              "date": "2025-07-01",
+              "actual": "3.90%",
+              "forecast": "—",
+              "previous": "4.00%"
+            },
+            {
+              "date": "2025-04-01",
+              "actual": "4.00%",
+              "forecast": "—",
+              "previous": "0.10%"
+            },
+            {
+              "date": "2025-01-01",
+              "actual": "0.10%",
+              "forecast": "—",
+              "previous": "2.40%"
+            },
+            {
+              "date": "2024-10-01",
+              "actual": "2.40%",
+              "forecast": "—",
+              "previous": "3.20%"
+            },
+            {
+              "date": "2024-07-01",
+              "actual": "3.20%",
+              "forecast": "—",
+              "previous": "3.60%"
+            },
+            {
+              "date": "2024-04-01",
+              "actual": "3.60%",
+              "forecast": "—",
+              "previous": "1.40%"
             }
           ]
         },
@@ -94759,6 +94909,81 @@
           "pillar": "GROWTH",
           "impact": "HIGH",
           "isMain": true,
+          "title": "Preliminary GDP QoQ",
+          "actual": "4.30%",
+          "forecast": "—",
+          "previous": "2.20%",
+          "lastReleaseDate": "2026-07-01",
+          "lastReleaseUtc": "2026-07-01",
+          "nextReleaseDate": "Upcoming Cycle",
+          "source": "FRED Official (A191RL1Q225SBEA)",
+          "history": [
+            {
+              "date": "2026-07-01",
+              "actual": "4.30%",
+              "forecast": "—",
+              "previous": "2.20%"
+            },
+            {
+              "date": "2026-04-01",
+              "actual": "2.20%",
+              "forecast": "—",
+              "previous": "2.50%"
+            },
+            {
+              "date": "2026-01-01",
+              "actual": "2.50%",
+              "forecast": "—",
+              "previous": "0.20%"
+            },
+            {
+              "date": "2025-10-01",
+              "actual": "0.20%",
+              "forecast": "—",
+              "previous": "3.90%"
+            },
+            {
+              "date": "2025-07-01",
+              "actual": "3.90%",
+              "forecast": "—",
+              "previous": "4.00%"
+            },
+            {
+              "date": "2025-04-01",
+              "actual": "4.00%",
+              "forecast": "—",
+              "previous": "0.10%"
+            },
+            {
+              "date": "2025-01-01",
+              "actual": "0.10%",
+              "forecast": "—",
+              "previous": "2.40%"
+            },
+            {
+              "date": "2024-10-01",
+              "actual": "2.40%",
+              "forecast": "—",
+              "previous": "3.20%"
+            },
+            {
+              "date": "2024-07-01",
+              "actual": "3.20%",
+              "forecast": "—",
+              "previous": "3.60%"
+            },
+            {
+              "date": "2024-04-01",
+              "actual": "3.60%",
+              "forecast": "—",
+              "previous": "1.40%"
+            }
+          ]
+        },
+        {
+          "pillar": "GROWTH",
+          "impact": "HIGH",
+          "isMain": true,
           "title": "Retail Sales MoM",
           "actual": "0.30%",
           "forecast": "0.80%",
@@ -94785,6 +95010,156 @@
               "actual": "0.20%",
               "forecast": "0.20%",
               "previous": "1.00%"
+            }
+          ]
+        },
+        {
+          "pillar": "INFLATION",
+          "impact": "HIGH",
+          "isMain": true,
+          "title": "Core CPI MoM",
+          "actual": "0.24%",
+          "forecast": "—",
+          "previous": "0.30%",
+          "lastReleaseDate": "2026-11-01",
+          "lastReleaseUtc": "2026-11-01",
+          "nextReleaseDate": "Upcoming Cycle",
+          "source": "FRED Official (CPILFESL)",
+          "history": [
+            {
+              "date": "2026-11-01",
+              "actual": "0.24%",
+              "forecast": "—",
+              "previous": "0.30%"
+            },
+            {
+              "date": "2026-10-01",
+              "actual": "0.30%",
+              "forecast": "—",
+              "previous": "0.33%"
+            },
+            {
+              "date": "2026-09-01",
+              "actual": "0.33%",
+              "forecast": "—",
+              "previous": "0.29%"
+            },
+            {
+              "date": "2026-08-01",
+              "actual": "0.29%",
+              "forecast": "—",
+              "previous": "0.22%"
+            },
+            {
+              "date": "2026-07-01",
+              "actual": "0.22%",
+              "forecast": "—",
+              "previous": "-0.02%"
+            },
+            {
+              "date": "2026-06-01",
+              "actual": "-0.02%",
+              "forecast": "—",
+              "previous": "0.21%"
+            },
+            {
+              "date": "2026-05-01",
+              "actual": "0.21%",
+              "forecast": "—",
+              "previous": "0.38%"
+            },
+            {
+              "date": "2026-04-01",
+              "actual": "0.38%",
+              "forecast": "—",
+              "previous": "0.20%"
+            },
+            {
+              "date": "2026-03-01",
+              "actual": "0.20%",
+              "forecast": "—",
+              "previous": "0.22%"
+            },
+            {
+              "date": "2026-02-01",
+              "actual": "0.22%",
+              "forecast": "—",
+              "previous": "0.30%"
+            }
+          ]
+        },
+        {
+          "pillar": "INFLATION",
+          "impact": "HIGH",
+          "isMain": true,
+          "title": "Core CPI YoY",
+          "actual": "2.93%",
+          "forecast": "—",
+          "previous": "2.87%",
+          "lastReleaseDate": "2026-11-01",
+          "lastReleaseUtc": "2026-11-01",
+          "nextReleaseDate": "Upcoming Cycle",
+          "source": "FRED Official (CPILFESL)",
+          "history": [
+            {
+              "date": "2026-11-01",
+              "actual": "2.93%",
+              "forecast": "—",
+              "previous": "2.87%"
+            },
+            {
+              "date": "2026-10-01",
+              "actual": "2.87%",
+              "forecast": "—",
+              "previous": "2.79%"
+            },
+            {
+              "date": "2026-09-01",
+              "actual": "2.79%",
+              "forecast": "—",
+              "previous": "2.76%"
+            },
+            {
+              "date": "2026-08-01",
+              "actual": "2.76%",
+              "forecast": "—",
+              "previous": "2.79%"
+            },
+            {
+              "date": "2026-07-01",
+              "actual": "2.79%",
+              "forecast": "—",
+              "previous": "2.81%"
+            },
+            {
+              "date": "2026-06-01",
+              "actual": "2.81%",
+              "forecast": "—",
+              "previous": "2.96%"
+            },
+            {
+              "date": "2026-05-01",
+              "actual": "2.96%",
+              "forecast": "—",
+              "previous": "2.99%"
+            },
+            {
+              "date": "2026-04-01",
+              "actual": "2.99%",
+              "forecast": "—",
+              "previous": "2.67%"
+            },
+            {
+              "date": "2026-03-01",
+              "actual": "2.67%",
+              "forecast": "—",
+              "previous": "2.73%"
+            },
+            {
+              "date": "2026-02-01",
+              "actual": "2.73%",
+              "forecast": "—",
+              "previous": "2.95%"
             }
           ]
         },
@@ -94890,6 +95265,156 @@
               "actual": "0.30%",
               "forecast": "0.30%",
               "previous": "0.30%"
+            }
+          ]
+        },
+        {
+          "pillar": "INFLATION",
+          "impact": "HIGH",
+          "isMain": true,
+          "title": "Headline CPI MoM",
+          "actual": "-0.08%",
+          "forecast": "—",
+          "previous": "0.35%",
+          "lastReleaseDate": "2026-11-01",
+          "lastReleaseUtc": "2026-11-01",
+          "nextReleaseDate": "Upcoming Cycle",
+          "source": "FRED Official (CPIAUCSL)",
+          "history": [
+            {
+              "date": "2026-11-01",
+              "actual": "-0.08%",
+              "forecast": "—",
+              "previous": "0.35%"
+            },
+            {
+              "date": "2026-10-01",
+              "actual": "0.35%",
+              "forecast": "—",
+              "previous": "0.65%"
+            },
+            {
+              "date": "2026-09-01",
+              "actual": "0.65%",
+              "forecast": "—",
+              "previous": "0.40%"
+            },
+            {
+              "date": "2026-08-01",
+              "actual": "0.40%",
+              "forecast": "—",
+              "previous": "0.07%"
+            },
+            {
+              "date": "2026-07-01",
+              "actual": "0.07%",
+              "forecast": "—",
+              "previous": "-0.42%"
+            },
+            {
+              "date": "2026-06-01",
+              "actual": "-0.42%",
+              "forecast": "—",
+              "previous": "0.47%"
+            },
+            {
+              "date": "2026-05-01",
+              "actual": "0.47%",
+              "forecast": "—",
+              "previous": "0.64%"
+            },
+            {
+              "date": "2026-04-01",
+              "actual": "0.64%",
+              "forecast": "—",
+              "previous": "0.87%"
+            },
+            {
+              "date": "2026-03-01",
+              "actual": "0.87%",
+              "forecast": "—",
+              "previous": "0.27%"
+            },
+            {
+              "date": "2026-02-01",
+              "actual": "0.27%",
+              "forecast": "—",
+              "previous": "0.17%"
+            }
+          ]
+        },
+        {
+          "pillar": "INFLATION",
+          "impact": "HIGH",
+          "isMain": true,
+          "title": "Headline CPI YoY",
+          "actual": "3.73%",
+          "forecast": "—",
+          "previous": "4.08%",
+          "lastReleaseDate": "2026-11-01",
+          "lastReleaseUtc": "2026-11-01",
+          "nextReleaseDate": "Upcoming Cycle",
+          "source": "FRED Official (CPIAUCSL)",
+          "history": [
+            {
+              "date": "2026-11-01",
+              "actual": "3.73%",
+              "forecast": "—",
+              "previous": "4.08%"
+            },
+            {
+              "date": "2026-10-01",
+              "actual": "4.08%",
+              "forecast": "—",
+              "previous": "4.02%"
+            },
+            {
+              "date": "2026-09-01",
+              "actual": "4.02%",
+              "forecast": "—",
+              "previous": "3.71%"
+            },
+            {
+              "date": "2026-08-01",
+              "actual": "3.71%",
+              "forecast": "—",
+              "previous": "3.54%"
+            },
+            {
+              "date": "2026-07-01",
+              "actual": "3.54%",
+              "forecast": "—",
+              "previous": "3.73%"
+            },
+            {
+              "date": "2026-06-01",
+              "actual": "3.73%",
+              "forecast": "—",
+              "previous": "4.27%"
+            },
+            {
+              "date": "2026-05-01",
+              "actual": "4.27%",
+              "forecast": "—",
+              "previous": "3.95%"
+            },
+            {
+              "date": "2026-04-01",
+              "actual": "3.95%",
+              "forecast": "—",
+              "previous": "3.32%"
+            },
+            {
+              "date": "2026-03-01",
+              "actual": "3.32%",
+              "forecast": "—",
+              "previous": "2.66%"
+            },
+            {
+              "date": "2026-02-01",
+              "actual": "2.66%",
+              "forecast": "—",
+              "previous": "2.83%"
             }
           ]
         },
@@ -95136,6 +95661,81 @@
               "actual": "31.0K",
               "forecast": "110.0K",
               "previous": "63.0K"
+            }
+          ]
+        },
+        {
+          "pillar": "LABOR",
+          "impact": "HIGH",
+          "isMain": true,
+          "title": "Nonfarm Payrolls (NFP)",
+          "actual": "-6K",
+          "forecast": "—",
+          "previous": "+144K",
+          "lastReleaseDate": "2026-11-01",
+          "lastReleaseUtc": "2026-11-01",
+          "nextReleaseDate": "Upcoming Cycle",
+          "source": "FRED Official (PAYEMS)",
+          "history": [
+            {
+              "date": "2026-11-01",
+              "actual": "-6K",
+              "forecast": "—",
+              "previous": "+144K"
+            },
+            {
+              "date": "2026-10-01",
+              "actual": "+144K",
+              "forecast": "—",
+              "previous": "+3K"
+            },
+            {
+              "date": "2026-09-01",
+              "actual": "+3K",
+              "forecast": "—",
+              "previous": "+186K"
+            },
+            {
+              "date": "2026-08-01",
+              "actual": "+186K",
+              "forecast": "—",
+              "previous": "-10K"
+            },
+            {
+              "date": "2026-07-01",
+              "actual": "-10K",
+              "forecast": "—",
+              "previous": "+31K"
+            },
+            {
+              "date": "2026-06-01",
+              "actual": "+31K",
+              "forecast": "—",
+              "previous": "+63K"
+            },
+            {
+              "date": "2026-05-01",
+              "actual": "+63K",
+              "forecast": "—",
+              "previous": "+148K"
+            },
+            {
+              "date": "2026-04-01",
+              "actual": "+148K",
+              "forecast": "—",
+              "previous": "+214K"
+            },
+            {
+              "date": "2026-03-01",
+              "actual": "+214K",
+              "forecast": "—",
+              "previous": "-156K"
+            },
+            {
+              "date": "2026-02-01",
+              "actual": "-156K",
+              "forecast": "—",
+              "previous": "+160K"
             }
           ]
         },
@@ -96893,6 +97493,81 @@
               "actual": "26.30",
               "forecast": "17.50",
               "previous": "10.50"
+            }
+          ]
+        },
+        {
+          "pillar": "INFLATION",
+          "impact": "HIGH",
+          "isMain": true,
+          "title": "Eurozone Final HICP Headline CPI YoY",
+          "actual": "3.63%",
+          "forecast": "—",
+          "previous": "4.01%",
+          "lastReleaseDate": "2026-11-01",
+          "lastReleaseUtc": "2026-11-01",
+          "nextReleaseDate": "Upcoming Cycle",
+          "source": "FRED Official (CP0000EZ19M086NEST)",
+          "history": [
+            {
+              "date": "2026-11-01",
+              "actual": "3.63%",
+              "forecast": "—",
+              "previous": "4.01%"
+            },
+            {
+              "date": "2026-10-01",
+              "actual": "4.01%",
+              "forecast": "—",
+              "previous": "3.76%"
+            },
+            {
+              "date": "2026-09-01",
+              "actual": "3.76%",
+              "forecast": "—",
+              "previous": "3.23%"
+            },
+            {
+              "date": "2026-08-01",
+              "actual": "3.23%",
+              "forecast": "—",
+              "previous": "2.93%"
+            },
+            {
+              "date": "2026-07-01",
+              "actual": "2.93%",
+              "forecast": "—",
+              "previous": "2.73%"
+            },
+            {
+              "date": "2026-06-01",
+              "actual": "2.73%",
+              "forecast": "—",
+              "previous": "3.14%"
+            },
+            {
+              "date": "2026-05-01",
+              "actual": "3.14%",
+              "forecast": "—",
+              "previous": "3.00%"
+            },
+            {
+              "date": "2026-04-01",
+              "actual": "3.00%",
+              "forecast": "—",
+              "previous": "2.53%"
+            },
+            {
+              "date": "2026-03-01",
+              "actual": "2.53%",
+              "forecast": "—",
+              "previous": "1.87%"
+            },
+            {
+              "date": "2026-02-01",
+              "actual": "1.87%",
+              "forecast": "—",
+              "previous": "1.64%"
             }
           ]
         },
@@ -100912,81 +101587,6 @@
           "pillar": "GROWTH",
           "impact": "HIGH",
           "isMain": true,
-          "title": "Japan Revised GDP QoQ",
-          "actual": "-0.02%",
-          "forecast": "—",
-          "previous": "0.43%",
-          "lastReleaseDate": "2026-07-01",
-          "lastReleaseUtc": "2026-07-01",
-          "nextReleaseDate": "Upcoming Cycle",
-          "source": "FRED Official (JPNRGDPEXP)",
-          "history": [
-            {
-              "date": "2026-07-01",
-              "actual": "-0.02%",
-              "forecast": "—",
-              "previous": "0.43%"
-            },
-            {
-              "date": "2026-04-01",
-              "actual": "0.43%",
-              "forecast": "—",
-              "previous": "0.47%"
-            },
-            {
-              "date": "2026-01-01",
-              "actual": "0.47%",
-              "forecast": "—",
-              "previous": "0.27%"
-            },
-            {
-              "date": "2025-10-01",
-              "actual": "0.27%",
-              "forecast": "—",
-              "previous": "-0.38%"
-            },
-            {
-              "date": "2025-07-01",
-              "actual": "-0.38%",
-              "forecast": "—",
-              "previous": "0.19%"
-            },
-            {
-              "date": "2025-04-01",
-              "actual": "0.19%",
-              "forecast": "—",
-              "previous": "0.52%"
-            },
-            {
-              "date": "2025-01-01",
-              "actual": "0.52%",
-              "forecast": "—",
-              "previous": "0.29%"
-            },
-            {
-              "date": "2024-10-01",
-              "actual": "0.29%",
-              "forecast": "—",
-              "previous": "0.87%"
-            },
-            {
-              "date": "2024-07-01",
-              "actual": "0.87%",
-              "forecast": "—",
-              "previous": "-0.07%"
-            },
-            {
-              "date": "2024-04-01",
-              "actual": "-0.07%",
-              "forecast": "—",
-              "previous": "-0.09%"
-            }
-          ]
-        },
-        {
-          "pillar": "GROWTH",
-          "impact": "HIGH",
-          "isMain": true,
           "title": "Tankan Large Manufacturers Index",
           "actual": "27",
           "forecast": "26",
@@ -102872,6 +103472,156 @@
         }
       ],
       "CHF": [
+        {
+          "pillar": "GROWTH",
+          "impact": "HIGH",
+          "isMain": true,
+          "title": "Swiss GDP QoQ",
+          "actual": "-0.06%",
+          "forecast": "—",
+          "previous": "1.67%",
+          "lastReleaseDate": "2026-07-01",
+          "lastReleaseUtc": "2026-07-01",
+          "nextReleaseDate": "Upcoming Cycle",
+          "source": "FRED Official (CLVMNACSCAB1GQCH)",
+          "history": [
+            {
+              "date": "2026-07-01",
+              "actual": "-0.06%",
+              "forecast": "—",
+              "previous": "1.67%"
+            },
+            {
+              "date": "2026-04-01",
+              "actual": "1.67%",
+              "forecast": "—",
+              "previous": "0.49%"
+            },
+            {
+              "date": "2026-01-01",
+              "actual": "0.49%",
+              "forecast": "—",
+              "previous": "0.48%"
+            },
+            {
+              "date": "2025-10-01",
+              "actual": "0.48%",
+              "forecast": "—",
+              "previous": "-0.35%"
+            },
+            {
+              "date": "2025-07-01",
+              "actual": "-0.35%",
+              "forecast": "—",
+              "previous": "0.00%"
+            },
+            {
+              "date": "2025-04-01",
+              "actual": "0.00%",
+              "forecast": "—",
+              "previous": "0.89%"
+            },
+            {
+              "date": "2025-01-01",
+              "actual": "0.89%",
+              "forecast": "—",
+              "previous": "0.37%"
+            },
+            {
+              "date": "2024-10-01",
+              "actual": "0.37%",
+              "forecast": "—",
+              "previous": "0.53%"
+            },
+            {
+              "date": "2024-07-01",
+              "actual": "0.53%",
+              "forecast": "—",
+              "previous": "0.92%"
+            },
+            {
+              "date": "2024-04-01",
+              "actual": "0.92%",
+              "forecast": "—",
+              "previous": "-0.05%"
+            }
+          ]
+        },
+        {
+          "pillar": "GROWTH",
+          "impact": "HIGH",
+          "isMain": true,
+          "title": "Swiss GDP YoY",
+          "actual": "2.60%",
+          "forecast": "—",
+          "previous": "2.30%",
+          "lastReleaseDate": "2026-07-01",
+          "lastReleaseUtc": "2026-07-01",
+          "nextReleaseDate": "Upcoming Cycle",
+          "source": "FRED Official (CLVMNACSCAB1GQCH)",
+          "history": [
+            {
+              "date": "2026-07-01",
+              "actual": "2.60%",
+              "forecast": "—",
+              "previous": "2.30%"
+            },
+            {
+              "date": "2026-04-01",
+              "actual": "2.30%",
+              "forecast": "—",
+              "previous": "0.62%"
+            },
+            {
+              "date": "2026-01-01",
+              "actual": "0.62%",
+              "forecast": "—",
+              "previous": "1.02%"
+            },
+            {
+              "date": "2025-10-01",
+              "actual": "1.02%",
+              "forecast": "—",
+              "previous": "0.91%"
+            },
+            {
+              "date": "2025-07-01",
+              "actual": "0.91%",
+              "forecast": "—",
+              "previous": "1.81%"
+            },
+            {
+              "date": "2025-04-01",
+              "actual": "1.81%",
+              "forecast": "—",
+              "previous": "2.74%"
+            },
+            {
+              "date": "2025-01-01",
+              "actual": "2.74%",
+              "forecast": "—",
+              "previous": "1.77%"
+            },
+            {
+              "date": "2024-10-01",
+              "actual": "1.77%",
+              "forecast": "—",
+              "previous": "1.96%"
+            },
+            {
+              "date": "2024-07-01",
+              "actual": "1.96%",
+              "forecast": "—",
+              "previous": "1.78%"
+            },
+            {
+              "date": "2024-04-01",
+              "actual": "1.78%",
+              "forecast": "—",
+              "previous": "0.53%"
+            }
+          ]
+        },
         {
           "pillar": "GROWTH",
           "impact": "MEDIUM",
