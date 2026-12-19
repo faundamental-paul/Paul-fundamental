@@ -1,117 +1,229 @@
 {
-  "updatedAt": "2026-12-19T11:31:48.094009+00:00",
+  "updatedAt": "2026-12-19T11:36:49.708065+00:00",
   "fxRates": {
-    "EUR/USD": {
-      "spot": 1.0704,
-      "chg1wPct": -1.07
+    "USD/EUR": {
+      "spot": 0.93423,
+      "source": "ECB/Frankfurter"
     },
-    "GBP/USD": {
-      "spot": 1.2797,
-      "chg1wPct": -1.24
-    },
-    "AUD/USD": {
-      "spot": 0.6468,
-      "chg1wPct": -1.0
-    },
-    "NZD/USD": {
-      "spot": 0.5355,
-      "chg1wPct": -0.7
+    "USD/GBP": {
+      "spot": 0.78146,
+      "source": "ECB/Frankfurter"
     },
     "USD/JPY": {
-      "spot": 161.5,
-      "chg1wPct": 0.19
+      "spot": 161.50037,
+      "source": "ECB/Frankfurter"
     },
     "USD/CHF": {
-      "spot": 0.8682,
-      "chg1wPct": 1.04
+      "spot": 0.86818,
+      "source": "ECB/Frankfurter"
+    },
+    "USD/AUD": {
+      "spot": 1.54596,
+      "source": "ECB/Frankfurter"
+    },
+    "USD/NZD": {
+      "spot": 1.86743,
+      "source": "ECB/Frankfurter"
     },
     "USD/CAD": {
-      "spot": 1.4437,
-      "chg1wPct": 0.62
+      "spot": 1.44367,
+      "source": "ECB/Frankfurter"
+    },
+    "EUR/USD": {
+      "spot": 1.0704,
+      "source": "ECB/Frankfurter"
     },
     "EUR/GBP": {
-      "spot": 0.8365,
-      "chg1wPct": 0.17
+      "spot": 0.83648,
+      "source": "ECB/Frankfurter"
     },
     "EUR/JPY": {
       "spot": 172.87,
-      "chg1wPct": -0.89
+      "source": "ECB/Frankfurter"
     },
     "EUR/CHF": {
       "spot": 0.9293,
-      "chg1wPct": -0.04
+      "source": "ECB/Frankfurter"
     },
     "EUR/AUD": {
       "spot": 1.6548,
-      "chg1wPct": -0.08
+      "source": "ECB/Frankfurter"
     },
     "EUR/NZD": {
       "spot": 1.9989,
-      "chg1wPct": -0.38
+      "source": "ECB/Frankfurter"
     },
     "EUR/CAD": {
       "spot": 1.5453,
-      "chg1wPct": -0.46
+      "source": "ECB/Frankfurter"
+    },
+    "GBP/USD": {
+      "spot": 1.27965,
+      "source": "ECB/Frankfurter"
+    },
+    "GBP/EUR": {
+      "spot": 1.19549,
+      "source": "ECB/Frankfurter"
     },
     "GBP/JPY": {
-      "spot": 206.66,
-      "chg1wPct": -1.06
+      "spot": 206.66364,
+      "source": "ECB/Frankfurter"
     },
     "GBP/CHF": {
-      "spot": 1.111,
-      "chg1wPct": -0.21
+      "spot": 1.11096,
+      "source": "ECB/Frankfurter"
     },
     "GBP/AUD": {
-      "spot": 1.9783,
-      "chg1wPct": -0.25
+      "spot": 1.97829,
+      "source": "ECB/Frankfurter"
     },
     "GBP/NZD": {
-      "spot": 2.3896,
-      "chg1wPct": -0.55
+      "spot": 2.38966,
+      "source": "ECB/Frankfurter"
     },
     "GBP/CAD": {
-      "spot": 1.8474,
-      "chg1wPct": -0.63
+      "spot": 1.84738,
+      "source": "ECB/Frankfurter"
     },
-    "AUD/JPY": {
-      "spot": 104.46,
-      "chg1wPct": -0.81
+    "JPY/USD": {
+      "spot": 0.00619,
+      "source": "ECB/Frankfurter"
     },
-    "AUD/CHF": {
-      "spot": 0.5616,
-      "chg1wPct": 0.03
+    "JPY/EUR": {
+      "spot": 0.00578,
+      "source": "ECB/Frankfurter"
     },
-    "AUD/NZD": {
-      "spot": 1.2079,
-      "chg1wPct": -0.3
+    "JPY/GBP": {
+      "spot": 0.00484,
+      "source": "ECB/Frankfurter"
     },
-    "AUD/CAD": {
-      "spot": 0.9338,
-      "chg1wPct": -0.38
+    "JPY/CHF": {
+      "spot": 0.00538,
+      "source": "ECB/Frankfurter"
     },
-    "NZD/JPY": {
-      "spot": 86.48,
-      "chg1wPct": -0.51
+    "JPY/AUD": {
+      "spot": 0.00957,
+      "source": "ECB/Frankfurter"
     },
-    "NZD/CHF": {
-      "spot": 0.4649,
-      "chg1wPct": 0.34
+    "JPY/NZD": {
+      "spot": 0.01156,
+      "source": "ECB/Frankfurter"
     },
-    "NZD/CAD": {
-      "spot": 0.7731,
-      "chg1wPct": -0.08
+    "JPY/CAD": {
+      "spot": 0.00894,
+      "source": "ECB/Frankfurter"
     },
-    "CAD/JPY": {
-      "spot": 111.87,
-      "chg1wPct": -0.43
+    "CHF/USD": {
+      "spot": 1.15183,
+      "source": "ECB/Frankfurter"
     },
-    "CAD/CHF": {
-      "spot": 0.6014,
-      "chg1wPct": 0.42
+    "CHF/EUR": {
+      "spot": 1.07608,
+      "source": "ECB/Frankfurter"
+    },
+    "CHF/GBP": {
+      "spot": 0.90012,
+      "source": "ECB/Frankfurter"
     },
     "CHF/JPY": {
-      "spot": 186.02,
-      "chg1wPct": -0.85
+      "spot": 186.02174,
+      "source": "ECB/Frankfurter"
+    },
+    "CHF/AUD": {
+      "spot": 1.7807,
+      "source": "ECB/Frankfurter"
+    },
+    "CHF/NZD": {
+      "spot": 2.15097,
+      "source": "ECB/Frankfurter"
+    },
+    "CHF/CAD": {
+      "spot": 1.66286,
+      "source": "ECB/Frankfurter"
+    },
+    "AUD/USD": {
+      "spot": 0.64685,
+      "source": "ECB/Frankfurter"
+    },
+    "AUD/EUR": {
+      "spot": 0.6043,
+      "source": "ECB/Frankfurter"
+    },
+    "AUD/GBP": {
+      "spot": 0.50549,
+      "source": "ECB/Frankfurter"
+    },
+    "AUD/JPY": {
+      "spot": 104.4658,
+      "source": "ECB/Frankfurter"
+    },
+    "AUD/CHF": {
+      "spot": 0.56158,
+      "source": "ECB/Frankfurter"
+    },
+    "AUD/NZD": {
+      "spot": 1.20794,
+      "source": "ECB/Frankfurter"
+    },
+    "AUD/CAD": {
+      "spot": 0.93383,
+      "source": "ECB/Frankfurter"
+    },
+    "NZD/USD": {
+      "spot": 0.53549,
+      "source": "ECB/Frankfurter"
+    },
+    "NZD/EUR": {
+      "spot": 0.50028,
+      "source": "ECB/Frankfurter"
+    },
+    "NZD/GBP": {
+      "spot": 0.41847,
+      "source": "ECB/Frankfurter"
+    },
+    "NZD/JPY": {
+      "spot": 86.48257,
+      "source": "ECB/Frankfurter"
+    },
+    "NZD/CHF": {
+      "spot": 0.46491,
+      "source": "ECB/Frankfurter"
+    },
+    "NZD/AUD": {
+      "spot": 0.82786,
+      "source": "ECB/Frankfurter"
+    },
+    "NZD/CAD": {
+      "spot": 0.77308,
+      "source": "ECB/Frankfurter"
+    },
+    "CAD/USD": {
+      "spot": 0.69268,
+      "source": "ECB/Frankfurter"
+    },
+    "CAD/EUR": {
+      "spot": 0.64712,
+      "source": "ECB/Frankfurter"
+    },
+    "CAD/GBP": {
+      "spot": 0.54131,
+      "source": "ECB/Frankfurter"
+    },
+    "CAD/JPY": {
+      "spot": 111.86825,
+      "source": "ECB/Frankfurter"
+    },
+    "CAD/CHF": {
+      "spot": 0.60137,
+      "source": "ECB/Frankfurter"
+    },
+    "CAD/AUD": {
+      "spot": 1.07086,
+      "source": "ECB/Frankfurter"
+    },
+    "CAD/NZD": {
+      "spot": 1.29354,
+      "source": "ECB/Frankfurter"
     }
   },
   "crossAsset": {
@@ -16531,11 +16643,13 @@
       "score": 60,
       "bias": "BULLISH",
       "stance": "Hawkish Hold",
-      "policy": 4.12,
+      "policy": 4.25,
       "y10": 4.82,
+      "real10y": 1.92,
       "cpi": 2.9,
       "unemp": 4.0,
-      "real10y": 1.92,
+      "theRead": "The Federal Reserve remains in a patient, restrictive stance at 4.12% as consumer inflation lingers at 2.9%, preventing any immediate pivot to accommodation. Real 10Y yields near 1.92% confirm that financial conditions are sufficiently restrictive to continue cooling demand without triggering immediate recessionary risks. Meanwhile, central bank attention has leaned into banking framework modernizations and institutional oversight, signaling macro stability. In an environment marked by risk-off volatility (VIX 20.4), the greenback remains fundamentally supported by both carry and safety.",
+      "thesisSummary": "With US CPI at 2.9% and unemployment at 4.0%, the Fed has no pressing mandate to ease its 4.12% policy rate. Combined with a 1.92% real 10Y yield and risk-off defensive flows, the US Dollar remains the premier G8 asset.",
       "reerValuation": "FAIR VALUE",
       "reerDeviationPct": 1.4,
       "conviction": "High Conviction",
@@ -16651,7 +16765,6 @@
           "marketRationale": "The OIS market expects the Fed to reach a plateau by September as global growth begins to feel the weight of a 6%+ USD policy rate. Safe-haven flows remain dominant as high rates persist."
         }
       ],
-      "theRead": "The Federal Reserve remains in a patient, restrictive stance at 4.12% as consumer inflation lingers at 2.9%, preventing any immediate pivot to accommodation. Real 10Y yields near 1.92% confirm that financial conditions are sufficiently restrictive to continue cooling demand without triggering immediate recessionary risks. Meanwhile, central bank attention has leaned into banking framework modernizations and institutional oversight, signaling macro stability. In an environment marked by risk-off volatility (VIX 20.4), the greenback remains fundamentally supported by both carry and safety.",
       "whatChanged": "Policy rates have stabilized at restrictive levels while regulatory authorities focus on strengthening structural banking capital frameworks. Market pricing has aligned with an extended hold rather than an aggressive cutting cycle.",
       "rateTriggerGuidance": "HIKE TRIGGER: Core inflation re-accelerating above 3.5% with renewed wage pressure | HOLD CONDITION: Inflation plateauing between 2.5% and 3.0% with stable 4.0% unemployment | CUT TRIGGER: Sharp labor market deterioration pushing unemployment over 4.4% alongside rapid disinflation toward 2.0%",
       "committeeDynamics": "The FOMC maintains broad unanimity regarding policy discipline, with no visible push toward premature cuts given steady 4.0% unemployment.",
@@ -16676,7 +16789,6 @@
         "risk": "A risk-off regime characterized by a VIX at 20.4 creates supportive safe-haven inflows for USD liquidity. The primary downside risk stems from unexpected domestic labor deceleration that could accelerate rate cut expectations."
       },
       "thesisHeadline": "USD Retains Bullish Edge on Yield Dominance and Haven Demand",
-      "thesisSummary": "With US CPI at 2.9% and unemployment at 4.0%, the Fed has no pressing mandate to ease its 4.12% policy rate. Combined with a 1.92% real 10Y yield and risk-off defensive flows, the US Dollar remains the premier G8 asset.",
       "reasons": [
         "Nominal 10Y yields at 4.82% offer superior risk-adjusted return compared to European and Asian counterparts",
         "Stable labor conditions at 4.0% unemployment allow the Fed to keep policy restrictive for longer",
@@ -16710,7 +16822,8 @@
         "weeklyChange": 115,
         "percentile52w": 83,
         "signal": "NET LONG",
-        "summary": "Live CFTC Legacy COT report (2026-12-16): non-commercial speculative funds stand at +17,617 net contracts (34,039 Long / 16,422 Short, 83th 52-week percentile), weekly change +115."
+        "summary": "Live CFTC Legacy COT report (2026-12-16): non-commercial speculative funds stand at +17,617 net contracts (34,039 Long / 16,422 Short, 83th 52-week percentile), weekly change +115.",
+        "reportDate": "2026-12-16T00:00:00.000"
       },
       "correlations": {
         "vix": 0.0,
@@ -16731,11 +16844,13 @@
       "score": 43,
       "bias": "NEUTRAL",
       "stance": "Dovish Easing",
-      "policy": 2.75,
+      "policy": null,
       "y10": 2.42,
+      "real10y": -1.28,
       "cpi": 3.7,
       "unemp": 6.6,
-      "real10y": -1.28,
+      "theRead": "The Governing Council maintains a data-dependent, meeting-by-meeting framework as it weighs sticky headline CPI against clear evidence of cooling wage momentum. With policy rates at 2.75%, the ECB is comfortable keeping policy sufficiently restrictive to secure the medium-term 2% inflation target. President Lagarde emphasized that domestic cost pressures are dissipating, substantiated by the ECB wage tracker pointing toward 2.7% down the curve. The overarching message signals patience, avoiding any pre-commitment to an aggressive easing trajectory.",
+      "thesisSummary": "The ECB's policy rate of 2.75% remains adequately restrictive as wage trackers drop to 2.7%, indicating that inflation pressures are structurally normalizing. In the near term, negative real yields and a risk-off macro environment limit upside potential for the euro, keeping EUR in a neutral-to-bearish consolidation pattern. Tactical positioning favors fading euro strength against defensive peers until growth momentum re-accelerates.",
       "reerValuation": "FAIR VALUE",
       "reerDeviationPct": -0.5,
       "conviction": "Moderate Conviction",
@@ -16851,7 +16966,6 @@
           "marketRationale": "A third 25bps cut is priced into the September meeting as updated staff projections are expected to show inflation converging toward 2%. This move would bring the deposit rate closer to the neutral range."
         }
       ],
-      "theRead": "The Governing Council maintains a data-dependent, meeting-by-meeting framework as it weighs sticky headline CPI against clear evidence of cooling wage momentum. With policy rates at 2.75%, the ECB is comfortable keeping policy sufficiently restrictive to secure the medium-term 2% inflation target. President Lagarde emphasized that domestic cost pressures are dissipating, substantiated by the ECB wage tracker pointing toward 2.7% down the curve. The overarching message signals patience, avoiding any pre-commitment to an aggressive easing trajectory.",
       "whatChanged": "Forward-looking wage indicators have shifted decisively lower toward 2.7%, validating the Council's medium-term disinflation outlook. Concurrently, heightened global risk-off dynamics have amplified scrutiny on the Eurozone's negative real rate backdrop.",
       "rateTriggerGuidance": "HIKE TRIGGER: Resurgence in negotiated wage growth above 4% coupled with second-round consumer price spillovers. HOLD CONDITION: Inflation expectations anchored near target with wage metrics gradually decelerating amidst modest economic growth. CUT TRIGGER: Decisive drop in services inflation aligned with wage trackers anchoring below 3% alongside broader cyclical economic contraction.",
       "committeeDynamics": "The Governing Council remains broadly united behind Lagarde's measured guidance, with consensus favoring caution until disinflation is fully consolidated. Hawkish members point to sticky headline inflation to forestall front-loaded cuts, while doves focus on deteriorating growth indicators.",
@@ -16876,7 +16990,6 @@
         "risk": "A deteriorating cross-asset regime marked by elevated volatility leaves cyclical currencies vulnerable to capital outflows. Geopolitical developments and fragmentation remain key downside risks to regional activity."
       },
       "thesisHeadline": "ECB Anchors on Wage Deceleration Amid Risk-Off Strains",
-      "thesisSummary": "The ECB's policy rate of 2.75% remains adequately restrictive as wage trackers drop to 2.7%, indicating that inflation pressures are structurally normalizing. In the near term, negative real yields and a risk-off macro environment limit upside potential for the euro, keeping EUR in a neutral-to-bearish consolidation pattern. Tactical positioning favors fading euro strength against defensive peers until growth momentum re-accelerates.",
       "reasons": [
         "Resilient euro area labor market with unemployment holding at 6.6%",
         "ECB reluctance to ease aggressively while headline inflation prints at 3.7%",
@@ -16910,7 +17023,8 @@
         "weeklyChange": -4539,
         "percentile52w": 23,
         "signal": "NET SHORT",
-        "summary": "Live CFTC Legacy COT report (2026-12-16): non-commercial speculative funds stand at -80,294 net contracts (219,041 Long / 299,335 Short, 23th 52-week percentile), weekly change -4,539."
+        "summary": "Live CFTC Legacy COT report (2026-12-16): non-commercial speculative funds stand at -80,294 net contracts (219,041 Long / 299,335 Short, 23th 52-week percentile), weekly change -4,539.",
+        "reportDate": "2026-12-16T00:00:00.000"
       },
       "correlations": {
         "vix": 0.0,
@@ -16930,11 +17044,13 @@
       "score": 53,
       "bias": "NEUTRAL",
       "stance": "Gradual Cut",
-      "policy": 4.0,
+      "policy": null,
       "y10": 5.2,
+      "real10y": 1.6,
       "cpi": 3.6,
       "unemp": 4.7,
-      "real10y": 1.6,
+      "theRead": "The Bank of England maintained Bank Rate at 4.0% in December 2026, signaling a steady state as sticky inflation meets moderating growth. Headline CPI remains elevated at 3.6%, prompting an exchange of letters between the Governor and the Chancellor regarding inflation persistence. The Committee continues to emphasize a data-dependent, meeting-by-meeting approach without pre-committing to a specific easing path.",
+      "thesisSummary": "The Bank of England's unanimous decision to hold rates at 4.0% underscores a cautious stance as 3.6% inflation keeps policy restrictive. With global risk-off dynamics in play and UK growth moderating, GBP trades in a balanced range awaiting definitive domestic data triggers.",
       "reerValuation": "FAIR VALUE",
       "reerDeviationPct": 1.2,
       "conviction": "High Conviction",
@@ -17070,7 +17186,6 @@
           "marketRationale": "Year-end outlook remains restrictive at 4.50%, with the market monitoring for signs of economic cooling that could justify future easing."
         }
       ],
-      "theRead": "The Bank of England maintained Bank Rate at 4.0% in December 2026, signaling a steady state as sticky inflation meets moderating growth. Headline CPI remains elevated at 3.6%, prompting an exchange of letters between the Governor and the Chancellor regarding inflation persistence. The Committee continues to emphasize a data-dependent, meeting-by-meeting approach without pre-committing to a specific easing path.",
       "whatChanged": "The MPC formally codified a prolonged pause at 4.0% while acknowledging that lingering inflation pressures require maintaining restrictive policy settings. The exchange of open letters with the Treasury underscored ongoing challenges in anchoring CPI sustainably to the 2.0% target.",
       "rateTriggerGuidance": "CUT TRIGGER: Sustained deceleration in core services inflation toward target alongside a marked deterioration in the 4.7% unemployment rate.",
       "committeeDynamics": "The decision to hold at 4.0% was unanimous, reflecting a broad consensus that current restrictive policy is appropriately calibrated to balance upside inflation risks against softening macroeconomic momentum.",
@@ -17095,7 +17210,6 @@
         "risk": "Global risk-off sentiment, marked by a VIX at 20.4, elevates cross-asset volatility and weighs on cyclical currencies like GBP. Domestic downside risks stem from potential fiscal friction and lingering supply-side price shocks."
       },
       "thesisHeadline": "BoE Pauses at 4.0% Amid Sticky Inflation and Risk-Off Global Tone",
-      "thesisSummary": "The Bank of England's unanimous decision to hold rates at 4.0% underscores a cautious stance as 3.6% inflation keeps policy restrictive. With global risk-off dynamics in play and UK growth moderating, GBP trades in a balanced range awaiting definitive domestic data triggers.",
       "reasons": [
         "Attractive real 10Y yield of 1.6% provides baseline currency support",
         "Unanimous MPC hold signals policy stability and institutional discipline",
@@ -17129,7 +17243,8 @@
         "weeklyChange": 3275,
         "percentile52w": 100,
         "signal": "NET SHORT",
-        "summary": "Live CFTC Legacy COT report (2026-12-16): non-commercial speculative funds stand at -10,105 net contracts (94,399 Long / 104,504 Short, 100th 52-week percentile), weekly change +3,275."
+        "summary": "Live CFTC Legacy COT report (2026-12-16): non-commercial speculative funds stand at -10,105 net contracts (94,399 Long / 104,504 Short, 100th 52-week percentile), weekly change +3,275.",
+        "reportDate": "2026-12-16T00:00:00.000"
       },
       "correlations": {
         "vix": 0.0,
@@ -17149,11 +17264,13 @@
       "score": 48,
       "bias": "NEUTRAL",
       "stance": "Ultra-Gradual",
-      "policy": 0.5,
+      "policy": null,
       "y10": 2.64,
+      "real10y": 0.14,
       "cpi": 2.5,
       "unemp": 2.4,
-      "real10y": 0.14,
+      "theRead": "The Bank of Japan maintained its policy rate at 0.50% while issuing operational technical adjustments to its money market and deposit facilities. Policymakers noted that core inflation remains anchored near 2.5%, allowing the policy board room to evaluate the passthrough of prior tightening without rushing further steps. Real 10-year yields have stabilized at 0.14%, reflecting a cautious normalization trajectory amid elevated external volatility. The central bank emphasizes data-dependent sequencing as global demand concerns weigh against domestic wage growth dynamics.",
+      "thesisSummary": "The Bank of Japan's neutral pause at 0.50% and technical money market revisions confirm an incremental normalization approach. Against a risk-off macro backdrop (VIX 20.4) and tight domestic labour markets (2.4%), JPY remains insulated from severe downside despite stable policy rates. Desks should expect range-bound behavior in USD/JPY with downside risks led by cross-asset volatility unwinds.",
       "reerValuation": "UNDERVALUED",
       "reerDeviationPct": -11.4,
       "conviction": "Low Conviction",
@@ -17269,7 +17386,6 @@
           "marketRationale": "The market expects a prolonged hold as the real interest rate finally moves into neutral territory. Focus shifts to the potential for global slowdown impacting Japanese exports."
         }
       ],
-      "theRead": "The Bank of Japan maintained its policy rate at 0.50% while issuing operational technical adjustments to its money market and deposit facilities. Policymakers noted that core inflation remains anchored near 2.5%, allowing the policy board room to evaluate the passthrough of prior tightening without rushing further steps. Real 10-year yields have stabilized at 0.14%, reflecting a cautious normalization trajectory amid elevated external volatility. The central bank emphasizes data-dependent sequencing as global demand concerns weigh against domestic wage growth dynamics.",
       "whatChanged": "The BoJ amended the technical parameters of its Complementary Deposit Facility and money market operational guidelines to refine liquidity transmission. Language surrounding real export performance tilted more cautious following consecutive months of softer global trade indicators.",
       "rateTriggerGuidance": "HIKE TRIGGER: Sustained service wage growth above 3.0% alongside stable positive real yields; HOLD CONDITION: Real yields anchored near zero with headline CPI hovering between 2.0% and 2.5%; CUT TRIGGER: Severe global trade contraction or a sharp appreciation in JPY destabilizing corporate profits.",
       "committeeDynamics": "The Policy Board displayed consensus on holding the policy rate at 0.50%, preferring to absorb spring wage round signals before moving. Hawkish members continue to advocate for policy normalisation, but risk-off global markets have suppressed immediate calls for a rate hike.",
@@ -17294,7 +17410,6 @@
         "risk": "A risk-off global backdrop with elevated VIX (20.4) increases the probability of safe-haven flows back into JPY, complicating export recovery. Cross-border financial spillovers and currency volatility remain primary focal risks for the board."
       },
       "thesisHeadline": "BoJ Pauses at 0.50% as Risk-Off Environment Reinforces Safe-Haven Support",
-      "thesisSummary": "The Bank of Japan's neutral pause at 0.50% and technical money market revisions confirm an incremental normalization approach. Against a risk-off macro backdrop (VIX 20.4) and tight domestic labour markets (2.4%), JPY remains insulated from severe downside despite stable policy rates. Desks should expect range-bound behavior in USD/JPY with downside risks led by cross-asset volatility unwinds.",
       "reasons": [
         "Tight domestic labour market with 2.4% unemployment sustaining structural wage pressure",
         "Risk-off environment (VIX 20.4) driving unwind of speculative short-yen carry trades",
@@ -17328,7 +17443,8 @@
         "weeklyChange": -9954,
         "percentile52w": 55,
         "signal": "NET LONG",
-        "summary": "Live CFTC Legacy COT report (2026-12-16): non-commercial speculative funds stand at +4,824 net contracts (157,309 Long / 152,485 Short, 55th 52-week percentile), weekly change -9,954."
+        "summary": "Live CFTC Legacy COT report (2026-12-16): non-commercial speculative funds stand at +4,824 net contracts (157,309 Long / 152,485 Short, 55th 52-week percentile), weekly change -9,954.",
+        "reportDate": "2026-12-16T00:00:00.000"
       },
       "correlations": {
         "vix": 0.0,
@@ -17348,11 +17464,13 @@
       "score": 43,
       "bias": "NEUTRAL",
       "stance": "Defensive Floor",
-      "policy": 0.0,
+      "policy": null,
       "y10": 0.58,
+      "real10y": -0.82,
       "cpi": 1.4,
       "unemp": 3.1,
-      "real10y": -0.82,
+      "theRead": "The Swiss National Bank maintains its policy rate at 0.0%, reflecting comfortable alignment with domestic price stability as headline CPI prints at 1.4%. With the 10-year yield hovering at 0.58% and real yields deeply negative at -0.82%, domestic monetary conditions remain accommodative. However, escalating cross-asset volatility (VIX at 20.4) continues to exert structural safe-haven upward pressure on the Swiss Franc. The Governing Board balances domestic disinflationary risks against the currency's external purchasing power and remains vigilant regarding imported disinflation.",
+      "thesisSummary": "The Swiss Franc remains underpinned by structural current account surpluses and elevated risk-off flows despite a low 0.0% policy rate and -0.82% real 10-year yield. With domestic CPI at 1.4%, the SNB has little incentive to shift rates in the near term, keeping macro focus primarily on FX intervention thresholds. Expect CHF to outperform cyclical peers while remaining vulnerable to sporadic central bank smoothing interventions.",
       "reerValuation": "FAIR VALUE",
       "reerDeviationPct": 1.8,
       "conviction": "Low Conviction",
@@ -17468,7 +17586,6 @@
           "marketRationale": "Market participants anticipate a gradual approach to further hikes depending on the stability of core inflation and global growth."
         }
       ],
-      "theRead": "The Swiss National Bank maintains its policy rate at 0.0%, reflecting comfortable alignment with domestic price stability as headline CPI prints at 1.4%. With the 10-year yield hovering at 0.58% and real yields deeply negative at -0.82%, domestic monetary conditions remain accommodative. However, escalating cross-asset volatility (VIX at 20.4) continues to exert structural safe-haven upward pressure on the Swiss Franc. The Governing Board balances domestic disinflationary risks against the currency's external purchasing power and remains vigilant regarding imported disinflation.",
       "whatChanged": "Cross-asset risk sentiment has pivoted sharply into risk-off territory with VIX exceeding 20, shifting market focus from interest rate differentials to safe-haven resilience. Domestic headline CPI at 1.4% further cements the view that domestic inflation pressures are well contained.",
       "rateTriggerGuidance": "HIKE TRIGGER: CPI prints consistently breaching the upper target band (>2.0%) accompanied by domestic wage acceleration | HOLD CONDITION: Headline inflation comfortably anchored between 1.0% and 1.8% alongside stable domestic output | CUT/INTERVENTION TRIGGER: Severe CHF appreciation threatening price stability or headline CPI dipping towards the lower target zero-bound.",
       "committeeDynamics": "The three-member Governing Board operates via strict consensus, showing no internal division regarding the current policy pause. The policy tone remains pragmatic, emphasizing willingness to use foreign exchange intervention in either direction to manage unwanted franc volatility.",
@@ -17493,7 +17610,6 @@
         "risk": "Geopolitical fragmentation and broader cross-asset risk-off dynamics represent the primary catalyst for rapid franc appreciation. The secondary risk lies in protracted European economic stagnation dampening Swiss foreign order intake."
       },
       "thesisHeadline": "CHF Anchored by Safe-Haven Demand Amid Neutral SNB Stance and Negative Real Yields",
-      "thesisSummary": "The Swiss Franc remains underpinned by structural current account surpluses and elevated risk-off flows despite a low 0.0% policy rate and -0.82% real 10-year yield. With domestic CPI at 1.4%, the SNB has little incentive to shift rates in the near term, keeping macro focus primarily on FX intervention thresholds. Expect CHF to outperform cyclical peers while remaining vulnerable to sporadic central bank smoothing interventions.",
       "reasons": [
         "Elevated global volatility (VIX 20.4) triggers defensive institutional capital inflows into CHF.",
         "Low domestic inflation (1.4%) protects long-term real purchasing power relative to high-inflation G10 peers.",
@@ -17527,7 +17643,8 @@
         "weeklyChange": 2868,
         "percentile52w": 58,
         "signal": "NET SHORT",
-        "summary": "Live CFTC Legacy COT report (2026-12-16): non-commercial speculative funds stand at -20,840 net contracts (10,274 Long / 31,114 Short, 58th 52-week percentile), weekly change +2,868."
+        "summary": "Live CFTC Legacy COT report (2026-12-16): non-commercial speculative funds stand at -20,840 net contracts (10,274 Long / 31,114 Short, 58th 52-week percentile), weekly change +2,868.",
+        "reportDate": "2026-12-16T00:00:00.000"
       },
       "correlations": {
         "vix": 0.0,
@@ -17546,11 +17663,13 @@
       "score": 53,
       "bias": "NEUTRAL",
       "stance": "Cautious Hold",
-      "policy": 4.85,
+      "policy": null,
       "y10": 4.99,
+      "real10y": 0.09,
       "cpi": 4.9,
       "unemp": 4.86,
-      "real10y": 0.09,
+      "theRead": "The RBA maintains a restrictive posture with the cash rate at 4.85%, as inflation running at 4.9% remains substantially above the midpoint of the target band. While nominal 10Y yields anchor near 4.99%, real yields are compressed at 0.09%, leaving the policy environment tight on nominal terms but fragile in real terms. Softening in the labor market with unemployment at 4.86% is being monitored, but not yet sufficient to trigger easing discussions. Crucially, the prevailing cross-asset risk-off backdrop limits any sustained benefit from domestic rate support.",
+      "thesisSummary": "The RBA is anchored in a high-for-longer regime at 4.85% due to headline CPI at 4.9%, maintaining a firm floor under Australian front-end yields. However, with the real 10Y yield compressed near 0.09% and global sentiment mired in a risk-off stance (VIX 20.4), AUD faces significant asymmetric downside against funding and safe-haven currencies.",
       "reerValuation": "FAIR VALUE",
       "reerDeviationPct": -0.8,
       "conviction": "Moderate Conviction",
@@ -17666,7 +17785,6 @@
           "marketRationale": "Policy enters a neutral stance for the remainder of the quarter as the RBA monitors the recovery of the manufacturing sector. Market participants will look for signals of a terminal rate floor around the 4% handle."
         }
       ],
-      "theRead": "The RBA maintains a restrictive posture with the cash rate at 4.85%, as inflation running at 4.9% remains substantially above the midpoint of the target band. While nominal 10Y yields anchor near 4.99%, real yields are compressed at 0.09%, leaving the policy environment tight on nominal terms but fragile in real terms. Softening in the labor market with unemployment at 4.86% is being monitored, but not yet sufficient to trigger easing discussions. Crucially, the prevailing cross-asset risk-off backdrop limits any sustained benefit from domestic rate support.",
       "whatChanged": "Inflation persistence at 4.9% reinforces a high-for-longer policy trajectory, while unemployment rising to 4.86% combined with a risk-off regime (VIX 20.4) dampens external appetite for the currency.",
       "rateTriggerGuidance": "HIKE TRIGGER: Trimmed mean inflation printing back above 5.0% alongside labor tightening | HOLD CONDITION: Inflation grinding slowly lower with labor market loosening in an orderly fashion | CUT TRIGGER: CPI decelerating sharply toward 3% accompanied by unemployment breaching 5.2%.",
       "committeeDynamics": "The Board maintains a united front favoring patience, with hawkish members stressing persistent services inflation while more cautious members watch softening domestic activity and rising labor slack.",
@@ -17691,7 +17809,6 @@
         "risk": "A broader cross-asset risk-off regime represented by VIX at 20.4 imposes structural headwinds on pro-cyclical assets. Geopolitical tensions and volatility in global commodity markets represent the primary downside risks to terms of trade."
       },
       "thesisHeadline": "AUD Yield Advantage Neutralized by Elevated Volatility and Sticky Price Pressures",
-      "thesisSummary": "The RBA is anchored in a high-for-longer regime at 4.85% due to headline CPI at 4.9%, maintaining a firm floor under Australian front-end yields. However, with the real 10Y yield compressed near 0.09% and global sentiment mired in a risk-off stance (VIX 20.4), AUD faces significant asymmetric downside against funding and safe-haven currencies.",
       "reasons": [
         "Nominal 10Y yield of 4.99% provides competitive base carry against dovish G8 peers",
         "RBA commitment to hold restrictive rates until inflation durably normalizes",
@@ -17725,7 +17842,8 @@
         "weeklyChange": -9489,
         "percentile52w": 36,
         "signal": "NET SHORT",
-        "summary": "Live CFTC Legacy COT report (2026-12-16): non-commercial speculative funds stand at -88,451 net contracts (62,307 Long / 150,758 Short, 36th 52-week percentile), weekly change -9,489."
+        "summary": "Live CFTC Legacy COT report (2026-12-16): non-commercial speculative funds stand at -88,451 net contracts (62,307 Long / 150,758 Short, 36th 52-week percentile), weekly change -9,489.",
+        "reportDate": "2026-12-16T00:00:00.000"
       },
       "correlations": {
         "vix": 0.0,
@@ -17744,11 +17862,13 @@
       "score": 52,
       "bias": "NEUTRAL",
       "stance": "Dovish Easing",
-      "policy": 3.0,
+      "policy": null,
       "y10": 4.55,
+      "real10y": 0.85,
       "cpi": 3.7,
       "unemp": 5.7,
-      "real10y": 0.85,
+      "theRead": "The RBNZ remains in a deliberate holding pattern with the official cash rate at 3.0%, balancing sticky headline inflation against evident domestic cooling. While CPI at 3.7% persists above the 1-3% target band, the sharp rise in unemployment to 5.7% confirms that restrictive monetary conditions are generating required economic slack. Global risk-off sentiment, marked by a VIX above 20, amplifies downside transmission to trade-exposed sectors. Consequently, policymakers face little incentive to tighten further, focusing instead on the timing and speed of future normalization.",
+      "thesisSummary": "With an aggregate macro score of 53/100, the NZD is caught between persistent inflation at 3.7% and softening domestic fundamentals highlighted by 5.7% unemployment. Given a policy rate of 3.0% and an unsupportive risk-off cross-asset backdrop (VIX 20.4), the Kiwi's risk-reward profile is skewed to the downside on high-beta crosses.",
       "reerValuation": "UNDERVALUED",
       "reerDeviationPct": -3.5,
       "conviction": "Low Conviction",
@@ -17801,14 +17921,12 @@
         "highImpactNewsBear": 1
       },
       "thesisHeadline": "NZD Upside Constrained by Emerging Labor Slack and Risk-Off Global Tone",
-      "thesisSummary": "With an aggregate macro score of 53/100, the NZD is caught between persistent inflation at 3.7% and softening domestic fundamentals highlighted by 5.7% unemployment. Given a policy rate of 3.0% and an unsupportive risk-off cross-asset backdrop (VIX 20.4), the Kiwi's risk-reward profile is skewed to the downside on high-beta crosses.",
       "reasons": [
         "Positive real 10-year yield of 0.85% offers modest carry protection against low-yielders",
         "CPI remaining above the 3.0% boundary prevents premature or aggressive RBNZ easing",
         "Sovereign balance sheet and fiscal prudence maintain institutional demand for NZGBs"
       ],
       "flipRisk": "The primary risk to the bearish NZD view is a sudden and aggressive stimulus package from the Chinese government that significantly boosts demand for New Zealand's dairy and meat exports. Additionally, if the US Federal Reserve begins an aggressive easing cycle that causes a broad-based collapse in the US Dollar, NZD/USD could rally despite poor domestic fundamentals. A surprise drop in New Zealand's CPI toward 2.5% could also flip the script by allowing the RBNZ to engineer a 'soft landing' through early rate cuts, which might paradoxically support the currency by boosting growth expectations. Lastly, a sharp reversal in global risk sentiment, with the VIX dropping toward 12, would likely trigger a massive short-covering rally in all high-beta currencies, including the Kiwi.",
-      "theRead": "The RBNZ remains in a deliberate holding pattern with the official cash rate at 3.0%, balancing sticky headline inflation against evident domestic cooling. While CPI at 3.7% persists above the 1-3% target band, the sharp rise in unemployment to 5.7% confirms that restrictive monetary conditions are generating required economic slack. Global risk-off sentiment, marked by a VIX above 20, amplifies downside transmission to trade-exposed sectors. Consequently, policymakers face little incentive to tighten further, focusing instead on the timing and speed of future normalization.",
       "whatChanged": "Labor market slack widened visibly with unemployment reaching 5.7%, while the broader cross-asset backdrop deteriorated into a risk-off regime (VIX 20.4).",
       "rateTriggerGuidance": "HIKE TRIGGER: Resurgent domestic demand driving CPI back above 4.5% with real wages accelerating. HOLD CONDITION: CPI steadily converging toward the 2% target midpoint while unemployment stabilizes between 5.5% and 6.0%. CUT TRIGGER: CPI sustainably returning below 3.0% alongside an unemployment rate exceeding 6.0%.",
       "committeeDynamics": "The Monetary Policy Committee displays a cohesive consensus to hold, prioritizing confirmation of non-tradable disinflation before shifting toward an easing bias.",
@@ -17859,7 +17977,8 @@
         "weeklyChange": 362,
         "percentile52w": 25,
         "signal": "NET SHORT",
-        "summary": "Live CFTC Legacy COT report (2026-12-16): non-commercial speculative funds stand at -45,911 net contracts (26,094 Long / 72,005 Short, 25th 52-week percentile), weekly change +362."
+        "summary": "Live CFTC Legacy COT report (2026-12-16): non-commercial speculative funds stand at -45,911 net contracts (26,094 Long / 72,005 Short, 25th 52-week percentile), weekly change +362.",
+        "reportDate": "2026-12-16T00:00:00.000"
       },
       "correlations": {
         "vix": 0.0,
@@ -17878,11 +17997,13 @@
       "score": 51,
       "bias": "NEUTRAL",
       "stance": "Neutral Hold",
-      "policy": 4.25,
+      "policy": null,
       "y10": 3.72,
+      "real10y": 1.32,
       "cpi": 2.4,
       "unemp": 6.4,
-      "real10y": 1.32,
+      "theRead": "The Bank of Canada maintains a balanced stance as headline inflation prints near target at 2.4% while growth faces headwinds. A cross-asset risk-off regime driven by a VIX of 20.4 complicates the domestic growth outlook, keeping policymakers cautious. Real yields at 1.32% provide a restrictive anchor without necessitating immediate policy adjustments.",
+      "thesisSummary": "With inflation at 2.4% and the policy rate providing steady restriction, the Bank of Canada remains sidelined in a neutral stance. However, deteriorating global risk sentiment and a 6.4% unemployment rate bias CAD downside through cross-asset channels.",
       "reerValuation": "UNDERVALUED",
       "reerDeviationPct": -3.2,
       "conviction": "Moderate Conviction",
@@ -17998,7 +18119,6 @@
           "marketRationale": "Pricing remains flat for the autumn as the BoC reaches its peak restrictive territory to cool service-sector inflation. Policy symmetry with the Fed remains the primary driver for maintaining these elevated levels."
         }
       ],
-      "theRead": "The Bank of Canada maintains a balanced stance as headline inflation prints near target at 2.4% while growth faces headwinds. A cross-asset risk-off regime driven by a VIX of 20.4 complicates the domestic growth outlook, keeping policymakers cautious. Real yields at 1.32% provide a restrictive anchor without necessitating immediate policy adjustments.",
       "whatChanged": "The global risk environment has deteriorated into a risk-off posture, elevating cross-asset volatility and weighing on cyclical currencies. Domestically, the labor market softening with an unemployment rate at 6.4% offsets sticky inflation concerns.",
       "rateTriggerGuidance": "HOLD CONDITION: Maintaining current restrictive settings until labour market stabilization confirms sustainable expansion and global risk sentiment normalizes.",
       "committeeDynamics": "The governing council remains closely divided between persistent inflation hawks and growth-focused members advocating for a prolonged pause. Board tone is pragmatic, data-dependent, and sensitive to external shocks.",
@@ -18023,7 +18143,6 @@
         "risk": "Global risk-off sentiment prevails with the VIX hovering at 20.4, boosting safe-haven flows and pressuring high-beta assets. Commodity complex weakness presents a direct headwind for the loonie."
       },
       "thesisHeadline": "BoC Neutrality Collides with Global Risk-Off Realities",
-      "thesisSummary": "With inflation at 2.4% and the policy rate providing steady restriction, the Bank of Canada remains sidelined in a neutral stance. However, deteriorating global risk sentiment and a 6.4% unemployment rate bias CAD downside through cross-asset channels.",
       "reasons": [
         "Inflation has successfully moderated to 2.4%, removing immediate pressure for further hikes",
         "Real 10-year yields at 1.32% offer a competitive valuation floor for domestic fixed income",
@@ -18057,7 +18176,8 @@
         "weeklyChange": -4041,
         "percentile52w": 25,
         "signal": "NET SHORT",
-        "summary": "Live CFTC Legacy COT report (2026-12-16): non-commercial speculative funds stand at -126,089 net contracts (37,153 Long / 163,242 Short, 25th 52-week percentile), weekly change -4,041."
+        "summary": "Live CFTC Legacy COT report (2026-12-16): non-commercial speculative funds stand at -126,089 net contracts (37,153 Long / 163,242 Short, 25th 52-week percentile), weekly change -4,041.",
+        "reportDate": "2026-12-16T00:00:00.000"
       },
       "correlations": {
         "vix": 0.0,
