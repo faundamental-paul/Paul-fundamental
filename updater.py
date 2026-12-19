@@ -398,6 +398,18 @@ def fetch_fx_rates(existing_fx: dict[str, Any] | None = None) -> dict[str, float
                     continue
                 val = eur_rates[quote] / eur_rates[base]
                 pairs[f"{base}/{quote}"] = round(val, 2 if quote == "JPY" else 5)
+        return pairs if pairs else dict(existing_fx or {})
+    except Exception as exc:
+        print(f"[WARN] Frankfurter FX fetch failed: {exc}")
+        return dict(existing_fx or {})
+
+
+def fetch_gold_spot(fallback: float = 2650.0) -> float:
+    """Fetch latest Gold Spot proxy (GC=F) from Yahoo Finance Chart API."""
+    val = _yahoo_last_close("GC=F")
+    return val if val is not None else fallback
+
+
 def _yahoo_last_close(symbol: str) -> float | None:
     """Backup helper to fetch the latest daily close from Yahoo Finance Chart API."""
     try:
@@ -1124,20 +1136,67 @@ def _refresh_regime_narrative(cross_asset: dict[str, Any], stories: list[dict[st
 def _refresh_single_ccy_ai(ccy: str, prof: dict[str, Any], stories: list[dict[str, Any]], api_key: str, model: str) -> dict[str, Any]:
     if not api_key or os.getenv("SKIP_AI", "1") == "1":
         return prof
-    ccy_heads = [s["title"] for s in stories if s.get("currency") == ccy][:6]
+    ccy_heads = [s["title"] for s in stories if s.get("currency") == ccy][:8]
     latest_head = ccy_heads[0] if ccy_heads else ""
-    if prof.get("_lastAiHeadline") == latest_head and len(str(prof.get("thesisSummary") or "")) >= 400:
+    if prof.get("_lastAiHeadline") == latest_head and len(str(prof.get("thesisSummary") or "")) >= 2200:
         return prof
+
+    context = (
+        f"Currency={ccy} ({prof.get('cb')}), Score={prof.get('score')}/100, Bias={prof.get('bias')}, "
+        f"Stance={prof.get('stance')}, Policy={prof.get('policy')}%, 10Y={prof.get('y10')}%, "
+        f"Real10Y={prof.get('real10y')}%, CPI={prof.get('cpi')}%, Unemp={prof.get('unemp')}%, "
+        f"REER={prof.get('reerValuation')} ({prof.get('reerDeviationPct')}%), "
+        f"NextMeeting={prof.get('nextMeeting')}, COT={prof.get('cot')}, Correlations={prof.get('correlations')}. "
+        f"Recent Tier-1 headlines: {ccy_heads}."
+    )
+
     try:
+        # Apel 1: Narativ & Policy Statement (~1.800–2.200 cuvinte)
         p1 = (
-            f"Institutional FX macro strategist for {ccy} ({prof.get('cb')}). Score={prof.get('score')}, Bias={prof.get('bias')}, "
-            f"Policy={prof.get('policy')}%, 10Y={prof.get('y10')}%, CPI={prof.get('cpi')}%, Unemp={prof.get('unemp')}%. "
-            f"Headlines: {ccy_heads}. Return strict JSON with keys: thesisHeadline, thesisSummary (5-6 rich paragraphs separated by \\n\\n), "
-            f"theRead (3 rich paragraphs), whatChanged (6 sentences), rateTriggerGuidance (6 sentences), committeeDynamics (5 sentences), "
-            f"views (object with inflation, growth, labour, risk — 5-6 sentences each)."
+            f"You are a Managing Director of G10 FX Macro Strategy at a Tier-1 investment bank. Write an exhaustive institutional dossier for {ccy}. "
+            f"Context: {context}\n"
+            f"Return STRICT JSON (no markdown fences) with these exact keys:\n"
+            f"- thesisHeadline: 1 sharp institutional headline sentence.\n"
+            f"- thesisSummary: 6-7 rich paragraphs separated by \\n\\n (1,000-1,250 words total) covering monetary policy, yield curve, inflation, labor, growth, geopolitics, tariffs, and FX flows.\n"
+            f"- theRead: 3-4 rich paragraphs separated by \\n\\n (500-650 words total) deconstructing the latest central bank policy statement, forward guidance tone, and hidden hawk/dove signals.\n"
+            f"- whatChanged: 6-8 detailed sentences explaining the latest macro/policy shift.\n"
+            f"- rateTriggerGuidance: 6-8 sentences with explicit quantitative thresholds for HIKE / HOLD / CUT.\n"
+            f"- committeeDynamics: 5-7 sentences detailing hawks vs doves inside the {prof.get('cb')} committee.\n"
+            f"- voteSplit: short string (e.g., '11-1 Hold' or '5-4 Cut').\n"
+            f"- reerValuation: 'OVERVALUED' | 'FAIR VALUE' | 'UNDERVALUED'.\n"
+            f"- reerDeviationPct: number.\n"
+            f"- views: object with keys 'inflation', 'growth', 'labour', 'risk' (each 6-7 detailed sentences)."
         )
+
+        # Apel 2: Tactic, Drivers & Risk (~1.300–1.800 cuvinte)
+        p2 = (
+            f"You are a Managing Director of G10 FX Macro Strategy writing the tactical playbook for {ccy}. "
+            f"Context: {context}\n"
+            f"Return STRICT JSON (no markdown fences) with these exact keys:\n"
+            f"- mostImportantDrivers: array of 8 detailed bullet strings.\n"
+            f"- reasons: array of 12 detailed multi-sentence BULLISH bullet strings.\n"
+            f"- bearishReasons: array of 8 detailed multi-sentence BEARISH bullet strings.\n"
+            f"- convictionNote: object with keys 'level' ('HIGH'|'MEDIUM'|'LOW'), 'persistencePct' (int 10-95), 'horizon' (string), 'sizingNote' (4-5 sentences), 'refuteTrigger' (4-5 sentences).\n"
+            f"- flipRisk: 6-7 sentences describing exact macro/geopolitical events that would flip the {ccy} bias.\n"
+            f"- hawkDoveScore: number between -10 (max dovish) and +10 (max hawkish).\n"
+            f"- hawkDoveRationale: 8-10 sentences justifying the hawk/dove score from statement language and macro data.\n"
+            f"- readabilityBrief: object with keys 'whatCentralBankIsDoing', 'whyItMovesCurrency', 'howDesksTradeIt' (each 6-7 sentences)."
+        )
+
         r1 = _call_gemini_compact(p1, api_key, model)
-        prof.update({k: v for k, v in r1.items() if v})
+        r2 = _call_gemini_compact(p2, api_key, model)
+
+        for res in (r1, r2):
+            if isinstance(res, dict):
+                prof.update({k: v for k, v in res.items() if v is not None and v != ""})
+
+        if "hawkDoveScore" in prof:
+            prof["hawkDove"] = {
+                **(prof.get("hawkDove") or {}),
+                "score": prof["hawkDoveScore"],
+                "rationale": prof.get("hawkDoveRationale", ""),
+            }
+
         prof["_lastAiHeadline"] = latest_head
         prof["dossierUpdatedAt"] = dt.datetime.now(dt.timezone.utc).isoformat().replace("+00:00", "Z")
     except Exception as exc:
