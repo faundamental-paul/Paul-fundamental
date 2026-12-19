@@ -214,11 +214,11 @@ def _detect_category(title, default_cat="CENTRAL BANKS"):
 def fetch_cross_asset_regime():
     """Fetches genuine CBOE VIX, VIX3M, S&P 500, WTI Crude Oil and US HY Credit Spread from St. Louis Fed (FRED) in parallel."""
     series_map = {
-        "vix": ("VIXCLS", 20.4),
-        "vix3m": ("VXVCLS", 21.8),
-        "sp500": ("SP500", 5892.4),
-        "wtiOil": ("DCOILWTICO", 79.85),
-        "hySpreadBps": ("BAMLH0A0HYM2", 3.42),
+        "vix": ("VIXCLS", None),
+        "vix3m": ("VXVCLS", None),
+        "sp500": ("SP500", None),
+        "wtiOil": ("DCOILWTICO", None),
+        "hySpreadBps": ("BAMLH0A0HYM2", None),
     }
 
     def _fetch_fred_latest(item):
@@ -253,13 +253,14 @@ def fetch_cross_asset_regime():
             vals[key] = latest
             prevs[key] = prev
 
-    vix = round(float(vals["vix"]), 2)
-    vix3m = round(float(vals["vix3m"]), 2)
+    vix = round(float(vals["vix"]), 2) if vals["vix"] is not None else 0.0
+    vix3m = round(float(vals["vix3m"]), 2) if vals["vix3m"] is not None else vix
     vix_term_spread = round(vix3m - vix, 2)
-    sp500 = round(float(vals["sp500"]), 2)
+    sp500 = round(float(vals["sp500"]), 2) if vals["sp500"] is not None else 0.0
     sp500_chg_pct = round(((sp500 - float(prevs["sp500"])) / float(prevs["sp500"])) * 100.0, 2) if prevs["sp500"] else 0.0
-    wti = round(float(vals["wtiOil"]), 2)
-    hy_bps = int(round(float(vals["hySpreadBps"]) * 100)) if vals["hySpreadBps"] < 25 else int(round(float(vals["hySpreadBps"])))
+    wti = round(float(vals["wtiOil"]), 2) if vals["wtiOil"] is not None else 0.0
+    raw_hy = float(vals["hySpreadBps"]) if vals["hySpreadBps"] is not None else 0.0
+    hy_bps = int(round(raw_hy * 100)) if raw_hy < 25 else int(round(raw_hy))
 
     # Live Gold Spot (XAU/USD) via Stooq free CSV (no hardcoded 2684.5)
     gold_spot = None
@@ -639,21 +640,23 @@ def main():
     stories = fetch_live_news_wire()
     economic_calendar = fetch_economic_calendar_90d(existing.get("economicCalendar", {}).get("scorecards", {}))
     cftc_cot = fetch_cftc_cot_all_g8()
-        try:
-            with open("overrides.json", "r", encoding="utf-8") as ovf:
-                overrides = json.load(ovf)
-            if isinstance(overrides, dict):
-                sc_map = economic_calendar.get("scorecards", {})
-                for ccy, rows_ov in overrides.items():
-                    if ccy not in sc_map or not isinstance(rows_ov, dict):
-                        continue
-                    for row in sc_map[ccy]:
-                        rk = re.sub(r"\s+", " ", (row.get("title") or "").lower()).strip()
-                        if rk in rows_ov and isinstance(rows_ov[rk], dict):
-                            row.update({k: v for k, v in rows_ov[rk].items() if v is not None})
-                            row["source"] = "Manual Override"
-        except Exception as err:
-            print(f"[WARN] overrides.json apply issue: {err}")
+    try:
+        with open("overrides.json", "r", encoding="utf-8") as ovf:
+            overrides = json.load(ovf)
+        if isinstance(overrides, dict):
+            sc_map = economic_calendar.get("scorecards", {})
+            for ccy, rows_ov in overrides.items():
+                if ccy not in sc_map or not isinstance(rows_ov, dict):
+                    continue
+                for row in sc_map[ccy]:
+                    rk = re.sub(r"\s+", " ", (row.get("title") or "").lower()).strip()
+                    if rk in rows_ov and isinstance(rows_ov[rk], dict):
+                        row.update({k: v for k, v in rows_ov[rk].items() if v is not None})
+                        row["source"] = "Manual Override"
+    except FileNotFoundError:
+        pass
+    except Exception as err:
+        print(f"[WARN] overrides.json apply issue: {err}")
 
     updated_profiles = recalculate_dynamic_g8_profiles(existing.get("profiles", {}), cross_asset, economic_calendar, stories)
     for ccy, cot_data in cftc_cot.items():
