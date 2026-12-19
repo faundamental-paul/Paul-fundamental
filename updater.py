@@ -483,11 +483,127 @@ def _extract_metric_from_scorecard(rows, keywords):
     return None
 
 
-def recalculate_dynamic_g8_profiles(existing_profiles, cross_asset, economic_calendar, cot_map):
-    """Recalculates live policy, cpi, unemp, y10, real10y and COT for all G8 currencies."""
+def _parse_num_simple(val_str):
+    if val_str is None:
+        return None
+    s = str(val_str).strip().replace(",", "")
+    if not s or s in ("—", "-", "Pending", "N/A"):
+        return None
+    m = re.search(r"(-?\d+(?:\.\d+)?)", s)
+    if not m:
+        return None
+    num = float(m.group(1))
+    low = s.lower()
+    if low.endswith("b"):
+        num *= 1e9
+    elif low.endswith("m"):
+        num *= 1e6
+    elif low.endswith("k"):
+        num *= 1e3
+    return num
+
+
+def _score_macro_pillar(rows, pillar_name, now_utc):
+    """Scores INFLATION / GROWTH / LABOR with extra weight for HIGH impact and <= 7 days old."""
+    beats, misses = 0, 0
+    weighted_sum = 0.0
+    total_weight = 0.0
+
+    for r in rows:
+        if (r.get("pillar") or "").upper() != pillar_name:
+            continue
+        a = _parse_num_simple(r.get("actual"))
+        f = _parse_num_simple(r.get("forecast"))
+        p = _parse_num_simple(r.get("previous"))
+        ref = f if f is not None else p
+        if a is None or ref is None:
+            continue
+
+        # Ponderea după impact: HIGH cântărește dublu față de MEDIUM
+        impact_w = 2.0 if (r.get("impact") or "").upper() == "HIGH" else 1.0
+
+        # Ponderea după prospețime: ultimele 7 zile (NEW) cântăresc 1.8x
+        dt = parse_date_safe(r.get("lastReleaseUtc") or r.get("lastReleaseDate"))
+        recency_w = 1.8 if (dt and (now_utc - dt).days <= 7) else 1.0
+        w = impact_w * recency_w
+
+        title_low = (r.get("title") or "").lower()
+        is_inverse = any(k in title_low for k in ("unemployment", "jobless", "claimant"))
+
+        if a > ref:
+            if is_inverse:
+                misses += 1
+                weighted_sum -= w
+            else:
+                beats += 1
+                weighted_sum += w
+        elif a < ref:
+            if is_inverse:
+                beats += 1
+                weighted_sum += w
+            else:
+                misses += 1
+                weighted_sum -= w
+
+        total_weight += w
+
+    if total_weight == 0:
+        return 50, 0, 0
+
+    pillar_score = max(10, min(95, int(round(50 + (weighted_sum / total_weight) * 40))))
+    return pillar_score, beats, misses
+
+
+def recalculate_dynamic_g8_profiles(existing_profiles, cross_asset, economic_calendar, cot_map, stories=None):
+    """Recalculates live policy, cpi, unemp, y10, real10y, COT and full 30-pillar G8 institutional score (1-100)."""
     profiles_out = {}
     scorecards = economic_calendar.get("scorecards", {})
     live_y10 = fetch_live_y10_yields()
+    us_y2, _ = fetch_fred_latest("DGS2")
+    us_curve, _ = fetch_fred_latest("T10Y2Y")
+    now_utc = datetime.now(timezone.utc)
+    vix = float((cross_asset or {}).get("vix") or 18.0)
+    vix3m = float((cross_asset or {}).get("vix3m") or vix)
+    vix_term = vix3m - vix
+    wti = float((cross_asset or {}).get("wtiOil") or 75.0)
+    gold = float((cross_asset or {}).get("goldSpot") or 2600.0)
+    hy_bps = float((cross_asset or {}).get("hySpreadBps") or 320.0)
+    sp500_chg = float((cross_asset or {}).get("sp500ChgPct") or 0.0)
+    is_risk_off = (cross_asset or {}).get("regime") == "RISK-OFF" or vix >= 19.0
+    news_list = stories if isinstance(stories, list) else []
+
+    hawk_words = ("hawkish", "restrictive", "price stability", "elevated", "sticky", "patient", "higher-for-longer", "hike", "tight")
+    dove_words = ("dovish", "accommodative", "cut", "easing", "slowdown", "contraction", "slack", "recession", "lower")
+
+    def _clamp(val, lo=5, hi=98):
+        return max(lo, min(hi, int(round(val))))
+
+    def _sub_score_keywords(rows, keywords):
+        """Scores a specific subset of macro releases with HIGH (2x) and <=7d NEW (1.8x) weighting."""
+        w_sum, w_tot = 0.0, 0.0
+        for r in rows:
+            t = (r.get("title") or "").lower()
+            if not any(k in t for k in keywords):
+                continue
+            a = _parse_num_simple(r.get("actual"))
+            f = _parse_num_simple(r.get("forecast"))
+            p = _parse_num_simple(r.get("previous"))
+            ref = f if f is not None else p
+            if a is None or ref is None:
+                continue
+            imp_w = 2.0 if (r.get("impact") or "").upper() == "HIGH" else 1.0
+            dt = parse_date_safe(r.get("lastReleaseUtc") or r.get("lastReleaseDate"))
+            rec_w = 1.8 if (dt and (now_utc - dt).days <= 7) else 1.0
+            w = imp_w * rec_w
+            is_inv = any(k in t for k in ("unemployment", "jobless", "claimant"))
+            if a > ref:
+                w_sum += (-w if is_inv else w)
+            elif a < ref:
+                w_sum += (w if is_inv else -w)
+            w_tot += w
+        if w_tot == 0:
+            return 50
+        return _clamp(50 + (w_sum / w_tot) * 40, 10, 95)
 
     for ccy in G8_CURRENCIES:
         prof = dict(existing_profiles.get(ccy) or {})
@@ -513,6 +629,150 @@ def recalculate_dynamic_g8_profiles(existing_profiles, cross_asset, economic_cal
 
         if ccy in cot_map:
             prof["cot"] = cot_map[ccy]
+
+        policy_v = float(prof.get("policy") or 0.0)
+        y10_v = float(prof.get("y10") or 0.0)
+        real10_v = float(prof.get("real10y") or 0.0)
+        cpi_v = float(prof.get("cpi") or 2.5)
+        unemp_v = float(prof.get("unemp") or 4.5)
+        hd_score = float((prof.get("hawkDove") or {}).get("score") or 0.0)
+        stmt_blob = f"{prof.get('theRead', '')} {prof.get('whatChanged', '')} {prof.get('stance', '')}".lower()
+        h_hits = sum(stmt_blob.count(w) for w in hawk_words)
+        d_hits = sum(stmt_blob.count(w) for w in dove_words)
+
+        cot = prof.get("cot") or {}
+        pct52 = float(cot.get("percentile52w") or 50.0)
+        wk_chg = float(cot.get("weeklyChange") or 0.0)
+        net_c = float(cot.get("netContracts") or 0.0)
+        lev_net = float(cot.get("leveragedFundsNet") or 0.0)
+        am_net = float(cot.get("assetManagersNet") or 0.0)
+
+        corr = prof.get("correlations") or {}
+        vix_beta = float(corr.get("vix") or 0.0)
+        wti_beta = float(corr.get("wti") or 0.0)
+        gold_beta = float(corr.get("gold") or 0.0)
+        sp_beta = float(corr.get("sp500") or 0.0)
+        reer_dev = float(prof.get("reerDeviationPct") or 0.0)
+
+        # Macro pillar counts (with HIGH 2x & NEW <=7d 1.8x weighting)
+        inf_rel_score, inf_b, inf_m = _score_macro_pillar(rows, "INFLATION", now_utc)
+        gro_rel_score, gro_b, gro_m = _score_macro_pillar(rows, "GROWTH", now_utc)
+        lab_rel_score, lab_b, lab_m = _score_macro_pillar(rows, "LABOR", now_utc)
+
+        # 7d & 30d Economic Surprise calculations
+        b7, m7, b30, m30, hi_b, hi_m = 0, 0, 0, 0, 0, 0
+        for r in rows:
+            dt = parse_date_safe(r.get("lastReleaseUtc") or r.get("lastReleaseDate"))
+            age_days = (now_utc - dt).days if dt else 999
+            a = _parse_num_simple(r.get("actual"))
+            f = _parse_num_simple(r.get("forecast"))
+            p = _parse_num_simple(r.get("previous"))
+            ref = f if f is not None else p
+            if a is None or ref is None:
+                continue
+            is_inv = any(k in (r.get("title") or "").lower() for k in ("unemployment", "jobless", "claimant"))
+            is_beat = (a < ref) if is_inv else (a > ref)
+            is_miss = (a > ref) if is_inv else (a < ref)
+            if (r.get("impact") or "").upper() == "HIGH":
+                hi_b += int(is_beat)
+                hi_m += int(is_miss)
+            if age_days <= 30:
+                b30 += int(is_beat)
+                m30 += int(is_miss)
+            if age_days <= 7:
+                b7 += int(is_beat)
+                m7 += int(is_miss)
+
+        # News wire sentiment (all vs high-impact)
+        bull_n, bear_n, bull_hi, bear_hi = 0, 0, 0, 0
+        for s in news_list:
+            if not isinstance(s, dict):
+                continue
+            if (s.get("currency") or "").upper() == ccy:
+                d = (s.get("dir") or "").upper()
+                is_hi = (s.get("impact") or "").upper() == "HIGH"
+                if d == "BULLISH":
+                    bull_n += 1
+                    bull_hi += int(is_hi)
+                elif d == "BEARISH":
+                    bear_n += 1
+                    bear_hi += int(is_hi)
+
+        # ==========================================================
+        # 30 LIVE INSTITUTIONAL PILLARS (each scaled 5..98)
+        # ==========================================================
+        pillars_30 = {
+            # --- Monetary Policy & Central Bank (1-5) ---
+            "p01_policyRateLevel": _clamp(30 + policy_v * 11.0),
+            "p02_hawkDoveMeter": _clamp(50 + hd_score * 5.0),
+            "p03_policyStatementTone": _clamp(50 + (h_hits - d_hits) * 4.5),
+            "p04_policyStanceBias": 78 if "hawk" in stmt_blob else (24 if "dov" in stmt_blob or "easing" in stmt_blob else 50),
+            "p05_cbRateDecisionMomentum": _sub_score_keywords(rows, ("rate decision", "bank rate", "cash rate", "deposit facility", "ocr")),
+
+            # --- Yields, Curve & Carry (6-10) ---
+            "p06_nominal10yYield": _clamp(30 + y10_v * 10.5),
+            "p07_real10yYield": _clamp(50 + real10_v * 18.0),
+            "p08_shortEnd2yProxy": _clamp(32 + (float(us_y2) if (ccy == "USD" and us_y2 is not None) else policy_v) * 11.0),
+            "p09_yieldCurve10y2y": _clamp(50 + (float(us_curve) if us_curve is not None else (y10_v - policy_v)) * 18.0),
+            "p10_carryAttractiveness": _clamp(40 + policy_v * 7.5 + real10_v * 10.0),
+
+            # --- Inflation Dynamics (11-15) ---
+            "p11_headlineCpiLevel": _clamp(50 + (cpi_v - 2.0) * 8.0),
+            "p12_inflationReleasesAll": inf_rel_score,
+            "p13_coreInflationMomentum": _sub_score_keywords(rows, ("core cpi", "core pce", "trimmed mean", "cpi-trim", "cpi-median", "services cpi")),
+            "p14_ppiProducerPrices": _sub_score_keywords(rows, ("ppi", "producer price", "cgpi")),
+            "p15_wageInflationPressure": _sub_score_keywords(rows, ("earnings", "wage", "eci", "shunto", "labor cost")),
+
+            # --- Growth & Activity (16-20) ---
+            "p16_growthReleasesAll": gro_rel_score,
+            "p17_gdpExpansionMomentum": _sub_score_keywords(rows, ("gdp",)),
+            "p18_pmiAndBusinessSurveys": _sub_score_keywords(rows, ("pmi", "ism", "ifo", "zew", "tankan", "kof", "nab", "anz", "ivey")),
+            "p19_consumerAndRetail": _sub_score_keywords(rows, ("retail sales", "consumer confidence", "consumer sentiment", "personal spending")),
+            "p20_tradeAndCurrentAccount": _sub_score_keywords(rows, ("trade balance", "balance of trade", "current account", "exports", "industrial production")),
+
+            # --- Labor Market & Macro Surprises (21-24) ---
+            "p21_unemploymentTightness": _clamp(50 + (4.5 - unemp_v) * 10.0),
+            "p22_laborReleasesAll": lab_rel_score,
+            "p23_economicSurprise7d": _clamp(((b7 - m7) / max(1, b7 + m7)) * 42 + 50, 10, 95),
+            "p24_economicSurprise30d": _clamp(((b30 - m30) / max(1, b30 + m30)) * 42 + 50, 10, 95),
+
+            # --- CFTC Positioning, News & Cross-Asset Risk (25-30) ---
+            "p25_cftcNetPercentile52w": _clamp(pct52),
+            "p26_cftcWeeklyMomentum": _clamp(50 + (wk_chg / 2500.0) * 12.0, 15, 90),
+            "p27_cftcSmartMoneyFlow": _clamp(50 + ((lev_net + am_net) / 20000.0) * 12.0, 15, 90),
+            "p28_newsWireSentiment": _clamp(((bull_n - bear_n) / max(1, bull_n + bear_n)) * 38 + 50, 15, 95),
+            "p29_riskRegimeVixAndCredit": _clamp(50 + ((vix_beta * 22.0) if is_risk_off else (-vix_beta * 14.0)) + (vix_beta * ((hy_bps - 320.0) / 80.0) * 6.0) + (sp_beta * sp500_chg * 2.5) + (vix_term * -1.2)),
+            "p30_commoditiesAndBisReer": _clamp(50 + (wti_beta * ((wti - 72.0) / 15.0) * 8.0) + (gold_beta * ((gold - 2500.0) / 300.0) * 6.0) + max(-12.0, min(12.0, -reer_dev * 0.9))),
+        }
+
+        if ccy == "USD" and us_y2 is not None:
+            prof["y2"] = round(float(us_y2), 2)
+        if us_curve is not None:
+            prof["yieldCurve10y2y"] = round(float(us_curve), 2)
+
+        # Equal-weighted average of all 30 live pillars (1-100)
+        total_score = int(round(sum(pillars_30.values()) / len(pillars_30)))
+        prof["score"] = max(5, min(98, total_score))
+        prof["bias"] = "BULLISH" if prof["score"] >= 60 else ("BEARISH" if prof["score"] <= 38 else "NEUTRAL")
+        prof["scoreBreakdown"] = {
+            **pillars_30,
+            "pillarCount": len(pillars_30),
+            "centralBankPolicy": int(round((pillars_30["p01_policyRateLevel"] + pillars_30["p02_hawkDoveMeter"] + pillars_30["p03_policyStatementTone"]) / 3)),
+            "yieldsAndCarry": int(round((pillars_30["p06_nominal10yYield"] + pillars_30["p07_real10yYield"] + pillars_30["p10_carryAttractiveness"]) / 3)),
+            "inflationDynamics": pillars_30["p12_inflationReleasesAll"],
+            "growthDynamics": pillars_30["p16_growthReleasesAll"],
+            "laborAndMacroReleases": pillars_30["p22_laborReleasesAll"],
+            "economicSurprise30d": pillars_30["p24_economicSurprise30d"],
+            "cftcInstitutionalFlows": pillars_30["p25_cftcNetPercentile52w"],
+            "newsSentiment": pillars_30["p28_newsWireSentiment"],
+            "reerAndRiskRegime": int(round((pillars_30["p29_riskRegimeVixAndCredit"] + pillars_30["p30_commoditiesAndBisReer"]) / 2)),
+            "beatsCount": inf_b + gro_b + lab_b,
+            "missesCount": inf_m + gro_m + lab_m,
+            "highImpactBeats": hi_b,
+            "highImpactMisses": hi_m,
+            "highImpactNewsBull": bull_hi,
+            "highImpactNewsBear": bear_hi,
+        }
 
         profiles_out[ccy] = prof
 
@@ -546,7 +806,6 @@ def main():
     economic_calendar = fetch_economic_calendar_90d((existing.get("economicCalendar") or {}).get("scorecards"))
     apply_overrides(economic_calendar)
     cot_map = fetch_cftc_cot_all_g8(existing.get("profiles"))
-    profiles = recalculate_dynamic_g8_profiles(existing.get("profiles") or {}, cross_asset, economic_calendar, cot_map)
 
     stories = existing.get("stories") or []
     rss_items = fetch_rss_calendar_fallback()
@@ -567,6 +826,7 @@ def main():
                 })
         stories = stories[:150]
 
+    profiles = recalculate_dynamic_g8_profiles(existing.get("profiles") or {}, cross_asset, economic_calendar, cot_map, stories)
     out = {
         "updatedAt": datetime.now(timezone.utc).isoformat(),
         "fxRates": fx_rates or existing.get("fxRates", {}),
