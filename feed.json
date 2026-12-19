@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T13:18:04.669507+00:00",
+  "updatedAt": "2026-12-19T13:22:29.600633+00:00",
   "lastAiSearchAt": "2026-12-19T12:35:08Z",
   "crossAsset": {
     "regime": "RISK-OFF",
@@ -391,10 +391,10 @@
         "reportDate": "2026-12-16T00:00:00.000"
       },
       "correlations": {
-        "vix": 0.0,
-        "wti": 0.0,
-        "gold": 0.0,
-        "sp500": 0.0
+        "vix": 0.02,
+        "wti": 0.09,
+        "gold": -0.23,
+        "sp500": -0.02
       },
       "y2": 4.81,
       "voteSplit": "Unanimous Hold",
@@ -406,13 +406,13 @@
     },
     "EUR": {
       "bank": "European Central Bank (ECB)",
-      "score": 25,
+      "score": 26,
       "bias": "BEARISH",
       "stance": "Dovish Easing",
       "policy": 2.25,
       "y10": 3.22,
-      "real10y": -0.48,
-      "cpi": 3.7,
+      "real10y": -0.41,
+      "cpi": 3.63,
       "unemp": 6.7,
       "reerValuation": "FAIR VALUE",
       "reerDeviationPct": -0.5,
@@ -554,10 +554,10 @@
         "reportDate": "2026-12-16T00:00:00.000"
       },
       "correlations": {
-        "vix": 0.0,
-        "wti": 0.0,
-        "gold": 0.0,
-        "sp500": 0.0
+        "vix": 0.16,
+        "wti": 0.08,
+        "gold": -0.1,
+        "sp500": -0.16
       },
       "voteSplit": "Consensus Hold",
       "lastCbHeadline": "Decisions taken by the Governing Council of the ECB (in addition to decisions setting interest rates)",
@@ -736,10 +736,10 @@
         "reportDate": "2026-12-16T00:00:00.000"
       },
       "correlations": {
-        "vix": 0.0,
-        "wti": 0.0,
-        "gold": 0.0,
-        "sp500": 0.0
+        "vix": 0.15,
+        "wti": 0.02,
+        "gold": -0.0,
+        "sp500": -0.11
       },
       "voteSplit": "Unanimous Hold",
       "lastCbHeadline": "PRA, FCA and Lloyd’s implement coordinated approach to appointments for the Lloyd’s market",
@@ -750,13 +750,13 @@
     },
     "JPY": {
       "bank": "Bank of Japan (BoJ)",
-      "score": 59,
-      "bias": "NEUTRAL",
-      "stance": "Gradual / Restrictive",
+      "score": 75,
+      "bias": "BULLISH",
+      "stance": "Hawkish Hold",
       "policy": 1.0,
       "y10": 2.64,
-      "real10y": 0.14,
-      "cpi": 2.5,
+      "real10y": 3.04,
+      "cpi": -0.4,
       "unemp": 2.4,
       "reerValuation": "UNDERVALUED",
       "reerDeviationPct": -11.4,
@@ -898,10 +898,10 @@
         "reportDate": "2026-12-16T00:00:00.000"
       },
       "correlations": {
-        "vix": 0.0,
-        "wti": 0.0,
-        "gold": 0.0,
-        "sp500": 0.0
+        "vix": 0.1,
+        "wti": -0.0,
+        "gold": -0.12,
+        "sp500": -0.06
       },
       "voteSplit": "Unanimous Hold",
       "lastCbHeadline": "Change in the Guideline for Money Market Operations",
@@ -912,13 +912,13 @@
     },
     "CHF": {
       "bank": "Swiss National Bank (SNB)",
-      "score": 40,
-      "bias": "BEARISH",
-      "stance": "Dovish Easing",
+      "score": 54,
+      "bias": "NEUTRAL",
+      "stance": "Neutral Hold",
       "policy": 0.0,
       "y10": 0.58,
-      "real10y": -0.82,
-      "cpi": 1.4,
+      "real10y": 0.55,
+      "cpi": 0.03,
       "unemp": 3.1,
       "reerValuation": "FAIR VALUE",
       "reerDeviationPct": 1.8,
@@ -1060,10 +1060,10 @@
         "reportDate": "2026-12-16T00:00:00.000"
       },
       "correlations": {
-        "vix": 0.0,
-        "wti": 0.0,
-        "gold": 0.0,
-        "sp500": 0.0
+        "vix": 0.18,
+        "wti": 0.19,
+        "gold": -0.1,
+        "sp500": -0.12
       },
       "voteSplit": "Unanimous Hold (3-0)",
       "policyStatementUpdatedAt": "2026-12-19T13:15:57.545463+00:00",
@@ -1221,10 +1221,10 @@
         "reportDate": "2026-12-16T00:00:00.000"
       },
       "correlations": {
-        "vix": 0.0,
-        "wti": 0.0,
-        "gold": 0.0,
-        "sp500": 0.0
+        "vix": 0.14,
+        "wti": 0.07,
+        "gold": -0.02,
+        "sp500": -0.05
       },
       "voteSplit": "Consensus Hold (Unanimous)",
       "policyStatementUpdatedAt": "2026-12-19T13:15:57.545463+00:00",
@@ -1318,10 +1318,10 @@
         "reportDate": "2026-12-16T00:00:00.000"
       },
       "correlations": {
-        "vix": 0.0,
-        "wti": 0.0,
-        "gold": 0.0,
-        "sp500": 0.0
+        "vix": 0.17,
+        "wti": 0.12,
+        "gold": -0.12,
+        "sp500": -0.14
       },
       "voteSplit": "Consensus Hold",
       "policyStatementUpdatedAt": "2026-12-19T13:15:57.545463+00:00",
@@ -1479,10 +1479,10 @@
         "reportDate": "2026-12-16T00:00:00.000"
       },
       "correlations": {
-        "vix": 0.0,
-        "wti": 0.0,
-        "gold": 0.0,
-        "sp500": 0.0
+        "vix": 0.18,
+        "wti": 0.12,
+        "gold": 0.02,
+        "sp500": -0.13
       },
       "voteSplit": "5-2 Hold",
       "policyStatementUpdatedAt": "2026-12-19T13:15:57.545463+00:00",
